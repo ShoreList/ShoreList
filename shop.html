@@ -807,12 +807,18 @@ window.addEventListener('load',function(){
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"/>
 
 <style id="shop-front-door">
-.shop-front-towns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0 0}
-.shop-front-towns a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:8px 6px;border:1px solid #c6bdac;color:#0e1f33;text-decoration:none;font:500 .86rem/1.25 system-ui,sans-serif}
+.shop-front-towns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;margin:14px 0 0;border-top:1px solid #d8cbb6}
+.shop-front-towns a{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:7px 0;border-bottom:1px solid #d8cbb6;color:#0e1f33;text-decoration:none;font:500 .84rem/1.25 system-ui,sans-serif}
+.shop-front-towns a::after{content:"\2192";font-size:.9rem;color:#526473;margin-left:6px}
 .shop-front-towns a:focus-visible{outline:2px solid #0e1f33;outline-offset:2px}
-.shop-front-delivery{font:400 .78rem/1.5 system-ui,sans-serif;color:#3d4d5c;margin:14px 0 4px}
+.shop-front-delivery{font:400 .75rem/1.45 system-ui,sans-serif;color:#3d4d5c;margin:12px 0 4px}
 .hero-start .card .made-note{display:none}
 .hero-start .card h3{min-height:2.6em}
+.hero-txt .kicker{letter-spacing:.18em}
+.hero-txt .lead{margin:8px 0 0;max-width:40ch}
+.hero-txt .hero-cta{margin:12px 0 0}
+.hero-start-h{border-top:1px solid #d8cbb6;padding-top:12px}
+@media(max-width:899px){.hero-txt{padding-top:20px}.hero-txt h1{font-size:clamp(2rem,8vw,2.7rem);line-height:1.04}.hero-txt .lead{font-size:.88rem;line-height:1.45}.hero-start{margin-top:20px}.hero-start-grid .card .ph{aspect-ratio:1/1}}
 </style>
 </head>
 <body class="shop">
@@ -831,8 +837,8 @@ window.addEventListener('load',function(){
   <div class="hero-in">
     <div class="hero-txt">
       <p class="kicker">The ShoreList Shop</p>
-      <h1>Inspired by the Carolina coast.</h1>
-      <p class="lead">Coastal apparel, embroidered essentials and gifts inspired by Wilmington and its beaches.</p>
+      <h1>A life by the Carolina coast.</h1>
+      <p class="lead">Timeless coastal apparel and gifts, inspired by Wilmington and its beaches.</p>
       <div class="hero-cta"><a class="sbtn" href="#collections" id="heroShop">Explore the collections</a></div>
       <nav class="shop-front-towns" aria-label="Shop by coastal town"><a href="/shop/wrightsville-beach">Wrightsville Beach</a><a href="/shop/carolina-beach">Carolina Beach</a><a href="/shop/kure-beach">Kure Beach</a><a href="/shop/wilmington">Wilmington</a></nav>
       <p class="shop-front-delivery">Made to order. Delivery usually 1-2 weeks. Shipping is calculated at checkout.</p>
