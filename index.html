@@ -14,8 +14,7 @@
 <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable site summary"/>
 <link rel="sitemap" type="application/xml" href="/sitemap.xml"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
-<link rel="preload" as="image" href="/img/hero/wb-banks-1280.webp" type="image/webp" fetchpriority="high" media="(max-width: 820px)">
-<link rel="preload" as="image" href="/img/hero/wb-banks-3648.webp" type="image/webp" fetchpriority="high" media="(min-width: 821px)">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="/img/hero/shorelist-owner-coast-82045d232118-576-8f767f13c9b2.avif 576w, /img/hero/shorelist-owner-coast-82045d232118-864-b7d1cafc334f.avif 864w, /img/hero/shorelist-owner-coast-82045d232118-1152-d9c7c0ae6c25.avif 1152w" imagesizes="(min-width: 1407px) 900px, (min-width: 821px) 64vw, max(100vw, 390px, min(52.5svh, 465px)), 100vw">
 <script>
 /* Sale bar is in the HTML. This only picks the Eastern date before first paint, so the bar does not pop in later. */
 (function(){var n=Date.now(),a='off',w=[['SHORE15',Date.UTC(2026,10,25,4,0,0),Date.UTC(2026,10,27,4,59,0)],['SHOREFRIDAY15',Date.UTC(2026,10,27,5,0,0),Date.UTC(2026,10,28,4,59,0)],['SHORECYBER15',Date.UTC(2026,10,30,5,0,0),Date.UTC(2026,11,1,4,59,0)],['xmas',Date.UTC(2026,11,1,4,59,0),Date.UTC(2026,11,8,5,0,0)]];for(var i=0;i<w.length;i++){if(n>=w[i][1]&&n<w[i][2]){a=w[i][0];break;}}document.documentElement.setAttribute('data-sale',a);})();
@@ -101,8 +100,11 @@ html[data-sale="SHOREFRIDAY15"] .sl-sale [data-code="SHOREFRIDAY15"],html[data-s
 html[data-sale="SHOREFRIDAY15"] nav,html[data-sale="SHORECYBER15"] nav{top:56px}
 html[data-sale="SHOREFRIDAY15"] .hero,html[data-sale="SHORECYBER15"] .hero{padding-top:176px}
 .hero-static{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:520px;height:min(70svh,620px);background:#0E1F33;color:#F4F1EA;overflow:hidden}
-.hero-static .hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;z-index:0}
-.hero-static .hero-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(14,31,51,.2) 0%,rgba(14,31,51,.05) 46%,rgba(14,31,51,.78) 100%)}
+.hero-static .hero-picture{position:absolute;inset:0;z-index:0}
+.hero-static .hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:53% 58%;z-index:0}
+@media(min-width:821px){.hero-static .hero-picture{left:auto;width:min(64vw,900px)}.hero-static .hero-photo{object-position:57% 55%}}
+.hero-static .hero-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(14,31,51,.56) 0%,rgba(14,31,51,.08) 24%,rgba(14,31,51,.68) 51%,rgba(14,31,51,.86) 81%,rgba(14,31,51,.94) 100%)}
+@media(min-width:821px){.hero-static .hero-shade{background:linear-gradient(180deg,rgba(14,31,51,.84) 0px,rgba(14,31,51,.82) 84px,rgba(14,31,51,0) 154px,rgba(14,31,51,0) 33%,rgba(14,31,51,.64) 59%,rgba(14,31,51,.82) 100%),linear-gradient(90deg,#0E1F33 calc(100% - min(64vw,900px) - 1px),rgba(14,31,51,.77) max(calc(100% - min(64vw,900px)),min(64vw,760px)),rgba(14,31,51,.08) 100%)}}
 .hero-static .hero-copy{position:relative;z-index:2;width:min(760px,100%);padding:24px 20px 28px}
 .hero-static h1{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(2.5rem,8vw,4.6rem);line-height:1.02;letter-spacing:-.5px;margin:0 0 10px;color:#F4F1EA}
 .hero-static .hero-sub{font-family:system-ui,sans-serif;font-size:1.02rem;line-height:1.4;max-width:34rem;margin:0 0 18px;color:rgba(244,241,234,.94)}
@@ -375,9 +377,10 @@ window.addEventListener('load',function(){
 
 <main id="main">
 <section class="hero-static" id="hero" aria-label="Wilmington and the beaches">
-  <picture>
-    <source type="image/webp" srcset="/img/hero/wb-banks-1280.webp 1280w, /img/hero/wb-banks-1920.webp 1920w, /img/hero/wb-banks-3648.webp 3648w" sizes="100vw">
-    <img class="hero-photo" src="/img/hero/wb-banks-1920.webp" alt="Banks Channel and the pier at Wrightsville Beach, with beach houses across the water" width="3648" height="2736" fetchpriority="high" decoding="async">
+  <picture class="hero-picture">
+    <source type="image/avif" srcset="/img/hero/shorelist-owner-coast-82045d232118-576-8f767f13c9b2.avif 576w, /img/hero/shorelist-owner-coast-82045d232118-864-b7d1cafc334f.avif 864w, /img/hero/shorelist-owner-coast-82045d232118-1152-d9c7c0ae6c25.avif 1152w" sizes="(min-width: 1407px) 900px, (min-width: 821px) 64vw, max(100vw, 390px, min(52.5svh, 465px)), 100vw">
+    <source type="image/webp" srcset="/img/hero/shorelist-owner-coast-82045d232118-576-6cedcb601dec.webp 576w, /img/hero/shorelist-owner-coast-82045d232118-864-9e7923bdbbf6.webp 864w, /img/hero/shorelist-owner-coast-82045d232118-1152-4a1e7b405116.webp 1152w" sizes="(min-width: 1407px) 900px, (min-width: 821px) 64vw, max(100vw, 390px, min(52.5svh, 465px)), 100vw">
+    <img class="hero-photo" src="/img/hero/shorelist-owner-coast-82045d232118-1152-fe409d0da139.jpg" alt="A sandy path beneath coastal trees opens onto the water" width="1152" height="1536" fetchpriority="high" decoding="async">
   </picture>
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="hero-copy">
@@ -387,7 +390,7 @@ window.addEventListener('load',function(){
       <a class="btn-shop" href="/shop">Shop the coast</a>
       <a class="btn-plan" href="#plan-visit">Plan your visit</a>
     </div>
-    <p class="hero-credit">Photo: Banks Channel, Wrightsville Beach. Gerry Dincher, CC BY-SA&nbsp;2.0.</p>
+    <p class="hero-credit">Photo supplied by RJ Brideau / ShoreList</p>
   </div>
 </section>
 
