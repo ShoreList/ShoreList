@@ -19,8 +19,8 @@ const brandFixture = () => ({
   criteria: Object.fromEntries(BRAND_CRITERIA.map((key) => [key, { score: 18, evidence: 'Synthetic test evidence' }])),
 });
 
-test('the development data covers all 40 candidates and the gate holds research-only entries', async () => {
-  assert.equal(queue.items.filter((x) => x.supplier === 'fourthwall').length, 24);
+test('the development data covers all 42 candidates and the gate holds research-only entries', async () => {
+  assert.equal(queue.items.filter((x) => x.supplier === 'fourthwall').length, 26);
   assert.equal(queue.items.filter((x) => x.supplier === 'cj').length, 16);
   assert.deepEqual(Object.keys(plans), queue.items.map((x) => x.title));
   for (const item of queue.items) {
@@ -28,7 +28,11 @@ test('the development data covers all 40 candidates and the gate holds research-
     if (item.status === 'RESEARCH_ONLY') assert.ok(issues.length);
     else assert.deepEqual(issues, []);
 
-    if (plans[item.title].artwork) {
+    if (plans[item.title].artwork?.endsWith('.png')) {
+      const png = await readFile(new URL('../' + plans[item.title].artwork, import.meta.url));
+      assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
+      assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [600, 600]);
+    } else if (plans[item.title].artwork) {
       const svg = await readFile(new URL('../' + plans[item.title].artwork, import.meta.url), 'utf8');
       assert.match(svg, /^<svg [^>]*width="2400" height="3000"/);
       assert.doesNotMatch(svg, /<text\b|<circle\b/);

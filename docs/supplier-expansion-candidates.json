@@ -1105,6 +1105,60 @@
       "independentPhotoReview": null,
       "coastalBrandReview": null,
       "ownerApproval": null
+    },
+    {
+      "title": "Cannonball Jelly Embroidered Polo",
+      "supplier": "fourthwall",
+      "category": "apparel",
+      "status": "RESEARCH_ONLY",
+      "supplierSku": null,
+      "supplierUrl": null,
+      "landedCost": null,
+      "retail": null,
+      "lookbook": null,
+      "studio": null,
+      "scores": {
+        "MOOD": null,
+        "ORIGINALITY": null,
+        "EMBELLISHMENT": null,
+        "PLACE": null,
+        "COLOR": null,
+        "TYPE": null,
+        "SELL": null,
+        "MOCKUP QUALITY": null,
+        "AWARD": null,
+        "REALNESS": null
+      },
+      "independentPhotoReview": null,
+      "coastalBrandReview": null,
+      "ownerApproval": null
+    },
+    {
+      "title": "Coquina Embroidered Polo",
+      "supplier": "fourthwall",
+      "category": "apparel",
+      "status": "RESEARCH_ONLY",
+      "supplierSku": null,
+      "supplierUrl": null,
+      "landedCost": null,
+      "retail": null,
+      "lookbook": null,
+      "studio": null,
+      "scores": {
+        "MOOD": null,
+        "ORIGINALITY": null,
+        "EMBELLISHMENT": null,
+        "PLACE": null,
+        "COLOR": null,
+        "TYPE": null,
+        "SELL": null,
+        "MOCKUP QUALITY": null,
+        "AWARD": null,
+        "REALNESS": null
+      },
+      "independentPhotoReview": null,
+      "coastalBrandReview": null,
+      "ownerApproval": null
     }
   ]
 }
