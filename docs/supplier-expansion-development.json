@@ -522,5 +522,27 @@
     "description": "A reusable tableware set for eating outside.",
     "direction": "Verify the exact pieces, composition and available food-contact evidence. No dishwasher or heat claims without proof.",
     "search": "reusable outdoor dinnerware set"
+  },
+  "Cannonball Jelly Embroidered Polo": {
+    "description": "A white piqué polo with ShoreList’s cannonball jelly motif at the left chest.",
+    "direction": "Use the White supplier variant and the original left-chest artwork. Verify thread colors and the physical stitch proof before release.",
+    "templateId": "pro_STPsbnZuTlyjzeJPJKtufg",
+    "templateName": "SOL'S Unisex Premium Pique Polo Shirt",
+    "publicBaseCents": 1985,
+    "productionMethod": "EMBROIDERY",
+    "publicTemplateUrl": "https://api.fourthwall.com/open-api/v1.0/product-templates/pro_STPsbnZuTlyjzeJPJKtufg",
+    "backendRendering": true,
+    "artwork": "docs/supplier-art/embroidery/cannonball-jelly.png"
+  },
+  "Coquina Embroidered Polo": {
+    "description": "A navy piqué polo with ShoreList’s coquina motif at the left chest.",
+    "direction": "Use the Navy supplier variant and the original left-chest artwork. Verify thread colors and the physical stitch proof before release.",
+    "templateId": "pro_STPsbnZuTlyjzeJPJKtufg",
+    "templateName": "SOL'S Unisex Premium Pique Polo Shirt",
+    "publicBaseCents": 1985,
+    "productionMethod": "EMBROIDERY",
+    "publicTemplateUrl": "https://api.fourthwall.com/open-api/v1.0/product-templates/pro_STPsbnZuTlyjzeJPJKtufg",
+    "backendRendering": true,
+    "artwork": "docs/supplier-art/embroidery/coquina.png"
   }
 }
