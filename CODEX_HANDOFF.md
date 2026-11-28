@@ -1,5 +1,14 @@
 # CODEX_HANDOFF.md: ShoreList current state (as of 2026-11-25 ~16:30 ET)
 
+## Fourthwall product release handoff — November 28, 2026
+
+For ShoreList merchandise agents, use the documented server-side draft workflow when the browser designer lacks WebGL. Read `docs/SUPPLIER-EXPANSION.md` and the exact artwork and variant specifications in `docs/supplier-coastal-motif-and-conversion-plan.md`. PR #433 registered Cannonball Jelly (White) and Coquina (Navy) on main. Neither has a verified merchant product ID. The SOL’S 11362 left-chest embroidery region supports backend rendering. Confirm support for each other template and region separately. Knit templates without backend rendering still require a compatible designer.
+
+In a runtime with the existing merchant API credentials securely configured, run `node tools/supplier-expansion.mjs fourthwall-audit` first, reconcile existing offers, then use `fourthwall-drafts FILE` with the exact approved PNG, region, colors, sizes and verified pricing. Draft creation is hidden. Record the returned ID before another agent retries. If creation is ambiguous, reconcile in Fourthwall before retrying. Dashboard sign-in alone does not authenticate the CLI. No configured credentialed runner was verified in this pass.
+
+Before publishing, verify exact imagery, stitch or manufacturing proof, landed cost and shipping, and pass all existing independent release checks. After publishing, verify the public Fourthwall purchase handoff and ShoreList production feature before reporting an item live. Keep the separate hourly watch read-only.
+
+
 Rules and commands: `AGENTS.md`. Work queue: `CODEX_TASKS.md`. Labels: VERIFIED / ESTIMATE / HYPOTHESIS / UNKNOWN.
 
 ## 1. Snapshot (refreshed 2026-11-25 22:56 ET)
