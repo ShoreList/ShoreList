@@ -1,0 +1,203 @@
+name: Draft 430 responsive hero proof
+
+on:
+  pull_request:
+    branches: [main]
+    types: [synchronize]
+    paths:
+      - '.github/workflows/draft-430-home-hero-proof.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  exact-draft-only:
+    if: >-
+      github.repository == 'ShoreList/ShoreList' &&
+      github.event.pull_request.number == 430 &&
+      github.event.pull_request.draft &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.head_ref == 'perf/home-responsive-preload'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      BASELINE: 3d50a2782a36e7b916fd2da68eff4bd15f02af42
+      CANDIDATE: 389fae0f2c5cdbe8f97622776181aaaa290239e0
+    steps:
+      - name: Checkout pinned baseline
+        uses: actions/checkout@v4
+        with:
+          ref: 3d50a2782a36e7b916fd2da68eff4bd15f02af42
+          path: baseline
+          persist-credentials: false
+      - name: Checkout pinned candidate
+        uses: actions/checkout@v4
+        with:
+          ref: 389fae0f2c5cdbe8f97622776181aaaa290239e0
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify candidate and test Chrome's actual requests
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C baseline rev-parse HEAD)" = "$BASELINE"
+          test "$(git -C candidate rev-parse HEAD)" = "$CANDIDATE"
+          test "$(git -C baseline rev-parse HEAD:index.html)" = 95d55d92c84908335cdd08d93c4ec1eb4ae6bded
+          test "$(git -C candidate rev-parse HEAD:index.html)" = e75a4660bde3e372d49219ad7150507f55e09852
+          git -C baseline ls-tree -r HEAD | grep -v $'\tindex.html$' > "$RUNNER_TEMP/shorelist-430-tree-baseline"
+          git -C candidate ls-tree -r HEAD | grep -v $'\tindex.html$' > "$RUNNER_TEMP/shorelist-430-tree-candidate"
+          cmp "$RUNNER_TEMP/shorelist-430-tree-baseline" "$RUNNER_TEMP/shorelist-430-tree-candidate"
+          CHROME_PATH=$(command -v google-chrome || command -v chromium)
+          export CHROME_PATH
+          test -x "$CHROME_PATH"
+          "$CHROME_PATH" --version
+          test "$(node -e 'process.stdout.write(typeof WebSocket)')" = function
+          cat > "$RUNNER_TEMP/shorelist-430-home-hero-proof.mjs" <<'JS'
+          import assert from 'node:assert/strict';
+          import crypto from 'node:crypto';
+          import { spawn } from 'node:child_process';
+          import http from 'node:http';
+          import fs from 'node:fs/promises';
+          import os from 'node:os';
+          import path from 'node:path';
+          
+          const [a,b] = process.argv.slice(2).map(p => path.resolve(p));
+          const profile = await fs.mkdtemp(path.join(os.tmpdir(),'shorelist-430-chrome-'));
+          const sha = buf => crypto.createHash('sha256').update(buf).digest('hex');
+          const route = /^\/img\/hero\/wb-banks-(1280|1920|3648)\.webp$/;
+          const types = {'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.webp':'image/webp','.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.json':'application/json','.woff2':'font/woff2'};
+          let tree = a, serverHero = [];
+          const cspA = (await fs.readFile(path.join(a,'_headers'),'utf8')).match(/Content-Security-Policy: (.*)/)?.[1];
+          const cspB = (await fs.readFile(path.join(b,'_headers'),'utf8')).match(/Content-Security-Policy: (.*)/)?.[1];
+          assert(cspA && cspA === cspB, 'exact CSP parity');
+          const heroFiles = Object.fromEntries(await Promise.all([1280,1920,3648].map(async n=>{
+            const rel = `/img/hero/wb-banks-${n}.webp`, bytes = await fs.readFile(path.join(a,rel));
+            assert(bytes.equals(await fs.readFile(path.join(b,rel))), 'same image bytes');
+            return [rel,{sha256:sha(bytes),bytes:bytes.length}];
+          })));
+          const server = http.createServer(async(q,r)=>{
+            const u = new URL(q.url,'http://127.0.0.1');
+            const rel = u.pathname === '/' ? '/index.html' : decodeURIComponent(u.pathname);
+            const full = path.resolve(tree,'.'+rel);
+            try {
+              assert(full.startsWith(tree+path.sep), 'loopback path escaped fixture');
+              assert(['GET','HEAD'].includes(q.method), 'read only');
+              const bytes = await fs.readFile(full);
+              const captureBucket=serverHero;
+              if (route.test(rel)) r.once('finish',()=>captureBucket.push(rel));
+              r.writeHead(200, {'content-type':types[path.extname(full)] || 'application/octet-stream','content-security-policy':cspA,'content-length':bytes.length,'cache-control':route.test(rel)?'public, max-age=31536000, immutable':'no-cache'});
+              r.end(q.method === 'HEAD' ? undefined : bytes);
+            } catch { r.writeHead(404); r.end(); }
+          });
+          await new Promise(ok=>server.listen(0,'127.0.0.1',ok));
+          const origin = `http://127.0.0.1:${server.address().port}`;
+          const proc = spawn(process.env.CHROME_PATH,[
+            '--headless=new','--no-sandbox','--disable-gpu','--no-first-run','--disable-background-networking','--disable-component-update',
+            '--remote-debugging-address=127.0.0.1','--remote-debugging-port=0',`--user-data-dir=${profile}`,'about:blank'
+          ],{stdio:['ignore','ignore','pipe']});
+          let chromeErr = '', chromeUnavailable = null, ws;
+          proc.once('error',e=>{chromeUnavailable=e;});
+          proc.stderr.on('data',d=>{chromeErr = (chromeErr+d).slice(-3000);});
+          const sleep = ms=>new Promise(ok=>setTimeout(ok,ms));
+          try {
+            let debug;
+            for(let i=0;i<80;++i) {
+              if (chromeUnavailable || proc.exitCode !== null) throw new Error('Chrome unavailable: '+(chromeUnavailable?.message || chromeErr));
+              try { debug=(await fs.readFile(path.join(profile,'DevToolsActivePort'),'utf8')).trim().split('\n');break; } catch { await sleep(100); }
+            }
+            assert(debug?.length === 2,'did not get loopback DevTools port');
+            ws = new WebSocket(`ws://127.0.0.1:${debug[0]}${debug[1]}`);
+            await new Promise((ok,reject)=>{ws.addEventListener('open',ok,{once:true});ws.addEventListener('error',reject,{once:true});});
+            let id=0, listener;
+            const pending = new Map();
+            ws.addEventListener('message',m=>{
+              const e=JSON.parse(m.data);
+              if(e.id) {
+                const p=pending.get(e.id);if(!p)return;
+                pending.delete(e.id);clearTimeout(p.timer);
+                e.error ? p.reject(new Error(e.error.message)) : p.ok(e.result);
+              } else if(e.method==='Fetch.requestPaused') {
+                const u=new URL(e.params.request.url), own=u.origin===origin && ['GET','HEAD'].includes(e.params.request.method);
+                call(own?'Fetch.continueRequest':'Fetch.failRequest', {requestId:e.params.requestId,...(own?{}:{errorReason:'BlockedByClient'})},e.sessionId).catch(error=>{fetchError??=error;});
+              } else listener?.(e);
+            });
+            let fetchError;
+            function call(method,params={},s) {
+              return new Promise((ok,reject)=>{
+                const n=++id,timer=setTimeout(()=>{pending.delete(n);reject(new Error('CDP timeout: '+method));},18000);
+                pending.set(n,{ok,reject,timer});ws.send(JSON.stringify({id:n,method,params,...(s?{sessionId:s}:{})}));
+              });
+            }
+            console.log('same Chrome',JSON.stringify(await call('Browser.getVersion')));
+            console.log('verified exact hero assets',JSON.stringify(heroFiles));
+            async function capture(root,width,height,dpr,mobile) {
+              tree=root;serverHero=[];fetchError=null;
+              const {browserContextId}=await call('Target.createBrowserContext');
+              try {
+                const {targetId}=await call('Target.createTarget',{url:'about:blank',browserContextId});
+                const {sessionId:s}=await call('Target.attachToTarget',{targetId,flatten:true});
+                const c=(m,p)=>call(m,p,s);
+                await c('Page.enable');
+                await c('Runtime.enable');
+                await c('Network.enable');
+                await c('Network.setCacheDisabled',{cacheDisabled:true});
+                await c('Network.setBypassServiceWorker',{bypass:true});
+                await c('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:dpr,mobile});
+                await c('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+                await c('Fetch.enable',{patterns:[{urlPattern:'*',requestStage:'Request'}]});
+                const observed=[];
+                listener=e=>{
+                  if(e.sessionId===s && e.method==='Network.requestWillBeSent') {
+                    const u=new URL(e.params.request.url);
+                    if(u.origin===origin && route.test(u.pathname)) observed.push(u.pathname);
+                  }
+                };
+                const nav=await c('Page.navigate',{url:origin+'/'});
+                assert(!nav.errorText,nav.errorText);
+                const stamp=Date.now();
+                let data;
+                do {
+                  const {result}=await c('Runtime.evaluate',{returnByValue:true,expression:`(() => {
+                    const img=document.querySelector('img.hero-photo');
+                    if (document.readyState!=='complete' || !img?.complete || !img.naturalWidth) return null;
+                    const box=img.getBoundingClientRect();
+                    const style=getComputedStyle(img);
+                    return {asset:new URL(img.currentSrc).pathname,screen:{width:innerWidth,height:innerHeight,dpr:devicePixelRatio},
+                      xywh:[box.x,box.y,box.width,box.height],fit:style.objectFit,position:style.objectPosition,alt:img.alt,natural:[img.naturalWidth,img.naturalHeight]};
+                  })()`});
+                  data=result.value;
+                  if (!data) await sleep(60);
+                } while(!data && Date.now()-stamp<4500);
+                assert(data,'hero did not become complete within 4.5 seconds');
+                assert.deepEqual([data.screen.width,data.screen.dpr],[width,dpr]);
+                const {data:png} = await c('Page.captureScreenshot',{format:'png',fromSurface:true,captureBeyondViewport:false});
+                assert(!fetchError,fetchError?.message);
+                return {data,rawNetwork:observed,completed:[...serverHero],screenshot:sha(Buffer.from(png,'base64'))};
+              } finally { listener=null;await call('Target.disposeBrowserContext',{browserContextId}); }
+            }
+            const cases=[[390,844,3,true],[768,1024,2,true],[1280,800,1,false],[1280,800,2,false]];
+            let seenReduction=false;
+            for(let i=0;i<cases.length;++i) {
+              const v=cases[i];let A,B;
+              if(i%2) { B=await capture(b,...v); A=await capture(a,...v); } else { A=await capture(a,...v); B=await capture(b,...v); }
+              const countBytes=list=>list.reduce((n,h)=>n+heroFiles[h].bytes,0);
+              const before=countBytes(A.completed),after=countBytes(B.completed);
+              console.log(JSON.stringify({case:v,baseline:A,candidate:B,completedResponseBodyBytes:{before,after,avoided:before-after}}));
+              assert.deepEqual(A.data,B.data,'hero changed');
+              assert.equal(A.screenshot,B.screenshot,'native screenshot bytes changed; investigate parity');
+              assert.deepEqual(B.rawNetwork,[B.data.asset],'candidate requested wrong or duplicate hero images');
+              assert.deepEqual(B.completed,[B.data.asset],'candidate downloaded wrong or duplicate hero images');
+              assert(after<=before,'hero response-byte regression');
+              seenReduction ||= before>after;
+            }
+            assert(seenReduction,'No actual transfer difference in these fresh Chrome contexts; do not claim savings');
+            console.log('PASS: same selected hero bytes/geometry/screenshots; cold candidate fetches only displayed hero; no third-party/checkout traffic. Not a Lighthouse audit.');
+          } finally {
+            ws?.close();proc.kill('SIGTERM');server.closeAllConnections();server.close();
+            await fs.rm(profile,{recursive:true,force:true}).catch(()=>{});
+          }
+          JS
+          timeout 240s node "$RUNNER_TEMP/shorelist-430-home-hero-proof.mjs" baseline candidate
