@@ -46,7 +46,7 @@ Legend: P0 launch-critical (do before 5 PM Thu), P1 this week, P2 soon, P3 hygie
 - Dependencies: owner supplies photos. Approval: owner.
 
 ### T-21 Triage the nightly verifier
-- Owner: Codex/fix/shorelist-shop-readiness.
+- Owner: Codex/fix/shore-picks-live-photo-diagnostics (follow-up to merged #335).
 - Files: `tools/verify-live.mjs` for verifier corrections.
 - Do: read the `verify-live` Action summary each morning; fix `price`/`stock`/`page` findings the same day (price or availability mismatch is launch-critical), file `image` findings under T-20.
 
@@ -171,3 +171,18 @@ T-01 -> T-03 -> owner test order. T-05 -> T-08. T-02 independent of everything e
 
 ### T-harbor-merchant-links Verify Harbor Goods shopping destinations
 - Owner: Codex/fix/check-harbor-goods-merchant-links. Include Harbor Goods in the existing merchant link check and nightly Fourthwall coverage.
+
+### T-retired-product-redirects Restore browsing from 14 retired product URLs
+- Owner: Codex/fix/retired-product-redirects. Claim `netlify.toml` and `CHANGELOG.md` for permanent redirects from the 14 product pages removed in #402 to their town collections (ST11, OP6).
+
+### T-overnight-2026-11-28 Run the one-night ShoreList work queue
+- Owner: Codex/ops/shorelist-overnight-2026-11-28. Claim `.github/workflows/shorelist-overnight.yml` for read-only production checks, promo tests and a supplier evidence report on the night of Nov 28 ET.
+
+### T-live-variant-parity Verify each public Shopify picker variant
+- Owner: Codex/ops/verify-live-shop-variant-parity. Claim `tools/verify-live.mjs` and `tools/test-verify-live.mjs` to compare live picker prices and stock with the existing Shopify feed.
+
+### T-featured-product-deep-links Repair the two Gifts Under $35 Quick View links
+- Owner: Dot/fix/featured-product-deep-links. Claim netlify.toml for exactly two scoped compatibility redirects that preserve canonical product pages and checkout variants.
+
+### T-gift-guide-regeneration Preserve current gift-guide delivery copy
+- Owner: Codex/fix/preserve-generated-holiday-delivery. Claim the store-page generator and promo tests to preserve the released gift guide and its share image during regeneration.

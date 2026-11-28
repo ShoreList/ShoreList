@@ -1,11 +1,15 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { runInNewContext } from 'node:vm';
 
 const script = readFileSync(new URL('../shop-promo.js', import.meta.url), 'utf8');
 const home = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const shop = readFileSync(new URL('../shop.html', import.meta.url), 'utf8');
+const holidayDelivery = 'For Christmas delivery, we recommend ordering by December 8 (US standard shipping). Arrival is not guaranteed.';
 
 function render(instant) {
   let now = instant;
@@ -113,10 +117,29 @@ test('home and shop render the sale in HTML with the Eastern codes', () => {
   assert.match(home, /min-height:56px/);
   assert.match(shop, /Black Friday: 15% off applied automatically at checkout, ends 11:59 PM ET tonight/);
   assert.match(shop, /Cyber Monday: 15% off applied automatically at checkout, ends 11:59 PM ET/);
-  assert.match(shop, /Order by Dec 8 for Christmas delivery \(US standard shipping\)/);
+  assert.ok(shop.includes(holidayDelivery));
+  assert.ok(!shop.includes('Order by Dec 8 for Christmas delivery (US standard shipping).'));
   assert.match(shop, /data-orderby/);
   assert.match(shop, /Date\.UTC\(2026,11,9,5,0,0\)/);
   assert.match(shop, /min-height:44px/);
   assert.doesNotMatch(home.match(/class="sl-sale"[\s\S]{0,400}/)[0], /\u2014|\u2013/);
   assert.doesNotMatch(shop.match(/class="sl-sale"[\s\S]{0,900}/)[0], /\u2014|\u2013/);
+});
+
+test('regenerating the gift guide preserves the holiday estimate and its share photo', (t) => {
+  const fixture = mkdtempSync(join(tmpdir(), 'shorelist-gift-guide-'));
+  t.after(() => rmSync(fixture, { recursive: true, force: true }));
+  for (const file of ['tools/build-store-pages.mjs', 'shop-catalog.json', 'data/market.json']) {
+    const target = join(fixture, file);
+    mkdirSync(dirname(target), { recursive: true });
+    copyFileSync(new URL('../' + file, import.meta.url), target);
+  }
+  execFileSync(process.execPath, [join(fixture, 'tools/build-store-pages.mjs')]);
+  const giftGuide = readFileSync(join(fixture, 'gift-guide.html'), 'utf8');
+  assert.ok(giftGuide.includes(`<p class="order-by">${holidayDelivery}</p>`));
+  const faq = [...giftGuide.matchAll(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/g)]
+    .map((match) => JSON.parse(match[1])).find((data) => data['@type'] === 'FAQPage');
+  const delivery = faq.mainEntity.find((item) => item.name === 'Will a gift arrive in time for the holidays?');
+  assert.ok(delivery.acceptedAnswer.text.startsWith(holidayDelivery));
+  assert.match(giftGuide, /property="og:image" content="https:\/\/shorelist\.net\/img\/hero\/wb-banks-1920\.webp"/);
 });
