@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { BRAND_CRITERIA, coastalBrandIssues } from './coastal-brand-review.mjs';
 import cj from '../netlify/functions/_suppliers/cj.js';
-import { cjCoverage, cjDraft, cjVariants, harborReleaseIssues, releaseIssues, releaseRevision, selectedVariants, stageDrafts } from './supplier-expansion.mjs';
+import { cjCoverage, cjDraft, cjVariants, FOURTHWALL_REVIEW_CATEGORIES, fourthwallQualityIssues, harborReleaseIssues, releaseIssues, releaseRevision, selectedVariants, stageDrafts } from './supplier-expansion.mjs';
 
 const queue = JSON.parse(await readFile(new URL('../docs/supplier-expansion-candidates.json', import.meta.url)));
 const plans = JSON.parse(await readFile(new URL('../docs/supplier-expansion-development.json', import.meta.url)));
@@ -19,8 +19,8 @@ const brandFixture = () => ({
   criteria: Object.fromEntries(BRAND_CRITERIA.map((key) => [key, { score: 18, evidence: 'Synthetic test evidence' }])),
 });
 
-test('the development data covers all 40 candidates and the gate holds research-only entries', async () => {
-  assert.equal(queue.items.filter((x) => x.supplier === 'fourthwall').length, 24);
+test('the development data covers all 42 candidates and the gate holds research-only entries', async () => {
+  assert.equal(queue.items.filter((x) => x.supplier === 'fourthwall').length, 26);
   assert.equal(queue.items.filter((x) => x.supplier === 'cj').length, 16);
   assert.deepEqual(Object.keys(plans), queue.items.map((x) => x.title));
   for (const item of queue.items) {
@@ -28,7 +28,11 @@ test('the development data covers all 40 candidates and the gate holds research-
     if (item.status === 'RESEARCH_ONLY') assert.ok(issues.length);
     else assert.deepEqual(issues, []);
 
-    if (plans[item.title].artwork) {
+    if (plans[item.title].artwork?.endsWith('.png')) {
+      const png = await readFile(new URL('../' + plans[item.title].artwork, import.meta.url));
+      assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
+      assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [600, 600]);
+    } else if (plans[item.title].artwork) {
       const svg = await readFile(new URL('../' + plans[item.title].artwork, import.meta.url), 'utf8');
       assert.match(svg, /^<svg [^>]*width="2400" height="3000"/);
       assert.doesNotMatch(svg, /<text\b|<circle\b/);
@@ -63,6 +67,10 @@ test('review gate rejects missing score evidence, duplicate images, hard failure
     scoreEvidence: Object.fromEntries(criteria.map((c) => [c, 'test'])),
     independentPhotoReview: { blind: true, score: 8, reviewer: 'test', evidence: 'test',
       lookbookSha256: 'a'.repeat(64), studioSha256: 'b'.repeat(64) },
+    fiveCategoryReview: { independent: true, reviewer: 'Synthetic fixture reviewer',
+      categories: Object.fromEntries(FOURTHWALL_REVIEW_CATEGORIES.map((key) => [key, { score: 90, evidence: 'Synthetic fixture only' }])) },
+    complianceReview: Object.fromEntries(['intellectualPropertyAndRights', 'labelingAndCare', 'safetyAndApplicableRegulation',
+      'truthfulAdvertising', 'checkoutAndFulfillment'].map((key) => [key, { pass: true, evidence: 'Synthetic fixture only' }])),
     coastalBrandReview: brandFixture(),
     ownerApproval: { approved: true, evidence: 'test' },
   };
@@ -72,6 +80,15 @@ test('review gate rejects missing score evidence, duplicate images, hard failure
   };
   signFixture();
   assert.deepEqual(releaseIssues(item), []);
+  const weak = structuredClone(item);
+  weak.fiveCategoryReview.categories.garmentAndMaterialQuality.score = 89;
+  weak.fiveCategoryReview.categories.brandAndLocalIdentity.score = 100;
+  assert.match(releaseIssues(weak).join(), /garmentAndMaterialQuality requires 90/);
+  assert.match(releaseIssues(weak).join(), /different submission revision/);
+  assert.match(fourthwallQualityIssues(undefined, undefined).join(), /independent five-category/);
+  const noRights = structuredClone(item);
+  noRights.complianceReview.intellectualPropertyAndRights.pass = false;
+  assert.match(releaseIssues(noRights).join(), /compliance evidence: intellectualPropertyAndRights/);
   const listing = { store: 'fourthwall', name: item.title, url: item.supplierUrl, sku: item.supplierSku, price: 40,
     img: item.lookbook.url, lookbook: item.lookbook.url, studio: item.studio.url };
   assert.deepEqual(harborReleaseIssues(listing, { items: [item] }), []);

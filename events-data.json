@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-27",
+ "updated": "2026-11-28",
  "events": [
   {
    "id": "rooted-in-memory-the-gullah-geechee-visi-2026-06-19",
@@ -43,20 +43,6 @@
    "recurring": "Saturdays"
   },
   {
-   "id": "downtown-wilmington-holiday-tree-lightin-2026-11-27",
-   "title": "Downtown Wilmington Holiday Tree Lighting",
-   "start": "2026-11-27",
-   "end": "2026-11-27",
-   "venue": "Water Street and Market Street",
-   "area": "Downtown",
-   "cat": "Holiday",
-   "url": "https://www.wilmingtonnc.gov/Events-directory/Holiday-Tree-Lighting",
-   "source": "curated",
-   "time": "5:30 PM",
-   "tickets": "Free",
-   "verified": "https://www.wilmingtonnc.gov/Events-directory/Holiday-Tree-Lighting"
-  },
-  {
    "id": "enchanted-airlie-2026-11-27",
    "title": "Enchanted Airlie",
    "start": "2026-11-27",
@@ -70,20 +56,6 @@
    "tickets": "Advance tickets required, $35 per carload; page currently marked SOLD OUT",
    "verified": "https://airliegardens.org/events/enchanted-airlie/",
    "sched": "Nightly Nov 27 to 28 and Dec 1 to 21 (not Nov 29 or 30); timed entry 5:30, 6:30, 7:30, 8:30 pm"
-  },
-  {
-   "id": "wrightsville-beach-christmas-kick-off-an-2026-11-27",
-   "title": "Wrightsville Beach Christmas Kick-Off and Tree Lighting",
-   "start": "2026-11-27",
-   "end": "2026-11-27",
-   "venue": "Wrightsville Beach Park",
-   "area": "Wrightsville Beach",
-   "cat": "Holiday",
-   "url": "https://www.townofwrightsvillebeach.com/484/Christmas-Season-Kickoff",
-   "source": "curated",
-   "time": "5:30 PM",
-   "tickets": "Free (no admission mentioned)",
-   "verified": "https://www.townofwrightsvillebeach.com/484/Christmas-Season-Kickoff"
   },
   {
    "id": "festival-in-the-park-nc-holiday-flotilla-2026-11-28",

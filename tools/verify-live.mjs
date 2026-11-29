@@ -1,6 +1,6 @@
 // Nightly live verifier. Reports only: it changes nothing. Run: node tools/verify-live.mjs [--site https://shorelist.net]
 // Checks (all against the live network):
-//  1. shop and Shore Picks image URLs load, and missing photo coverage is listed separately
+//  1. the published homepage uses the release's hero; homepage, shop and Shore Picks images load
 //  2. Shopify publication, catalog minimums, and prices and stock for the variants served by the picker
 //  3. every URL in sitemap.xml returns 200
 // Exit 1 when anything fails. Output is a markdown report (also written to $GITHUB_STEP_SUMMARY when set).
@@ -51,6 +51,36 @@ function addImage(src, source) {
   }
   if (!imgs.has(url.href)) imgs.set(url.href, []);
   imgs.get(url.href).push(source);
+}
+
+function homepageHero(html) {
+  const image = html.match(/<img\b[^>]*\sclass="[^"]*\bhero-photo\b[^"]*"[^>]*>/i);
+  const fallback = image?.[0].match(/\ssrc="([^"]+)"/i)?.[1];
+  if (!fallback) return [];
+  const before = html.slice(0, image.index);
+  const pictureStart = before.lastIndexOf('<picture');
+  const sources = pictureStart > before.lastIndexOf('</picture>')
+    ? [...before.slice(pictureStart).matchAll(/<source\b[^>]*\ssrcset="([^"]+)"/gi)]
+    : [];
+  return [fallback, ...sources.flatMap(([, srcset]) =>
+    srcset.split(',').map((candidate) => candidate.trim().split(/\s+/, 1)[0]))];
+}
+
+const expectedHero = homepageHero(fs.readFileSync('index.html', 'utf8'));
+if (!expectedHero.length) {
+  note('deployment', 'Could not find the homepage hero in the release source');
+} else {
+  for (const src of expectedHero) addImage(src, 'Homepage hero');
+  try {
+    const response = await fetch(SITE + '/', { signal: AbortSignal.timeout(20000) });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const actualHero = homepageHero(await response.text());
+    if (JSON.stringify(actualHero) !== JSON.stringify(expectedHero)) {
+      note('deployment', `Homepage hero differs from the release source. Expected ${expectedHero.join(', ')}; received ${actualHero.join(', ') || 'no hero'}.`);
+    }
+  } catch (error) {
+    note('deployment', `Could not verify the published homepage hero: ${error.message}`);
+  }
 }
 
 const imageKey = (src) => (src || '').split('?')[0].replace(/_\d+x(?=\.[a-z]+$)/i, '').replace(/_\d{3,4}$/, '');
