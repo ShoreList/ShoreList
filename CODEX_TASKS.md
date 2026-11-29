@@ -183,3 +183,24 @@ T-01 -> T-03 -> owner test order. T-05 -> T-08. T-02 independent of everything e
 
 ### T-featured-product-deep-links Repair the two Gifts Under $35 Quick View links
 - Owner: Dot/fix/featured-product-deep-links. Claim netlify.toml for exactly two scoped compatibility redirects that preserve canonical product pages and checkout variants.
+
+### T-gift-guide-regeneration Preserve current gift-guide delivery copy
+- Owner: Codex/fix/preserve-generated-holiday-delivery. Claim the store-page generator and promo tests to preserve the released gift guide and its share image during regeneration.
+
+### T-production-homepage Verify the published homepage photo
+- Owner: Codex/ops/reconcile-shorelist-nov-29.
+- Files: `tools/verify-live.mjs`, `tools/test-verify-live.mjs`. Compare the live hero with the current release source and verify image responses. A successful HTML response alone did not detect the delayed owner-photo deploy.
+
+## November 29 release handoff
+
+Production checkpoint: Netlify published `b843e00` for shorelist.net. The deployed homepage serves the owner's photo at phone and desktop widths. The same deploy includes Harbor Goods checkout and FAQ copy and the Tidebot update. [Production deploy](https://app.netlify.com/projects/stellular-yeot-4f4d8a/deploys/6b0bb29278673b73a81b7703) · [Release checks](https://github.com/ShoreList/ShoreList/actions/runs/46191964445)
+
+| Priority | Work | Evidence and next action |
+| --- | --- | --- |
+| 1 | Holiday gifts under $25 | [#425](https://github.com/ShoreList/ShoreList/pull/425) now carries only its four-card section against current main. Existing shipping wording, social metadata and links outside the section stay intact. Check the hosted product routes and mobile layout, finish the required review and coordinate the shared service worker version before release. |
+| 2 | Mobile shop navigation | [#429](https://github.com/ShoreList/ShoreList/pull/429) remains a draft. Reconcile the layout with the checkout and FAQ now in production and verify mobile browsing. Finish this before mixing in additional shelf navigation. |
+| 3 | Existing-product shelves | [Home Decor #426](https://github.com/ShoreList/ShoreList/pull/426) and [Beach Day Essentials #428](https://github.com/ShoreList/ShoreList/pull/428) remain separate previews. Validate route handling, accessibility and visits to the exact products before the navigation release. Beach Day Essentials adds no supplier inventory. |
+| 4 | Store and place photos | Two Sanderling thumbnails lack verified originals. Obtain a verified exact-variant pair before replacing product imagery. The separate [beach-background draft #400](https://github.com/ShoreList/ShoreList/pull/400) needs a rebase and exact approved source photos for the remaining places. The published homepage remains the baseline. |
+| 5 | Supplier and artwork staging | [Knitwear #413](https://github.com/ShoreList/ShoreList/pull/413), [coastal artwork #415](https://github.com/ShoreList/ShoreList/pull/415), and [embroidered polos #433](https://github.com/ShoreList/ShoreList/pull/433) hold research and production evidence. Listings depend on the required supplier, product and photo evidence. [CJ verification #336](https://github.com/ShoreList/ShoreList/pull/336) remains Dot's workstream. |
+
+Closed as superseded with branches and history preserved: signup privacy [#330](https://github.com/ShoreList/ShoreList/pull/330) and bag variant corrections [#416](https://github.com/ShoreList/ShoreList/pull/416) shipped in [#419](https://github.com/ShoreList/ShoreList/pull/419). The older hero preload [#430](https://github.com/ShoreList/ShoreList/pull/430) was replaced by the responsive owner-photo implementation in [#432](https://github.com/ShoreList/ShoreList/pull/432).

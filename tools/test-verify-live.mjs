@@ -13,9 +13,12 @@ const pickerVariants = [
   { id: 2, price: 83, available: true },
 ];
 
-function runVerifier(t, imageStatus, picker = pickerVariants, pickerStatus = 200) {
+const hero = (small) => `<picture><source type="image/avif" srcset="/${small}.avif 576w, /hero-large.avif 1152w"><img class="hero-photo" src="/hero.jpg"></picture>`;
+
+function runVerifier(t, imageStatus, picker = pickerVariants, pickerStatus = 200, liveHero = hero('hero-small')) {
   const fixture = mkdtempSync(join(tmpdir(), 'shorelist-live-test-'));
   t.after(() => rmSync(fixture, { recursive: true, force: true }));
+  writeFileSync(join(fixture, 'index.html'), hero('hero-small'));
   writeFileSync(join(fixture, 'shop-catalog.json'), JSON.stringify({
     items: [{
       id: 'tee', url: 'https://shorelist.myshopify.com/products/tee', price: 68,
@@ -34,6 +37,7 @@ function runVerifier(t, imageStatus, picker = pickerVariants, pickerStatus = 200
     const requested = new Set();
     globalThis.fetch = async (value, options = {}) => {
       const url = new URL(value);
+      if (url.pathname === '/') return new Response(${JSON.stringify(liveHero)});
       if (url.hostname === 'shorelist.myshopify.com') {
         return Response.json({ products: url.searchParams.get('page') === '1' ? [{
           handle: 'tee', variants: [
@@ -70,11 +74,18 @@ test('the live verifier catches a gallery image whose GET fails despite a succes
 test('working assets pass while the report still lists incomplete coverage', (t) => {
   const result = runVerifier(t, 200);
   assert.equal(result.status, 0, result.stderr);
-  assert.match(result.stdout, /Images checked: 4\./);
+  assert.match(result.stdout, /Images checked: 7\./);
   assert.match(result.stdout, /1 text-only Shore Picks cards: pending\./);
   assert.match(result.stdout, /2 of 2 product cards lack a distinct lookbook lead and separate studio reference/);
   assert.match(result.stdout, /Harbor Goods\/bag/);
   assert.match(result.stdout, /Picker variants checked: 2\./);
+});
+
+test('a homepage serving an older responsive hero fails despite a successful response', (t) => {
+  const result = runVerifier(t, 200, pickerVariants, 200, hero('previous-photo'));
+  assert.equal(result.status, 1, result.stderr);
+  assert.match(result.stdout, /\[deployment\] Homepage hero differs from the release source/);
+  assert.match(result.stdout, /received \/hero\.jpg, \/previous-photo\.avif/);
 });
 
 test('picker drift is reported when the catalog minimum still matches', (t) => {
