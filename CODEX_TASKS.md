@@ -186,3 +186,6 @@ T-01 -> T-03 -> owner test order. T-05 -> T-08. T-02 independent of everything e
 
 ### T-gift-guide-regeneration Preserve current gift-guide delivery copy
 - Owner: Codex/fix/preserve-generated-holiday-delivery. Claim the store-page generator and promo tests to preserve the released gift guide and its share image during regeneration.
+
+### T-fourthwall-public-discovery Compare public Fourthwall products with Harbor Goods
+- Owner: Codex/ops/discover-fourthwall-public-products. Claim the public merchant checker, its tests and the manual live verification workflow for a read-only catalog comparison.
