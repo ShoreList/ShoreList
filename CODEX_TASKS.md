@@ -183,3 +183,6 @@ T-01 -> T-03 -> owner test order. T-05 -> T-08. T-02 independent of everything e
 
 ### T-featured-product-deep-links Repair the two Gifts Under $35 Quick View links
 - Owner: Dot/fix/featured-product-deep-links. Claim netlify.toml for exactly two scoped compatibility redirects that preserve canonical product pages and checkout variants.
+
+### T-gift-guide-regeneration Preserve current gift-guide delivery copy
+- Owner: Codex/fix/preserve-generated-holiday-delivery. Claim the store-page generator and promo tests to preserve the released gift guide and its share image during regeneration.
