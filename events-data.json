@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28",
+ "updated": "2026-11-29",
  "events": [
   {
    "id": "rooted-in-memory-the-gullah-geechee-visi-2026-06-19",
@@ -16,33 +16,6 @@
    "sched": "Open during museum hours through Jan 24, 2027"
   },
   {
-   "id": "kure-beach-holiday-market-2026-11-21",
-   "title": "Kure Beach Holiday Market",
-   "start": "2026-11-21",
-   "end": "2026-11-28",
-   "venue": "Ocean Front Park and Pavilion",
-   "area": "Kure Beach",
-   "cat": "Markets",
-   "url": "https://www.townofkurebeach.org/recreation/ocean-front-park-and-pavilion/activities-events",
-   "source": "curated",
-   "time": "9:00 AM",
-   "tickets": "Free to browse",
-   "verified": "https://www.townofkurebeach.org/recreation/ocean-front-park-and-pavilion/activities-events",
-   "sched": "Saturdays Nov 21 and Nov 28, 9 am to 3 pm"
-  },
-  {
-   "id": "farmers-market-weekly",
-   "title": "Riverfront Farmers Market",
-   "start": "2026-11-21",
-   "end": "2026-11-28",
-   "venue": "Dock Street, Downtown",
-   "area": "Downtown",
-   "cat": "Markets",
-   "url": "https://www.wilmingtondowntown.com/events/",
-   "source": "curated",
-   "recurring": "Saturdays"
-  },
-  {
    "id": "enchanted-airlie-2026-11-27",
    "title": "Enchanted Airlie",
    "start": "2026-11-27",
@@ -56,44 +29,6 @@
    "tickets": "Advance tickets required, $35 per carload; page currently marked SOLD OUT",
    "verified": "https://airliegardens.org/events/enchanted-airlie/",
    "sched": "Nightly Nov 27 to 28 and Dec 1 to 21 (not Nov 29 or 30); timed entry 5:30, 6:30, 7:30, 8:30 pm"
-  },
-  {
-   "id": "festival-in-the-park-nc-holiday-flotilla-2026-11-28",
-   "title": "Festival in the Park (NC Holiday Flotilla)",
-   "start": "2026-11-28",
-   "end": "2026-11-28",
-   "venue": "Wrightsville Beach Park",
-   "area": "Wrightsville Beach",
-   "cat": "Festival",
-   "url": "https://www.ncholidayflotilla.org/",
-   "source": "curated",
-   "time": "10:00 AM",
-   "verified": "https://www.wilmingtonandbeaches.com/things-to-do/seasonal-highlights/holiday/"
-  },
-  {
-   "id": "north-carolina-holiday-flotilla-and-fire-2026-11-28",
-   "title": "North Carolina Holiday Flotilla and Fireworks",
-   "start": "2026-11-28",
-   "end": "2026-11-28",
-   "venue": "Banks Channel",
-   "area": "Wrightsville Beach",
-   "cat": "Holiday",
-   "url": "https://www.ncholidayflotilla.org/",
-   "source": "curated",
-   "time": "6:00 PM",
-   "tickets": "Free to watch from public areas (cost not stated on sources)",
-   "verified": "https://townofwrightsvillebeach.com/465/Annual-Events"
-  },
-  {
-   "id": "holiday-market-2026-11-28",
-   "title": "Really Cool Stuff Holiday Market",
-   "start": "2026-11-28",
-   "end": "2026-11-28",
-   "venue": "Downtown Wilmington",
-   "area": "Downtown",
-   "cat": "Markets",
-   "url": "https://www.wilmingtondowntown.com/events/",
-   "source": "curated"
   },
   {
    "id": "wilmington-holiday-parade-2026-11-29",
