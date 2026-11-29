@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { checkProductPage, merchantCards, nightlyTargets } from './check-shop-links.mjs';
+import { checkProductPage, discoverFourthwall, merchantCards, nightlyTargets } from './check-shop-links.mjs';
 
 const host = 'shorelist.myshopify.com', url = 'https://' + host + '/products/example';
 const productHtml = (canonical = url, type = 'product') =>
@@ -78,4 +78,31 @@ test('daily rotation covers all unique Shopify URLs and always includes Fourthwa
     for (const selected of urls) visited.add(selected);
   }
   assert.equal(visited.size, 106);
+});
+
+test('Fourthwall discovery checks public product routes, distinguishes catalog entries and ignores foreign links', async () => {
+  const store = 'https://shorelist-shop.fourthwall.com';
+  const tumbler = store + '/products/test-40-oz-tumbler';
+  const shirt = store + '/products/test-tee';
+  const seen = [];
+  const fixtures = new Map([
+    [store + '/', '<a href="/products/test-tee?utm_source=store">Tee</a><a href="/collections/drinkware">Drinkware</a><a href="https://elsewhere.example/products/no">Other</a>'],
+    [store + '/sitemap.xml', `<urlset><url><loc>${shirt}</loc></url></urlset>`],
+    [store + '/collections/drinkware', '<a href="/products/test-40-oz-tumbler">Tumbler</a>'],
+    [tumbler, productHtml(tumbler)],
+    [shirt, productHtml(shirt)],
+  ]);
+  const report = await discoverFourthwall({ items: [], harborGoods: [{ store: 'fourthwall', url: shirt }] }, async (value, options) => {
+    const key = String(value);
+    assert.ok(fixtures.has(key), key);
+    assert.equal(options.redirect, 'error');
+    seen.push(key);
+    return reply({ finalUrl: key, html: fixtures.get(key) })();
+  }, async () => {});
+  assert.equal(report.productsFound, 2);
+  assert.deepEqual(report.products, [
+    { url: tumbler, listedOnShoreList: false, issue: null, title: null },
+    { url: shirt, listedOnShoreList: true, issue: null, title: null },
+  ]);
+  assert.equal(seen.length, fixtures.size);
 });

@@ -18,3 +18,5 @@ jobs:
       - run: node tools/verify-live.mjs
       - run: node tools/check-shop-links.mjs --nightly
         if: ${{ !cancelled() }}
+      - run: node tools/check-shop-links.mjs --discover-fourthwall
+        if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' }}
