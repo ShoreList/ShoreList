@@ -7,6 +7,7 @@ const attr = (tag, name) => tag.match(new RegExp('\\s' + name + '\\s*=\\s*["\'](
 const productRoute = (url) => url.origin + url.pathname.replace(/\/+$/, '');
 const rateLimited = 'Merchant rate-limited verification (429)';
 const nightlyShopifyCount = 12;
+const fourthwallStore = 'https://shorelist-shop.fourthwall.com';
 
 export function merchantCards(catalog) {
   return [...catalog.items, ...(catalog.harborGoods ?? [])]
@@ -27,12 +28,12 @@ function retryDelay(header) {
   return Number.isNaN(date) ? 2000 : Math.max(0, date - Date.now());
 }
 
-export async function checkProductPage(value, allowedHosts, fetchPage = fetch, wait = delay) {
+async function inspectProductPage(value, allowedHosts, fetchPage, wait) {
   let expected;
   try { expected = new URL(value); }
-  catch { return 'Invalid product URL'; }
+  catch { return { issue: 'Invalid product URL' }; }
   if (expected.protocol !== 'https:' || !allowedHosts.includes(expected.host) || expected.username || expected.password ||
-      !/^\/products\/[^/]+\/?$/.test(expected.pathname)) return 'Unapproved merchant product URL';
+      !/^\/products\/[^/]+\/?$/.test(expected.pathname)) return { issue: 'Unapproved merchant product URL' };
   try {
     const request = () => fetchPage(expected, {
       redirect: 'follow',
@@ -49,35 +50,125 @@ export async function checkProductPage(value, allowedHosts, fetchPage = fetch, w
       }
       if (response.status === 429) {
         await response.body?.cancel();
-        return rateLimited;
+        return { issue: rateLimited };
       }
     }
     const resolved = new URL(response.url);
     if (response.status !== 200 || resolved.username || resolved.password || productRoute(resolved) !== productRoute(expected) ||
       !/^text\/html(?:\s*;|$)/i.test(response.headers.get('content-type') || '')) {
       await response.body?.cancel();
-      if (response.status !== 200) return 'Merchant returned ' + response.status;
-      return 'Merchant did not return the requested product page';
+      if (response.status !== 200) return { issue: 'Merchant returned ' + response.status };
+      return { issue: 'Merchant did not return the requested product page' };
     }
 
     const html = await response.text();
     const head = html.match(/<head(?:\s[^>]*)?>([\s\S]*?)<\/head>/i)?.[1] ?? '';
     const canonical = (head.match(/<link\b[^>]+>/gi) ?? []).find((tag) => attr(tag, 'rel') === 'canonical');
-    const product = (head.match(/<meta\b[^>]+>/gi) ?? []).find((tag) => attr(tag, 'property') === 'og:type');
+    const metadata = head.match(/<meta\b[^>]+>/gi) ?? [];
+    const product = metadata.find((tag) => attr(tag, 'property') === 'og:type');
     const href = canonical && attr(canonical, 'href');
     const canonicalUrl = href && new URL(href, resolved);
     if (!canonicalUrl || canonicalUrl.username || canonicalUrl.password ||
         productRoute(canonicalUrl) !== productRoute(expected) || !product || attr(product, 'content') !== 'product') {
-      return 'Missing or mismatched product metadata';
+      return { issue: 'Missing or mismatched product metadata' };
     }
-    return null;
+    const title = metadata.find((tag) => attr(tag, 'property') === 'og:title');
+    return { issue: null, title: title ? attr(title, 'content') : null };
   } catch {
-    return 'Merchant response could not be verified';
+    return { issue: 'Merchant response could not be verified' };
   }
+}
+
+export async function checkProductPage(value, allowedHosts, fetchPage = fetch, wait = delay) {
+  return (await inspectProductPage(value, allowedHosts, fetchPage, wait)).issue;
+}
+
+// Read only the public pages linked by the signed-out store. Keep the crawl bounded.
+export async function discoverFourthwall(catalog, fetchPage = fetch, wait = delay) {
+  const sourceLimit = 6;
+  const productLimit = 40;
+  const sources = new Set([fourthwallStore + '/', fourthwallStore + '/sitemap.xml']);
+  const checkedSources = [];
+  const productUrls = new Set();
+  const known = new Set(merchantCards(catalog).filter((item) => item.store === 'fourthwall')
+    .map((item) => URL.parse(item.url)).filter(Boolean).map(productRoute));
+  const read = (url, options = {}) => fetchPage(url, {
+    headers: { 'User-Agent': 'Mozilla/5.0' },
+    signal: AbortSignal.timeout(15000),
+    ...options,
+    redirect: 'error',
+  });
+  for (const source of sources) {
+    if (checkedSources.length >= sourceLimit) break;
+    let status = null;
+    try {
+      const response = await read(source);
+      status = response.status;
+      if (response.ok) {
+        const body = await response.text();
+        const hrefs = [
+          ...[...body.matchAll(/<a\b[^>]*>/gi)].map(([tag]) => attr(tag, 'href')),
+          ...[...body.matchAll(/<loc\s*>([^<]+)<\/loc>/gi)].map((match) => match[1]),
+        ];
+        for (const href of hrefs) {
+          if (!href) continue;
+          const url = URL.parse(href.trim().replaceAll('&amp;', '&'), source);
+          if (url?.origin !== fourthwallStore || url.username || url.password) continue;
+          if (/^\/products\/[\w-]+\/?$/.test(url.pathname)) productUrls.add(productRoute(url));
+          if (/^\/(?:collections\/[\w-]+\/?|sitemap[\w-]*\.xml)$/.test(url.pathname)) {
+            sources.add(url.origin + url.pathname);
+          }
+        }
+      } else {
+        await response.body?.cancel();
+      }
+    } catch {
+      status = null;
+    }
+    checkedSources.push({ url: source, status });
+    if (status === 429) break;
+    await wait(400);
+  }
+  const products = [];
+  const prioritized = [...productUrls].sort((a, b) => Number(/tumblers?|40-?oz/i.test(b)) - Number(/tumblers?|40-?oz/i.test(a)));
+  if (!checkedSources.some((source) => source.status === 429)) {
+    for (const url of prioritized.slice(0, productLimit)) {
+      const result = await inspectProductPage(url, [new URL(fourthwallStore).host], read, wait);
+      products.push({ url, listedOnShoreList: known.has(url), ...result });
+      if (result.issue === rateLimited) break;
+      await wait(400);
+    }
+  }
+  return { sources: checkedSources, sourceLimitReached: sources.size > checkedSources.length,
+    productsFound: productUrls.size, products };
+}
+
+async function reportFourthwallDiscovery(catalog) {
+  const result = await discoverFourthwall(catalog);
+  const verified = result.products.filter((product) => !product.issue);
+  const unlisted = verified.filter((product) => !product.listedOnShoreList);
+  const tumbler = (product) => /tumblers?|40[ -]?(?:oz|ounce)/i.test((product.title || '') + ' ' + product.url);
+  const hits = verified.filter(tumbler);
+  const report = ['## Public Fourthwall discovery', '',
+    `Found ${result.productsFound} product links, verified ${verified.length}, and found ${unlisted.length} not linked by ShoreList.`,
+    `Tumbler or 40 oz matches: ${hits.length}.`,
+    result.sourceLimitReached || result.products.length < result.productsFound || result.sources.some((source) => source.status !== 200)
+      ? 'Discovery coverage was limited. Review the source statuses and verification counts.'
+      : 'All discovered sources and product links were requested.',
+    'Discovered products still need merchant and release evidence before listing.',
+    '', ...result.sources.map(({ url, status }) => `- Source ${url}: ${status ?? 'unavailable'}`),
+    ...verified.map(({ url, listedOnShoreList }) => `- ${listedOnShoreList ? 'Already linked' : 'Unlinked'}: ${url}`),
+    ...result.products.filter(({ issue }) => issue).map(({ url, issue }) => `- Unverified: ${url} (${issue})`),
+    ...hits.map(({ url }) => `- Tumbler match: ${url}`),
+  ].join('\n');
+  console.log(report);
+  if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, '\n' + report + '\n');
+  if (!verified.length) process.exitCode = 1;
 }
 
 async function main() {
   const catalog = JSON.parse(fs.readFileSync(new URL('../shop-catalog.json', import.meta.url), 'utf8'));
+  if (process.argv.includes('--discover-fourthwall')) return reportFourthwallDiscovery(catalog);
   // Report each catalog card even if several cards share one merchant page.
   const allItems = merchantCards(catalog);
   const nightly = process.argv.includes('--nightly');

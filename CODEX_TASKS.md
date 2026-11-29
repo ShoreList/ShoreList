@@ -187,6 +187,9 @@ T-01 -> T-03 -> owner test order. T-05 -> T-08. T-02 independent of everything e
 ### T-gift-guide-regeneration Preserve current gift-guide delivery copy
 - Owner: Codex/fix/preserve-generated-holiday-delivery. Claim the store-page generator and promo tests to preserve the released gift guide and its share image during regeneration.
 
+### T-fourthwall-public-discovery Compare public Fourthwall products with Harbor Goods
+- Owner: Codex/ops/discover-fourthwall-public-products. The manual audit verified 17 product pages. Seven were already linked and ten were retired from ShoreList. It found no 40 oz tumbler. [Live audit](https://github.com/ShoreList/ShoreList/actions/runs/46228065132)
+
 ### T-production-homepage Verify the published homepage photo
 - Owner: Codex/ops/reconcile-shorelist-nov-29.
 - Files: `tools/verify-live.mjs`, `tools/test-verify-live.mjs`. Compare the live hero with the current release source and verify image responses. A successful HTML response alone did not detect the delayed owner-photo deploy.
