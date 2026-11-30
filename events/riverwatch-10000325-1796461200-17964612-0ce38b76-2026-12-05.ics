@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ShoreList//Events//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:riverwatch-10000325-1796461200-17964612-0ce38b76-2026-12-05@shorelist.net
+DTSTAMP:20261130T000000Z
+DTSTART:20261205T140000Z
+SUMMARY:December 2026 First Saturday Seminar
+LOCATION:Cape Fear River Watch Headquarters\, Wilmington\, NC
+DESCRIPTION:Confirm details with the organizer: https://capefearriverwatch.org/event/december-2026-first-saturday-seminar/
+URL:https://capefearriverwatch.org/event/december-2026-first-saturday-seminar/
+END:VEVENT
+END:VCALENDAR

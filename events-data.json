@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29",
+ "updated": "2026-11-30",
  "events": [
   {
    "id": "rooted-in-memory-the-gullah-geechee-visi-2026-06-19",
@@ -29,20 +29,6 @@
    "tickets": "Advance tickets required, $35 per carload; page currently marked SOLD OUT",
    "verified": "https://airliegardens.org/events/enchanted-airlie/",
    "sched": "Nightly Nov 27 to 28 and Dec 1 to 21 (not Nov 29 or 30); timed entry 5:30, 6:30, 7:30, 8:30 pm"
-  },
-  {
-   "id": "wilmington-holiday-parade-2026-11-29",
-   "title": "Wilmington Holiday Parade",
-   "start": "2026-11-29",
-   "end": "2026-11-29",
-   "venue": "Front Street",
-   "area": "Downtown",
-   "cat": "Holiday",
-   "url": "https://www.wilmingtonnc.gov/Events-directory/Holiday-Parade-2026",
-   "source": "curated",
-   "time": "6:00 PM",
-   "tickets": "Free",
-   "verified": "https://www.wilmingtonnc.gov/Events-directory/Holiday-Parade-2026"
   },
   {
    "id": "cameron-10002075-1796216400-17962182-514a2a56-2026-12-02",
@@ -201,6 +187,20 @@
    "source": "curated",
    "tickets": "Tickets required",
    "verified": "https://www.wilsoncentertickets.com/"
+  },
+  {
+   "id": "riverwatch-10000325-1796461200-17964612-0ce38b76-2026-12-05",
+   "title": "December 2026 First Saturday Seminar",
+   "start": "2026-12-05",
+   "end": "2026-12-05",
+   "venue": "Cape Fear River Watch Headquarters",
+   "area": "Greater Wilmington",
+   "cat": "Outdoors",
+   "url": "https://capefearriverwatch.org/event/december-2026-first-saturday-seminar/",
+   "source": "riverwatch",
+   "sourceUrl": "https://capefearriverwatch.org/event/december-2026-first-saturday-seminar/",
+   "via": "Cape Fear River Watch events calendar",
+   "time": "9:00 AM"
   },
   {
    "id": "uso-85-2026-12-05",
