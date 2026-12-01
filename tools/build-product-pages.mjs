@@ -92,6 +92,9 @@ function page(i) {
   const same = (a, b) => String(a || '').split('?')[0].replace(/_\d+x(\.\w+)$/, '$1') === String(b || '').split('?')[0].replace(/_\d+x(\.\w+)$/, '$1');
   const pics = [];
   const addPic = (src, alt, styled) => { if (src && /^https:\/\//.test(src) && !deadImages.some((id) => src.includes('/files/' + id)) && !pics.some((x) => same(x.src, src))) pics.push({ src, alt, styled }); };
+  // Lookbook first (PH1), matching the shop card rule: a distinct img wins, otherwise the lookbook leads.
+  const imgIsStudio = !i.img || same(i.img, i.studio || i.img);
+  if (i.lookbook && imgIsStudio) addPic(i.lookbook, 'Lookbook image of the ' + plain(i.name), true);
   addPic(i.img, i.alt || i.name, false);
   addPic(i.lookbook, 'Lookbook image of the ' + plain(i.name), true);
   addPic(i.studio, i.alt || i.name, false);
