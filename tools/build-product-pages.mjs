@@ -14,8 +14,10 @@ const handleOf = (url) => {
   const m = /\/products\/([a-z0-9-]+)/i.exec(String(url || ''));
   return m ? m[1].toLowerCase() : '';
 };
-// The Shopify CDN refuses resized copies of these files (check-html-images found 404s on Dec 1), so they are used at full size.
-const noResize = ['15469697947599356445_', '2891031569361816986_', '3254185245357695500_', '3739335649469273880_', '5473494207993277604_'];
+// The Shopify CDN refuses resized copies of this file (check-html-images found 404s on Dec 1), so it is used at full size.
+const noResize = ['15469697947599356445_'];
+// Variant photos that no longer exist on the Shopify CDN (404 at full size on Dec 1): left out of the gallery.
+const deadImages = ['2891031569361816986_', '3254185245357695500_', '3739335649469273880_', '5473494207993277604_'];
 const sized = (u, w) => {
   const src = String(u || '');
   if (!/^https:\/\/cdn\.shopify\.com\//.test(src) || noResize.some((id) => src.includes('/files/' + id))) return src;
@@ -75,7 +77,7 @@ function page(i) {
   const wear = /\b(crewneck|tee|t-shirt|hoodie|sweatshirt|cap|hat|beanie)\b/i.test(i.name || '');
   const same = (a, b) => String(a || '').split('?')[0].replace(/_\d+x(\.\w+)$/, '$1') === String(b || '').split('?')[0].replace(/_\d+x(\.\w+)$/, '$1');
   const pics = [];
-  const addPic = (src, alt, styled) => { if (src && /^https:\/\//.test(src) && !pics.some((x) => same(x.src, src))) pics.push({ src, alt, styled }); };
+  const addPic = (src, alt, styled) => { if (src && /^https:\/\//.test(src) && !deadImages.some((id) => src.includes('/files/' + id)) && !pics.some((x) => same(x.src, src))) pics.push({ src, alt, styled }); };
   addPic(i.img, i.alt || i.name, false);
   addPic(i.lookbook, 'Lookbook image of the ' + plain(i.name), true);
   addPic(i.studio, i.alt || i.name, false);
