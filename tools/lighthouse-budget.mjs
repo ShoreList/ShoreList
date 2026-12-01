@@ -27,12 +27,24 @@ const server = http.createServer((q, r) => {
 }).listen(0);
 await new Promise((ok) => server.once('listening', ok));
 const port = server.address().port, fails = [];
+// A single Lighthouse run on a shared CI runner swings 15+ performance points (observed 79 to 98 on the same homepage commit).
+// Google recommends the median of several runs, so a page under its performance floor is re-run up to RERUNS more times
+// and judged on the median. Pages that pass on the first run cost nothing extra.
+const RERUNS = 2;
+const median = (a) => { const s = [...a].sort((x, y) => x - y); return s[Math.floor(s.length / 2)]; };
 for (const [p, floors] of PAGES) {
   const out = `/tmp/lh-budget-${p.replace(/\W+/g, '_')}.json`;
   const [bin, ...pre] = process.env.LIGHTHOUSE_BIN ? [process.env.LIGHTHOUSE_BIN] : ['npx', '--yes', 'lighthouse@12'];
-  await run(bin, [...pre, `http://localhost:${port}${p}`, '--only-categories=performance,accessibility,best-practices,seo', '--form-factor=mobile', '--output=json', `--output-path=${out}`, '--chrome-flags=--headless=new --no-sandbox --disable-gpu', '--quiet'], { timeout: 150000 });
-  const j = JSON.parse(fs.readFileSync(out, 'utf8'));
+  const once = async () => { await run(bin, [...pre, `http://localhost:${port}${p}`, '--only-categories=performance,accessibility,best-practices,seo', '--form-factor=mobile', '--output=json', `--output-path=${out}`, '--chrome-flags=--headless=new --no-sandbox --disable-gpu', '--quiet'], { timeout: 150000 });
+  return JSON.parse(fs.readFileSync(out, 'utf8')); };
+  let j = await once();
   const got = Object.fromEntries(Object.entries(j.categories).map(([k, v]) => [k, Math.round(v.score * 100)]));
+  if (got.performance < floors.performance) {
+    const perfRuns = [got.performance];
+    for (let i = 0; i < RERUNS; i++) { const r = await once(); perfRuns.push(Math.round(r.categories.performance.score * 100)); if (Math.round(r.categories.performance.score * 100) >= got.performance) j = r; }
+    console.log(p.padEnd(36), 'performance runs', JSON.stringify(perfRuns), 'median', median(perfRuns));
+    got.performance = median(perfRuns);
+  }
   console.log(p.padEnd(36), JSON.stringify(got), 'LCP', j.audits['largest-contentful-paint'].displayValue, 'TBT', j.audits['total-blocking-time'].displayValue, 'CLS', j.audits['cumulative-layout-shift'].displayValue);
   if (got.performance < floors.performance) {
     const lcpDetails = j.audits['largest-contentful-paint-element']?.details?.items ?? [];
