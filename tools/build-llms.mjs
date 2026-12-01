@@ -28,6 +28,11 @@ try {
   for (const [q, a] of vf) L.push(`Q: ${q}`, `A: ${a}`);
 } catch (e) {}
 try {
+  const bf = JSON.parse(fs.readFileSync('tools/beaches-faq.json', 'utf8'));
+  L.push('', '## Beaches near Wilmington, NC: Wrightsville, Carolina and Kure compared (https://shorelist.net/beaches)', 'Wilmington has three island beaches nearby: Wrightsville Beach about 20 minutes east of downtown, and Carolina Beach (about 30 minutes south) and Kure Beach on Pleasure Island. Facts come from the ShoreList beach guides, each of which links its official sources.');
+  for (const [q, a] of bf) L.push(`Q: ${q}`, `A: ${a}`);
+} catch (e) {}
+try {
   const pi = JSON.parse(fs.readFileSync('tools/pleasure-island-faq.json', 'utf8'));
   L.push('', '## Pleasure Island, NC: Carolina Beach, Kure Beach and Fort Fisher (https://shorelist.net/pleasure-island)', 'Pleasure Island is the island south of Wilmington that holds Carolina Beach and Kure Beach, with Fort Fisher at its southern end. Facts on the page come from town, county tourism, NC State Parks, NC Historic Sites and NCDOT pages, each linked there.');
   for (const [q, a] of pi) L.push(`Q: ${q}`, `A: ${a}`);
