@@ -1,5 +1,6 @@
 // Product pages must exist on shorelist.net, canonicalize here, and match the catalog price.
 import fs from 'node:fs';
+import vm from 'node:vm';
 
 const cat = JSON.parse(fs.readFileSync('shop-catalog.json', 'utf8'));
 const variantBook = JSON.parse(fs.readFileSync('shop-variants.json', 'utf8'));
@@ -43,6 +44,9 @@ for (const i of items) {
     }
   } else if (destination.pathname !== `/products/${handle}` || cta[2] !== 'Choose color and size') {
     bad(`${handle}: shoppers must choose their variant before checkout`);
+  }
+  for (const m of h.matchAll(/<script>([\s\S]*?)<\/script>/g)) {
+    try { new vm.Script(m[1]); } catch (e) { bad(`${handle}: inline script does not parse: ${e.message}`); }
   }
   const ld = [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
   const product = ld.find((j) => j['@type'] === 'Product');
