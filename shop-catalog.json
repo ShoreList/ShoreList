@@ -559,7 +559,7 @@
    "alt": "Studio photo of the Carolina Beach Pelican Embroidered Crewneck.",
    "meta": "A brown pelican stitched small on the chest in white, chestnut and gold thread, quiet on a blue jean crewneck.",
    "cta": "Choose color and size",
-   "price": 88,
+   "price": 68,
    "scenes": [
     "beach",
     "boardwalk"
@@ -570,7 +570,7 @@
    "facts": [
     [
      "Sizing",
-     "Relaxed fit, sizes S to 3XL"
+     "Relaxed fit, sizes S to 3XL. S to XL are $68, 2XL is $75 and 3XL is $83."
     ],
     [
      "Fabric",
@@ -585,7 +585,8 @@
      "Blue Jean, Blue Spruce, Denim"
     ]
    ],
-   "lookbook": ""
+   "lookbook": "",
+   "from": true
   },
   {
    "id": "the-pelican-corduroy-cap-carolina-beach",
@@ -3089,7 +3090,7 @@
    "alt": "Studio photo of the Daymark Blue Crab Crewneck.",
    "meta": "A small navy blue crab with red claw tips at the left chest of a soft white garment-dyed crewneck. Made for Kure Beach and Carolina Beach days.",
    "cta": "Choose size",
-   "price": 88,
+   "price": 68,
    "scenes": [
     "beach"
    ],
@@ -3100,7 +3101,8 @@
    "town": "wilmington",
    "type": "tops",
    "color": "White",
-   "added": "2026-11-22"
+   "added": "2026-11-22",
+   "from": true
   },
   {
    "id": "the-blue-crab-rope-cap-kure-beach",

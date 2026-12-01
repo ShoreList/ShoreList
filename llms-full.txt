@@ -166,7 +166,7 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Wrightsville Beach Signature Crewneck: wrightsville-beach · $78 https://shorelist.net/shop/products/wrightsville-beach-signature-crewneck.html
 - Carolina Beach Lifeguard Stand Embroidered Crewneck Sweatshirt: carolina-beach · $68 https://shorelist.net/shop/products/carolina-beach-lifeguard-stand-embroidered-crewneck-sweatshirt.html
 - Carolina Beach Blue Crab Embroidered Crewneck: carolina-beach · $68 https://shorelist.net/shop/products/carolina-beach-blue-crab-embroidered-crewneck.html
-- Carolina Beach Pelican Embroidered Crewneck: carolina-beach · $88 https://shorelist.net/shop/products/the-pelican-embroidered-crewneck-carolina-beach.html
+- Carolina Beach Pelican Embroidered Crewneck: carolina-beach · $68 https://shorelist.net/shop/products/the-pelican-embroidered-crewneck-carolina-beach.html
 - Carolina Beach Pelican Corduroy Cap: carolina-beach · $49 https://shorelist.net/shop/products/the-pelican-corduroy-cap-carolina-beach.html
 - Carolina Beach Pelican Cuffed Beanie: carolina-beach · $30 https://shorelist.net/shop/products/the-pelican-cuffed-beanie-carolina-beach.html
 - Carolina Beach Lifeguard Stand Printed Throw Pillow: carolina-beach · $42 https://shorelist.net/shop/products/carolina-beach-lifeguard-stand-printed-throw-pillow.html
@@ -231,7 +231,7 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Wrightsville Beach Beanie, Sloop Cuffed: wrightsville-beach · $30 https://shorelist.net/shop/products/the-sloop-cuffed-beanie-wrightsville-beach.html
 - Daymark Cuffed Beanie, Wrightsville Beach: wrightsville-beach · $30 https://shorelist.net/shop/products/daymark-cuffed-beanie-wrightsville-beach.html
 - Kure Beach Blue Crab Cuffed Beanie: kure-beach · $30 https://shorelist.net/shop/products/the-blue-crab-cuffed-beanie-kure-beach.html
-- Daymark Blue Crab Crewneck: wilmington · $88 https://shorelist.net/shop/products/daymark-blue-crab-crewneck.html
+- Daymark Blue Crab Crewneck: wilmington · $68 https://shorelist.net/shop/products/daymark-blue-crab-crewneck.html
 - Kure Beach Blue Crab Rope Cap: kure-beach · $45 https://shorelist.net/shop/products/the-blue-crab-rope-cap-kure-beach.html
 - Carolina Beach Lifeguard Stand Rope Cap: carolina-beach · $45 https://shorelist.net/shop/products/the-lifeguard-stand-rope-cap-carolina-beach.html
 - Kure Beach Lifeguard Stand Rope Cap: kure-beach · $45 https://shorelist.net/shop/products/the-lifeguard-stand-rope-cap-kure-beach.html
@@ -713,7 +713,7 @@ Handpicked restaurants, coffee shops and bars. Editorial picks, not paid placeme
 - Wrightsville Beach Signature Crewneck ($78): Signature Wrightsville Beach lettering with the small ShoreList pennant on a garment-dyed crewneck. Five colors. https://shorelist.myshopify.com/products/wrightsville-beach-signature-crewneck
 - Carolina Beach Lifeguard Stand Embroidered Crewneck Sweatshirt ($68): A small lifeguard stand with a red flag and the town name Carolina Beach, embroidered on the chest of a white crewneck sweatshirt. https://shorelist.myshopify.com/products/carolina-beach-lifeguard-stand-embroidered-crewneck-sweatshirt
 - Carolina Beach Blue Crab Embroidered Crewneck ($68): An Atlantic blue crab stitched small on the chest of a crewneck, with CB under it, in white or chalky mint. https://shorelist.myshopify.com/products/carolina-beach-blue-crab-embroidered-crewneck
-- Carolina Beach Pelican Embroidered Crewneck ($88): A brown pelican stitched small on the chest in white, chestnut and gold thread, quiet on a blue jean crewneck. https://shorelist.myshopify.com/products/the-pelican-embroidered-crewneck-carolina-beach
+- Carolina Beach Pelican Embroidered Crewneck ($68): A brown pelican stitched small on the chest in white, chestnut and gold thread, quiet on a blue jean crewneck. https://shorelist.myshopify.com/products/the-pelican-embroidered-crewneck-carolina-beach
 - Carolina Beach Pelican Corduroy Cap ($49): A brown pelican embroidered on the front of a soft corduroy cap. https://shorelist.myshopify.com/products/the-pelican-corduroy-cap-carolina-beach
 - Carolina Beach Pelican Cuffed Beanie ($30): A brown pelican embroidered on the cuff of a classic knit beanie. https://shorelist.myshopify.com/products/the-pelican-cuffed-beanie-carolina-beach
 - Carolina Beach Lifeguard Stand Printed Throw Pillow ($42): A printed square throw pillow with one navy lifeguard stand, a small red flag and the words Carolina Beach on ivory. For a Wilmington NC porch or beach house. https://shorelist.myshopify.com/products/carolina-beach-lifeguard-stand-printed-throw-pillow
@@ -778,7 +778,7 @@ Handpicked restaurants, coffee shops and bars. Editorial picks, not paid placeme
 - Wrightsville Beach Beanie, Sloop Cuffed ($30): A little sloop and WB embroidered on the cuff of a classic knit beanie. https://shorelist.myshopify.com/products/the-sloop-cuffed-beanie-wrightsville-beach
 - Daymark Cuffed Beanie, Wrightsville Beach ($30): One small sloop and WB for Wrightsville Beach stitched on the cuff of a navy knit beanie, kept quiet on purpose. https://shorelist.myshopify.com/products/daymark-cuffed-beanie-wrightsville-beach
 - Kure Beach Blue Crab Cuffed Beanie ($30): A blue crab and KB embroidered on the cuff of a classic knit beanie. https://shorelist.myshopify.com/products/the-blue-crab-cuffed-beanie-kure-beach
-- Daymark Blue Crab Crewneck ($88): A small navy blue crab with red claw tips at the left chest of a soft white garment-dyed crewneck. Made for Kure Beach and Carolina Beach days. https://shorelist.myshopify.com/products/daymark-blue-crab-crewneck
+- Daymark Blue Crab Crewneck ($68): A small navy blue crab with red claw tips at the left chest of a soft white garment-dyed crewneck. Made for Kure Beach and Carolina Beach days. https://shorelist.myshopify.com/products/daymark-blue-crab-crewneck
 - Kure Beach Blue Crab Rope Cap ($45): An Atlantic blue crab, claws up, machine embroidered on a rope cap for Kure Beach days on the pier. https://shorelist.myshopify.com/products/the-blue-crab-rope-cap-kure-beach
 - Carolina Beach Lifeguard Stand Rope Cap ($45): A Carolina Beach lifeguard stand with its small red flag, machine embroidered on a rope cap above the town name. https://shorelist.myshopify.com/products/the-lifeguard-stand-rope-cap-carolina-beach
 - Kure Beach Lifeguard Stand Rope Cap ($45): A Kure Beach lifeguard stand with its small red flag, machine embroidered on a rope cap above the town name. https://shorelist.myshopify.com/products/the-lifeguard-stand-rope-cap-kure-beach
