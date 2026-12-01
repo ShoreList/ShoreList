@@ -57,11 +57,11 @@ const wbCards = wbFeat.map((i, k) => {
   const f = k === 0 ? lcpSrc : sized(leadOf(i), 480);
   const pri = k === 0 ? 'fetchpriority="high" loading="eager"' : (k === 1 ? 'fetchpriority="auto" loading="eager"' : 'fetchpriority="low" loading="lazy"');
   const decoding = k === 0 && f === mirroredLead ? 'sync' : 'async';
-  return `<article class="card"><div class="ph" data-qv="${esc(i.id)}"><img class="p1" src="${esc(f)}" alt="${esc(i.alt || i.name)}" ${pri} decoding="${decoding}" width="800" height="1000"/></div><div class="bd"><h3><button type="button" data-qv="${esc(i.id)}" aria-haspopup="dialog">${esc(splitName(i.name))}</button></h3><div class="row"><span class="price">${esc(money(i))}</span></div><p class="made-note">Made to order. Delivery usually 1-2 weeks. Shipping is calculated at checkout.</p></div></article>`;
+  return `<article class="card"><div class="ph" data-qv="${esc(i.id)}"><img class="p1" src="${esc(f)}" alt="${esc(i.alt || i.name)}" ${pri} decoding="${decoding}" width="800" height="1000"/></div><div class="bd"><h3><button type="button" data-qv="${esc(i.id)}" aria-haspopup="dialog">${esc(splitName(i.name))}</button></h3><div class="row"><span class="price">${esc(money(i))}</span></div><p class="made-note">Made to order. Shipping, tax and the delivery estimate are shown at checkout.</p></div></article>`;
 });
 const cards = firstScreen.map((i) => {
   const f = sized(leadOf(i), 480);
-  return `<article class="card"><div class="ph" data-qv="${esc(i.id)}"><img class="p1" src="${esc(f)}" alt="${esc(i.alt || i.name)}" fetchpriority="low" loading="lazy" decoding="async" width="800" height="1000"/></div><div class="bd"><h3><button type="button" data-qv="${esc(i.id)}" aria-haspopup="dialog">${esc(splitName(i.name))}</button></h3><div class="row"><span class="price">${esc(money(i))}</span></div><p class="made-note">Made to order. Delivery usually 1-2 weeks. Shipping is calculated at checkout.</p></div></article>`;
+  return `<article class="card"><div class="ph" data-qv="${esc(i.id)}"><img class="p1" src="${esc(f)}" alt="${esc(i.alt || i.name)}" fetchpriority="low" loading="lazy" decoding="async" width="800" height="1000"/></div><div class="bd"><h3><button type="button" data-qv="${esc(i.id)}" aria-haspopup="dialog">${esc(splitName(i.name))}</button></h3><div class="row"><span class="price">${esc(money(i))}</span></div><p class="made-note">Made to order. Shipping, tax and the delivery estimate are shown at checkout.</p></div></article>`;
 });
 const lcp = lcpSrc ? `<link rel="preconnect" href="https://cdn.shopify.com" crossorigin>\n<link rel="preload" as="image" href="${esc(lcpSrc)}" fetchpriority="high" media="(max-width: 899px)">` : '';
 

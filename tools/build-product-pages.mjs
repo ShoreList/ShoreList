@@ -58,6 +58,20 @@ function page(i) {
     : /kure/i.test(i.name) ? 'kure-beach'
     : 'wilmington';
   const townName = { 'wrightsville-beach': 'Wrightsville Beach', 'carolina-beach': 'Carolina Beach', 'kure-beach': 'Kure Beach', wilmington: 'Wilmington' }[town];
+  // Local context per town (HN11 scene, AR9 sense of place). Facts match the town guide pages.
+  const TOWN = {
+    'wrightsville-beach': ['Wrightsville Beach is the closest beach to downtown Wilmington, about 20 minutes east. Locals know it for Johnnie Mercer\'s Pier, the Loop and calm paddling on Banks Channel.', '/wrightsville-beach', 'Wrightsville Beach guide'],
+    'carolina-beach': ['Carolina Beach sits about 30 minutes south of downtown Wilmington, with its classic boardwalk, a fishing pier and Carolina Beach State Park, where Venus flytraps grow wild.', '/carolina-beach', 'Carolina Beach guide'],
+    'kure-beach': ['Kure Beach is the quiet town just south of Carolina Beach on Pleasure Island, home to Kure Beach Pier, the NC Aquarium at Fort Fisher and Fort Fisher State Historic Site.', '/kure-beach', 'Kure Beach guide'],
+    wilmington: ['Wilmington is the river city at the center of it all: the Riverwalk on the Cape Fear River, one of the largest historic districts in North Carolina, and three ocean beaches within a half hour.', '/things-to-do', 'Things to do in Wilmington'],
+  }[town];
+  const townOf = (x) => /wrightsville/i.test(x.name + x.shelf) ? 'wrightsville-beach' : /carolina beach/i.test(x.name) ? 'carolina-beach' : /kure/i.test(x.name) ? 'kure-beach' : 'wilmington';
+  // ST8 / MN4: 2 to 4 same-town pairings, different product types first.
+  const pool = items.filter((x) => x !== i && handleOf(x.url) && townOf(x) === town);
+  const related = [...pool.filter((x) => x.type !== i.type), ...pool.filter((x) => x.type === i.type)].slice(0, 4);
+  const relatedHtml = related.length >= 2
+    ? `<h2 class="pp-h">More from the ${esc(townName)} shop</h2><ul class="pp-rel">${related.map((x) => `<li><a href="/shop/products/${handleOf(x.url)}"><img src="${esc(x.img)}" alt="${esc(plain(x.alt || x.name))}" width="160" height="200" loading="lazy" decoding="async"/><span>${esc(plain(x.name))}</span><b>${x.from ? 'From $' : '$'}${money(Number(x.price))}</b></a></li>`).join('')}</ul>`
+    : '';
   const book = variants[handle];
   const rows = Array.isArray(book?.variants) ? book.variants : [];
   const onlyVariant = rows.length === 1 ? rows[0] : null;
@@ -144,7 +158,7 @@ ${aiNote}
 <h1>${esc(plain(i.name))}</h1>
 <p class="pp-price" id="ppPrice">${shown}</p>
 ${i.meta ? `<p class="pp-lede">${esc(plain(i.meta))}</p>` : ''}
-<ul class="pp-trust"><li>Made to order. Delivery usually 1-2 weeks.</li><li>Shipping and tax are shown at checkout.</li><li>Damaged or misprinted? Free replacement within 30 days.</li></ul>
+<ul class="pp-trust"><li>Made to order just for you.</li><li>Shipping, tax and the delivery estimate are shown at checkout.</li><li>Arrives damaged, defective or misprinted? We'll replace it.</li></ul>
 <div class="pp-pick" data-slbag-pick data-handle="${esc(handle)}" data-name="${esc(plain(i.name))}" data-img="${esc(i.img)}">
 ${optionHtml}
 <p><a class="nav-book buy" href="${esc(buy)}" data-handle="${esc(handle)}" rel="noopener">${buyLabel}</a></p>
@@ -154,6 +168,11 @@ ${factHtml}
 <p class="pp-help">Questions? Email <a href="mailto:rj@shorelist.net">rj@shorelist.net</a>. See <a href="/shipping-returns">delivery and returns</a>.</p>
 </div>
 </div>
+<section class="pp-more">
+<h2 class="pp-h">About ${esc(townName)}</h2>
+<p>${esc(TOWN[0])} <a href="${TOWN[1]}">${esc(TOWN[2])}</a>.</p>
+${relatedHtml}
+</section>
 </main>
 <footer class="ev-foot"><div>&copy; 2026 ShoreList LLC &middot; Wilmington, NC &amp; the Beaches</div><div><a href="/shop">Shop</a><a href="/gift-guide">Gift guide</a><a href="/shipping-returns">Shipping &amp; Returns</a><a href="/legal">Privacy &amp; Terms</a></div></footer>
 <script src="/attrib.js" defer></script>
