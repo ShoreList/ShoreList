@@ -212,7 +212,8 @@ const giftSections = sections.map((s) => {
   return `<section class="gg-sec" id="${s.id}" aria-labelledby="${s.id}-h"><h2 id="${s.id}-h">${s.h}</h2><p>${s.p}</p><ul class="gg-grid">${items.map(card).join('')}</ul></section>`;
 }).filter(Boolean).join('\n');
 const giftFaqHtml = `<section class="tp-faq" id="faq"><h2>Gift questions</h2>${giftFaq.map(([q, a]) => `<h3>${q}</h3><p>${a}</p>`).join('')}</section>`;
-const giftBody = `<p class="order-by">Free US shipping on orders $75+. ${holidayDelivery}</p>
+const giftBody = `<p class="order-by">${holidayDelivery}</p>
+<p class="made-note">Free US shipping on orders $75+, applied automatically at checkout.</p>
 <p>Prices and links come straight from the shop, so what you see here is what you pay before shipping and tax. Everything is made to order. Shipping and delivery estimates for your address are shown at checkout, and the <a href="/shipping-returns">shipping and returns page</a> covers the rest.</p>
 ${giftSections}
 <section class="gg-sec" id="no-shipping" aria-labelledby="ns-h"><h2 id="ns-h">Nothing to ship</h2>
