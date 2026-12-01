@@ -1090,5 +1090,312 @@
         ]
       }
     ]
+  },
+  "deployed20261201": {
+    "note": "Owner instruction 2026-12-01: deploy every existing Higgsfield lookbook that matches a live product. Author fidelity check only (design, color and town text compared side by side with the Shopify studio image); no independent 90/100 score yet, so these are recorded as pending independent review. Rejected at fidelity check: old all-white sloop cap and beanie art (Higgsfield assets shown at grid index 0, 23, 38, 26, 30), oversized sailfish tee print (39), grey-navy crewnecks with no matching product color (153, 155, 159), bottle shown for the tumbler (44 and 49 used on the sticker instead), brand and logo scenes.",
+    "generator": "Higgsfield",
+    "files": [
+      {
+        "product": "the-sloop-corduroy-cap-wrightsville-beach",
+        "file": "shorelist-lookbook-the-sloop-corduroy-cap-wrightsville-beach-1.png",
+        "source": "hf_20261125_054630_123a3829-1627-4695-8985-2c295a21021f.png",
+        "higgsfieldGridIndex": 160,
+        "order": 1
+      },
+      {
+        "product": "the-sloop-corduroy-cap-wrightsville-beach",
+        "file": "shorelist-lookbook-the-sloop-corduroy-cap-wrightsville-beach-2.png",
+        "source": "hf_20261125_055344_d429daf1-d241-4443-b98a-ef64911c66f5.png",
+        "higgsfieldGridIndex": 149,
+        "order": 2
+      },
+      {
+        "product": "the-sloop-corduroy-cap-wrightsville-beach",
+        "file": "shorelist-lookbook-the-sloop-corduroy-cap-wrightsville-beach-3.png",
+        "source": "hf_20261125_055335_5a11580b-6011-4054-98a6-a3a18615f69e.png",
+        "higgsfieldGridIndex": 152,
+        "order": 3
+      },
+      {
+        "product": "the-sloop-corduroy-cap-wrightsville-beach",
+        "file": "shorelist-lookbook-the-sloop-corduroy-cap-wrightsville-beach-4.png",
+        "source": "hf_20261125_054631_bd20d359-9b03-4655-b2db-70aca19f6fc8.png",
+        "higgsfieldGridIndex": 157,
+        "order": 4
+      },
+      {
+        "product": "wrightsville-beach-sailfish-framed-art-print",
+        "file": "shorelist-lookbook-wrightsville-beach-sailfish-framed-art-print-1.png",
+        "source": "hf_20261127_064646_93235e60-7fa8-4682-ab26-8aaf8f0733ad.png",
+        "higgsfieldGridIndex": 28,
+        "order": 1
+      },
+      {
+        "product": "wrightsville-beach-sea-oats-framed-art-print",
+        "file": "shorelist-lookbook-wrightsville-beach-sea-oats-framed-art-print-1.png",
+        "source": "hf_20261127_064646_4e523a45-9bcb-4303-9e27-54e9312ffd17.png",
+        "higgsfieldGridIndex": 29,
+        "order": 1
+      },
+      {
+        "product": "wrightsville-beach-sailfish-printed-canvas-tote",
+        "file": "shorelist-lookbook-wrightsville-beach-sailfish-printed-canvas-tote-1.png",
+        "source": "hf_20261127_064647_c69557ab-7142-42b8-add9-af8e1f7fdd8d.png",
+        "higgsfieldGridIndex": 27,
+        "order": 1
+      },
+      {
+        "product": "wrightsville-beach-sailfish-printed-canvas-tote",
+        "file": "shorelist-lookbook-wrightsville-beach-sailfish-printed-canvas-tote-2.png",
+        "source": "hf_20261127_002915_d25b9dc7-be53-4107-b9b6-9dc3b8cb11e5.png",
+        "higgsfieldGridIndex": 64,
+        "order": 2
+      },
+      {
+        "product": "wrightsville-beach-sailfish-printed-garment-dyed-tee",
+        "file": "shorelist-lookbook-wrightsville-beach-sailfish-printed-garment-dyed-tee-1.png",
+        "source": "hf_20261125_215109_43f726b5-ee60-4f2a-a16f-c290f8c32a0a.png",
+        "higgsfieldGridIndex": 146,
+        "order": 1
+      },
+      {
+        "product": "wrightsville-beach-sailfish-printed-garment-dyed-tee",
+        "file": "shorelist-lookbook-wrightsville-beach-sailfish-printed-garment-dyed-tee-2.png",
+        "source": "hf_20261127_064301_7d196ecb-b4ba-4026-8c4f-7996677f7feb.png",
+        "higgsfieldGridIndex": 40,
+        "order": 2
+      },
+      {
+        "product": "wrightsville-beach-can-cooler",
+        "file": "shorelist-lookbook-wrightsville-beach-can-cooler-1.png",
+        "source": "hf_20261127_061309_ad58b2f4-8be2-4570-a419-a1b79a458457.png",
+        "higgsfieldGridIndex": 48,
+        "order": 1
+      },
+      {
+        "product": "wrightsville-beach-can-cooler",
+        "file": "shorelist-lookbook-wrightsville-beach-can-cooler-2.png",
+        "source": "hf_20261127_061607_766a48ac-6390-4588-a38f-f2106ab809f4.png",
+        "higgsfieldGridIndex": 41,
+        "order": 2
+      },
+      {
+        "product": "wrightsville-beach-can-cooler",
+        "file": "shorelist-lookbook-wrightsville-beach-can-cooler-3.png",
+        "source": "hf_20261127_061310_4791138a-5f88-4b8a-9bec-fd68be510c9f.png",
+        "higgsfieldGridIndex": 46,
+        "order": 3
+      },
+      {
+        "product": "the-sloop-embroidered-crewneck-wrightsville-beach",
+        "file": "shorelist-lookbook-the-sloop-embroidered-crewneck-wrightsville-beach-1.png",
+        "source": "hf_20261127_061304_f65ba2fe-3f38-4ad0-868d-9baae8b3fcc4.png",
+        "higgsfieldGridIndex": 52,
+        "order": 1
+      },
+      {
+        "product": "the-sloop-embroidered-crewneck-wrightsville-beach",
+        "file": "shorelist-lookbook-the-sloop-embroidered-crewneck-wrightsville-beach-2.png",
+        "source": "hf_20261127_061605_fe84fcb1-6483-45b8-8790-27d54c8d0c4b.png",
+        "higgsfieldGridIndex": 42,
+        "order": 2
+      },
+      {
+        "product": "the-sloop-embroidered-crewneck-wrightsville-beach",
+        "file": "shorelist-lookbook-the-sloop-embroidered-crewneck-wrightsville-beach-3.png",
+        "source": "hf_20261127_061304_cd7263de-9c4a-44f5-bdd1-433d75e3c5bd.png",
+        "higgsfieldGridIndex": 50,
+        "order": 3
+      },
+      {
+        "product": "the-sloop-embroidered-crewneck-wrightsville-beach",
+        "file": "shorelist-lookbook-the-sloop-embroidered-crewneck-wrightsville-beach-4.png",
+        "source": "hf_20261127_053845_f0c7ad0d-60a1-4dec-aeec-807121e5b703.png",
+        "higgsfieldGridIndex": 53,
+        "order": 4
+      },
+      {
+        "product": "the-sloop-embroidered-crewneck-wrightsville-beach",
+        "file": "shorelist-lookbook-the-sloop-embroidered-crewneck-wrightsville-beach-5.png",
+        "source": "hf_20261125_221823_fe641200-89d4-4c57-9da4-5c9c5d781ba8.png",
+        "higgsfieldGridIndex": 132,
+        "order": 5
+      },
+      {
+        "product": "the-sloop-embroidered-crewneck-wrightsville-beach",
+        "file": "shorelist-lookbook-the-sloop-embroidered-crewneck-wrightsville-beach-6.png",
+        "source": "hf_20261125_055341_815bed50-7dbc-47b3-9ad9-f4eea1553061.png",
+        "higgsfieldGridIndex": 150,
+        "order": 6
+      },
+      {
+        "product": "wrightsville-beach-christmas-ornament-2026",
+        "file": "shorelist-lookbook-wrightsville-beach-christmas-ornament-2026-1.png",
+        "source": "hf_20261127_061310_e7ace4e4-84b4-4f46-a225-8758f2b8c2a1.png",
+        "higgsfieldGridIndex": 45,
+        "order": 1
+      },
+      {
+        "product": "wrightsville-beach-christmas-ornament-2026",
+        "file": "shorelist-lookbook-wrightsville-beach-christmas-ornament-2026-2.png",
+        "source": "hf_20261127_061605_3b279832-effc-4ab4-be81-d5539c6a827b.png",
+        "higgsfieldGridIndex": 43,
+        "order": 2
+      },
+      {
+        "product": "wrightsville-beach-christmas-ornament-2026",
+        "file": "shorelist-lookbook-wrightsville-beach-christmas-ornament-2026-3.png",
+        "source": "hf_20261127_061310_5e4569f1-cb33-4a33-8958-2d09c94e57d5.png",
+        "higgsfieldGridIndex": 47,
+        "order": 3
+      },
+      {
+        "product": "sea-oats-carolina-coast-kiss-cut-vinyl-sticker-3-inch",
+        "file": "shorelist-lookbook-sea-oats-carolina-coast-kiss-cut-vinyl-sticker-3-inch-1.png",
+        "source": "hf_20261127_061304_d191492e-805c-4591-915d-fa57907727cf.png",
+        "higgsfieldGridIndex": 51,
+        "order": 1
+      },
+      {
+        "product": "sea-oats-carolina-coast-kiss-cut-vinyl-sticker-3-inch",
+        "file": "shorelist-lookbook-sea-oats-carolina-coast-kiss-cut-vinyl-sticker-3-inch-2.png",
+        "source": "hf_20261127_061605_313a37f3-29e2-45b9-b94c-0d1b0dc7a1d3.png",
+        "higgsfieldGridIndex": 44,
+        "order": 2
+      },
+      {
+        "product": "the-lifeguard-stand-canvas-tote-carolina-beach",
+        "file": "shorelist-lookbook-the-lifeguard-stand-canvas-tote-carolina-beach-1.png",
+        "source": "hf_20261127_002922_0d78dc2c-ec56-40cf-93ad-7c91c9c59d88.png",
+        "higgsfieldGridIndex": 57,
+        "order": 1
+      },
+      {
+        "product": "airlie-oak-wilmington-all-over-print-tote-bag",
+        "file": "shorelist-lookbook-airlie-oak-wilmington-all-over-print-tote-bag-1.png",
+        "source": "hf_20261127_002922_a8bdb01e-b608-477b-aa0d-b748b45fca00.png",
+        "higgsfieldGridIndex": 58,
+        "order": 1
+      },
+      {
+        "product": "the-lifeguard-stand-canvas-tote-kure-beach",
+        "file": "shorelist-lookbook-the-lifeguard-stand-canvas-tote-kure-beach-1.png",
+        "source": "hf_20261127_002921_a340347a-5137-4133-823f-1b788a95e645.png",
+        "higgsfieldGridIndex": 60,
+        "order": 1
+      },
+      {
+        "product": "the-blue-crab-canvas-tote-kure-beach",
+        "file": "shorelist-lookbook-the-blue-crab-canvas-tote-kure-beach-1.png",
+        "source": "hf_20261127_002921_e64510e8-a09c-4684-b6fa-9b620de0c577.png",
+        "higgsfieldGridIndex": 61,
+        "order": 1
+      },
+      {
+        "product": "kure-beach-sea-turtle-printed-canvas-tote",
+        "file": "shorelist-lookbook-kure-beach-sea-turtle-printed-canvas-tote-1.png",
+        "source": "hf_20261127_002921_ca2a0f7a-3bee-48cf-acda-d70d1f9093b5.png",
+        "higgsfieldGridIndex": 62,
+        "order": 1
+      },
+      {
+        "product": "carolina-beach-megalodon-tooth-printed-canvas-tote",
+        "file": "shorelist-lookbook-carolina-beach-megalodon-tooth-printed-canvas-tote-1.png",
+        "source": "hf_20261127_000840_f3682154-3d50-4846-b745-b3905dba753c.png",
+        "higgsfieldGridIndex": 68,
+        "order": 1
+      },
+      {
+        "product": "the-lifeguard-stand-rope-cap-kure-beach",
+        "file": "shorelist-lookbook-the-lifeguard-stand-rope-cap-kure-beach-1.png",
+        "source": "hf_20261125_215155_16569880-a38c-48d5-92bf-ae5c1cc3797b.png",
+        "higgsfieldGridIndex": 139,
+        "order": 1
+      },
+      {
+        "product": "the-blue-crab-rope-cap-kure-beach",
+        "file": "shorelist-lookbook-the-blue-crab-rope-cap-kure-beach-1.png",
+        "source": "hf_20261125_215155_bd39b3ad-143d-481b-a84b-2d9e361b095b.png",
+        "higgsfieldGridIndex": 140,
+        "order": 1
+      },
+      {
+        "product": "the-blue-crab-cuffed-beanie-kure-beach",
+        "file": "shorelist-lookbook-the-blue-crab-cuffed-beanie-kure-beach-1.png",
+        "source": "hf_20261125_215154_5b647ac3-dc6f-4474-b156-40f42184889a.png",
+        "higgsfieldGridIndex": 141,
+        "order": 1
+      },
+      {
+        "product": "the-lifeguard-stand-rope-cap-carolina-beach",
+        "file": "shorelist-lookbook-the-lifeguard-stand-rope-cap-carolina-beach-1.png",
+        "source": "hf_20261125_215154_13f7b877-bea2-46a6-9268-c4cd16a9fae0.png",
+        "higgsfieldGridIndex": 142,
+        "order": 1
+      },
+      {
+        "product": "the-lifeguard-stand-bucket-hat-carolina-beach",
+        "file": "shorelist-lookbook-the-lifeguard-stand-bucket-hat-carolina-beach-1.png",
+        "source": "hf_20261125_215110_6636b26d-217e-48db-804c-a655451d397d.png",
+        "higgsfieldGridIndex": 143,
+        "order": 1
+      },
+      {
+        "product": "the-lifeguard-stand-bucket-hat-kure-beach",
+        "file": "shorelist-lookbook-the-lifeguard-stand-bucket-hat-kure-beach-1.png",
+        "source": "hf_20261125_215108_2222ed2c-c5a1-45d9-975b-882359aa8333.png",
+        "higgsfieldGridIndex": 148,
+        "order": 1
+      },
+      {
+        "product": "the-blue-crab-corduroy-cap-kure-beach",
+        "file": "shorelist-lookbook-the-blue-crab-corduroy-cap-kure-beach-1.png",
+        "source": "hf_20261125_215110_7eee8313-5a2f-465a-a9f4-b58825687427.png",
+        "higgsfieldGridIndex": 144,
+        "order": 1
+      },
+      {
+        "product": "the-blue-crab-embroidered-crewneck-kure-beach",
+        "file": "shorelist-lookbook-the-blue-crab-embroidered-crewneck-kure-beach-1.png",
+        "source": "hf_20261125_055341_1eab61c1-ec87-499e-a063-fad036970326.png",
+        "higgsfieldGridIndex": 151,
+        "order": 1
+      },
+      {
+        "product": "the-blue-crab-embroidered-crewneck-kure-beach",
+        "file": "shorelist-lookbook-the-blue-crab-embroidered-crewneck-kure-beach-2.png",
+        "source": "hf_20261125_054632_349e50bf-f855-4e2c-ac52-cac197631232.png",
+        "higgsfieldGridIndex": 156,
+        "order": 2
+      },
+      {
+        "product": "the-blue-crab-embroidered-crewneck-kure-beach",
+        "file": "shorelist-lookbook-the-blue-crab-embroidered-crewneck-kure-beach-3.png",
+        "source": "hf_20261125_054631_dbe16664-f62b-4a30-bd5a-33adb5341b52.png",
+        "higgsfieldGridIndex": 158,
+        "order": 3
+      },
+      {
+        "product": "the-blue-crab-embroidered-crewneck-kure-beach",
+        "file": "shorelist-lookbook-the-blue-crab-embroidered-crewneck-kure-beach-4.png",
+        "source": "hf_20261125_055334_0d617a91-a03d-4d25-9a01-b406865bccde.png",
+        "higgsfieldGridIndex": 154,
+        "order": 4
+      },
+      {
+        "product": "the-blue-crab-embroidered-crewneck-kure-beach",
+        "file": "shorelist-lookbook-the-blue-crab-embroidered-crewneck-kure-beach-5.png",
+        "source": "hf_20261125_215109_c56f5aa6-6ba0-42ee-aa91-4f6fa37849f9.png",
+        "higgsfieldGridIndex": 145,
+        "order": 5
+      },
+      {
+        "product": "the-blue-crab-dad-hat-kure-beach",
+        "file": "shorelist-lookbook-the-blue-crab-dad-hat-kure-beach-1.png",
+        "source": "hf_20261125_215109_fdd0fcd7-9667-4ddc-9060-e6d82c6ec432.png",
+        "higgsfieldGridIndex": 147,
+        "order": 1
+      }
+    ]
   }
 }
