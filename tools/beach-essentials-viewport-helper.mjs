@@ -18,10 +18,7 @@ const shopifyAssets = new Set([
   "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/13085431489695915564_2048.jpg?v=1795451430&width=480",
   "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/15530950866645752954_2048.jpg?v=1795397602&width=480",
   "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/1925704596928453072_2048.jpg?v=1795397442&width=480",
-  "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/17349877194870767359_2048.jpg?v=1795376602&width=480",
-  "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/16675080237515692816_2048.jpg?v=1795234262&width=480",
-  "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/18309295045651903048_2048.jpg?v=1795234374&width=480",
-  "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/5200674536494590319_2048.jpg?v=1795234481&width=480"
+  "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/17349877194870767359_2048.jpg?v=1795376602&width=480"
 ]);
 
 export async function checkBeachEssentials({ browser, root }) {
@@ -66,11 +63,11 @@ export async function checkBeachEssentials({ browser, root }) {
             groups:[...document.querySelectorAll('main section')].map(s=>s.querySelectorAll('.product').length),
             cards:[...document.querySelectorAll('.product')].map(a=>[a.getAttribute('href'),a.querySelector('.price').textContent,a.querySelector('img').alt,getComputedStyle(a.querySelector('img')).objectFit])};
         });
-        assert.deepEqual(top.viewport,[width,height]);assert.equal(top.clipped,false);assert.equal(top.heading,'Beach-day essentials');assert.equal(top.canonical,'https://shorelist.net/shop/beach-day-essentials');
-        assert.equal(top.grid,width<700?1:4);assert.deepEqual(top.groups,[6,2,2,4]);assert.equal(top.cards.length,14);
-        assert.equal(new Set(top.cards.map(c=>c[0])).size,14);
+        assert.deepEqual(top.viewport,[width,height]);assert.equal(top.clipped,false);assert.equal(top.heading,'Beach Day Essentials');assert.equal(top.canonical,'https://shorelist.net/shop/beach-day-essentials');
+        assert.equal(top.grid,width<700?1:4);assert.deepEqual(top.groups,[6,2,2,1]);assert.equal(top.cards.length,11);
+        assert.equal(new Set(top.cards.map(c=>c[0])).size,11);
         assert(top.cards.every(c=>/^https:\/\/shorelist\.net\/shop\/products\/[a-z0-9-]+$/.test(c[0])&&c[2]&&c[3]==='contain'));
-        assert.deepEqual(top.cards.map(c=>c[1]),['$48','$48','$48','$36','$48','$36','$39','$38','$30','$30','$14','$12','$12','$12']);
+        assert.deepEqual(top.cards.map(c=>c[1]),['$48','$48','$48','$36','$48','$36','$39','$38','$30','$30','$14']);
         if (proof) await page.screenshot({path:path.join(proof,label+'-landing.png')});
         // Record known target issues, but collect the full matrix before failing the gate.
         for (const x of top.buttons) if(x.w<44||x.h<44) failures.push({label,criterion:'44px target',...x});
@@ -83,13 +80,12 @@ export async function checkBeachEssentials({ browser, root }) {
         assert.equal(new URL(page.url()).hash,'#canSleeves');
         const jump=await page.$eval('#canSleeves h2',h=>h.getBoundingClientRect().top);
         assert(jump>=0&&jump<height);
-        await page.$eval('#canSleeves .product',a=>a.focus());
         await page.keyboard.press('Tab');
-        const keyboardFocus = await page.evaluate(()=>{const a=document.activeElement,r=a.getBoundingClientRect();return a.classList.contains('product')&&a.innerText.includes('Wrightsville Beach Can Cooler')&&a.matches(':focus-visible')&&parseFloat(getComputedStyle(a).outlineWidth)>=3&&r.top>=0&&r.top<innerHeight;});
-        assert(keyboardFocus, label+' expected visible 3px focus on alternate Wrightsville sleeve');
+        const keyboardFocus = await page.evaluate(()=>{const a=document.activeElement,r=a.getBoundingClientRect();return a.classList.contains('product')&&a.innerText.includes('Can Cooler Sleeve, Sloop Print')&&a.matches(':focus-visible')&&parseFloat(getComputedStyle(a).outlineWidth)>=3&&r.top>=0&&r.top<innerHeight;});
+        assert(keyboardFocus, label+' expected visible 3px focus on the sloop sleeve');
         if (proof) await page.screenshot({path:path.join(proof,label+'-sleeves-focus.png')});
         // Only after visual and keyboard checks, naturally scroll each item into lazy-load range.
-        for (let i=0;i<14;i++) await page.$$eval('.product img',(a,index)=>a[index].scrollIntoView({block:'nearest'}),i);
+        for (let i=0;i<11;i++) await page.$$eval('.product img',(a,index)=>a[index].scrollIntoView({block:'nearest'}),i);
         await page.waitForFunction(()=>[...document.querySelectorAll('.product img')].every(i=>i.naturalWidth===480&&i.naturalHeight===480),{timeout:5000});
         console.log(JSON.stringify({label,grid:top.grid,groups:top.groups,dimensions:top.viewport,noHorizontalOverflow:!top.clipped,keyboardFocus,jump,photos:'dimension-matched mocks',buttons:top.buttons}));
       } finally {await ctx.close();}
