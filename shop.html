@@ -493,7 +493,8 @@ a.hero-img:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
   .hero-in{grid-template-columns:minmax(0,5fr) minmax(0,6fr);min-height:min(78vh,680px)}
   .hero-txt{padding:72px 56px 72px max(var(--gut),calc((100vw - 1280px)/2 + var(--gut)));display:flex;flex-direction:column;justify-content:center}
   .hero h1{font-size:clamp(3rem,4.6vw,4.4rem);margin:20px 0 24px}
-  .hero-img{aspect-ratio:auto;max-height:none}
+  .hero-img{aspect-ratio:auto;max-height:none;position:sticky;top:64px;align-self:start;height:calc(100vh - 64px);height:calc(100svh - 64px)}
+  .hero-img img{object-position:50% 35%}
 }
 @media(max-width:899px){
   .hero-txt{padding:18px var(--gut) 28px}
@@ -516,6 +517,8 @@ a.hero-img:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .cblock .cp{aspect-ratio:4/3;background:var(--sand);overflow:hidden}
 .cblock.wide .cp{aspect-ratio:4/3}
 .cblock img{width:100%;height:100%;object-fit:cover;display:block}
+/* product photos sit on white: show the whole piece, never crop handles or edges */
+.cblock .cp{background:#fff}.cblock img{object-fit:contain}
 .cblock h3{font-size:clamp(1.5rem,4vw,2rem);margin-top:18px}
 .cblock p{margin-top:4px;max-width:46ch}
 .cblock .go{display:inline-block;margin-top:12px;font:500 .75rem var(--sans);letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid currentColor;padding:6px 0}
@@ -827,9 +830,10 @@ window.addEventListener('load',function(){
 <nav class="sl-hdr shop-nav" aria-label="Primary">
   <a href="/" class="sl-logo" aria-label="ShoreList home">ShoreList</a>
   <div class="sl-links" id="sl-links">
-    <a href="/shop/wrightsville-beach">Wrightsville Beach</a><a href="/shop/carolina-beach">Carolina Beach</a><a href="/shop/kure-beach">Kure Beach</a><a href="/shop/wilmington">Wilmington</a><a href="/shop/harbor-goods">Harbor Goods</a><a href="/shop?collection=shore-gear#results">Gear</a><a href="/shop#collections">Home decor</a><a href="/prints">Framed art</a><a href="/prints">Art prints</a><a href="/gift-guide">Gifts</a><a href="/things-to-do" class="sl-exp">Experiences</a>
+    <a href="/shop/wrightsville-beach">Wrightsville Beach</a><a href="/shop/carolina-beach">Carolina Beach</a><a href="/shop/kure-beach">Kure Beach</a><a href="/shop/wilmington">Wilmington</a><a href="/gift-guide">Gifts</a><a href="/prints">Art prints</a>
     <div class="mobile-social" role="group" aria-label="Follow ShoreList"><a href="#drops">Sign up for emails</a><a href="https://www.tiktok.com/@shorelist" target="_blank" rel="noopener noreferrer" aria-label="ShoreList on TikTok">TikTok</a><a href="https://www.instagram.com/shorelist" target="_blank" rel="noopener noreferrer" aria-label="ShoreList on Instagram">Instagram</a></div>
   </div>
+  <div class="sl-tools"><button type="button" class="sl-srch" aria-label="Search ShoreList"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>Search</span></button><button type="button" class="sl-bag" aria-label="Open your bag">Bag</button></div>
   <button type="button" class="sl-burger" aria-label="Open menu" aria-expanded="false" aria-controls="sl-links"><span></span><span></span><span></span></button>
 </nav>
 <header class="hero" id="top">
@@ -840,7 +844,7 @@ window.addEventListener('load',function(){
       <p class="lead">Made to order for Wilmington, Wrightsville Beach, Carolina Beach and Kure Beach: embroidered crewnecks, caps, totes and art prints.</p>
       <div class="hero-cta"><a class="sbtn" href="#collections" id="heroShop">Shop the collections</a></div>
       <nav class="shop-front-towns" aria-label="Shop by coastal town"><a href="/shop/wrightsville-beach">Wrightsville Beach</a><a href="/shop/carolina-beach">Carolina Beach</a><a href="/shop/kure-beach">Kure Beach</a><a href="/shop/wilmington">Wilmington</a></nav>
-      <p class="shop-front-delivery">Made to order. Most orders ship within 2 to 7 business days; shipping is shown at checkout.</p>
+      <p class="shop-front-delivery">Made to order. Delivery usually 1-2 weeks. Shipping is shown at checkout.</p>
       <section class="hero-start" id="featured" aria-labelledby="wbFeatH">
         <div class="hero-start-h"><h2 id="wbFeatH">Start here</h2><a class="tlink" href="#results">Shop everything</a></div>
         <div class="grid hero-start-grid" id="wbFeat">
@@ -919,7 +923,7 @@ window.addEventListener('load',function(){
 </main>
 <dialog id="qv" aria-labelledby="qvn"><button class="qvx" type="button" id="qvx" aria-label="Close product details">Close</button><div class="qvg"><div class="qvm"><img id="qvi" alt="" width="600" height="750" decoding="async"/><div class="qvth" id="qvth" hidden></div></div><div class="qvt"><p class="k" id="qvk"></p><h3 id="qvn"></h3><div class="price" id="qvp"></div><p id="qvm"></p><p class="order-by">For Christmas delivery, we recommend ordering by December 8 (US standard shipping). Arrival is not guaranteed.</p><div class="qvcta" id="qvcta"></div><dl class="pre" id="qvpre"></dl></div></div></dialog>
 <footer class="sf">
-  <div class="fl"><a href="/">Experiences</a><a href="/events">Events</a><a href="/prints">Art prints</a><a href="/gift-guide">Gift guide</a><a href="/size-guide">Size guide</a><a href="/shipping-returns">Shipping</a><a href="/shipping-returns#returns">Returns</a><a href="mailto:rj@shorelist.net">Contact</a><a href="/waitlist?src=shop">Waitlist</a><a href="/legal">Privacy &amp; Terms</a><a href="https://www.instagram.com/shorelist" target="_blank" rel="noopener noreferrer" aria-label="ShoreList on Instagram">Instagram</a><a href="https://www.tiktok.com/@shorelist" target="_blank" rel="noopener noreferrer" aria-label="ShoreList on TikTok">TikTok</a></div>
+  <div class="fl"><a href="/">Experiences</a><a href="/events">Events</a><a href="/prints">Art prints</a><a href="/shop/harbor-goods">Harbor Goods</a><a href="/gift-guide">Gift guide</a><a href="/size-guide">Size guide</a><a href="/shipping-returns">Shipping</a><a href="/shipping-returns#returns">Returns</a><a href="mailto:rj@shorelist.net">Contact</a><a href="/waitlist?src=shop">Waitlist</a><a href="/legal">Privacy &amp; Terms</a><a href="https://www.instagram.com/shorelist" target="_blank" rel="noopener noreferrer" aria-label="ShoreList on Instagram">Instagram</a><a href="https://www.tiktok.com/@shorelist" target="_blank" rel="noopener noreferrer" aria-label="ShoreList on TikTok">TikTok</a></div>
   <div class="fine">&copy; 2026 ShoreList LLC</div>
 </footer>
 

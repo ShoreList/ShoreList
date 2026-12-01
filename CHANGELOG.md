@@ -6,6 +6,7 @@ Format: newest first. Each future entry: date, PR or action, what changed, evide
 
 ## 2026-12-01
 
+- Shop menu and photo crops. The /shop menu is down to six links (the four towns, Gifts, Art prints) with Search and Bag always in the header from first paint; Harbor Goods moved to the footer. Removed the duplicate Framed art link, Home decor (looped back to the same page) and Gear. Collection tiles show the whole product photo on white instead of cropping it, and the desktop hero photo stays in view beside the text instead of zooming to the top of the frame. The hero delivery line now matches the cards (delivery usually 1-2 weeks). `sw.js` is `sl-v349-2026-12-01`. Rollback: revert the squash commit and bump `sw.js`.
 - One checkout on shorelist.net/shop. The quick view and all 92 product pages now let shoppers choose color and size on shorelist.net and add the piece to the bag. The bag Checkout button opens the Shopify checkout page directly (cart permalink), so shoppers no longer pass through the separate Shopify storefront to pick options. Product pages were rebuilt with a photo gallery (studio, lookbook and each color photo) and a buy box beside it, and the filler lines were cut. The bag button now shows in the product page header. Harbor Goods (Fourthwall) still checks out separately. Prices unchanged. Evidence: check-site, test-product-pages, test-goods-checkout and the shop tests pass. `sw.js` is `sl-v348-2026-12-01`. Rollback: revert the squash commit and bump `sw.js`.
 
 ## 2026-11-28

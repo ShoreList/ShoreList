@@ -161,6 +161,8 @@
     }
     var box = nav.querySelector('.sl-tools');
     if (!box) { box = document.createElement('div'); box.className = 'sl-tools'; nav.insertBefore(box, nav.querySelector('.sl-burger')); }
+    /* the page may ship static Search and Bag placeholders so the header does not shift: replace them */
+    [].slice.call(box.querySelectorAll('.sl-srch,.sl-bag')).forEach(function (n) { if (n !== btn) box.removeChild(n); });
     searchBtn = document.createElement('button'); searchBtn.type = 'button'; searchBtn.className = 'sl-srch'; searchBtn.setAttribute('aria-label', 'Search ShoreList');
     searchBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>Search</span>';
     searchBtn.addEventListener('click', openSearch);
