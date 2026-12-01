@@ -256,3 +256,5 @@ body.shop img.lx-in{animation:none}
   nav.sl-hdr.shop-nav .mobile-social{display:flex;flex-wrap:wrap;gap:0 18px;border-top:1px solid rgba(217,199,163,.22)}
   nav.sl-hdr.shop-nav .mobile-social a{min-height:44px}
 }
+/* Wide screens: give products the larger share of the hero and show them 4 across (photo stays pinned). */
+@media(min-width:1200px){.hero-in{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.hero-start-grid,.grid.hero-start-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 14px}}
