@@ -1396,6 +1396,22 @@
         "higgsfieldGridIndex": 147,
         "order": 1
       }
+    ],
+    "status": "Rolled back 2026-12-01: released without the independent review the release gate requires (regressions job test 6 failed on #457 and #458 and they were merged anyway). Files stay in Shopify Files. Re-release only through photoReviewIssues: digests, generationId, independent blind score 8/10+, coastal brand 90/100, owner approval of the exact revision."
+  },
+  "audit20261201": {
+    "note": "Author audit 2026-12-01 (ESTIMATE only, SC2). 10 of 43 failed on fidelity, format or PH4 and must not be re-released; the other 33 are candidates for independent review.",
+    "failed": [
+      "the-sloop-embroidered-crewneck-wrightsville-beach-3 (mark larger than the real embroidery)",
+      "the-sloop-embroidered-crewneck-wrightsville-beach-5 (landscape, second person wears a different design)",
+      "the-sloop-embroidered-crewneck-wrightsville-beach-6 (posed look-at-camera, below PH4)",
+      "the-blue-crab-embroidered-crewneck-kure-beach-2 (crab larger than the real embroidery)",
+      "the-blue-crab-dad-hat-kure-beach-1 (crab much smaller than on the cap)",
+      "the-blue-crab-corduroy-cap-kure-beach-1 (crab much smaller than on the cap)",
+      "the-blue-crab-rope-cap-kure-beach-1 (crab much smaller than on the cap)",
+      "sea-oats-carolina-coast-kiss-cut-vinyl-sticker-3-inch-2 (shown on an unsold bottle)",
+      "wrightsville-beach-can-cooler-3 (near duplicate)",
+      "wrightsville-beach-christmas-ornament-2026-3 (product too small in frame)"
     ]
   }
 }
