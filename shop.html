@@ -1184,7 +1184,7 @@ window.addEventListener('load',function(){
     d.addEventListener('click',function(e){if(e.target===d&&d.close)d.close();});
     $('qvth').addEventListener('click',function(e){var b=e.target.closest('button[data-src]');if(!b)return;var i=byId(qvCur);$('qvth').querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});setQvImg(b.getAttribute('data-src'),b.getAttribute('data-alt')||(i?(i.alt||i.name):''),!!b.getAttribute('data-styled'));});
     /* the color and size picker in the quick view: show the chosen color's photo and price */
-    $('qvcta').addEventListener('slbagvariant',function(e){var x=e.detail||{};var i=byId(qvCur);if(!i)return;if(x.image)setQvImg(x.image,i.alt||i.name,false);if(typeof x.price==='number')$('qvp').textContent=(x.from?'From ':'')+fmt(x.price);});
+    $('qvcta').addEventListener('slbagvariant',function(e){var x=e.detail||{};var i=byId(qvCur);if(!i)return;if(x.image){var pre=new Image();pre.onload=function(){if(qvCur===i.id)setQvImg(x.image,i.alt||i.name,false);};pre.src=x.image;}if(typeof x.price==='number')$('qvp').textContent=(x.from?'From ':'')+fmt(x.price);});
     $('qvcta').addEventListener('click',function(e){
       if(e.target.id==='qvAdd'){addOut();return;}
       /* select_item is sent once per quick view open by shop-analytics.js (openQv hook); not repeated on link clicks. */
