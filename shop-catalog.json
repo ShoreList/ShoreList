@@ -121,40 +121,13 @@
      "Stitched in white, red and blue thread"
     ]
    ],
-   "lookbook": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-lookbook-the-sloop-embroidered-crewneck-wrightsville-beach-1.png",
+   "lookbook": "",
    "town": "wrightsville-beach",
    "type": "tops",
    "color": "Washed blue",
    "added": "2026-11-21",
    "motif": "boats-buoys",
-   "studio": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/180126218099143496_2048.jpg?v=1795318122",
-   "gallery": [
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-lookbook-the-sloop-embroidered-crewneck-wrightsville-beach-2.png",
-     "alt": "AI-generated lookbook of the Wrightsville Beach Crewneck, Sloop Embroidery by ShoreList",
-     "styled": true
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-lookbook-the-sloop-embroidered-crewneck-wrightsville-beach-3.png",
-     "alt": "AI-generated lookbook of the Wrightsville Beach Crewneck, Sloop Embroidery by ShoreList",
-     "styled": true
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-lookbook-the-sloop-embroidered-crewneck-wrightsville-beach-4.png",
-     "alt": "AI-generated lookbook of the Wrightsville Beach Crewneck, Sloop Embroidery by ShoreList",
-     "styled": true
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-lookbook-the-sloop-embroidered-crewneck-wrightsville-beach-5.png",
-     "alt": "AI-generated lookbook of the Wrightsville Beach Crewneck, Sloop Embroidery by ShoreList",
-     "styled": true
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-lookbook-the-sloop-embroidered-crewneck-wrightsville-beach-6.png",
-     "alt": "AI-generated lookbook of the Wrightsville Beach Crewneck, Sloop Embroidery by ShoreList",
-     "styled": true
-    }
-   ]
+   "studio": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/180126218099143496_2048.jpg?v=1795318122"
   },
   {
    "id": "the-sloop-corduroy-cap-wrightsville-beach",
@@ -187,30 +160,13 @@
     ]
    ],
    "studio": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/7042525475132206278_2048.jpg?v=1795318073",
-   "lookbook": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-lookbook-the-sloop-corduroy-cap-wrightsville-beach-1.png",
+   "lookbook": "",
    "town": "wrightsville-beach",
    "type": "hats",
    "color": "Navy",
    "added": "2026-11-21",
    "featured": true,
-   "motif": "boats-buoys",
-   "gallery": [
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-lookbook-the-sloop-corduroy-cap-wrightsville-beach-2.png",
-     "alt": "AI-generated lookbook of the Wrightsville Beach Hat, Sloop Corduroy Cap by ShoreList",
-     "styled": true
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-lookbook-the-sloop-corduroy-cap-wrightsville-beach-3.png",
-     "alt": "AI-generated lookbook of the Wrightsville Beach Hat, Sloop Corduroy Cap by ShoreList",
-     "styled": true
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-lookbook-the-sloop-corduroy-cap-wrightsville-beach-4.png",
-     "alt": "AI-generated lookbook of the Wrightsville Beach Hat, Sloop Corduroy Cap by ShoreList",
-     "styled": true
-    }
-   ]
+   "motif": "boats-buoys"
   },
   {
    "id": "the-blue-crab-embroidered-crewneck-kure-beach",
@@ -249,29 +205,7 @@
    "color": "White",
    "added": "2026-11-21",
    "motif": "sea-life",
-   "lookbook": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-lookbook-the-blue-crab-embroidered-crewneck-kure-beach-1.png",
-   "gallery": [
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-lookbook-the-blue-crab-embroidered-crewneck-kure-beach-2.png",
-     "alt": "AI-generated lookbook of the Kure Beach Blue Crab Embroidered Crewneck by ShoreList",
-     "styled": true
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-lookbook-the-blue-crab-embroidered-crewneck-kure-beach-3.png",
-     "alt": "AI-generated lookbook of the Kure Beach Blue Crab Embroidered Crewneck by ShoreList",
-     "styled": true
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-lookbook-the-blue-crab-embroidered-crewneck-kure-beach-4.png",
-     "alt": "AI-generated lookbook of the Kure Beach Blue Crab Embroidered Crewneck by ShoreList",
-     "styled": true
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-lookbook-the-blue-crab-embroidered-crewneck-kure-beach-5.png",
-     "alt": "AI-generated lookbook of the Kure Beach Blue Crab Embroidered Crewneck by ShoreList",
-     "styled": true
-    }
-   ]
+   "lookbook": ""
   },
   {
    "id": "kure-beach-lifeguard-stand-embroidered-crewneck-sweatshirt",
@@ -1055,7 +989,7 @@
    "cut": "unisex",
    "store": "shopify",
    "studio": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/1681256103521192887_2048_1000x.jpg?v=1795412454",
-   "lookbook": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-lookbook-airlie-oak-wilmington-all-over-print-tote-bag-1.png",
+   "lookbook": "",
    "facts": [
     [
      "Size",
@@ -1073,8 +1007,7 @@
      "Print",
      "Airlie Oak illustration printed on the bag body, not embroidered"
     ]
-   ],
-   "gallery": []
+   ]
   },
   {
    "id": "airlie-oak-wilmington-printed-garment-dyed-tee",
@@ -1432,9 +1365,7 @@
      "White"
     ]
    ],
-   "studio": null,
-   "lookbook": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-lookbook-the-lifeguard-stand-bucket-hat-carolina-beach-1.png",
-   "gallery": []
+   "studio": null
   },
   {
    "id": "the-lifeguard-stand-canvas-tote-carolina-beach",
@@ -1475,8 +1406,7 @@
      "Cream, Bone"
     ]
    ],
-   "lookbook": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-lookbook-the-lifeguard-stand-canvas-tote-carolina-beach-1.png",
-   "gallery": []
+   "lookbook": ""
   },
   {
    "id": "the-lifeguard-stand-dad-hat-carolina-beach",
@@ -1599,8 +1529,7 @@
      "Cream, Bone"
     ]
    ],
-   "lookbook": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-lookbook-carolina-beach-megalodon-tooth-printed-canvas-tote-1.png",
-   "gallery": []
+   "lookbook": ""
   },
   {
    "id": "the-blue-crab-dad-hat-kure-beach",
@@ -1640,9 +1569,7 @@
      "Colors",
      "Stone, Khaki"
     ]
-   ],
-   "lookbook": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-lookbook-the-blue-crab-dad-hat-kure-beach-1.png",
-   "gallery": []
+   ]
   },
   {
    "id": "kure-beach-scallop-shell-printed-canvas-tote-bag",
@@ -1720,9 +1647,7 @@
      "White"
     ]
    ],
-   "studio": null,
-   "lookbook": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-lookbook-the-lifeguard-stand-bucket-hat-kure-beach-1.png",
-   "gallery": []
+   "studio": null
   },
   {
    "id": "the-blue-crab-canvas-tote-kure-beach",
@@ -1763,8 +1688,7 @@
      "Cream, Bone"
     ]
    ],
-   "lookbook": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-lookbook-the-blue-crab-canvas-tote-kure-beach-1.png",
-   "gallery": []
+   "lookbook": ""
   },
   {
    "id": "the-lifeguard-stand-dad-hat-kure-beach",
@@ -1846,8 +1770,7 @@
      "Cream, Bone"
     ]
    ],
-   "lookbook": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-lookbook-the-lifeguard-stand-canvas-tote-kure-beach-1.png",
-   "gallery": []
+   "lookbook": ""
   },
   {
    "id": "kure-beach-sea-turtle-printed-crewneck-sweatshirt",
@@ -2010,8 +1933,7 @@
      "Cream, Bone"
     ]
    ],
-   "lookbook": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-lookbook-kure-beach-sea-turtle-printed-canvas-tote-1.png",
-   "gallery": []
+   "lookbook": ""
   },
   {
    "id": "daymark-corduroy-cap-wrightsville-beach",
@@ -2223,14 +2145,6 @@
      "Care",
      "Machine wash cold inside out, tumble dry low, do not iron the print"
     ]
-   ],
-   "lookbook": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-lookbook-wrightsville-beach-sailfish-printed-garment-dyed-tee-1.png",
-   "gallery": [
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-lookbook-wrightsville-beach-sailfish-printed-garment-dyed-tee-2.png",
-     "alt": "AI-generated lookbook of the Wrightsville Beach Sailfish T-Shirt by ShoreList",
-     "styled": true
-    }
    ]
   },
   {
@@ -2272,14 +2186,7 @@
      "Cream, Bone"
     ]
    ],
-   "lookbook": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-lookbook-wrightsville-beach-sailfish-printed-canvas-tote-1.png",
-   "gallery": [
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-lookbook-wrightsville-beach-sailfish-printed-canvas-tote-2.png",
-     "alt": "AI-generated lookbook of the Wrightsville Beach Sailfish Printed Canvas Tote by ShoreList",
-     "styled": true
-    }
-   ]
+   "lookbook": ""
   },
   {
    "id": "camellia-carolina-coast-kiss-cut-vinyl-sticker-3-inch",
@@ -2638,7 +2545,7 @@
    "cut": "unisex",
    "store": "shopify",
    "studio": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/11774690371034893721_2048.jpg?v=1795446943",
-   "lookbook": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-lookbook-wrightsville-beach-sailfish-framed-art-print-1.png",
+   "lookbook": "",
    "facts": [
     [
      "Sizes",
@@ -2652,8 +2559,7 @@
      "Art",
      "Sailfish illustration with a Wrightsville Beach caption"
     ]
-   ],
-   "gallery": []
+   ]
   },
   {
    "id": "wrightsville-beach-sea-oats-framed-art-print",
@@ -2677,7 +2583,7 @@
    "cut": "unisex",
    "store": "shopify",
    "studio": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/15591723388903573580_2048.jpg?v=1795450556",
-   "lookbook": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-lookbook-wrightsville-beach-sea-oats-framed-art-print-1.png",
+   "lookbook": "",
    "facts": [
     [
      "Sizes",
@@ -2691,8 +2597,7 @@
      "Art",
      "Sea oats illustration with a Wrightsville Beach caption"
     ]
-   ],
-   "gallery": []
+   ]
   },
   {
    "id": "sea-oats-carolina-coast-insulated-stainless-tumbler-20-oz",
@@ -2751,7 +2656,7 @@
    "cut": "unisex",
    "store": "shopify",
    "studio": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/12106373145236340930_1200.jpg?v=1795451456",
-   "lookbook": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-lookbook-sea-oats-carolina-coast-kiss-cut-vinyl-sticker-3-inch-1.png",
+   "lookbook": "",
    "facts": [
     [
      "Size",
@@ -2765,13 +2670,6 @@
      "Art",
      "Sea oats illustration"
     ]
-   ],
-   "gallery": [
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-lookbook-sea-oats-carolina-coast-kiss-cut-vinyl-sticker-3-inch-2.png",
-     "alt": "AI-generated lookbook of the Sea Oats Carolina Coast Kiss-Cut Vinyl Sticker, 3 inch by ShoreList",
-     "styled": true
-    }
    ]
   },
   {
@@ -2961,8 +2859,7 @@
    "type": "hats",
    "color": "Navy Blue",
    "added": "2026-11-21",
-   "lookbook": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-lookbook-the-blue-crab-corduroy-cap-kure-beach-1.png",
-   "gallery": []
+   "lookbook": ""
   },
   {
    "id": "the-sloop-cuffed-beanie-wrightsville-beach",
@@ -3077,8 +2974,7 @@
    "type": "hats",
    "color": "Navy",
    "added": "2026-11-21",
-   "lookbook": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-lookbook-the-blue-crab-cuffed-beanie-kure-beach-1.png",
-   "gallery": []
+   "lookbook": ""
   },
   {
    "id": "daymark-blue-crab-crewneck",
@@ -3137,9 +3033,7 @@
      "Colors",
      "Ivory, Peachy"
     ]
-   ],
-   "lookbook": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-lookbook-the-blue-crab-rope-cap-kure-beach-1.png",
-   "gallery": []
+   ]
   },
   {
    "id": "the-lifeguard-stand-rope-cap-carolina-beach",
@@ -3176,9 +3070,7 @@
      "Colors",
      "Ivory, Chambray, Peachy"
     ]
-   ],
-   "lookbook": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-lookbook-the-lifeguard-stand-rope-cap-carolina-beach-1.png",
-   "gallery": []
+   ]
   },
   {
    "id": "the-lifeguard-stand-rope-cap-kure-beach",
@@ -3213,9 +3105,7 @@
      "Colors",
      "Ivory, Chambray, Peachy"
     ]
-   ],
-   "lookbook": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-lookbook-the-lifeguard-stand-rope-cap-kure-beach-1.png",
-   "gallery": []
+   ]
   },
   {
    "id": "wrightsville-beach-sloop-printed-mug",
@@ -3546,23 +3436,11 @@
     ]
    ],
    "studio": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/16675080237515692816_2048.jpg?v=1795234262",
-   "lookbook": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-lookbook-wrightsville-beach-can-cooler-1.png",
+   "lookbook": "",
    "town": "wrightsville-beach",
    "type": "coolers",
    "color": "Navy",
-   "added": "2026-11-20",
-   "gallery": [
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-lookbook-wrightsville-beach-can-cooler-2.png",
-     "alt": "AI-generated lookbook of the Wrightsville Beach Can Cooler by ShoreList",
-     "styled": true
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-lookbook-wrightsville-beach-can-cooler-3.png",
-     "alt": "AI-generated lookbook of the Wrightsville Beach Can Cooler by ShoreList",
-     "styled": true
-    }
-   ]
+   "added": "2026-11-20"
   },
   {
    "id": "carolina-beach-can-cooler",
@@ -3672,23 +3550,11 @@
     ]
    ],
    "studio": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/5725671387617568149_2048.jpg?v=1795235170",
-   "lookbook": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-lookbook-wrightsville-beach-christmas-ornament-2026-1.png",
+   "lookbook": "",
    "town": "wrightsville-beach",
    "type": "ornaments",
    "added": "2026-11-20",
-   "motif": "boats-buoys",
-   "gallery": [
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-lookbook-wrightsville-beach-christmas-ornament-2026-2.png",
-     "alt": "AI-generated lookbook of the Wrightsville Beach Christmas Ornament 2026 by ShoreList",
-     "styled": true
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-lookbook-wrightsville-beach-christmas-ornament-2026-3.png",
-     "alt": "AI-generated lookbook of the Wrightsville Beach Christmas Ornament 2026 by ShoreList",
-     "styled": true
-    }
-   ]
+   "motif": "boats-buoys"
   },
   {
    "id": "wrightsville-beach-scallop-shell-printed-mug",
