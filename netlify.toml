@@ -401,9 +401,12 @@
   force = true
 
 [[redirects]]
+  # force: without it Netlify's directory handling 301s /things-to-do to /things-to-do/,
+  # which contradicts the canonical (no slash). Keep forced so the canonical URL serves 200.
   from = "/things-to-do"
   to = "/things-to-do/index.html"
   status = 200
+  force = true
 
 [[redirects]]
   from = "/things-to-do/:slug"
