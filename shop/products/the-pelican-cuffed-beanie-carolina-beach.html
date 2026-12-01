@@ -34,38 +34,54 @@ window.addEventListener('load',function(){
 <link rel="stylesheet" href="/luxe.css"/>
 <link rel="stylesheet" href="/tokens.css"/>
 <link rel="stylesheet" href="/store-pages.css"/>
+<link rel="stylesheet" href="/shop-product.css"/>
 <script data-idle="/luxe.js"></script>
 </head>
 <body class="ev-page">
 <a class="skip-link" href="#main">Skip to content</a>
 <nav class="ev-nav" aria-label="Primary"><a class="nav-logo" href="/" aria-label="ShoreList home">Shore<span>List</span></a><div class="nav-right"><a href="/shop">Shop</a><a href="/shop/carolina-beach">Carolina Beach</a><a href="/gift-finder">Gift finder</a></div></nav>
-<style>.pp-h{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;font-size:1.25rem;margin:28px 0 10px}.pp-rel,.pp-rel li{list-style:none!important;padding:0!important;margin-left:0!important}.pp-rel{margin:0 0 18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px}.pp-rel a{display:flex;flex-direction:column;gap:6px;color:inherit;text-decoration:none;font-size:.9rem;line-height:1.35}.pp-rel img{width:100%;height:auto;border-radius:4px;background:#eee}.pp-rel b{font-weight:500}</style>
-<main id="main">
-<header class="ev-hero ev-hero-sub"><div class="ev-wrap">
-<p class="ev-eye"><i></i>Carolina Beach</p>
-<h1>Carolina Beach Pelican Cuffed Beanie</h1>
-<p class="ev-lede">A brown pelican embroidered on the cuff of a classic knit beanie. Made to order. The price below is the shop catalog price before shipping and tax.</p>
-</div></header>
-<section id="events-feed" aria-label="Carolina Beach Pelican Cuffed Beanie"><div class="ef-in"><div class="tp-in gg-wide">
-<p><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/5161036051979177776_2048.jpg?v=1795401924" alt="Studio photo of the Carolina Beach Pelican Cuffed Beanie." width="800" height="1000" decoding="async"/></p>
-<p class="gg-price">$30</p>
-<div class="tp-opts"><p><b>Size</b> One size</p><p><b>Color</b> Navy, Olive, Spruce</p></div>
-<dl class="tp-facts"><div><dt>Fit</dt><dd>Classic cuffed beanie, one size</dd></div><div><dt>Fabric</dt><dd>Soft acrylic knit with a fold-up cuff</dd></div><div><dt>Colors</dt><dd>Navy, Spruce, Olive</dd></div></dl>
-<p class="made-note">Made to order. Shipping, tax and the delivery estimate are shown at checkout.</p>
-<p><a class="nav-book" href="https://shorelist.myshopify.com/products/the-pelican-cuffed-beanie-carolina-beach?utm_source=shorelist.net&amp;utm_medium=product&amp;utm_campaign=shop-product&amp;utm_content=the-pelican-cuffed-beanie-carolina-beach" rel="noopener">Choose options at ShoreList Shop</a></p>
-<p class="trust">Designed in Wilmington, NC &middot; Secure checkout &middot; Questions? hello via the <a href="mailto:rj@shorelist.net">contact page</a></p>
-<p class="trust">Made to order just for you. If your item arrives damaged, defective or misprinted, contact us and we'll replace it.</p>
+<main id="main" class="pp">
+<p class="pp-crumb"><a href="/shop">Shop</a> <span aria-hidden="true">/</span> <a href="/shop/carolina-beach">Carolina Beach</a></p>
+<div class="pp-grid">
+<div class="pp-gal">
+<div class="pp-main"><img id="ppImg" src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/5161036051979177776_2048_1200x.jpg?v=1795401924" alt="Studio photo of the Carolina Beach Pelican Cuffed Beanie." width="800" height="1000" fetchpriority="high" decoding="async"/></div>
+<div class="pp-th" role="group" aria-label="Photos"><button type="button" aria-pressed="true" data-src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/5161036051979177776_2048_1200x.jpg?v=1795401924" data-alt="Studio photo of the Carolina Beach Pelican Cuffed Beanie." aria-label="Photo 1 of 3"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/5161036051979177776_2048_160x.jpg?v=1795401924" alt="" width="64" height="80" loading="lazy" decoding="async"/></button><button type="button" aria-pressed="false" data-src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/10754155865723586346_2048_1200x.jpg?v=1795401923" data-alt="Carolina Beach Pelican Cuffed Beanie, Olive" aria-label="Photo 2 of 3"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/10754155865723586346_2048_160x.jpg?v=1795401923" alt="" width="64" height="80" loading="lazy" decoding="async"/></button><button type="button" aria-pressed="false" data-src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/2987194900095621589_2048_1200x.jpg?v=1795401923" data-alt="Carolina Beach Pelican Cuffed Beanie, Spruce" aria-label="Photo 3 of 3"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/2987194900095621589_2048_160x.jpg?v=1795401923" alt="" width="64" height="80" loading="lazy" decoding="async"/></button></div>
 
+</div>
+<div class="pp-buy">
+<p class="pp-town">Carolina Beach</p>
+<h1>Carolina Beach Pelican Cuffed Beanie</h1>
+<p class="pp-price" id="ppPrice">$30</p>
+<p class="pp-lede">A brown pelican embroidered on the cuff of a classic knit beanie.</p>
+<ul class="pp-trust"><li>Made to order just for you.</li><li>Shipping, tax and the delivery estimate are shown at checkout.</li><li>Arrives damaged, defective or misprinted? We'll replace it.</li></ul>
+<div class="pp-pick" data-slbag-pick data-handle="the-pelican-cuffed-beanie-carolina-beach" data-name="Carolina Beach Pelican Cuffed Beanie" data-img="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/5161036051979177776_2048.jpg?v=1795401924">
+<div class="tp-opts"><p><b>Size</b> One size</p><p><b>Color</b> Navy, Olive, Spruce</p></div>
+<p><a class="nav-book buy" href="https://shorelist.myshopify.com/products/the-pelican-cuffed-beanie-carolina-beach?utm_source=shorelist.net&amp;utm_medium=product&amp;utm_campaign=shop-product&amp;utm_content=the-pelican-cuffed-beanie-carolina-beach" data-handle="the-pelican-cuffed-beanie-carolina-beach" rel="noopener">Choose color and size</a></p>
+</div>
+<p class="pp-size"><a href="/size-guide">Size guide</a></p>
+<dl class="tp-facts"><div><dt>Fit</dt><dd>Classic cuffed beanie, one size</dd></div><div><dt>Fabric</dt><dd>Soft acrylic knit with a fold-up cuff</dd></div><div><dt>Colors</dt><dd>Navy, Spruce, Olive</dd></div></dl>
+<p class="pp-help">Questions? Email <a href="mailto:rj@shorelist.net">rj@shorelist.net</a>. See <a href="/shipping-returns">delivery and returns</a>.</p>
+</div>
+</div>
+<section class="pp-more">
 <h2 class="pp-h">About Carolina Beach</h2>
 <p>Carolina Beach sits about 30 minutes south of downtown Wilmington, with its classic boardwalk, a fishing pier and Carolina Beach State Park, where Venus flytraps grow wild. <a href="/carolina-beach">Carolina Beach guide</a>.</p>
 <h2 class="pp-h">More from the Carolina Beach shop</h2><ul class="pp-rel"><li><a href="/shop/products/carolina-beach-lifeguard-stand-embroidered-crewneck-sweatshirt"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/13000623743151575142_2048.jpg" alt="Studio photo of the Carolina Beach Lifeguard Stand Embroidered Crewneck Sweatshirt." width="160" height="200" loading="lazy" decoding="async"/><span>Carolina Beach Lifeguard Stand Embroidered Crewneck Sweatshirt</span><b>$88</b></a></li><li><a href="/shop/products/carolina-beach-blue-crab-embroidered-crewneck"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/15470732138873385796_2048.jpg?v=1795836318" alt="Studio mockup of the Carolina Beach Blue Crab Embroidered Crewneck in white, with a small blue crab and CB on the chest." width="160" height="200" loading="lazy" decoding="async"/><span>Carolina Beach Blue Crab Embroidered Crewneck</span><b>From $88</b></a></li><li><a href="/shop/products/the-pelican-embroidered-crewneck-carolina-beach"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/17511693076647559523_2048.jpg?v=1795401935" alt="Studio photo of the Carolina Beach Pelican Embroidered Crewneck." width="160" height="200" loading="lazy" decoding="async"/><span>Carolina Beach Pelican Embroidered Crewneck</span><b>$88</b></a></li><li><a href="/shop/products/carolina-beach-lifeguard-stand-printed-throw-pillow"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/12353768058891167259_2048.jpg?v=1795397785" alt="Studio photo of the Carolina Beach Lifeguard Stand Printed Throw Pillow." width="160" height="200" loading="lazy" decoding="async"/><span>Carolina Beach Lifeguard Stand Printed Throw Pillow</span><b>$42</b></a></li></ul>
-<p>This page is the ShoreList address for the piece. Checkout still runs on the shop, where shipping and tax are shown before you pay. See <a href="/shipping-returns">shipping and returns</a>, the <a href="/shop/carolina-beach">Carolina Beach shop</a>, and the <a href="/gift-finder">gift finder</a>.</p>
-</div></div></section>
+</section>
 </main>
 <footer class="ev-foot"><div>&copy; 2026 ShoreList LLC &middot; Wilmington, NC &amp; the Beaches</div><div><a href="/shop">Shop</a><a href="/gift-guide">Gift guide</a><a href="/shipping-returns">Shipping &amp; Returns</a><a href="/legal">Privacy &amp; Terms</a></div></footer>
 <script src="/attrib.js" defer></script>
+<script src="/shop-cart.js" defer></script>
 <script>
-(function(){var a=document.querySelector('a.nav-book');if(!a)return;a.addEventListener('click',function(){try{var attrib=window.ShoreAttrib&&window.ShoreAttrib.get();if(!attrib)return;var u=new URL(a.href,location.origin);if(u.hostname!=='shorelist.myshopify.com')return;var map={utm_source:'source',utm_medium:'medium',utm_campaign:'campaign'};Object.keys(map).forEach(function(k){if(typeof attrib[k]==='string'&&attrib[k]){if(!u.searchParams.get(k))u.searchParams.set(k,attrib[k]);u.searchParams.set('attributes[shorelist_'+map[k]+']',attrib[k]);}});a.href=u.toString();}catch(e){}});})();
+(function(){
+  var main=document.getElementById('ppImg'),price=document.getElementById('ppPrice');
+  var th=document.querySelector('.pp-th');
+  function show(src,alt){if(!src||!main)return;main.src=src;if(alt!=null)main.alt=alt;}
+  if(th)th.addEventListener('click',function(e){var b=e.target.closest('button[data-src]');if(!b)return;[].forEach.call(th.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});show(b.getAttribute('data-src'),b.getAttribute('data-alt'));});
+  function fmt(n){return '$'+(Math.round(n*100)%100===0?n.toFixed(0):n.toFixed(2));}
+  document.addEventListener('slbagvariant',function(e){var x=e.detail||{};if(x.image){var f=x.image.split('?')[0].split('/').pop(),stem=f.slice(0,f.lastIndexOf('.')),hit=null;if(th)[].forEach.call(th.querySelectorAll('button[data-src]'),function(b){if(!hit&&b.getAttribute('data-src').indexOf(stem)>-1)hit=b;});if(hit){[].forEach.call(th.querySelectorAll('button'),function(y){y.setAttribute('aria-pressed',y===hit?'true':'false');});show(hit.getAttribute('data-src'),hit.getAttribute('data-alt'));}}if(price&&typeof x.price==='number')price.textContent=(x.from?'From ':'')+fmt(x.price);});
+  var a=document.querySelector('a.nav-book');if(!a)return;a.addEventListener('click',function(){try{var attrib=window.ShoreAttrib&&window.ShoreAttrib.get();if(!attrib)return;var u=new URL(a.href,location.origin);if(u.hostname!=='shorelist.myshopify.com')return;var map={utm_source:'source',utm_medium:'medium',utm_campaign:'campaign'};Object.keys(map).forEach(function(k){if(typeof attrib[k]==='string'&&attrib[k]){if(!u.searchParams.get(k))u.searchParams.set(k,attrib[k]);u.searchParams.set('attributes[shorelist_'+map[k]+']',attrib[k]);}});a.href=u.toString();}catch(e){}});
+})();
 </script>
 </body>
 </html>

@@ -1,0 +1,45 @@
+/* ShoreList product page: photo gallery on the left, buy box on the right (stacked on phones).
+   Colors and sizes are chosen in the buy box and go straight into the bag on this site. */
+.pp{max-width:1180px;margin:0 auto;padding:18px clamp(16px,3.2vw,40px) 56px}
+.pp-crumb{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;margin:0 0 14px;opacity:.75}
+.pp-crumb a{text-decoration:none}.pp-crumb a:hover{text-decoration:underline}
+.pp-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.pp-gal{display:flex;flex-direction:column;gap:10px;min-width:0}
+.pp-main{background:#fff;display:flex;align-items:center;justify-content:center;aspect-ratio:4/5;overflow:hidden}
+.pp-main img{width:100%;height:100%;object-fit:contain;display:block}
+.pp-th{display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}
+.pp-th button{flex:none;width:64px;height:80px;padding:0;border:1px solid rgba(14,31,51,.18);background:#fff;cursor:pointer;opacity:.75;border-radius:2px}
+.pp-th button[aria-pressed=true]{opacity:1;border-color:#0E1F33;box-shadow:inset 0 0 0 1px #0E1F33}
+.pp-th img{width:100%;height:100%;object-fit:contain;display:block}
+.pp-ai{font-size:.78rem;opacity:.75}
+.pp-buy{position:sticky;top:calc(var(--ev-hdr,64px) + 18px);display:flex;flex-direction:column;gap:14px}
+.pp-town{font:500 .72rem 'DM Mono',ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.pp-buy h1{font-family:'Libre Caslon Display',Georgia,serif;font-weight:400;font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.12}
+.pp-price{font-size:1.25rem;font-weight:500}
+.pp-lede{font-size:.98rem;opacity:.9}
+.pp-trust{display:flex;flex-direction:column;gap:4px;font-size:.86rem;border-top:1px solid rgba(14,31,51,.14);border-bottom:1px solid rgba(14,31,51,.14);padding:10px 0}
+.pp-trust li{padding-left:18px;position:relative}.pp-trust li::before{content:'';position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:#9FC3B8}
+.pp-pick .tp-opts p{font-size:.92rem;margin:0 0 6px}
+.pp-pick .nav-book{display:flex;align-items:center;justify-content:center;min-height:50px;padding:0 20px;background:#0E1F33;color:#F4F1EA;text-decoration:none;font:700 .78rem 'DM Sans',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;border-radius:2px}
+.pp-pick .slbag-go{width:100%}
+.pp-size{font-size:.88rem}.pp-size a{font-weight:500}
+.pp-buy .tp-facts{margin:0;font-size:.86rem;border-top:1px solid rgba(14,31,51,.14)}
+.pp-buy .tp-facts div{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid rgba(14,31,51,.1)}
+.pp-buy .tp-facts dt{flex:none;width:32%;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;opacity:.7;padding-top:2px}
+.pp-buy .tp-facts dd{margin:0;flex:1}
+.pp-help{font-size:.84rem;opacity:.85}
+@media(max-width:820px){
+  .pp{padding-top:10px}
+  .pp-grid{grid-template-columns:1fr;gap:18px}
+  .pp-main{aspect-ratio:auto;max-height:58svh}
+  .pp-main img{max-height:58svh;width:auto;max-width:100%}
+  .pp-buy{position:static}
+}
+@media(max-width:480px){.ev-nav .nav-right a[href="/gift-finder"]{display:none}}
+.pp-more{max-width:1180px;margin:0 auto;padding:8px 20px 40px}
+.pp-h{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;font-size:1.25rem;margin:28px 0 10px}
+.pp-rel,.pp-rel li{list-style:none!important;padding:0!important;margin-left:0!important}
+.pp-rel{margin:0 0 18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px}
+.pp-rel a{display:flex;flex-direction:column;gap:6px;color:inherit;text-decoration:none;font-size:.9rem;line-height:1.35}
+.pp-rel img{width:100%;height:auto;border-radius:4px;background:#eee}
+.pp-rel b{font-weight:500}

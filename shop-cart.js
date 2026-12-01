@@ -134,8 +134,10 @@
     '.slbag-pre dt{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;opacity:.7;flex:none;width:36%}' +
     '.slbag-pre dd{margin:0;flex:1;text-align:right}.slbag-pre a{color:inherit;font-weight:500}' +
     'nav.sl-hdr .sl-tools .sl-bag{padding:0 12px}' +
+    'nav.ev-nav .nav-right .sl-bag{background:none;border:1px solid rgba(217,199,163,.5);border-radius:2px;color:#D9C7A3;font:500 .76rem "DM Sans",system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;white-space:nowrap;padding:0 12px;min-height:40px;cursor:pointer}' +
+    '.slbag-inl{display:flex;flex-direction:column;gap:14px}.slbag-inl .slbag-lbl b{font-weight:500;letter-spacing:normal;text-transform:none}' +
     '@media(max-width:560px){nav.sl-hdr .sl-tools .sl-srch span{display:none}}' +
-    '@media (prefers-color-scheme:dark){dialog.slbag{background:#0E1F33;color:#F4F1EA}.slbag-opt,.slbag-qty button{border-color:rgba(244,241,234,.35)}.slbag-opt[aria-pressed=true]{background:#F4F1EA;color:#0E1F33;border-color:#F4F1EA}.slbag-go{background:#F4F1EA;color:#0E1F33;border-color:#F4F1EA}.slbag-go:hover{background:transparent;color:#F4F1EA}.slbag-go.ghost{background:transparent;color:#F4F1EA}.slbag-go.ghost:hover{background:#F4F1EA;color:#0E1F33}.slbag-sum,.slbag-pre,.slbag-pre div{border-color:rgba(244,241,234,.2)}.slbag-two{border-color:rgba(244,241,234,.3)}.slbag-line .warn{color:#D9C7A3}.slbag-head img,.slbag-line img{background:#0E1F33}}';
+    '@media (prefers-color-scheme:dark){dialog.slbag{background:#0E1F33;color:#F4F1EA}dialog.slbag .slbag-opt,dialog.slbag .slbag-qty button{border-color:rgba(244,241,234,.35)}dialog.slbag .slbag-opt[aria-pressed=true]{background:#F4F1EA;color:#0E1F33;border-color:#F4F1EA}dialog.slbag .slbag-go{background:#F4F1EA;color:#0E1F33;border-color:#F4F1EA}dialog.slbag .slbag-go:hover{background:transparent;color:#F4F1EA}dialog.slbag .slbag-go.ghost{background:transparent;color:#F4F1EA}dialog.slbag .slbag-go.ghost:hover{background:#F4F1EA;color:#0E1F33}dialog.slbag .slbag-sum,dialog.slbag .slbag-pre,dialog.slbag .slbag-pre div{border-color:rgba(244,241,234,.2)}dialog.slbag .slbag-two{border-color:rgba(244,241,234,.3)}dialog.slbag .slbag-line .warn{color:#D9C7A3}dialog.slbag .slbag-head img,dialog.slbag .slbag-line img{background:#0E1F33}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   /* ---------- bag button: always in the header ---------- */
@@ -150,7 +152,13 @@
   function mountBtn() {
     if (btn.parentNode) return true;
     var nav = document.querySelector('nav.sl-hdr');
-    if (!nav) return false;
+    if (!nav) {
+      /* product and store pages use the short ev-nav header: put the bag at its right end */
+      var right = document.querySelector('nav.ev-nav .nav-right');
+      if (!right) return false;
+      right.appendChild(btn);
+      return true;
+    }
     var box = nav.querySelector('.sl-tools');
     if (!box) { box = document.createElement('div'); box.className = 'sl-tools'; nav.insertBefore(box, nav.querySelector('.sl-burger')); }
     searchBtn = document.createElement('button'); searchBtn.type = 'button'; searchBtn.className = 'sl-srch'; searchBtn.setAttribute('aria-label', 'Search ShoreList');
@@ -196,66 +204,87 @@
       (cartMode ? '' : '<div><dt>Checkout</dt><dd>Shipping and tax are shown at checkout.</dd></div>') + '</dl>';
   }
 
-  /* ---------- option picker ---------- */
-  var cur = null;
+  /* ---------- option picker ----------
+     One picker serves two places: the Choose options dialog, and a picker mounted inline on the page
+     (quick view, product page) on any element with data-slbag-pick. Each place keeps its own state. */
+  var cur = null; /* the dialog's state */
   var pickRequest = 0;
-  function matchVariant() {
-    if (!cur) return null;
-    return cur.p.variants.filter(function (v) { return v.options.every(function (o, k) { return o === cur.sel[k]; }); })[0] || null;
+  var inlineSeq = 0;
+  function matchVariant(s) {
+    if (!s) return null;
+    return s.p.variants.filter(function (v) { return v.options.every(function (o, k) { return o === s.sel[k]; }); })[0] || null;
   }
-  function paintPick() {
-    var p = cur.p, v = matchVariant();
+  function lowest(p) {
+    var a = p.variants.filter(function (v) { return v.available; }).map(function (v) { return v.price; });
+    return a.length ? Math.min.apply(null, a) : null;
+  }
+  function paintPick(s) {
+    var p = s.p, v = matchVariant(s);
     var available = p.variants.filter(function (variant) { return variant.available; });
-    var body = pick.querySelector('.slbag-in');
-    var img = (v && v.image) || cur.img || p.image;
-    var h = '<div class="slbag-head">' + (img ? '<img alt="" src="' + esc(img) + '"/>' : '') + '<div><h3 id="slbagPickT">' + esc(cur.name || p.title) + '</h3><div class="slbag-price">' + (v ? money(v.price) : '') + '</div></div></div>';
+    var img = (v && v.image) || s.img || p.image;
+    var uid = s.inline ? s.uid : 'slbag';
+    var h = s.inline ? '' : '<div class="slbag-head">' + (img ? '<img alt="" src="' + esc(img) + '"/>' : '') + '<div><h3 id="slbagPickT">' + esc(s.name || p.title) + '</h3><div class="slbag-price">' + (v ? money(v.price) : '') + '</div></div></div>';
     p.options.forEach(function (o, k) {
       if (o.values.length === 1 && /^(title|default title)$/i.test(o.name + '')) return;
-      h += '<div role="group" aria-labelledby="slbagOpt' + k + '"><span class="slbag-lbl" id="slbagOpt' + k + '">' + esc(o.name) + '</span><div class="slbag-opts">' + o.values.map(function (val) {
+      var chosen = s.sel[k];
+      h += '<div role="group" aria-labelledby="' + uid + 'Opt' + k + '"><span class="slbag-lbl" id="' + uid + 'Opt' + k + '">' + esc(o.name) + (s.inline && chosen ? ': <b>' + esc(chosen) + '</b>' : '') + '</span><div class="slbag-opts">' + o.values.map(function (val) {
         var ok = available.some(function (x) { return x.options[k] === val; });
-        return '<button type="button" class="slbag-opt" data-k="' + k + '" data-v="' + esc(val) + '" aria-pressed="' + (cur.sel[k] === val) + '"' + (ok ? '' : ' disabled') + '>' + esc(val) + '</button>';
+        return '<button type="button" class="slbag-opt" data-k="' + k + '" data-v="' + esc(val) + '" aria-pressed="' + (chosen === val) + '"' + (ok ? '' : ' disabled') + '>' + esc(val) + '</button>';
       }).join('') + '</div></div>';
     });
     var ready = v && v.available;
     var label = available.length ? (v ? 'Sold out in this option' : 'Choose your options') : 'Sold out';
-    h += '<button type="button" class="slbag-go" id="slbagAdd"' + (ready ? '' : ' disabled') + '>' + (ready ? 'Add to bag' : label) + '</button>';
+    h += '<button type="button" class="slbag-go" data-add="1"' + (s.inline ? '' : ' id="slbagAdd"') + (ready ? '' : ' disabled') + '>' + (ready ? 'Add to bag' + (s.inline ? ' · ' + money(v.price) : '') : label) + '</button>';
     h += '<p class="slbag-msg" role="status" aria-live="polite"></p>';
-    h += preBlock(cur.name || p.title, false);
-    h += '<p class="slbag-note"><a href="' + esc(cur.url) + '" target="_blank" rel="noopener" style="color:inherit">Full product details</a></p>';
-    body.innerHTML = h;
+    if (!s.inline) {
+      h += preBlock(s.name || p.title, false);
+      h += '<p class="slbag-note"><a href="' + esc(s.url) + '" style="color:inherit">Full product details</a></p>';
+    }
+    s.root.innerHTML = h;
+    if (s.inline) {
+      var shownPrice = v ? v.price : lowest(p);
+      var key = (v && v.image || '') + '|' + shownPrice + '|' + !!v;
+      if (key !== s.last) {
+        s.last = key;
+        try { s.root.dispatchEvent(new CustomEvent('slbagvariant', { bubbles: true, detail: { image: v && v.image || '', price: shownPrice, from: !v && p.variants.length > 1, chosen: !!v } })); } catch (e) {}
+      }
+    }
   }
-  pick.addEventListener('click', function (e) {
+  function onPick(s, e) {
     var o = e.target.closest ? e.target.closest('.slbag-opt') : null;
-    if (o && cur) {
+    if (o) {
       var ok = o.getAttribute('data-k'), ov = o.getAttribute('data-v');
       var index = Number(ok);
-      var compatible = cur.p.variants.filter(function (v) { return v.available && v.options[index] === ov; });
-      cur.sel[index] = ov;
+      var compatible = s.p.variants.filter(function (v) { return v.available && v.options[index] === ov; });
+      s.sel[index] = ov;
       /* Keep prior choices that can still form an available combination with the new one. */
-      cur.sel.forEach(function (value, k) {
+      s.sel.forEach(function (value, k) {
         if (k === index || value == null) return;
         var matches = compatible.filter(function (v) { return v.options[k] === value; });
         if (matches.length) compatible = matches;
-        else cur.sel[k] = null;
+        else s.sel[k] = null;
       });
-      paintPick();
+      paintPick(s);
       /* the picker was rebuilt: put focus back on the option that was just chosen */
-      var again = pick.querySelectorAll('.slbag-opt');
+      var again = s.root.querySelectorAll('.slbag-opt');
       for (var z = 0; z < again.length; z++) { if (again[z].getAttribute('data-k') === ok && again[z].getAttribute('data-v') === ov) { again[z].focus(); break; } }
       return;
     }
-    if (e.target.id === 'slbagAdd' && cur) {
-      var v = matchVariant(); if (!v || !v.available) return;
-      var c = cur;
+    var add = e.target.closest ? e.target.closest('.slbag-go[data-add]') : null;
+    if (add) {
+      var v = matchVariant(s); if (!v || !v.available) return;
       mutate(function () {
         var line = bag.filter(function (l) { return !l.out && !l.goods && String(l.id) === String(v.id); })[0];
         if (line) { line.qty = Math.min(20, line.qty + 1); line.price = v.price; delete line.gone; }
-        else bag.push({ id: String(v.id), qty: 1, price: v.price, name: c.name || c.p.title, variant: v.title === 'Default Title' ? '' : v.title, img: v.image || c.img || c.p.image, handle: c.p.handle });
+        else bag.push({ id: String(v.id), qty: 1, price: v.price, name: s.name || s.p.title, variant: v.title === 'Default Title' ? '' : v.title, img: v.image || s.img || s.p.image, handle: s.p.handle });
       });
-      track('add_to_cart', { currency: 'USD', value: v.price, items: [{ item_id: c.p.handle, item_name: c.name || c.p.title, item_variant: v.title, price: v.price, quantity: 1 }] });
-      shut(pick); openDrawer();
+      track('add_to_cart', { currency: 'USD', value: v.price, items: [{ item_id: s.p.handle, item_name: s.name || s.p.title, item_variant: v.title, price: v.price, quantity: 1 }] });
+      if (!s.inline) shut(pick);
+      else { var qv = s.root.closest ? s.root.closest('dialog[open]') : null; if (qv && qv.close) qv.close(); }
+      openDrawer();
     }
-  });
+  }
+  pick.addEventListener('click', function (e) { if (cur) onPick(cur, e); });
   /* Lookup failed: no popup (blocked outside a tap on mobile). Keep the dialog open with a real link. */
   function fail(url, name) {
     cur = null;
@@ -293,13 +322,42 @@
     if (!r.ok) throw new Error('variants');
     return r.json();
   }).then(function (j) { variantBook = j && typeof j === 'object' ? j : {}; return variantBook; }).catch(function () { variantBook = {}; return variantBook; });
+  function firstSel(p) {
+    var sel = p.options.map(function (o) { return o.values.length === 1 ? o.values[0] : null; });
+    return p.variants.length === 1 ? p.variants[0].options.slice() : sel;
+  }
   function useProduct(p, handle, url, name, img, seen) {
     if (!p.handle) p.handle = handle;
-    cur = { p: p, url: url, name: name, img: img, sel: p.options.map(function (o) { return o.values.length === 1 ? o.values[0] : null; }) };
-    if (p.variants.length === 1) cur.sel = p.variants[0].options.slice();
-    paintPick();
+    cur = { p: p, url: url, name: name, img: img, sel: firstSel(p), root: pick.querySelector('.slbag-in') };
+    paintPick(cur);
     if (!seen) track('view_item', { currency: 'USD', value: p.variants[0].price, items: [{ item_id: p.handle, item_name: name || p.title, price: p.variants[0].price }] });
   }
+  /* Inline picker: choose color and size right on the page, then Add to bag. The element keeps its own
+     fallback (a link to the product page) until the colors and sizes have loaded, so a tap always works. */
+  function mount(el) {
+    if (!el || el.__slbag || !el.getAttribute) return;
+    var handle = String(el.getAttribute('data-handle') || '').toLowerCase();
+    if (!/^[a-z0-9-]+$/.test(handle)) return;
+    el.__slbag = true;
+    var s = { inline: true, uid: 'slbagI' + (++inlineSeq), root: el, url: '/shop/products/' + handle, name: el.getAttribute('data-name') || '', img: el.getAttribute('data-img') || '', p: null, sel: [] };
+    el.addEventListener('click', function (e) { if (s.p) onPick(s, e); });
+    function go(p) {
+      if (!el.isConnected) return;
+      if (!p.handle) p.handle = handle;
+      s.p = p; s.sel = firstSel(p);
+      el.classList.add('slbag-inl');
+      paintPick(s);
+    }
+    variantWait.then(function (book) {
+      var hit = book && book[handle];
+      if (hit && hit.variants && hit.variants.length) { go(hit); return; }
+      fetch('/.netlify/functions/shop-product?handle=' + encodeURIComponent(handle))
+        .then(function (r) { if (!r.ok) throw new Error('lookup'); return r.json(); })
+        .then(function (p) { if (p && p.variants && p.variants.length) go(p); })
+        .catch(function () { /* keep the fallback link */ });
+    });
+  }
+  function mountAll(scope) { var d = scope || document; if (d.querySelectorAll) [].forEach.call(d.querySelectorAll('[data-slbag-pick]'), mount); }
   function liveProduct(handle, url, name, img, seen, request) {
     fetch('/.netlify/functions/shop-product?handle=' + encodeURIComponent(handle))
       .then(function (r) { if (!r.ok) throw new Error('lookup'); return r.json(); })
@@ -375,13 +433,14 @@
   function shopHtml() {
     var sl = shopLines(); if (!sl.length) return '';
     var gone = sl.some(function (l) { return l.gone; }), n = buyable().reduce(function (a, l) { return a + l.qty; }, 0);
-    return '<section class="slbag-grp" aria-labelledby="slbagG1"><h4 id="slbagG1">ShoreList Shop</h4><p class="slbag-gsub">Ships from our Shopify store. These pieces check out together.</p><ul class="slbag-lines">' + sl.map(function (l) {
+    var solo = !outLines().length && !goodsLines().length;
+    return '<section class="slbag-grp" aria-label="ShoreList Shop">' + (solo ? '' : '<h4>ShoreList Shop</h4><p class="slbag-gsub">These pieces check out together in one secure checkout.</p>') + '<ul class="slbag-lines">' + sl.map(function (l) {
       var k = bag.indexOf(l);
       return '<li class="slbag-line">' + (l.img ? '<img alt="" src="' + esc(l.img) + '"/>' : '') + '<div><strong>' + esc(l.name) + '</strong><span>' + esc(l.variant || '') + '</span>' +
         (l.gone ? '<span class="warn">No longer available</span>' : (l.moved ? '<span>Price updated to ' + money(l.price) + '</span>' : '')) +
         '<div class="slbag-qty">' + (l.gone ? '' : '<button type="button" data-d="-1" data-k="' + k + '" aria-label="One fewer">&minus;</button><b>' + l.qty + '</b><button type="button" data-d="1" data-k="' + k + '" aria-label="One more">+</button>') + '<button type="button" class="rm" data-rm="' + k + '">Remove</button></div></div><b>' + (l.gone ? '' : money(l.price * l.qty)) + '</b></li>';
     }).join('') + '</ul>' +
-      (n ? '<div class="slbag-sum"><span>Subtotal</span><span>' + money(total()) + '</span></div><a class="slbag-go" id="slbagPay" href="' + esc(checkoutUrl()) + '">Check out ShoreList Shop items</a><p class="slbag-note">Shipping and tax are added at checkout.</p>' : '<p class="slbag-note">Nothing here can be checked out right now. Remove the unavailable pieces to continue.</p>') +
+      (n ? '<div class="slbag-sum"><span>Subtotal</span><span>' + money(total()) + '</span></div><a class="slbag-go" id="slbagPay" href="' + esc(checkoutUrl()) + '">Checkout</a><p class="slbag-note">Secure checkout by Shopify. Shipping and tax are added there before you pay.</p>' : '<p class="slbag-note">Nothing here can be checked out right now. Remove the unavailable pieces to continue.</p>') +
       (gone ? '<button type="button" class="slbag-go ghost" data-gone="1">Remove unavailable pieces</button>' : '') + '</section>';
   }
   function goodsHtml() {
@@ -474,7 +533,8 @@
     if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var a = e.target && e.target.closest ? e.target.closest('a.buy[href]') : null;
     if (!a || a.id === 'slbagPay') return;
-    var h = handleOf(a.getAttribute('href')); if (!h) return;
+    var dh = String(a.getAttribute('data-handle') || '').toLowerCase();
+    var h = /^[a-z0-9-]+$/.test(dh) ? dh : handleOf(a.getAttribute('href')); if (!h) return;
     e.preventDefault();
     var card = a.closest('.card,.rb-card'), qv = a.closest('#qv');
     var name = '', img = '';
@@ -483,5 +543,6 @@
     start(h, a.getAttribute('href'), name, img, !!qv);
   });
 
-  window.ShoreBag = { open: openDrawer, count: count, addOut: addOut, addGoods: addGoods };
+  window.ShoreBag = { open: openDrawer, count: count, addOut: addOut, addGoods: addGoods, mount: mount };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { mountAll(); }); else mountAll();
 })();

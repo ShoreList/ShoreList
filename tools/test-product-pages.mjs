@@ -1,5 +1,6 @@
 // Product pages must exist on shorelist.net, canonicalize here, and match the catalog price.
 import fs from 'node:fs';
+import vm from 'node:vm';
 
 const cat = JSON.parse(fs.readFileSync('shop-catalog.json', 'utf8'));
 const variantBook = JSON.parse(fs.readFileSync('shop-variants.json', 'utf8'));
@@ -29,7 +30,9 @@ for (const i of items) {
   if (!h.includes(`<link rel="canonical" href="${canon}"/>`)) bad(`${handle}: canonical is not ${canon}`);
   if (/rel="canonical" href="https:\/\/shorelist\.myshopify\.com/.test(h)) bad(`${handle}: canonical points at Shopify`);
   if (!sm.includes(`<loc>${canon}</loc>`)) bad(`${handle}: missing from sitemap`);
-  const cta = h.match(/<a class="nav-book" href="([^"]+)"[^>]*>([^<]+)<\/a>/);
+  const cta = h.match(/<a class="nav-book[^"]*" href="([^"]+)"[^>]*>([^<]+)<\/a>/);
+  if (!h.includes(`data-slbag-pick data-handle="${handle}"`)) bad(`${handle}: no on-site color and size picker`);
+  if (!h.includes('<script src="/shop-cart.js" defer></script>')) bad(`${handle}: the bag script is not loaded`);
   const destination = cta && URL.parse(cta[1].replaceAll('&amp;', '&'));
   const one = rows.length === 1 ? rows[0] : null;
   if (destination?.origin !== 'https://shorelist.myshopify.com' ||
@@ -39,8 +42,11 @@ for (const i of items) {
     if (destination.pathname !== `/cart/${one.id}:1` || cta[2] !== 'Add to cart') {
       bad(`${handle}: single available variant does not have its exact cart link`);
     }
-  } else if (destination.pathname !== `/products/${handle}` || cta[2] !== 'Choose options at ShoreList Shop') {
+  } else if (destination.pathname !== `/products/${handle}` || cta[2] !== 'Choose color and size') {
     bad(`${handle}: shoppers must choose their variant before checkout`);
+  }
+  for (const m of h.matchAll(/<script>([\s\S]*?)<\/script>/g)) {
+    try { new vm.Script(m[1]); } catch (e) { bad(`${handle}: inline script does not parse: ${e.message}`); }
   }
   const ld = [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
   const product = ld.find((j) => j['@type'] === 'Product');
