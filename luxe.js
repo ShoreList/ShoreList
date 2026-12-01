@@ -63,7 +63,7 @@
   try{
     if(HTMLScriptElement.supports&&HTMLScriptElement.supports('speculationrules')&&!(navigator.connection&&navigator.connection.saveData)){
       var sp=d.createElement('script');sp.type='speculationrules';
-      sp.textContent=JSON.stringify({prerender:[{where:{and:[{href_matches:'/*'},{not:{href_matches:['/dashboard*','/success*','/.netlify/*','/api/*']}}]},eagerness:'moderate'}]});
+      var A='*',S='/';sp.textContent=JSON.stringify({prerender:[{where:{and:[{href_matches:S+A},{not:{href_matches:[S+'dashboard'+A,S+'success'+A,S+'.netlify'+S+A,S+'api'+S+A]}}]},eagerness:'moderate'}]});/* patterns built from parts so crawlers do not read them as URLs */
       d.head.appendChild(sp);
     }
   }catch(e){}
