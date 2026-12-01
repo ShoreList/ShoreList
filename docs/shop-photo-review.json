@@ -1413,5 +1413,331 @@
       "wrightsville-beach-can-cooler-3 (near duplicate)",
       "wrightsville-beach-christmas-ornament-2026-3 (product too small in frame)"
     ]
+  },
+  "audit20261202": {
+    "note": "Independent blind review of 32 4:5-cropped re-release candidates (sloop crewneck 4 excluded: source too narrow for a 4:5 crop).",
+    "reviewer": "Independent blind reviewer (Claude Sonnet subagent, not the author), 2026-12-01",
+    "results": [
+      {
+        "file": "1/0686/5213/8580",
+        "pass": false,
+        "hardFail": false,
+        "reason": "",
+        "realism": 6,
+        "productMean": null,
+        "brandTotal": 67,
+        "scaleRatio": 1.1
+      },
+      {
+        "file": "1/0686/5213/8580",
+        "pass": false,
+        "hardFail": false,
+        "reason": "",
+        "realism": 7,
+        "productMean": null,
+        "brandTotal": 71,
+        "scaleRatio": 0.9
+      },
+      {
+        "file": "1/0686/5213/8580",
+        "pass": false,
+        "hardFail": true,
+        "reason": "Sailboat is about 0.7x the studio relative size (cap crown ~120px, art ~17px vs studio 0.2 ratio), so it is roughly 1.4x too small and foreshortened.",
+        "realism": 7,
+        "productMean": null,
+        "brandTotal": 60,
+        "scaleRatio": 0.7
+      },
+      {
+        "file": "1/0686/5213/8580",
+        "pass": false,
+        "hardFail": false,
+        "reason": "",
+        "realism": 6,
+        "productMean": null,
+        "brandTotal": 64,
+        "scaleRatio": 1
+      },
+      {
+        "file": "1/0686/5213/8580",
+        "pass": false,
+        "hardFail": false,
+        "reason": "",
+        "realism": 7,
+        "productMean": null,
+        "brandTotal": 69,
+        "scaleRatio": 1
+      },
+      {
+        "file": "1/0686/5213/8580",
+        "pass": false,
+        "hardFail": false,
+        "reason": "",
+        "realism": 7,
+        "productMean": null,
+        "brandTotal": 69,
+        "scaleRatio": 0.9
+      },
+      {
+        "file": "1/0686/5213/8580",
+        "pass": false,
+        "hardFail": false,
+        "reason": "",
+        "realism": 8,
+        "productMean": null,
+        "brandTotal": 76,
+        "scaleRatio": 0.94
+      },
+      {
+        "file": "1/0686/5213/8580",
+        "pass": false,
+        "hardFail": true,
+        "reason": "Art is about 35% of tote width vs 48% in studio, 0.73x, roughly 1.37x too small.",
+        "realism": 8,
+        "productMean": null,
+        "brandTotal": 54,
+        "scaleRatio": 0.73
+      },
+      {
+        "file": "1/0686/5213/8580",
+        "pass": false,
+        "hardFail": false,
+        "reason": "",
+        "realism": 7,
+        "productMean": null,
+        "brandTotal": 62,
+        "scaleRatio": 1.05
+      },
+      {
+        "file": "1/0686/5213/8580",
+        "pass": false,
+        "hardFail": false,
+        "reason": "",
+        "realism": 8,
+        "productMean": null,
+        "brandTotal": 67,
+        "scaleRatio": 1
+      },
+      {
+        "file": "1/0686/5213/8580",
+        "pass": false,
+        "hardFail": true,
+        "reason": "Lettering spans ~87% of the visible cooler width vs ~70% of the flat studio piece, about 1.24x larger; cylindrical wrap makes this borderline but exceeds the 1.2x rule.",
+        "realism": 6,
+        "productMean": null,
+        "brandTotal": 60,
+        "scaleRatio": 1.24
+      },
+      {
+        "file": "1/0686/5213/8580",
+        "pass": false,
+        "hardFail": true,
+        "reason": "Lettering fills ~89% of visible face vs ~70% in the studio, about 1.27x; borderline due to wrap.",
+        "realism": 7,
+        "productMean": null,
+        "brandTotal": 56,
+        "scaleRatio": 1.27
+      },
+      {
+        "file": "1/0686/5213/8580",
+        "pass": false,
+        "hardFail": false,
+        "reason": "",
+        "realism": 8,
+        "productMean": null,
+        "brandTotal": 71,
+        "scaleRatio": 1.1
+      },
+      {
+        "file": "1/0686/5213/8580",
+        "pass": false,
+        "hardFail": false,
+        "reason": "",
+        "realism": 8,
+        "productMean": null,
+        "brandTotal": 71,
+        "scaleRatio": 1
+      },
+      {
+        "file": "1/0686/5213/8580",
+        "pass": false,
+        "hardFail": false,
+        "reason": "",
+        "realism": 7,
+        "productMean": null,
+        "brandTotal": 76,
+        "scaleRatio": 1
+      },
+      {
+        "file": "1/0686/5213/8580",
+        "pass": false,
+        "hardFail": false,
+        "reason": "",
+        "realism": 7,
+        "productMean": null,
+        "brandTotal": 78,
+        "scaleRatio": 1
+      },
+      {
+        "file": "1/0686/5213/8580",
+        "pass": false,
+        "hardFail": false,
+        "reason": "",
+        "realism": 7,
+        "productMean": null,
+        "brandTotal": 61,
+        "scaleRatio": 1
+      },
+      {
+        "file": "1/0686/5213/8580",
+        "pass": false,
+        "hardFail": false,
+        "reason": "",
+        "realism": 8,
+        "productMean": null,
+        "brandTotal": 63,
+        "scaleRatio": 1
+      },
+      {
+        "file": "1/0686/5213/8580",
+        "pass": false,
+        "hardFail": true,
+        "reason": "Tree is ~42% of tote width vs ~58% in studio, 0.72x, roughly 1.4x too small.",
+        "realism": 8,
+        "productMean": null,
+        "brandTotal": 64,
+        "scaleRatio": 0.72
+      },
+      {
+        "file": "1/0686/5213/8580",
+        "pass": false,
+        "hardFail": false,
+        "reason": "",
+        "realism": 8,
+        "productMean": null,
+        "brandTotal": 63,
+        "scaleRatio": 1.05
+      },
+      {
+        "file": "1/0686/5213/8580",
+        "pass": false,
+        "hardFail": false,
+        "reason": "",
+        "realism": 8,
+        "productMean": null,
+        "brandTotal": 68,
+        "scaleRatio": 1
+      },
+      {
+        "file": "1/0686/5213/8580",
+        "pass": false,
+        "hardFail": false,
+        "reason": "",
+        "realism": 8,
+        "productMean": null,
+        "brandTotal": 68,
+        "scaleRatio": 1
+      },
+      {
+        "file": "1/0686/5213/8580",
+        "pass": false,
+        "hardFail": false,
+        "reason": "",
+        "realism": 8,
+        "productMean": null,
+        "brandTotal": 74,
+        "scaleRatio": 1.03
+      },
+      {
+        "file": "1/0686/5213/8580",
+        "pass": false,
+        "hardFail": false,
+        "reason": "",
+        "realism": 7,
+        "productMean": null,
+        "brandTotal": 70,
+        "scaleRatio": 1.1
+      },
+      {
+        "file": "1/0686/5213/8580",
+        "pass": false,
+        "hardFail": false,
+        "reason": "",
+        "realism": 8,
+        "productMean": null,
+        "brandTotal": 71,
+        "scaleRatio": 1.15
+      },
+      {
+        "file": "1/0686/5213/8580",
+        "pass": false,
+        "hardFail": false,
+        "reason": "",
+        "realism": 8,
+        "productMean": null,
+        "brandTotal": 71,
+        "scaleRatio": 0.85
+      },
+      {
+        "file": "1/0686/5213/8580",
+        "pass": false,
+        "hardFail": false,
+        "reason": "",
+        "realism": 8,
+        "productMean": null,
+        "brandTotal": 70,
+        "scaleRatio": 0.97
+      },
+      {
+        "file": "1/0686/5213/8580",
+        "pass": false,
+        "hardFail": false,
+        "reason": "",
+        "realism": 8,
+        "productMean": null,
+        "brandTotal": 69,
+        "scaleRatio": 1.15
+      },
+      {
+        "file": "1/0686/5213/8580",
+        "pass": false,
+        "hardFail": false,
+        "reason": "",
+        "realism": 8,
+        "productMean": null,
+        "brandTotal": 80,
+        "scaleRatio": 1.14
+      },
+      {
+        "file": "1/0686/5213/8580",
+        "pass": false,
+        "hardFail": true,
+        "reason": "Crab is ~23% of torso width vs ~16% in studio, about 1.5x too large.",
+        "realism": 7,
+        "productMean": null,
+        "brandTotal": 67,
+        "scaleRatio": 1.5
+      },
+      {
+        "file": "1/0686/5213/8580",
+        "pass": false,
+        "hardFail": true,
+        "reason": "Crab is ~19% of torso width vs ~15% in studio, about 1.2 to 1.27x too large (borderline, body is turned).",
+        "realism": 7,
+        "productMean": null,
+        "brandTotal": 58,
+        "scaleRatio": 1.22
+      },
+      {
+        "file": "1/0686/5213/8580",
+        "pass": false,
+        "hardFail": true,
+        "reason": "Lookbook shows a WHITE sweatshirt; the sold item is aqua. Wrong garment color. Art also ~0.7x studio size.",
+        "realism": 8,
+        "productMean": null,
+        "brandTotal": 46,
+        "scaleRatio": 0.7
+      }
+    ]
   }
 }
