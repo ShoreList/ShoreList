@@ -17,7 +17,7 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Wildlife and nature walks: https://shorelist.net/things-to-do/wildlife-tours https://shorelist.net/things-to-do/nature-walks
 - Scooter, golf cart and jet ski rentals: https://shorelist.net/things-to-do/scooter-rentals https://shorelist.net/things-to-do/jet-ski-rentals https://shorelist.net/things-to-do/golf-cart-rentals
 - Beach day services: https://shorelist.net/things-to-do/beach-photography https://shorelist.net/things-to-do/beach-picnics https://shorelist.net/things-to-do/beach-chairs https://shorelist.net/things-to-do/wellness
-- Town and beach guides (downtown Wilmington, Wrightsville Beach, Carolina Beach, Kure Beach): https://shorelist.net/downtown https://shorelist.net/wrightsville-beach https://shorelist.net/carolina-beach https://shorelist.net/kure-beach https://shorelist.net/pleasure-island https://shorelist.net/johnnie-mercers-pier
+- Town and beach guides (downtown Wilmington, Wrightsville Beach, Carolina Beach, Kure Beach): https://shorelist.net/downtown https://shorelist.net/wrightsville-beach https://shorelist.net/carolina-beach https://shorelist.net/kure-beach https://shorelist.net/beaches https://shorelist.net/pleasure-island https://shorelist.net/johnnie-mercers-pier
 - Events, including this weekend: https://shorelist.net/events https://shorelist.net/events/this-weekend
 - Where to stay: https://shorelist.net/where-to-stay
 - Trip planning and visitor questions: https://shorelist.net/plan-your-trip https://shorelist.net/wilmington-nc-faq
@@ -70,6 +70,7 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Know before you go: water safety and rules: Beach flags, rip current basics and life jacket rules for paddlers, with official links https://shorelist.net/surf/know-before-you-go
 - Parking in Wilmington, NC: Downtown deck locations, meter hours and the paid season at Wrightsville, Carolina and Kure Beach https://shorelist.net/wilmington-nc-parking
 - Wilmington, NC events by month: Upcoming events grouped by month, December onward, from the daily events feed https://shorelist.net/events/by-month
+- Beaches near Wilmington, NC: Wrightsville, Carolina and Kure Beach compared: drive times, parking seasons, dog rules and what each is known for https://shorelist.net/beaches
 - Pleasure Island, NC guide: Carolina Beach, Kure Beach and Fort Fisher: beach and dog rules, state parks, the ferry and what is open https://shorelist.net/pleasure-island
 - Wilmington, NC visitor FAQ: Short answers about beaches, parking, kids, nightlife, festivals and getting around https://shorelist.net/wilmington-nc-faq
 - The Shore Report newsletter: Free weekly events, itinerary and beach conditions https://shorelist.net/weekly
@@ -484,6 +485,23 @@ Q: What is ShoreList?
 A: ShoreList is a local guide and booking marketplace for Wilmington, NC and the beaches. You can book tours and experiences with local operators, check live beach conditions, find events and plan your trip in one place.
 Q: How do I find out what is happening this week?
 A: The events page lists upcoming events and refreshes daily, and the free Shore Report newsletter sends a weekly roundup with an itinerary and beach conditions.
+
+## Beaches near Wilmington, NC: Wrightsville, Carolina and Kure compared (https://shorelist.net/beaches)
+Wilmington has three island beaches nearby: Wrightsville Beach about 20 minutes east of downtown, and Carolina Beach (about 30 minutes south) and Kure Beach on Pleasure Island. Facts come from the ShoreList beach guides, each of which links its official sources.
+Q: What beaches are near Wilmington, NC?
+A: Three island beaches in New Hanover County: Wrightsville Beach to the east, and Carolina Beach and Kure Beach to the south on Pleasure Island. Fort Fisher sits at the southern tip of Pleasure Island, just past Kure Beach.
+Q: Which beach is closest to downtown Wilmington?
+A: Wrightsville Beach, about 20 minutes east of downtown. Carolina Beach is about 30 minutes south, and Kure Beach is just beyond it on the same island. Allow extra time on summer weekends.
+Q: Which beach near Wilmington should I choose?
+A: Wrightsville Beach is closest and popular for surfing and paddleboarding. Carolina Beach has the boardwalk, a state park and a lively family atmosphere. Kure Beach is the quietest, with a fishing pier and Fort Fisher nearby.
+Q: Is it free to go to the beach near Wilmington?
+A: Beach access has no charge at Wrightsville Beach and Carolina Beach, according to the visitors bureau. Parking is the cost: each town runs a paid parking season with its own dates and hours. See the parking guide and confirm with the town before you go.
+Q: Are dogs allowed on the beaches near Wilmington?
+A: At Wrightsville Beach, leashed pets are allowed on public property all year except the beach strand from April 1 to September 30. At Carolina Beach, leashed dogs may be on the beach before 9 a.m. and after 5 p.m. from April 1 to September 30, and at any hour from October 1 to March 31. Rules differ at Kure Beach, so check the town before you go.
+Q: When are lifeguards on duty?
+A: At Wrightsville Beach and Carolina Beach, lifeguards are on duty daily from Memorial Day weekend through Labor Day weekend, according to the visitors bureau. Check the live beach and surf report before you swim.
+Q: Can you drive on the beach near Wilmington?
+A: Yes, in two places, both with four-wheel-drive vehicles only: Freeman Park in Carolina Beach, which needs a paid permit, and the four-wheel-drive beach at Fort Fisher State Recreation Area, which charges a per-vehicle fee. Read each site's rules first.
 
 ## Pleasure Island, NC: Carolina Beach, Kure Beach and Fort Fisher (https://shorelist.net/pleasure-island)
 Pleasure Island is the island south of Wilmington that holds Carolina Beach and Kure Beach, with Fort Fisher at its southern end. Facts on the page come from town, county tourism, NC State Parks, NC Historic Sites and NCDOT pages, each linked there.
