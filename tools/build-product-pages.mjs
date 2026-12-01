@@ -48,6 +48,21 @@ function page(i) {
     : /kure/i.test(i.name) ? 'kure-beach'
     : 'wilmington';
   const townName = { 'wrightsville-beach': 'Wrightsville Beach', 'carolina-beach': 'Carolina Beach', 'kure-beach': 'Kure Beach', wilmington: 'Wilmington' }[town];
+  // Local context per town (HN11 scene, AR9 sense of place). Facts match the town guide pages.
+  const TOWN = {
+    'wrightsville-beach': ['Wrightsville Beach is the closest beach to downtown Wilmington, about 20 minutes east. Locals know it for Johnnie Mercer\'s Pier, the Loop and calm paddling on Banks Channel.', '/wrightsville-beach', 'Wrightsville Beach guide'],
+    'carolina-beach': ['Carolina Beach sits about 30 minutes south of downtown Wilmington, with its classic boardwalk, a fishing pier and Carolina Beach State Park, where Venus flytraps grow wild.', '/carolina-beach', 'Carolina Beach guide'],
+    'kure-beach': ['Kure Beach is the quiet town just south of Carolina Beach on Pleasure Island, home to Kure Beach Pier, the NC Aquarium at Fort Fisher and Fort Fisher State Historic Site.', '/kure-beach', 'Kure Beach guide'],
+    wilmington: ['Wilmington is the river city at the center of it all: the Riverwalk on the Cape Fear River, one of the largest historic districts in North Carolina, and three ocean beaches within a half hour.', '/things-to-do', 'Things to do in Wilmington'],
+  }[town];
+  const townOf = (x) => /wrightsville/i.test(x.name + x.shelf) ? 'wrightsville-beach' : /carolina beach/i.test(x.name) ? 'carolina-beach' : /kure/i.test(x.name) ? 'kure-beach' : 'wilmington';
+  // ST8 / MN4: 2 to 4 same-town pairings, different product types first.
+  const pool = items.filter((x) => x !== i && handleOf(x.url) && townOf(x) === town);
+  const related = [...pool.filter((x) => x.type !== i.type), ...pool.filter((x) => x.type === i.type)].slice(0, 4);
+  const relatedHtml = related.length >= 2
+    ? `<h2 class="pp-h">More from the ${esc(townName)} shop</h2><ul class="pp-rel">${related.map((x) => `<li><a href="/shop/products/${handleOf(x.url)}"><img src="${esc(x.img)}" alt="${esc(plain(x.alt || x.name))}" width="160" height="200" loading="lazy" decoding="async"/><span>${esc(plain(x.name))}</span><b>${x.from ? 'From $' : '$'}${money(Number(x.price))}</b></a></li>`).join('')}</ul>`
+    : '';
+  const aiLine = i.lookbook ? '<p class="trust">Lookbook image created with AI from the real product photo. The other photos show the actual product.</p>' : '';
   const book = variants[handle];
   const rows = Array.isArray(book?.variants) ? book.variants : [];
   const onlyVariant = rows.length === 1 ? rows[0] : null;
@@ -105,6 +120,7 @@ window.addEventListener('load',function(){
 <body class="ev-page">
 <a class="skip-link" href="#main">Skip to content</a>
 <nav class="ev-nav" aria-label="Primary"><a class="nav-logo" href="/" aria-label="ShoreList home">Shore<span>List</span></a><div class="nav-right"><a href="/shop">Shop</a><a href="/shop/${town}">${esc(townName)}</a><a href="/gift-finder">Gift finder</a></div></nav>
+<style>.pp-h{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;font-size:1.25rem;margin:28px 0 10px}.pp-rel,.pp-rel li{list-style:none!important;padding:0!important;margin-left:0!important}.pp-rel{margin:0 0 18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px}.pp-rel a{display:flex;flex-direction:column;gap:6px;color:inherit;text-decoration:none;font-size:.9rem;line-height:1.35}.pp-rel img{width:100%;height:auto;border-radius:4px;background:#eee}.pp-rel b{font-weight:500}</style>
 <main id="main">
 <header class="ev-hero ev-hero-sub"><div class="ev-wrap">
 <p class="ev-eye"><i></i>${esc(townName)}</p>
@@ -116,9 +132,14 @@ window.addEventListener('load',function(){
 <p class="gg-price">${shown}</p>
 ${optionHtml}
 ${factHtml}
-<p class="made-note">Made to order. Delivery usually 1-2 weeks. Shipping is calculated at checkout.</p>
+<p class="made-note">Made to order. Shipping, tax and the delivery estimate are shown at checkout.</p>
 <p><a class="nav-book" href="${esc(buy)}" rel="noopener">${buyLabel}</a></p>
 <p class="trust">Designed in Wilmington, NC &middot; Secure checkout &middot; Questions? hello via the <a href="mailto:rj@shorelist.net">contact page</a></p>
+<p class="trust">Made to order just for you. If your item arrives damaged, defective or misprinted, contact us and we'll replace it.</p>
+${aiLine}
+<h2 class="pp-h">About ${esc(townName)}</h2>
+<p>${esc(TOWN[0])} <a href="${TOWN[1]}">${esc(TOWN[2])}</a>.</p>
+${relatedHtml}
 <p>This page is the ShoreList address for the piece. Checkout still runs on the shop, where shipping and tax are shown before you pay. See <a href="/shipping-returns">shipping and returns</a>, the <a href="/shop/${town}">${esc(townName)} shop</a>, and the <a href="/gift-finder">gift finder</a>.</p>
 </div></div></section>
 </main>
@@ -146,7 +167,7 @@ const smPath = path.join(root, 'sitemap.xml');
 let sm = fs.readFileSync(smPath, 'utf8');
 const block = items.map((i) => {
   const handle = handleOf(i.url);
-  return `  <url><loc>${SITE}/shop/products/${handle}</loc><lastmod>2026-11-27</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>`;
+  return `  <url><loc>${SITE}/shop/products/${handle}</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>`;
 }).join('\n');
 const wrapped = `  <!-- product-pages:start -->\n${block}\n  <!-- product-pages:end -->`;
 if (sm.includes('<!-- product-pages:start -->')) {

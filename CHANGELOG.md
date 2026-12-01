@@ -4,6 +4,11 @@ Source: `git log origin/main` (308 non-automated commits as of 2026-11-25; the r
 
 Format: newest first. Each future entry: date, PR or action, what changed, evidence (command/exit code), rollback.
 
+## 2026-12-01
+
+- Product pages and shop cards brought in line with the rulebook. HN6 returns line added to all 92 product pages; HN5: "Delivery usually 1-2 weeks" replaced with "Shipping, tax and the delivery estimate are shown at checkout." on product pages, `shop.html` and `build-shop-static`; HN3 AI disclosure shown on pages whose item has a lookbook. Each product page also gets an About-the-town paragraph (facts match the town guides) and 2 to 4 same-town pairings (ST8/MN4). Product claims, prices and Shopify listings unchanged. Thin-content gate: 8 flagged to 0 after adding verified local place names to by-month events, gift guide, guides, prints, surf hub and two surf guides, and the weather page (surf FAQ JSON-LD kept in sync). Evidence: check-site, check-keywords, test-product-pages, feeds tests exit 0. `sw.js` is `sl-v348-2026-12-01`. Rollback: revert the squash commit and bump `sw.js`.
+- Speed budget (#445) judges a page under its floor on the median of 3 Lighthouse runs. SEO (#443, #444): /things-to-do serves at its canonical URL (was 301 to a trailing slash, Search Console "Page with redirect"); junk /* and /api/* crawl URLs removed from `luxe.js`.
+
 ## 2026-11-28
 
 - Updated the shop signup fallback to POST and count accepted submissions. Stabilized the initial shop layout, loaded lower shelves on demand, and aligned the search title. Synced 31 variant prices across four products with Shopify, excluded confirmed retired items from bag checkout, and routed 62 multi-variant product pages to Shopify option selection. Service worker is `sl-v342-2026-11-28`. Rollback by reverting the release and advancing the service-worker version.
