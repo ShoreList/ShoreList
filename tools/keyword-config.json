@@ -57,7 +57,7 @@
     }
   },
   "pages": [
-    { "url": "/", "cluster": "hub", "tier": "T2", "primary": "things to do in {city}", "geo": ["{city}"] },
+    { "url": "/", "cluster": "home", "tier": "T2", "primary": "{city}", "geo": ["{city}"], "also": ["local guide", "tours", "events"] },
     { "url": "/things-to-do", "cluster": "hub", "tier": "T2", "primary": "{city}", "geo": ["{city}"], "also": ["things to do", "activities"] },
     { "url": "/things-to-do/ghost-tours", "cluster": "ghost-tours", "tier": "T1", "primary": "ghost tours", "geo": ["{city}"] },
     { "url": "/things-to-do/walking-tours", "cluster": "walking-tours", "tier": "T1", "primary": "walking tours", "geo": ["{city}"] },

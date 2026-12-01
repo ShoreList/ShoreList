@@ -14,6 +14,14 @@ ShoreList LLC (Wilmington, NC; owner/approver: RJ Brideau) is a local guide and 
 
 ## 2. Hard operating rules
 
+**0. Multi-agent coordination (hard rule, owner, 2026-12-01).** The owner ships to this repo at the same time from Claude, Claude Duet, ChatGPT/Codex and Grok. Before every change, every agent must:
+- `git fetch origin` and read `git log origin/main --since="12 hours ago"` to see what just landed.
+- List open PRs and the files each one touches (`gh api "repos/ShoreList/ShoreList/pulls?state=open"`, then `.../pulls/N/files`). Never edit a file an open PR touches; pick other work or wait until it merges.
+- Branch from the newest `origin/main`, keep each change small and single-purpose, and rebase onto `origin/main` again right before merging. Merge promptly so branches do not sit open.
+- Never revert, overwrite or "clean up" another agent's merged work without the owner's say-so. If two changes conflict, keep both intents and say so in the PR.
+- Say in the PR what you checked (recent merges, open PRs and files) so the next agent can trust it.
+
+
 1. **No spending, deployment, deletion, new product publication or account changes without explicit owner approval.** Merging to `main` can deploy: treat a merge as a deployment unless the owner has said merges are pre-approved for that change (as of 2026-11-25 the owner delegated merges of audited, CI-green-on-`check` changes; re-confirm for anything outside launch fixes).
 2. **Authorized without asking:** reversible Shopify product description, SEO title/meta, merchandising order and collection organization changes. Record each change (what, before, after) in `CHANGELOG.md` so it can be reversed.
 3. Never expose, print, log or commit credentials. Environment variable *names* are listed in `INTEGRATIONS.md`; values live only in Netlify/Stripe/Shopify/Printify dashboards. Never enter passwords, accept terms or create accounts for the owner.
