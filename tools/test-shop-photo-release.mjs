@@ -226,6 +226,23 @@ const STUDIO_FIRST_HOLDS = new Set([
   'the-sloop-corduroy-cap-wrightsville-beach',
   'the-sloop-cuffed-beanie-wrightsville-beach',
   'daymark-blue-crab-crewneck',
+  'airlie-oak-wilmington-all-over-print-tote-bag',
+  'carolina-beach-megalodon-tooth-printed-canvas-tote',
+  'kure-beach-sea-turtle-printed-canvas-tote',
+  'the-blue-crab-canvas-tote-kure-beach',
+  'the-blue-crab-corduroy-cap-kure-beach',
+  'the-blue-crab-cuffed-beanie-kure-beach',
+  'the-blue-crab-dad-hat-kure-beach',
+  'the-blue-crab-rope-cap-kure-beach',
+  'the-lifeguard-stand-bucket-hat-carolina-beach',
+  'the-lifeguard-stand-bucket-hat-kure-beach',
+  'the-lifeguard-stand-canvas-tote-carolina-beach',
+  'the-lifeguard-stand-canvas-tote-kure-beach',
+  'the-lifeguard-stand-rope-cap-carolina-beach',
+  'the-lifeguard-stand-rope-cap-kure-beach',
+  'wrightsville-beach-sailfish-printed-canvas-tote',
+  'wrightsville-beach-sailfish-printed-garment-dyed-tee',
+  // 2026-12-01: lookbooks rolled back pending the photo release gate (see docs/shop-photo-review.json audit20261201).
 ]);
 // These three tees keep the same lookbook lead. Only the studio file changes,
 // from the blank back to the Ivory front. That is not a new lookbook pair.
