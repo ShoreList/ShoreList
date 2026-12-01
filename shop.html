@@ -936,6 +936,7 @@ window.addEventListener('load',function(){
   function byId(id){return data.items.filter(function(i){return i.id===id;})[0];}
   function fmt(n){return '$'+(Math.round(n*100)%100===0?n.toFixed(0):n.toFixed(2));}
   function money(i){return typeof i.price==='number'&&isFinite(i.price)?fmt(i.price):'';}
+  function handleOf(i){var m=/\/products\/([a-z0-9-]+)/i.exec(i.url||'');return m?m[1].toLowerCase():String(i.id||'');}
   function priceLabel(i){var m=money(i);return m?(i.from===true?'From '+m:m):'';}
   function gaItem(i){var o={item_id:i.id,item_name:i.name};if(typeof i.price==='number'&&isFinite(i.price))o.price=i.price;return o;}
   function isGear(i){return i.store==='fourthwall';}
@@ -1131,7 +1132,8 @@ window.addEventListener('load',function(){
     var trust='<p class="trust">Designed in Wilmington, NC &middot; Secure checkout &middot; Questions? hello via the <a href="mailto:rj@shorelist.net">contact page</a></p>';
     $('qvcta').innerHTML=isGear(i)
       ?'<button class="sbtn" type="button" id="qvAdd">Add to bag</button><a class="sbtn ghost" id="qvb2" target="_blank" rel="noopener" href="'+esc(i.url)+'" data-id="'+esc(i.id)+'">Go to '+esc(storeName(i))+'</a><p class="qvwhy">Your bag holds this piece, but it checks out on '+esc(storeName(i))+', separate from the rest of your bag.</p>'+trust
-      :'<a class="buy sbtn" id="qvb" href="/shop/products/'+esc(i.id)+'" data-id="'+esc(i.id)+'">Choose options</a>'+trust;
+      :'<div class="qvpick" data-slbag-pick data-handle="'+esc(handleOf(i))+'" data-name="'+esc(i.name)+'" data-img="'+esc(i.img||'')+'"><a class="buy sbtn" id="qvb" href="/shop/products/'+esc(handleOf(i))+'" data-handle="'+esc(handleOf(i))+'" data-id="'+esc(i.id)+'">Choose color and size</a></div>'+trust;
+    if(!isGear(i)&&window.ShoreBag&&ShoreBag.mount)ShoreBag.mount($('qvcta').querySelector('[data-slbag-pick]'));
     if(d.showModal){if(!d.open)d.showModal();}else d.setAttribute('open','');
     d.scrollTop=0;
   }
@@ -1181,6 +1183,8 @@ window.addEventListener('load',function(){
     $('qvx').addEventListener('click',function(){d.close?d.close():d.removeAttribute('open');});
     d.addEventListener('click',function(e){if(e.target===d&&d.close)d.close();});
     $('qvth').addEventListener('click',function(e){var b=e.target.closest('button[data-src]');if(!b)return;var i=byId(qvCur);$('qvth').querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});setQvImg(b.getAttribute('data-src'),b.getAttribute('data-alt')||(i?(i.alt||i.name):''),!!b.getAttribute('data-styled'));});
+    /* the color and size picker in the quick view: show the chosen color's photo and price */
+    $('qvcta').addEventListener('slbagvariant',function(e){var x=e.detail||{};var i=byId(qvCur);if(!i)return;if(x.image)setQvImg(x.image,i.alt||i.name,false);if(typeof x.price==='number')$('qvp').textContent=(x.from?'From ':'')+fmt(x.price);});
     $('qvcta').addEventListener('click',function(e){
       if(e.target.id==='qvAdd'){addOut();return;}
       /* select_item is sent once per quick view open by shop-analytics.js (openQv hook); not repeated on link clicks. */

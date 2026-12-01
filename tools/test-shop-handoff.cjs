@@ -29,20 +29,21 @@ async function run() {
     assert.ok(await bag.evaluate((button) => button === document.activeElement), 'keyboard focus returns to the bag');
 
     await page.locator('[data-qv="' + HANDLE + '"]').first().click();
-    const lookup = page.waitForResponse((r) => r.url().includes('/shop-product?handle=' + HANDLE));
-    await page.locator('#qvb').click();
-    const response = await lookup;
-    assert.ok(response.ok(), 'live product lookup should succeed');
-    const product = await response.json();
+    /* Colors and sizes are chosen inside the quick view itself: no hand-off to another store. */
+    const product = await page.evaluate(async (h) => {
+      const r = await fetch('/.netlify/functions/shop-product?handle=' + encodeURIComponent(h));
+      return r.ok ? r.json() : null;
+    }, HANDLE);
+    assert.ok(product, 'live product lookup should succeed');
     const variant = product.variants.find((row) => row.available);
     assert.ok(variant, 'the product has an available variant');
-    const picker = page.locator('dialog.slbag-pick');
+    const picker = page.locator('#qvcta .slbag-inl');
     for (const [index, value] of variant.options.entries()) {
       const options = picker.locator('.slbag-opt[data-k="' + index + '"]');
       await options.first().waitFor();
       await options.and(page.getByRole('button', { name: value, exact: true })).click();
     }
-    const add = picker.locator('#slbagAdd');
+    const add = picker.locator('.slbag-go[data-add]');
     const selected = (await picker.getByRole('button', { pressed: true }).allTextContents()).map((label) => label.trim());
     assert.deepEqual(selected, variant.options);
     assert.ok(await add.isEnabled(), 'the shopper-selected variant is available');

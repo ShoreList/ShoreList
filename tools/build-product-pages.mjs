@@ -14,6 +14,12 @@ const handleOf = (url) => {
   const m = /\/products\/([a-z0-9-]+)/i.exec(String(url || ''));
   return m ? m[1].toLowerCase() : '';
 };
+const sized = (u, w) => {
+  const src = String(u || '');
+  if (!/^https:\/\/cdn\.shopify\.com\//.test(src)) return src;
+  if (/_\d+x\.\w+(\?|$)/.test(src)) return src.replace(/_\d+x(\.\w+)(\?|$)/, `_${w}x$1$2`);
+  return src.replace(/\.(\w+)(\?|$)/, (m, ext, q) => `_${w}x.${ext}${q}`);
+};
 const money = (n) => (Math.round(Number(n) * 100) % 100 === 0 ? Number(n).toFixed(0) : Number(n).toFixed(2));
 
 const items = (cat.items || []).filter((i) => i && (i.store === 'shopify' || /myshopify\.com\/products\//.test(i.url || '')) && handleOf(i.url));
@@ -56,7 +62,7 @@ function page(i) {
   buy.search = new URLSearchParams({
     utm_source: 'shorelist.net', utm_medium: 'product', utm_campaign: 'shop-product', utm_content: handle,
   });
-  const buyLabel = direct ? 'Add to cart' : 'Choose options at ShoreList Shop';
+  const buyLabel = direct ? 'Add to cart' : 'Choose color and size';
   const shown = (from ? 'From $' : '$') + money(price);
   const optionRows = book && Array.isArray(book.options)
     ? book.options.filter((o) => o && o.name && Array.isArray(o.values) && o.values.length && !(o.values.length === 1 && /^(title|default title)$/i.test(o.name + ' ' + o.values[0])))
@@ -64,6 +70,21 @@ function page(i) {
   const optionHtml = optionRows.length
     ? `<div class="tp-opts">${optionRows.map((o) => `<p><b>${esc(plain(o.name))}</b> ${esc(plain(o.values.join(', ')))}</p>`).join('')}</div>`
     : '';
+  const wear = /\b(crewneck|tee|t-shirt|hoodie|sweatshirt|cap|hat|beanie)\b/i.test(i.name || '');
+  const same = (a, b) => String(a || '').split('?')[0].replace(/_\d+x(\.\w+)$/, '$1') === String(b || '').split('?')[0].replace(/_\d+x(\.\w+)$/, '$1');
+  const pics = [];
+  const addPic = (src, alt, styled) => { if (src && /^https:\/\//.test(src) && !pics.some((x) => same(x.src, src))) pics.push({ src, alt, styled }); };
+  addPic(i.img, i.alt || i.name, false);
+  addPic(i.lookbook, 'Lookbook image of the ' + plain(i.name), true);
+  addPic(i.studio, i.alt || i.name, false);
+  (Array.isArray(i.gallery) ? i.gallery : []).forEach((g) => g && addPic(g.src, g.alt || i.name, g.styled !== false));
+  const colorOpt = book && Array.isArray(book.options) ? book.options.findIndex((o) => /colou?r/i.test(o.name || '')) : -1;
+  rows.forEach((v) => addPic(v.image, plain(i.name) + (colorOpt >= 0 && v.options ? ', ' + v.options[colorOpt] : ''), false));
+  if (!pics.length) pics.push({ src: i.img, alt: i.alt || i.name, styled: false });
+  const thumbHtml = pics.length > 1
+    ? `<div class="pp-th" role="group" aria-label="Photos">${pics.slice(0, 8).map((p, k) => `<button type="button" aria-pressed="${k === 0}" data-src="${esc(sized(p.src, 1200))}" data-alt="${esc(plain(p.alt))}" aria-label="Photo ${k + 1} of ${Math.min(pics.length, 8)}"><img src="${esc(sized(p.src, 160))}" alt="" width="64" height="80" loading="lazy" decoding="async"/></button>`).join('')}</div>`
+    : '';
+  const aiNote = pics.some((p) => p.styled) ? '<p class="pp-ai">Lookbook image created with AI from the real product photo. The other photos show the actual product.</p>' : '';
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -100,32 +121,49 @@ window.addEventListener('load',function(){
 <link rel="stylesheet" href="/luxe.css"/>
 <link rel="stylesheet" href="/tokens.css"/>
 <link rel="stylesheet" href="/store-pages.css"/>
+<link rel="stylesheet" href="/shop-product.css"/>
 <script data-idle="/luxe.js"></script>
 </head>
 <body class="ev-page">
 <a class="skip-link" href="#main">Skip to content</a>
 <nav class="ev-nav" aria-label="Primary"><a class="nav-logo" href="/" aria-label="ShoreList home">Shore<span>List</span></a><div class="nav-right"><a href="/shop">Shop</a><a href="/shop/${town}">${esc(townName)}</a><a href="/gift-finder">Gift finder</a></div></nav>
-<main id="main">
-<header class="ev-hero ev-hero-sub"><div class="ev-wrap">
-<p class="ev-eye"><i></i>${esc(townName)}</p>
+<main id="main" class="pp">
+<p class="pp-crumb"><a href="/shop">Shop</a> <span aria-hidden="true">/</span> <a href="/shop/${town}">${esc(townName)}</a></p>
+<div class="pp-grid">
+<div class="pp-gal">
+<div class="pp-main"><img id="ppImg" src="${esc(sized(pics[0].src, 1200))}" alt="${esc(plain(pics[0].alt || i.alt || i.name))}" width="800" height="1000" fetchpriority="high" decoding="async"/></div>
+${thumbHtml}
+${aiNote}
+</div>
+<div class="pp-buy">
+<p class="pp-town">${esc(townName)}</p>
 <h1>${esc(plain(i.name))}</h1>
-<p class="ev-lede">${esc(plain(i.meta || ''))} Made to order. The price below is the shop catalog price before shipping and tax.</p>
-</div></header>
-<section id="events-feed" aria-label="${esc(plain(i.name))}"><div class="ef-in"><div class="tp-in gg-wide">
-<p><img src="${esc(i.img)}" alt="${esc(plain(i.alt || i.name))}" width="800" height="1000" decoding="async"/></p>
-<p class="gg-price">${shown}</p>
+<p class="pp-price" id="ppPrice">${shown}</p>
+${i.meta ? `<p class="pp-lede">${esc(plain(i.meta))}</p>` : ''}
+<ul class="pp-trust"><li>Made to order. Delivery usually 1-2 weeks.</li><li>Shipping and tax are shown at checkout.</li><li>Damaged or misprinted? Free replacement within 30 days.</li></ul>
+<div class="pp-pick" data-slbag-pick data-handle="${esc(handle)}" data-name="${esc(plain(i.name))}" data-img="${esc(i.img)}">
 ${optionHtml}
+<p><a class="nav-book buy" href="${esc(buy)}" data-handle="${esc(handle)}" rel="noopener">${buyLabel}</a></p>
+</div>
+${wear ? '<p class="pp-size"><a href="/size-guide">Size guide</a></p>' : ''}
 ${factHtml}
-<p class="made-note">Made to order. Delivery usually 1-2 weeks. Shipping is calculated at checkout.</p>
-<p><a class="nav-book" href="${esc(buy)}" rel="noopener">${buyLabel}</a></p>
-<p class="trust">Designed in Wilmington, NC &middot; Secure checkout &middot; Questions? hello via the <a href="mailto:rj@shorelist.net">contact page</a></p>
-<p>This page is the ShoreList address for the piece. Checkout still runs on the shop, where shipping and tax are shown before you pay. See <a href="/shipping-returns">shipping and returns</a>, the <a href="/shop/${town}">${esc(townName)} shop</a>, and the <a href="/gift-finder">gift finder</a>.</p>
-</div></div></section>
+<p class="pp-help">Questions? Email <a href="mailto:rj@shorelist.net">rj@shorelist.net</a>. See <a href="/shipping-returns">delivery and returns</a>.</p>
+</div>
+</div>
 </main>
 <footer class="ev-foot"><div>&copy; 2026 ShoreList LLC &middot; Wilmington, NC &amp; the Beaches</div><div><a href="/shop">Shop</a><a href="/gift-guide">Gift guide</a><a href="/shipping-returns">Shipping &amp; Returns</a><a href="/legal">Privacy &amp; Terms</a></div></footer>
 <script src="/attrib.js" defer></script>
+<script src="/shop-cart.js" defer></script>
 <script>
-(function(){var a=document.querySelector('a.nav-book');if(!a)return;a.addEventListener('click',function(){try{var attrib=window.ShoreAttrib&&window.ShoreAttrib.get();if(!attrib)return;var u=new URL(a.href,location.origin);if(u.hostname!=='shorelist.myshopify.com')return;var map={utm_source:'source',utm_medium:'medium',utm_campaign:'campaign'};Object.keys(map).forEach(function(k){if(typeof attrib[k]==='string'&&attrib[k]){if(!u.searchParams.get(k))u.searchParams.set(k,attrib[k]);u.searchParams.set('attributes[shorelist_'+map[k]+']',attrib[k]);}});a.href=u.toString();}catch(e){}});})();
+(function(){
+  var main=document.getElementById('ppImg'),price=document.getElementById('ppPrice');
+  var th=document.querySelector('.pp-th');
+  function show(src,alt){if(!src||!main)return;main.src=src;if(alt!=null)main.alt=alt;}
+  if(th)th.addEventListener('click',function(e){var b=e.target.closest('button[data-src]');if(!b)return;[].forEach.call(th.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});show(b.getAttribute('data-src'),b.getAttribute('data-alt'));});
+  function fmt(n){return '$'+(Math.round(n*100)%100===0?n.toFixed(0):n.toFixed(2));}
+  document.addEventListener('slbagvariant',function(e){var x=e.detail||{};if(x.image)show(x.image.replace(/\.(jpe?g|png|webp)(\?|$)/i,'_1200x.$1$2'),null);if(price&&typeof x.price==='number')price.textContent=(x.from?'From ':'')+fmt(x.price);});
+  var a=document.querySelector('a.nav-book');if(!a)return;a.addEventListener('click',function(){try{var attrib=window.ShoreAttrib&&window.ShoreAttrib.get();if(!attrib)return;var u=new URL(a.href,location.origin);if(u.hostname!=='shorelist.myshopify.com')return;var map={utm_source:'source',utm_medium:'medium',utm_campaign:'campaign'};Object.keys(map).forEach(function(k){if(typeof attrib[k]==='string'&&attrib[k]){if(!u.searchParams.get(k))u.searchParams.set(k,attrib[k]);u.searchParams.set('attributes[shorelist_'+map[k]+']',attrib[k]);}});a.href=u.toString();}catch(e){}});
+})();
 </script>
 </body>
 </html>
@@ -146,7 +184,7 @@ const smPath = path.join(root, 'sitemap.xml');
 let sm = fs.readFileSync(smPath, 'utf8');
 const block = items.map((i) => {
   const handle = handleOf(i.url);
-  return `  <url><loc>${SITE}/shop/products/${handle}</loc><lastmod>2026-11-27</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>`;
+  return `  <url><loc>${SITE}/shop/products/${handle}</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>`;
 }).join('\n');
 const wrapped = `  <!-- product-pages:start -->\n${block}\n  <!-- product-pages:end -->`;
 if (sm.includes('<!-- product-pages:start -->')) {

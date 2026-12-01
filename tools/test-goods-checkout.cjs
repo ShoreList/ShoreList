@@ -489,8 +489,8 @@ test('shop-cart: goods lines join the bag as their own group, honest multi-store
   global.fetch = async () => ({ ok: false, status: 409, json: async () => ({ error: 'not available', code: 'unavailable' }) });
   click('slbagGoodsPay'); await new Promise((r) => setImmediate(r)); await new Promise((r) => setImmediate(r));
   assert(!JSON.parse(c.store.slBag).some((l) => l.goods)); assert(JSON.parse(c.store.slBag).some((l) => l.out));
-  assert(/Check out ShoreList Shop items|Gear Piece/.test(inner()) || /Gear Piece/.test(inner()));
-  assert(/shorelist\.myshopify\.com/.test(src) && /Check out ShoreList Shop items/.test(src), 'Shopify path still present');
+  assert(/id="slbagPay"|Gear Piece/.test(inner()) || /Gear Piece/.test(inner()));
+  assert(/shorelist\.myshopify\.com/.test(src) && /id="slbagPay"/.test(src), 'Shopify path still present');
 });
 test('shop-cart page wiring: shop.html loads attrib.js before shop-cart.js; goods checkout needs no redirect off-site', async () => {
   const html = fs.readFileSync(path.join(ROOT, 'shop.html'), 'utf8'); assert(html.indexOf('/attrib.js') > -1 && html.indexOf('/attrib.js') < html.indexOf('/shop-cart.js'));

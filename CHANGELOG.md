@@ -4,6 +4,10 @@ Source: `git log origin/main` (308 non-automated commits as of 2026-11-25; the r
 
 Format: newest first. Each future entry: date, PR or action, what changed, evidence (command/exit code), rollback.
 
+## 2026-12-01
+
+- One checkout on shorelist.net/shop. The quick view and all 92 product pages now let shoppers choose color and size on shorelist.net and add the piece to the bag. The bag Checkout button opens the Shopify checkout page directly (cart permalink), so shoppers no longer pass through the separate Shopify storefront to pick options. Product pages were rebuilt with a photo gallery (studio, lookbook and each color photo) and a buy box beside it, and the filler lines were cut. The bag button now shows in the product page header. Harbor Goods (Fourthwall) still checks out separately. Prices unchanged. Evidence: check-site, test-product-pages, test-goods-checkout and the shop tests pass. `sw.js` is `sl-v348-2026-12-01`. Rollback: revert the squash commit and bump `sw.js`.
+
 ## 2026-11-28
 
 - Updated the shop signup fallback to POST and count accepted submissions. Stabilized the initial shop layout, loaded lower shelves on demand, and aligned the search title. Synced 31 variant prices across four products with Shopify, excluded confirmed retired items from bag checkout, and routed 62 multi-variant product pages to Shopify option selection. Service worker is `sl-v342-2026-11-28`. Rollback by reverting the release and advancing the service-worker version.
