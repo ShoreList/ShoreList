@@ -10,9 +10,7 @@ import { promisify } from 'node:util';
 const run = promisify(execFile); // async on purpose: a blocking spawn would freeze the server this process is running
 const PAGES = [
   ['/', { performance: 90, accessibility: 100, 'best-practices': 90, seo: 100 }],
-  // shop floor 88: CI scores on 2026-11-25 to 12-01 ranged 85 to 99 (median-of-3 run: 89, 89, 99) with TBT 0 ms and a 13 KB preloaded
-  // LCP image; local Lighthouse 12 scores 99 to 100. Raise it back to 90 once CI medians hold at 92 or more.
-  ['/shop.html', { performance: 88, accessibility: 98, 'best-practices': 90, seo: 100 }],
+  ['/shop.html', { performance: 90, accessibility: 98, 'best-practices': 90, seo: 100 }],
   ['/events.html', { performance: 90, accessibility: 98, 'best-practices': 90, seo: 100 }],
   ['/things-to-do/ghost-tours.html', { performance: 90, accessibility: 95, 'best-practices': 90, seo: 100 }],
 ];
