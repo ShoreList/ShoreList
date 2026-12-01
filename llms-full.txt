@@ -90,13 +90,7 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Gift finder: Ask Wrighty for ShoreList gifts under $25, $35 or $50 https://shorelist.net/gift-finder
 - Holiday gift guide: Wrightsville Beach holiday gifts under $25, $35 and $50 https://shorelist.net/holiday-gift-guide
 - Rooted in Memory: The Gullah Geechee Vision of Jonathan Green: Greater Wilmington · Cameron Art Museum https://shorelist.net/events/rooted-in-memory-the-gullah-geechee-visi-2026-06-19.html
-- Kure Beach Holiday Market: 9:00 AM · Kure Beach · Ocean Front Park and Pavilion https://shorelist.net/events/kure-beach-holiday-market-2026-11-21.html
-- Downtown Wilmington Holiday Tree Lighting: 5:30 PM · Downtown · Water Street and Market Street https://shorelist.net/events/downtown-wilmington-holiday-tree-lightin-2026-11-27.html
 - Enchanted Airlie: 5:30 PM · Greater Wilmington · Airlie Gardens https://shorelist.net/events/enchanted-airlie-2026-11-27.html
-- Wrightsville Beach Christmas Kick-Off and Tree Lighting: 5:30 PM · Wrightsville Beach · Wrightsville Beach Park https://shorelist.net/events/wrightsville-beach-christmas-kick-off-an-2026-11-27.html
-- Festival in the Park (NC Holiday Flotilla): 10:00 AM · Wrightsville Beach · Wrightsville Beach Park https://shorelist.net/events/festival-in-the-park-nc-holiday-flotilla-2026-11-28.html
-- North Carolina Holiday Flotilla and Fireworks: 6:00 PM · Wrightsville Beach · Banks Channel https://shorelist.net/events/north-carolina-holiday-flotilla-and-fire-2026-11-28.html
-- Wilmington Holiday Parade: 6:00 PM · Downtown · Front Street https://shorelist.net/events/wilmington-holiday-parade-2026-11-29.html
 - Public Tour: 1:00 PM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10002075-1796216400-17962182-514a2a56-2026-12-02.html
 - Sing We Now of Christmas: A Joyful Celebration of the Season: Downtown · Wilson Center at Cape Fear Community College https://shorelist.net/events/sing-we-now-of-christmas-a-joyful-celebr-2026-12-02.html
 - Jazz at CAM: Yolanda Rabun: Greater Wilmington · Cameron Art Museum https://shorelist.net/events/jazz-at-cam-yolanda-rabun-2026-12-03.html
@@ -109,6 +103,7 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Cape Fear Museum Holiday Gift Workshop: Downtown · Cape Fear Museum https://shorelist.net/events/cape-fear-museum-holiday-gift-workshop-2026-12-05.html
 - Carolina Beach Holiday Market: 9:00 AM · Carolina Beach · Carolina Beach Lake Park https://shorelist.net/events/carolina-beach-holiday-market-2026-12-05.html
 - City Ballet's The Nutcracker: Downtown · Wilson Center at Cape Fear Community College https://shorelist.net/events/city-ballet-s-the-nutcracker-2026-12-05.html
+- December 2026 First Saturday Seminar: 9:00 AM · Greater Wilmington · Cape Fear River Watch Headquarters https://shorelist.net/events/riverwatch-10000325-1796461200-17964612-0ce38b76-2026-12-05.html
 - Museum School Open House at Ponysaurus: 1:00 PM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10002085-1796475600-17964864-678ca0b9-2026-12-05.html
 - Music & Mimosas at CAM Café with Roger Davis: 10:00 AM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10002063-1796464800-17964792-15ec5345-2026-12-05.html
 - Wilmington Historic Half Marathon, 10K and 5K: Downtown · Downtown Wilmington https://shorelist.net/events/wilmington-historic-half-marathon-10k-an-2026-12-05.html
