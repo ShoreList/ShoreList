@@ -322,7 +322,19 @@
       "color": "Ivory",
       "store": "shopify",
       "studioCandidate": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-lookbook-kure-beach-sanderling-printed-garment-dyed-tee-studio-front.jpg",
-      "status": "Lookbook is not used as the lead. Check the exact product and artwork before assigning the first image."
+      "status": "Two supplemental merchant angles verified for Ivory. The gallery remains pending physical studio provenance, a reviewed Higgsfield lookbook and exact-pair release approval.",
+      "supplementalGalleryCandidates": [
+        {
+          "role": "Folded Ivory tee chest detail showing the Sanderling artwork",
+          "source": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/4949435359391837991_2048.jpg?v=1795478532",
+          "sha256": "dd0060ba5757b5e2ef0315519c97e77e902498add35617cf5e966f7b719b147a"
+        },
+        {
+          "role": "Blank back of the Ivory tee",
+          "source": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/10474721450317943730_2048.jpg?v=1795478531",
+          "sha256": "39c9b366836c98f9664fdc91a5b29055e012c5c61255d2b80168e5eb575d999a"
+        }
+      ]
     },
     {
       "id": "banks-channel-sunset-sail-crewneck",
