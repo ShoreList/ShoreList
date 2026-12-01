@@ -258,3 +258,7 @@ body.shop img.lx-in{animation:none}
 }
 /* Wide screens: give products the larger share of the hero and show them 4 across (photo stays pinned). */
 @media(min-width:1200px){.hero-in{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.hero-start-grid,.grid.hero-start-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 14px}}
+
+/* Lookbooks fill their box (no white bars); studio shots stay whole on white. */
+.card .ph img[src*="shorelist-lookbook-"],.qvth img[src*="shorelist-lookbook-"],.cblock img[src*="shorelist-lookbook-"]{object-fit:cover;object-position:50% 40%}
+.qvm img[src*="shorelist-lookbook-"]{aspect-ratio:4/5;object-fit:cover;object-position:50% 40%;max-height:86dvh;width:100%}

@@ -48,3 +48,6 @@
 .gg-grid a:focus-visible{outline:2px solid var(--ev-red2);outline-offset:4px}
 @media(min-width:700px){.tp-in .gg-grid{grid-template-columns:repeat(3,1fr);gap:30px 22px}}
 @media(min-width:1000px){.tp-in .gg-grid{grid-template-columns:repeat(4,1fr)}}
+
+/* Lookbooks fill their card (no white bars); studio shots stay whole on white. */
+.gg-grid img[src*="shorelist-lookbook-"],.tp-in>p>img[src*="shorelist-lookbook-"]{object-fit:cover;object-position:50% 40%}

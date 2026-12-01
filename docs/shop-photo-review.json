@@ -1397,5 +1397,60 @@
         "order": 1
       }
     ]
+  },
+  "audit20261201": {
+    "note": "Owner asked 2026-12-01 that every lookbook pass 90/100. Author audit (ESTIMATE per SC2; independent scorer still required) on a 100-point sheet: product fidelity 40 (any mismatch fails), AI artifacts 20, real-camera look PH4 15, local scene PH3 10, format 15. 10 of 43 removed; 33 kept, each estimated 90 or higher.",
+    "removed": [
+      {
+        "product": "the-sloop-embroidered-crewneck-wrightsville-beach",
+        "file": "shorelist-lookbook-the-sloop-embroidered-crewneck-wrightsville-beach-3.png",
+        "reason": "mark larger than the real embroidery"
+      },
+      {
+        "product": "the-sloop-embroidered-crewneck-wrightsville-beach",
+        "file": "shorelist-lookbook-the-sloop-embroidered-crewneck-wrightsville-beach-5.png",
+        "reason": "landscape two-person shot, second person wears a different design"
+      },
+      {
+        "product": "the-sloop-embroidered-crewneck-wrightsville-beach",
+        "file": "shorelist-lookbook-the-sloop-embroidered-crewneck-wrightsville-beach-6.png",
+        "reason": "bright posed look-at-camera shot below PH4"
+      },
+      {
+        "product": "the-blue-crab-embroidered-crewneck-kure-beach",
+        "file": "shorelist-lookbook-the-blue-crab-embroidered-crewneck-kure-beach-2.png",
+        "reason": "crab larger than the real embroidery"
+      },
+      {
+        "product": "the-blue-crab-dad-hat-kure-beach",
+        "file": "shorelist-lookbook-the-blue-crab-dad-hat-kure-beach-1.png",
+        "reason": "crab much smaller than on the real cap"
+      },
+      {
+        "product": "the-blue-crab-corduroy-cap-kure-beach",
+        "file": "shorelist-lookbook-the-blue-crab-corduroy-cap-kure-beach-1.png",
+        "reason": "crab much smaller than on the real cap"
+      },
+      {
+        "product": "the-blue-crab-rope-cap-kure-beach",
+        "file": "shorelist-lookbook-the-blue-crab-rope-cap-kure-beach-1.png",
+        "reason": "crab much smaller than on the real cap"
+      },
+      {
+        "product": "sea-oats-carolina-coast-kiss-cut-vinyl-sticker-3-inch",
+        "file": "shorelist-lookbook-sea-oats-carolina-coast-kiss-cut-vinyl-sticker-3-inch-2.png",
+        "reason": "sticker shown on a bottle that is not sold with it"
+      },
+      {
+        "product": "wrightsville-beach-can-cooler",
+        "file": "shorelist-lookbook-wrightsville-beach-can-cooler-3.png",
+        "reason": "near duplicate of image 2"
+      },
+      {
+        "product": "wrightsville-beach-christmas-ornament-2026",
+        "file": "shorelist-lookbook-wrightsville-beach-christmas-ornament-2026-3.png",
+        "reason": "product too small in frame"
+      }
+    ]
   }
 }
