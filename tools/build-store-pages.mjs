@@ -13,7 +13,7 @@ const byId = new Map(cat.items.map((i) => [i.id, i]));
 const FOOT = `<footer class="ev-foot"><div>&copy; 2026 ShoreList LLC &middot; Wilmington, NC &amp; the Beaches</div><div><a href="/events">Events Guide</a><a href="/things-to-do">Things to Do</a><a href="/shore-picks">Shore Picks</a><a href="/where-to-stay">Where to Stay</a><a href="/wilmington-weather">Weather</a><a href="/guides">PDF Guides</a><a href="/prints">Art Prints</a><a href="/shipping-returns">Shipping &amp; Returns</a><a href="/size-guide">Size Guide</a><a href="/gift-guide">Gift Guide</a><a href="/how-we-verify">How we verify</a><a href="/legal">Privacy &amp; Terms</a></div></footer>`;
 const NAV = `<nav class="ev-nav" aria-label="Primary"><a class="nav-logo" href="/" aria-label="ShoreList home">Shore<span>List</span></a><div class="nav-right"><a href="/shop">Shop</a><a href="/events">Events</a><a href="/things-to-do">Things to Do</a><a class="nav-book" href="/things-to-do">Book Experiences</a></div></nav>`;
 
-function page({ slug, title, desc, eye, h1, lede, body, ld = [], wide = false, ogImage = `${SITE}/og-home.jpg`, orderBy = false }) {
+function page({ slug, title, desc, eye, h1, lede, body, ld = [], wide = false, ogImage = `${SITE}/img/hero/wb-banks-1920.webp`, orderBy = false }) {
   const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'ShoreList', item: SITE + '/' },
     { '@type': 'ListItem', position: 2, name: 'Shop', item: SITE + '/shop' },
@@ -121,6 +121,8 @@ ${sizeTable}
 
 // ------------------------------------------------------- shipping and returns
 const faq = [
+  // Free US shipping on $75+ is a Shopify automatic discount created 2026-12-01; keep in step with FREE_SHIP in shop-cart.js.
+  ['Is shipping free?', 'US orders of $75 or more get free standard shipping, applied automatically at checkout. Below $75, the shipping cost for your address is shown at checkout before you pay. International shipping is charged at checkout.'],
   ['How long does an order take?', 'Every piece is made after you order, and production begins after checkout. Our print partner says most orders ship within 2 to 7 business days of being submitted, and the exact time depends on the season, the product and the order size. Transit time applies after that. The shipping method, cost and estimated delivery for your address are shown at checkout.'],
   ['Can I return something because I changed my mind or ordered the wrong size?', 'Because each piece is made to order, we do not accept returns for a change of mind or a size preference. A size exchange applies only if the wrong size was sent. Customers in the EU, EEA or UK may have statutory withdrawal rights, which this policy does not limit.'],
   ['What if my order arrives damaged, defective or misprinted?', 'Write to rj@shorelist.net with your order number and photos, and we will arrange a replacement or refund at no cost. Report it within 30 days of delivery. Wrong size or wrong item sent also counts.'],
@@ -136,6 +138,8 @@ const shipBody = `<ul class="tp-short">
 <h2>One shop</h2>
 <p>The embroidered and printed apparel, the beach gear, the can coolers, the ornaments and the framed prints are all in the ShoreList shop and check out together in one bag. The organic cotton market tote is the one piece that opens on its own page and checks out there. Order it with other pieces and you get two orders, which may arrive on different days.</p>
 
+<h2>Shipping cost</h2>
+<p>US orders of $75 or more ship free by standard shipping, applied automatically at checkout. Below $75, the shipping cost for your address is shown at checkout before you pay. International shipping is charged at checkout.</p>
 <h2>How long it takes</h2>
 <p><strong>Production.</strong> Production begins after checkout. Our print partner states that most orders ship within 2 to 7 business days of being submitted, and the exact time depends on the season, the product and the order size. We do not quote a faster number for any single piece.</p>
 <p><strong>Delivery.</strong> Transit time depends on where you are. The shipping method, cost and estimated delivery for your address are shown at checkout, before you pay.</p>
@@ -170,7 +174,7 @@ const holidayDelivery = 'For Christmas delivery, we recommend ordering by Decemb
 const giftFaq = [
  [
   "What is a good gift from Wilmington NC?",
-  "Something that carries the town: an embroidered crewneck or cap with a Wrightsville Beach, Kure Beach or Wilmington mark, or one of the Wrightsville varsity pieces. The gift guide leads with those eight, then beanies and caps."
+  "Something that carries the town: an embroidered crewneck or cap with a Wrightsville Beach, Kure Beach or Wilmington mark, or one of the Wrightsville varsity pieces. The gift guide leads with those eight, then beanies and caps. To pair a gift with an outing, Airlie Gardens and the Wilmington Riverwalk are easy local favorites."
  ],
  [
   "Are there Wilmington NC gifts under $20?",
@@ -208,7 +212,7 @@ const giftSections = sections.map((s) => {
   return `<section class="gg-sec" id="${s.id}" aria-labelledby="${s.id}-h"><h2 id="${s.id}-h">${s.h}</h2><p>${s.p}</p><ul class="gg-grid">${items.map(card).join('')}</ul></section>`;
 }).filter(Boolean).join('\n');
 const giftFaqHtml = `<section class="tp-faq" id="faq"><h2>Gift questions</h2>${giftFaq.map(([q, a]) => `<h3>${q}</h3><p>${a}</p>`).join('')}</section>`;
-const giftBody = `<p class="order-by">${holidayDelivery}</p>
+const giftBody = `<p class="order-by">Free US shipping on orders $75+. ${holidayDelivery}</p>
 <p>Prices and links come straight from the shop, so what you see here is what you pay before shipping and tax. Everything is made to order. Shipping and delivery estimates for your address are shown at checkout, and the <a href="/shipping-returns">shipping and returns page</a> covers the rest.</p>
 ${giftSections}
 <section class="gg-sec" id="no-shipping" aria-labelledby="ns-h"><h2 id="ns-h">Nothing to ship</h2>
