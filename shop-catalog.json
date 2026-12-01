@@ -342,7 +342,7 @@
    "alt": "Studio mockup of the Wrightsville Beach Blue Crab Embroidered Crewneck in white, with a small blue crab and WB on the chest.",
    "meta": "An Atlantic blue crab stitched small on the chest of a crewneck, with WB under it, in white or chalky mint.",
    "cta": "Choose size",
-   "price": 88,
+   "price": 68,
    "from": true,
    "scenes": [
     "beach"
@@ -409,7 +409,7 @@
    "alt": "Studio photo of the Carolina Beach Lifeguard Stand Embroidered Crewneck Sweatshirt.",
    "meta": "A small lifeguard stand with a red flag and the town name Carolina Beach, embroidered on the chest of a white crewneck sweatshirt.",
    "cta": "Choose size",
-   "price": 88,
+   "price": 68,
    "scenes": [
     "beach"
    ],
@@ -436,7 +436,8 @@
     ]
    ],
    "motif": "beach-scenes",
-   "featured": true
+   "featured": true,
+   "from": true
   },
   {
    "id": "carolina-beach-blue-crab-embroidered-crewneck",
@@ -448,7 +449,7 @@
    "alt": "Studio mockup of the Carolina Beach Blue Crab Embroidered Crewneck in white, with a small blue crab and CB on the chest.",
    "meta": "An Atlantic blue crab stitched small on the chest of a crewneck, with CB under it, in white or chalky mint.",
    "cta": "Choose size",
-   "price": 88,
+   "price": 68,
    "from": true,
    "scenes": [
     "beach"
