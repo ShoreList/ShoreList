@@ -288,8 +288,8 @@ function renderPage(){
       } else {
         h+='<div style="padding:0 40px 32px;">';
         h+='<div class="prelaunch-card">';
-        h+='<div class="plc-left"><div class="plc-tag">&#10022; Reserve Early</div><div class="plc-title">Reserve with '+esc(op.business)+'</div><div class="plc-sub">Drop your email. We\'ll notify you the moment bookings go live, before we announce it anywhere else.</div></div>';
-        h+='<div class="plc-form"><input class="plc-input" type="email" id="plc-'+oid+'" aria-label="Email address" placeholder="your@email.com" autocomplete="email"/><button class="plc-btn" onclick="doPrelaunch(\''+oid+'\',\''+esc(op.business)+'\')">Notify Me &#8594;</button><div class="plc-done" id="plcd-'+oid+'">&#10003; You\'re on the list!</div></div>';
+        h+='<div class="plc-left"><div class="plc-tag">&#10022; Email Waitlist</div><div class="plc-title">Get updates from '+esc(op.business)+'</div><div class="plc-sub">Sign up for email updates. This does not reserve a spot.</div></div>';
+        h+='<div class="plc-form"><input class="plc-input" type="email" id="plc-'+oid+'" aria-label="Email address" placeholder="your@email.com" autocomplete="email"/><button class="plc-btn" onclick="doPrelaunch(\''+oid+'\',\''+esc(op.business)+'\')">Notify Me &#8594;</button><div class="plc-done" id="plcd-'+oid+'" role="status" aria-live="polite" tabindex="-1"></div></div>';
         h+='</div>';
         h+='</div>';
       }
@@ -297,7 +297,7 @@ function renderPage(){
     });
     h+='</div>'; // end operator-grid
   } else {
-    h+='<div class="coming-soon"><span class="cs-ico">'+d.icon+'</span><h2 class="cs-title">'+esc(d.title)+': Coming Soon</h2><p class="cs-sub">We\'re signing local '+esc(d.title.toLowerCase())+' operators right now. Drop your email and we\'ll notify you the moment bookings go live.</p><div class="notify-form"><input class="notify-inp" type="email" id="ni-'+esc(cat)+'" aria-label="Email address" placeholder="your@email.com" autocomplete="email"/><button class="btn-notify" onclick="doNotify(\''+esc(cat)+'\',\''+esc(d.title)+'\')">Notify Me</button></div><div class="notify-done" id="nd-'+esc(cat)+'">Got it! We\'ll email you when '+esc(d.title)+' goes live. &#10003;</div></div>';
+    h+='<div class="coming-soon"><span class="cs-ico">'+d.icon+'</span><h2 class="cs-title">'+esc(d.title)+': Coming Soon</h2><p class="cs-sub">We\'re signing local '+esc(d.title.toLowerCase())+' operators right now. Sign up for email updates about this category.</p><div class="notify-form"><input class="notify-inp" type="email" id="ni-'+esc(cat)+'" aria-label="Email address" placeholder="your@email.com" autocomplete="email"/><button class="btn-notify" onclick="doNotify(\''+esc(cat)+'\',\''+esc(d.title)+'\')">Notify Me</button></div><div class="notify-done" id="nd-'+esc(cat)+'" role="status" aria-live="polite" tabindex="-1"></div></div>';
   }
 
   h+='<div class="list-cta"><div class="lc-text"><div class="lc-tag">For Local Operators</div><div class="lc-title">Run a '+esc(d.title)+' business in Wilmington?</div><div class="lc-sub">Get listed on ShoreList free. No upfront cost, no monthly fees. Commission only on completed bookings. We put your listing directly in front of visitors who are already looking for something to do.</div></div><a href="/join" class="lc-btn">List Your Business Free &rarr;</a></div>';
@@ -375,24 +375,49 @@ function doBook(id){
   });
 }
 
+function submitCategorySignup(inputId,statusId,buttonSelector,data,hideRow){
+  var inp=document.getElementById(inputId);
+  var status=document.getElementById(statusId);
+  if(!inp||!status)return;
+  var row=inp.parentElement;
+  var btn=row.querySelector(buttonSelector);
+  if(!btn||btn.disabled)return;
+  var email=inp.value.trim();
+  function message(text){status.textContent=text;status.style.display='block';}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){
+    message('Please enter a valid email address.');
+    inp.focus();
+    return;
+  }
+  btn.disabled=true;
+  inp.readOnly=true;
+  message('Sending your signup…');
+  data.email=email;
+  var controller=new AbortController();
+  var timeout=setTimeout(function(){controller.abort();},12000);
+  fetch('https://formspree.io/f/xeevzzqd',{
+    method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},
+    signal:controller.signal,body:JSON.stringify(data)
+  }).then(function(response){
+    if(!response.ok)throw new Error('Signup not accepted');
+    message('Your signup was received.');
+    if(hideRow)row.style.display='none';
+    else{inp.style.display='none';btn.style.display='none';}
+    status.focus();
+  }).catch(function(){
+    message('We couldn’t confirm your signup. Please try again.');
+    status.focus();
+  }).finally(function(){
+    clearTimeout(timeout);
+    inp.readOnly=false;
+    btn.disabled=false;
+  });
+}
 function doPrelaunch(id,business){
-  var inp=document.getElementById('plc-'+id);
-  var done=document.getElementById('plcd-'+id);
-  if(!inp||!inp.value.trim()){if(inp)inp.focus();return;}
-  if(!inp.value.includes('@')){inp.style.borderColor='rgba(181,54,47,0.8)';inp.focus();return;}
-  fetch('https://formspree.io/f/xeevzzqd',{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify({email:inp.value.trim(),type:'guest-waitlist',experience:business})}).catch(function(){});
-  inp.style.display='none';
-  var btn=inp.parentElement.querySelector('.plc-btn');
-  if(btn)btn.style.display='none';
-  if(done)done.style.display='block';
+  submitCategorySignup('plc-'+id,'plcd-'+id,'.plc-btn',{type:'guest-waitlist',experience:business},false);
 }
 function doNotify(cat,title){
-  var inp=document.getElementById('ni-'+cat);
-  var done=document.getElementById('nd-'+cat);
-  if(!inp||!inp.value.trim()){if(inp)inp.focus();return;}
-  fetch('https://formspree.io/f/xeevzzqd',{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify({email:inp.value.trim(),category:title,type:'coming-soon-notify'})}).catch(function(){});
-  if(inp.parentElement)inp.parentElement.style.display='none';
-  if(done)done.style.display='block';
+  submitCategorySignup('ni-'+cat,'nd-'+cat,'.btn-notify',{type:'coming-soon-notify',category:title},true);
 }
 
 var OPS_FAILED=false;

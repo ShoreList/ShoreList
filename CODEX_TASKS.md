@@ -6,6 +6,11 @@ Legend: P0 launch-critical (do before 5 PM Thu), P1 this week, P2 soon, P3 hygie
 
 ## P0
 
+### T-46 Confirm email waitlists only after provider acceptance
+- Owner: Dot/fix/signup-confirmation-no-sms.
+- Files: `waitlist.html`, `category-app.js`, `sw.js`, `tools/test-waitlist-signups.mjs`, `.github/workflows/check.yml`.
+- Keep email capture on the existing endpoint. Hold new phone collection until a verified SMS enrollment and opt-out flow is available. No subscription or provider changes.
+
 ### T-01 Confirm deploy pipeline and live parity
 - Why: L1 (live lagged merges). Files: none (investigation) plus an optional `docs/DEPLOY.md` note.
 - Do: compare live `shorelist.net/shop` HTML, `sw.js` VERSION and `shop-catalog.json`-driven cards with `main` using `curl`/browser from a networked machine (the sandbox cannot reach the site). Record deploy time vs merge time for PR #317. Check whether a stale service worker or CDN cache is the cause (`Cache-Control` on `/shop`, `/shop.html`, `/shop-catalog.json`).

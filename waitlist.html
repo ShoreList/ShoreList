@@ -246,7 +246,7 @@ footer{background:var(--navy);padding:40px 24px;text-align:center;color:rgba(244
     </div>
 
     <div class="wl-form" id="wl-form">
-      <div class="wl-err" id="wl-err" role="alert"></div>
+      <div class="wl-err" id="wl-err" role="alert" tabindex="-1"></div>
 
       <div class="wl-row">
         <div class="wl-field">
@@ -263,13 +263,6 @@ footer{background:var(--navy);padding:40px 24px;text-align:center;color:rgba(244
         <div class="wl-field">
           <label class="wl-label" for="wl-email">Email Address <span class="req" aria-hidden="true">*</span></label>
           <input class="wl-input" type="email" id="wl-email" name="email" placeholder="your@email.com" autocomplete="email" required aria-required="true"/>
-        </div>
-      </div>
-
-      <div class="wl-row full">
-        <div class="wl-field">
-          <label class="wl-label" for="wl-phone">Phone Number <span class="optional">(optional: we&rsquo;ll only text big news)</span></label>
-          <input class="wl-input" type="tel" id="wl-phone" name="phone" placeholder="(910) 000-0000" autocomplete="tel"/>
         </div>
       </div>
 
@@ -349,8 +342,8 @@ footer{background:var(--navy);padding:40px 24px;text-align:center;color:rgba(244
 
     <div class="wl-success" id="wl-success" role="status" aria-live="polite">
       <span class="success-ico" aria-hidden="true"><svg class="ico-lg"><use href="#i-check" xlink:href="#i-check"/></svg></span>
-      <h2 class="success-title">You&rsquo;re on the list,<br/><em>officially.</em></h2>
-      <p class="success-sub">We&rsquo;ll email you first when there is news (new tours, events and shop drops) before we announce it anywhere else. Welcome to the ShoreList community.</p>
+      <h2 class="success-title" tabindex="-1">You&rsquo;re on the list,<br/><em>officially.</em></h2>
+      <p class="success-sub">Your waitlist signup was received. Joining the waitlist does not reserve an experience.</p>
       <div class="success-exp" id="success-exp"><svg class="ico-xs" aria-hidden="true" focusable="false"><use href="#i-wave" xlink:href="#i-wave"/></svg>&nbsp;Wilmington&rsquo;s coastal adventures are waiting.</div>
       <div class="success-btns">
         <a href="/" class="btn-fill">Explore Experiences &rarr;</a>
@@ -372,8 +365,8 @@ footer{background:var(--navy);padding:40px 24px;text-align:center;color:rgba(244
   <div class="wn-steps">
     <div class="wn-step">
       <div class="wn-num">1</div>
-      <h3 class="wn-step-title">Confirmation Email</h3>
-      <div class="wn-step-desc">You&rsquo;ll receive a confirmation within 24 hours. Check your spam folder if you don&rsquo;t see it, and add us to contacts.</div>
+      <h3 class="wn-step-title">Signup Confirmation</h3>
+      <div class="wn-step-desc">This page confirms when your signup is received. It does not confirm a booking.</div>
     </div>
     <div class="wn-step">
       <div class="wn-num">2</div>
@@ -383,7 +376,7 @@ footer{background:var(--navy);padding:40px 24px;text-align:center;color:rgba(244
     <div class="wn-step">
       <div class="wn-num">3</div>
       <h3 class="wn-step-title">Members-Only Offers</h3>
-      <div class="wn-step-desc">Exclusive launch discounts on select experiences, only for waitlist members. Your spot on the coast, secured at a better price.</div>
+      <div class="wn-step-desc">We may share offers on select experiences when they become available.</div>
     </div>
   </div>
 </section>
@@ -431,6 +424,8 @@ function submitWaitlist(){
   var experiences=getSelectedExperiences();
   var err=document.getElementById('wl-err');
 
+  var btn=document.getElementById('wl-submit');
+  if(btn.disabled)return;
   err.style.display='none';
 
   if(!fname){
@@ -439,7 +434,7 @@ function submitWaitlist(){
     document.getElementById('wl-fname').focus();
     return;
   }
-  if(!email||!email.includes('@')||!email.includes('.')){
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){
     err.textContent='Please enter a valid email address.';
     err.style.display='block';
     document.getElementById('wl-email').focus();
@@ -452,7 +447,6 @@ function submitWaitlist(){
     return;
   }
 
-  var btn=document.getElementById('wl-submit');
   btn.classList.add('loading');
   btn.disabled=true;
 
@@ -462,7 +456,6 @@ function submitWaitlist(){
     first_name:fname,
     last_name:document.getElementById('wl-lname').value.trim(),
     email:email,
-    phone:document.getElementById('wl-phone').value.trim(),
     experiences_interested:experiences,
     visiting_when:document.getElementById('wl-when').value||'Not specified',
     group_size:document.getElementById('wl-group').value||'Not specified',
@@ -470,18 +463,29 @@ function submitWaitlist(){
     signup_source:(new URLSearchParams(location.search).get('src')||'direct').slice(0,40)
   };
 
+  var controller=new AbortController();
+  var timeout=setTimeout(function(){controller.abort();},12000);
   fetch('https://formspree.io/f/xeevzzqd',{
     method:'POST',
     headers:{'Accept':'application/json','Content-Type':'application/json'},
+    signal:controller.signal,
     body:JSON.stringify(data)
-  }).catch(function(){});
-
-  setTimeout(function(){
+  }).then(function(response){
+    if(!response.ok)throw new Error('Signup not accepted');
     document.getElementById('wl-form').style.display='none';
     var success=document.getElementById('wl-success');
     success.classList.add('show');
+    success.querySelector('h2').focus();
     window.scrollTo({top:0,behavior:'smooth'});
-  },700);
+  }).catch(function(){
+    err.textContent='We couldn’t confirm your signup. Your answers are still here. Please try again.';
+    err.style.display='block';
+    err.focus();
+  }).finally(function(){
+    clearTimeout(timeout);
+    btn.classList.remove('loading');
+    btn.disabled=false;
+  });
 }
 
 function shareShoreList(){
