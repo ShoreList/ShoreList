@@ -948,7 +948,7 @@ window.addEventListener('load',function(){
   <div class="wrap shopwrap" id="results">
     <div class="results-h"><h2>All ShoreList Originals</h2><p class="cnt" id="cnt" role="status" aria-live="polite"></p></div>
     <div class="filters" id="filters" role="group" aria-label="Filter the shop by town and product type" hidden><div class="chips" id="chips"></div></div>
-    <details class="tools" id="toolsBox" hidden><summary>Search and sort</summary><div class="tools-in"><label class="sr" for="q">Search the shop</label><input id="q" type="search" placeholder="Search the shop" autocomplete="off"/><label class="sr" for="sort">Sort the shop</label><select id="sort"><option value="feat">Featured</option><option value="new">Newest</option><option value="lo">Price, low to high</option><option value="hi">Price, high to low</option></select></div></details>
+    <details class="tools" id="toolsBox" hidden><summary>Search and sort</summary><div class="tools-in"><label class="sr" for="q">Search the shop</label><input id="q" type="search" placeholder="Search the shop" autocomplete="off" maxlength="60"/><label class="sr" for="sort">Sort the shop</label><select id="sort"><option value="feat">Featured</option><option value="new">Newest</option><option value="lo">Price, low to high</option><option value="hi">Price, high to low</option></select></div></details>
     <div id="shelves"></div>
     <section id="loadErr" class="soon" hidden aria-labelledby="loadErrH">
       <h2 id="loadErrH" tabindex="-1">We could not load the shop</h2>
@@ -993,7 +993,7 @@ window.addEventListener('load',function(){
   var allowed=[];
   function safeUrl(u){var m=/^https:\/\/([a-z0-9.-]+)\//i.exec(u||'');if(!m)return '';var h=m[1].toLowerCase();if(!allowed.length)return u;return allowed.some(function(a){return h===a||h.slice(-a.length-1)==='.'+a;})?u:'';}
   var gear=null,gearBusy=false,gearFails=0;
-  var data={collections:[],items:[]},town='all',type='all',motif='all',q='',sortBy='feat',coll='all',PER=6,PAGE=12,shownN=PAGE;
+  var data={collections:[],items:[]},town='all',type='all',motif='all',q='',urlT=0,sortBy='feat',coll='all',PER=6,PAGE=12,shownN=PAGE;
   var TYPES=[['tops','Crewnecks and tees'],['hats','Caps and beanies'],['prints','Art prints'],['coolers','Can coolers'],['ornaments','Ornaments'],['bags','Totes and bags'],['beach','Beach goods']];
   function byId(id){return data.items.filter(function(i){return i.id===id;})[0];}
   function fmt(n){return '$'+(Math.round(n*100)%100===0?n.toFixed(0):n.toFixed(2));}
@@ -1098,10 +1098,11 @@ window.addEventListener('load',function(){
     if(!needle||sortBy!=='feat')return list;
     var a=[],b=[];list.forEach(function(i){(String(i.name||'').toLowerCase().indexOf(needle)>-1?a:b).push(i);});return a.concat(b);
   }
-  function qs(){var s=location.search;return /utm_|[?&](town|type)=/.test(s)?s.replace(/[?&](town|type)=[^&]*/g,'').replace(/^&/,'?').replace(/^([^?])/,'?$1'):'';}
+  function qs(){var s=location.search;return /utm_|[?&](town|type)=/.test(s)?s.replace(/[?&](town|type|q)=[^&]*/g,'').replace(/^&/,'?').replace(/^([^?])/,'?$1'):'';}
   function syncUrl(){
     try{
-      var p=new URLSearchParams(location.search);p.delete('town');p.delete('type');p.delete('motif');p.delete('collection');
+      var p=new URLSearchParams(location.search);p.delete('town');p.delete('type');p.delete('motif');p.delete('collection');p.delete('q');
+      var qt=q.replace(/\s+/g,' ').trim().slice(0,60);if(qt)p.set('q',qt);
       if(coll!=='all')p.set('collection',coll);if(town!=='all')p.set('town',town);if(type!=='all')p.set('type',type);if(motif!=='all')p.set('motif',motif);
       var s=p.toString();history.replaceState(null,'',location.pathname+(s?'?'+s:'')+location.hash);
     }catch(e){}
@@ -1250,7 +1251,7 @@ window.addEventListener('load',function(){
     $('toolsBox').hidden=false;$('filters').hidden=false;
     var mq=window.matchMedia('(min-width:900px)');
     function sync(){$('toolsBox').open=mq.matches;}sync();if(mq.addEventListener)mq.addEventListener('change',sync);
-    $('q').addEventListener('input',function(e){q=e.target.value;shownN=PAGE;if(q.trim())loadGear();render();});
+    $('q').addEventListener('input',function(e){q=e.target.value;shownN=PAGE;if(q.trim())loadGear();render();clearTimeout(urlT);urlT=setTimeout(syncUrl,700);});
     $('sort').addEventListener('change',function(e){sortBy=e.target.value;shownN=PAGE;render();});
     $('chips').addEventListener('click',function(e){
       var c=e.target.closest('.chip');if(!c)return;
@@ -1289,9 +1290,10 @@ window.addEventListener('load',function(){
     var live=liveItems();
     if(live.length){
       window.__slCatalog=data;try{document.dispatchEvent(new CustomEvent('sl:catalog',{detail:data}));}catch(e){}
-      try{var sp=new URLSearchParams(location.search),t0=sp.get('town'),y0=sp.get('type'),m0=sp.get('motif'),c0=sp.get('collection');if(c0&&(data.collections||[]).some(function(c){return c.id===c0;}))coll=c0;if(m0&&motifDefs().some(function(m){return m.id===m0;}))motif=m0;if(t0&&townIds()[t0])town=t0;if(y0&&TYPES.some(function(x){return x[0]===y0;}))type=y0;}catch(e){}
+      try{var sp=new URLSearchParams(location.search),t0=sp.get('town'),y0=sp.get('type'),m0=sp.get('motif'),c0=sp.get('collection');if(c0&&(data.collections||[]).some(function(c){return c.id===c0;}))coll=c0;if(m0&&motifDefs().some(function(m){return m.id===m0;}))motif=m0;if(t0&&townIds()[t0])town=t0;if(y0&&TYPES.some(function(x){return x[0]===y0;}))type=y0;var q0=String(sp.get('q')||'').replace(/\s+/g,' ').trim().slice(0,60);if(q0){q=q0;$('q').value=q0;}}catch(e){}
       tiles();motifTiles();wire();renderFeatured();paintChips();
-      var filtered=town!=='all'||type!=='all'||motif!=='all'||coll!=='all';
+      if(q.trim()){$('toolsBox').open=true;loadGear();}
+      var filtered=town!=='all'||type!=='all'||motif!=='all'||coll!=='all'||!!q.trim();
       // Featured cards are already in the HTML. Build the lower shelves once a shopper is near them.
       if(filtered||location.hash||!window.IntersectionObserver)render();
       else{
