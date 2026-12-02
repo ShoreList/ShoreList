@@ -140,6 +140,73 @@
     return [[it.url, cta(it)]];
   }
   function hasWord(hay, t) { return (' ' + hay + ' ').indexOf(' ' + t + ' ') > -1; }
+  /* Synonyms: everyday words mapped onto the words our listings use. */
+  var SYN = {
+    kayaking: 'kayak', kayaks: 'kayak', canoe: 'kayak', paddling: 'paddleboard', paddleboarding: 'paddleboard', sup: 'paddleboard',
+    dolphin: 'wildlife dolphin', dolphins: 'wildlife dolphin', birds: 'wildlife birding', birding: 'wildlife birding', turtles: 'wildlife turtle',
+    boat: 'cruise boat', boats: 'cruise boat', sailing: 'sailboat', sail: 'sailboat', yacht: 'sailboat cruise', haunted: 'ghost', spooky: 'ghost', ghosts: 'ghost',
+    historic: 'history', historical: 'history', architecture: 'history architecture', bars: 'happy hour bar', drinks: 'happy hour bar', cocktails: 'speakeasy bar', pub: 'bar',
+    biking: 'bike', bicycle: 'bike', cycling: 'bike', ebike: 'ebike bike', surfing: 'surf', surfboard: 'surf', fish: 'fishing', angling: 'fishing',
+    food: 'eat restaurant', restaurants: 'eat restaurant', dinner: 'eat restaurant dinner', lunch: 'eat restaurant', brunch: 'eat brunch', coffee: 'coffee cafe',
+    shirt: 'tee', shirts: 'tee', tshirt: 'tee', sweatshirt: 'crewneck', sweater: 'crewneck', cap: 'hat', souvenirs: 'souvenir', present: 'gift', presents: 'gift',
+    massage: 'wellness spa', yoga: 'wellness yoga', photographer: 'photography', photos: 'photography', picnic: 'picnics', museum: 'museums', aquarium: 'aquarium museums',
+    film: 'film', movie: 'film', movies: 'film', concerts: 'music concert', concert: 'music concert', live: 'live music', show: 'theatre show', shows: 'theatre show'
+  };
+  /* Typo tolerance: a query word we do not know snaps to the closest word in the listings (one slip for short words, two for long). */
+  var VOCAB = null;
+  function vocab(list) {
+    if (VOCAB) return VOCAB;
+    var v = {};
+    (list || []).forEach(function (it) { norm((it.title || '') + ' ' + (it.kw || '') + ' ' + (it.sub || '') + ' ' + (it.tags || []).join(' ')).split(' ').forEach(function (w) { if (w.length > 3 && !/^\d+$/.test(w)) v[w] = 1; }); });
+    Object.keys(SYN).forEach(function (k) { v[k] = 1; });
+    VOCAB = Object.keys(v); return VOCAB;
+  }
+  function dist(a, b, max) {
+    if (Math.abs(a.length - b.length) > max) return max + 1;
+    var prev = [], cur = [], pp = [], i, j;
+    for (j = 0; j <= b.length; j++) prev[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      cur = [i]; var lo = i;
+      for (j = 1; j <= b.length; j++) {
+        var c = a[i - 1] === b[j - 1] ? 0 : 1;
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + c);
+        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) cur[j] = Math.min(cur[j], pp[j - 2] + 1);
+        if (cur[j] < lo) lo = cur[j];
+      }
+      if (lo > max) return max + 1;
+      pp = prev; prev = cur;
+    }
+    return prev[b.length];
+  }
+  var fixCache = {};
+  function fix(w, list) {
+    if (w.length < 4 || /^\d+$/.test(w)) return w;
+    if (fixCache[w] != null) return fixCache[w];
+    var V = vocab(list);
+    if (V.indexOf(w) > -1) return (fixCache[w] = w);
+    if (w.indexOf('f') > -1 && V.indexOf(w.replace(/f/g, 'ph')) > -1) return (fixCache[w] = w.replace(/f/g, 'ph'));
+    if (/s$/.test(w) && V.indexOf(w.slice(0, -1)) > -1) return (fixCache[w] = w.slice(0, -1));
+    var max = w.length >= 7 ? 2 : 1, best = w, bd = max + 1;
+    for (var k = 0; k < V.length; k++) { var d = dist(w, V[k], max); if (d < bd || (d === bd && V[k][0] === w[0] && best[0] !== w[0])) { bd = d; best = V[k]; if (!d) break; } }
+    return (fixCache[w] = bd <= max ? best : w);
+  }
+  /* Spell-fix then expand synonyms; returns the query the engine actually reads. */
+  function clean(q, list) {
+    var words = norm(q).split(' ').filter(Boolean).map(function (w) { return fix(w, list); });
+    var out = [];
+    words.forEach(function (w) { out.push(w); if (SYN[w]) SYN[w].split(' ').forEach(function (x) { if (out.indexOf(x) < 0) out.push(x); }); });
+    return out.join(' ');
+  }
+  /* Context and local learning: weather now, time of day, and which kinds of listing this visitor opens (kept on this device only). */
+  var CTX = {};
+  function setContext(c) { Object.keys(c || {}).forEach(function (k) { CTX[k] = c[k]; }); }
+  var AFF = 'sl_affinity_v1';
+  function kindOf(it) { return it.t === 'cat' || it.t === 'tour' ? (it.slug || it.t) : it.t; }
+  function learn(it) {
+    try { var m = JSON.parse(localStorage.getItem(AFF) || '{}'); var k = kindOf(it); m[k] = Math.min((m[k] || 0) + 1, 10); localStorage.setItem(AFF, JSON.stringify(m)); } catch (e) {}
+  }
+  function affinity() { try { return JSON.parse(localStorage.getItem(AFF) || '{}') || {}; } catch (e) { return {}; } }
+  function forget() { try { localStorage.removeItem(AFF); } catch (e) {} }
   function score(it, q, tokens) {
     var title = norm(it.title), sub = norm(it.sub), kw = norm(it.kw || ''), tags = norm((it.tags || []).join(' '));
     var s = 0;
@@ -186,10 +253,18 @@
     var src = list || items || [];
     var nq = norm(q);
     if (!nq) return suggestions(src).slice(0, n || 8);
-    var p = parse(q), I = p.intents, win = range(p.when);
-    var stop = { the: 1, and: 1, for: 1, with: 1, from: 1, this: 1, that: 1, your: 1, you: 1, what: 1, can: 1, find: 1, plan: 1, which: 1, today: 1, tonight: 1, weekend: 1, under: 1, best: 1, right: 1, now: 1, some: 1, things: 1, thing: 1, good: 1, build: 1, day: 1, one: 1 };
+    nq = clean(q, src);
+    var p = parse(nq), I = p.intents, win = range(p.when), aff = affinity(), hour = new Date().getHours();
+    var stop = { the: 1, and: 1, for: 1, with: 1, from: 1, this: 1, that: 1, your: 1, you: 1, what: 1, can: 1, find: 1, plan: 1, which: 1, today: 1, tonight: 1, cheap: 1, cheaper: 1, cheapest: 1, affordable: 1, budget: 1, tour: 1, tours: 1, weekend: 1, under: 1, best: 1, right: 1, now: 1, some: 1, things: 1, thing: 1, good: 1, build: 1, day: 1, one: 1 };
     var tokens = nq.split(' ').filter(function (t) { return t.length > 2 && !stop[t] && !/^\d+$/.test(t); }), intent = intentOf(nq), scored = [];
     var order = { conditions: 6, events: 5, picks: 4, book: 3, shop: 2, guides: 1 };
+    var specific = Object.keys(I).some(function (k) { return I[k] && k !== 'book'; }), cheap = /\b(cheap|cheapest|affordable|budget|inexpensive|cheaper)\b/.test(nq);
+    /* Subject words (kayak, ghost, cruise) must appear in a result; modifier words (kids, cheap, weekend, a town) only re-rank. */
+    var MOD = /^(kids?|family|families|children|child|toddlers?|little|ones|cheap|cheaper|cheapest|affordable|budget|inexpensive|free|downtown|riverwalk|weekend|saturday|sunday|tomorrow|date|night|romantic|couples?|rainy|rain|raining|indoor|indoors|gifts?|shop|buy|eat|food|dinner|lunch|brunch|events?|fun|something|our|two|wrightsville|carolina|kure|beach|wilmington|near|around|wanna|want|need|looking|ideas?|stuff|activities|activity|family|friendly)$/;
+    var subject = tokens.filter(function (t) { return !MOD.test(t); });
+    var need = subject.length && Object.keys(I).some(function (k) { return I[k] && k !== 'book'; });
+    function run(strict) {
+    scored = [];
     src.forEach(function (it) {
       var b = bucket(it), price = priceOf(it), hay = norm((it.title || '') + ' ' + (it.sub || '') + ' ' + (it.kw || '') + ' ' + (it.cat || '') + ' ' + (it.area || '') + ' ' + (it.town || '') + ' ' + (it.url || '') + ' ' + (it.tags || []).join(' '));
       /* hard filters: a budget or a date the visitor typed is never ignored */
@@ -199,7 +274,12 @@
       if (I.shop && p.max != null && it.t !== 'shop') return;
       if (I.fishing && !/fishing|charter|pier|inshore|offshore|angler/.test(hay)) return;
       if (!I.shop && it.t === 'shop' && (I.kids || I.rain || I.romance || I.plan || I.events || I.conditions || I.picks)) return;
-      var s = score(it, nq, tokens) + boost(it, intent);
+      var text = score(it, nq, tokens), s = text + boost(it, intent);
+      /* relevance floor: a plain search never pads results with listings that share no word with it */
+      if (!text && tokens.length && !specific && !p.when && !p.town && p.max == null) return;
+      if (strict && !subject.some(function (t) { return hasWord(hay, t) || hasWord(hay, t + 's') || (t.length > 3 && /s$/.test(t) && hasWord(hay, t.slice(0, -1))); })) return;
+      if (it.t === 'cat' && text >= 14) s += 8;
+      if (cheap) s += price === 0 ? 16 : (price != null && price <= 40 ? 12 : (price != null && price > 90 ? -8 : 0));
       if (I.kids && /museum|nature|wildlife|family|kids|all ages|aquarium|garden|science|children/.test(hay)) s += 28;
       if (I.rain) { if (/museum|indoor|theater|theatre|market|shore picks|ghost|gallery/.test(hay)) s += 30; if (/surf|kayak|paddle|beach chair|fishing|jet/.test(hay)) s -= 40; }
       if (I.romance) { if (/sunset|riverwalk|downtown|wine|happy hour|music|dinner|garden|art|theatre|theater|cruise|21/.test(hay)) s += 30; if (/kids|children/.test(hay)) s -= 10; }
@@ -215,9 +295,15 @@
       if (p.max != null && price != null) s += 12;
       if (win && it.t === 'event') s += it.verified ? 8 : 4;
       if (s <= 0) return;
+      if (CTX.rain && !I.conditions) { if (/museum|indoor|theater|theatre|gallery|market|ghost/.test(hay)) s += 8; if (/kayak|paddle|surf|jet ski|beach chair/.test(hay)) s -= 8; }
+      if (!p.when && hour >= 16 && it.t === 'event' && win === null && it.start === todayNY()) s += 6;
+      s += Math.min(aff[kindOf(it)] || 0, 6);
       s += (order[b] || 0) * 0.01;
       scored.push({ it: it, s: s });
     });
+    }
+    run(need);
+    if (need && !scored.length && !subject.some(function (t) { var V = vocab(src); return V.indexOf(t) > -1 || V.indexOf(t.replace(/s$/, '')) > -1; })) run(false);
     scored.sort(function (a, b) { return b.s - a.s; });
     return scored.slice(0, n || 8).map(function (x) { return x.it; });
   }
@@ -320,5 +406,5 @@
     return { title: title, narrative: narrative, items: chosen.slice(0, 6) };
   }
 
-  window.ShoreFront = { remember: remember, read: read, load: load, search: search, cta: cta, itinerary: itinerary, chips: CHIPS, parse: parse, understand: understand };
+  window.ShoreFront = { remember: remember, read: read, load: load, search: search, cta: cta, itinerary: itinerary, chips: CHIPS, parse: parse, understand: understand, clean: clean, setContext: setContext, learn: learn, forget: forget };
 })();

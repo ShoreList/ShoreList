@@ -168,6 +168,11 @@
     '.sp-ans{margin:8px 8px 0;padding:12px 14px;border:1px solid rgba(159,195,184,.35);background:rgba(159,195,184,.08);border-radius:2px;font-size:.88rem;line-height:1.45;color:#F4F1EA}',
     '.sp-ans strong{color:#9FC3B8;font-weight:600}.sp-ans small{display:block;margin-top:6px;font-size:.72rem;opacity:.72}.sp-ans a{color:#D9C7A3}',
     '.sp-ans ol{margin:6px 0 0 18px;padding:0}',
+    '.sp-ref{display:none;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 12px 0}.sp-ref.on{display:flex}',
+    '.sp-ref span{font:500 .72rem "DM Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:rgba(217,199,163,.72);margin-right:4px}',
+    '.sp-ref button{font:500 12px/1 var(--sl-font-mono,"DM Mono",ui-monospace,monospace);letter-spacing:.06em;text-transform:uppercase;color:#9FC3B8;background:transparent;border:1px solid rgba(159,195,184,.38);border-radius:2px;min-height:44px;padding:0 12px;cursor:pointer}',
+    '.sp-ref button:hover,.sp-ref button:focus-visible{background:rgba(159,195,184,.12);outline:none;border-color:#9FC3B8}',
+    '.sp-und i{font-style:normal;color:#F4F1EA;opacity:.8;margin-left:4px}',
     '@media(prefers-reduced-motion:reduce){.sp-fab{transition:none}}'
   ].join('\n');
 
@@ -245,7 +250,7 @@
       '<input type="text" id="sp-input" role="combobox" aria-expanded="true" aria-controls="sp-list" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Try: kids today, date night, gifts under $25" aria-label="Search ShoreList tours, events, beaches and shop" />' +
       '' + (SR ? '<button type="button" class="sp-mic" aria-label="Search by voice" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>' : '') + '<button type="button" class="sp-esc" aria-label="Close search">Close</button></div>' +
       '<div class="sp-chips" role="group" aria-label="Common questions"></div>' +
-      '<p class="sp-note">Matches ShoreList listings by rules, not AI. Prices and times come from each page.</p><div class="sp-und"></div><div class="sp-answ" role="status" aria-live="polite"></div>' +
+      '<p class="sp-note">Matches ShoreList listings by rules, not AI. Prices and times come from each page.</p><div class="sp-und"></div><div class="sp-answ" role="status" aria-live="polite"></div><div class="sp-ref" role="group" aria-label="Narrow these results"></div>' +
       '<ul class="sp-list" id="sp-list" role="listbox" aria-label="Results"></ul>' +
       '<div class="sp-foot"><span class="sp-wx"></span><span>Up and down to move, Enter to open</span><span>Esc to close</span></div></div>';
     document.body.appendChild(ov);
@@ -265,7 +270,14 @@
     input.addEventListener('input', function () { if (window.ShoreFront) ShoreFront.remember({ q: input.value }); render(input.value); });
     input.addEventListener('keydown', onKey);
     list.addEventListener('mousemove', function (e) { var a = e.target.closest && e.target.closest('a[data-i]'); if (a) setActive(+a.getAttribute('data-i')); });
-    list.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[data-i]'); if (a) track('search_select', { search_term: input.value.slice(0, 60), item_type: results[+a.getAttribute('data-i')].t }); });
+    list.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[data-i]'); if (a) picked(+a.getAttribute('data-i')); });
+    ov.querySelector('.sp-ref').addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('button'); if (!b) return;
+      input.value = (input.value.replace(/\s+$/, '') + ' ' + b.getAttribute('data-add')).trim();
+      if (window.ShoreFront) ShoreFront.remember({ q: input.value });
+      track('search_refine', { refine: b.getAttribute('data-add') });
+      render(input.value); input.focus();
+    });
   }
 
   function load() {
@@ -284,20 +296,97 @@
     return '';
   }
 
+  /* A pick teaches the ranking which kinds of listing this visitor likes (stored on this device only). */
+  function picked(i) {
+    var it = results[i]; if (!it) return;
+    track('search_select', { search_term: input.value.slice(0, 60), item_type: it.t });
+    if (window.ShoreFront && ShoreFront.learn) ShoreFront.learn(it);
+  }
+  /* Follow-up taps: narrow what is on screen without retyping. Only offers what the query does not already say. */
+  var REFINE = [['Cheaper', 'cheap', /\b(cheap|cheaper|free|under)\b/], ['For kids', 'with kids', /\b(kids?|family|children)\b/], ['Downtown', 'downtown', /downtown|riverwalk|wrightsville|carolina beach|kure/], ['This weekend', 'this weekend', /weekend|tonight|today|tomorrow/]];
+  function refine(q) {
+    var box = ov.querySelector('.sp-ref'), n = norm(q);
+    if (!n || !results.length) { box.innerHTML = ''; box.classList.remove('on'); return; }
+    var opts = REFINE.filter(function (r) { return !r[2].test(n); });
+    if (results.every(function (it) { return it.t === 'shop'; })) opts = opts.filter(function (r) { return r[1] === 'cheap'; });
+    box.innerHTML = opts.length ? '<span>Narrow</span>' + opts.map(function (r) { return '<button type="button" data-add="' + esc(r[1]) + '">' + esc(r[0]) + '</button>'; }).join('') : '';
+    box.classList.toggle('on', !!opts.length);
+  }
+  /* Chrome's built-in on-device model (Gemini Nano, desktop Chrome only). Used only when the visitor already has it, so nothing
+     downloads. It turns a long sentence into the same filters the rules use; results still come only from ShoreList listings. */
+  var AI = { state: 'unknown', session: null, seq: 0, t: 0 };
+  function aiReady() {
+    if (AI.state !== 'unknown') return Promise.resolve(AI.state === 'available');
+    if (!('LanguageModel' in window) || !window.LanguageModel.availability) { AI.state = 'none'; return Promise.resolve(false); }
+    AI.state = 'checking';
+    return window.LanguageModel.availability({ expectedInputs: [{ type: 'text', languages: ['en'] }], expectedOutputs: [{ type: 'text', languages: ['en'] }] })
+      .then(function (a) { AI.state = a === 'available' ? 'available' : 'none'; return AI.state === 'available'; })
+      .catch(function () { AI.state = 'none'; return false; });
+  }
+  var AI_SCHEMA = { type: 'object', additionalProperties: false, required: ['activity', 'when', 'maxPrice', 'place', 'who'], properties: {
+    activity: { type: 'array', maxItems: 3, items: { type: 'string', enum: ['kayak', 'paddleboard', 'surf', 'fishing', 'cruise', 'sailboat', 'wildlife', 'ghost', 'history', 'food', 'bar', 'bike', 'jet ski', 'photography', 'picnic', 'museum', 'music', 'events', 'shop', 'gift', 'beach'] } },
+    when: { type: 'string', enum: ['', 'today', 'tonight', 'tomorrow', 'this weekend'] },
+    maxPrice: { type: 'integer', minimum: 0, maximum: 2000 },
+    place: { type: 'string', enum: ['', 'downtown', 'wrightsville beach', 'carolina beach', 'kure beach'] },
+    who: { type: 'string', enum: ['', 'with kids', 'date night', 'rainy day'] } } };
+  function aiQuery(q) {
+    var seq = ++AI.seq;
+    return aiReady().then(function (ok) {
+      if (!ok || seq !== AI.seq) return null;
+      var mk = AI.session ? Promise.resolve(AI.session) : window.LanguageModel.create({ initialPrompts: [{ role: 'system', content: 'You turn a visitor request about Wilmington, North Carolina into search filters. Use only the allowed values. maxPrice is 0 when the visitor gives no budget.' }] }).then(function (s) { AI.session = s; return s; });
+      return mk.then(function (s) { return s.clone ? s.clone() : s; }).then(function (s) {
+        return s.prompt(q.slice(0, 200), { responseConstraint: AI_SCHEMA }).then(function (out) { if (s !== AI.session && s.destroy) s.destroy(); return out; });
+      }).then(function (out) {
+        if (seq !== AI.seq) return null;
+        var f = JSON.parse(out), parts = (f.activity || []).slice(0, 3);
+        if (f.who) parts.push(f.who); if (f.when) parts.push(f.when); if (f.place) parts.push(f.place);
+        if (f.maxPrice > 0) parts.push('under $' + f.maxPrice);
+        return parts.length ? parts.join(' ') : null;
+      });
+    }).catch(function () { return null; });
+  }
+  function aiAssist(q) {
+    clearTimeout(AI.t);
+    if (AI.state === 'none' || norm(q).split(' ').length < 4) return;
+    AI.t = setTimeout(function () {
+      aiQuery(q).then(function (rq) {
+        if (!rq || input.value !== q) return;
+        var better = search(rq);
+        if (!better.length) return;
+        results = better; paint(q);
+        var und = ov.querySelector('.sp-und');
+        clearTimeout(ansT);
+        ov.querySelector('.sp-note').textContent = 'Chrome\u2019s built-in AI read your words on this device. Every result is a ShoreList listing; prices and times come from each page.';
+        und.innerHTML = 'Read with Chrome\u2019s on-device AI <b>' + esc(rq) + '</b><i>Runs in your browser. Results are ShoreList listings.</i>';
+        und.classList.add('on');
+        track('search_ai', { search_term: q.slice(0, 60) });
+      });
+    }, 650);
+  }
   function render(q) {
     results = search(q);
+    ov.querySelector('.sp-note').textContent = 'Matches ShoreList listings by rules, not AI. Prices and times come from each page.';
+    aiAssist(q);
     clearTimeout(ansT); ansT = setTimeout(function () { try { answer(q); } catch (e) {} }, 280);
+    paint(q);
+  }
+  function paint(q) {
     var html = '', lastType = '', labels = { tour: 'Book now', cat: 'Experiences', page: 'Explore', event: 'Events', shop: 'Shop' };
     if (!results.length) {
-      list.innerHTML = '<li class="sp-empty">Nothing matches "' + esc(q) + '" yet.<br/>Try a plain word like <em>surf</em>, <em>ghost</em> or <em>events</em>, or <a href="/category">browse all experiences</a>.</li>';
-      input.removeAttribute('aria-activedescendant'); input.setAttribute('aria-expanded', 'false'); active = -1; return;
+      var budget = /\s*(?:under|below|less than|max|up to|cheaper than)\s*\$?\s*\d{1,4}/i;
+      list.innerHTML = budget.test(q)
+        ? '<li class="sp-empty">Nothing matches "' + esc(q) + '" at that price.<br/><button type="button" class="sp-b" data-drop="1" style="min-height:44px;padding:0 14px;margin-top:10px;border:1px solid rgba(217,199,163,.3);color:#D9C7A3;cursor:pointer">Show every price</button></li>'
+        : '<li class="sp-empty">Nothing matches "' + esc(q) + '" yet.<br/>Try a plain word like <em>surf</em>, <em>ghost</em> or <em>events</em>, or <a href="/category">browse all experiences</a>.</li>';
+      var drop = list.querySelector('[data-drop]');
+      if (drop) drop.addEventListener('click', function () { input.value = input.value.replace(budget, '').trim(); render(input.value); input.focus(); });
+      input.removeAttribute('aria-activedescendant'); input.setAttribute('aria-expanded', 'false'); active = -1; refine(q); return;
     }
     results.forEach(function (it, i) {
       if (it.t !== lastType) { html += '<li class="sp-h" role="presentation">' + labels[it.t] + '</li>'; lastType = it.t; }
       html += '<li class="sp-li" role="presentation"><a id="sp-o' + i + '" role="option" data-i="' + i + '" href="' + esc(it.url) + '" aria-selected="false"><span><div class="sp-t">' + esc(it.title) + '</div><div class="sp-s">' + esc(it.sub) + '</div></span>' + badge(it) + '</a></li>';
     });
     if (deferredInstall && !norm(q)) html += '<li class="sp-li" role="presentation"><a role="option" href="#install" data-install="1" id="sp-install" aria-selected="false"><span><div class="sp-t">Install the ShoreList app</div><div class="sp-s">Add it to your home screen for quick access</div></span></a></li>';
-    list.innerHTML = html; input.setAttribute('aria-expanded', 'true');
+    list.innerHTML = html; input.setAttribute('aria-expanded', 'true'); refine(q);
     var ia = list.querySelector('[data-install]');
     if (ia) ia.addEventListener('click', function (e) { e.preventDefault(); promptInstall(); });
     setActive(0);
@@ -317,7 +406,7 @@
     else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(active - 1); }
     else if (e.key === 'Enter') {
       var opts = list.querySelectorAll('a[data-i]');
-      if (opts[active]) { e.preventDefault(); track('search_select', { search_term: input.value.slice(0, 60), item_type: results[active].t }); window.location.href = opts[active].getAttribute('href'); }
+      if (opts[active]) { e.preventDefault(); picked(active); window.location.href = opts[active].getAttribute('href'); }
     } else if (e.key === 'Escape') { e.preventDefault(); close(); }
     else if (e.key === 'Tab') { e.preventDefault(); }   // keep focus inside the dialog
   }
@@ -335,6 +424,7 @@
         if (!x || x.temp == null) return;
         var flag = x.flag && x.flag.label ? x.flag.label + ', ' : '';
         wx.textContent = flag + Math.round(x.temp) + 'F at Wrightsville Beach';
+        if (window.ShoreFront && ShoreFront.setContext && x.code != null) ShoreFront.setContext({ rain: /^(5[1-9]|6[0-7]|8[0-2]|9[5-9])$/.test(String(x.code)) });
       }).catch(function () {});
     }
     setTimeout(function () { input.focus(); }, 0);
