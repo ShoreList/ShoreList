@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-02",
  "events": [
   {
    "id": "rooted-in-memory-the-gullah-geechee-visi-2026-06-19",
@@ -72,15 +72,15 @@
   },
   {
    "id": "cameron-10002084-1796292000-17962956-dd2bb0ad-2026-12-03",
-   "title": "Mary's Art Explorers: Chloe Zoe with Author and Illustrator Jane Smith",
+   "title": "Mary's Art Explorers: It’s Christmas, Chloe Zoe! with Author and Illustrator Jane Smith",
    "start": "2026-12-03",
    "end": "2026-12-03",
    "venue": "Cameron Art Museum",
    "area": "Wilmington",
    "cat": "Arts",
-   "url": "https://cameronartmuseum.org/event/marys-art-explorers-with-airlie-gardens-ducks-2/",
+   "url": "https://cameronartmuseum.org/event/its-christmas-chloe-zoe/",
    "source": "cameron",
-   "sourceUrl": "https://cameronartmuseum.org/event/marys-art-explorers-with-airlie-gardens-ducks-2/",
+   "sourceUrl": "https://cameronartmuseum.org/event/its-christmas-chloe-zoe/",
    "via": "Cameron Art Museum events calendar",
    "time": "10:00 AM"
   },
@@ -921,6 +921,20 @@
    "sourceUrl": "https://events.dncr.nc.gov/event/hidden-battleship-tour-8467",
    "via": "NC DNCR events calendar: Battleship North Carolina",
    "time": "11:00 AM"
+  },
+  {
+   "id": "cameron-10001980-1806606000-18066132-8a7b4380-2027-04-01",
+   "title": "Jazz at CAM: James Fernando Trio",
+   "start": "2027-04-01",
+   "end": "2027-04-01",
+   "venue": "Cameron Art Museum",
+   "area": "Wilmington",
+   "cat": "Arts",
+   "url": "https://cameronartmuseum.org/event/jazz-at-cam-james-fernando-trio/",
+   "source": "cameron",
+   "sourceUrl": "https://cameronartmuseum.org/event/jazz-at-cam-james-fernando-trio/",
+   "via": "Cameron Art Museum events calendar",
+   "time": "7:00 PM"
   }
  ]
 }
