@@ -17,8 +17,6 @@
 .pp-buy h1{font-family:'Libre Caslon Display',Georgia,serif;font-weight:400;font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.12}
 .pp-price{font-size:1.25rem;font-weight:500}
 .pp-lede{font-size:.98rem;opacity:.9}
-.pp-trust{display:flex;flex-direction:column;gap:4px;font-size:.86rem;border-top:1px solid rgba(14,31,51,.14);border-bottom:1px solid rgba(14,31,51,.14);padding:10px 0}
-.pp-trust li{padding-left:18px;position:relative}.pp-trust li::before{content:'';position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:#9FC3B8}
 .pp-pick .tp-opts p{font-size:.92rem;margin:0 0 6px}
 .pp-pick .nav-book{display:flex;align-items:center;justify-content:center;min-height:50px;padding:0 20px;background:#0E1F33;color:#F4F1EA;text-decoration:none;font:700 .78rem 'DM Sans',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;border-radius:2px}
 .pp-pick .slbag-go{width:100%}
