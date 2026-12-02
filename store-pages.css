@@ -90,6 +90,9 @@
 .ev-nav.shop-mini .nav-right .sl-srch{display:inline-flex;align-items:center;gap:8px;min-height:44px;min-width:44px;padding:0 6px;border:0;background:none;color:#D9C7A3;font:500 .76rem 'DM Sans',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;cursor:pointer}
 .ev-nav.shop-mini .nav-right .sl-srch svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .ev-nav.shop-mini .nav-right .sl-srch:focus-visible{outline:2px solid #D9C7A3;outline-offset:2px}
-@media(max-width:760px){.ev-nav.shop-mini .nav-right a.sm-shop{display:inline-flex;align-items:center;min-height:44px}}
+@media(max-width:760px){.ev-nav.shop-mini .nav-right a.sm-shop{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}}
 @media(max-width:560px){.ev-nav.shop-mini .nav-right .sl-srch span{display:none}.ev-nav.shop-mini .nav-right{gap:10px}}
 @media(max-width:480px){.ev-nav.shop-mini .nav-right a[href="/gift-finder"]{display:none}}
+.ev-nav.shop-mini .nav-right .sl-srch[aria-busy="true"]{opacity:.55;cursor:progress}
+/* the header Search button is the way in on shop pages, so the floating copy would be a duplicate */
+body:has(.ev-nav.shop-mini .sl-srch) .sp-fab{display:none!important}
