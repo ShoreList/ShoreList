@@ -339,7 +339,7 @@
     if (LAST_FB) LAST_FIX = '';
     return r;
   }
-  var GENERIC = /^(?:sessions?|safe|safety|rentals?|rent|renting|rides?|class(?:es)?|lessons?|trips?|book|booking|reserve|hours|tickets?|deals?|experiences?|adventures?|things?|times?|days?|guided|guides?|private|outing|excursions?|spots?|places?|area|watching|watch|viewing|sightseeing|warm|cold|temperature|temp)$/, RECIP = /^(?:mom|mother|moms|dad|father|fathers|dads|wife|husband|girlfriend|boyfriend|friends?|grandma|grandpa|sister|brother|son|daughter|parents|her|him|them|birthday|wedding|housewarming|christmas|anniversary|mothers|valentines?|graduation|retirement|hostess|stocking|stuffers?|presents?|teacher|boss|coworker|boys?|girls?|babys?|babies|toddlers?|teens?|teenagers?|years?|yrs?|olds?|ages?|aged)$/, PAD = /^(?:rentals?|rent|renting|rides?|trips?|things?|spots?|places?|area|experiences?|adventures?|outing|excursions?|sessions?)$/;
+  var GENERIC = /^(?:sessions?|safe|safety|rentals?|rent|renting|rides?|class(?:es)?|lessons?|trips?|book|booking|reserve|hours|tickets?|deals?|experiences?|adventures?|things?|times?|days?|guided|guides?|private|outing|excursions?|spots?|places?|area|watching|watch|viewing|sightseeing|warm|cold|temperature|temp|wants?|wanted|learn|learning|learns|teach|weeks?|weekends?|today|tonight|tomorrow)$/, RECIP = /^(?:mom|mother|moms|dad|father|fathers|dads|wife|husband|girlfriend|boyfriend|friends?|grandma|grandpa|sister|brother|son|daughter|parents|her|him|them|birthday|wedding|housewarming|christmas|anniversary|mothers|valentines?|graduation|retirement|hostess|stocking|stuffers?|presents?|teacher|boss|coworker|boys?|girls?|babys?|babies|toddlers?|teens?|teenagers?|teenage|teenaged|years?|yrs?|olds?|ages?|aged)$/, PAD = /^(?:rentals?|rent|renting|rides?|trips?|things?|spots?|places?|area|experiences?|adventures?|outing|excursions?|sessions?)$/;
   /* a typo of a word the result itself shows ("srf" in Surf Lessons, "wrightsvile") is answered by it */
   function near(t, h) {
     return h.split(' ').some(function (w) {
@@ -350,7 +350,7 @@
   }
   function hayOf(it) { return norm((it.title || '') + ' ' + (it.sub || '') + ' ' + (it.kw || '') + ' ' + (it.cat || '') + ' ' + (it.area || '') + ' ' + (it.town || '') + ' ' + (it.url || '') + ' ' + (it.tags || []).join(' ')); }
   function core(src, q, n, exact) {
-    q = String(q || '').replace(/\bswim(?:ming)? (?:lessons?|class(?:es)?)\b/gi, 'lessons').replace(/\bdeep[ -]sea\b/gi, 'offshore').replace(/\b(?:an? |my |our )?\d{1,2}[ -](?:years?|yrs?)[ -]olds?\b/gi, 'kids').replace(/\b(kids?|children|child)\s+(?:ages?|aged)\s+\d{1,2}(?:\s*(?:and|&|,|to|-)\s*\d{1,2})*\b/gi, '$1').replace(/\bhappy hours?\b/gi, 'happy').replace(/\bwhere (?:can|do|should|to) (?:i |we )?park\b|\bplaces? to park\b/gi, 'parking').replace(/\bhow (?:cold|warm|hot) is the (?:ocean|water)\b|\b(?:water|ocean|sea) temp(?:erature)?s?\b|\bis the (?:water|ocean) (?:warm|cold)\b/gi, 'weather').replace(/\bwhat time (?:is|does) (?:the )?sun ?(?:set|rise)s?\b|\bsun ?(?:set|rise) times?\b|\bwhen (?:is|does) (?:the )?sun ?(?:set|rise)s?\b|\b(?:will|is) it (?:going to |gonna )?(?:rain|storm)\b|\bweather forecast\b|\bforecast\b/gi, 'weather').replace(/\bpadd?(?:le|el|al) ?board(?:ing|ers?|s)?\b/gi, 'paddleboard');   /* swim lessons are lessons, not a beach report */
+    q = String(q || '').replace(/\bswim(?:ming)? (?:lessons?|class(?:es)?)\b/gi, 'lessons').replace(/\bdeep[ -]sea\b/gi, 'offshore').replace(/(?:^|\s)(?:a |the )?(?:5|10|15|21)k(?: (?:run|race|walk)s?)?(?=\s|$)/gi, ' marathon').replace(/\b(?:an? |my |our )?\d{1,2}[ -](?:years?|yrs?)[ -]olds?\b/gi, 'kids').replace(/\b(kids?|children|child)\s+(?:ages?|aged)\s+\d{1,2}(?:\s*(?:and|&|,|to|-)\s*\d{1,2})*\b/gi, '$1').replace(/\bhappy hours?\b/gi, 'happy').replace(/\bwhere (?:can|do|should|to) (?:i |we )?park\b|\bplaces? to park\b/gi, 'parking').replace(/\bhow (?:cold|warm|hot) is the (?:ocean|water)\b|\b(?:water|ocean|sea) temp(?:erature)?s?\b|\bis the (?:water|ocean) (?:warm|cold)\b/gi, 'weather').replace(/\bwhat time (?:is|does) (?:the )?sun ?(?:set|rise)s?\b|\bsun ?(?:set|rise) times?\b|\bwhen (?:is|does) (?:the )?sun ?(?:set|rise)s?\b|\b(?:will|is) it (?:going to |gonna )?(?:rain|storm)\b|\bweather forecast\b|\bforecast\b/gi, 'weather').replace(/\bpadd?(?:le|el|al) ?board(?:ing|ers?|s)?\b/gi, 'paddleboard');   /* swim lessons are lessons, not a beach report */
     var nq = clean(q, src, exact);
     CORE_FB = false; CORE_STRAY = false;
     var p = parse(nq);
@@ -449,11 +449,14 @@
       if (miss) CORE_FB = true; else if (subject.length) CORE_STRAY = true;
     }
     /* gear for a town we have none for ("carolina beach hoodie") is not an answer, so another town's piece is labeled */
-    var shopTop = scored.slice(0, n || 8).filter(function (x) { return x.it.t === 'shop'; });
-    if (p.town && p.town !== 'downtown' && shopTop.length && !shopTop.some(function (x) { return hayOf(x.it).indexOf(p.town) > -1; })) {
+    var topAll = scored.slice(0, n || 8), shopTop = topAll.filter(function (x) { return x.it.t === 'shop'; });
+    /* named a town and some of its own gear is here: other towns' gear steps aside */
+    if (p.town && p.town !== 'downtown' && shopTop.some(function (x) { return hayOf(x.it).indexOf(p.town) > -1; })) scored = scored.filter(function (x) { return x.it.t !== 'shop' || !x.it.town || hayOf(x.it).indexOf(p.town) > -1; });
+    /* only when the question is about gear: the best result is a shop item and most of what is shown is */
+    else if (p.town && p.town !== 'downtown' && scored.length && scored[0].it.t === 'shop' && shopTop.length * 2 >= topAll.length && !shopTop.some(function (x) { return hayOf(x.it).indexOf(p.town) > -1; })) {
       /* the closest honest substitute is that town's own gear, still labeled as not an exact match */
       var tw = src.filter(function (it) { var pr = priceOf(it); return it.t === 'shop' && hayOf(it).indexOf(p.town) > -1 && (p.max == null || (pr != null && pr <= p.max)); });
-      if (tw.length) scored = tw.map(function (it) { return { it: it, s: score(it, nq, tokens) }; }).sort(function (a, b) { return b.s - a.s; });
+      if (tw.length && (I.shop || /\b(?:hoodies?|hats?|caps?|beanies?|shirts?|tees?|t shirts?|crewnecks?|sweatshirts?|towels?|stickers?|ornaments?|ponchos?|mugs?|tumblers?|prints?|posters?|blankets?|pillows?|bottles?|totes?|gear|merch|apparel|clothes|clothing)\b/.test(nq))) scored = tw.map(function (it) { return { it: it, s: score(it, nq, tokens) }; }).sort(function (a, b) { return b.s - a.s; });
       CORE_FB = true;
     }
     return scored.slice(0, n || 8).map(function (x) { return x.it; });
