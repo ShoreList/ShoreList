@@ -316,6 +316,7 @@ const TOWN_COPY = {
     about: 'The sloop is the Wrightsville Beach mark. It is stitched small on the apparel and repeats as a quiet navy pattern on the tote, mug, pillow, pouch and tea towel, never as a big souvenir graphic.',
     q: ['What is the Wrightsville Beach mark?', 'A small sloop under sail. On apparel it is stitched small, and on home and beach goods it repeats as a navy pattern.'] },
   'carolina-beach': {
+    visit: 'Planning the trip as well? The <a href="/carolina-beach">Carolina Beach guide</a> covers things to do in town, the <a href="/carolina-beach-boardwalk">Carolina Beach Boardwalk</a> page covers the boardwalk, and <a href="/pleasure-island">Pleasure Island</a> puts Carolina Beach and Kure Beach side by side. For parking near the beaches, see the <a href="/wilmington-nc-parking">parking guide</a>.',
     title: 'Carolina Beach Souvenirs, Apparel and Gifts | ShoreList',
     desc: 'Carolina Beach NC souvenirs and gifts from the ShoreList Shop: an embroidered crewneck, a printed tee, mug, pouch and pillow, and a can cooler. Made to order.',
     h1: 'Carolina Beach souvenirs and <em>beach gifts</em>',
@@ -323,6 +324,7 @@ const TOWN_COPY = {
     about: 'Carolina Beach is on Pleasure Island, and its mark is the lifeguard stand on the sand. New Carolina Beach pieces are added to this page as they join the shop.',
     q: ['What is the Carolina Beach mark?', 'A small lifeguard stand with a red flag and the town name, stitched on the crewneck and printed on the tee, mug, pouch and pillow.'] },
   'kure-beach': {
+    visit: 'Planning the trip as well? The <a href="/kure-beach">Kure Beach guide</a> covers things to do in town and Fort Fisher, and <a href="/pleasure-island">Pleasure Island</a> puts Kure Beach and Carolina Beach side by side. For parking near the beaches, see the <a href="/wilmington-nc-parking">parking guide</a>.',
     title: 'Kure Beach Souvenirs, Apparel and Gifts | ShoreList',
     desc: 'Kure Beach NC souvenirs and gifts from the ShoreList Shop: an embroidered crewneck, a printed tee, tote, mug and pillow, and a can cooler.',
     h1: 'Kure Beach souvenirs with the <em>lifeguard stand</em>',
@@ -330,6 +332,7 @@ const TOWN_COPY = {
     about: 'The lifeguard stand is the Kure Beach mark, stitched small on the crewneck and kept modest on the printed pieces. New Kure Beach pieces are added to this page as they join the shop.',
     q: ['What is the Kure Beach mark?', 'A small lifeguard stand with a red flag and the town name, stitched on the chest of the white crewneck.'] },
   wilmington: {
+    visit: 'Planning the trip as well? The <a href="/downtown">downtown Wilmington guide</a> covers the riverfront and tours, <a href="/things-to-do/walking-tours">walking tours</a> and <a href="/things-to-do/river-cruises">river cruises</a> are bookable on ShoreList, and the <a href="/wilmington-nc-faq">Wilmington visitor FAQ</a> answers the common questions. For more gift ideas, see <a href="/wilmington-nc-gifts">Wilmington NC gifts</a>.',
     title: 'Wilmington NC Souvenirs and Beach Gear | ShoreList',
     desc: 'Wilmington NC souvenirs from the ShoreList Shop: Airlie Oak art print, tote, tee, mug, ornament and pillow, a live oak crewneck and a beach towel.',
     h1: 'Wilmington NC souvenirs and <em>beach gear</em>',
@@ -337,6 +340,7 @@ const TOWN_COPY = {
     about: 'Pieces for the whole coast live here. For a single beach, start with Wrightsville Beach, Carolina Beach or Kure Beach.',
     q: ['Where do the beach towel and tote ship from?', 'Everything is made to order by our print partners. Shipping method, cost and the estimate for your address are shown at checkout.'] },
 };
+const townCats = liveCategories();
 const shopTowns = (cat.shelves || []).filter((s) => s.town);
 const townIds = new Set(shopTowns.map((s) => s.id));
 const townOfItem = (i) => {
@@ -399,10 +403,12 @@ for (const t of shopTowns) {
     return `<li><a href="/shop/products/${esc(handleOf(i))}" data-item-id="${esc(i.id)}">${cardPhoto(i)}<span class="gg-name">${esc(i.name)}</span><span class="gg-price">${price(i)}</span><span class="gg-line">${esc(i.meta)}</span></a>${pair}</li>`;
   };
   const guide = t.id === 'wrightsville-beach' ? `<section class="gg-sec" id="visit" aria-labelledby="visit-h"><h2 id="visit-h">Before you shop the beach</h2><p>Wrightsville Beach is about 20 minutes east of downtown Wilmington. Beach access has no charge. Parking meters run from March 1 to October 31, 9 a.m. to 7 p.m., and some meters until 8 p.m. Peak surf season on the island is June to September, including the end of Johnnie Mercer's Pier. The full guide is on the <a href="/wrightsville-beach">Wrightsville Beach page</a>, with the <a href="/wilmington-nc-parking">parking guide</a>, <a href="/johnnie-mercers-pier">Johnnie Mercer's Pier</a> and <a href="/things-to-do/surf-lessons">surf lessons</a>.</p><p>These notes are the same facts already on that guide, checked against the visitors bureau and the town. Rules and fees change, so confirm before you go.</p></section>` : '';
+  const visitSec = !guide && c.visit ? `<section class="gg-sec" id="visit" aria-labelledby="visit-h"><h2 id="visit-h">Visiting ${esc(t.name)}</h2><p>${c.visit}</p></section>` : '';
+  const townCatRow = townCats.length ? `<nav class="gg-jump" aria-label="Shop categories"><p class="gg-jump-row"><span>Shop by</span>${townCats.map((x) => `<a href="/shop/${x.id}">${esc(x.short)}</a>`).join('')}</p></nav>` : '';
   const faqs = [[c.q[0], c.q[1]], ...townFaqShared];
   const others = shopTowns.filter((x) => x.id !== t.id && TOWN_COPY[x.id]).map((x) => `<a href="/shop/${x.id}">${esc(x.name)}</a>`).join(', ');
-  const body = `${guide}<section class="gg-sec" id="pieces" aria-labelledby="pieces-h"><h2 id="pieces-h">${esc(t.name)} pieces</h2><p>${c.about}</p><ul class="gg-grid">${items.map(tcard).join('')}</ul></section>
-<section class="gg-sec" id="more" aria-labelledby="more-h"><h2 id="more-h">More from the shop</h2><p>Browse every town and filter by product type or motif on the <a href="/shop?town=${t.id}">full shop page</a>, shop by recipient in the <a href="/gift-guide">gift guide</a>, or see ${others}. We are adding new pieces for each town, so check back or join the drop list on the shop page. Prices are shown before shipping and tax, and everything is made to order.</p></section>
+  const body = `${townCatRow}${guide}<section class="gg-sec" id="pieces" aria-labelledby="pieces-h"><h2 id="pieces-h">${esc(t.name)} pieces</h2><p>${c.about}</p><ul class="gg-grid">${items.map(tcard).join('')}</ul></section>
+${visitSec}<section class="gg-sec" id="more" aria-labelledby="more-h"><h2 id="more-h">More from the shop</h2><p>Browse every town and filter by product type or motif on the <a href="/shop?town=${t.id}">full shop page</a>, shop by recipient in the <a href="/gift-guide">gift guide</a>, or see ${others}. We are adding new pieces for each town, so check back or join the drop list on the shop page. Prices are shown before shipping and tax, and everything is made to order.</p></section>
 <section class="tp-faq" id="faq"><h2>Questions</h2>${faqs.map(([q, a]) => `<h3>${q}</h3><p>${a}</p>`).join('')}</section>`;
   const ld = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: `ShoreList ${t.name} shop`, itemListElement: items.map((i, n) => ({ '@type': 'ListItem', position: n + 1, item: { '@type': 'Product', name: i.name, url: i.url, image: i.img, description: i.meta, brand: { '@type': 'Brand', name: 'ShoreList' }, offers: i.from ? { '@type': 'AggregateOffer', priceCurrency: 'USD', lowPrice: i.price, offerCount: 1, availability: 'https://schema.org/InStock', url: i.url } : { '@type': 'Offer', priceCurrency: 'USD', price: i.price, availability: 'https://schema.org/InStock', url: i.url } } })) },
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) }];
