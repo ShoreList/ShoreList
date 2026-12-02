@@ -578,7 +578,8 @@ for (const c of cats) {
   const groups = picked ? [{ k: 'all', items: c.items }] : KINDS.map(([k]) => ({ k, items: c.items.filter((i) => i.kind === k) })).filter((g) => g.items.length);
   const kindJump = groups.length > 1 ? `<p class="gg-jump-row"><span>In ${esc(c.name)}</span>${groups.map((g) => `<a href="#${c.id}-${g.k}">${esc(kindName.get(g.k))}</a>`).join('')}</p>` : '';
   const nStore = (s) => c.items.filter((i) => i.store === s).length;
-  const stores = [nStore('originals') ? `${nStore('originals')} from ShoreList Originals` : '', nStore('house') ? `${nStore('house')} from Gear and Home` : ''].filter(Boolean).join(' and ');
+  const nO = nStore('originals'), nH = nStore('house');
+  const stores = nO && nH ? `${nO} from ShoreList Originals and ${nH} from Gear and Home` : `all from ${nO ? 'ShoreList Originals' : 'Gear and Home'}`;
   const secs = groups.map((g) => g.k === 'all'
     ? `<section class="gg-sec" id="${c.id}-all" aria-labelledby="${c.id}-all-h"><h2 id="${c.id}-all-h">${esc(c.name)} picks</h2><p>${esc(c.about)}</p><ul class="gg-grid">${g.items.map(catCard).join('')}</ul></section>`
     : `<section class="gg-sec" id="${c.id}-${g.k}" aria-labelledby="${c.id}-${g.k}-h"><h2 id="${c.id}-${g.k}-h">${esc(kindName.get(g.k))}</h2><ul class="gg-grid">${g.items.map(catCard).join('')}</ul></section>`).join('\n');
