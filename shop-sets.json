@@ -1,0 +1,11 @@
+{
+  "note": "Gift sets at 10% off. Each set is a Shopify automatic discount (created 2026-12-02) on exactly these products with a minimum subtotal equal to the set's full price, combining with free shipping only. Margin passes PR1 at 10% off with 3XL costs, an ESTIMATED $7 per item shipping and ESTIMATED 2.9% + $0.30 fees. Change the products here and in Shopify together.",
+  "percent": 10,
+  "sets": [
+    { "id": "wrightsville-beach-day-kit", "name": "Wrightsville Beach Day Kit", "handles": ["wrightsville-beach-sailfish-printed-canvas-tote", "wrightsville-beach-sailfish-printed-garment-dyed-tee", "wrightsville-beach-sloop-can-cooler-sleeve"] },
+    { "id": "carolina-beach-lifeguard-set", "name": "Carolina Beach Lifeguard Set", "handles": ["carolina-beach-lifeguard-stand-printed-garment-dyed-tee", "the-lifeguard-stand-rope-cap-carolina-beach", "carolina-beach-lifeguard-stand-printed-mug"] },
+    { "id": "kure-beach-lifeguard-set", "name": "Kure Beach Lifeguard Set", "handles": ["kure-beach-lifeguard-stand-printed-garment-dyed-tee", "the-lifeguard-stand-rope-cap-kure-beach", "kure-beach-lifeguard-stand-printed-mug"] },
+    { "id": "kure-beach-sea-turtle-set", "name": "Kure Beach Sea Turtle Set", "handles": ["kure-beach-sea-turtle-printed-garment-dyed-tee", "kure-beach-sea-turtle-printed-canvas-tote", "kure-beach-can-cooler"] },
+    { "id": "airlie-oak-home-set", "name": "Airlie Oak Home Set, Wilmington", "handles": ["airlie-oak-wilmington-printed-mug", "airlie-oak-wilmington-tea-towel", "airlie-oak-wilmington-ceramic-ornament", "airlie-oak-wilmington-throw-pillow"] }
+  ]
+}

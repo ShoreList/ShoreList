@@ -8,6 +8,15 @@ const root = path.join(import.meta.dirname, '..');
 const cat = JSON.parse(fs.readFileSync(path.join(root, 'shop-catalog.json'), 'utf8'));
 const variantPath = path.join(root, 'shop-variants.json');
 const variants = fs.existsSync(variantPath) ? JSON.parse(fs.readFileSync(variantPath, 'utf8')) : {};
+const setsPath = path.join(root, 'shop-sets.json');
+const setsFile = fs.existsSync(setsPath) ? JSON.parse(fs.readFileSync(setsPath, 'utf8')) : { sets: [] };
+const sets = setsFile.sets || [];
+const setPct = setsFile.percent || 10;
+{
+  const cart = fs.readFileSync(path.join(root, 'shop-cart.js'), 'utf8');
+  const want = 'var SETS = ' + JSON.stringify(sets.map((x) => [x.name, x.handles])) + ';';
+  if (!cart.includes(want)) throw new Error('shop-cart.js SETS is out of step with shop-sets.json. Expected: ' + want);
+}
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const plain = (s) => String(s ?? '').replace(/[\u2013\u2014]/g, ',');
 const handleOf = (url) => {
@@ -71,6 +80,13 @@ function page(i) {
   const related = [...pool.filter((x) => x.type !== i.type), ...pool.filter((x) => x.type === i.type)].slice(0, 4);
   const relatedHtml = related.length >= 2
     ? `<h2 class="pp-h">More from the ${esc(townName)} shop</h2><ul class="pp-rel">${related.map((x) => `<li><a href="/shop/products/${handleOf(x.url)}"><img src="${esc(x.img)}" alt="${esc(plain(x.alt || x.name))}" width="160" height="200" loading="lazy" decoding="async"/><span>${esc(plain(x.name))}</span><b>${x.from ? 'From $' : '$'}${money(Number(x.price))}</b></a></li>`).join('')}</ul>`
+    : '';
+  // MN4: gift sets at a set discount (Shopify automatic discounts, see shop-sets.json).
+  const set = sets.find((x) => x.handles.includes(handle));
+  const setItems = set ? set.handles.filter((h) => h !== handle).map((h) => items.find((x) => handleOf(x.url) === h)).filter(Boolean) : [];
+  const setFull = set ? set.handles.map((h) => items.find((x) => handleOf(x.url) === h)).filter(Boolean) : [];
+  const setHtml = set && setItems.length === set.handles.length - 1
+    ? `<h2 class="pp-h" id="set">Complete the ${esc(set.name)}, ${setPct}% off</h2><p class="pp-set">Buy all ${setFull.length} pieces together and ${setPct}% comes off them automatically at checkout: $${money(setFull.reduce((a, x) => a + Number(x.price), 0) * (100 - setPct) / 100)} instead of $${money(setFull.reduce((a, x) => a + Number(x.price), 0))} before shipping and tax.</p><ul class="pp-rel">${setItems.map((x) => `<li><a href="/shop/products/${handleOf(x.url)}"><img src="${esc(x.img)}" alt="${esc(plain(x.alt || x.name))}" width="160" height="200" loading="lazy" decoding="async"/><span>${esc(plain(x.name))}</span><b>${x.from ? 'From $' : '$'}${money(Number(x.price))}</b></a></li>`).join('')}</ul>`
     : '';
   const book = variants[handle];
   const rows = Array.isArray(book?.variants) ? book.variants : [];
@@ -174,6 +190,7 @@ ${factHtml}
 <section class="pp-more">
 <h2 class="pp-h">About ${esc(townName)}</h2>
 <p>${esc(TOWN[0])} <a href="${TOWN[1]}">${esc(TOWN[2])}</a>.</p>
+${setHtml}
 ${relatedHtml}
 </section>
 </main>
