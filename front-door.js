@@ -50,14 +50,14 @@
      duration, not a budget, unless a $ or "dollars" says so; the first number that reads as money wins. */
   function budget(raw) {
     var res = [/(?:under|undr|udner|below|less? th[ae]n|max|up to|cheaper than)\s*\$?\s*(\d{1,4})/g, /\$\s*(\d{1,4})\s*(?:or less|and under|max)\b/g, /\b(\d{1,4})\s*(?:dollars?|bucks)\s*(?:or less|and under|max)\b/g];
-    var shop = /\bgifts?\b|\bshop|souvenir|sticker|\bshirts?\b|\bhats?\b|\btees?\b|hoodie|crewneck/.test(raw);
+    var shop = /\bgifts?\b|\bshop|souvenir|sticker|\bshirts?\b|\bhats?\b|\btees?\b(?! times?)|hoodie|crewneck/.test(raw);
     for (var i = 0; i < res.length; i++) {
       var m;
       res[i].lastIndex = 0;
       while ((m = res[i].exec(raw))) {
         var before = raw.slice(0, m.index), after = raw.slice(m.index + m[0].length), n = +m[1];
         if (m[0].indexOf('$') > -1 || /^\s*(?:dollars?|bucks|usd)\b/.test(after) || /dollars?|bucks/.test(m[0])) return n;
-        if (/^\s*(?:years?|yrs?|y\/o|months?|hours?|hrs?|minutes?|mins?|miles?|mi\b|people|persons|guests|adults|kids|of us|in (?:our|the) group)\b/.test(after)) continue;
+        if (/^\s*(?:years?|yrs?|y\/o|months?|hours?|hrs?|minutes?|mins?|days?|nights?|weeks?|miles?|mi\b|people|persons|guests|adults|kids|of us|in (?:our|the) group)\b/.test(after)) continue;
         if (!shop && /\bfor\s*$/.test(before) && /^up to/.test(m[0])) continue;
         if (!shop && n <= 18 && /(?:kids?|children|child|toddlers?|babies|baby|infants?|teens?|ages?|little ones)\s*$/.test(before)) continue;
         if (/(?:groups?|party of|family of)\s*$/.test(before) && /^(?:up to|max)/.test(m[0])) continue;
@@ -172,12 +172,13 @@
     film: 'film', movie: 'film', movies: 'film', concerts: 'music concert', concert: 'music concert'
   };
   /* Typo tolerance: a query word we do not know snaps to the closest word in the listings (one slip for short words, two for long). */
-  var VOCAB = null, VSET = {}, TARGETS = [];
+  var VOCAB = null, VSET = {}, TARGETS = [], SUBJ = {};
   function known(w) { return !!VSET[w]; }
   function vocab(list) {
     if (VOCAB) return VOCAB;
     var v = {};
     (list || []).forEach(function (it) { norm((it.title || '') + ' ' + (it.kw || '') + ' ' + (it.sub || '') + ' ' + (it.tags || []).join(' ')).split(' ').forEach(function (w) { if (w.length > 2 && !/^\d+$/.test(w)) v[w] = 1; }); });
+    (list || []).forEach(function (it) { norm((it.title || '') + ' ' + (it.kw || '') + ' ' + (it.tags || []).join(' ')).split(' ').forEach(function (w) { if (w.length > 2 && !/^\d+$/.test(w)) SUBJ[w] = 1; }); });
     Object.keys(SYN).forEach(function (k) { v[k] = 1; SYN[k].split(' ').forEach(function (x) { v[x] = 1; }); });
     VSET = v; VOCAB = Object.keys(v);
     /* Respelling targets are narrower: words from listing titles and tags only, plus the everyday words in SYN. */
@@ -291,6 +292,10 @@
     return picks;
   }
   /* The spelling the engine actually searched, when it differs from what was typed; the palette shows it with an undo. */
+  var FILLER = {};
+  ('are how any get got all out has who why was not too also only else other much many lot lots let lets kind maybe really place places spot spots options recommend suggestions suggest cool nice great top rated local locals visit visitors trip open close closer closest nearby happening going bored fun new first time our its was who whats anything everything somewhere ideas good great awesome amazing popular famous worth must').split(' ').forEach(function (w) { FILLER[w] = 1; });
+  /* filler that can still be part of a name ("open mic", "new years", "first surfboard") stays searchable, it just never narrows */
+  var NAMEISH = { open: 1, close: 1, 'new': 1, first: 1, time: 1, spot: 1, spots: 1, place: 1, places: 1 };
   var STOP = { the: 1, and: 1, for: 1, with: 1, from: 1, this: 1, that: 1, your: 1, you: 1, what: 1, can: 1, find: 1, plan: 1, which: 1, today: 1, tonight: 1, cheap: 1, cheaper: 1, cheapest: 1, affordable: 1, budget: 1, tour: 1, tours: 1, weekend: 1, under: 1, best: 1, right: 1, now: 1, some: 1, things: 1, thing: 1, good: 1, build: 1, day: 1, one: 1, show: 1, please: 1, give: 1, tell: 1, know: 1, take: 1, there: 1, must: 1, see: 1, wife: 1, husband: 1, team: 1, have: 1, here: 1, where: 1, when: 1, want: 1, like: 1, about: 1, into: 1, more: 1, most: 1, very: 1, just: 1, them: 1, they: 1, their: 1, will: 1, would: 1, could: 1, should: 1, been: 1, were: 1, does: 1, doing: 1, going: 1, visiting: 1, around: 1, near: 1 };
   var LAST_FIX = '';
   function lastFix() { return LAST_FIX; }
@@ -323,12 +328,14 @@
     p.max = parse(q).max;   /* a typed budget is read from the words as typed, so "$25 or less" keeps its $ */
     var I = p.intents, win = range(p.when), aff = affinity(), hour = nyHour();
     var stop = STOP;
-    var tokens = nq.split(' ').filter(function (t) { return t.length > 2 && !stop[t] && !/^\d+$/.test(t); }), intent = intentOf(nq), scored = [];
+    var tokens = nq.split(' ').filter(function (t) { return t.length > 2 && !stop[t] && !(FILLER[t] && !NAMEISH[t]) && !/^\d+$/.test(t); }), intent = intentOf(nq), scored = [];
     var order = { conditions: 6, events: 5, picks: 4, book: 3, shop: 2, guides: 1 };
     var specific = Object.keys(I).some(function (k) { return I[k] && k !== 'book'; }), cheap = /\b(cheap|cheapest|affordable|budget|inexpensive|cheaper)\b/.test(nq);
     /* Subject words (kayak, ghost, cruise) must appear in a result; modifier words (kids, cheap, weekend, a town) only re-rank. */
     var MOD = /^(kids?|family|families|children|child|toddlers?|little|ones|cheap|cheaper|cheapest|affordable|budget|inexpensive|free|downtown|riverwalk|weekend|saturday|sunday|tomorrow|date|night|romantic|couples?|rainy|rain|raining|indoor|indoors|gifts?|shop|buy|eat|food|dinner|lunch|brunch|events?|fun|something|our|two|wrightsville|carolina|kure|beach|wilmington|near|around|wanna|want|need|looking|ideas?|stuff|activities|activity|family|friendly)$/;
-    var subject = tokens.filter(function (t) { return !MOD.test(t); });
+    /* Only a word that names something in our listings (title, tags, keywords) can be a subject; filler such as "top", "local" or "are" never narrows. */
+    vocab(src);
+    var subject = tokens.filter(function (t) { return !MOD.test(t) && !FILLER[t] && (SUBJ[t] || SUBJ[t.replace(/s$/, '')] || SUBJ[t + 's']); });
     var need = subject.length && (p.town || p.max != null || p.when || Object.keys(I).some(function (k) { return I[k] && k !== 'book'; }));
     function run(strict) {
     scored = [];
@@ -371,6 +378,8 @@
     }
     run(need);
     if (need && !scored.length && !subject.some(function (t) { vocab(src); return known(t) || known(t.replace(/s$/, '')); })) run(false);
+    /* an open question made only of everyday words ("where can i go", "how much") gets the best starting points, not an empty list */
+    if (!scored.length && p.max == null && !p.when && !tokens.length) return suggestions(src).slice(0, n || 8);
     scored.sort(function (a, b) { return b.s - a.s; });
     return scored.slice(0, n || 8).map(function (x) { return x.it; });
   }
