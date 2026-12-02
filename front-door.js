@@ -160,10 +160,12 @@
     if (it.t === 'cat' && !(it.live > 0)) return [['/waitlist', 'Join waitlist'], [it.url, 'View']];
     return [[it.url, cta(it)]];
   }
+  /* word lists keep no inherited keys, so a typed word like "constructor" is only a word */
+  function dict(o) { var d = Object.create(null); for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) d[k] = o[k]; return d; }
   function hasWord(hay, t) { return (' ' + hay + ' ').indexOf(' ' + t + ' ') > -1; }
   /* Synonyms: everyday words mapped onto the words our listings use. */
-  var SYN = {
-    swim: 'beach weather safety', swimming: 'beach weather safety', umbrella: 'umbrellas', hiking: 'nature trail', hike: 'nature trail', hikes: 'nature trail', stuffer: 'gift', stuffers: 'gifts',
+  var SYN = dict({
+    swim: 'beach weather safety', swimming: 'beach weather safety', umbrella: 'umbrellas', hiking: 'nature trail', hike: 'nature trail', hikes: 'nature trail', stuffer: 'gift', stuffers: 'gifts', bird: 'birds wildlife birding', birdwatching: 'birds wildlife birding', cruise: 'cruises',
     kayaking: 'kayak', kayaks: 'kayak', canoe: 'kayak', paddling: 'paddleboard', paddleboarding: 'paddleboard', sup: 'paddleboard',
     dolphin: 'wildlife dolphin', dolphins: 'wildlife dolphin', birds: 'wildlife birding', birding: 'wildlife birding', turtles: 'wildlife turtle',
     boat: 'boat cruises', boats: 'boat cruises', sailing: 'sailboat', sail: 'sailboat', yacht: 'sailboat cruise', haunted: 'ghost', spooky: 'ghost', ghosts: 'ghost',
@@ -175,20 +177,20 @@
     pet: 'pet dog', pets: 'pets dogs', pup: 'dog', pups: 'dogs', puppy: 'dog', puppies: 'dogs', doggy: 'dog', canine: 'dog',
     pizza: 'eat restaurant', tacos: 'eat restaurant', sushi: 'eat restaurant', seafood: 'eat restaurant', burger: 'eat restaurant', burgers: 'eat restaurant', bbq: 'eat restaurant', barbecue: 'eat restaurant', oysters: 'eat restaurant', shrimp: 'eat restaurant', beer: 'happy bar', brewery: 'happy bar', breweries: 'happy bar',
     film: 'film', movie: 'film', movies: 'film', concerts: 'music concert', concert: 'music concert'
-  };
+  });
   /* Typo tolerance: a query word we do not know snaps to the closest word in the listings (one slip for short words, two for long). */
-  var VOCAB = null, VSET = {}, TARGETS = [], SUBJ = {};
+  var VOCAB = null, VSET = Object.create(null), TARGETS = [], SUBJ = Object.create(null);
   function known(w) { return !!VSET[w]; }
   function vocab(list) {
     if (VOCAB) return VOCAB;
     if (!list || !list.length) return [];   /* nothing loaded yet: build the word list on a later call */
-    var v = {};
+    var v = Object.create(null);
     (list || []).forEach(function (it) { norm((it.title || '') + ' ' + (it.kw || '') + ' ' + (it.sub || '') + ' ' + (it.tags || []).join(' ')).split(' ').forEach(function (w) { if (w.length > 2 && !/^\d+$/.test(w)) v[w] = 1; }); });
     (list || []).forEach(function (it) { norm((it.title || '') + ' ' + (it.kw || '') + ' ' + (it.tags || []).join(' ')).split(' ').forEach(function (w) { if (w.length > 2 && !/^\d+$/.test(w)) SUBJ[w] = 1; }); });
     Object.keys(SYN).forEach(function (k) { v[k] = 1; SYN[k].split(' ').forEach(function (x) { v[x] = 1; }); });
     VSET = v; VOCAB = Object.keys(v);
     /* Respelling targets are narrower: words from listing titles and tags only, plus the everyday words in SYN. */
-    var t = {};
+    var t = Object.create(null);
     (list || []).forEach(function (it) { if (it.t === 'event') return; norm((it.title || '') + ' ' + (it.tags || []).join(' ')).split(' ').forEach(function (w) { if (w.length > 3 && !/^\d+$/.test(w)) t[w] = 1; }); });
     Object.keys(SYN).forEach(function (k) { t[k] = 1; });
     TARGETS = Object.keys(t);
@@ -212,7 +214,7 @@
     return prev[b.length];
   }
   /* Real words we never "correct", even when no listing uses them: an honest empty result beats a wrong guess. */
-  var GUARD = {};
+  var GUARD = Object.create(null);
   ('hike hiking hikes trail trails walk walks walking wine wines winery tasting tastings beer beers brewery breweries cocktail tree trees hill hills ' +
    'toddler toddlers baby babies teen teens adult adults senior seniors pet pets dog dogs cat cats wedding weddings birthday party parties bachelor bachelorette ' +
    'fall autumn spring summer winter late early morning afternoon evening night nights cold warm hot snow wind windy storm ' +
@@ -224,7 +226,9 @@
    'christmas holiday holidays halloween thanksgiving easter quiet private group groups luxury romantic hidden view views sunset sunrise ' +
    'ticket tickets price prices cost deal deals coupon card cards map maps directions near nearby close open closed hours local locals ' +
    'under less than below above over camp camps spot spots kart karts karting rainy then them they place places dollars').split(' ').forEach(function (w) { GUARD[w] = 1; });
-  var fixCache = {};
+  /* everyday words one letter away from a listing word (chart and cart, host and ghost, line and linen) are real words, never typos */
+  ('able aboriginal baird abstractions agnes ailing airline alive allocation ashore bach banksy bans barbs barks barns bats bears bids blanks bleach bleachers bleu boars boas boast boasts bother bots brainless bras breach breaches brewer brides bron brow browne bunch caddy cages caine camus cane caper capt carat carb carp carta carte cast chai chanel channeled chap char characters chart chongqing chopper christian christians clamp clams clap clive clover coat coats concerted concerto cove covert crap crewe crises daddy dangling deco deft diner distracts dogg dover driver emile ever exchanging famed farmed finch finer finishing firs fist flood flora flotation frame frida funding goats gould grounding hair handel handler handlers hanging hardy heard hell hendry historian historians hoard homer homey homie homme hose host hosts housed hover hunted hysterical incubated inner insulted joint joni lactation launch lien linden line linn lived liver lover maddy miley mille milne mont moth mother move mover moves oates oaths olive originate osage ouch ours overt padding paddy pandering partnered peat pelt pent pest pests peta pete petr phonograph photons piazza pickled pics pinch pint plain plank plano plant poet poets presented presenter presenters presently preset president presidents pricks prides pulp pump pumps rages recycling relocation represent represents resent riders ridges rivera roper rover rubles rulers sade safeguard scams schooling screw seater shad shard shelly shit shits shoe shoreline shortlist sicker signatory smile smurf snail sore soup sparking sparkling spook sprint stable stacy stan stateless stoned stoner stoney strand stray strip suffer suffers supp supt surfacing tabled tablet tale thee ther thrown ticker tone toot totem tournament tripp trope tumble tumblr unfriendly usage venous vents venues victories victorious wages waiter waking walter wandering watery wealthier weathered wellington width wield wilde winch witch woolf').split(' ').forEach(function (w) { GUARD[w] = 1; });
+  var fixCache = Object.create(null);
   function fix(w, list) {
     if (w.length < 4 || /^\d+$/.test(w) || GUARD[w] || STOP[w]) return w;
     if (fixCache[w] != null) return fixCache[w];
@@ -298,7 +302,7 @@
     return picks;
   }
   /* The spelling the engine actually searched, when it differs from what was typed; the palette shows it with an undo. */
-  var FILLER = {};
+  var FILLER = Object.create(null);
   ('are how any get got all out has who why was not too also only else other much many lot lots let lets kind maybe really place places spot spots options recommend suggestions suggest cool nice great top rated local locals visit visitors trip open close closer closest nearby happening going bored fun new first time our its was who whats anything everything somewhere ideas good awesome amazing popular famous worth must favorite favorites love loves people persons guests group groups').split(' ').forEach(function (w) { FILLER[w] = 1; });
   /* filler that can still be part of a name ("open mic", "new years", "first surfboard") stays searchable, it just never narrows */
   /* a requirement the visitor typed (access, pets) is never answered with general starting points */
@@ -306,8 +310,8 @@
   var NEED_KINDS = [/wheel ?ch[ai]+r|weelchair|accessib|accessab|acessib|\bada\b|handicap|mobility/, /stroller/, /\bpets?\b|\bdogs?\b|\bpups?\b|pupp(?:y|ies)|doggy|canine|service animal/, /allerg/, /gluten|glutn/, /vegan|vegn|vegen/, /vegetarian/, /kosher/, /halal/];
   /* the needs a query names (access, pets, diet), so callers never answer it with listings that do not say so */
   function needs(q) { var n = norm(q).replace(/hot dogs?/g, ''); return NEED_KINDS.some(function (k) { return k.test(n); }); }
-  var NAMEISH = { open: 1, close: 1, 'new': 1, first: 1, time: 1, spot: 1, spots: 1, place: 1, places: 1, people: 1, persons: 1, guests: 1, group: 1, groups: 1 };
-  var STOP = { the: 1, and: 1, for: 1, with: 1, from: 1, this: 1, that: 1, your: 1, you: 1, what: 1, can: 1, find: 1, plan: 1, which: 1, today: 1, tonight: 1, cheap: 1, cheaper: 1, cheapest: 1, affordable: 1, budget: 1, tour: 1, tours: 1, weekend: 1, under: 1, best: 1, right: 1, now: 1, some: 1, things: 1, thing: 1, good: 1, build: 1, day: 1, one: 1, show: 1, please: 1, give: 1, tell: 1, know: 1, take: 1, there: 1, must: 1, see: 1, wife: 1, husband: 1, team: 1, have: 1, here: 1, where: 1, when: 1, want: 1, like: 1, about: 1, into: 1, more: 1, most: 1, very: 1, just: 1, them: 1, they: 1, their: 1, will: 1, would: 1, could: 1, should: 1, been: 1, were: 1, does: 1, doing: 1, going: 1, visiting: 1, around: 1, near: 1 };
+  var NAMEISH = dict({ open: 1, close: 1, 'new': 1, first: 1, time: 1, spot: 1, spots: 1, place: 1, places: 1, people: 1, persons: 1, guests: 1, group: 1, groups: 1 });
+  var STOP = dict({ the: 1, and: 1, for: 1, with: 1, from: 1, this: 1, that: 1, your: 1, you: 1, what: 1, can: 1, find: 1, plan: 1, which: 1, today: 1, tonight: 1, cheap: 1, cheaper: 1, cheapest: 1, affordable: 1, budget: 1, tour: 1, tours: 1, weekend: 1, under: 1, best: 1, right: 1, now: 1, some: 1, things: 1, thing: 1, good: 1, build: 1, day: 1, one: 1, show: 1, please: 1, give: 1, tell: 1, know: 1, take: 1, there: 1, must: 1, see: 1, wife: 1, husband: 1, team: 1, have: 1, here: 1, where: 1, when: 1, want: 1, like: 1, about: 1, into: 1, more: 1, most: 1, very: 1, just: 1, them: 1, they: 1, their: 1, will: 1, would: 1, could: 1, should: 1, been: 1, were: 1, does: 1, doing: 1, going: 1, visiting: 1, around: 1, near: 1 });
   var LAST_FIX = '', LAST_FB = false, CORE_FB = false, CORE_STRAY = false;
   function lastFix() { return LAST_FIX; }
   /* true when the last search found no exact match and answered with general starting points */
@@ -340,10 +344,13 @@
     return r;
   }
   var GENERIC = /^(?:sessions?|safe|safety|rentals?|rent|renting|rides?|class(?:es)?|lessons?|trips?|book|booking|reserve|hours|tickets?|deals?|experiences?|adventures?|things?|times?|days?|guided|guides?|private|outing|excursions?|spots?|places?|area|watching|watch|viewing|sightseeing|warm|cold|temperature|temp|wants?|wanted|learn|learning|learns|teach|weeks?|weekends?|today|tonight|tomorrow)$/, RECIP = /^(?:mom|mother|moms|dad|father|fathers|dads|wife|husband|girlfriend|boyfriend|friends?|grandma|grandpa|sister|brother|son|daughter|parents|her|him|them|birthday|wedding|housewarming|christmas|anniversary|mothers|valentines?|graduation|retirement|hostess|stocking|stuffers?|presents?|teacher|boss|coworker|boys?|girls?|babys?|babies|toddlers?|teens?|teenagers?|teenage|teenaged|years?|yrs?|olds?|ages?|aged)$/, PAD = /^(?:rentals?|rent|renting|rides?|trips?|things?|spots?|places?|area|experiences?|adventures?|outing|excursions?|sessions?)$/;
+  /* the most common English words ("try", "way", "enough"): beside a word we do list, they are the sentence around it, not a thing we lack */
+  var COMMON = Object.create(null); ('but his had her she than after him two make over think then back these because well said way even may need did being before off made still never those say down through last while such long look something use same used both every come three between always better help high little old since another own during again next each without against found big feel sure ever keep might put free second someone away left until few real called different having done however getting looking public care start already nothing change enough full live making read told yet bad four hard mean once including seen stop based believe call small took came far though try went yes actually later less run says thank everyone trying using following makes together whole five per working hope important least means within able early thanks young ago others talk given half mind often single become coming pay true almost known large lost several started taking win wrong along anyone matter pretty remember bit hit needs probably saying understand yeah comes looks past possible wanted cause due happy human move wait ask late leave saw special either low short stay taken buy rather reason soon third turn whether among check further myself yourself although asked living major behind easy gonna non quite six talking works according available final former ready sometimes bring current example heard meet chance across clear gave gets himself outside self cut held instead seems thinking wants fine hear rest running term beautiful goes miss strong especially include similar above common happened knew lead likely perfect personal share won happen hold inside online private weeks higher middle needed present sorry takes wish finally gone guess learn').split(' ').forEach(function (w) { COMMON[w] = 1; });
   /* a typo of a word the result itself shows ("srf" in Surf Lessons, "wrightsvile") is answered by it */
   function near(t, h) {
     return h.split(' ').some(function (w) {
       if (w.charAt(0) !== t.charAt(0) || w.length < t.length || w.length - t.length > 2 || t.length < 3) return false;
+      if (w.length === t.length) { for (var d = 0, m = 0; m < w.length; m++) if (w.charAt(m) !== t.charAt(m)) d++; return d === 1; }
       for (var i = 0, j = 0; i < w.length && j < t.length; i++) if (w.charAt(i) === t.charAt(j)) j++;
       return j === t.length;
     });
@@ -357,9 +364,11 @@
     p.max = parse(q).max;   /* a typed budget is read from the words as typed, so "$25 or less" keeps its $ */
     var I = p.intents, win = range(p.when), aff = affinity(), hour = nyHour();
     var stop = STOP;
-    var words = nq.replace(/hot dogs?/g, 'hotdog').replace(/\blive bands?\b/g, 'music').replace(/\blive (music|shows?|jazz)\b/g, '$1').split(' '), tokens = words.filter(function (t, i) { return t.length > 2 && !stop[t] && !(FILLER[t] && !NAMEISH[t]) && !(FILLER[t] && /^\d+$/.test(words[i - 1] || '')) && !/^\d+$/.test(t); }), intent = intentOf(nq), scored = [];
+    var words = nq.replace(/hot dogs?/g, 'hotdog').replace(/\blive bands?\b/g, 'music').replace(/\blive (music|shows?|jazz)\b/g, '$1').split(' ').map(function (w) { vocab(src); return w.length > 4 && /s$/.test(w) && !known(w) && known(w.slice(0, -1)) ? w.slice(0, -1) : w; }), tokens = words.filter(function (t, i) { return t.length > 2 && !stop[t] && !(FILLER[t] && !NAMEISH[t]) && !(FILLER[t] && /^\d+$/.test(words[i - 1] || '')) && !/^\d+$/.test(t); }), intent = intentOf(nq), scored = [];
     /* a word like "rental" or "ride" beside a real subject only pads: "boat ride" should not pull in bike rides */
-    if (tokens.some(function (t) { return !PAD.test(t) && !RECIP.test(t); })) tokens = tokens.filter(function (t) { return !PAD.test(t); });
+    /* an occasion ("christmas", "wedding") is who a gift is for only in a gift search; otherwise it is what they want to see */
+    var giftQ = I.shop || /\b(?:gifts?|presents?|stocking|stuffers?|souvenirs?|buy)\b/.test(nq), isRecip = function (t) { return RECIP.test(t) && (giftQ || !/^(?:birthday|wedding|housewarming|christmas|anniversary|valentines?|graduation|retirement)$/.test(t)); };
+    if (tokens.some(function (t) { return !PAD.test(t) && !isRecip(t); })) tokens = tokens.filter(function (t) { return !PAD.test(t); });
     var order = { conditions: 6, events: 5, picks: 4, book: 3, shop: 2, guides: 1 };
     var specific = Object.keys(I).some(function (k) { return I[k] && k !== 'book'; }), cheap = /\b(cheap|cheapest|affordable|budget|inexpensive|cheaper)\b/.test(nq);
     /* Subject words (kayak, ghost, cruise) must appear in a result; modifier words (kids, cheap, weekend, a town) only re-rank. */
@@ -368,7 +377,7 @@
     /* Only a word that names something in our listings (title, tags, keywords) can be a subject; filler such as "top", "local" or "are" never narrows. */
     vocab(src);
     /* who it is for ("gift for dad") ranks, but never narrows: a dad hat comes first, and other gifts still count */
-    var subject = tokens.filter(function (t) { return !RECIP.test(t) && !(needQ.length && NEEDS.test(t)) && !/^(?:friendly|accessible|allowed|allow|bring)$/.test(t) && !MOD.test(t) && !FILLER[t] && (SUBJ[t] || SUBJ[t.replace(/s$/, '')] || SUBJ[t + 's']); });
+    var subject = tokens.filter(function (t) { return !isRecip(t) && !(needQ.length && NEEDS.test(t)) && !/^(?:friendly|accessible|allowed|allow|bring)$/.test(t) && !MOD.test(t) && !FILLER[t] && (SUBJ[t] || SUBJ[t.replace(/s$/, '')] || SUBJ[t + 's']); });
     /* with a stated need, a word we cannot read (a typo, a place we do not list) is not dropped: the need alone never answers for it */
     var unread = needQ.length && tokens.some(function (t) { return !NEEDS.test(t) && !/^(?:friendly|accessible|allowed|allow|bring|hotdog)$/.test(t) && !MOD.test(t) && !FILLER[t] && !SYN[t] && !SUBJ[t] && !SUBJ[t.replace(/s$/, '')] && !SUBJ[t + 's']; });
     if (unread) return [];
@@ -428,6 +437,8 @@
     }
     run(need);
     if (need && !needQ.length && !scored.length && !subject.some(function (t) { vocab(src); return known(t) || known(t.replace(/s$/, '')); })) run(false);
+    /* a dated search for something we list but not on that date ("theatre tonight") shows what is on then, labeled as not an exact match */
+    if (need && p.when && p.max == null && !needQ.length && !scored.length) { run(false); if (scored.length) CORE_FB = true; }
     /* an open question made only of everyday words ("where can i go", "how much") gets the best starting points, not an empty list */
     if (!scored.length && p.max == null && !p.when && !subject.length && !NEEDS.test(nq.replace(/hot dogs?/g, '')) && nq.split(' ').some(function (t) { return FILLER[t] || STOP[t]; })) {
       /* a leftover word we do not know ("pizza", "helicopter") means this is not an answer, so the caller says so */
@@ -439,8 +450,10 @@
     if (stray && scored.length) {
       var top = scored.slice(0, n || 8);
       /* a word that names nothing we list and appears in none of the results shown means they answer only part of the question */
+      var h0 = top.length ? hayOf(top[0].it) : '', subjHit = subject.length && subject.some(function (w) { return hasWord(h0, w) || hasWord(h0, w + 's') || hasWord(h0, w.replace(/s$/, '')); });
       var miss = strayT.some(function (t) {
-        if (GENERIC.test(t) || RECIP.test(t)) return false;
+        if (GENERIC.test(t) || isRecip(t)) return false;
+        if (subjHit && COMMON[t]) return false;
         var pi = parse(t).intents;   /* a word that names a kind of thing ("souvenirs", "anniversary") is read as that kind, and the results are ranked for it */
         if (Object.keys(pi).some(function (k) { return pi[k] && k !== 'book' && I[k]; })) return false;
         var st = t.replace(/(?:ing|es|s)$/, '');
@@ -456,7 +469,11 @@
     else if (p.town && p.town !== 'downtown' && scored.length && scored[0].it.t === 'shop' && shopTop.length * 2 >= topAll.length && !shopTop.some(function (x) { return hayOf(x.it).indexOf(p.town) > -1; })) {
       /* the closest honest substitute is that town's own gear, still labeled as not an exact match */
       var tw = src.filter(function (it) { var pr = priceOf(it); return it.t === 'shop' && hayOf(it).indexOf(p.town) > -1 && (p.max == null || (pr != null && pr <= p.max)); });
-      if (tw.length && (I.shop || /\b(?:hoodies?|hats?|caps?|beanies?|shirts?|tees?|t shirts?|crewnecks?|sweatshirts?|towels?|stickers?|ornaments?|ponchos?|mugs?|tumblers?|prints?|posters?|blankets?|pillows?|bottles?|totes?|gear|merch|apparel|clothes|clothing)\b/.test(nq))) scored = tw.map(function (it) { return { it: it, s: score(it, nq, tokens) }; }).sort(function (a, b) { return b.s - a.s; });
+      if (tw.length && (I.shop || /\b(?:hoodies?|hats?|caps?|beanies?|shirts?|tees?|t shirts?|crewnecks?|sweatshirts?|towels?|stickers?|ornaments?|ponchos?|mugs?|tumblers?|prints?|posters?|blankets?|pillows?|bottles?|totes?|gear|merch|apparel|clothes|clothing)\b/.test(nq))) {
+        /* the piece they named, where it is not tied to another town (our only poncho), stays first */
+        var named = scored.filter(function (x) { var h = hayOf(x.it); return x.it.t === 'shop' && !TOWNS.some(function (tn) { return tn[1].test(h); }) && subject.some(function (w) { return hasWord(h, w) || hasWord(h, w + 's') || hasWord(h, w.replace(/s$/, '')); }); });
+        scored = named.concat(tw.filter(function (it) { return !named.some(function (x) { return x.it === it; }); }).map(function (it) { return { it: it, s: score(it, nq, tokens) }; }).sort(function (a, b) { return b.s - a.s; }));
+      }
       CORE_FB = true;
     }
     return scored.slice(0, n || 8).map(function (x) { return x.it; });

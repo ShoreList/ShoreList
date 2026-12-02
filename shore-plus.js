@@ -407,7 +407,7 @@
         if (!better.length || !wasFb && better.length === results.length && better.every(function (it, i) { return it === results[i]; })) return;
         results = better; paint(q);
         /* the rules found no exact match, so that stays said: the model's reading is a suggestion, and the words it dropped are not answered */
-        if (wasFb) { var fxe = ov.querySelector('.sp-fix'); fxe.innerHTML = 'No exact match for \u201c' + esc(clip(q)) + '\u201d. Closest ShoreList listings for how Chrome\u2019s on-device AI read it.'; fxe.classList.add('on'); }
+        if (wasFb) { var fxe = ov.querySelector('.sp-fix'); fxe.innerHTML = 'No exact match for \u201c' + esc(clip(q)) + '\u201d. Closest ShoreList listings, as Chrome\u2019s on-device AI read your words.'; fxe.classList.add('on'); }
         var und = ov.querySelector('.sp-und');
         clearTimeout(ansT);
         ov.querySelector('.sp-note').textContent = 'Chrome\u2019s built-in AI read your words on this device. Every result is a ShoreList listing; prices and times come from each page.';
