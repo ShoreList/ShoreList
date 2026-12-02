@@ -136,34 +136,35 @@
     '.sp-fab:hover{background:rgba(14,31,51,.95);transform:translateX(-50%) translateY(-2px)}',
     '.sp-fab kbd{font:600 .68rem "DM Sans",system-ui,sans-serif;border:1px solid rgba(217,199,163,.3);border-radius:5px;padding:1px 6px;opacity:.75}',
     '@media(max-width:640px){.sp-fab kbd{display:none}.sp-fab{left:auto;right:76px;bottom:16px;transform:none;width:48px;height:48px;min-height:48px;padding:0;justify-content:center}.sp-fab:hover{transform:none}.sp-fab span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.sp-fab svg{width:20px;height:20px}}',
-    '.sp-ov{position:fixed;inset:0;z-index:10050;background:rgba(14,31,51,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:none;align-items:flex-start;justify-content:center;padding:max(8vh,16px) 14px 14px}',
+    '.sp-ov{position:fixed;inset:0;z-index:10050;background:rgba(9,20,34,.82);display:none;align-items:flex-start;justify-content:center;padding:max(8vh,16px) 14px 14px}',
     '.sp-ov.sp-open{display:flex}',
-    '.sp-box{width:100%;max-width:620px;background:#0E1F33;color:#D9C7A3;border:1px solid rgba(217,199,163,.16);border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.5);overflow:hidden;font-family:"DM Sans",system-ui,sans-serif}',
+    '.sp-box{width:100%;max-width:620px;background:#0E1F33;color:#D9C7A3;border:1px solid rgba(217,199,163,.16);border-radius:4px;box-shadow:0 30px 80px rgba(0,0,0,.5);overflow:hidden;font-family:"DM Sans",system-ui,sans-serif}',
     '.sp-in{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid rgba(217,199,163,.12)}',
     '.sp-in svg{flex:none;opacity:.7}',
     '.sp-in input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#D9C7A3;font:500 1.05rem "DM Sans",system-ui,sans-serif}',
     '.sp-in input::placeholder{color:rgba(217,199,163,.5)}',
-    '.sp-esc{font:600 .68rem "DM Sans",system-ui,sans-serif;border:1px solid rgba(217,199,163,.3);border-radius:5px;padding:2px 7px;opacity:.7;background:none;color:inherit;cursor:pointer}',
+    '.sp-esc{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;font:500 12px/1 var(--sl-font-mono,"DM Mono",ui-monospace,monospace);letter-spacing:.06em;border:1px solid rgba(217,199,163,.3);border-radius:2px;padding:0 10px;background:none;color:inherit;cursor:pointer}.sp-esc:hover,.sp-esc:focus-visible{border-color:#D9C7A3}',
     '.sp-list{list-style:none;margin:0;padding:8px;max-height:min(56vh,420px);overflow:auto}',
     '.sp-h{padding:8px 10px 4px;font:700 .68rem "DM Sans",system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#D9C7A3}',
-    '.sp-li a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;color:inherit;text-decoration:none}',
+    '.sp-li a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:2px;color:inherit;text-decoration:none}',
     '.sp-li a[aria-selected=true],.sp-li a:hover{background:rgba(181,54,47,.18)}',
     '.sp-t{font-weight:500;font-size:.98rem;line-height:1.25}',
     '.sp-s{font-size:.8rem;opacity:.7;line-height:1.35;margin-top:2px}',
-    '.sp-b{margin-left:auto;flex:none;font:700 .7rem "DM Sans",system-ui,sans-serif;border-radius:100px;padding:3px 10px;background:rgba(217,199,163,.12);white-space:nowrap}',
+    '.sp-b{margin-left:auto;flex:none;font:700 .7rem "DM Sans",system-ui,sans-serif;border-radius:2px;padding:3px 8px;background:rgba(217,199,163,.12);white-space:nowrap}',
     '.sp-b.sp-book{background:#B5362F;color:#fff}',
     '.sp-empty{padding:26px 18px;text-align:center;opacity:.8;font-size:.95rem;line-height:1.5}',
     '.sp-empty a{color:#D9C7A3;font-weight:500}',
-    '.sp-chips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px 0}',
-    '.sp-chips button{font:600 .75rem "DM Sans",system-ui,sans-serif;color:#D9C7A3;background:transparent;border:1px solid rgba(217,199,163,.35);border-radius:100px;min-height:36px;padding:4px 10px;cursor:pointer}',
+    '.sp-chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px 0}',
+    '.sp-chips button{font:500 12px/1 var(--sl-font-mono,"DM Mono",ui-monospace,monospace);letter-spacing:.06em;text-transform:uppercase;color:#D9C7A3;background:transparent;border:1px solid rgba(217,199,163,.3);border-radius:2px;min-height:44px;padding:0 12px;cursor:pointer}.sp-chips button:hover,.sp-chips button:focus-visible{border-color:#D9C7A3}',
+    '.sp-note{margin:0;padding:8px 16px 0;font-size:.75rem;color:rgba(217,199,163,.72)}',
     '.sp-foot{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap;padding:10px 16px;border-top:1px solid rgba(217,199,163,.12);font-size:.74rem;opacity:.85}',
     '.sp-wx{color:#D9C7A3}',
-    '.sp-mic{flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:1px solid rgba(217,199,163,.3);background:transparent;color:#D9C7A3;cursor:pointer}',
+    '.sp-mic{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:2px;border:1px solid rgba(217,199,163,.3);background:transparent;color:#D9C7A3;cursor:pointer}',
     '.sp-mic[aria-pressed=true]{background:#B5362F;border-color:#B5362F;color:#fff;animation:spmic 1.4s ease-in-out infinite}',
     '@keyframes spmic{50%{box-shadow:0 0 0 8px rgba(181,54,47,.18)}}',
     '.sp-und{display:none;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 16px 0;font:500 .75rem "DM Mono",ui-monospace,monospace;letter-spacing:.04em;color:rgba(217,199,163,.75)}',
     '.sp-und.on{display:flex}.sp-und b{font-weight:500;color:#0E1F33;background:#9FC3B8;padding:3px 8px}',
-    '.sp-ans{margin:8px 8px 0;padding:12px 14px;border:1px solid rgba(159,195,184,.35);background:rgba(159,195,184,.08);border-radius:12px;font-size:.88rem;line-height:1.45;color:#F4F1EA}',
+    '.sp-ans{margin:8px 8px 0;padding:12px 14px;border:1px solid rgba(159,195,184,.35);background:rgba(159,195,184,.08);border-radius:2px;font-size:.88rem;line-height:1.45;color:#F4F1EA}',
     '.sp-ans strong{color:#9FC3B8;font-weight:600}.sp-ans small{display:block;margin-top:6px;font-size:.72rem;opacity:.72}.sp-ans a{color:#D9C7A3}',
     '.sp-ans ol{margin:6px 0 0 18px;padding:0}',
     '@media(prefers-reduced-motion:reduce){.sp-fab{transition:none}}'
@@ -202,7 +203,7 @@
     if (window.ShoreWX && window.ShoreWX.get) return Promise.resolve(window.ShoreWX);
     return new Promise(function (res, rej) { var sc = document.createElement('script'); sc.src = '/beachwx.js'; sc.async = true; sc.onload = function () { window.ShoreWX ? res(window.ShoreWX) : rej(); }; sc.onerror = rej; document.head.appendChild(sc); });
   }
-  var ansSeq = 0;
+  var ansSeq = 0, ansT;
   function answer(q) {
     var box = ov.querySelector('.sp-answ'), und = ov.querySelector('.sp-und');
     var u = window.ShoreFront && ShoreFront.understand ? ShoreFront.understand(q) : { labels: [], parsed: { intents: {} } };
@@ -240,12 +241,12 @@
     ov = document.createElement('div');
     ov.className = 'sp-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Search ShoreList');
     ov.innerHTML = '<div class="sp-box"><div class="sp-in"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>' +
-      '<input type="text" id="sp-input" role="combobox" aria-expanded="true" aria-controls="sp-list" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ask anything: kids today, date night, gifts under $25" />' +
-      '' + (SR ? '<button type="button" class="sp-mic" aria-label="Search by voice" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>' : '') + '<button type="button" class="sp-esc" aria-label="Close search">Esc</button></div>' +
+      '<input type="text" id="sp-input" role="combobox" aria-expanded="true" aria-controls="sp-list" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Try: kids today, date night, gifts under $25" aria-label="Search ShoreList tours, events, beaches and shop" />' +
+      '' + (SR ? '<button type="button" class="sp-mic" aria-label="Search by voice" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>' : '') + '<button type="button" class="sp-esc" aria-label="Close search">Close</button></div>' +
       '<div class="sp-chips" role="group" aria-label="Common questions"></div>' +
-      '<div class="sp-und" aria-live="polite"></div><div class="sp-answ"></div>' +
+      '<p class="sp-note">Matches ShoreList listings by rules, not AI. Prices and times come from each page.</p><div class="sp-und"></div><div class="sp-answ" role="status" aria-live="polite"></div>' +
       '<ul class="sp-list" id="sp-list" role="listbox" aria-label="Results"></ul>' +
-      '<div class="sp-foot"><span class="sp-wx"></span><span>Up and down to move, Enter to open</span><span>Smart matching on ShoreList listings (rules, not AI). Prices and times come from the pages</span></div></div>';
+      '<div class="sp-foot"><span class="sp-wx"></span><span>Up and down to move, Enter to open</span><span>Esc to close</span></div></div>';
     document.body.appendChild(ov);
     input = ov.querySelector('#sp-input'); list = ov.querySelector('#sp-list');
     var mic = ov.querySelector('.sp-mic'); if (mic) mic.addEventListener('click', function () { voice(mic); });
@@ -284,7 +285,7 @@
 
   function render(q) {
     results = search(q);
-    try { answer(q); } catch (e) {}
+    clearTimeout(ansT); ansT = setTimeout(function () { try { answer(q); } catch (e) {} }, 280);
     var html = '', lastType = '', labels = { tour: 'Book now', cat: 'Experiences', page: 'Explore', event: 'Events', shop: 'Shop' };
     if (!results.length) {
       list.innerHTML = '<li class="sp-empty">Nothing matches "' + esc(q) + '" yet.<br/>Try a plain word like <em>surf</em>, <em>ghost</em> or <em>events</em>, or <a href="/category">browse all experiences</a>.</li>';
