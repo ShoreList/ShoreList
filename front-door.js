@@ -299,6 +299,7 @@
   /* filler that can still be part of a name ("open mic", "new years", "first surfboard") stays searchable, it just never narrows */
   /* a requirement the visitor typed (access, pets) is never answered with general starting points */
   var NEEDS = /wheelchair|accessib|\bada\b|handicap|mobility|stroller|\bpets?\b|\bdogs?\b|service animal|allerg|gluten|vegan|vegetarian|kosher|halal/;
+  var NEED_KINDS = [/wheelchair|accessib|\bada\b|handicap|mobility/, /stroller/, /\bpets?\b|\bdogs?\b|service animal/, /allerg/, /gluten/, /vegan/, /vegetarian/, /kosher/, /halal/];
   var NAMEISH = { open: 1, close: 1, 'new': 1, first: 1, time: 1, spot: 1, spots: 1, place: 1, places: 1, people: 1, persons: 1, guests: 1, group: 1, groups: 1 };
   var STOP = { the: 1, and: 1, for: 1, with: 1, from: 1, this: 1, that: 1, your: 1, you: 1, what: 1, can: 1, find: 1, plan: 1, which: 1, today: 1, tonight: 1, cheap: 1, cheaper: 1, cheapest: 1, affordable: 1, budget: 1, tour: 1, tours: 1, weekend: 1, under: 1, best: 1, right: 1, now: 1, some: 1, things: 1, thing: 1, good: 1, build: 1, day: 1, one: 1, show: 1, please: 1, give: 1, tell: 1, know: 1, take: 1, there: 1, must: 1, see: 1, wife: 1, husband: 1, team: 1, have: 1, here: 1, where: 1, when: 1, want: 1, like: 1, about: 1, into: 1, more: 1, most: 1, very: 1, just: 1, them: 1, they: 1, their: 1, will: 1, would: 1, could: 1, should: 1, been: 1, were: 1, does: 1, doing: 1, going: 1, visiting: 1, around: 1, near: 1 };
   var LAST_FIX = '', LAST_FB = false, CORE_FB = false;
@@ -325,9 +326,11 @@
     var r = core(src, shown, n, true);
     /* When the words as typed already find something, a respelling wins only for long words (7+ letters) whose fix names the top result, like a town. */
     var sure = r.length && changed.every(function (x) { return x[0].length >= 7 && norm(r[0].title).indexOf(x[1]) > -1; });
-    if (plain.length && !sure) return plain;
-    if (r.length) LAST_FIX = shown;
-    LAST_FB = CORE_FB;
+    if (plain.length && !plainFb && !sure) return plain;
+    /* a respelling that finds nothing exact either leaves the words as typed */
+    if (!r.length || (CORE_FB && plain.length)) return plain;
+    LAST_FIX = shown; LAST_FB = CORE_FB;
+    if (LAST_FB) LAST_FIX = '';
     return r;
   }
   function core(src, q, n, exact) {
@@ -337,10 +340,11 @@
     p.max = parse(q).max;   /* a typed budget is read from the words as typed, so "$25 or less" keeps its $ */
     var I = p.intents, win = range(p.when), aff = affinity(), hour = nyHour();
     var stop = STOP;
-    var tokens = nq.split(' ').filter(function (t) { return t.length > 2 && !stop[t] && !(FILLER[t] && !NAMEISH[t]) && !/^\d+$/.test(t); }), intent = intentOf(nq), scored = [];
+    var words = nq.split(' '), tokens = words.filter(function (t, i) { return t.length > 2 && !stop[t] && !(FILLER[t] && !NAMEISH[t]) && !(FILLER[t] && /^\d+$/.test(words[i - 1] || '')) && !/^\d+$/.test(t); }), intent = intentOf(nq), scored = [];
     var order = { conditions: 6, events: 5, picks: 4, book: 3, shop: 2, guides: 1 };
     var specific = Object.keys(I).some(function (k) { return I[k] && k !== 'book'; }), cheap = /\b(cheap|cheapest|affordable|budget|inexpensive|cheaper)\b/.test(nq);
     /* Subject words (kayak, ghost, cruise) must appear in a result; modifier words (kids, cheap, weekend, a town) only re-rank. */
+    var needQ = NEED_KINDS.filter(function (k) { return k.test(nq); });
     var MOD = /^(kids?|family|families|children|child|toddlers?|little|ones|cheap|cheaper|cheapest|affordable|budget|inexpensive|free|downtown|riverwalk|weekend|week|tonight|today|saturday|sunday|tomorrow|date|night|romantic|couples?|rainy|rain|raining|indoor|indoors|gifts?|shop|buy|eat|food|dinner|lunch|brunch|events?|fun|something|our|two|wrightsville|carolina|kure|beach|wilmington|near|around|wanna|want|need|looking|ideas?|stuff|activities|activity|family|friendly)$/;
     /* Only a word that names something in our listings (title, tags, keywords) can be a subject; filler such as "top", "local" or "are" never narrows. */
     vocab(src);
@@ -356,6 +360,7 @@
       if (p.when === 'tonight' && it.t === 'event' && it.time && mins(it.time) != null && mins(it.time) < 900) return;
       if (I.shop && p.max != null && it.t !== 'shop') return;
       if (I.fishing && !/fishing|charter|pier|inshore|offshore|angler/.test(hay)) return;
+      if (needQ.length && !needQ.every(function (k) { return k.test(hay); })) return;   /* an access, pet or diet need is matched only by a listing that says so */
       if (!I.shop && it.t === 'shop' && (I.kids || I.rain || I.romance || I.plan || I.events || I.conditions || I.picks)) return;
       var text = score(it, nq, tokens), s = text + boost(it, intent);
       /* relevance floor: a plain search never pads results with listings that share no word with it */
