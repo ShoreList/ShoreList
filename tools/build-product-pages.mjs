@@ -27,10 +27,10 @@ const handleOf = (url) => {
   const m = /\/products\/([a-z0-9-]+)/i.exec(String(url || ''));
   return m ? m[1].toLowerCase() : '';
 };
-// The Shopify CDN refuses resized copies of this file (check-html-images found 404s on Dec 1), so it is used at full size.
-const noResize = ['15469697947599356445_'];
-// Variant photos that no longer exist on the Shopify CDN (404 at full size on Dec 1): left out of the gallery.
-const deadImages = ['2891031569361816986_', '3254185245357695500_', '3739335649469273880_', '5473494207993277604_'];
+// Files the Shopify CDN refuses to resize go here by file id, so they are used at full size.
+const noResize = [];
+// Variant photos that no longer exist on the Shopify CDN go here by file id, and are left out of the gallery.
+const deadImages = [];
 const sized = (u, w) => {
   const src = String(u || '');
   if (!/^https:\/\/cdn\.shopify\.com\//.test(src) || noResize.some((id) => src.includes('/files/' + id))) return src;
