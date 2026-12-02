@@ -356,6 +356,8 @@
     });
   }
   function hayOf(it) { return norm((it.title || '') + ' ' + (it.sub || '') + ' ' + (it.kw || '') + ' ' + (it.cat || '') + ' ' + (it.area || '') + ' ' + (it.town || '') + ' ' + (it.url || '') + ' ' + (it.tags || []).join(' ')); }
+  /* in a town, a holiday listing answers a christmas search and the other way round ("kure beach christmas" and the Holiday Whoobie Whatty) */
+  var SEASON = dict({ christmas: 'holiday', holiday: 'christmas', holidays: 'christmas' });
   var MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
   function inMonth(it, m) {
     var k = MONTHS.indexOf(m) + 1, a = String(it.start || ''), z = String(it.end || it.start || '');
@@ -366,7 +368,7 @@
     return false;
   }
   function core(src, q, n, exact) {
-    q = String(q || '').replace(/\bswim(?:ming)? (?:lessons?|class(?:es)?)\b/gi, 'lessons').replace(/\bdeep[ -]sea\b/gi, 'offshore').replace(/\bnorth carolina\b/gi, ' ').replace(/\bone tree hill\b|\bdawson'?s creek\b|\bsleepy hollow\b|\bfilming locations?\b/gi, 'film').replace(/\bstand ?up paddle(?: ?board(?:ing)?)?\b/gi, 'paddleboard').replace(/\b(?:live|web|beach|surf|pier) ?cams?\b/gi, 'webcam').replace(/\bx-?mas\b/gi, 'christmas').replace(/\brain or shine\b/gi, 'rain').replace(/\bholidays? (tours?|walks?|walking tours?)\b/gi, 'christmas $1').replace(/\bjet (?:skee|skees|sky|skies|skis)\b/gi, 'jet ski').replace(/^\s*(?:about|about us|about shorelist|faqs?)\s*$/i, 'faq').replace(/(?:^|\s)(?:a |the )?(?:5|10|15|21)k(?: (?:run|race|walk)s?)?(?=\s|$)/gi, ' marathon').replace(/\b(?:an? |my |our )?\d{1,2}[ -](?:years?|yrs?)[ -]olds?\b/gi, 'kids').replace(/\b(kids?|children|child)\s+(?:ages?|aged)\s+\d{1,2}(?:\s*(?:and|&|,|to|-)\s*\d{1,2})*\b/gi, '$1').replace(/\bhappy hours?\b/gi, 'happy').replace(/\bwhere (?:can|do|should|to) (?:i |we )?park\b|\bplaces? to park\b/gi, 'parking').replace(/\bhow (?:cold|warm|hot) is the (?:ocean|water)\b|\b(?:water|ocean|sea) temp(?:erature)?s?\b|\bis the (?:water|ocean) (?:warm|cold)\b/gi, 'weather').replace(/\bwhat time (?:is|does) (?:the )?sun ?(?:set|rise)s?\b|\bsun ?(?:set|rise) times?\b|\bwhen (?:is|does) (?:the )?sun ?(?:set|rise)s?\b|\b(?:will|is) it (?:going to |gonna )?(?:rain|storm)\b|\bweather forecast\b|\bforecast\b/gi, 'weather').replace(/\bpadd?(?:le|el|al) ?board(?:ing|ers?|s)?\b/gi, 'paddleboard');   /* swim lessons are lessons, not a beach report */
+    q = String(q || '').replace(/\bswim(?:ming)? (?:lessons?|class(?:es)?)\b/gi, 'lessons').replace(/\bdeep[ -]sea\b/gi, 'offshore').replace(/\bnorth carolina\b/gi, ' ').replace(/\bone tree hill\b|\bdawson'?s creek\b|\bsleepy hollow\b|\bfilming locations?\b/gi, 'film').replace(/\bstand ?up paddle(?: ?board(?:ing)?)?\b/gi, 'paddleboard').replace(/\b(?:live|web|beach|surf|pier) ?cams?\b/gi, 'webcam').replace(/\bx-?mas\b/gi, 'christmas').replace(/\brain or shine\b/gi, 'rain').replace(/\btour guides?\b/gi, 'tours').replace(/\bgolf karts?\b/gi, 'golf cart').replace(/\btide (?:charts?|tables?|times?|schedules?)\b/gi, 'tide').replace(/\bfish (?:tacos?|sandwich(?:es)?|fry|and chips|n chips)\b/gi, 'seafood restaurant').replace(/\bholidays? (tours?|walks?|walking tours?)\b/gi, 'christmas $1').replace(/\bjet (?:skee|skees|sky|skies|skis)\b/gi, 'jet ski').replace(/^\s*(?:about|about us|about shorelist|faqs?)\s*$/i, 'faq').replace(/(?:^|\s)(?:a |the )?(?:5|10|15|21)k(?: (?:run|race|walk)s?)?(?=\s|$)/gi, ' marathon').replace(/\b(?:an? |my |our )?\d{1,2}[ -](?:years?|yrs?)[ -]olds?\b/gi, 'kids').replace(/\b(kids?|children|child)\s+(?:ages?|aged)\s+\d{1,2}(?:\s*(?:and|&|,|to|-)\s*\d{1,2})*\b/gi, '$1').replace(/\bhappy hours?\b/gi, 'happy').replace(/\bwhere (?:can|do|should|to) (?:i |we )?park\b|\bplaces? to park\b/gi, 'parking').replace(/\bhow (?:cold|warm|hot) is the (?:ocean|water)\b|\b(?:water|ocean|sea) temp(?:erature)?s?\b|\bis the (?:water|ocean) (?:warm|cold)\b/gi, 'weather').replace(/\bwhat time (?:is|does) (?:the )?sun ?(?:set|rise)s?\b|\bsun ?(?:set|rise) times?\b|\bwhen (?:is|does) (?:the )?sun ?(?:set|rise)s?\b|\b(?:will|is) it (?:going to |gonna )?(?:rain|storm)\b|\bweather forecast\b|\bforecast\b/gi, 'weather').replace(/\bpadd?(?:le|el|al) ?board(?:ing|ers?|s)?\b/gi, 'paddleboard');   /* swim lessons are lessons, not a beach report */
     var nq = clean(q, src, exact);
     CORE_FB = false; CORE_STRAY = false;
     var p = parse(nq);
@@ -378,7 +380,7 @@
     /* an occasion ("christmas", "wedding") is who a gift is for only in a gift search; otherwise it is what they want to see */
     var giftQ = I.shop || /\b(?:gifts?|presents?|stocking|stuffers?|souvenirs?|buy)\b/.test(nq), isRecip = function (t) { return RECIP.test(t) && (giftQ || !/^(?:birthday|wedding|housewarming|christmas|anniversary|valentines?|graduation|retirement|santa|secret|white|elephant|exchange|swap|dogs?|pets?|puppy|lovers?)$/.test(t)); };
     /* a booking word with nothing else ("private tour", "book", "tour tickets") asks for our tours, not for a listing that happens to say it */
-    if (tokens.length && tokens.every(function (t) { return /^(?:private|guided|group|groups|school|book|booking|books|reserve|reservations?|tickets?|deals?|outing|excursions?|sightseeing|people|persons|saturday|sunday|friday|weekend|today|tonight|tomorrow)$/.test(t); }) && tokens.some(function (t) { return !/^(?:saturday|sunday|friday|weekend|today|tonight|tomorrow)$/.test(t); })) tokens = [];
+    if (tokens.length && tokens.every(function (t) { return /^(?:private|guided|group|groups|school|book|booking|bookings|books|reserve|reservations?|tickets?|deals?|outing|excursions?|sightseeing|people|persons|saturday|sunday|friday|weekend|today|tonight|tomorrow)$/.test(t); }) && tokens.some(function (t) { return !/^(?:saturday|sunday|friday|weekend|today|tonight|tomorrow)$/.test(t); })) tokens = [];
     var padT = tokens.filter(function (t) { return PAD.test(t); });
     if (tokens.some(function (t) { return !PAD.test(t) && !isRecip(t); })) tokens = tokens.filter(function (t) { return !PAD.test(t); });
     var order = { conditions: 6, events: 5, picks: 4, book: 3, shop: 2, guides: 1 };
@@ -393,6 +395,7 @@
     vocab(src);
     /* who it is for ("gift for dad") ranks, but never narrows: a dad hat comes first, and other gifts still count */
     var subject = tokens.filter(function (t) { return !isRecip(t) && !(needQ.length && NEEDS.test(t)) && !/^(?:friendly|accessible|allowed|allow|bring)$/.test(t) && !MOD.test(t) && !FILLER[t] && (SUBJ[t] || SUBJ[t.replace(/s$/, '')] || SUBJ[t + 's']); });
+    var seasonQ = subject.some(function (t) { return SEASON[t]; });
     /* with a stated need, a word we cannot read (a typo, a place we do not list) is not dropped: the need alone never answers for it */
     var unread = needQ.length && tokens.some(function (t) { return !NEEDS.test(t) && !/^(?:friendly|accessible|allowed|allow|bring|hotdog)$/.test(t) && !MOD.test(t) && !FILLER[t] && !SYN[t] && !SUBJ[t] && !SUBJ[t.replace(/s$/, '')] && !SUBJ[t + 's']; });
     if (unread) return [];
@@ -428,16 +431,16 @@
       if (text && padT.length && padT.some(function (w) { var tt = norm(it.title || ''); return hasWord(tt, w) || hasWord(tt, w + 's') || hasWord(tt, w.replace(/s$/, '')); })) s += 6;
       /* relevance floor: a plain search never pads results with listings that share no word with it */
       if (!text && tokens.length && !specific && !p.when && !p.town && p.max == null) return;
-      if (strict && !subject.some(function (t) { return hasWord(hay, t) || hasWord(hay, t + 's') || (t.length > 3 && /s$/.test(t) && hasWord(hay, t.slice(0, -1))); })) return;
+      if (strict && !(p.town && (I.events || seasonQ) && it.t === 'page' && /\/events/.test(it.url || '') && hay.indexOf(p.town) > -1) && !subject.some(function (t) { return (p.town && SEASON[t] && hasWord(hay, SEASON[t])) || hasWord(hay, t) || hasWord(hay, t + 's') || (t.length > 3 && /s$/.test(t) && hasWord(hay, t.slice(0, -1))); })) return;
       if (it.t === 'cat' && text >= 14) s += 8;
       if (cheap && (it.t === 'tour' || it.t === 'shop' || it.t === 'event') && price != null) s += price === 0 ? 16 : (price != null && price <= 40 ? 12 : (price != null && price > 90 ? -8 : 0));
       if (I.kids && /museum|nature|wildlife|family|kids|all ages|aquarium|garden|science|children/.test(hay)) s += 28;
-      if (!subject.length && /sold out/.test(hay)) s -= 25;   /* in a broad search, a sold-out listing still shows, below ones they can book */
+      if (!subject.length && /sold out/.test(hay)) s -= 60;   /* in a broad search, a sold-out listing still shows, below ones they can book */
       if ((I.kids || /\bteen|\bkids?\b|children|family/.test(nq)) && /\b21\b|happy hour|speakeasy|dive bar/.test(hay)) s -= 40;
       if (I.rain) { if (/museum|indoor|theater|theatre|market|shore picks|ghost|gallery/.test(hay)) s += 30; if (/surf|kayak|paddle|beach chair|fishing|jet/.test(hay) && !subject.some(function (t) { return hasWord(hay, t) || hasWord(hay, t + 's') || hasWord(hay, t.replace(/s$/, '')); })) s -= 40; }
       if (I.romance && b !== 'guides' && b !== 'conditions') { if (/sunset|riverwalk|downtown|wine|happy hour|music|dinner|garden|art|theatre|theater|cruise|21/.test(hay)) s += 30; if (/kids|children|santa|storytime|reading with/.test(hay)) s -= 30; if (/remembrance|memorial|vigil/.test(hay)) s -= 20; }
       if (I.fishing) { if (/fishing|charter|pier|inshore|offshore|angler/.test(hay)) s += 60; else s -= 6; }
-      if (I.picks && b === 'picks') s += 30;
+      if (I.picks && b === 'picks' && !/\btours?\b/.test(nq)) s += 30;   /* "dive bar tour" asks for the tour, not the food guide */
       if (I.shop && b === 'shop') s += 34;
       if (I.shop && /gift/.test(nq) && it.t === 'shop') s += 10;
       if (I.shop && /gift|souvenir|present/.test(nq) && b !== 'shop') s -= 25;   /* a gift question is answered by the shop first */
