@@ -344,7 +344,7 @@ main #explore .cats-grid .cat .cat-live{font-size:.75rem}
 .mob-drawer .mob-search{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;margin:0 0 10px;padding:12px 14px;background:rgba(244,241,234,.06);border:1px solid rgba(217,199,163,.28);border-radius:2px;color:#F4F1EA;font:500 1rem/1.2 "DM Sans",system-ui,sans-serif;text-align:left;cursor:pointer}
 .mob-drawer .mob-search svg{width:18px;height:18px;flex:none;stroke:#D9C7A3}
 .mob-drawer .mob-search:hover{border-color:#D9C7A3}
-.mob-drawer .mob-search:focus-visible,.mob-drawer a:focus-visible{outline:2px solid #D9C7A3;outline-offset:2px}
+.mob-drawer .mob-search:focus-visible,.mob-drawer a:focus-visible{outline:2px solid #D9C7A3!important;outline-offset:2px;box-shadow:none!important}
 .mob-drawer a{color:#F4F1EA}
 .mob-drawer a:hover,.mob-drawer a.mob-op:hover{color:#D9C7A3}
 .mob-drawer a.mob-cta{display:block;margin-top:18px;background-color:#F4F1EA!important;color:#0E1F33!important;border:1px solid #F4F1EA;border-bottom:1px solid #F4F1EA!important;border-radius:2px;font-weight:600!important;letter-spacing:.04em}
