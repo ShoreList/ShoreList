@@ -28,6 +28,8 @@ on:
       - 'tools/test-verify-live.mjs'
       - 'holiday-gift-guide.html'
       - 'tools/build-store-pages.mjs'
+      - 'tools/shop-categories.mjs'
+      - 'tools/test-shop-categories.mjs'
       - 'gift-guide.html'
       - 'docs/shop-photo-review.json'
       - 'tools/coastal-brand-review.mjs'
@@ -60,6 +62,8 @@ on:
       - 'tools/test-verify-live.mjs'
       - 'holiday-gift-guide.html'
       - 'tools/build-store-pages.mjs'
+      - 'tools/shop-categories.mjs'
+      - 'tools/test-shop-categories.mjs'
       - 'gift-guide.html'
       - 'docs/shop-photo-review.json'
       - 'tools/coastal-brand-review.mjs'
@@ -77,7 +81,7 @@ jobs:
           node-version: 22
       - run: node tools/check-html-images.mjs
       - run: node tools/test-operators.mjs
-      - run: node --test tools/test-concierge.cjs tools/test-plan-itinerary.cjs tools/test-shop-promo.mjs tools/test-shop-structured-data.mjs tools/test-shop-links.mjs
+      - run: node --test tools/test-concierge.cjs tools/test-plan-itinerary.cjs tools/test-shop-promo.mjs tools/test-shop-structured-data.mjs tools/test-shop-links.mjs tools/test-shop-categories.mjs
       - run: node --test tools/test-verify-live.mjs
       - run: node --test tools/test-shop-photo-release.mjs
         env:

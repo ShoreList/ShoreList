@@ -830,6 +830,13 @@ window.addEventListener('load',function(){
 .shop-stores b::after{content:"\2192";font-size:.9rem;color:#526473;margin-left:6px}
 .shop-stores span{display:block;margin-top:3px;font:400 .75rem/1.35 system-ui,sans-serif;color:#3d4d5c}
 .shop-stores a:focus-visible{outline:2px solid #0e1f33;outline-offset:2px}
+.shop-cats{display:flex;gap:8px;margin:12px -20px 0;padding:2px 20px 4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.shop-cats::-webkit-scrollbar{display:none}
+.shop-cats span{flex:0 0 auto;align-self:center;font:500 .68rem/1 var(--mono,monospace);letter-spacing:.14em;text-transform:uppercase;color:#3d4d5c;margin-right:2px}
+.shop-cats a{flex:0 0 auto;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid #d8cbb6;border-radius:2px;background:#fbf8f2;color:#0e1f33;font:500 .84rem/1 system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+.shop-cats a:hover{border-color:#0e1f33}
+.shop-cats a:focus-visible{outline:2px solid #0e1f33;outline-offset:2px}
+@media(min-width:900px){.shop-cats{flex-wrap:wrap;overflow:visible;margin:12px 0 0;padding:0}}
 .shop-front-delivery{font:400 .75rem/1.45 system-ui,sans-serif;color:#3d4d5c;margin:12px 0 4px}
 .hero-start .card .made-note{display:none}
 .hero-start .card h3{min-height:2.6em}
@@ -884,6 +891,9 @@ window.addEventListener('load',function(){
       <p class="lead">Two stores, one bag: ShoreList Originals, made to order with our beach towns on them, and Gear and Home for the house and the beach.</p>
       <div class="hero-cta"><a class="sbtn" href="#originals" id="heroShop">Shop the Originals</a></div>
       <nav class="shop-stores" aria-label="The two ShoreList stores"><a href="#originals"><b>ShoreList Originals</b><span>Beach names, landmarks and the ShoreList mark</span></a><a href="#gear-home"><b>Gear and Home</b><span>Unbranded pieces, picked by ShoreList</span></a></nav>
+<!--SHOP-STATIC:cats-->
+<nav class="shop-cats" aria-label="Shop by category"><span>Shop by</span><a href="/shop/christmas">Christmas</a><a href="/shop/azalea-festival">Azalea Fest</a><a href="/shop/summer">Summer</a><a href="/shop/gear-and-gifts">Gear and Gifts</a><a href="/shop/coastal-home-decor">Home Decor</a><a href="/shop/winter-gear">Winter Gear</a><a href="/shop/surf">Surf</a></nav>
+<!--/SHOP-STATIC:cats-->
       <p class="shop-front-delivery">Free US shipping on orders of $75 or more, Gear and Home included. Originals are made to order. Tax and the delivery estimate are shown at checkout.</p>
       <section class="hero-start" id="featured" aria-labelledby="wbFeatH">
         <div class="hero-start-h"><h2 id="wbFeatH">Start here</h2><a class="tlink" href="#results">Shop everything</a></div>

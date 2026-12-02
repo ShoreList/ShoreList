@@ -123,7 +123,7 @@ test('the expired Black Friday and Cyber Monday banners are gone from the HTML',
 test('regenerating the gift guide preserves the holiday estimate and its share photo', (t) => {
   const fixture = mkdtempSync(join(tmpdir(), 'shorelist-gift-guide-'));
   t.after(() => rmSync(fixture, { recursive: true, force: true }));
-  for (const file of ['tools/build-store-pages.mjs', 'shop-catalog.json', 'data/market.json']) {
+  for (const file of ['tools/build-store-pages.mjs', 'tools/shop-categories.mjs', 'shop-catalog.json', 'data/market.json']) {
     const target = join(fixture, file);
     mkdirSync(dirname(target), { recursive: true });
     copyFileSync(new URL('../' + file, import.meta.url), target);
