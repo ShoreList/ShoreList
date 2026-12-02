@@ -158,10 +158,66 @@
     '.sp-chips button{font:600 .75rem "DM Sans",system-ui,sans-serif;color:#D9C7A3;background:transparent;border:1px solid rgba(217,199,163,.35);border-radius:100px;min-height:36px;padding:4px 10px;cursor:pointer}',
     '.sp-foot{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap;padding:10px 16px;border-top:1px solid rgba(217,199,163,.12);font-size:.74rem;opacity:.85}',
     '.sp-wx{color:#D9C7A3}',
+    '.sp-mic{flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:1px solid rgba(217,199,163,.3);background:transparent;color:#D9C7A3;cursor:pointer}',
+    '.sp-mic[aria-pressed=true]{background:#B5362F;border-color:#B5362F;color:#fff;animation:spmic 1.4s ease-in-out infinite}',
+    '@keyframes spmic{50%{box-shadow:0 0 0 8px rgba(181,54,47,.18)}}',
+    '.sp-und{display:none;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 16px 0;font:500 .75rem "DM Mono",ui-monospace,monospace;letter-spacing:.04em;color:rgba(217,199,163,.75)}',
+    '.sp-und.on{display:flex}.sp-und b{font-weight:500;color:#0E1F33;background:#9FC3B8;padding:3px 8px}',
+    '.sp-ans{margin:8px 8px 0;padding:12px 14px;border:1px solid rgba(159,195,184,.35);background:rgba(159,195,184,.08);border-radius:12px;font-size:.88rem;line-height:1.45;color:#F4F1EA}',
+    '.sp-ans strong{color:#9FC3B8;font-weight:600}.sp-ans small{display:block;margin-top:6px;font-size:.72rem;opacity:.72}.sp-ans a{color:#D9C7A3}',
+    '.sp-ans ol{margin:6px 0 0 18px;padding:0}',
     '@media(prefers-reduced-motion:reduce){.sp-fab{transition:none}}'
   ].join('\n');
 
+  /* ---------- instant navigation: Speculation Rules (Chromium; other browsers ignore it). Prefetch on hover, prerender on press.
+     Same-site pages only; never carts, checkout, forms or anything with a query. ---------- */
+  try {
+    if (HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules') && !document.querySelector('script[type=speculationrules]')) {
+      var not = [{ href_matches: '/*\\?*' }, { href_matches: '/*#*' }, { href_matches: '/.netlify/*' }, { href_matches: '/api/*' }, { href_matches: '/*checkout*' }, { href_matches: '/*cart*' }, { href_matches: '/dashboard*' }, { selector_matches: '[rel~=nofollow],[download],[target=_blank],[data-no-prefetch]' }];
+      var where = { and: [{ href_matches: '/*' }].concat(not.map(function (n) { return { not: n }; })) };
+      var sr = document.createElement('script'); sr.type = 'speculationrules';
+      sr.textContent = JSON.stringify({ prefetch: [{ source: 'document', where: where, eagerness: 'moderate' }], prerender: [{ source: 'document', where: where, eagerness: 'conservative' }] });
+      document.head.appendChild(sr);
+    }
+  } catch (e) {}
+
   /* ---------- UI ---------- */
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+  function voice(btn) {
+    if (!SR) return;
+    var rec = new SR(); rec.lang = 'en-US'; rec.interimResults = true; rec.maxAlternatives = 1;
+    btn.setAttribute('aria-pressed', 'true');
+    rec.onresult = function (e) { var t = ''; for (var i = 0; i < e.results.length; i++) t += e.results[i][0].transcript; input.value = t; render(t); };
+    rec.onend = rec.onerror = function () { btn.setAttribute('aria-pressed', 'false'); input.focus(); if (input.value) track('search_voice', { search_term: input.value.slice(0, 60) }); };
+    try { rec.start(); } catch (e) { btn.setAttribute('aria-pressed', 'false'); }
+  }
+  function loadWX() {
+    if (window.ShoreWX && window.ShoreWX.get) return Promise.resolve(window.ShoreWX);
+    return new Promise(function (res, rej) { var sc = document.createElement('script'); sc.src = '/beachwx.js'; sc.async = true; sc.onload = function () { window.ShoreWX ? res(window.ShoreWX) : rej(); }; sc.onerror = rej; document.head.appendChild(sc); });
+  }
+  var ansSeq = 0;
+  function answer(q) {
+    var box = ov.querySelector('.sp-answ'), und = ov.querySelector('.sp-und');
+    var u = window.ShoreFront && ShoreFront.understand ? ShoreFront.understand(q) : { labels: [], parsed: { intents: {} } };
+    if (norm(q) && u.labels.length) { und.innerHTML = 'Looking for ' + u.labels.map(function (l) { return '<b>' + esc(l) + '</b>'; }).join(''); und.classList.add('on'); }
+    else { und.innerHTML = ''; und.classList.remove('on'); }
+    var I = u.parsed.intents || {}, seq = ++ansSeq;
+    box.innerHTML = '';
+    if (I.plan) box.innerHTML = '<div class="sp-ans"><strong>Build a day plan.</strong> The planner turns your town, budget and pace into a timed day from ShoreList listings. <a href="/planner' + (u.parsed.town ? '?area=' + encodeURIComponent(u.parsed.town.split(' ')[0]) : '') + '">Open the planner</a></div>';
+    if (!I.conditions) return;
+    box.innerHTML = '<div class="sp-ans">Checking live conditions at Wrightsville, Carolina and Kure Beach&hellip;</div>';
+    loadWX().then(function (W) { return Promise.all([0, 1, 2].map(function (i) { return W.get(i).catch(function () { return null; }); })); }).then(function (all) {
+      if (seq !== ansSeq) return;
+      var ok = all.filter(function (d) { return d && d.flag; });
+      if (!ok.length) throw 0;
+      var lv = { green: 0, yellow: 1, red: 2 };
+      ok.sort(function (a, b) { return (lv[a.flag.level] - lv[b.flag.level]) || ((a.gust || a.wind || 0) - (b.gust || b.wind || 0)); });
+      var best = ok[0], t = new Date(best.at).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' });
+      box.innerHTML = '<div class="sp-ans"><strong>' + esc(best.beach.name) + ' looks best right now.</strong> ' + esc(best.flag.why.slice(0, 2).join(', ')) + '.<ol>' +
+        ok.map(function (d) { return '<li>' + esc(d.beach.name) + ': ' + esc(d.flag.label.toLowerCase()) + (d.waveFt != null ? ', surf ' + d.waveFt.toFixed(1) + ' ft' : '') + ', wind ' + Math.round(d.wind || 0) + ' mph' + (d.waterF != null ? ', water ' + Math.round(d.waterF) + '\u00b0F' : '') + '</li>'; }).join('') +
+        '</ol><small>Estimated from NOAA and Open-Meteo data at ' + esc(t) + '. Not an official lifeguard flag: always follow the flags on the beach. <a href="/wilmington-weather">Full beach report</a></small></div>';
+    }).catch(function () { if (seq === ansSeq) box.innerHTML = '<div class="sp-ans">Live conditions are not loading right now. <a href="/wilmington-weather">Open the beach report</a></div>'; });
+  }
   var ov, input, list, fab, active = -1, results = [], lastFocus = null;
 
   function build() {
@@ -177,13 +233,15 @@
     ov = document.createElement('div');
     ov.className = 'sp-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Search ShoreList');
     ov.innerHTML = '<div class="sp-box"><div class="sp-in"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>' +
-      '<input type="text" id="sp-input" role="combobox" aria-expanded="true" aria-controls="sp-list" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Try: ghost tour, surf lesson, rainy day, events" />' +
-      '<button type="button" class="sp-esc" aria-label="Close search">Esc</button></div>' +
+      '<input type="text" id="sp-input" role="combobox" aria-expanded="true" aria-controls="sp-list" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ask anything: kids today, date night, gifts under $25" />' +
+      '' + (SR ? '<button type="button" class="sp-mic" aria-label="Search by voice" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>' : '') + '<button type="button" class="sp-esc" aria-label="Close search">Esc</button></div>' +
       '<div class="sp-chips" role="group" aria-label="Common questions"></div>' +
+      '<div class="sp-und" aria-live="polite"></div><div class="sp-answ"></div>' +
       '<ul class="sp-list" id="sp-list" role="listbox" aria-label="Results"></ul>' +
-      '<div class="sp-foot"><span class="sp-wx"></span><span>Up and down to move, Enter to open</span><span>Prices and times come from the ShoreList pages</span></div></div>';
+      '<div class="sp-foot"><span class="sp-wx"></span><span>Up and down to move, Enter to open</span><span>Smart matching on ShoreList listings (rules, not AI). Prices and times come from the pages</span></div></div>';
     document.body.appendChild(ov);
     input = ov.querySelector('#sp-input'); list = ov.querySelector('#sp-list');
+    var mic = ov.querySelector('.sp-mic'); if (mic) mic.addEventListener('click', function () { voice(mic); });
     var chips = ov.querySelector('.sp-chips');
     var chipList = (window.ShoreFront && ShoreFront.chips) || [['Tonight', 'tonight'], ['This weekend', 'this weekend'], ['Rainy day', 'rainy day'], ['With kids', 'with kids'], ['Free', 'free'], ['Where to eat', 'where to eat'], ['Beach report', 'beach report']];
     chips.innerHTML = chipList.map(function (c) { return '<button type="button" data-q="' + esc(c[1]) + '">' + esc(c[0]) + '</button>'; }).join('');
@@ -219,6 +277,7 @@
 
   function render(q) {
     results = search(q);
+    try { answer(q); } catch (e) {}
     var html = '', lastType = '', labels = { tour: 'Book now', cat: 'Experiences', page: 'Explore', event: 'Events', shop: 'Shop' };
     if (!results.length) {
       list.innerHTML = '<li class="sp-empty">Nothing matches "' + esc(q) + '" yet.<br/>Try a plain word like <em>surf</em>, <em>ghost</em> or <em>events</em>, or <a href="/category">browse all experiences</a>.</li>';
@@ -260,7 +319,7 @@
     ov.classList.add('sp-open');
     document.documentElement.style.overflow = 'hidden';
     input.value = '';
-    load().then(function () { render(''); });
+    load().then(function () { render(input.value); });
     var wx = ov.querySelector('.sp-wx');
     if (wx && window.ShoreWX && window.ShoreWX.get) {
       window.ShoreWX.get(0).then(function (x) {

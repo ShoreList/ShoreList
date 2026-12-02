@@ -116,6 +116,15 @@
     } else loadEvents(eventList);
   }
 
+  /* ---------- Ask ShoreList: hero bar and chips open the concierge palette with the question filled in ---------- */
+  d.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-ask]');
+    if (!a || !w.ShorePlus) return;
+    e.preventDefault();
+    w.ShorePlus.open('hero');
+    var q = a.getAttribute('data-ask'), inp = d.getElementById('sp-input');
+    if (q && inp) { inp.value = q; inp.dispatchEvent(new Event('input', { bubbles: true })); }
+  });
   /* ---------- live conditions: hero HUD, Plan your visit readout and weather note (shared ShoreWX feed, Wrightsville) ---------- */
   (function () {
     var note = d.querySelector('[data-plan="weather"]'), hud = d.querySelector('.hero-hud'), card = d.querySelector('.pv-wx');

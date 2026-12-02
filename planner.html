@@ -566,6 +566,7 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
   (function prefill() {
     var when = '', saved = window.ShoreFront ? ShoreFront.read() : {};
     try { when = new URLSearchParams(location.search).get('when') || ''; } catch (e) {}
+    try { var ar = new URLSearchParams(location.search).get('area') || ''; if (/^(downtown|wrightsville|carolina|kure)$/.test(ar)) { sel.area = [ar]; paint(); } } catch (e) {}
     if (when === 'tonight' || when === 'weekend') applyQuick(when);
     else if (saved && saved.q && /tonight|weekend|rainy|kids|free|eat|beach/.test(saved.q)) {
       var map = { tonight: 'tonight', 'this weekend': 'weekend', 'rainy day': 'rain', 'with kids': 'kids', free: 'free', 'where to eat': 'eat', 'beach report': 'beach' };
