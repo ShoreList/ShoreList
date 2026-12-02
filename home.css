@@ -359,7 +359,7 @@ main #explore .cats-grid .cat .cat-live{font-size:.75rem}
 .hx-plan .pv-card{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:0;height:100%;min-height:190px;padding:18px;border-radius:6px;overflow:hidden;color:#F4F1EA;text-decoration:none;background:rgba(244,241,234,.05);border:1px solid rgba(244,241,234,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);transition:transform .45s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .45s}
 .hx-plan .pv-card b{font-family:'Libre Caslon Display',Georgia,serif;font-size:1.2rem;font-weight:400;line-height:1.15}
 .hx-plan .pv-card .d{margin-top:5px;font-size:.84rem;line-height:1.4;color:rgba(244,241,234,.82)}
-.hx-plan .pv-card .d.live{color:#9FE0C8}
+.hx-plan .pv-card .d.live{color:#9FC3B8}
 .pv-txt{position:relative;z-index:2;padding-right:44px}
 .pv-ph{position:absolute;inset:0;z-index:-2}
 .pv-ph img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.02);transition:transform 1.2s cubic-bezier(.2,.8,.2,1),filter .6s;filter:saturate(1.06) contrast(1.04)}
@@ -386,7 +386,7 @@ main #explore .cats-grid .cat .cat-live{font-size:.75rem}
 @property --pva{syntax:'<angle>';inherits:false;initial-value:0deg}
 @keyframes pvspin{to{--pva:360deg}}
 .pv-ai b{font-size:1.45rem!important}
-.pv-credit{margin:16px 0 0;font-size:.7rem;line-height:1.45;color:rgba(244,241,234,.6)}
+.pv-credit{margin:16px 0 0;font-size:.75rem;line-height:1.45;color:rgba(244,241,234,.6)}
 .pv-credit a{color:#D9C7A3;text-decoration:underline;text-decoration-color:rgba(217,199,163,.45);text-underline-offset:2px}.pv-credit a:hover{color:#F4F1EA}
 @media(hover:hover){
  .hx-plan .pv-card:hover{transform:translateY(-4px);border-color:rgba(217,199,163,.6)!important;box-shadow:0 22px 50px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08)}
@@ -437,7 +437,14 @@ main #explore .cats-grid .cat .cat-live{font-size:.75rem}
 .cond-card .cond .dot{background:#9FC3B8!important;border-radius:50%!important;box-shadow:0 0 10px rgba(159,195,184,.7)}
 .cond-card .cond .stats{font-family:var(--sl-font-mono);font-size:.82rem;letter-spacing:.01em;font-variant-numeric:tabular-nums}
 .cond-card .cond .stats b{color:#fff}
-.cond-card .cond button{background:transparent!important;color:#F4F1EA!important;border:1px solid rgba(244,241,234,.3)!important;border-radius:4px!important;font-family:var(--sl-font-mono)!important;letter-spacing:.06em;text-transform:uppercase;font-size:.7rem!important}
+.cond-card .cond button{background:transparent!important;color:#F4F1EA!important;border:1px solid rgba(244,241,234,.3)!important;border-radius:4px!important;font-family:var(--sl-font-mono)!important;letter-spacing:.06em;text-transform:uppercase;font-size:.75rem!important}
 .cond-card .cond button[aria-pressed=true]{background:#F4F1EA!important;color:#0E1F33!important;border-color:#F4F1EA!important}
 .cond-card .cond .tip,.cond-card .cond .tip a{color:rgba(244,241,234,.86)!important}
 .cond-card .cond .tip a{color:#E6D6B5!important;text-decoration:underline;text-underline-offset:3px}
+/* small phones: one card per row so titles never collide with chips or bright sky */
+@media(max-width:768px){.hx-plan .pv-b .pv-ph img{object-position:82% 50%}}
+@media(max-width:359px){
+ .pv-grid{grid-template-columns:1fr!important;grid-template-areas:"a" "b" "c" "d" "e" "f" "g" "h"!important}
+ .hx-plan .pv-card,.hx-plan .pv-b .pv-card,.hx-plan .pv-c .pv-card{min-height:200px}
+ .hx-plan .pv-d .pv-ph img{object-position:50% 30%}
+}
