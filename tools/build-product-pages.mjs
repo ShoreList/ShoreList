@@ -1,6 +1,7 @@
 // Writes one ShoreList page per Shopify catalog product at /shop/products/<handle>.
-// Also writes the Beach House pieces (shop-beach-house.json): supplier home decor that checks out in the same bag,
-// with the maker named as the brand and no made-to-order or town copy.
+// Also writes the Gear and Home pieces (shop-beach-house.json): unbranded supplier pieces, picked by ShoreList, that check
+// out in the same bag, with the maker named as the brand and no made-to-order or town copy. Their structured data has no
+// availability (the maker's stock is not verified here) and offerCount is the listing's real variant count.
 // Canonical is this site, not the Shopify product URL. Run: node tools/build-product-pages.mjs
 import fs from 'node:fs';
 import path from 'node:path';
@@ -54,9 +55,13 @@ function page(i) {
   const canon = `${SITE}/shop/products/${handle}`;
   const price = Number(i.price);
   const from = !!i.from;
-  const offer = from
-    ? { '@type': 'AggregateOffer', priceCurrency: 'USD', lowPrice: price, offerCount: 1, availability: 'https://schema.org/InStock', url: canon }
-    : { '@type': 'Offer', priceCurrency: 'USD', price, availability: 'https://schema.org/InStock', url: canon };
+  const offer = i.house
+    ? (from
+      ? { '@type': 'AggregateOffer', priceCurrency: 'USD', lowPrice: price, offerCount: i.variantCount || 1, url: canon }
+      : { '@type': 'Offer', priceCurrency: 'USD', price, url: canon })
+    : from
+      ? { '@type': 'AggregateOffer', priceCurrency: 'USD', lowPrice: price, offerCount: 1, availability: 'https://schema.org/InStock', url: canon }
+      : { '@type': 'Offer', priceCurrency: 'USD', price, availability: 'https://schema.org/InStock', url: canon };
   const ld = {
     '@context': 'https://schema.org',
     '@type': 'Product',
@@ -75,7 +80,7 @@ function page(i) {
     : /carolina beach/i.test(i.name) ? 'carolina-beach'
     : /kure/i.test(i.name) ? 'kure-beach'
     : 'wilmington';
-  const townName = { 'beach-house': 'Beach House', 'wrightsville-beach': 'Wrightsville Beach', 'carolina-beach': 'Carolina Beach', 'kure-beach': 'Kure Beach', wilmington: 'Wilmington' }[town];
+  const townName = { 'beach-house': 'Gear and Home', 'wrightsville-beach': 'Wrightsville Beach', 'carolina-beach': 'Carolina Beach', 'kure-beach': 'Kure Beach', wilmington: 'Wilmington' }[town];
   const townHref = i.house ? HOUSE_URL : `/shop/${town}`;
   // Local context per town (HN11 scene, AR9 sense of place). Facts match the town guide pages.
   const TOWN = {
@@ -83,7 +88,7 @@ function page(i) {
     'carolina-beach': ['Carolina Beach sits about 30 minutes south of downtown Wilmington, with its classic boardwalk, a fishing pier and Carolina Beach State Park, where Venus flytraps grow wild.', '/carolina-beach', 'Carolina Beach guide'],
     'kure-beach': ['Kure Beach is the quiet town just south of Carolina Beach on Pleasure Island, home to Kure Beach Pier, the NC Aquarium at Fort Fisher and Fort Fisher State Historic Site.', '/kure-beach', 'Kure Beach guide'],
     wilmington: ['Wilmington is the river city at the center of it all: the Riverwalk on the Cape Fear River, one of the largest historic districts in North Carolina, and three ocean beaches within a half hour.', '/things-to-do', 'Things to do in Wilmington'],
-    'beach-house': ['The Beach House is the ShoreList shelf of coastal home decor: throws, linens, lanterns, shells and baskets picked for houses from Wrightsville Beach to Nantucket. Each piece comes from an independent maker or supplier, ships directly from them and checks out in the same bag as the rest of the shop.', HOUSE_URL, 'Shop the Beach House'],
+    'beach-house': ['Gear and Home is the second ShoreList store, beside ShoreList Originals: unbranded throws, pillows, a lamp and baskets for a house near the water, picked by ShoreList. Each piece comes from an independent maker or supplier, ships directly from them and checks out in the same bag as your ShoreList Originals.', HOUSE_URL, 'Shop Gear and Home'],
   }[town];
   const townOf = (x) => /wrightsville/i.test(x.name + x.shelf) ? 'wrightsville-beach' : /carolina beach/i.test(x.name) ? 'carolina-beach' : /kure/i.test(x.name) ? 'kure-beach' : 'wilmington';
   // ST8 / MN4: 2 to 4 same-town pairings, different product types first.
@@ -92,7 +97,7 @@ function page(i) {
     ? [...pool.filter((x) => x.room === i.room), ...pool.filter((x) => x.room !== i.room)].slice(0, 4)
     : [...pool.filter((x) => x.type !== i.type), ...pool.filter((x) => x.type === i.type)].slice(0, 4);
   const relatedHtml = related.length >= 2
-    ? `<h2 class="pp-h">More from the ${esc(townName)}${i.house ? '' : ' shop'}</h2><ul class="pp-rel">${related.map((x) => `<li><a href="/shop/products/${handleOf(x.url)}"><img src="${esc(x.img)}" alt="${esc(plain(x.alt || x.name))}" width="160" height="200" loading="lazy" decoding="async"/><span>${esc(plain(x.name))}</span><b>${x.from ? 'From $' : '$'}${money(Number(x.price))}</b></a></li>`).join('')}</ul>`
+    ? `<h2 class="pp-h">More from ${i.house ? esc(townName) : `the ${esc(townName)} shop`}</h2><ul class="pp-rel">${related.map((x) => `<li><a href="/shop/products/${handleOf(x.url)}"><img src="${esc(x.img)}" alt="${esc(plain(x.alt || x.name))}" width="160" height="200" loading="lazy" decoding="async"/><span>${esc(plain(x.name))}</span><b>${x.from ? 'From $' : '$'}${money(Number(x.price))}</b></a></li>`).join('')}</ul>`
     : '';
   // MN4: gift sets at a set discount (Shopify automatic discounts, see shop-sets.json).
   const set = sets.find((x) => x.handles.includes(handle));
@@ -129,7 +134,7 @@ function page(i) {
   addPic(i.studio, i.alt || i.name, false);
   (Array.isArray(i.gallery) ? i.gallery : []).forEach((g) => g && addPic(g.src, g.alt || i.name, g.styled !== false));
   const colorOpt = book && Array.isArray(book.options) ? book.options.findIndex((o) => /colou?r/i.test(o.name || '')) : -1;
-  rows.forEach((v) => addPic(v.image, plain(i.name) + (colorOpt >= 0 && v.options ? ', ' + v.options[colorOpt] : ''), false));
+  if (!i.house) rows.forEach((v) => addPic(v.image, plain(i.name) + (colorOpt >= 0 && v.options ? ', ' + v.options[colorOpt] : ''), false));
   if (!pics.length) pics.push({ src: i.img, alt: i.alt || i.name, styled: false });
   const thumbHtml = pics.length > 1
     ? `<div class="pp-th" role="group" aria-label="Photos">${pics.slice(0, 8).map((p, k) => `<button type="button" aria-pressed="${k === 0}" data-src="${esc(sized(p.src, 1200))}" data-alt="${esc(plain(p.alt))}" aria-label="Photo ${k + 1} of ${Math.min(pics.length, 8)}"><img src="${esc(sized(p.src, 160))}" alt="" width="64" height="80" loading="lazy" decoding="async"/></button>`).join('')}</div>`
@@ -186,11 +191,11 @@ ${thumbHtml}
 ${aiNote}
 </div>
 <div class="pp-buy">
-<p class="pp-town">${esc(i.house && rooms.get(i.room) ? 'Beach House: ' + rooms.get(i.room).name : townName)}</p>
+<p class="pp-town">${esc(i.house && rooms.get(i.room) ? 'Gear and Home: ' + rooms.get(i.room).name : townName)}</p>
 <h1>${esc(plain(i.name))}</h1>
 <p class="pp-price" id="ppPrice">${shown}</p>
 ${i.meta ? `<p class="pp-lede">${esc(plain(i.meta))}</p>` : ''}
-${i.house ? `<ul class="pp-trust"><li>Picked by ShoreList. Ships directly from ${makerOf(i) ? esc(makerOf(i)) + ', an independent maker or supplier' : 'an independent maker or supplier'}.</li><li>Shipping, tax and the delivery estimate are shown at checkout.</li><li>Checks out in the same bag as the rest of the shop.</li></ul>` : '<ul class="pp-trust"><li>Made to order just for you.</li><li>Shipping, tax and the delivery estimate are shown at checkout.</li><li>Arrives damaged, defective or misprinted? We\'ll replace it.</li></ul>'}
+${i.house ? `<ul class="pp-trust"><li>Picked by ShoreList. Ships directly from ${makerOf(i) ? esc(makerOf(i)) + ', an independent maker or supplier' : 'an independent maker or supplier'}.</li><li>Shipping, tax and the delivery estimate are shown at checkout.</li><li>Checks out in the same bag as ShoreList Originals.</li><li>To return it, please contact ShoreList first: returns depend on the maker. <a href="/shipping-returns#beach-house">Details</a></li></ul>` : '<ul class="pp-trust"><li>Made to order just for you.</li><li>Shipping, tax and the delivery estimate are shown at checkout.</li><li>Arrives damaged, defective or misprinted? We\'ll replace it.</li></ul>'}
 <div class="pp-pick" data-slbag-pick data-handle="${esc(handle)}" data-name="${esc(plain(i.name))}" data-img="${esc(i.img)}">
 ${optionHtml}
 <p><a class="nav-book buy" href="${esc(buy)}" data-handle="${esc(handle)}" rel="noopener">${buyLabel}</a></p>
@@ -201,7 +206,7 @@ ${factHtml}
 </div>
 </div>
 <section class="pp-more">
-<h2 class="pp-h">About ${i.house ? "the Beach House" : esc(townName)}</h2>
+<h2 class="pp-h">About ${i.house ? 'Gear and Home' : esc(townName)}</h2>
 <p>${esc(TOWN[0])} <a href="${TOWN[1]}">${esc(TOWN[2])}</a>.</p>
 ${setHtml ? setHtml + '\n' : ''}${relatedHtml}
 </section>

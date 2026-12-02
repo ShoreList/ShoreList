@@ -25,7 +25,11 @@
 // and shipped by the supplier. These go to shop-beach-house.json (not shop-catalog.json items[]) so they never land on a town shelf,
 // in the made-to-order copy or in the merch design gate. Their photos are the maker's own product photos, not print mockups,
 // so the lookbook hold does not apply. Unlike items[], an entry is refreshed from products.json on every run (price,
-// variants, images), and its variant book goes into shop-variants.json for the on-site picker.
+// variants, images), and its variant book goes into shop-variants.json for the on-site picker. The plan names each
+// piece's lead photo (lead) and its exact gallery ([{file, alt}]), so a photo the listing adds later (another colorway, a
+// duplicate, a room scene nobody reviewed) never appears on its own; every gallery photo carries its own alt text.
+// groups are the store's sections (rooms carry a group). A piece removed from the plan leaves shop-beach-house.json and
+// its variant book leaves shop-variants.json.
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -167,7 +171,12 @@ const house = [], houseVariants = {};
 const bh = plan.beachHouse || null;
 if (bh) {
   const roomIds = new Set((bh.rooms || []).map((r) => r.id));
-  for (const r of bh.rooms || []) { clean(`room ${r.id} name`, r.name); clean(`room ${r.id} blurb`, r.blurb); if (!/^[a-z0-9-]+$/.test(r.id || '')) fail(`room id ${r.id}`); }
+  const groupIds = new Set((bh.groups || []).map((g) => g.id));
+  for (const g of bh.groups || []) { clean(`group ${g.id} name`, g.name); clean(`group ${g.id} blurb`, g.blurb); if (!/^[a-z0-9-]+$/.test(g.id || '')) fail(`group id ${g.id}`); }
+  for (const r of bh.rooms || []) {
+    clean(`room ${r.id} name`, r.name); clean(`room ${r.id} blurb`, r.blurb); if (!/^[a-z0-9-]+$/.test(r.id || '')) fail(`room id ${r.id}`);
+    if (groupIds.size && !groupIds.has(r.group)) fail(`room ${r.id}: unknown group ${r.group}`);
+  }
   for (const e of bh.items || []) {
     if (only && !only.has(e.handle)) continue;
     const L = `beach house ${e.handle}`;
@@ -184,11 +193,27 @@ if (bh) {
     const avail = p.variants.filter((v) => v.available).map((v) => v.price);
     const lo = Math.min(...avail), hi = Math.max(...avail);
     if (!(lo > 0)) { fail(`${L}: bad price`); continue; }
-    const lead = p.images[e.imgIndex ?? 0] || p.images[0];
-    const rest = p.images.filter((m) => m !== lead).slice(0, 5);
+    const byFile = new Map(p.images.map((m) => [m.file, m]));
+    if (!e.lead) { fail(`${L}: name the lead photo in the plan (lead)`); continue; }
+    const lead = byFile.get(e.lead);
+    if (!lead) { fail(`${L}: lead photo ${e.lead} is not on the listing`); continue; }
+    if (e.alt.length >= 125) fail(`${L}: lead alt is 125 characters or more`);
+    const rest = [];
+    for (const g of e.gallery || []) {
+      const m = byFile.get(g.file);
+      if (!m) { fail(`${L}: gallery photo ${g.file} is not on the listing`); continue; }
+      if (m === lead) fail(`${L}: gallery repeats the lead photo ${g.file}`);
+      clean(`${L} alt for ${g.file}`, g.alt);
+      const a = String(g.alt || '');
+      if (a.length >= 125) fail(`${L}: alt for ${g.file} is 125 characters or more`);
+      if (a.trim().toLowerCase() === e.name.trim().toLowerCase() || a === e.alt) fail(`${L}: alt for ${g.file} repeats the title or the lead alt`);
+      if (/\blocal\b|made by shorelist/i.test(a)) fail(`${L}: alt for ${g.file} says local or made by ShoreList`);
+      rest.push({ m, alt: a });
+    }
     const it = { id: e.handle, room: e.room, name: e.name, vendor: p.vendor, url: `${STORE}/products/${e.handle}`, img: sized(lead.file, 1000), alt: e.alt, meta: e.meta, price: lo };
     if (hi !== lo) it.from = true;
-    if (rest.length) it.gallery = rest.map((m) => ({ src: raw(m.file), alt: e.name, styled: false }));
+    it.variantCount = p.variants.length;
+    if (rest.length) it.gallery = rest.map(({ m, alt }) => ({ src: raw(m.file), alt, styled: false }));
     if (Array.isArray(e.facts) && e.facts.length) it.facts = e.facts;
     it.store = 'shopify';
     it.added = (houseBook.items || []).find((x) => x.id === e.handle)?.added || new Date().toISOString().slice(0, 10);
@@ -199,7 +224,8 @@ if (bh) {
       options: opts.length ? opts : [{ name: 'Title', values: ['Default Title'] }],
       variants: p.variants.map((v) => ({ id: v.id, title: v.title, options: v.options, price: v.price, available: v.available, image: v.image ? raw(v.image) : raw(lead.file) })),
     };
-    console.log(`+ beach house ${e.handle} -> ${e.room}  $${lo}${it.from ? ' (from)' : ''}  ${p.variants.length} variants  ${p.images.length} photos  ${p.vendor}`);
+    const skipped = p.images.length - 1 - rest.length;
+    console.log(`+ beach house ${e.handle} -> ${e.room}  $${lo}${it.from ? ' (from)' : ''}  ${p.variants.length} variants  ${1 + rest.length} of ${p.images.length} photos${skipped ? ` (${skipped} left out)` : ''}  ${p.vendor}`);
   }
 }
 
@@ -234,11 +260,14 @@ if (WRITE) {
     for (const it of house) merged.set(it.id, it);
     const out = {
       note: plan.beachHouse_note || houseBook.note,
-      rooms: (bh.rooms || []).map((r) => ({ id: r.id, name: r.name, blurb: r.blurb })),
+      groups: (bh.groups || []).map((g) => ({ id: g.id, name: g.name, blurb: g.blurb })),
+      rooms: (bh.rooms || []).map((r) => ({ id: r.id, group: r.group, name: r.name, blurb: r.blurb })),
       items: [...merged.values()].filter((x) => order.has(x.id)).sort((a, b) => order.get(a.id) - order.get(b.id)),
     };
     fs.writeFileSync(HOUSE_FILE, JSON.stringify(out, null, 1) + '\n');
     const book = JSON.parse(fs.readFileSync(VAR_FILE, 'utf8'));
+    // a piece dropped from the plan takes its variant book with it
+    for (const x of houseBook.items || []) if (!order.has(x.id) && book[x.id]) { delete book[x.id]; console.log(`- beach house ${x.id} (no longer in the plan)`); }
     Object.assign(book, houseVariants);
     fs.writeFileSync(VAR_FILE, JSON.stringify(book));
   }

@@ -36,31 +36,24 @@
    ]
   }
  ],
- "beachHouse_note": "Beach House: coastal home decor from independent makers and suppliers (Shopify Collective, shipped by the supplier). Written to shop-catalog.json beachHouse[], not items[], so it never lands on a town shelf or in the made-to-order copy. Prices, variants and images are refreshed from products.json on every run; the plan supplies room, display name, alt, meta and facts taken from the product listing only.",
+ "beachHouse_note": "Gear and Home: non-branded pieces from independent makers and suppliers (Shopify Collective, shipped by the supplier), picked by ShoreList. Written to shop-beach-house.json, not shop-catalog.json items[], so they never land on a town shelf, in the made-to-order copy or in the merch design gate. Groups are the store's sections (The Beach House now, Beach and Adventure for future gear); a group or room renders only when it has products. Prices and variants are refreshed from products.json on every run. The plan names each piece's lead photo and its exact gallery, each with its own alt text, so no unreviewed photo (another colorway, a duplicate, a generated room scene) can slip in when the listing changes. Room, name, alt, meta and facts come from the product listing only.",
  "beachHouse": {
   "rooms": [
    {
     "id": "throws-pillows",
+    "group": "beach-house",
     "name": "Throws and Pillows",
-    "blurb": "Alpaca and cotton throws for a cool night on the porch, and pillow covers in sea blues, ivory and sage."
+    "blurb": "Alpaca and cotton throws for a cool night on the porch, and pillows in sea blues, ivory and sage."
    },
    {
-    "id": "table-linens",
-    "name": "Table and Linens",
-    "blurb": "Linen table runners and oyster shell dishes for a long dinner with the doors open."
-   },
-   {
-    "id": "lanterns-candles",
-    "name": "Lanterns and Candles",
-    "blurb": "Hurricane lanterns, a rattan lamp and shell candles for the hour after sunset."
-   },
-   {
-    "id": "shells-coral",
-    "name": "Shells and Coral",
-    "blurb": "Shells, white coral sculpture and sailboat bookends for the shelf and the mantel."
+    "id": "lighting",
+    "group": "beach-house",
+    "name": "Lighting",
+    "blurb": "A woven rattan table lamp with a linen shade, for the hour after sunset."
    },
    {
     "id": "baskets-storage",
+    "group": "beach-house",
     "name": "Baskets and Storage",
     "blurb": "Rope and seagrass baskets for towels, blankets and everything that comes in from the beach."
    }
@@ -70,110 +63,125 @@
     "handle": "handwoven-alpaca-throw-blanket-lustrous-blue-nawi-collection",
     "room": "throws-pillows",
     "name": "Handwoven Alpaca Throw, Lustrous Blue",
-    "alt": "Handwoven alpaca throw blanket in lustrous blue",
-    "meta": "A handwoven alpaca throw in lustrous blue, woven by a family of artisans in Otavalo, Ecuador.",
+    "alt": "Turquoise and marine blue striped alpaca throw draped over a black metal patio table",
+    "meta": "A handwoven alpaca blend throw in turquoise and marine blue stripes, woven by one family of weavers in Otavalo, Ecuador.",
     "facts": [
      [
-      "Material",
-      "Alpaca yarn, handwoven"
+      "Fiber",
+      "60% alpaca, 40% acrylic"
      ],
      [
-      "Made in",
+      "Size",
+      "92 x 65 inches"
+     ],
+     [
+      "Woven in",
       "Otavalo, Ecuador"
      ]
+    ],
+    "lead": "PurpleNest-2025-09-10T143338.497.jpg",
+    "gallery": [
+     {
+      "file": "vibrant-blue-nawi-image-1.jpg",
+      "alt": "The whole throw hung from a line, in wide stripes of turquoise and deep marine blue"
+     },
+     {
+      "file": "vibrant-blue-nawi-image-2.jpg",
+      "alt": "The throw laid flat and folded in half on white, showing its vertical blue stripes"
+     },
+     {
+      "file": "5R5A8899-Edit.jpg",
+      "alt": "The throw folded into a square on white, with the soft sheen of the brushed turquoise yarn"
+     },
+     {
+      "file": "5R5A8903-Edit.jpg",
+      "alt": "The throw folded lengthwise on white, its finished edge and narrow stripes in view"
+     },
+     {
+      "file": "vibrant-blue-nawi-image-3.jpg",
+      "alt": "Close view of the weave where the turquoise and marine blue stripes meet"
+     }
     ]
    },
    {
     "handle": "handwoven-alpaca-throw-blanket-copper-navy-camilo-kallpa-collection",
     "room": "throws-pillows",
     "name": "Handwoven Alpaca Throw, Copper and Navy",
-    "alt": "Handwoven alpaca throw blanket in copper and navy",
-    "meta": "A handwoven alpaca throw in copper and navy, woven by a family of artisans in Otavalo, Ecuador.",
+    "alt": "Navy, copper and white striped alpaca throw with a white fringe over a wood armchair",
+    "meta": "A handwoven alpaca blend throw in navy, copper and white with a hand knotted white fringe, woven in Otavalo, Ecuador.",
     "facts": [
      [
-      "Material",
-      "Alpaca yarn, handwoven"
+      "Fiber",
+      "70% alpaca, 30% acrylic"
      ],
      [
-      "Made in",
+      "Size",
+      "90 x 45 inches"
+     ],
+     [
+      "Woven in",
       "Otavalo, Ecuador"
      ]
-    ]
-   },
-   {
-    "handle": "handwoven-alpaca-throw-blanket-copper-coral-kallpa-collection",
-    "room": "throws-pillows",
-    "name": "Handwoven Alpaca Throw, Copper and Coral",
-    "alt": "Handwoven alpaca throw blanket in copper and coral",
-    "meta": "A handwoven alpaca throw in warm copper and coral, woven by a family of artisans in Otavalo, Ecuador.",
-    "facts": [
-     [
-      "Material",
-      "Alpaca yarn, handwoven"
-     ],
-     [
-      "Made in",
-      "Otavalo, Ecuador"
-     ]
-    ]
-   },
-   {
-    "handle": "blue-floral-jacquard-woven-throw-blanket-reversible-cotton-throw-made-in-usa-addy-delft",
-    "room": "throws-pillows",
-    "name": "Addy Delft Floral Cotton Throw",
-    "alt": "Reversible woven cotton throw with a blue and white floral pattern",
-    "meta": "A reversible jacquard cotton throw with a painterly floral in layered Delft blues. Machine washable.",
-    "facts": [
-     [
-      "Material",
-      "100% cotton, reversible jacquard weave"
-     ],
-     [
-      "Care",
-      "Machine washable"
-     ]
-    ]
-   },
-   {
-    "handle": "neutral-herringbone-jacquard-woven-throw-blanket-reversible-cotton-throw-made-in-usa-henry-stone",
-    "room": "throws-pillows",
-    "name": "Henry Stone Herringbone Cotton Throw",
-    "alt": "Reversible woven cotton throw with a cream and charcoal herringbone pattern",
-    "meta": "A reversible jacquard cotton throw with a loose herringbone in cream and charcoal. Machine washable.",
-    "facts": [
-     [
-      "Material",
-      "100% cotton, reversible jacquard weave"
-     ],
-     [
-      "Care",
-      "Machine washable"
-     ]
+    ],
+    "lead": "PurpleNest_98.jpg",
+    "gallery": [
+     {
+      "file": "PurpleNest_1.jpg",
+      "alt": "The throw over the arm of a wood chair, its navy end and white fringe resting on the seat"
+     },
+     {
+      "file": "square-kallpa-camilo-hanging-throw.jpg",
+      "alt": "The whole throw hung from a line: navy body, copper bands, one white stripe and a white fringe"
+     },
+     {
+      "file": "PurpleNest_2.jpg",
+      "alt": "Close view of the hand knotted white fringe falling over a cream chair seat"
+     },
+     {
+      "file": "square-kallpa-camilo-textile-detail.jpg",
+      "alt": "Detail of the brushed weave across the navy, copper and white stripes"
+     },
+     {
+      "file": "square-kallpa-camilo-folded-throw.jpg",
+      "alt": "The throw folded on white, copper and white bands above the navy and the fringed end"
+     }
     ]
    },
    {
     "handle": "coastal-blue-silk-velvet-ikat-throw-pillow-cover-16-x-24",
     "room": "throws-pillows",
     "name": "Coastal Blue Silk Velvet Ikat Pillow Cover, 16 x 24",
-    "alt": "Lumbar pillow cover in blue and ivory silk velvet ikat",
-    "meta": "A lumbar pillow cover in handwoven silk velvet ikat, in calm blues and ivory.",
+    "alt": "Lumbar pillow cover in teal blue and ivory silk velvet ikat with a chevron pattern",
+    "meta": "A lumbar pillow cover with a handwoven silk velvet ikat front in teal blue and ivory. Cover only, insert not included.",
     "facts": [
      [
       "Size",
       "16 x 24 inches"
      ],
      [
-      "Weave",
+      "Front",
       "Handwoven silk velvet ikat"
+     ],
+     [
+      "Insert",
+      "Not included"
      ]
-    ]
+    ],
+    "lead": "Coastal-Blue-Silk-Velvet-Ikat-Throw-Pillow-Cover-16-X-24.jpg",
+    "gallery": [
+     {
+      "file": "coastal-Blue-Silk-Velvet-Ikat-Throw-Pillow-Cover-16-X-24-6.jpg",
+      "alt": "Side view of the cover: teal and ivory velvet front over a plain linen colored back"
+     }
+    ],
+    "reason": "Room scenes 1 and 5 left out as likely generated images; back view 3 left out because another colorway shows at its corners."
    },
    {
     "handle": "chios-throw-pillow-cover-16-x-24",
     "room": "throws-pillows",
     "name": "Chios Blue Pillow Cover, 16 x 24",
-    "alt": "Blue cotton lumbar pillow cover with white geometric lines",
-    "meta": "A blue cotton lumbar pillow cover with clean white geometric lines, inspired by the Greek islands.",
+    "alt": "Navy blue textured lumbar pillow cover with two offset ivory bands",
+    "meta": "A navy cotton lumbar pillow cover with two offset ivory bands, inspired by the Greek islands. Cover only, insert not included.",
     "facts": [
      [
       "Size",
@@ -182,27 +190,34 @@
      [
       "Fabric",
       "Cotton"
-     ]
-    ]
-   },
-   {
-    "handle": "santorini-throw-pillow-cover-22-x-22",
-    "room": "throws-pillows",
-    "name": "Santorini Pillow Cover, 22 x 22",
-    "alt": "Square pillow cover with a black and ivory geometric patchwork",
-    "meta": "A square pillow cover in a bold black and ivory geometric patchwork.",
-    "facts": [
+     ],
      [
-      "Size",
-      "22 x 22 inches"
+      "Insert",
+      "Not included"
      ]
-    ]
+    ],
+    "lead": "Duz_1-3187_3f94968e-4479-4fa5-a24c-006790e108e9.jpg",
+    "gallery": [
+     {
+      "file": "chios-throw-pillow-16-x-24_2.jpg",
+      "alt": "The Chios cover seen at an angle, two ivory bands across its textured navy face"
+     },
+     {
+      "file": "chios-throw-pillow-16-x-24_3.jpg",
+      "alt": "Closer view of the two ivory bands stitched onto the textured blue cotton"
+     },
+     {
+      "file": "chios-throw-pillow-16-x-24_4.jpg",
+      "alt": "Corner detail of the woven navy cotton and the stitched edges of the bands"
+     }
+    ],
+    "reason": "Image _1 left out: a near copy of the lead photo."
    },
    {
     "handle": "urchin-sage-tufted-pillow",
     "room": "throws-pillows",
     "name": "Urchin Sage Tufted Wool Pillow",
-    "alt": "Sage tufted wool pillow with a sea urchin motif",
+    "alt": "Square tufted wool pillow with a deep sage sea urchin on a light sage field",
     "meta": "A tufted pillow with a sea urchin motif in dense New Zealand wool pile. Square or round.",
     "facts": [
      [
@@ -212,129 +227,111 @@
      [
       "Sizes",
       "18 inch round or 20 x 20 inch square"
-     ]
-    ]
-   },
-   {
-    "handle": "porto-print-indigo-linen-table-runner-16x90-goldie-home",
-    "room": "table-linens",
-    "name": "Porto Indigo Linen Table Runner, 16 x 90",
-    "alt": "Linen table runner printed with cascading indigo florals",
-    "meta": "A linen table runner with hand-painted cascading florals in deep indigo blue.",
-    "facts": [
-     [
-      "Size",
-      "16 x 90 inches"
      ],
      [
-      "Fabric",
-      "Linen"
+      "Insert",
+      "Cotton insert included"
      ]
+    ],
+    "lead": "UrchinSagePillowHero.png",
+    "gallery": [
+     {
+      "file": "UrchinSageBack.png",
+      "alt": "Back of the square pillow: natural cotton canvas with a zip and a small suede label"
+     },
+     {
+      "file": "ANGELA_ADAMS-07.24.26-2533-4x5.jpg",
+      "alt": "Corner close up of the dense sage wool pile beside the cotton canvas back"
+     },
+     {
+      "file": "UrchinSageRound.png",
+      "alt": "The 18 inch round size, with the same sage urchin tufted in wool"
+     },
+     {
+      "file": "ANGELA_ADAMS-07.24.26-2535-4x5.jpg",
+      "alt": "The metal zip on the canvas back, open to show the white cotton insert"
+     },
+     {
+      "file": "ANGELA_ADAMS-07.24.26-2519-4x5.jpg",
+      "alt": "The maker's suede label, stitched in orange thread on the canvas back"
+     }
     ]
    },
    {
-    "handle": "blue-cross-hatch-linen-table-runner-16x90-goldie-home",
-    "room": "table-linens",
-    "name": "Blue Cross-Hatch Linen Table Runner, 16 x 90",
-    "alt": "Linen table runner with a painterly blue grey cross-hatch pattern",
-    "meta": "A linen table runner with a brushstroke cross-hatch in shifting blue grey. Choose the trim color.",
-    "facts": [
-     [
-      "Size",
-      "16 x 90 inches"
-     ],
-     [
-      "Fabric",
-      "Linen"
-     ]
-    ]
-   },
-   {
-    "handle": "lisbon-stripe-linen-table-runner-hand-painted-goldie-home",
-    "room": "table-linens",
-    "name": "Lisbon Stripe Linen Table Runner",
-    "alt": "Linen table runner with hand-painted stripes in pink, plum and rust",
-    "meta": "A linen table runner with hand-painted stripes in pink, plum, maroon, brown and rust.",
-    "facts": [
-     [
-      "Fabric",
-      "Linen"
-     ]
-    ]
-   },
-   {
-    "handle": "oyster-shell-salt-pepper-caviar-dish-with-mother-of-pearl-mini-spoon",
-    "room": "table-linens",
-    "name": "Oyster Shell Salt Dish with Mother of Pearl Spoon",
-    "alt": "Oyster shell dish with a gold leaf edge and a small mother of pearl spoon",
-    "meta": "A real oyster shell with an 18k gold leaf edge and a mother of pearl spoon, for salt, pepper or caviar.",
-    "facts": [
-     [
-      "Size",
-      "About 4 to 5 inches long"
-     ],
-     [
-      "Note",
-      "Each shell is unique and may vary from the photo"
-     ]
-    ]
-   },
-   {
-    "handle": "oyster-shell-trinket-dish",
-    "room": "table-linens",
-    "name": "Oyster Shell Trinket Dish",
-    "alt": "Large oyster shell trinket dish with a gold leaf edge",
-    "meta": "A large oyster shell edged in 18k gold leaf, for rings, earrings or a pinch of spice.",
-    "facts": [
-     [
-      "Size",
-      "About 4 to 5 inches long"
-     ],
-     [
-      "Note",
-      "Each shell is unique and may vary from the photo"
-     ]
-    ]
-   },
-   {
-    "handle": "open-wood-lantern-with-glass-hurricane-set-of-2",
-    "room": "lanterns-candles",
-    "name": "Open Wood Lanterns with Glass Hurricanes, Set of 2",
-    "alt": "Two open wood lanterns holding glass hurricane candle holders",
-    "meta": "Two open wood lanterns with glass hurricanes, for indoors or a covered porch, with wax or LED candles.",
+    "handle": "blue-floral-jacquard-woven-throw-blanket-reversible-cotton-throw-made-in-usa-addy-delft",
+    "room": "throws-pillows",
+    "name": "Addy Delft Floral Cotton Throw",
+    "alt": "Close view of the reversible cotton throw: ivory flowers on Delft blue with a blue fringe",
+    "meta": "A reversible jacquard cotton throw with a painterly floral in layered Delft blues, from an artist designed series. Machine washable.",
     "facts": [
      [
       "Material",
-      "Wood with metal accents and glass"
+      "100% cotton, reversible jacquard weave"
      ],
-     [
-      "Use",
-      "Indoors or covered outdoor areas"
-     ]
-    ]
-   },
-   {
-    "handle": "bronze-metal-candle-holder-with-glass-hurricane-stand",
-    "room": "lanterns-candles",
-    "name": "Bronze Candle Lantern with Glass Hurricane",
-    "alt": "Bronze finish metal candle lantern with a glass hurricane",
-    "meta": "A bronze finish candle lantern with a glass hurricane insert, 17.25 inches tall.",
-    "facts": [
      [
       "Size",
-      "9 x 9 x 17.25 inches"
+      "50 x 70 inches"
      ],
      [
-      "Material",
-      "Wood and iron with glass"
+      "Care",
+      "Machine washable"
      ]
-    ]
+    ],
+    "lead": "Addy_Delft_Closeup.jpg",
+    "gallery": [
+     {
+      "file": "Addy_Delft_Sideways.jpg",
+      "alt": "The Delft throw folded on a white table, ivory flowers on blue and a fringed edge"
+     },
+     {
+      "file": "Addy_Delft_Front.jpg",
+      "alt": "Side view of the folded throw, showing the woven floral pattern and the fringed end"
+     }
+    ],
+    "reason": "Addy_All_Colors left out (other colorways). Addy_folded_over_arm_of_chair left out (shows the charcoal colorway, not Delft). The dog room scene left out as a likely generated image."
+   },
+   {
+    "handle": "neutral-herringbone-jacquard-woven-throw-blanket-reversible-cotton-throw-made-in-usa-henry-stone",
+    "room": "throws-pillows",
+    "name": "Henry Stone Herringbone Cotton Throw",
+    "alt": "Close view of the cream and charcoal herringbone weave and its two tone fringe",
+    "meta": "A reversible jacquard cotton throw with a loose herringbone in cream and charcoal. Machine washable.",
+    "facts": [
+     [
+      "Material",
+      "100% cotton, reversible jacquard weave"
+     ],
+     [
+      "Size",
+      "50 x 70 inches"
+     ],
+     [
+      "Care",
+      "Machine washable"
+     ]
+    ],
+    "lead": "Henry_Stone_Closeup_1.jpg",
+    "gallery": [
+     {
+      "file": "Henry_Stone_Side.jpg",
+      "alt": "The Henry Stone throw folded on white, seen from the corner with its charcoal fringe"
+     },
+     {
+      "file": "Henry_Stone_Front.jpg",
+      "alt": "Front view of the folded throw and its irregular herringbone in cream and charcoal"
+     },
+     {
+      "file": "Henry_Stone_Reversible.jpg",
+      "alt": "The throw folded open to show both faces of the reversible herringbone"
+     }
+    ],
+    "reason": "Henry_All_Colors_Square left out (other colorways). The guest room scene left out as a likely generated image."
    },
    {
     "handle": "contemporary-rattan-table-lamp-with-linen-shade-natural-matte-black-white",
-    "room": "lanterns-candles",
+    "room": "lighting",
     "name": "Rattan Table Lamp with Linen Shade",
-    "alt": "Natural rattan table lamp with a white linen shade and black metal details",
+    "alt": "Table lamp with a woven natural rattan body, a black metal neck and a white drum shade",
     "meta": "A natural rattan table lamp with matte black metal details and a crisp white linen shade.",
     "facts": [
      [
@@ -342,221 +339,69 @@
       "Rattan body, metal details, linen shade"
      ],
      [
-      "Use",
-      "Indoors"
-     ]
-    ]
-   },
-   {
-    "handle": "oceans-whisper-sea-shell-candle-jesmonite-vessel",
-    "room": "lanterns-candles",
-    "name": "Ocean's Whisper Shell Candle",
-    "alt": "Blue wax candle poured in a white shell shaped vessel",
-    "meta": "Blue wax in a white Jesmonite shell vessel. Choose the shell style and a scent, or unscented.",
-    "facts": [
-     [
-      "Vessel",
-      "Jesmonite shell"
-     ],
-     [
-      "Scents",
-      "Unscented, Sea Salt and Orchid, Ocean Breeze or High Tide"
-     ]
-    ]
-   },
-   {
-    "handle": "jesmonite-seashell-candle",
-    "room": "lanterns-candles",
-    "name": "Jesmonite Seashell Candle",
-    "alt": "Soy wax candle in a sculptural white seashell vessel",
-    "meta": "Soy wax hand-poured into a sculptural seashell vessel you can keep after the candle is gone.",
-    "facts": [
-     [
-      "Wax",
-      "Soy"
-     ],
-     [
-      "Vessel",
-      "Reusable Jesmonite shell"
-     ]
-    ]
-   },
-   {
-    "handle": "architectural-seashell-design-beeswax-candle",
-    "room": "lanterns-candles",
-    "name": "Architectural Seashell Beeswax Candle",
-    "alt": "Golden beeswax candle shaped like a folded seashell",
-    "meta": "A folded seashell candle in pure beeswax with a cotton wick, hand-poured in small batches in Pennsylvania.",
-    "facts": [
-     [
-      "Wax",
-      "100% beeswax, cotton wick"
-     ],
-     [
-      "Made in",
-      "Pennsylvania"
-     ]
-    ]
-   },
-   {
-    "handle": "handcrafted-seashell-starfish-soy-wax-candle-farmhouse-summer-decor-triple-wooden-wicks",
-    "room": "lanterns-candles",
-    "name": "Seashell and Starfish Dough Bowl Candle",
-    "alt": "Dough bowl candle with three wooden wicks, topped with seashells and starfish",
-    "meta": "A soy wax dough bowl candle with three wooden wicks, set with seashells and starfish.",
-    "facts": [
-     [
-      "Wax",
-      "Soy, three wooden wicks"
-     ]
-    ]
-   },
-   {
-    "handle": "conch-republic-escape-travel-tin",
-    "room": "lanterns-candles",
-    "name": "Conch Republic Escape Candle Tin",
-    "alt": "Travel tin candle labeled Conch Republic Escape",
-    "meta": "A travel tin candle of sea salt, sage and musk, hand-poured in Key West with soy wax and a cotton wick.",
-    "facts": [
-     [
-      "Scent",
-      "Sea salt, sage and musk"
-     ],
-     [
-      "Wax",
-      "Soy, cotton wick"
-     ]
-    ]
-   },
-   {
-    "handle": "white-resin-coral-tree",
-    "room": "shells-coral",
-    "name": "White Coral Tree Sculpture",
-    "alt": "White resin coral tree sculpture",
-    "meta": "A white resin sculpture of a branching coral tree, in four styles.",
-    "facts": [
-     [
-      "Material",
-      "Resin, white finish"
-     ],
-     [
-      "Styles",
-      "A, B, C or D"
-     ]
-    ]
-   },
-   {
-    "handle": "white-coral-resin-sculpture",
-    "room": "shells-coral",
-    "name": "White Coral Sculpture",
-    "alt": "White resin coral sculpture",
-    "meta": "A white resin coral sculpture for a shelf or console, in small or large.",
-    "facts": [
-     [
-      "Material",
-      "Resin"
-     ],
-     [
-      "Sizes",
-      "Small or large"
-     ]
-    ]
-   },
-   {
-    "handle": "spiked-spondylus-shell-with-barnacles-coastal-decor-display-shell-5-4",
-    "room": "shells-coral",
-    "name": "Spiked Spondylus Shell with Barnacles",
-    "alt": "Spiked spondylus shell in coral pink and cream with barnacles",
-    "meta": "A natural spiked spondylus shell in coral pink and cream, with barnacle clusters. 5.4 inches wide.",
-    "facts": [
-     [
       "Size",
-      "5.4 x 5.2 x 3 inches"
+      "20 x 20 x 28.75 inches high"
      ],
      [
-      "Species",
-      "Spondylus varius"
+      "Includes",
+      "LED bulb, 3 way rotary switch, indoor use"
      ]
-    ]
-   },
-   {
-    "handle": "hand-painted-oyster-shells-with-wooden-stands-unique-coastal-art-by-local-artist",
-    "room": "shells-coral",
-    "name": "Hand-Painted Oyster Shell on a Wood Stand",
-    "alt": "Hand-painted oyster shell resting on a small wooden stand",
-    "meta": "A one of a kind oyster shell painted by artist Charles Branch, on a natural wood stand. Three styles.",
-    "facts": [
-     [
-      "Sizes",
-      "Style 1: 7 x 4 in, Style 2: 6 x 5.5 in, Style 3: 6 x 3.5 in"
-     ],
-     [
-      "Note",
-      "Each shell is one of a kind"
-     ]
-    ]
-   },
-   {
-    "handle": "white-wood-sail-boat-decorative-bookends",
-    "room": "shells-coral",
-    "name": "White Wood Sailboat Bookends",
-    "alt": "Pair of distressed white wooden sailboat bookends",
-    "meta": "A pair of sailboat bookends in distressed white pine and canvas, with red, blue and green details.",
-    "facts": [
-     [
-      "Material",
-      "Pine wood and canvas"
-     ],
-     [
-      "Set",
-      "Two bookends"
-     ]
-    ]
-   },
-   {
-    "handle": "tan-navy-blue-rope-basket",
-    "room": "baskets-storage",
-    "name": "Tan and Navy Rope Basket",
-    "alt": "Tan rope basket with navy blue stripes",
-    "meta": "A tan rope basket striped in navy, for throws, towels or a plant. Three sizes or a set of all three.",
-    "facts": [
-     [
-      "Sizes",
-      "9 x 9, 16 x 12 or 16 x 18 inches, or one of each"
-     ]
-    ]
-   },
-   {
-    "handle": "navy-blue-blue-light-blue-five-stripe-rope-basket",
-    "room": "baskets-storage",
-    "name": "Five Stripe Rope Basket, Navy and Light Blue",
-    "alt": "Rope basket with five stripes in navy, blue and light blue",
-    "meta": "A rope basket with five stripes in navy, blue and light blue. Three sizes or a set of all three.",
-    "facts": [
-     [
-      "Sizes",
-      "9 x 9, 16 x 12 or 16 x 18 inches, or one of each"
-     ]
-    ]
+    ],
+    "lead": "26a8dcf9-d957-45fb-b5fc-951d2691675e_7d116ca3-0b70-4b60-883e-478051fb7624.jpg",
+    "gallery": [
+     {
+      "file": "5d58d751-c264-405a-bb2d-1f8e45188a7b_f78c3469-ead6-4cb8-9863-b8ab21e4a736.jpg",
+      "alt": "Close view of the open woven rattan base below the black metal neck"
+     },
+     {
+      "file": "d8d4e4f8-5a64-4044-af82-c162cf685a55_2ae7fc9d-fadb-4b63-b7e4-40a28ba3d4a2.jpg",
+      "alt": "Detail of the twisted rattan weave beside the white linen shade"
+     },
+     {
+      "file": "f657d4ab-c653-4050-8fb3-b9259799406d.jpg",
+      "alt": "The lamp on a light wood sideboard beside stacked books, a plant and a round mirror"
+     }
+    ],
+    "reason": "Image 2c2a8c15 left out: a copy of the lead photo."
    },
    {
     "handle": "navy-blue-gray-seafoam-five-stripe-rope-basket",
     "room": "baskets-storage",
     "name": "Five Stripe Rope Basket, Navy and Seafoam",
-    "alt": "Rope basket with five stripes in navy, soft gray and seafoam",
-    "meta": "A rope basket with five stripes in navy, soft gray and seafoam. Three sizes or a set of all three.",
+    "alt": "Rope basket with rope handles: navy top and base around bands of gray and seafoam, on white",
+    "meta": "A rope basket woven by hand in Maine from marine grade rope, in navy, soft gray and seafoam. Three sizes or a set of all three.",
     "facts": [
      [
       "Sizes",
       "9 x 9, 16 x 12 or 16 x 18 inches, or one of each"
+     ],
+     [
+      "Rope",
+      "Marine grade polypropylene, rinses clean"
      ]
-    ]
+    ],
+    "lead": "Navygrayseafoam5stripebasketregular.jpg",
+    "gallery": [
+     {
+      "file": "NavyGraySeafoam5Stripebasketset.jpg",
+      "alt": "All three sizes together: the tall, medium and small baskets in navy, gray and seafoam"
+     },
+     {
+      "file": "5StripeBasket_NavyGrayandSeafoamTall.jpg",
+      "alt": "The tall 16 x 18 inch basket with long navy rope handles, on white"
+     },
+     {
+      "file": "navygrayseafoam5stripebasketsmall.jpg",
+      "alt": "The small 9 x 9 inch basket with short navy rope handles, on white"
+     }
+    ],
+    "reason": "Kept only with the real studio photo as its lead (brand review). The porch scene left out as a likely generated image."
    },
    {
     "handle": "handwoven-storage-basket-savar-basket-with-handle-l",
     "room": "baskets-storage",
     "name": "Savar Seagrass Basket with Handle, Large",
-    "alt": "Natural seagrass storage basket with a jute handle",
+    "alt": "Rectangular natural seagrass basket with a cream jute handle, on white",
     "meta": "A large seagrass basket with a jute handle, handmade by Fair Trade artisans in Bangladesh.",
     "facts": [
      [
@@ -567,7 +412,27 @@
       "Material",
       "Seagrass with a jute handle"
      ]
-    ]
+    ],
+    "lead": "f972f7400f9f1e546fb8aa24d6afd76f355ea42f0f9706c8f7bec304fa47db22.jpg",
+    "gallery": [
+     {
+      "file": "896049c83c2a140f8c2983fb37ae4598002d7972c80365f1d0bdbe4db920df88.jpg",
+      "alt": "The large Savar basket carried by its handle across a lawn, eucalyptus and a cloth inside"
+     }
+    ],
+    "reason": "Studio photo now leads. The picnic photo left out because it also shows a smaller size this shop does not sell."
+   }
+  ],
+  "groups": [
+   {
+    "id": "beach-house",
+    "name": "The Beach House",
+    "blurb": "Throws, pillows, a lamp and baskets for a house near the water."
+   },
+   {
+    "id": "beach-adventure",
+    "name": "Beach and Adventure",
+    "blurb": "Gear for the beach, the boat and the trail."
    }
   ]
  }

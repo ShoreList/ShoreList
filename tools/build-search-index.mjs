@@ -65,7 +65,7 @@ const pages = [
   ['Legal and policies', 'Terms, privacy and refund policy', '/legal', 'terms privacy refund cancellation policy legal'],
   ['Gift finder', 'Ask Wrighty for ShoreList gifts under $25, $35 or $50', '/gift-finder', 'gift finder wrighty presents under 25 35 50 for him for her for the home'],
   ['Holiday gift guide', 'Wrightsville Beach holiday gifts under $25, $35 and $50', '/holiday-gift-guide', 'holiday christmas gift guide ornament wrightsville'],
-  ['Beach house decor at the ShoreList Beach House', 'Coastal home decor from independent makers: throws, pillows, table linens, lanterns, candles, shells and baskets', '/shop/home-decor', 'beach house home decor coastal decor throw blanket pillow table runner lantern candle shell coral basket gift under 80'],
+  ['Gear and Home: beach house decor picked by ShoreList', 'The second ShoreList store: unbranded throws, pillows, a rattan lamp and baskets from independent makers', '/shop/home-decor', 'gear and home beach house home decor coastal decor alpaca throw blanket pillow lamp rope basket seagrass basket'],
 ];
 for (const [title, sub, url, kw] of pages) items.push({ t: 'page', title, sub, url, kw });
 
@@ -109,7 +109,7 @@ for (const p of catalog.items || []) {
   });
 }
 
-// Beach House supplier decor (shop-beach-house.json), on its own product pages
+// Gear and Home supplier pieces (shop-beach-house.json), on their own product pages
 for (const p of houseBook.items || []) {
   if (!p || !p.name || !p.url) continue;
   const handle = String(p.url).split('/products/')[1] || '';
@@ -117,11 +117,11 @@ for (const p of houseBook.items || []) {
   items.push({
     t: 'shop',
     title: strip(p.name),
-    sub: ['Beach House', p.price != null ? '$' + p.price : ''].filter(Boolean).join(' · '),
+    sub: ['Gear and Home', p.price != null ? '$' + p.price : ''].filter(Boolean).join(' · '),
     url: local && fs.existsSync(new URL('../' + local, import.meta.url)) ? local : p.url,
-    kw: ['beach house home decor', p.room ? p.room.replace(/-/g, ' ') : '', 'shop gift'].filter(Boolean).join(' ').toLowerCase(),
+    kw: ['gear and home beach house home decor', p.room ? p.room.replace(/-/g, ' ') : '', 'shop gift'].filter(Boolean).join(' ').toLowerCase(),
     price: p.price != null ? String(p.price) : '',
-    town: 'Beach House',
+    town: 'Gear and Home',
   });
 }
 

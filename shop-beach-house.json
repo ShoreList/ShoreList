@@ -1,28 +1,33 @@
 {
- "note": "Beach House: coastal home decor from independent makers and suppliers (Shopify Collective, shipped by the supplier). Written to shop-catalog.json beachHouse[], not items[], so it never lands on a town shelf or in the made-to-order copy. Prices, variants and images are refreshed from products.json on every run; the plan supplies room, display name, alt, meta and facts taken from the product listing only.",
+ "note": "Gear and Home: non-branded pieces from independent makers and suppliers (Shopify Collective, shipped by the supplier), picked by ShoreList. Written to shop-beach-house.json, not shop-catalog.json items[], so they never land on a town shelf, in the made-to-order copy or in the merch design gate. Groups are the store's sections (The Beach House now, Beach and Adventure for future gear); a group or room renders only when it has products. Prices and variants are refreshed from products.json on every run. The plan names each piece's lead photo and its exact gallery, each with its own alt text, so no unreviewed photo (another colorway, a duplicate, a generated room scene) can slip in when the listing changes. Room, name, alt, meta and facts come from the product listing only.",
+ "groups": [
+  {
+   "id": "beach-house",
+   "name": "The Beach House",
+   "blurb": "Throws, pillows, a lamp and baskets for a house near the water."
+  },
+  {
+   "id": "beach-adventure",
+   "name": "Beach and Adventure",
+   "blurb": "Gear for the beach, the boat and the trail."
+  }
+ ],
  "rooms": [
   {
    "id": "throws-pillows",
+   "group": "beach-house",
    "name": "Throws and Pillows",
-   "blurb": "Alpaca and cotton throws for a cool night on the porch, and pillow covers in sea blues, ivory and sage."
+   "blurb": "Alpaca and cotton throws for a cool night on the porch, and pillows in sea blues, ivory and sage."
   },
   {
-   "id": "table-linens",
-   "name": "Table and Linens",
-   "blurb": "Linen table runners and oyster shell dishes for a long dinner with the doors open."
-  },
-  {
-   "id": "lanterns-candles",
-   "name": "Lanterns and Candles",
-   "blurb": "Hurricane lanterns, a rattan lamp and shell candles for the hour after sunset."
-  },
-  {
-   "id": "shells-coral",
-   "name": "Shells and Coral",
-   "blurb": "Shells, white coral sculpture and sailboat bookends for the shelf and the mantel."
+   "id": "lighting",
+   "group": "beach-house",
+   "name": "Lighting",
+   "blurb": "A woven rattan table lamp with a linen shade, for the hour after sunset."
   },
   {
    "id": "baskets-storage",
+   "group": "beach-house",
    "name": "Baskets and Storage",
    "blurb": "Rope and seagrass baskets for towels, blankets and everything that comes in from the beach."
   }
@@ -35,43 +40,48 @@
    "vendor": "Purple Nest Design",
    "url": "https://shorelist.myshopify.com/products/handwoven-alpaca-throw-blanket-lustrous-blue-nawi-collection",
    "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/PurpleNest-2025-09-10T143338.497_1000x.jpg",
-   "alt": "Handwoven alpaca throw blanket in lustrous blue",
-   "meta": "A handwoven alpaca throw in lustrous blue, woven by a family of artisans in Otavalo, Ecuador.",
+   "alt": "Turquoise and marine blue striped alpaca throw draped over a black metal patio table",
+   "meta": "A handwoven alpaca blend throw in turquoise and marine blue stripes, woven by one family of weavers in Otavalo, Ecuador.",
    "price": 230,
+   "variantCount": 1,
    "gallery": [
     {
      "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/vibrant-blue-nawi-image-1.jpg",
-     "alt": "Handwoven Alpaca Throw, Lustrous Blue",
+     "alt": "The whole throw hung from a line, in wide stripes of turquoise and deep marine blue",
      "styled": false
     },
     {
      "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/vibrant-blue-nawi-image-2.jpg",
-     "alt": "Handwoven Alpaca Throw, Lustrous Blue",
+     "alt": "The throw laid flat and folded in half on white, showing its vertical blue stripes",
      "styled": false
     },
     {
      "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/5R5A8899-Edit.jpg",
-     "alt": "Handwoven Alpaca Throw, Lustrous Blue",
+     "alt": "The throw folded into a square on white, with the soft sheen of the brushed turquoise yarn",
      "styled": false
     },
     {
      "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/5R5A8903-Edit.jpg",
-     "alt": "Handwoven Alpaca Throw, Lustrous Blue",
+     "alt": "The throw folded lengthwise on white, its finished edge and narrow stripes in view",
      "styled": false
     },
     {
      "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/vibrant-blue-nawi-image-3.jpg",
-     "alt": "Handwoven Alpaca Throw, Lustrous Blue",
+     "alt": "Close view of the weave where the turquoise and marine blue stripes meet",
      "styled": false
     }
    ],
    "facts": [
     [
-     "Material",
-     "Alpaca yarn, handwoven"
+     "Fiber",
+     "60% alpaca, 40% acrylic"
     ],
     [
-     "Made in",
+     "Size",
+     "92 x 65 inches"
+    ],
+    [
+     "Woven in",
      "Otavalo, Ecuador"
     ]
    ],
@@ -85,43 +95,48 @@
    "vendor": "Purple Nest Design",
    "url": "https://shorelist.myshopify.com/products/handwoven-alpaca-throw-blanket-copper-navy-camilo-kallpa-collection",
    "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/PurpleNest_98_1000x.jpg",
-   "alt": "Handwoven alpaca throw blanket in copper and navy",
-   "meta": "A handwoven alpaca throw in copper and navy, woven by a family of artisans in Otavalo, Ecuador.",
+   "alt": "Navy, copper and white striped alpaca throw with a white fringe over a wood armchair",
+   "meta": "A handwoven alpaca blend throw in navy, copper and white with a hand knotted white fringe, woven in Otavalo, Ecuador.",
    "price": 280,
+   "variantCount": 1,
    "gallery": [
     {
      "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/PurpleNest_1.jpg",
-     "alt": "Handwoven Alpaca Throw, Copper and Navy",
+     "alt": "The throw over the arm of a wood chair, its navy end and white fringe resting on the seat",
      "styled": false
     },
     {
      "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/square-kallpa-camilo-hanging-throw.jpg",
-     "alt": "Handwoven Alpaca Throw, Copper and Navy",
+     "alt": "The whole throw hung from a line: navy body, copper bands, one white stripe and a white fringe",
      "styled": false
     },
     {
      "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/PurpleNest_2.jpg",
-     "alt": "Handwoven Alpaca Throw, Copper and Navy",
+     "alt": "Close view of the hand knotted white fringe falling over a cream chair seat",
      "styled": false
     },
     {
      "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/square-kallpa-camilo-textile-detail.jpg",
-     "alt": "Handwoven Alpaca Throw, Copper and Navy",
+     "alt": "Detail of the brushed weave across the navy, copper and white stripes",
      "styled": false
     },
     {
      "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/square-kallpa-camilo-folded-throw.jpg",
-     "alt": "Handwoven Alpaca Throw, Copper and Navy",
+     "alt": "The throw folded on white, copper and white bands above the navy and the fringed end",
      "styled": false
     }
    ],
    "facts": [
     [
-     "Material",
-     "Alpaca yarn, handwoven"
+     "Fiber",
+     "70% alpaca, 30% acrylic"
     ],
     [
-     "Made in",
+     "Size",
+     "90 x 45 inches"
+    ],
+    [
+     "Woven in",
      "Otavalo, Ecuador"
     ]
    ],
@@ -129,50 +144,136 @@
    "added": "2026-12-02"
   },
   {
-   "id": "handwoven-alpaca-throw-blanket-copper-coral-kallpa-collection",
+   "id": "coastal-blue-silk-velvet-ikat-throw-pillow-cover-16-x-24",
    "room": "throws-pillows",
-   "name": "Handwoven Alpaca Throw, Copper and Coral",
-   "vendor": "Purple Nest Design",
-   "url": "https://shorelist.myshopify.com/products/handwoven-alpaca-throw-blanket-copper-coral-kallpa-collection",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/PurpleNest_99_1000x.jpg",
-   "alt": "Handwoven alpaca throw blanket in copper and coral",
-   "meta": "A handwoven alpaca throw in warm copper and coral, woven by a family of artisans in Otavalo, Ecuador.",
-   "price": 280,
+   "name": "Coastal Blue Silk Velvet Ikat Pillow Cover, 16 x 24",
+   "vendor": "Chouchou Touch",
+   "url": "https://shorelist.myshopify.com/products/coastal-blue-silk-velvet-ikat-throw-pillow-cover-16-x-24",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/Coastal-Blue-Silk-Velvet-Ikat-Throw-Pillow-Cover-16-X-24_1000x.jpg",
+   "alt": "Lumbar pillow cover in teal blue and ivory silk velvet ikat with a chevron pattern",
+   "meta": "A lumbar pillow cover with a handwoven silk velvet ikat front in teal blue and ivory. Cover only, insert not included.",
+   "price": 85,
+   "variantCount": 1,
    "gallery": [
     {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/copper-brown-coral-alpaca-throw-blanket-ecuador-kallpa-image1-2.jpg",
-     "alt": "Handwoven Alpaca Throw, Copper and Coral",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/copper-brown-coral-alpaca-throw-blanket-ecuador-kallpa-image3-2.jpg",
-     "alt": "Handwoven Alpaca Throw, Copper and Coral",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/copper-brown-coral-alpaca-throw-blanket-ecuador-kallpa-image2-2.jpg",
-     "alt": "Handwoven Alpaca Throw, Copper and Coral",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/KallpaCollection-CopperandCoral-EAP_KAL31_CPCO_9045b.jpg",
-     "alt": "Handwoven Alpaca Throw, Copper and Coral",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/KallpaCollection-CopperandCoral-EAP_KAL31_CPCO_9045a.jpg",
-     "alt": "Handwoven Alpaca Throw, Copper and Coral",
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/coastal-Blue-Silk-Velvet-Ikat-Throw-Pillow-Cover-16-X-24-6.jpg",
+     "alt": "Side view of the cover: teal and ivory velvet front over a plain linen colored back",
      "styled": false
     }
    ],
    "facts": [
     [
-     "Material",
-     "Alpaca yarn, handwoven"
+     "Size",
+     "16 x 24 inches"
     ],
     [
-     "Made in",
-     "Otavalo, Ecuador"
+     "Front",
+     "Handwoven silk velvet ikat"
+    ],
+    [
+     "Insert",
+     "Not included"
+    ]
+   ],
+   "store": "shopify",
+   "added": "2026-12-02"
+  },
+  {
+   "id": "chios-throw-pillow-cover-16-x-24",
+   "room": "throws-pillows",
+   "name": "Chios Blue Pillow Cover, 16 x 24",
+   "vendor": "Chouchou Touch",
+   "url": "https://shorelist.myshopify.com/products/chios-throw-pillow-cover-16-x-24",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/Duz_1-3187_3f94968e-4479-4fa5-a24c-006790e108e9_1000x.jpg",
+   "alt": "Navy blue textured lumbar pillow cover with two offset ivory bands",
+   "meta": "A navy cotton lumbar pillow cover with two offset ivory bands, inspired by the Greek islands. Cover only, insert not included.",
+   "price": 120,
+   "variantCount": 1,
+   "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/chios-throw-pillow-16-x-24_2.jpg",
+     "alt": "The Chios cover seen at an angle, two ivory bands across its textured navy face",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/chios-throw-pillow-16-x-24_3.jpg",
+     "alt": "Closer view of the two ivory bands stitched onto the textured blue cotton",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/chios-throw-pillow-16-x-24_4.jpg",
+     "alt": "Corner detail of the woven navy cotton and the stitched edges of the bands",
+     "styled": false
+    }
+   ],
+   "facts": [
+    [
+     "Size",
+     "16 x 24 inches"
+    ],
+    [
+     "Fabric",
+     "Cotton"
+    ],
+    [
+     "Insert",
+     "Not included"
+    ]
+   ],
+   "store": "shopify",
+   "added": "2026-12-02"
+  },
+  {
+   "id": "urchin-sage-tufted-pillow",
+   "room": "throws-pillows",
+   "name": "Urchin Sage Tufted Wool Pillow",
+   "vendor": "angela adams",
+   "url": "https://shorelist.myshopify.com/products/urchin-sage-tufted-pillow",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/UrchinSagePillowHero_1000x.png",
+   "alt": "Square tufted wool pillow with a deep sage sea urchin on a light sage field",
+   "meta": "A tufted pillow with a sea urchin motif in dense New Zealand wool pile. Square or round.",
+   "price": 200,
+   "from": true,
+   "variantCount": 2,
+   "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/UrchinSageBack.png",
+     "alt": "Back of the square pillow: natural cotton canvas with a zip and a small suede label",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/ANGELA_ADAMS-07.24.26-2533-4x5.jpg",
+     "alt": "Corner close up of the dense sage wool pile beside the cotton canvas back",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/UrchinSageRound.png",
+     "alt": "The 18 inch round size, with the same sage urchin tufted in wool",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/ANGELA_ADAMS-07.24.26-2535-4x5.jpg",
+     "alt": "The metal zip on the canvas back, open to show the white cotton insert",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/ANGELA_ADAMS-07.24.26-2519-4x5.jpg",
+     "alt": "The maker's suede label, stitched in orange thread on the canvas back",
+     "styled": false
+    }
+   ],
+   "facts": [
+    [
+     "Front",
+     "100% New Zealand wool pile"
+    ],
+    [
+     "Sizes",
+     "18 inch round or 20 x 20 inch square"
+    ],
+    [
+     "Insert",
+     "Cotton insert included"
     ]
    ],
    "store": "shopify",
@@ -185,33 +286,19 @@
    "vendor": "Kindly Woven",
    "url": "https://shorelist.myshopify.com/products/blue-floral-jacquard-woven-throw-blanket-reversible-cotton-throw-made-in-usa-addy-delft",
    "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/Addy_Delft_Closeup_1000x.jpg",
-   "alt": "Reversible woven cotton throw with a blue and white floral pattern",
-   "meta": "A reversible jacquard cotton throw with a painterly floral in layered Delft blues. Machine washable.",
+   "alt": "Close view of the reversible cotton throw: ivory flowers on Delft blue with a blue fringe",
+   "meta": "A reversible jacquard cotton throw with a painterly floral in layered Delft blues, from an artist designed series. Machine washable.",
    "price": 148,
+   "variantCount": 1,
    "gallery": [
     {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/KindlyWoven_Addy_Delft_Dog.jpg",
-     "alt": "Addy Delft Floral Cotton Throw",
-     "styled": false
-    },
-    {
      "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/Addy_Delft_Sideways.jpg",
-     "alt": "Addy Delft Floral Cotton Throw",
+     "alt": "The Delft throw folded on a white table, ivory flowers on blue and a fringed edge",
      "styled": false
     },
     {
      "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/Addy_Delft_Front.jpg",
-     "alt": "Addy Delft Floral Cotton Throw",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/Addy_All_Colors.jpg",
-     "alt": "Addy Delft Floral Cotton Throw",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/Addy_folded_over_arm_of_chair.jpg",
-     "alt": "Addy Delft Floral Cotton Throw",
+     "alt": "Side view of the folded throw, showing the woven floral pattern and the fringed end",
      "styled": false
     }
    ],
@@ -219,6 +306,10 @@
     [
      "Material",
      "100% cotton, reversible jacquard weave"
+    ],
+    [
+     "Size",
+     "50 x 70 inches"
     ],
     [
      "Care",
@@ -235,33 +326,24 @@
    "vendor": "Kindly Woven",
    "url": "https://shorelist.myshopify.com/products/neutral-herringbone-jacquard-woven-throw-blanket-reversible-cotton-throw-made-in-usa-henry-stone",
    "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/Henry_Stone_Closeup_1_1000x.jpg",
-   "alt": "Reversible woven cotton throw with a cream and charcoal herringbone pattern",
+   "alt": "Close view of the cream and charcoal herringbone weave and its two tone fringe",
    "meta": "A reversible jacquard cotton throw with a loose herringbone in cream and charcoal. Machine washable.",
    "price": 148,
+   "variantCount": 1,
    "gallery": [
     {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/KindlyWoven_Henry_Stone_Guest_Room2.jpg",
-     "alt": "Henry Stone Herringbone Cotton Throw",
-     "styled": false
-    },
-    {
      "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/Henry_Stone_Side.jpg",
-     "alt": "Henry Stone Herringbone Cotton Throw",
+     "alt": "The Henry Stone throw folded on white, seen from the corner with its charcoal fringe",
      "styled": false
     },
     {
      "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/Henry_Stone_Front.jpg",
-     "alt": "Henry Stone Herringbone Cotton Throw",
+     "alt": "Front view of the folded throw and its irregular herringbone in cream and charcoal",
      "styled": false
     },
     {
      "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/Henry_Stone_Reversible.jpg",
-     "alt": "Henry Stone Herringbone Cotton Throw",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/Henry_All_Colors_Square.jpg",
-     "alt": "Henry Stone Herringbone Cotton Throw",
+     "alt": "The throw folded open to show both faces of the reversible herringbone",
      "styled": false
     }
    ],
@@ -269,6 +351,10 @@
     [
      "Material",
      "100% cotton, reversible jacquard weave"
+    ],
+    [
+     "Size",
+     "50 x 70 inches"
     ],
     [
      "Care",
@@ -279,438 +365,30 @@
    "added": "2026-12-02"
   },
   {
-   "id": "coastal-blue-silk-velvet-ikat-throw-pillow-cover-16-x-24",
-   "room": "throws-pillows",
-   "name": "Coastal Blue Silk Velvet Ikat Pillow Cover, 16 x 24",
-   "vendor": "Chouchou Touch",
-   "url": "https://shorelist.myshopify.com/products/coastal-blue-silk-velvet-ikat-throw-pillow-cover-16-x-24",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/Coastal-Blue-Silk-Velvet-Ikat-Throw-Pillow-Cover-16-X-24_1000x.jpg",
-   "alt": "Lumbar pillow cover in blue and ivory silk velvet ikat",
-   "meta": "A lumbar pillow cover in handwoven silk velvet ikat, in calm blues and ivory.",
-   "price": 85,
-   "gallery": [
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/coastal-Blue-Silk-Velvet-Ikat-Throw-Pillow-Cover-16-X-24-1.jpg",
-     "alt": "Coastal Blue Silk Velvet Ikat Pillow Cover, 16 x 24",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/coastal-Blue-Silk-Velvet-Ikat-Throw-Pillow-Cover-16-X-24-5.jpg",
-     "alt": "Coastal Blue Silk Velvet Ikat Pillow Cover, 16 x 24",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/coastal-Blue-Silk-Velvet-Ikat-Throw-Pillow-Cover-16-X-24-6.jpg",
-     "alt": "Coastal Blue Silk Velvet Ikat Pillow Cover, 16 x 24",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/coastal-Blue-Silk-Velvet-Ikat-Throw-Pillow-Cover-16-X-24-3.jpg",
-     "alt": "Coastal Blue Silk Velvet Ikat Pillow Cover, 16 x 24",
-     "styled": false
-    }
-   ],
-   "facts": [
-    [
-     "Size",
-     "16 x 24 inches"
-    ],
-    [
-     "Weave",
-     "Handwoven silk velvet ikat"
-    ]
-   ],
-   "store": "shopify",
-   "added": "2026-12-02"
-  },
-  {
-   "id": "chios-throw-pillow-cover-16-x-24",
-   "room": "throws-pillows",
-   "name": "Chios Blue Pillow Cover, 16 x 24",
-   "vendor": "Chouchou Touch",
-   "url": "https://shorelist.myshopify.com/products/chios-throw-pillow-cover-16-x-24",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/Duz_1-3187_3f94968e-4479-4fa5-a24c-006790e108e9_1000x.jpg",
-   "alt": "Blue cotton lumbar pillow cover with white geometric lines",
-   "meta": "A blue cotton lumbar pillow cover with clean white geometric lines, inspired by the Greek islands.",
-   "price": 120,
-   "gallery": [
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/chios-throw-pillow-16-x-24_2.jpg",
-     "alt": "Chios Blue Pillow Cover, 16 x 24",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/chios-throw-pillow-16-x-24_3.jpg",
-     "alt": "Chios Blue Pillow Cover, 16 x 24",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/chios-throw-pillow-16-x-24_4.jpg",
-     "alt": "Chios Blue Pillow Cover, 16 x 24",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/chios-throw-pillow-16-x-24_1.jpg",
-     "alt": "Chios Blue Pillow Cover, 16 x 24",
-     "styled": false
-    }
-   ],
-   "facts": [
-    [
-     "Size",
-     "16 x 24 inches"
-    ],
-    [
-     "Fabric",
-     "Cotton"
-    ]
-   ],
-   "store": "shopify",
-   "added": "2026-12-02"
-  },
-  {
-   "id": "santorini-throw-pillow-cover-22-x-22",
-   "room": "throws-pillows",
-   "name": "Santorini Pillow Cover, 22 x 22",
-   "vendor": "Chouchou Touch",
-   "url": "https://shorelist.myshopify.com/products/santorini-throw-pillow-cover-22-x-22",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/Santorini-throw-pillow-22-X-22_1_1000x.jpg",
-   "alt": "Square pillow cover with a black and ivory geometric patchwork",
-   "meta": "A square pillow cover in a bold black and ivory geometric patchwork.",
-   "price": 160,
-   "gallery": [
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/Santorini-throw-pillow-22-X-22_2.jpg",
-     "alt": "Santorini Pillow Cover, 22 x 22",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/Santorini-throw-pillow-22-X-22_3.jpg",
-     "alt": "Santorini Pillow Cover, 22 x 22",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/Santorini-throw-pillow-22-X-22_4.jpg",
-     "alt": "Santorini Pillow Cover, 22 x 22",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/Santorini-throw-pillow-22-X-22_5.jpg",
-     "alt": "Santorini Pillow Cover, 22 x 22",
-     "styled": false
-    }
-   ],
-   "facts": [
-    [
-     "Size",
-     "22 x 22 inches"
-    ]
-   ],
-   "store": "shopify",
-   "added": "2026-12-02"
-  },
-  {
-   "id": "urchin-sage-tufted-pillow",
-   "room": "throws-pillows",
-   "name": "Urchin Sage Tufted Wool Pillow",
-   "vendor": "angela adams",
-   "url": "https://shorelist.myshopify.com/products/urchin-sage-tufted-pillow",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/UrchinSagePillowHero_1000x.png",
-   "alt": "Sage tufted wool pillow with a sea urchin motif",
-   "meta": "A tufted pillow with a sea urchin motif in dense New Zealand wool pile. Square or round.",
-   "price": 200,
-   "from": true,
-   "gallery": [
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/UrchinSageBack.png",
-     "alt": "Urchin Sage Tufted Wool Pillow",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/ANGELA_ADAMS-07.24.26-2533-4x5.jpg",
-     "alt": "Urchin Sage Tufted Wool Pillow",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/UrchinSageRound.png",
-     "alt": "Urchin Sage Tufted Wool Pillow",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/ANGELA_ADAMS-07.24.26-2535-4x5.jpg",
-     "alt": "Urchin Sage Tufted Wool Pillow",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/ANGELA_ADAMS-07.24.26-2519-4x5.jpg",
-     "alt": "Urchin Sage Tufted Wool Pillow",
-     "styled": false
-    }
-   ],
-   "facts": [
-    [
-     "Front",
-     "100% New Zealand wool pile"
-    ],
-    [
-     "Sizes",
-     "18 inch round or 20 x 20 inch square"
-    ]
-   ],
-   "store": "shopify",
-   "added": "2026-12-02"
-  },
-  {
-   "id": "porto-print-indigo-linen-table-runner-16x90-goldie-home",
-   "room": "table-linens",
-   "name": "Porto Indigo Linen Table Runner, 16 x 90",
-   "vendor": "www.goldie-home.com",
-   "url": "https://shorelist.myshopify.com/products/porto-print-indigo-linen-table-runner-16x90-goldie-home",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/ScreenShot2025-03-07at4.29.20PM_1000x.png",
-   "alt": "Linen table runner printed with cascading indigo florals",
-   "meta": "A linen table runner with hand-painted cascading florals in deep indigo blue.",
-   "price": 120,
-   "gallery": [
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/ScreenShot2025-03-07at4.29.51PM.png",
-     "alt": "Porto Indigo Linen Table Runner, 16 x 90",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/ScreenShot2025-03-07at4.28.45PM.png",
-     "alt": "Porto Indigo Linen Table Runner, 16 x 90",
-     "styled": false
-    }
-   ],
-   "facts": [
-    [
-     "Size",
-     "16 x 90 inches"
-    ],
-    [
-     "Fabric",
-     "Linen"
-    ]
-   ],
-   "store": "shopify",
-   "added": "2026-12-02"
-  },
-  {
-   "id": "blue-cross-hatch-linen-table-runner-16x90-goldie-home",
-   "room": "table-linens",
-   "name": "Blue Cross-Hatch Linen Table Runner, 16 x 90",
-   "vendor": "www.goldie-home.com",
-   "url": "https://shorelist.myshopify.com/products/blue-cross-hatch-linen-table-runner-16x90-goldie-home",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/3_85477de5-7c78-44f1-bbf9-c1b0d7cf1fba_1000x.jpg",
-   "alt": "Linen table runner with a painterly blue grey cross-hatch pattern",
-   "meta": "A linen table runner with a brushstroke cross-hatch in shifting blue grey. Choose the trim color.",
-   "price": 120,
-   "facts": [
-    [
-     "Size",
-     "16 x 90 inches"
-    ],
-    [
-     "Fabric",
-     "Linen"
-    ]
-   ],
-   "store": "shopify",
-   "added": "2026-12-02"
-  },
-  {
-   "id": "lisbon-stripe-linen-table-runner-hand-painted-goldie-home",
-   "room": "table-linens",
-   "name": "Lisbon Stripe Linen Table Runner",
-   "vendor": "www.goldie-home.com",
-   "url": "https://shorelist.myshopify.com/products/lisbon-stripe-linen-table-runner-hand-painted-goldie-home",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/ScreenShot2025-03-07at4.01.14PM_1000x.png",
-   "alt": "Linen table runner with hand-painted stripes in pink, plum and rust",
-   "meta": "A linen table runner with hand-painted stripes in pink, plum, maroon, brown and rust.",
-   "price": 120,
-   "gallery": [
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/ScreenShot2025-03-07at4.01.44PM.png",
-     "alt": "Lisbon Stripe Linen Table Runner",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/ScreenShot2025-03-07at4.00.43PM.png",
-     "alt": "Lisbon Stripe Linen Table Runner",
-     "styled": false
-    }
-   ],
-   "facts": [
-    [
-     "Fabric",
-     "Linen"
-    ]
-   ],
-   "store": "shopify",
-   "added": "2026-12-02"
-  },
-  {
-   "id": "oyster-shell-salt-pepper-caviar-dish-with-mother-of-pearl-mini-spoon",
-   "room": "table-linens",
-   "name": "Oyster Shell Salt Dish with Mother of Pearl Spoon",
-   "vendor": "The Gilded Shell",
-   "url": "https://shorelist.myshopify.com/products/oyster-shell-salt-pepper-caviar-dish-with-mother-of-pearl-mini-spoon",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/IMG_0161_burned_1000x.jpg",
-   "alt": "Oyster shell dish with a gold leaf edge and a small mother of pearl spoon",
-   "meta": "A real oyster shell with an 18k gold leaf edge and a mother of pearl spoon, for salt, pepper or caviar.",
-   "price": 29,
-   "gallery": [
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/IMG_0160.jpg",
-     "alt": "Oyster Shell Salt Dish with Mother of Pearl Spoon",
-     "styled": false
-    }
-   ],
-   "facts": [
-    [
-     "Size",
-     "About 4 to 5 inches long"
-    ],
-    [
-     "Note",
-     "Each shell is unique and may vary from the photo"
-    ]
-   ],
-   "store": "shopify",
-   "added": "2026-12-02"
-  },
-  {
-   "id": "oyster-shell-trinket-dish",
-   "room": "table-linens",
-   "name": "Oyster Shell Trinket Dish",
-   "vendor": "The Gilded Shell",
-   "url": "https://shorelist.myshopify.com/products/oyster-shell-trinket-dish",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/IMG_8153_1000x.png",
-   "alt": "Large oyster shell trinket dish with a gold leaf edge",
-   "meta": "A large oyster shell edged in 18k gold leaf, for rings, earrings or a pinch of spice.",
-   "price": 20,
-   "gallery": [
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/IMG_0168.jpg",
-     "alt": "Oyster Shell Trinket Dish",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/IMG_0164.jpg",
-     "alt": "Oyster Shell Trinket Dish",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/IMG_0165.jpg",
-     "alt": "Oyster Shell Trinket Dish",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/IMG_0166.jpg",
-     "alt": "Oyster Shell Trinket Dish",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/IMG_0167.jpg",
-     "alt": "Oyster Shell Trinket Dish",
-     "styled": false
-    }
-   ],
-   "facts": [
-    [
-     "Size",
-     "About 4 to 5 inches long"
-    ],
-    [
-     "Note",
-     "Each shell is unique and may vary from the photo"
-    ]
-   ],
-   "store": "shopify",
-   "added": "2026-12-02"
-  },
-  {
-   "id": "open-wood-lantern-with-glass-hurricane-set-of-2",
-   "room": "lanterns-candles",
-   "name": "Open Wood Lanterns with Glass Hurricanes, Set of 2",
-   "vendor": "HouseOfZazla",
-   "url": "https://shorelist.myshopify.com/products/open-wood-lantern-with-glass-hurricane-set-of-2",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/melrose-international-open-wood-lantern-glass-hurricane-2-brown-1_1000x.jpg",
-   "alt": "Two open wood lanterns holding glass hurricane candle holders",
-   "meta": "Two open wood lanterns with glass hurricanes, for indoors or a covered porch, with wax or LED candles.",
-   "price": 159.95,
-   "gallery": [
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/melrose-international-open-wood-lantern-glass-hurricane-2-2.jpg",
-     "alt": "Open Wood Lanterns with Glass Hurricanes, Set of 2",
-     "styled": false
-    }
-   ],
-   "facts": [
-    [
-     "Material",
-     "Wood with metal accents and glass"
-    ],
-    [
-     "Use",
-     "Indoors or covered outdoor areas"
-    ]
-   ],
-   "store": "shopify",
-   "added": "2026-12-02"
-  },
-  {
-   "id": "bronze-metal-candle-holder-with-glass-hurricane-stand",
-   "room": "lanterns-candles",
-   "name": "Bronze Candle Lantern with Glass Hurricane",
-   "vendor": "HouseOfZazla",
-   "url": "https://shorelist.myshopify.com/products/bronze-metal-candle-holder-with-glass-hurricane-stand",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/melrose-international-bronze-metal-candle-holder-glass-brown-1_1000x.jpg",
-   "alt": "Bronze finish metal candle lantern with a glass hurricane",
-   "meta": "A bronze finish candle lantern with a glass hurricane insert, 17.25 inches tall.",
-   "price": 92.95,
-   "facts": [
-    [
-     "Size",
-     "9 x 9 x 17.25 inches"
-    ],
-    [
-     "Material",
-     "Wood and iron with glass"
-    ]
-   ],
-   "store": "shopify",
-   "added": "2026-12-02"
-  },
-  {
    "id": "contemporary-rattan-table-lamp-with-linen-shade-natural-matte-black-white",
-   "room": "lanterns-candles",
+   "room": "lighting",
    "name": "Rattan Table Lamp with Linen Shade",
    "vendor": "HouseOfZazla",
    "url": "https://shorelist.myshopify.com/products/contemporary-rattan-table-lamp-with-linen-shade-natural-matte-black-white",
    "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/26a8dcf9-d957-45fb-b5fc-951d2691675e_7d116ca3-0b70-4b60-883e-478051fb7624_1000x.jpg",
-   "alt": "Natural rattan table lamp with a white linen shade and black metal details",
+   "alt": "Table lamp with a woven natural rattan body, a black metal neck and a white drum shade",
    "meta": "A natural rattan table lamp with matte black metal details and a crisp white linen shade.",
    "price": 177.95,
+   "variantCount": 1,
    "gallery": [
     {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/2c2a8c15-c909-44b9-ae85-db556f13063d_fcd9252d-e8f6-4216-89a8-5217dcd1a82d.jpg",
-     "alt": "Rattan Table Lamp with Linen Shade",
-     "styled": false
-    },
-    {
      "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/5d58d751-c264-405a-bb2d-1f8e45188a7b_f78c3469-ead6-4cb8-9863-b8ab21e4a736.jpg",
-     "alt": "Rattan Table Lamp with Linen Shade",
+     "alt": "Close view of the open woven rattan base below the black metal neck",
      "styled": false
     },
     {
      "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/d8d4e4f8-5a64-4044-af82-c162cf685a55_2ae7fc9d-fadb-4b63-b7e4-40a28ba3d4a2.jpg",
-     "alt": "Rattan Table Lamp with Linen Shade",
+     "alt": "Detail of the twisted rattan weave beside the white linen shade",
      "styled": false
     },
     {
      "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/f657d4ab-c653-4050-8fb3-b9259799406d.jpg",
-     "alt": "Rattan Table Lamp with Linen Shade",
+     "alt": "The lamp on a light wood sideboard beside stacked books, a plant and a round mirror",
      "styled": false
     }
    ],
@@ -720,542 +398,12 @@
      "Rattan body, metal details, linen shade"
     ],
     [
-     "Use",
-     "Indoors"
-    ]
-   ],
-   "store": "shopify",
-   "added": "2026-12-02"
-  },
-  {
-   "id": "oceans-whisper-sea-shell-candle-jesmonite-vessel",
-   "room": "lanterns-candles",
-   "name": "Ocean's Whisper Shell Candle",
-   "vendor": "Crazy About Candles",
-   "url": "https://shorelist.myshopify.com/products/oceans-whisper-sea-shell-candle-jesmonite-vessel",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/Ocean_sWhisperDecordatedSeaShellCandlebyCrazyAboutCandles_1000x.png",
-   "alt": "Blue wax candle poured in a white shell shaped vessel",
-   "meta": "Blue wax in a white Jesmonite shell vessel. Choose the shell style and a scent, or unscented.",
-   "price": 22,
-   "from": true,
-   "gallery": [
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/Ocean_sWhisperSeaShellCandlebyCrazyaboutCandles.png",
-     "alt": "Ocean's Whisper Shell Candle",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/Ocean_sWhisperSeaShellCandlestyleBbyCrazyaboutCandles.png",
-     "alt": "Ocean's Whisper Shell Candle",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/oceans-whisper-scented-candle-in-jesmonite-shell-446473.webp",
-     "alt": "Ocean's Whisper Shell Candle",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/Shell_Candles_on_Store_Shelves_by_Crazy_About_Candles.jpg",
-     "alt": "Ocean's Whisper Shell Candle",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/oceans-whisper-scented-candle-in-jesmonite-shell-250912.webp",
-     "alt": "Ocean's Whisper Shell Candle",
-     "styled": false
-    }
-   ],
-   "facts": [
-    [
-     "Vessel",
-     "Jesmonite shell"
-    ],
-    [
-     "Scents",
-     "Unscented, Sea Salt and Orchid, Ocean Breeze or High Tide"
-    ]
-   ],
-   "store": "shopify",
-   "added": "2026-12-02"
-  },
-  {
-   "id": "jesmonite-seashell-candle",
-   "room": "lanterns-candles",
-   "name": "Jesmonite Seashell Candle",
-   "vendor": "Crazy About Candles",
-   "url": "https://shorelist.myshopify.com/products/jesmonite-seashell-candle",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/SeaShellContainerCandle1_1000x.png",
-   "alt": "Soy wax candle in a sculptural white seashell vessel",
-   "meta": "Soy wax hand-poured into a sculptural seashell vessel you can keep after the candle is gone.",
-   "price": 25,
-   "gallery": [
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/SeaShellContainerCandle.png",
-     "alt": "Jesmonite Seashell Candle",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/JesmoniteSeaShellCandleonDisplaybyCrazyAboutCandles.jpg",
-     "alt": "Jesmonite Seashell Candle",
-     "styled": false
-    }
-   ],
-   "facts": [
-    [
-     "Wax",
-     "Soy"
-    ],
-    [
-     "Vessel",
-     "Reusable Jesmonite shell"
-    ]
-   ],
-   "store": "shopify",
-   "added": "2026-12-02"
-  },
-  {
-   "id": "architectural-seashell-design-beeswax-candle",
-   "room": "lanterns-candles",
-   "name": "Architectural Seashell Beeswax Candle",
-   "vendor": "Bees Light Candles",
-   "url": "https://shorelist.myshopify.com/products/architectural-seashell-design-beeswax-candle",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/0dc5edc2-44ea-409e-b72d-5f2b98acb080_1000x.jpg",
-   "alt": "Golden beeswax candle shaped like a folded seashell",
-   "meta": "A folded seashell candle in pure beeswax with a cotton wick, hand-poured in small batches in Pennsylvania.",
-   "price": 24,
-   "gallery": [
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/a2aec497-ca87-401c-95f2-5e3cc3409c9d.jpg",
-     "alt": "Architectural Seashell Beeswax Candle",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/ba6a6974-c814-4fcf-8edb-84d4f15c6e77.jpg",
-     "alt": "Architectural Seashell Beeswax Candle",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/5ea97675-534b-47ba-8878-70041ca7a721.jpg",
-     "alt": "Architectural Seashell Beeswax Candle",
-     "styled": false
-    }
-   ],
-   "facts": [
-    [
-     "Wax",
-     "100% beeswax, cotton wick"
-    ],
-    [
-     "Made in",
-     "Pennsylvania"
-    ]
-   ],
-   "store": "shopify",
-   "added": "2026-12-02"
-  },
-  {
-   "id": "handcrafted-seashell-starfish-soy-wax-candle-farmhouse-summer-decor-triple-wooden-wicks",
-   "room": "lanterns-candles",
-   "name": "Seashell and Starfish Dough Bowl Candle",
-   "vendor": "MY Sunshine Candless",
-   "url": "https://shorelist.myshopify.com/products/handcrafted-seashell-starfish-soy-wax-candle-farmhouse-summer-decor-triple-wooden-wicks",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/il_fullxfull.5993321634_ssaf_1000x.jpg",
-   "alt": "Dough bowl candle with three wooden wicks, topped with seashells and starfish",
-   "meta": "A soy wax dough bowl candle with three wooden wicks, set with seashells and starfish.",
-   "price": 45,
-   "from": true,
-   "gallery": [
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/il_fullxfull.5993294614_le45.jpg",
-     "alt": "Seashell and Starfish Dough Bowl Candle",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/il_fullxfull.6041366989_6yhx.jpg",
-     "alt": "Seashell and Starfish Dough Bowl Candle",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/il_fullxfull.6041367359_psuj.jpg",
-     "alt": "Seashell and Starfish Dough Bowl Candle",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/il_fullxfull.5993296794_ieyw.jpg",
-     "alt": "Seashell and Starfish Dough Bowl Candle",
-     "styled": false
-    }
-   ],
-   "facts": [
-    [
-     "Wax",
-     "Soy, three wooden wicks"
-    ]
-   ],
-   "store": "shopify",
-   "added": "2026-12-02"
-  },
-  {
-   "id": "conch-republic-escape-travel-tin",
-   "room": "lanterns-candles",
-   "name": "Conch Republic Escape Candle Tin",
-   "vendor": "Key West Candle & Bath Co.",
-   "url": "https://shorelist.myshopify.com/products/conch-republic-escape-travel-tin",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/Conchrepublictin2_1000x.jpg",
-   "alt": "Travel tin candle labeled Conch Republic Escape",
-   "meta": "A travel tin candle of sea salt, sage and musk, hand-poured in Key West with soy wax and a cotton wick.",
-   "price": 28.99,
-   "gallery": [
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/conchrepublictin1.jpg",
-     "alt": "Conch Republic Escape Candle Tin",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/conchrepublictin3.jpg",
-     "alt": "Conch Republic Escape Candle Tin",
-     "styled": false
-    }
-   ],
-   "facts": [
-    [
-     "Scent",
-     "Sea salt, sage and musk"
-    ],
-    [
-     "Wax",
-     "Soy, cotton wick"
-    ]
-   ],
-   "store": "shopify",
-   "added": "2026-12-02"
-  },
-  {
-   "id": "white-resin-coral-tree",
-   "room": "shells-coral",
-   "name": "White Coral Tree Sculpture",
-   "vendor": "Decorbites",
-   "url": "https://shorelist.myshopify.com/products/white-resin-coral-tree",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/modern-white-coral-tree-resin-sculpture-living-room-decor-black-marble-332_1000x.webp",
-   "alt": "White resin coral tree sculpture",
-   "meta": "A white resin sculpture of a branching coral tree, in four styles.",
-   "price": 227.82,
-   "from": true,
-   "gallery": [
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/modern-white-coral-tree-resin-sculpture-living-room-decor-black-601.webp",
-     "alt": "White Coral Tree Sculpture",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/modern-white-coral-tree-resin-sculpture-living-room-decor-black-660.webp",
-     "alt": "White Coral Tree Sculpture",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/modern-white-coral-tree-resin-sculpture-living-room-decor-black-marble-864.webp",
-     "alt": "White Coral Tree Sculpture",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/modern-white-coral-tree-resin-sculpture-living-room-decor-black-base-782.webp",
-     "alt": "White Coral Tree Sculpture",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/modern-white-coral-tree-resin-sculpture-living-room-decor-black-base-819.webp",
-     "alt": "White Coral Tree Sculpture",
-     "styled": false
-    }
-   ],
-   "facts": [
-    [
-     "Material",
-     "Resin, white finish"
-    ],
-    [
-     "Styles",
-     "A, B, C or D"
-    ]
-   ],
-   "store": "shopify",
-   "added": "2026-12-02"
-  },
-  {
-   "id": "white-coral-resin-sculpture",
-   "room": "shells-coral",
-   "name": "White Coral Sculpture",
-   "vendor": "Decorbites",
-   "url": "https://shorelist.myshopify.com/products/white-coral-resin-sculpture",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/modern-white-coral-creative-resin-sculpture-living-room-decor-ceramic-644_1000x.webp",
-   "alt": "White resin coral sculpture",
-   "meta": "A white resin coral sculpture for a shelf or console, in small or large.",
-   "price": 112.84,
-   "from": true,
-   "gallery": [
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/modern-white-coral-creative-resin-sculpture-living-room-decor-like-236.webp",
-     "alt": "White Coral Sculpture",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/modern-white-coral-creative-resin-sculpture-living-room-decor-ceramic-929.webp",
-     "alt": "White Coral Sculpture",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/modern-white-coral-creative-resin-sculpture-living-room-decor-663.webp",
-     "alt": "White Coral Sculpture",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/modern-white-coral-creative-resin-sculpture-living-room-decor-303.webp",
-     "alt": "White Coral Sculpture",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/modern-white-coral-creative-resin-sculpture-living-room-decor-804.webp",
-     "alt": "White Coral Sculpture",
-     "styled": false
-    }
-   ],
-   "facts": [
-    [
-     "Material",
-     "Resin"
-    ],
-    [
-     "Sizes",
-     "Small or large"
-    ]
-   ],
-   "store": "shopify",
-   "added": "2026-12-02"
-  },
-  {
-   "id": "spiked-spondylus-shell-with-barnacles-coastal-decor-display-shell-5-4",
-   "room": "shells-coral",
-   "name": "Spiked Spondylus Shell with Barnacles",
-   "vendor": "Loving Coastal Living",
-   "url": "https://shorelist.myshopify.com/products/spiked-spondylus-shell-with-barnacles-coastal-decor-display-shell-5-4",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/spiked-spondylus-shell-with-barnacles-coastal-decor-display-shell-54-3453725_1000x.jpg",
-   "alt": "Spiked spondylus shell in coral pink and cream with barnacles",
-   "meta": "A natural spiked spondylus shell in coral pink and cream, with barnacle clusters. 5.4 inches wide.",
-   "price": 95,
-   "gallery": [
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/spiked-spondylus-shell-with-barnacles-coastal-decor-display-shell-54-6863687.jpg",
-     "alt": "Spiked Spondylus Shell with Barnacles",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/spiked-spondylus-shell-with-barnacles-coastal-decor-display-shell-54-5526070.jpg",
-     "alt": "Spiked Spondylus Shell with Barnacles",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/spiked-spondylus-shell-with-barnacles-coastal-decor-display-shell-54-8060501.jpg",
-     "alt": "Spiked Spondylus Shell with Barnacles",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/spiked-spondylus-shell-with-barnacles-coastal-decor-display-shell-54-2140135.jpg",
-     "alt": "Spiked Spondylus Shell with Barnacles",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/spiked-spondylus-shell-with-barnacles-coastal-decor-display-shell-54-1723785.jpg",
-     "alt": "Spiked Spondylus Shell with Barnacles",
-     "styled": false
-    }
-   ],
-   "facts": [
-    [
      "Size",
-     "5.4 x 5.2 x 3 inches"
+     "20 x 20 x 28.75 inches high"
     ],
     [
-     "Species",
-     "Spondylus varius"
-    ]
-   ],
-   "store": "shopify",
-   "added": "2026-12-02"
-  },
-  {
-   "id": "hand-painted-oyster-shells-with-wooden-stands-unique-coastal-art-by-local-artist",
-   "room": "shells-coral",
-   "name": "Hand-Painted Oyster Shell on a Wood Stand",
-   "vendor": "Loving Coastal Living",
-   "url": "https://shorelist.myshopify.com/products/hand-painted-oyster-shells-with-wooden-stands-unique-coastal-art-by-local-artist",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/hand-painted-oyster-shells-with-wooden-stands-unique-coastal-art-by-local-artist-107290_1000x.jpg",
-   "alt": "Hand-painted oyster shell resting on a small wooden stand",
-   "meta": "A one of a kind oyster shell painted by artist Charles Branch, on a natural wood stand. Three styles.",
-   "price": 25,
-   "gallery": [
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/hand-painted-oyster-shells-with-wooden-stands-unique-coastal-art-by-local-artist-123259.jpg",
-     "alt": "Hand-Painted Oyster Shell on a Wood Stand",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/hand-painted-oyster-shells-with-wooden-stands-unique-coastal-art-by-local-artist-791727.jpg",
-     "alt": "Hand-Painted Oyster Shell on a Wood Stand",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/hand-painted-oyster-shells-with-wooden-stands-unique-coastal-art-by-local-artist-136923.jpg",
-     "alt": "Hand-Painted Oyster Shell on a Wood Stand",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/hand-painted-oyster-shells-with-wooden-stands-unique-coastal-art-by-local-artist-890209.jpg",
-     "alt": "Hand-Painted Oyster Shell on a Wood Stand",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/hand-painted-oyster-shells-with-wooden-stands-unique-coastal-art-by-local-artist-776878.jpg",
-     "alt": "Hand-Painted Oyster Shell on a Wood Stand",
-     "styled": false
-    }
-   ],
-   "facts": [
-    [
-     "Sizes",
-     "Style 1: 7 x 4 in, Style 2: 6 x 5.5 in, Style 3: 6 x 3.5 in"
-    ],
-    [
-     "Note",
-     "Each shell is one of a kind"
-    ]
-   ],
-   "store": "shopify",
-   "added": "2026-12-02"
-  },
-  {
-   "id": "white-wood-sail-boat-decorative-bookends",
-   "room": "shells-coral",
-   "name": "White Wood Sailboat Bookends",
-   "vendor": "Loving Coastal Living",
-   "url": "https://shorelist.myshopify.com/products/white-wood-sail-boat-decorative-bookends",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/white-wood-sail-boat-decorative-bookends-748397_1000x.jpg",
-   "alt": "Pair of distressed white wooden sailboat bookends",
-   "meta": "A pair of sailboat bookends in distressed white pine and canvas, with red, blue and green details.",
-   "price": 75,
-   "gallery": [
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/white-wood-sail-boat-decorative-bookends-857864.jpg",
-     "alt": "White Wood Sailboat Bookends",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/white-wood-sail-boat-decorative-bookends-425117.jpg",
-     "alt": "White Wood Sailboat Bookends",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/white-wood-sail-boat-decorative-bookends-699820.jpg",
-     "alt": "White Wood Sailboat Bookends",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/white-wood-sail-boat-decorative-bookends-209234.jpg",
-     "alt": "White Wood Sailboat Bookends",
-     "styled": false
-    }
-   ],
-   "facts": [
-    [
-     "Material",
-     "Pine wood and canvas"
-    ],
-    [
-     "Set",
-     "Two bookends"
-    ]
-   ],
-   "store": "shopify",
-   "added": "2026-12-02"
-  },
-  {
-   "id": "tan-navy-blue-rope-basket",
-   "room": "baskets-storage",
-   "name": "Tan and Navy Rope Basket",
-   "vendor": "Little Salty Rope",
-   "url": "https://shorelist.myshopify.com/products/tan-navy-blue-rope-basket",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/Tan-_-Navy-Blue-Rope-Basket-Little-Salty-Rope-101659156_1000x.jpg",
-   "alt": "Tan rope basket with navy blue stripes",
-   "meta": "A tan rope basket striped in navy, for throws, towels or a plant. Three sizes or a set of all three.",
-   "price": 39.95,
-   "from": true,
-   "gallery": [
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/Untitleddesign_11.jpg",
-     "alt": "Tan and Navy Rope Basket",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/Untitleddesign_9.jpg",
-     "alt": "Tan and Navy Rope Basket",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/Untitleddesign_10.jpg",
-     "alt": "Tan and Navy Rope Basket",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/Untitleddesign_12.jpg",
-     "alt": "Tan and Navy Rope Basket",
-     "styled": false
-    }
-   ],
-   "facts": [
-    [
-     "Sizes",
-     "9 x 9, 16 x 12 or 16 x 18 inches, or one of each"
-    ]
-   ],
-   "store": "shopify",
-   "added": "2026-12-02"
-  },
-  {
-   "id": "navy-blue-blue-light-blue-five-stripe-rope-basket",
-   "room": "baskets-storage",
-   "name": "Five Stripe Rope Basket, Navy and Light Blue",
-   "vendor": "Little Salty Rope",
-   "url": "https://shorelist.myshopify.com/products/navy-blue-blue-light-blue-five-stripe-rope-basket",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/Navy-Blue_-Blue-_-Light-Blue-Five-Stripe-Rope-Basket-Little-Salty-Rope-101656027_1000x.jpg",
-   "alt": "Rope basket with five stripes in navy, blue and light blue",
-   "meta": "A rope basket with five stripes in navy, blue and light blue. Three sizes or a set of all three.",
-   "price": 39.95,
-   "from": true,
-   "gallery": [
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/Five-Stripe-Rope-Storage-Basket-Navy-Blue_-Blue_-Light-Blue-Little-Salty-Rope-64002676.jpg",
-     "alt": "Five Stripe Rope Basket, Navy and Light Blue",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/Five-Stripe-Rope-Storage-Basket-Navy-Blue_-Blue_-Light-Blue-Little-Salty-Rope-64002722.jpg",
-     "alt": "Five Stripe Rope Basket, Navy and Light Blue",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/Five-Stripe-Rope-Storage-Basket-Navy-Blue_-Blue_-Light-Blue-Little-Salty-Rope-64002866.jpg",
-     "alt": "Five Stripe Rope Basket, Navy and Light Blue",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/Five-Stripe-Rope-Storage-Basket-Navy-Blue_-Blue_-Light-Blue-Little-Salty-Rope-64002969.jpg",
-     "alt": "Five Stripe Rope Basket, Navy and Light Blue",
-     "styled": false
-    }
-   ],
-   "facts": [
-    [
-     "Sizes",
-     "9 x 9, 16 x 12 or 16 x 18 inches, or one of each"
+     "Includes",
+     "LED bulb, 3 way rotary switch, indoor use"
     ]
    ],
    "store": "shopify",
@@ -1267,30 +415,26 @@
    "name": "Five Stripe Rope Basket, Navy and Seafoam",
    "vendor": "Little Salty Rope",
    "url": "https://shorelist.myshopify.com/products/navy-blue-gray-seafoam-five-stripe-rope-basket",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/Navy-Blue_-Gray-_-Seafoam-Five-Stripe-Rope-Basket-Little-Salty-Rope-101620633_1000x.jpg",
-   "alt": "Rope basket with five stripes in navy, soft gray and seafoam",
-   "meta": "A rope basket with five stripes in navy, soft gray and seafoam. Three sizes or a set of all three.",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/Navygrayseafoam5stripebasketregular_1000x.jpg",
+   "alt": "Rope basket with rope handles: navy top and base around bands of gray and seafoam, on white",
+   "meta": "A rope basket woven by hand in Maine from marine grade rope, in navy, soft gray and seafoam. Three sizes or a set of all three.",
    "price": 39.95,
    "from": true,
+   "variantCount": 4,
    "gallery": [
     {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/Navygrayseafoam5stripebasketregular.jpg",
-     "alt": "Five Stripe Rope Basket, Navy and Seafoam",
-     "styled": false
-    },
-    {
      "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/NavyGraySeafoam5Stripebasketset.jpg",
-     "alt": "Five Stripe Rope Basket, Navy and Seafoam",
+     "alt": "All three sizes together: the tall, medium and small baskets in navy, gray and seafoam",
      "styled": false
     },
     {
      "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/5StripeBasket_NavyGrayandSeafoamTall.jpg",
-     "alt": "Five Stripe Rope Basket, Navy and Seafoam",
+     "alt": "The tall 16 x 18 inch basket with long navy rope handles, on white",
      "styled": false
     },
     {
      "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/navygrayseafoam5stripebasketsmall.jpg",
-     "alt": "Five Stripe Rope Basket, Navy and Seafoam",
+     "alt": "The small 9 x 9 inch basket with short navy rope handles, on white",
      "styled": false
     }
    ],
@@ -1298,6 +442,10 @@
     [
      "Sizes",
      "9 x 9, 16 x 12 or 16 x 18 inches, or one of each"
+    ],
+    [
+     "Rope",
+     "Marine grade polypropylene, rinses clean"
     ]
    ],
    "store": "shopify",
@@ -1309,19 +457,15 @@
    "name": "Savar Seagrass Basket with Handle, Large",
    "vendor": "Berry'd Treasures",
    "url": "https://shorelist.myshopify.com/products/handwoven-storage-basket-savar-basket-with-handle-l",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/896049c83c2a140f8c2983fb37ae4598002d7972c80365f1d0bdbe4db920df88_1000x.jpg",
-   "alt": "Natural seagrass storage basket with a jute handle",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/f972f7400f9f1e546fb8aa24d6afd76f355ea42f0f9706c8f7bec304fa47db22_1000x.jpg",
+   "alt": "Rectangular natural seagrass basket with a cream jute handle, on white",
    "meta": "A large seagrass basket with a jute handle, handmade by Fair Trade artisans in Bangladesh.",
    "price": 80,
+   "variantCount": 1,
    "gallery": [
     {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/bb84d695c7c15f26c74709da3a590f381d5660e07f3f5f7bac96c2cba746a709.jpg",
-     "alt": "Savar Seagrass Basket with Handle, Large",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/f972f7400f9f1e546fb8aa24d6afd76f355ea42f0f9706c8f7bec304fa47db22.jpg",
-     "alt": "Savar Seagrass Basket with Handle, Large",
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/896049c83c2a140f8c2983fb37ae4598002d7972c80365f1d0bdbe4db920df88.jpg",
+     "alt": "The large Savar basket carried by its handle across a lawn, eucalyptus and a cloth inside",
      "styled": false
     }
    ],

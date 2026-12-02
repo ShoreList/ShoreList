@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Writes the crawlable, no-JavaScript parts of shop.html from shop-catalog.json:
 //   - collection blocks, the four first-screen "Gifts under $35" cards (FIRST_SCREEN below), and the Product/ItemList + FAQPage JSON-LD
-//   - the Beach House band (supplier home decor from shop-beach-house.json, linking /shop/home-decor)
+//   - the ShoreList Originals collection tiles (store one: branded, made to order, from shop-catalog.json)
+//   - the Gear and Home section (store two: unbranded supplier pieces from shop-beach-house.json, linking /shop/home-decor)
 // The FAQPage JSON-LD is built from the visible FAQ text in shop.html, so the two cannot disagree.
 // Run: node tools/build-shop-static.mjs   (node tools/build-shop-static.mjs --check exits 1 if shop.html is stale)
 import fs from 'node:fs';
@@ -31,22 +32,23 @@ const collections = BLOCKS.filter((b) => cat.collections.some((c) => c.id === b.
     const img = cv && (cv.lookbook || cv.img);
     return `<a class="cblock${k === 0 ? ' wide' : ''}" href="/shop?collection=${esc(b.id)}#results" data-coll="${esc(b.id)}"><div class="cp">${img ? `<img src="${esc(img.replace(/_1920x(\.\w+)$/, k === 0 ? '_1280x$1' : '_960x$1'))}" alt="" loading="lazy" decoding="async" width="1200" height="${k === 0 ? 514 : 900}"/>` : ''}</div><h3>${esc(c.name)}</h3><p>${esc(b.line)}</p><span class="go">View the collection</span></a>`;
   });
-// Beach House: supplier home decor kept out of items[] (see tools/ingest-shopify-products.mjs). Shown as a collection block and a band.
+// Gear and Home (store two): unbranded supplier pieces kept out of items[] (see tools/ingest-shopify-products.mjs), picked by
+// ShoreList. Shown as its own section on /shop after the Originals, never as an Originals collection tile.
 const house = Array.isArray(houseBook.items) ? houseBook.items : [];
 const houseById = new Map(house.map((i) => [i.id, i]));
-const houseCover = houseById.get('navy-blue-gray-seafoam-five-stripe-rope-basket') || house[0];
-const HOUSE_BAND = ['navy-blue-gray-seafoam-five-stripe-rope-basket', 'oceans-whisper-sea-shell-candle-jesmonite-vessel', 'oyster-shell-trinket-dish', 'handwoven-alpaca-throw-blanket-lustrous-blue-nawi-collection'];
+const HOUSE_BAND = ['handwoven-alpaca-throw-blanket-copper-navy-camilo-kallpa-collection', 'coastal-blue-silk-velvet-ikat-throw-pillow-cover-16-x-24', 'urchin-sage-tufted-pillow', 'handwoven-storage-basket-savar-basket-with-handle-l'];
 const houseHandle = (u) => (String(u || '').match(/\/products\/([a-z0-9-]+)/i) || [])[1] || '';
+const houseRooms = (houseBook.rooms || []).filter((r) => house.some((i) => i.room === r.id));
+// a group shows only when it has pieces
+const houseGroups = (houseBook.groups || []).map((g) => ({ ...g, n: house.filter((i) => houseRooms.some((r) => r.id === i.room && (r.group || 'beach-house') === g.id)).length })).filter((g) => g.n);
 const houseBand = !house.length ? '' : (() => {
-  const picks = HOUSE_BAND.map((id) => houseById.get(id)).filter(Boolean);
-  const nUnder = house.filter((i) => i.price < 80).length;
-  return `<section class="bh-band" id="beach-house" aria-labelledby="bhH"><div class="bh-band-tx"><p class="bh-kick">New in the shop</p><h2 id="bhH">The Beach House</h2><p>Coastal home decor for a house near the water, from Wrightsville Beach to Nantucket. ${house.length} pieces from independent makers and suppliers, sorted by room, ${nUnder} of them under $80.</p><a class="sbtn" href="/shop/home-decor">Shop the Beach House</a></div><ul class="bh-band-grid">${picks.map((i) => `<li><a href="/shop/products/${esc(houseHandle(i.url))}"><span class="bh-ph"><img src="${esc(i.img.replace(/_1000x(\.\w+)$/, '_480x$1'))}" alt="${esc(i.alt)}" loading="lazy" decoding="async" width="480" height="600"/></span><b>${esc(i.name)}</b><i>${esc(money(i))}</i></a></li>`).join('')}</ul></section>`;
+  const picks = [...HOUSE_BAND.map((id) => houseById.get(id)).filter(Boolean), ...house.filter((i) => !HOUSE_BAND.includes(i.id))].slice(0, 4);
+  const groups = houseGroups.length ? `<p class="bh-groups">${houseGroups.map((g) => `<a href="/shop/home-decor#${esc(g.id)}">${esc(g.name)} <span>${g.n}</span></a>`).join('')}</p>` : '';
+  return `<section class="bh-band" id="gear-home" aria-labelledby="bhH"><div class="bh-band-tx"><p class="bh-kick">Store two</p><h2 id="bhH">Gear and Home</h2><p>Unbranded pieces from independent makers and suppliers, picked by ShoreList. ${houseGroups.map((g) => esc(g.blurb)).join(' ')} Each ships directly from its maker and checks out in the same bag as your Originals.</p>${groups}<a class="sbtn" href="/shop/home-decor">Shop Gear and Home</a></div><ul class="bh-band-grid">${picks.map((i) => `<li><a href="/shop/products/${esc(houseHandle(i.url))}"><span class="bh-ph"><img src="${esc(i.img.replace(/_1000x(\.\w+)$/, '_480x$1'))}" alt="${esc(i.alt)}" loading="lazy" decoding="async" width="480" height="600"/></span><b>${esc(i.name)}</b><i>${esc(money(i))}</i><small>${esc(i.vendor || '')}</small></a></li>`).join('')}</ul></section>`;
 })();
-// Shopify storefront collections. These are not on-page filters, so they have no data-coll.
+// Originals tiles that are not on-page filters (so no data-coll).
 const shopifyCollections = [
   { href: '/prints', name: 'Art & Prints', line: 'Framed prints from Wrightsville Beach, Carolina Beach and Kure Beach.', img: 'https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-lookbook-wrightsville-beach-sailfish-framed-art-print_960x.jpg', alt: 'Framed Wrightsville Beach sailfish art print in a coastal study, rendered mockup' },
-  ...(houseCover ? [{ href: '/shop/home-decor', name: 'The Beach House', line: 'Coastal home decor by room: throws, linens, lanterns, shell candles and baskets.', img: houseCover.img.replace(/_1000x(\.\w+)$/, '_960x$1'), alt: houseCover.alt }] : [{ href: '/shop#collections', name: 'Home Decor', line: 'Ornaments, mugs, pillows and towels for the house.', img: 'https://cdn.shopify.com/s/files/1/0686/5213/8580/files/5833881298279680083_2048.jpg', alt: 'Airlie Oak Wilmington throw pillow' }]),
-  { href: '/shop?collection=shore-gear#results', name: 'Gear', line: 'Coolers, totes and pouches for the boat and the beach.', img: 'https://cdn.shopify.com/s/files/1/0686/5213/8580/files/1681256103521192887_2048_1000x.jpg?v=1795412454', alt: 'Airlie Oak Wilmington all over print tote bag' },
 ].map((c) => `<a class="cblock" href="${esc(c.href)}" rel="noopener"><div class="cp"><img src="${esc(c.img)}" alt="${esc(c.alt)}" loading="lazy" decoding="async" width="1200" height="900"/></div><h3>${esc(c.name)}</h3><p>${esc(c.line)}</p><span class="go">View the collection</span></a>`);
 collections.push(...shopifyCollections);
 
