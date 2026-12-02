@@ -190,8 +190,7 @@ ${factHtml}
 <section class="pp-more">
 <h2 class="pp-h">About ${esc(townName)}</h2>
 <p>${esc(TOWN[0])} <a href="${TOWN[1]}">${esc(TOWN[2])}</a>.</p>
-${setHtml}
-${relatedHtml}
+${setHtml ? setHtml + '\n' : ''}${relatedHtml}
 </section>
 </main>
 <footer class="ev-foot"><div>&copy; 2026 ShoreList LLC &middot; Wilmington, NC &amp; the Beaches</div><div><a href="/shop">Shop</a><a href="/gift-guide">Gift guide</a><a href="/shipping-returns">Shipping &amp; Returns</a><a href="/legal">Privacy &amp; Terms</a></div></footer>
