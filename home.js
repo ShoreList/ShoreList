@@ -116,19 +116,58 @@
     } else loadEvents(eventList);
   }
 
-  /* ---------- plan your visit: live weather note from the shared conditions feed ---------- */
+  /* ---------- live conditions: hero HUD, Plan your visit readout and weather note (shared ShoreWX feed, Wrightsville) ---------- */
   (function () {
-    var el = d.querySelector('[data-plan="weather"]');
-    if (!el) return;
+    var note = d.querySelector('[data-plan="weather"]'), hud = d.querySelector('.hero-hud'), card = d.querySelector('.pv-wx');
+    if (!note && !hud && !card) return;
+    function set(root, attr, key, txt) { if (!root) return; var el = root.querySelector('[' + attr + '="' + key + '"]'); if (el) el.textContent = txt; }
+    function tm(ms) { try { return new Date(ms).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' }); } catch (e) { return ''; } }
     function go() {
-      if (!w.ShoreWX) return;
       w.ShoreWX.get(0).then(function (x) {
-        if (x.temp == null) return;
-        el.textContent = 'Now ' + Math.round(x.temp) + '°F' + (x.waveFt != null ? ', surf ' + x.waveFt.toFixed(1) + ' ft' : '') + ' at Wrightsville';
-        el.classList.add('live');
+        if (!x || x.temp == null) return;
+        var air = Math.round(x.temp) + '\u00b0', water = x.waterF != null ? Math.round(x.waterF) + '\u00b0' : null,
+          surf = x.waveFt != null ? x.waveFt.toFixed(1) + ' ft' : null, t = x.tide && x.tide.next,
+          tide = t ? (x.tide.rising ? '\u2191 ' : '\u2193 ') + tm(t.t) : null;
+        set(hud, 'data-hud', 'air', air);
+        if (water) set(hud, 'data-hud', 'water', water);
+        if (surf) set(hud, 'data-hud', 'surf', surf);
+        if (tide) set(hud, 'data-hud', 'tide', tide);
+        if (hud) hud.setAttribute('aria-label', 'Live at Wrightsville Beach: air ' + Math.round(x.temp) + ' degrees' + (water ? ', water ' + Math.round(x.waterF) + ' degrees' : '') + (surf ? ', surf ' + surf : '') + '. See the full beach report');
+        set(card, 'data-pv', 'air', air);
+        set(card, 'data-pv', 'water', water ? 'Water ' + water : 'Water n/a');
+        set(card, 'data-pv', 'surf', surf ? 'Surf ' + surf : 'Surf n/a');
+        if (note) {
+          note.textContent = 'Now ' + Math.round(x.temp) + '\u00b0F' + (surf ? ', surf ' + surf : '') + (t ? ', tide ' + (x.tide.rising ? 'rising' : 'falling') : '') + ' at Wrightsville';
+          note.classList.add('live');
+        }
       }).catch(function () {});
     }
-    if (w.ShoreWX) go(); else w.addEventListener('load', go);
+    (function wait(n) { if (w.ShoreWX && w.ShoreWX.get) go(); else if (n < 50) setTimeout(function () { wait(n + 1); }, 400); })(0);
+  })();
+
+  /* ---------- plan your visit: staggered reveal and pointer glow on glass cards ---------- */
+  (function () {
+    var band = d.querySelector('.hx-plan-band'), items = band ? [].slice.call(band.querySelectorAll('.pv-grid > li')) : [];
+    if (!items.length) return;
+    if (!reduce && 'IntersectionObserver' in w) {
+      band.classList.add('pv-reveal');
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          var i = items.indexOf(en.target);
+          en.target.style.transitionDelay = (Math.max(0, i) % 4) * 70 + 'ms';
+          en.target.classList.add('pv-in');
+          io.unobserve(en.target);
+        });
+      }, { rootMargin: '0px 0px -8% 0px' });
+      items.forEach(function (li) { io.observe(li); });
+      setTimeout(function () { items.forEach(function (li) { li.classList.add('pv-in'); }); }, 4000);
+    }
+    if (w.matchMedia && w.matchMedia('(hover: hover)').matches) {
+      [].forEach.call(band.querySelectorAll('.pv-glass'), function (c) {
+        c.addEventListener('pointermove', function (e) { var r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
+      });
+    }
   })();
 
   /* ---------- experiences carousel: arrows, dots, optional slow auto-advance with a pause control ---------- */

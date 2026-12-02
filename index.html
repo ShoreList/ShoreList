@@ -115,6 +115,21 @@ html[data-sale="SHOREFRIDAY15"] .hero,html[data-sale="SHORECYBER15"] .hero{paddi
 .hero-static .btn-shop{background:#F4F1EA;color:#0E1F33}
 .hero-static .btn-plan{background:transparent;color:#F4F1EA;border:1px solid rgba(244,241,234,.75)}
 .hero-static .hero-credit{position:relative;z-index:2;margin:12px 0 0;font:400 11px/1.3 system-ui,sans-serif;color:rgba(244,241,234,.8)}
+.hero-static .hero-eyebrow{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 14px;font:500 11px/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.16em;text-transform:uppercase;color:#D9C7A3}
+.hero-static .hero-eyebrow span+span::before{content:"";display:inline-block;width:14px;height:1px;margin:0 14px 3px 0;background:rgba(217,199,163,.6);vertical-align:middle}
+.hero-static .hero-hud{display:flex;align-items:stretch;width:max-content;max-width:100%;margin:18px 0 0;border:1px solid rgba(244,241,234,.22);background:rgba(10,22,38,.42);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);color:#F4F1EA;text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 18px 40px rgba(0,0,0,.28)}
+.hero-static .hero-hud>span{display:flex;flex-direction:column;justify-content:center;gap:3px;min-height:52px;padding:8px 14px}
+.hero-static .hero-hud>span+span{border-left:1px solid rgba(244,241,234,.14)}
+.hero-static .hud-live{flex-direction:row!important;align-items:center;gap:7px!important;font:600 10px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.18em;text-transform:uppercase;color:#9FE0C8}
+.hero-static .hud-live i{width:7px;height:7px;border-radius:50%;background:#4ADE9B;animation:hudping 2.4s ease-out infinite}
+.hero-static .hud-cell small{font:500 9.5px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.16em;text-transform:uppercase;color:rgba(244,241,234,.7)}
+.hero-static .hud-cell b{font:500 1.05rem/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums;letter-spacing:-.01em;color:#F4F1EA;white-space:nowrap}
+.hero-static .hero-hud:hover,.hero-static .hero-hud:focus-visible{border-color:rgba(217,199,163,.7)}
+@keyframes hudping{0%{box-shadow:0 0 0 0 rgba(74,222,155,.55)}70%,100%{box-shadow:0 0 0 9px rgba(74,222,155,0)}}
+@keyframes heroDrift{from{transform:scale(1.02)}to{transform:scale(1.1) translate3d(-1.2%,-1%,0)}}
+.hero-static .hero-photo{animation:heroDrift 28s ease-in-out infinite alternate}
+@media(max-width:420px){.hero-static .hero-hud>span{padding:8px 10px}.hero-static .hud-tide{display:none!important}}
+@media(prefers-reduced-motion:reduce){.hero-static .hero-photo,.hero-static .hud-live i{animation:none}}
 body.home .cc-fab,body.home .cc{display:none!important}
 @media(min-width:821px){.hero-static{height:min(78vh,760px);min-height:620px}.hero-static .hero-copy{padding:40px 48px 48px}}
 .hero{min-height:100vh;
@@ -386,12 +401,20 @@ window.addEventListener('load',function(){
   </picture>
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="hero-copy">
+    <p class="hero-eyebrow"><span>34.23&deg; N</span><span>77.94&deg; W</span><span>Wilmington, NC</span></p>
     <h1>Your guide to Wilmington and the beaches.</h1>
     <p class="hero-sub">Experiences, tours, museums, coastal apparel and beach gear, from downtown to Wrightsville, Carolina and Kure Beach.</p>
     <div class="hero-actions">
       <a class="btn-shop" href="/shop">Shop the coast</a>
       <a class="btn-plan" href="#plan-visit">Plan your visit</a>
     </div>
+    <a class="hero-hud" href="/wilmington-weather" aria-label="Live conditions at Wrightsville Beach: see the full beach report">
+      <span class="hud-live"><i aria-hidden="true"></i>Live</span>
+      <span class="hud-cell"><small>Air</small><b data-hud="air">--&deg;</b></span>
+      <span class="hud-cell"><small>Water</small><b data-hud="water">--&deg;</b></span>
+      <span class="hud-cell"><small>Surf</small><b data-hud="surf">-- ft</b></span>
+      <span class="hud-cell hud-tide"><small>Tide</small><b data-hud="tide">--</b></span>
+    </a>
     <p class="hero-credit">Photo supplied by RJ Brideau / ShoreList</p>
   </div>
 </section>
@@ -441,19 +464,21 @@ window.addEventListener('load',function(){
   <div class="hx-in">
     <div class="hx-plan-band">
       <div class="hx-plan-top">
+        <p class="pv-eyebrow"><span class="pv-dot" aria-hidden="true"></span>Trip control &middot; Wilmington, NC</p>
         <h2 id="plan-h">Plan your <em>visit</em></h2>
         <p>Everything for a trip to Wilmington and the beaches, one tap away.</p>
       </div>
-      <ul class="hx-plan-grid">
-        <li><a class="hx-tile" href="/events/this-weekend"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM3 10h18M8 2v4M16 2v4"/><rect class="f" x="7" y="13" width="4" height="4"/></svg></span><span><b>Events this weekend</b><span class="d" data-plan="weekend">Dated listings, Saturday and Sunday</span></span></a></li>
-        <li><a class="hx-tile" href="/things-to-do"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM16.2 7.8l-1.8 5.4a2 2 0 0 1-1.3 1.3l-5.4 1.8 1.8-5.4a2 2 0 0 1 1.3-1.3z"/><path class="f" d="M16.2 7.8l-1.8 5.4-5.4 1.8 1.8-5.4z"/></svg></span><span><b>Things to do</b><span class="d">Tours, rentals and time outdoors</span></span></a></li>
-        <li><a class="hx-tile" href="/shore-picks"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v8a2 2 0 0 0 2 2v8M11 3v8a2 2 0 0 1-2 2M9 3v6M17 21V3c-2.2 1.2-3 4-3 7v3h3"/><path class="f" d="M17 3c-2.2 1.2-3 4-3 7v3h3z"/></svg></span><span><b>Where to eat</b><span class="d">Shore Picks: restaurants and caf&eacute;s</span></span></a></li>
-        <li><a class="hx-tile" href="/where-to-stay"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V6M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5M7 11.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"/><circle class="f" cx="7" cy="10" r="1.6"/><path class="f" d="M11 9h7a3 3 0 0 1 3 3v2H11z"/></svg></span><span><b>Where to stay</b><span class="d">Downtown, the beaches and midtown</span></span></a></li>
-        <li><a class="hx-tile" href="/wilmington-weather"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7q2.5 2 5 0t5 0 5 0 5 0M2 12q2.5 2 5 0t5 0 5 0 5 0M2 17q2.5 2 5 0t5 0 5 0 5 0"/><path class="f" d="M2 7q2.5 2 5 0t5 0 5 0 5 0v4H2z"/></svg></span><span><b>Live weather and surf</b><span class="d" data-plan="weather">Forecast, tides and water temperature</span></span></a></li>
-        <li><a class="hx-tile" href="/wilmington-nc-faq"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="f" cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM9.2 9a3 3 0 0 1 5.8 1c0 2-3 2.6-3 4.2M12 17.5h.01"/></svg></span><span><b>Visitor FAQ</b><span class="d">The basics, beaches and booking</span></span></a></li>
-        <li><a class="hx-tile" href="/map"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6.5V20l6-2.5 6 2.5 6-2.5V4l-6 2.5zM9 4v13.5M15 6.5V20"/><circle class="f" cx="12" cy="10" r="2.2"/></svg></span><span><b>Map</b><span class="d">See it all in one view</span></span></a></li>
-        <li><a class="hx-tile" href="/planner"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.6a2 2 0 0 0 1.5 1.5L21 12l-5.6 1.9a2 2 0 0 0-1.5 1.5L12 21l-1.9-5.6a2 2 0 0 0-1.5-1.5L3 12l5.6-1.9a2 2 0 0 0 1.5-1.5z"/><path class="f" d="M12 3l1.9 5.6a2 2 0 0 0 1.5 1.5L21 12l-5.6 1.9a2 2 0 0 0-1.5 1.5L12 21l-1.9-5.6a2 2 0 0 0-1.5-1.5L3 12l5.6-1.9a2 2 0 0 0 1.5-1.5z"/></svg></span><span><b>Trip planner</b><span class="d">Build a day around your group</span></span></a></li>
+      <ul class="hx-plan-grid pv-grid">
+        <li class="pv-a"><a class="hx-tile pv-card pv-photo pv-feature" href="/things-to-do"><span class="pv-ph"><picture><source type="image/avif" srcset="/img/hero-mobile/wb-aerial2.avif"><img src="/img/hero-mobile/wb-aerial2.webp" alt="Aerial view of Wrightsville Beach, Banks Channel and the marsh at sunset" width="960" height="539" loading="lazy" decoding="async"></picture></span><span class="pv-tag">01 &middot; Explore</span><span class="pv-txt"><b>Things to do</b><span class="d">Tours, rentals and time outdoors</span></span><span class="pv-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+        <li class="pv-b"><a class="hx-tile pv-card pv-photo" href="/events/this-weekend"><span class="pv-ph"><img src="/img/hero/riverwalk-bridge-1080.webp" alt="The Wilmington Riverwalk and the Cape Fear Memorial Bridge at dusk" width="1080" height="771" loading="lazy" decoding="async"></span><span class="pv-tag">02 &middot; This weekend</span><span class="pv-txt"><b>Events this weekend</b><span class="d" data-plan="weekend">Dated listings, Saturday and Sunday</span></span><span class="pv-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+        <li class="pv-c"><a class="hx-tile pv-card pv-photo pv-wx" href="/wilmington-weather"><span class="pv-ph"><picture><source type="image/avif" srcset="/img/hero-mobile/wb-twilight.avif"><img src="/img/hero-mobile/wb-twilight.webp" alt="Waves rolling onto Wrightsville Beach seen from the pier" width="960" height="638" loading="lazy" decoding="async"></picture></span><span class="pv-tag"><span class="pv-live" aria-hidden="true"></span>Live &middot; Wrightsville</span><span class="pv-read" aria-hidden="true"><span data-pv="air">--&deg;</span><small><span data-pv="water">Water --&deg;</span> <span data-pv="surf">Surf -- ft</span></small></span><span class="pv-txt"><b>Live weather and surf</b><span class="d" data-plan="weather">Forecast, tides and water temperature</span></span><span class="pv-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+        <li class="pv-d"><a class="hx-tile pv-card pv-photo" href="/where-to-stay"><span class="pv-ph"><picture><source type="image/avif" srcset="/img/hero-mobile/wb-golden.avif"><img src="/img/hero-mobile/wb-golden.webp" alt="Sunset over the beach houses and surf at Wrightsville Beach" width="960" height="638" loading="lazy" decoding="async"></picture></span><span class="pv-tag">04 &middot; Stay</span><span class="pv-txt"><b>Where to stay</b><span class="d">Downtown, the beaches and midtown</span></span><span class="pv-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+        <li class="pv-e"><a class="hx-tile pv-card pv-glass" href="/shore-picks"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v8a2 2 0 0 0 2 2v8M11 3v8a2 2 0 0 1-2 2M9 3v6M17 21V3c-2.2 1.2-3 4-3 7v3h3"/><path class="f" d="M17 3c-2.2 1.2-3 4-3 7v3h3z"/></svg></span><span class="pv-txt"><b>Where to eat</b><span class="d">Shore Picks: restaurants and caf&eacute;s</span></span><span class="pv-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+        <li class="pv-f"><a class="hx-tile pv-card pv-glass pv-ai" href="/planner"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.6a2 2 0 0 0 1.5 1.5L21 12l-5.6 1.9a2 2 0 0 0-1.5 1.5L12 21l-1.9-5.6a2 2 0 0 0-1.5-1.5L3 12l5.6-1.9a2 2 0 0 0 1.5-1.5z"/><path class="f" d="M12 3l1.9 5.6a2 2 0 0 0 1.5 1.5L21 12l-5.6 1.9a2 2 0 0 0-1.5 1.5L12 21l-1.9-5.6a2 2 0 0 0-1.5-1.5L3 12l5.6-1.9a2 2 0 0 0 1.5-1.5z"/></svg></span><span class="pv-txt"><b>Trip planner</b><span class="d">Build a day around your group</span></span><span class="pv-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+        <li class="pv-g"><a class="hx-tile pv-card pv-glass" href="/wilmington-nc-faq"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="f" cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM9.2 9a3 3 0 0 1 5.8 1c0 2-3 2.6-3 4.2M12 17.5h.01"/></svg></span><span class="pv-txt"><b>Visitor FAQ</b><span class="d">The basics, beaches and booking</span></span><span class="pv-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+        <li class="pv-h"><a class="hx-tile pv-card pv-glass" href="/map"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6.5V20l6-2.5 6 2.5 6-2.5V4l-6 2.5zM9 4v13.5M15 6.5V20"/><circle class="f" cx="12" cy="10" r="2.2"/></svg></span><span class="pv-txt"><b>Map</b><span class="d">See it all in one view</span></span><span class="pv-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
       </ul>
+      <p class="pv-credit">Photos via Wikimedia Commons: Island Life in Wrightsville Beach by FOCIIS Photography (CC BY-SA 4.0); the Wilmington Riverwalk by Unexpected Snacks (CC BY-SA 4.0); Wrightsville Beach 1 and 2 by NCSU16 (CC BY-SA 3.0). Resized and lightly color adjusted.</p>
     </div>
   </div>
 </section>
@@ -1278,6 +1303,85 @@ main #explore .cats-grid .cat .cat-live{font-size:.75rem}
 /* Keep offscreen homepage sections out of the first layout and paint. */
 @media(max-width:820px){
   main#main > section:not(#hero){content-visibility:auto;contain-intrinsic-block-size:auto 650px}
+}
+
+/* ---------- plan your visit v2: bento of real photos, glass utility cards, live readout (Dec 2026) ---------- */
+.hx-plan .hx-plan-band{background:radial-gradient(120% 80% at 100% 0%,rgba(46,139,140,.22),transparent 55%),radial-gradient(90% 70% at 0% 100%,rgba(217,199,163,.10),transparent 60%),linear-gradient(180deg,#0E1F33,#0A1828);box-shadow:0 30px 80px rgba(8,18,32,.28)}
+.hx-plan .hx-plan-band::before{background:linear-gradient(rgba(244,241,234,.035) 1px,transparent 1px) 0 0/100% 32px,linear-gradient(90deg,rgba(244,241,234,.035) 1px,transparent 1px) 0 0/32px 100%;-webkit-mask-image:linear-gradient(180deg,#000,transparent 70%);mask-image:linear-gradient(180deg,#000,transparent 70%)}
+.hx-plan .hx-plan-top{display:block;margin-bottom:26px}
+.hx-plan .pv-eyebrow{display:flex;align-items:center;gap:9px;margin:0 0 12px;font:500 11px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.18em;text-transform:uppercase;color:#D9C7A3;max-width:none}
+.hx-plan .pv-dot{width:6px;height:6px;border-radius:50%;background:#4ADE9B;box-shadow:0 0 10px rgba(74,222,155,.8)}
+.hx-plan h2{font-size:clamp(2rem,5.4vw,3.1rem);letter-spacing:-.01em}
+.hx-plan h2 em{color:#D9C7A3}
+.hx-plan .hx-plan-top>p:last-child{margin-top:10px;max-width:520px}
+.pv-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-auto-rows:minmax(190px,auto);grid-template-areas:"a a b c" "a a d e" "f f g h";gap:12px!important}
+.pv-a{grid-area:a}.pv-b{grid-area:b}.pv-c{grid-area:c}.pv-d{grid-area:d}.pv-e{grid-area:e}.pv-f{grid-area:f}.pv-g{grid-area:g}.pv-h{grid-area:h}
+.hx-plan .pv-card{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:0;height:100%;min-height:190px;padding:18px;border-radius:6px;overflow:hidden;color:#F4F1EA;text-decoration:none;background:rgba(244,241,234,.05);border:1px solid rgba(244,241,234,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);transition:transform .45s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .45s}
+.hx-plan .pv-card b{font-family:'Libre Caslon Display',Georgia,serif;font-size:1.2rem;font-weight:400;line-height:1.15}
+.hx-plan .pv-card .d{margin-top:5px;font-size:.84rem;line-height:1.4;color:rgba(244,241,234,.82)}
+.hx-plan .pv-card .d.live{color:#9FE0C8}
+.pv-txt{position:relative;z-index:2;padding-right:44px}
+.pv-ph{position:absolute;inset:0;z-index:-2}
+.pv-ph img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.02);transition:transform 1.2s cubic-bezier(.2,.8,.2,1),filter .6s;filter:saturate(1.06) contrast(1.04)}
+.pv-photo::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,22,38,.10) 0%,rgba(10,22,38,0) 30%,rgba(10,22,38,.55) 62%,rgba(10,22,38,.92) 100%)}
+.pv-photo{border-color:rgba(244,241,234,.18)!important}
+.pv-feature b{font-size:clamp(1.6rem,3.2vw,2.3rem)!important;letter-spacing:-.01em}
+.pv-feature .d{font-size:.95rem!important}
+.pv-tag{position:absolute;z-index:2;top:14px;left:14px;display:inline-flex;align-items:center;gap:7px;padding:6px 9px;font:500 10px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.16em;text-transform:uppercase;color:#F4F1EA;background:rgba(10,22,38,.48);border:1px solid rgba(244,241,234,.2);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.pv-live{width:6px;height:6px;border-radius:50%;background:#4ADE9B;animation:hudping 2.4s ease-out infinite}
+.pv-read{position:absolute;z-index:2;top:46px;left:16px;display:flex;flex-direction:column;gap:6px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+.pv-read>span{font-size:2.6rem;line-height:1;font-weight:400;letter-spacing:-.04em;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.pv-read small{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:rgba(244,241,234,.9)}
+.pv-go{position:absolute;z-index:2;right:14px;bottom:16px;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid rgba(244,241,234,.35);background:rgba(10,22,38,.35);transition:background .3s,border-color .3s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.pv-go svg{width:16px;height:16px;fill:none;stroke:#F4F1EA;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* glass utility cards */
+.pv-glass{justify-content:space-between!important;background:linear-gradient(160deg,rgba(244,241,234,.09),rgba(244,241,234,.02) 60%)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.pv-glass::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(260px circle at var(--mx,80%) var(--my,0%),rgba(159,224,200,.16),transparent 60%);opacity:.9;transition:opacity .3s}
+.hx-plan .pv-glass .ic{width:44px;height:44px;border-radius:50%;background:transparent!important;box-shadow:none!important;border:1px solid rgba(217,199,163,.45);display:grid;place-items:center;margin-bottom:22px}
+.hx-plan .pv-glass .ic svg{width:21px;height:21px;fill:none;stroke:#D9C7A3;stroke-width:1.6}
+.hx-plan .pv-glass .ic svg .f{fill:rgba(217,199,163,.18);stroke:none}
+.pv-ai{background:linear-gradient(120deg,rgba(46,139,140,.28),rgba(14,31,51,.2) 45%,rgba(217,199,163,.16))!important}
+.pv-ai::after{content:"";position:absolute;inset:-1px;z-index:-1;border-radius:inherit;padding:1px;background:conic-gradient(from var(--pva,0deg),transparent 0 60%,rgba(159,224,200,.9) 75%,rgba(217,199,163,.9) 85%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:pvspin 6s linear infinite}
+@property --pva{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes pvspin{to{--pva:360deg}}
+.pv-ai b{font-size:1.45rem!important}
+.pv-credit{margin:16px 0 0;font-size:.7rem;line-height:1.45;color:rgba(244,241,234,.6)}
+@media(hover:hover){
+ .hx-plan .pv-card:hover{transform:translateY(-4px);border-color:rgba(217,199,163,.6)!important;box-shadow:0 22px 50px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08)}
+ .pv-card:hover .pv-ph img{transform:scale(1.09)}
+ .pv-card:hover .pv-go{background:#F4F1EA;border-color:#F4F1EA;transform:translateX(3px)}
+ .pv-card:hover .pv-go svg{stroke:#0E1F33}
+}
+.hx-plan .pv-card:focus-visible{outline:2px solid #F4F1EA;outline-offset:3px}
+/* scroll reveal, only when JS has marked the page ready */
+.pv-reveal .pv-grid>li{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+.pv-reveal .pv-grid>li.pv-in{opacity:1;transform:none}
+@media(max-width:1020px){
+ .pv-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-areas:"a a" "b c" "d e" "f f" "g h";grid-auto-rows:auto}
+ .pv-a .pv-card{min-height:300px}
+}
+@media(max-width:768px){
+ .hx-plan .hx-plan-band{padding:30px 16px 18px}
+ .pv-grid{gap:10px!important}
+ .hx-plan .pv-card{min-height:200px;padding:14px;flex-direction:column;align-items:stretch}
+ .hx-plan .pv-a .pv-card{min-height:280px}
+ .hx-plan .pv-glass{min-height:150px}
+ .hx-plan .pv-f .pv-card{min-height:120px}
+ .hx-plan .pv-f .ic{margin-bottom:14px}
+ .hx-plan .pv-card b{font-size:1.06rem}
+ .hx-plan .pv-card .d{font-size:.8rem}
+ .pv-txt{padding-right:30px}
+ .pv-go{width:30px;height:30px;right:10px;bottom:12px}
+ .pv-tag{top:10px;left:10px;padding:5px 7px;font-size:9px;letter-spacing:.12em}
+ .pv-read{top:40px;left:12px}
+ .pv-read>span{font-size:2.1rem}
+ .pv-read small{font-size:.64rem;gap:2px 8px}
+ .hx-plan .pv-glass .ic{width:40px;height:40px;margin-bottom:16px}
+}
+@media(prefers-reduced-motion:reduce){
+ .pv-ai::after,.pv-live{animation:none}
+ .pv-ph img,.hx-plan .pv-card,.pv-go{transition:none}
+ .pv-reveal .pv-grid>li{opacity:1;transform:none;transition:none}
 }
 /* ShoreList design tokens: the single source of truth for color and type. Linked last on every page.
    Palette: Harbor Navy, Sailcloth, Dune Sand, Sea Glass, Signal Red (one small accent), Weathered Teak (optional).
