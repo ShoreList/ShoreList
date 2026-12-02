@@ -255,8 +255,8 @@
       '<input type="text" id="sp-input" role="combobox" aria-expanded="true" aria-controls="sp-list" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Try: kids today, date night, gifts under $25" aria-label="Search ShoreList tours, events, beaches and shop" />' +
       '' + (SR ? '<button type="button" class="sp-mic" aria-label="Search by voice" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>' : '') + '<button type="button" class="sp-esc" aria-label="Close search">Close</button></div>' +
       '<div class="sp-chips" role="group" aria-label="Common questions"></div>' +
-      '<p class="sp-note">Matches ShoreList listings by rules, not AI. Prices and times come from each page.</p><p class="sp-fix" role="status"></p><div class="sp-und"></div><div class="sp-answ" role="status" aria-live="polite"></div><div class="sp-ref" role="group" aria-label="Narrow these results"></div>' +
-      '<ul class="sp-list" id="sp-list" role="listbox" aria-label="Results"></ul><div class="sp-none"></div>' +
+      '<p class="sp-note">Matches ShoreList listings by rules, not AI. Prices and times come from each page.</p><p class="sp-fix"></p><div class="sp-und"></div><div class="sp-answ" role="status" aria-live="polite"></div><div class="sp-ref" role="group" aria-label="Narrow these results"></div>' +
+      '<ul class="sp-list" id="sp-list" role="listbox" aria-label="Results"></ul><div class="sp-none" aria-live="polite"></div>' +
       '<div class="sp-foot"><span class="sp-wx"></span><span>Up and down to move, Enter to open</span><span>Esc to close</span></div></div>';
     document.body.appendChild(ov);
     input = ov.querySelector('#sp-input'); list = ov.querySelector('#sp-list');
@@ -317,12 +317,14 @@
     if (window.ShoreFront && ShoreFront.learn) ShoreFront.learn(it);
   }
   /* Follow-up taps: narrow what is on screen without retyping. Only offers what the query does not already say. */
-  var REFINE = [['Lower price first', 'cheap', /\b(cheap|cheaper|free|under)\b/], ['For kids', 'with kids', /\b(kids?|family|children)\b/], ['Downtown', 'downtown', /downtown|riverwalk|wrightsville|carolina beach|kure/], ['This weekend', 'this weekend', /weekend|tonight|today|tomorrow/]];
+  var REFINE = [['Under $50', 'under $50', /\b(cheap|cheaper|cheapest|free|under|below|max|budget)\b|\$/], ['For kids', 'with kids', /\b(kids?|family|children)\b/], ['Downtown', 'downtown', /downtown|riverwalk|wrightsville|carolina beach|kure/], ['This weekend', 'this weekend', /weekend|tonight|today|tomorrow/]];
   function refine(q) {
     var box = ov.querySelector('.sp-ref'), n = norm(q);
     if (!n || !results.length) { box.innerHTML = ''; box.classList.remove('on'); return; }
     var opts = REFINE.filter(function (r) { return !r[2].test(n); });
-    if (results.every(function (it) { return it.t === 'shop'; })) opts = opts.filter(function (r) { return r[1] === 'cheap'; });
+    if (!results.some(function (it) { return it.t === 'event'; })) opts = opts.filter(function (r) { return r[1] !== 'this weekend'; });   /* dates only narrow events */
+    if (results.every(function (it) { return it.t === 'shop'; })) opts = opts.filter(function (r) { return r[1] === 'under $50'; });
+    opts = opts.filter(function (r) { return r[1] !== 'under $50' || search(q + ' under $50').length; });   /* never offer a tap that empties the list */
     box.innerHTML = opts.length ? '<span>Narrow</span>' + opts.map(function (r) { return '<button type="button" data-add="' + esc(r[1]) + '">' + esc(r[0]) + '</button>'; }).join('') : '';
     box.classList.toggle('on', !!opts.length);
   }
@@ -362,14 +364,15 @@
         if (seq !== AI.seq) return null;
         var f = JSON.parse(out), parts = (f.activity || []).slice(0, 3);
         if (f.who) parts.push(f.who); if (f.when) parts.push(f.when); if (f.place) parts.push(f.place);
-        if (f.maxPrice > 0 && /\d/.test(q)) parts.push('under $' + f.maxPrice);   /* a budget only when the visitor typed a number */
+        var typed = window.ShoreFront && ShoreFront.parse ? ShoreFront.parse(q).max : null;
+        if (typed != null) parts.push('under $' + typed);   /* the budget is always the one the visitor typed, never the model's */
         return parts.length ? parts.join(' ') : null;
       });
     }).catch(function () { return null; });
   }
   function aiAssist(q) {
     clearTimeout(AI.t);
-    if (AI.state === 'none' || norm(q).split(' ').length < 4) return;
+    if (AI.state === 'none' || norm(q).split(' ').length < 4 || results.length >= 3) return;
     AI.t = setTimeout(function () {
       aiQuery(q).then(function (rq) {
         /* Only steps in when the rules found little, adds below what they found, and never while the visitor is moving through the list. */
@@ -443,7 +446,7 @@
     if (e.key !== 'Tab') return;
     var f = Array.prototype.filter.call(ov.querySelectorAll('input, button, .sp-none a, .sp-answ a'), function (el) { return el.offsetParent !== null && !el.disabled; });
     if (!f.length) return;
-    var i = f.indexOf(document.activeElement), n = e.shiftKey ? i - 1 : i + 1;
+    var i = f.indexOf(document.activeElement), n = i < 0 ? (e.shiftKey ? f.length - 1 : 0) : (e.shiftKey ? i - 1 : i + 1);
     e.preventDefault();
     f[(n + f.length) % f.length].focus();
   }

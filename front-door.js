@@ -52,14 +52,14 @@
     else if (/\btoday\b|right now|\bnow\b/.test(n) && !/best|conditions|beach report/.test(n)) out.when = 'today';
     else if (/tomorrow/.test(n)) out.when = 'tomorrow';
     else if (/weekend|saturday|sunday/.test(n)) out.when = 'weekend';
-    var m = raw.match(/(?:under|below|less than|max|up to|cheaper than)\s*\$?\s*(\d{1,4})/) || raw.match(/\$\s*(\d{1,4})\s*(?:or less|and under|max)/);
+    var m = raw.match(/(?:under|undr|udner|below|less? th[ae]n|max|up to|cheaper than)\s*\$?\s*(\d{1,4})/) || raw.match(/\$?\s*(\d{1,4})\s*(?:dollars?\s*)?(?:or less|and under|max)\b/);
     if (m) out.max = +m[1];
     TOWNS.forEach(function (t) { if (!out.town && t[1].test(n)) out.town = t[0]; });
     var I = out.intents;
     if (/(best|which|where).*(beach|surf|swim)|beach (conditions|report)|best conditions|surf report|\bflag\b|\btide|\bweather\b/.test(n)) I.conditions = 1;
     if (/rainy|\brains?\b|raining|indoor|storm/.test(n)) I.rain = 1;
     if (/where to eat|\beat\b|food|dinner|lunch|brunch|coffee|restaurant|\bbar\b|drinks/.test(n)) I.picks = 1;
-    if (/with kids|\bkids?\b|family|children|toddler/.test(n)) I.kids = 1;
+    if (/with kids|\bkids?\b|family|children|toddler|little ones/.test(n)) I.kids = 1;
     if (/\bfree\b/.test(n)) I.free = 1;
     if (/romantic|date night|\bdate\b|anniversary|couples?|honeymoon/.test(n)) I.romance = 1;
     if (/fishing|\bfish\b|charter|offshore|inshore/.test(n)) I.fishing = 1;
@@ -144,7 +144,7 @@
   var SYN = {
     kayaking: 'kayak', kayaks: 'kayak', canoe: 'kayak', paddling: 'paddleboard', paddleboarding: 'paddleboard', sup: 'paddleboard',
     dolphin: 'wildlife dolphin', dolphins: 'wildlife dolphin', birds: 'wildlife birding', birding: 'wildlife birding', turtles: 'wildlife turtle',
-    boat: 'cruise boat', boats: 'cruise boat', sailing: 'sailboat', sail: 'sailboat', yacht: 'sailboat cruise', haunted: 'ghost', spooky: 'ghost', ghosts: 'ghost',
+    boat: 'boat cruises', boats: 'boat cruises', sailing: 'sailboat', sail: 'sailboat', yacht: 'sailboat cruise', haunted: 'ghost', spooky: 'ghost', ghosts: 'ghost',
     historic: 'history', historical: 'history', architecture: 'history architecture', bars: 'happy hour bar', drinks: 'happy hour bar', cocktails: 'speakeasy bar', pub: 'bar',
     biking: 'bike', bicycle: 'bike', cycling: 'bike', ebike: 'ebike bike', surfing: 'surf', surfboard: 'surf', fish: 'fishing', angling: 'fishing',
     food: 'eat restaurant', restaurants: 'eat restaurant', dinner: 'eat restaurant dinner', lunch: 'eat restaurant', brunch: 'eat brunch', coffee: 'coffee cafe',
@@ -153,13 +153,14 @@
     film: 'film', movie: 'film', movies: 'film', concerts: 'music concert', concert: 'music concert'
   };
   /* Typo tolerance: a query word we do not know snaps to the closest word in the listings (one slip for short words, two for long). */
-  var VOCAB = null;
+  var VOCAB = null, VSET = {};
+  function known(w) { return !!VSET[w]; }
   function vocab(list) {
     if (VOCAB) return VOCAB;
     var v = {};
     (list || []).forEach(function (it) { norm((it.title || '') + ' ' + (it.kw || '') + ' ' + (it.sub || '') + ' ' + (it.tags || []).join(' ')).split(' ').forEach(function (w) { if (w.length > 2 && !/^\d+$/.test(w)) v[w] = 1; }); });
     Object.keys(SYN).forEach(function (k) { v[k] = 1; SYN[k].split(' ').forEach(function (x) { v[x] = 1; }); });
-    VOCAB = Object.keys(v); return VOCAB;
+    VSET = v; VOCAB = Object.keys(v); return VOCAB;
   }
   function dist(a, b, max) {
     if (Math.abs(a.length - b.length) > max) return max + 1;
@@ -189,15 +190,16 @@
    'house home church cemetery fort lighthouse pier dock docks marina harbor bridge mansion castle ship lake river island ocean sand shell shells ' +
    'ferry train trains plane airport taxi shuttle drive driving horse horses horseback farm farms market markets festival fair parade fireworks ' +
    'christmas holiday holidays halloween thanksgiving easter quiet private group groups luxury romantic hidden view views sunset sunrise ' +
-   'ticket tickets price prices cost deal deals coupon card cards map maps directions near nearby close open closed hours local locals').split(' ').forEach(function (w) { GUARD[w] = 1; });
+   'ticket tickets price prices cost deal deals coupon card cards map maps directions near nearby close open closed hours local locals ' +
+   'under less than below above over camp camps spot spots kart karts karting rainy then them they place places dollars').split(' ').forEach(function (w) { GUARD[w] = 1; });
   var fixCache = {};
   function fix(w, list) {
     if (w.length < 4 || /^\d+$/.test(w) || GUARD[w]) return w;
     if (fixCache[w] != null) return fixCache[w];
     var V = vocab(list);
-    if (V.indexOf(w) > -1) return (fixCache[w] = w);
-    if (w.indexOf('f') > -1 && V.indexOf(w.replace(/f/g, 'ph')) > -1) return (fixCache[w] = w.replace(/f/g, 'ph'));
-    if (/s$/.test(w) && V.indexOf(w.slice(0, -1)) > -1) return (fixCache[w] = w.slice(0, -1));
+    if (known(w)) return (fixCache[w] = w);
+    if (w.indexOf('f') > -1 && known(w.replace(/f/g, 'ph'))) return (fixCache[w] = w.replace(/f/g, 'ph'));
+    if (/s$/.test(w) && known(w.slice(0, -1))) return (fixCache[w] = w.slice(0, -1));
     var max = w.length >= 8 ? 2 : 1, best = w, bd = max + 1;
     for (var k = 0; k < V.length; k++) { var d = dist(w, V[k], max); if (d < bd || (d === bd && V[k][0] === w[0] && best[0] !== w[0])) { bd = d; best = V[k]; if (!d) break; } }
     return (fixCache[w] = bd <= max ? best : w);
@@ -207,6 +209,7 @@
     var words = norm(q).split(' ').filter(Boolean).map(function (w) { return exact ? w : fix(w, list); });
     var out = [];
     words.forEach(function (w) { out.push(w); if (SYN[w]) SYN[w].split(' ').forEach(function (x) { if (out.indexOf(x) < 0) out.push(x); }); });
+    if (/\bon the water\b/.test(norm(q))) 'kayak paddleboard sailboat cruises wildlife'.split(' ').forEach(function (x) { if (out.indexOf(x) < 0) out.push(x); });
     return out.join(' ');
   }
   /* Context and local learning: weather now, time of day, and which kinds of listing this visitor opens (kept on this device only). */
@@ -264,23 +267,32 @@
   /* The spelling the engine actually searched, when it differs from what was typed; the palette shows it with an undo. */
   var LAST_FIX = '';
   function lastFix() { return LAST_FIX; }
+  /* Spelling help is a last resort: what the visitor typed is searched first, and a respelling is used (and shown, with an undo)
+     only when the words as typed find nothing. Adding or dropping a plural s is silent. */
   function search(list, q, n, opts) {
     var src = list || items || [];
-    var nq = norm(q), exact = !!(opts && opts.exact);
     LAST_FIX = '';
-    if (!nq) return suggestions(src).slice(0, n || 8);
-    if (!exact) {
-      var changed = false, shown = String(q).trim().split(/\s+/).map(function (tok) {
-        var core = norm(tok); if (!core || core.indexOf(' ') > -1) return tok;
-        var f = fix(core, src);
-        if (f === core || f === core.replace(/s$/, '')) return tok;
-        changed = true; return f;
-      }).join(' ');
-      if (changed) LAST_FIX = shown;
-    }
-    nq = clean(q, src, exact);
-    var p = parse(nq), raw = parse(q);
-    p.max = raw.max;   /* a typed budget is read from the words as typed, so "$25 or less" keeps its $ */
+    if (!norm(q)) return suggestions(src).slice(0, n || 8);
+    var plain = core(src, q, n, true);
+    if (opts && opts.exact) return plain;
+    var changed = [], shown = String(q).trim().split(/\s+/).map(function (tok) {
+      var c = norm(tok); if (!c || c.indexOf(' ') > -1) return tok;
+      var f = fix(c, src);
+      if (f === c || f + 's' === c || c + 's' === f) return tok;
+      changed.push([c, f]); return tok.toLowerCase().replace(c, f);
+    }).join(' ');
+    if (!changed.length) return core(src, q, n, false);
+    var r = core(src, shown, n, false);
+    /* When the words as typed already find something, a respelling wins only for long words (7+ letters) whose fix names the top result, like a town. */
+    var sure = r.length && changed.every(function (x) { return x[0].length >= 7 && norm(r[0].title).indexOf(x[1]) > -1; });
+    if (plain.length && !sure) return plain;
+    if (r.length) LAST_FIX = shown;
+    return r;
+  }
+  function core(src, q, n, exact) {
+    var nq = clean(q, src, exact);
+    var p = parse(nq);
+    p.max = parse(q).max;   /* a typed budget is read from the words as typed, so "$25 or less" keeps its $ */
     var I = p.intents, win = range(p.when), aff = affinity(), hour = nyHour();
     var stop = { the: 1, and: 1, for: 1, with: 1, from: 1, this: 1, that: 1, your: 1, you: 1, what: 1, can: 1, find: 1, plan: 1, which: 1, today: 1, tonight: 1, cheap: 1, cheaper: 1, cheapest: 1, affordable: 1, budget: 1, tour: 1, tours: 1, weekend: 1, under: 1, best: 1, right: 1, now: 1, some: 1, things: 1, thing: 1, good: 1, build: 1, day: 1, one: 1, show: 1, please: 1, give: 1, tell: 1, know: 1 };
     var tokens = nq.split(' ').filter(function (t) { return t.length > 2 && !stop[t] && !/^\d+$/.test(t); }), intent = intentOf(nq), scored = [];
@@ -289,7 +301,7 @@
     /* Subject words (kayak, ghost, cruise) must appear in a result; modifier words (kids, cheap, weekend, a town) only re-rank. */
     var MOD = /^(kids?|family|families|children|child|toddlers?|little|ones|cheap|cheaper|cheapest|affordable|budget|inexpensive|free|downtown|riverwalk|weekend|saturday|sunday|tomorrow|date|night|romantic|couples?|rainy|rain|raining|indoor|indoors|gifts?|shop|buy|eat|food|dinner|lunch|brunch|events?|fun|something|our|two|wrightsville|carolina|kure|beach|wilmington|near|around|wanna|want|need|looking|ideas?|stuff|activities|activity|family|friendly)$/;
     var subject = tokens.filter(function (t) { return !MOD.test(t); });
-    var need = subject.length && Object.keys(I).some(function (k) { return I[k] && k !== 'book'; });
+    var need = subject.length && (p.town || Object.keys(I).some(function (k) { return I[k] && k !== 'book'; }));
     function run(strict) {
     scored = [];
     src.forEach(function (it) {
@@ -306,7 +318,7 @@
       if (!text && tokens.length && !specific && !p.when && !p.town && p.max == null) return;
       if (strict && !subject.some(function (t) { return hasWord(hay, t) || hasWord(hay, t + 's') || (t.length > 3 && /s$/.test(t) && hasWord(hay, t.slice(0, -1))); })) return;
       if (it.t === 'cat' && text >= 14) s += 8;
-      if (cheap) s += price === 0 ? 16 : (price != null && price <= 40 ? 12 : (price != null && price > 90 ? -8 : 0));
+      if (cheap && (it.t === 'tour' || it.t === 'shop' || it.t === 'event') && price != null) s += price === 0 ? 16 : (price != null && price <= 40 ? 12 : (price != null && price > 90 ? -8 : 0));
       if (I.kids && /museum|nature|wildlife|family|kids|all ages|aquarium|garden|science|children/.test(hay)) s += 28;
       if (I.rain) { if (/museum|indoor|theater|theatre|market|shore picks|ghost|gallery/.test(hay)) s += 30; if (/surf|kayak|paddle|beach chair|fishing|jet/.test(hay)) s -= 40; }
       if (I.romance) { if (/sunset|riverwalk|downtown|wine|happy hour|music|dinner|garden|art|theatre|theater|cruise|21/.test(hay)) s += 30; if (/kids|children/.test(hay)) s -= 10; }
@@ -330,7 +342,7 @@
     });
     }
     run(need);
-    if (need && !scored.length && !subject.some(function (t) { var V = vocab(src); return V.indexOf(t) > -1 || V.indexOf(t.replace(/s$/, '')) > -1; })) run(false);
+    if (need && !scored.length && !subject.some(function (t) { vocab(src); return known(t) || known(t.replace(/s$/, '')); })) run(false);
     scored.sort(function (a, b) { return b.s - a.s; });
     return scored.slice(0, n || 8).map(function (x) { return x.it; });
   }
