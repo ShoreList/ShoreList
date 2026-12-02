@@ -992,7 +992,7 @@ window.addEventListener('load',function(){
   function $(id){return document.getElementById(id);}
   var allowed=[];
   function safeUrl(u){var m=/^https:\/\/([a-z0-9.-]+)\//i.exec(u||'');if(!m)return '';var h=m[1].toLowerCase();if(!allowed.length)return u;return allowed.some(function(a){return h===a||h.slice(-a.length-1)==='.'+a;})?u:'';}
-  var gear=null,gearBusy=false;
+  var gear=null,gearBusy=false,gearFails=0;
   var data={collections:[],items:[]},town='all',type='all',motif='all',q='',sortBy='feat',coll='all',PER=6,PAGE=12,shownN=PAGE;
   var TYPES=[['tops','Crewnecks and tees'],['hats','Caps and beanies'],['prints','Art prints'],['coolers','Can coolers'],['ornaments','Ornaments'],['bags','Totes and bags'],['beach','Beach goods']];
   function byId(id){return data.items.filter(function(i){return i.id===id;})[0];}
@@ -1078,11 +1078,12 @@ window.addEventListener('load',function(){
   }
   /* Search also covers Gear and Home (shop-beach-house.json), loaded on the first search so the page itself stays light. */
   function loadGear(){
-    if(gear||gearBusy)return;gearBusy=true;
+    if(gear||gearBusy||gearFails>1)return;gearBusy=true;
     fetch('/shop-beach-house.json').then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json();}).then(function(j){
       gear=(j&&Array.isArray(j.items)?j.items:[]).filter(function(i){return i&&/^[a-z0-9-]+$/.test(String(i.id||''))&&i.name&&safeUrl(i.url||'');});
+      gear.forEach(function(i){if(!/^https:\/\/cdn\.shopify\.com\//.test(i.img||''))i.img='';});gearBusy=false;
       var f=document.activeElement,sh=$('shelves');if(q.trim()&&!(f&&sh&&sh.contains(f)))render();
-    },function(){gearBusy=false;});
+    },function(){gearBusy=false;gearFails++;if(q.trim())render();});
   }
   function gearHits(needle){
     if(!gear||!needle||town!=='all'||type!=='all'||motif!=='all'||coll!=='all')return [];
@@ -1134,7 +1135,8 @@ window.addEventListener('load',function(){
       }
     }
     $('cnt').textContent=pieces(total)+(narrowed?' shown':'');
-    $('shelves').innerHTML=html||'<p class="empty" style="padding:40px 0">Nothing matches that. Try a beach name or a color, or <button class="tlink" type="button" data-clear="1">clear the filters</button>.</p>';
+    var waiting=!html&&needle&&!gear&&gearBusy&&town==='all'&&type==='all'&&motif==='all'&&coll==='all';
+    $('shelves').innerHTML=html||(waiting?'<p class="empty" style="padding:40px 0">Searching Gear and Home.</p>':'')||'<p class="empty" style="padding:40px 0">Nothing matches that. Try a beach name or a color, or <button class="tlink" type="button" data-clear="1">clear the filters</button>.</p>';
   }
   /* Lead cards follow catalog.startHere. The gifts under $35 row stays under that list. Not a sales-rank row: we have no order data. Do not add the Banks Channel crewneck. */
   var FIRST_SCREEN=['sea-oats-carolina-coast-kiss-cut-vinyl-sticker-3-inch','wrightsville-can-cooler','wrightsville-ornament-2026','airlie-oak-wilmington-all-over-print-zip-pouch'];
