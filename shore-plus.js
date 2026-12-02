@@ -237,7 +237,7 @@
     }).catch(function () { if (seq === ansSeq) box.innerHTML = '<div class="sp-ans">Live conditions are not loading right now. <a href="/wilmington-weather">Open the beach report</a></div>'; });
   }
   var ov, input, list, fab, active = -1, results = [], lastFocus = null, EXACT = false;
-  var BUDGET = /\s*(?:(?:under|undr|udner|below|less? th[ae]n|max|up to|cheaper than)\s*\$?\s*\d{1,4}|\$\s*\d{1,4}\s*(?:or less|and under|max)\b|\d{1,4}\s*dollars?\s*(?:or less|and under|max)\b)/i;
+  var BUDGET = /\s*(?:(?:under|undr|udner|below|less? th[ae]n|max|up to|cheaper than)\s*\$?\s*\d{1,4}|\$\s*\d{1,4}\s*(?:or less|and under|max)\b|\d{1,4}\s*(?:dollars?|bucks)\s*(?:or less|and under|max)\b)/i;
 
   function build() {
     if (ov) return;
@@ -392,15 +392,20 @@
   }
   function aiAssist(q) {
     clearTimeout(AI.t);
-    if (AI.state === 'none' || norm(q).split(' ').length < 4 || results.length >= 3) return;
+    var fbk = function () { return window.ShoreFront && ShoreFront.lastFallback && ShoreFront.lastFallback(); };   /* labeled starting points are not an answer, so they count as none */
+    var wasFb = fbk();
+    if (AI.state === 'none' || norm(q).split(' ').length < 4 || (results.length >= 3 && !wasFb)) return;
     if (window.ShoreFront && ShoreFront.needs && ShoreFront.needs(q)) return;   /* a stated need (access, pets, diet) is never loosened by a rewrite */
     AI.t = setTimeout(function () {
       aiQuery(q).then(function (rq) {
         /* Only steps in when the rules found little, adds below what they found, and never while the visitor is moving through the list. */
-        if (!rq || input.value !== q || AI.moved || results.length >= 3) return;
-        var seen = {}, better = results.concat(search(rq)).filter(function (it) { if (seen[it.url]) return false; seen[it.url] = 1; return true; }).slice(0, 8);
-        if (!better.length || better.length === results.length && better.every(function (it, i) { return it === results[i]; })) return;
+        if (!rq || input.value !== q || AI.moved || (results.length >= 3 && !wasFb)) return;
+        var found = search(rq);
+        if (fbk() || !found.length) return;   /* the rewrite must find a real match, or the honest notice stays */
+        var seen = {}, better = (wasFb ? [] : results).concat(found).filter(function (it) { if (seen[it.url]) return false; seen[it.url] = 1; return true; }).slice(0, 8);
+        if (!better.length || !wasFb && better.length === results.length && better.every(function (it, i) { return it === results[i]; })) return;
         results = better; paint(q);
+        if (wasFb) { var fxe = ov.querySelector('.sp-fix'); fxe.innerHTML = ''; fxe.classList.remove('on'); }
         var und = ov.querySelector('.sp-und');
         clearTimeout(ansT);
         ov.querySelector('.sp-note').textContent = 'Chrome\u2019s built-in AI read your words on this device. Every result is a ShoreList listing; prices and times come from each page.';
