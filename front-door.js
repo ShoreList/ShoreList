@@ -169,7 +169,7 @@
     food: 'eat restaurant', restaurants: 'eat restaurant', dinner: 'eat restaurant dinner', lunch: 'eat restaurant', brunch: 'eat brunch', coffee: 'coffee cafe',
     shirt: 'tee', shirts: 'tee', tshirt: 'tee', sweatshirt: 'crewneck', sweater: 'crewneck', cap: 'hat', souvenirs: 'souvenir', present: 'gift', presents: 'gift',
     massage: 'wellness spa', yoga: 'wellness yoga', photographer: 'photography', photos: 'photography', picnic: 'picnics', museum: 'museums', aquarium: 'aquarium museums',
-    pet: 'pet dog', pets: 'pets dogs',
+    pet: 'pet dog', pets: 'pets dogs', pup: 'dog', pups: 'dogs', puppy: 'dog', puppies: 'dogs', doggy: 'dog', canine: 'dog',
     pizza: 'eat restaurant', tacos: 'eat restaurant', sushi: 'eat restaurant', seafood: 'eat restaurant', burger: 'eat restaurant', burgers: 'eat restaurant', bbq: 'eat restaurant', barbecue: 'eat restaurant', oysters: 'eat restaurant', shrimp: 'eat restaurant', beer: 'happy hour bar', brewery: 'happy hour bar', breweries: 'happy hour bar',
     film: 'film', movie: 'film', movies: 'film', concerts: 'music concert', concert: 'music concert'
   };
@@ -299,8 +299,8 @@
   ('are how any get got all out has who why was not too also only else other much many lot lots let lets kind maybe really place places spot spots options recommend suggestions suggest cool nice great top rated local locals visit visitors trip open close closer closest nearby happening going bored fun new first time our its was who whats anything everything somewhere ideas good awesome amazing popular famous worth must favorite favorites love loves people persons guests group groups').split(' ').forEach(function (w) { FILLER[w] = 1; });
   /* filler that can still be part of a name ("open mic", "new years", "first surfboard") stays searchable, it just never narrows */
   /* a requirement the visitor typed (access, pets) is never answered with general starting points */
-  var NEEDS = /wheel ?ch[ai]+r|weelchair|accessib|accessab|acessib|\bada\b|handicap|mobility|stroller|\bpets?\b|\bdogs?\b|service animal|allerg|gluten|glutn|vegan|vegn|vegen|vegetarian|kosher|halal/;
-  var NEED_KINDS = [/wheel ?ch[ai]+r|weelchair|accessib|accessab|acessib|\bada\b|handicap|mobility/, /stroller/, /\bpets?\b|\bdogs?\b|service animal/, /allerg/, /gluten|glutn/, /vegan|vegn|vegen/, /vegetarian/, /kosher/, /halal/];
+  var NEEDS = /wheel ?ch[ai]+r|weelchair|accessib|accessab|acessib|\bada\b|handicap|mobility|stroller|\bpets?\b|\bdogs?\b|\bpups?\b|pupp(?:y|ies)|doggy|canine|service animal|allerg|gluten|glutn|vegan|vegn|vegen|vegetarian|kosher|halal/;
+  var NEED_KINDS = [/wheel ?ch[ai]+r|weelchair|accessib|accessab|acessib|\bada\b|handicap|mobility/, /stroller/, /\bpets?\b|\bdogs?\b|\bpups?\b|pupp(?:y|ies)|doggy|canine|service animal/, /allerg/, /gluten|glutn/, /vegan|vegn|vegen/, /vegetarian/, /kosher/, /halal/];
   /* the needs a query names (access, pets, diet), so callers never answer it with listings that do not say so */
   function needs(q) { var n = norm(q).replace(/hot dogs?/g, ''); return NEED_KINDS.some(function (k) { return k.test(n); }); }
   var NAMEISH = { open: 1, close: 1, 'new': 1, first: 1, time: 1, spot: 1, spots: 1, place: 1, places: 1, people: 1, persons: 1, guests: 1, group: 1, groups: 1 };
@@ -352,6 +352,9 @@
     /* Only a word that names something in our listings (title, tags, keywords) can be a subject; filler such as "top", "local" or "are" never narrows. */
     vocab(src);
     var subject = tokens.filter(function (t) { return !(needQ.length && NEEDS.test(t)) && !/^(?:friendly|accessible|allowed|allow|bring)$/.test(t) && !MOD.test(t) && !FILLER[t] && (SUBJ[t] || SUBJ[t.replace(/s$/, '')] || SUBJ[t + 's']); });
+    /* with a stated need, a word we cannot read (a typo, a place we do not list) is not dropped: the need alone never answers for it */
+    var unread = needQ.length && tokens.some(function (t) { return !NEEDS.test(t) && !/^(?:friendly|accessible|allowed|allow|bring|hotdog)$/.test(t) && !MOD.test(t) && !FILLER[t] && !SUBJ[t] && !SUBJ[t.replace(/s$/, '')] && !SUBJ[t + 's']; });
+    if (unread) return [];
     var need = subject.length && (needQ.length || p.town || p.max != null || p.when || Object.keys(I).some(function (k) { return I[k] && k !== 'book'; }));
     function run(strict) {
     scored = [];
@@ -394,7 +397,7 @@
     });
     }
     run(need);
-    if (need && !scored.length && !subject.some(function (t) { vocab(src); return known(t) || known(t.replace(/s$/, '')); })) run(false);
+    if (need && !needQ.length && !scored.length && !subject.some(function (t) { vocab(src); return known(t) || known(t.replace(/s$/, '')); })) run(false);
     /* an open question made only of everyday words ("where can i go", "how much") gets the best starting points, not an empty list */
     if (!scored.length && p.max == null && !p.when && !subject.length && !NEEDS.test(nq.replace(/hot dogs?/g, '')) && nq.split(' ').some(function (t) { return FILLER[t] || STOP[t]; })) {
       /* a leftover word we do not know ("pizza", "helicopter") means this is not an answer, so the caller says so */
