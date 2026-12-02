@@ -393,6 +393,7 @@
   function aiAssist(q) {
     clearTimeout(AI.t);
     if (AI.state === 'none' || norm(q).split(' ').length < 4 || results.length >= 3) return;
+    if (window.ShoreFront && ShoreFront.needs && ShoreFront.needs(q)) return;   /* a stated need (access, pets, diet) is never loosened by a rewrite */
     AI.t = setTimeout(function () {
       aiQuery(q).then(function (rq) {
         /* Only steps in when the rules found little, adds below what they found, and never while the visitor is moving through the list. */
@@ -429,6 +430,7 @@
       var hasBudget = window.ShoreFront && ShoreFront.parse && ShoreFront.parse(q).max != null;
       none.innerHTML = hasBudget && search(q.replace(BUDGET, ' ')).length
         ? '<p class="sp-empty">Nothing matches \u201c' + esc(q) + '\u201d at that price.<br/><button type="button" class="sp-drop" data-drop="1">Show every price</button></p>'
+        : window.ShoreFront && ShoreFront.needs && ShoreFront.needs(q) ? '<p class="sp-empty">No listing mentions that yet.<br/>Ask the operator before you book, or <a href="/category">browse all experiences</a>.</p>'
         : '<p class="sp-empty">Nothing matches \u201c' + esc(q) + '\u201d yet.<br/>Try a plain word like <em>surf</em>, <em>ghost</em> or <em>events</em>, or <a href="/category">browse all experiences</a>.</p>';
       none.classList.add('on');
       input.removeAttribute('aria-activedescendant'); input.setAttribute('aria-expanded', 'false'); active = -1; refine(q); return;
