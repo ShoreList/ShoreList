@@ -3,6 +3,7 @@
 //   node tools/ingest-shopify-products.mjs --in products.json --plan tools/shopify-ingest-plan.json          (dry run, prints the diff)
 //   node tools/ingest-shopify-products.mjs --in products.json --plan tools/shopify-ingest-plan.json --write  (applies it)
 //   add --only handle-a,handle-b to run part of a plan.
+//   add --beach-house-only to run just the plan's beachHouse section (supplier home decor, see below).
 //
 // --in accepts the full https://shorelist.myshopify.com/products.json?limit=250 response ({products:[...]}), a bare
 // array of products, or the compact form that tools/shopify-compact.md describes (fields h, t, v, im).
@@ -19,6 +20,12 @@
 //    netlify/functions/shop-product.js from the handle, so the catalog never stores them (they are printed for the record)
 //  - a product with no lookbook image is held, not listed (override only with --allow-no-lookbook, RJ's approval)
 //  - copy has no em or en dashes and none of the banned wording
+//
+// Beach House (plan.beachHouse): coastal home decor from independent makers and suppliers, sold through Shopify Collective
+// and shipped by the supplier. These go to shop-beach-house.json (not shop-catalog.json items[]) so they never land on a town shelf,
+// in the made-to-order copy or in the merch design gate. Their photos are the maker's own product photos, not print mockups,
+// so the lookbook hold does not apply. Unlike items[], an entry is refreshed from products.json on every run (price,
+// variants, images), and its variant book goes into shop-variants.json for the on-site picker.
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -26,6 +33,7 @@ const args = process.argv.slice(2);
 const opt = (k) => { const i = args.indexOf('--' + k); return i < 0 ? null : args[i + 1]; };
 const WRITE = args.includes('--write');
 const ALLOW_NO_LOOKBOOK = args.includes('--allow-no-lookbook'); // only with RJ's approval
+const BEACH_ONLY = args.includes('--beach-house-only');
 const inFile = opt('in');
 const planFile = opt('plan') || 'tools/shopify-ingest-plan.json';
 const only = opt('only') ? new Set(opt('only').split(',')) : null;
@@ -33,6 +41,9 @@ if (!inFile) { console.error('usage: --in <products.json> [--plan file] [--only 
 
 const ROOT = path.resolve(new URL('..', import.meta.url).pathname);
 const CAT_FILE = path.join(ROOT, 'shop-catalog.json');
+const VAR_FILE = path.join(ROOT, 'shop-variants.json');
+const HOUSE_FILE = path.join(ROOT, 'shop-beach-house.json');
+const houseBook = fs.existsSync(HOUSE_FILE) ? JSON.parse(fs.readFileSync(HOUSE_FILE, 'utf8')) : { items: [] };
 const STORE = 'https://shorelist.myshopify.com';
 const CDN = /^https:\/\/cdn\.shopify\.com\/s\/files\/1\/0686\/5213\/8580\/files\//;
 const BANNED = /[–—]|yacht club|beach club|\best\.? ?\d{4}|since \d{4}|heritage|legacy brand|handcrafted in|made in usa/i;
@@ -58,7 +69,7 @@ function normalize(p) {
   }
   const file = (src) => String(src).split('?')[0];
   return {
-    handle: p.handle, title: p.title, id: p.id, options: (p.options || []).map((o) => o.name + ':' + o.values.join('/')),
+    handle: p.handle, title: p.title, id: p.id, vendor: p.vendor || '', optionList: (p.options || []).map((o) => ({ name: o.name, values: o.values })), options: (p.options || []).map((o) => o.name + ':' + o.values.join('/')),
     variants: (p.variants || []).map((v) => ({ id: v.id, title: v.title, options: [v.option1, v.option2, v.option3].filter(Boolean), price: Number(v.price), available: !!v.available, image: v.featured_image ? file(v.featured_image.src).split('/').pop() : null })),
     images: (p.images || []).map((m) => {
       const f = file(m.src);
@@ -102,7 +113,7 @@ if (WRITE) for (const c of plan.collections || []) if (!collIds.has(c.id)) { cat
 
 // ---- items
 const added = [], removed = [];
-for (const e of plan.items || []) {
+for (const e of BEACH_ONLY ? [] : plan.items || []) {
   if (only && !only.has(e.handle)) continue;
   const L = `item ${e.handle}`;
   const p = products.get(e.handle);
@@ -151,6 +162,47 @@ for (const e of plan.items || []) {
   added.push({ item, replaces: e.replaces || [], reason: e.reason });
 }
 
+// ---- Beach House (supplier home decor)
+const house = [], houseVariants = {};
+const bh = plan.beachHouse || null;
+if (bh) {
+  const roomIds = new Set((bh.rooms || []).map((r) => r.id));
+  for (const r of bh.rooms || []) { clean(`room ${r.id} name`, r.name); clean(`room ${r.id} blurb`, r.blurb); if (!/^[a-z0-9-]+$/.test(r.id || '')) fail(`room id ${r.id}`); }
+  for (const e of bh.items || []) {
+    if (only && !only.has(e.handle)) continue;
+    const L = `beach house ${e.handle}`;
+    const p = products.get(e.handle);
+    if (!p) { fail(`${L}: not in products.json (draft or not on the online store?)`); continue; }
+    if (ids.has(e.handle)) fail(`${L}: also in items[]; a product lives in one place`);
+    if (!roomIds.has(e.room)) fail(`${L}: unknown room ${e.room}`);
+    for (const k of ['name', 'alt', 'meta']) clean(`${L} ${k}`, e[k]);
+    for (const f of e.facts || []) { clean(`${L} fact label`, f[0]); clean(`${L} fact`, f[1]); }
+    // supplier pieces: never say local or made by ShoreList
+    if (/\blocal\b|handmade in wilmington|made by shorelist/i.test([e.name, e.alt, e.meta].join(' '))) fail(`${L}: says local or made by ShoreList`);
+    if (!p.variants.some((v) => v.available)) { fail(`${L}: no available variant`); continue; }
+    if (!p.images.length) { fail(`${L}: no images`); continue; }
+    const avail = p.variants.filter((v) => v.available).map((v) => v.price);
+    const lo = Math.min(...avail), hi = Math.max(...avail);
+    if (!(lo > 0)) { fail(`${L}: bad price`); continue; }
+    const lead = p.images[e.imgIndex ?? 0] || p.images[0];
+    const rest = p.images.filter((m) => m !== lead).slice(0, 5);
+    const it = { id: e.handle, room: e.room, name: e.name, vendor: p.vendor, url: `${STORE}/products/${e.handle}`, img: sized(lead.file, 1000), alt: e.alt, meta: e.meta, price: lo };
+    if (hi !== lo) it.from = true;
+    if (rest.length) it.gallery = rest.map((m) => ({ src: raw(m.file), alt: e.name, styled: false }));
+    if (Array.isArray(e.facts) && e.facts.length) it.facts = e.facts;
+    it.store = 'shopify';
+    it.added = (houseBook.items || []).find((x) => x.id === e.handle)?.added || new Date().toISOString().slice(0, 10);
+    for (const u of [it.img, ...(it.gallery || []).map((g) => g.src)]) if (!CDN.test(u)) fail(`${L}: image url off CDN ${u}`);
+    house.push(it);
+    const opts = (p.optionList || []).filter((o) => !(o.name === 'Title' && o.values.length === 1));
+    houseVariants[e.handle] = {
+      options: opts.length ? opts : [{ name: 'Title', values: ['Default Title'] }],
+      variants: p.variants.map((v) => ({ id: v.id, title: v.title, options: v.options, price: v.price, available: v.available, image: v.image ? raw(v.image) : raw(lead.file) })),
+    };
+    console.log(`+ beach house ${e.handle} -> ${e.room}  $${lo}${it.from ? ' (from)' : ''}  ${p.variants.length} variants  ${p.images.length} photos  ${p.vendor}`);
+  }
+}
+
 // replacements: only what the plan names and gives a reason for
 for (const a of added) for (const r of a.replaces) {
   if (r === a.item.id) continue;
@@ -176,8 +228,22 @@ if (WRITE) {
     let last = -1; cat.items.forEach((x, k) => { if (x.shelf === a.item.shelf) last = k; });
     if (last >= 0) cat.items.splice(last + 1, 0, a.item); else cat.items.push(a.item);
   }
-  fs.writeFileSync(CAT_FILE, JSON.stringify(cat, null, 1) + '\n');
-  console.log(`\nwrote shop-catalog.json: +${added.length} items, -${removed.length}`);
+  if (bh) {
+    const order = new Map((bh.items || []).map((e, k) => [e.handle, k]));
+    const merged = new Map((houseBook.items || []).map((x) => [x.id, x]));
+    for (const it of house) merged.set(it.id, it);
+    const out = {
+      note: plan.beachHouse_note || houseBook.note,
+      rooms: (bh.rooms || []).map((r) => ({ id: r.id, name: r.name, blurb: r.blurb })),
+      items: [...merged.values()].filter((x) => order.has(x.id)).sort((a, b) => order.get(a.id) - order.get(b.id)),
+    };
+    fs.writeFileSync(HOUSE_FILE, JSON.stringify(out, null, 1) + '\n');
+    const book = JSON.parse(fs.readFileSync(VAR_FILE, 'utf8'));
+    Object.assign(book, houseVariants);
+    fs.writeFileSync(VAR_FILE, JSON.stringify(book));
+  }
+  if (added.length || removed.length) fs.writeFileSync(CAT_FILE, JSON.stringify(cat, null, 1) + '\n');
+  console.log(`\nwrote shop-catalog.json and shop-beach-house.json: +${added.length} items, -${removed.length}, beach house ${house.length}`);
 } else {
-  console.log(`\ndry run: +${added.length} items, -${removed.length}. Add --write to apply.`);
+  console.log(`\ndry run: +${added.length} items, -${removed.length}, beach house ${house.length}. Add --write to apply.`);
 }

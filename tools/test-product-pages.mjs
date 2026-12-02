@@ -3,12 +3,16 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 
 const cat = JSON.parse(fs.readFileSync('shop-catalog.json', 'utf8'));
+const houseBook = JSON.parse(fs.readFileSync('shop-beach-house.json', 'utf8'));
 const variantBook = JSON.parse(fs.readFileSync('shop-variants.json', 'utf8'));
 const handleOf = (url) => {
   const m = /\/products\/([a-z0-9-]+)/i.exec(String(url || ''));
   return m ? m[1].toLowerCase() : '';
 };
 const items = (cat.items || []).filter((i) => i && (i.store === 'shopify' || /myshopify\.com\/products\//.test(i.url || '')) && handleOf(i.url));
+// Beach House supplier decor gets the same product pages, bag picker and checkout link.
+const house = (houseBook.items || []).filter((i) => i && handleOf(i.url)).map((i) => ({ ...i, house: true }));
+items.push(...house);
 const sm = fs.readFileSync('sitemap.xml', 'utf8');
 const fails = [];
 const bad = (m) => fails.push(m);
@@ -42,7 +46,7 @@ for (const i of items) {
     if (destination.pathname !== `/cart/${one.id}:1` || cta[2] !== 'Add to cart') {
       bad(`${handle}: single available variant does not have its exact cart link`);
     }
-  } else if (destination.pathname !== `/products/${handle}` || cta[2] !== 'Choose color and size') {
+  } else if (destination.pathname !== `/products/${handle}` || cta[2] !== (i.house ? 'Choose options' : 'Choose color and size')) {
     bad(`${handle}: shoppers must choose their variant before checkout`);
   }
   for (const m of h.matchAll(/<script>([\s\S]*?)<\/script>/g)) {
@@ -62,4 +66,4 @@ if (fails.length) {
   console.error(fails.join('\n'));
   process.exit(1);
 }
-console.log(`ok: ${items.length} product pages on shorelist.net`);
+console.log(`ok: ${items.length} product pages on shorelist.net (${house.length} Beach House)`);

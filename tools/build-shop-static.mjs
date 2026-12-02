@@ -1,12 +1,14 @@
 #!/usr/bin/env node
 // Writes the crawlable, no-JavaScript parts of shop.html from shop-catalog.json:
 //   - collection blocks, the four first-screen "Gifts under $35" cards (FIRST_SCREEN below), and the Product/ItemList + FAQPage JSON-LD
+//   - the Beach House band (supplier home decor from shop-beach-house.json, linking /shop/home-decor)
 // The FAQPage JSON-LD is built from the visible FAQ text in shop.html, so the two cannot disagree.
 // Run: node tools/build-shop-static.mjs   (node tools/build-shop-static.mjs --check exits 1 if shop.html is stale)
 import fs from 'node:fs';
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const cat = JSON.parse(fs.readFileSync('shop-catalog.json', 'utf8'));
+const houseBook = JSON.parse(fs.readFileSync('shop-beach-house.json', 'utf8'));
 const byId = new Map(cat.items.map((i) => [i.id, i]));
 const ri = (cat.retired && cat.retired.items) || {};
 const retired = new Set(Array.isArray(ri) ? ri.map((r) => (typeof r === 'string' ? r : r.id)) : Object.keys(ri));
@@ -29,10 +31,21 @@ const collections = BLOCKS.filter((b) => cat.collections.some((c) => c.id === b.
     const img = cv && (cv.lookbook || cv.img);
     return `<a class="cblock${k === 0 ? ' wide' : ''}" href="/shop?collection=${esc(b.id)}#results" data-coll="${esc(b.id)}"><div class="cp">${img ? `<img src="${esc(img.replace(/_1920x(\.\w+)$/, k === 0 ? '_1280x$1' : '_960x$1'))}" alt="" loading="lazy" decoding="async" width="1200" height="${k === 0 ? 514 : 900}"/>` : ''}</div><h3>${esc(c.name)}</h3><p>${esc(b.line)}</p><span class="go">View the collection</span></a>`;
   });
+// Beach House: supplier home decor kept out of items[] (see tools/ingest-shopify-products.mjs). Shown as a collection block and a band.
+const house = Array.isArray(houseBook.items) ? houseBook.items : [];
+const houseById = new Map(house.map((i) => [i.id, i]));
+const houseCover = houseById.get('navy-blue-gray-seafoam-five-stripe-rope-basket') || house[0];
+const HOUSE_BAND = ['navy-blue-gray-seafoam-five-stripe-rope-basket', 'oceans-whisper-sea-shell-candle-jesmonite-vessel', 'oyster-shell-trinket-dish', 'handwoven-alpaca-throw-blanket-lustrous-blue-nawi-collection'];
+const houseHandle = (u) => (String(u || '').match(/\/products\/([a-z0-9-]+)/i) || [])[1] || '';
+const houseBand = !house.length ? '' : (() => {
+  const picks = HOUSE_BAND.map((id) => houseById.get(id)).filter(Boolean);
+  const nUnder = house.filter((i) => i.price < 80).length;
+  return `<section class="bh-band" id="beach-house" aria-labelledby="bhH"><div class="bh-band-tx"><p class="bh-kick">New in the shop</p><h2 id="bhH">The Beach House</h2><p>Coastal home decor for a house near the water, from Wrightsville Beach to Nantucket. ${house.length} pieces from independent makers and suppliers, sorted by room, ${nUnder} of them under $80.</p><a class="sbtn" href="/shop/home-decor">Shop the Beach House</a></div><ul class="bh-band-grid">${picks.map((i) => `<li><a href="/shop/products/${esc(houseHandle(i.url))}"><span class="bh-ph"><img src="${esc(i.img.replace(/_1000x(\.\w+)$/, '_480x$1'))}" alt="${esc(i.alt)}" loading="lazy" decoding="async" width="480" height="600"/></span><b>${esc(i.name)}</b><i>${esc(money(i))}</i></a></li>`).join('')}</ul></section>`;
+})();
 // Shopify storefront collections. These are not on-page filters, so they have no data-coll.
 const shopifyCollections = [
   { href: '/prints', name: 'Art & Prints', line: 'Framed prints from Wrightsville Beach, Carolina Beach and Kure Beach.', img: 'https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-lookbook-wrightsville-beach-sailfish-framed-art-print_960x.jpg', alt: 'Framed Wrightsville Beach sailfish art print in a coastal study, rendered mockup' },
-  { href: '/shop#collections', name: 'Home Decor', line: 'Ornaments, mugs, pillows and towels for the house.', img: 'https://cdn.shopify.com/s/files/1/0686/5213/8580/files/5833881298279680083_2048.jpg', alt: 'Airlie Oak Wilmington throw pillow' },
+  ...(houseCover ? [{ href: '/shop/home-decor', name: 'The Beach House', line: 'Coastal home decor by room: throws, linens, lanterns, shell candles and baskets.', img: houseCover.img.replace(/_1000x(\.\w+)$/, '_960x$1'), alt: houseCover.alt }] : [{ href: '/shop#collections', name: 'Home Decor', line: 'Ornaments, mugs, pillows and towels for the house.', img: 'https://cdn.shopify.com/s/files/1/0686/5213/8580/files/5833881298279680083_2048.jpg', alt: 'Airlie Oak Wilmington throw pillow' }]),
   { href: '/shop?collection=shore-gear#results', name: 'Gear', line: 'Coolers, totes and pouches for the boat and the beach.', img: 'https://cdn.shopify.com/s/files/1/0686/5213/8580/files/1681256103521192887_2048_1000x.jpg?v=1795412454', alt: 'Airlie Oak Wilmington all over print tote bag' },
 ].map((c) => `<a class="cblock" href="${esc(c.href)}" rel="noopener"><div class="cp"><img src="${esc(c.img)}" alt="${esc(c.alt)}" loading="lazy" decoding="async" width="1200" height="900"/></div><h3>${esc(c.name)}</h3><p>${esc(c.line)}</p><span class="go">View the collection</span></a>`);
 collections.push(...shopifyCollections);
@@ -86,6 +99,7 @@ const put = (name, body) => { html = html.replace(new RegExp(`(<!--SHOP-STATIC:$
 put('collections', `<div class="cblocks" id="cblocks">${collections.join('')}</div>`);
 put('wbfeat', wbCards.join('\n'));
 put('cards', cards.join('\n'));
+if (html.includes('<!--SHOP-STATIC:beachhouse-->')) put('beachhouse', houseBand);
 put('lcp', lcp);
 if (fs.existsSync('index.html')) { let ix = fs.readFileSync('index.html', 'utf8'); ix = ix.replace(/(<!--SHOP-STATIC:homeband-->)[\s\S]*?(<!--\/SHOP-STATIC:homeband-->)/, (_, a, z) => `${a}\n    ${homeBand}\n    ${z}`); if (process.argv.includes('--check')) { if (ix !== fs.readFileSync('index.html', 'utf8')) { console.error('index.html shop band is stale: run node tools/build-shop-static.mjs'); process.exit(1); } } else fs.writeFileSync('index.html', ix); }
 put('ld', `<script type="application/ld+json">${JSON.stringify(ld)}</script>`);

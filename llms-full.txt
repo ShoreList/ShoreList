@@ -25,7 +25,7 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Parking: https://shorelist.net/wilmington-nc-parking
 - Weather, tides and surf conditions: https://shorelist.net/wilmington-weather https://shorelist.net/cams
 - Where to eat: https://shorelist.net/shore-picks
-- Souvenirs, apparel, gifts and art prints: https://shorelist.net/shop https://shorelist.net/gift-guide https://shorelist.net/shop/wrightsville-beach https://shorelist.net/shop/carolina-beach https://shorelist.net/shop/kure-beach https://shorelist.net/shop/wilmington https://shorelist.net/shop/harbor-goods https://shorelist.net/prints https://shorelist.net/wilmington-nc-gifts https://shorelist.net/wrightsville-beach-souvenirs https://shorelist.net/wrightsville-beach-christmas-ornament
+- Souvenirs, apparel, gifts and art prints: https://shorelist.net/shop https://shorelist.net/gift-guide https://shorelist.net/shop/wrightsville-beach https://shorelist.net/shop/carolina-beach https://shorelist.net/shop/kure-beach https://shorelist.net/shop/wilmington https://shorelist.net/shop/harbor-goods https://shorelist.net/shop/home-decor https://shorelist.net/prints https://shorelist.net/wilmington-nc-gifts https://shorelist.net/wrightsville-beach-souvenirs https://shorelist.net/wrightsville-beach-christmas-ornament
 
 ## Experiences and pages
 - Ghost Tours: Guided walks through Wilmington's historic streets with local guides. https://shorelist.net/things-to-do/ghost-tours
@@ -91,6 +91,7 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Legal and policies: Terms, privacy and refund policy https://shorelist.net/legal
 - Gift finder: Ask Wrighty for ShoreList gifts under $25, $35 or $50 https://shorelist.net/gift-finder
 - Holiday gift guide: Wrightsville Beach holiday gifts under $25, $35 and $50 https://shorelist.net/holiday-gift-guide
+- Beach house decor at the ShoreList Beach House: Coastal home decor from independent makers: throws, pillows, table linens, lanterns, candles, shells and baskets https://shorelist.net/shop/home-decor
 - Rooted in Memory: The Gullah Geechee Vision of Jonathan Green: Greater Wilmington · Cameron Art Museum https://shorelist.net/events/rooted-in-memory-the-gullah-geechee-visi-2026-06-19.html
 - Enchanted Airlie: 5:30 PM · Greater Wilmington · Airlie Gardens https://shorelist.net/events/enchanted-airlie-2026-11-27.html
 - Public Tour: 1:00 PM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10002075-1796216400-17962182-514a2a56-2026-12-02.html
@@ -248,6 +249,37 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Kure Beach Can Cooler: kure-beach · $12 https://shorelist.net/shop/products/kure-beach-can-cooler.html
 - Wrightsville Beach Christmas Ornament 2026: wrightsville-beach · $32 https://shorelist.net/shop/products/wrightsville-beach-christmas-ornament-2026.html
 - Wrightsville Beach Scallop Shell Printed Mug: wrightsville-beach · $31 https://shorelist.net/shop/products/wrightsville-beach-scallop-shell-printed-mug.html
+- Handwoven Alpaca Throw, Lustrous Blue: Beach House · $230 https://shorelist.net/shop/products/handwoven-alpaca-throw-blanket-lustrous-blue-nawi-collection.html
+- Handwoven Alpaca Throw, Copper and Navy: Beach House · $280 https://shorelist.net/shop/products/handwoven-alpaca-throw-blanket-copper-navy-camilo-kallpa-collection.html
+- Handwoven Alpaca Throw, Copper and Coral: Beach House · $280 https://shorelist.net/shop/products/handwoven-alpaca-throw-blanket-copper-coral-kallpa-collection.html
+- Addy Delft Floral Cotton Throw: Beach House · $148 https://shorelist.net/shop/products/blue-floral-jacquard-woven-throw-blanket-reversible-cotton-throw-made-in-usa-addy-delft.html
+- Henry Stone Herringbone Cotton Throw: Beach House · $148 https://shorelist.net/shop/products/neutral-herringbone-jacquard-woven-throw-blanket-reversible-cotton-throw-made-in-usa-henry-stone.html
+- Coastal Blue Silk Velvet Ikat Pillow Cover, 16 x 24: Beach House · $85 https://shorelist.net/shop/products/coastal-blue-silk-velvet-ikat-throw-pillow-cover-16-x-24.html
+- Chios Blue Pillow Cover, 16 x 24: Beach House · $120 https://shorelist.net/shop/products/chios-throw-pillow-cover-16-x-24.html
+- Santorini Pillow Cover, 22 x 22: Beach House · $160 https://shorelist.net/shop/products/santorini-throw-pillow-cover-22-x-22.html
+- Urchin Sage Tufted Wool Pillow: Beach House · $200 https://shorelist.net/shop/products/urchin-sage-tufted-pillow.html
+- Porto Indigo Linen Table Runner, 16 x 90: Beach House · $120 https://shorelist.net/shop/products/porto-print-indigo-linen-table-runner-16x90-goldie-home.html
+- Blue Cross-Hatch Linen Table Runner, 16 x 90: Beach House · $120 https://shorelist.net/shop/products/blue-cross-hatch-linen-table-runner-16x90-goldie-home.html
+- Lisbon Stripe Linen Table Runner: Beach House · $120 https://shorelist.net/shop/products/lisbon-stripe-linen-table-runner-hand-painted-goldie-home.html
+- Oyster Shell Salt Dish with Mother of Pearl Spoon: Beach House · $29 https://shorelist.net/shop/products/oyster-shell-salt-pepper-caviar-dish-with-mother-of-pearl-mini-spoon.html
+- Oyster Shell Trinket Dish: Beach House · $20 https://shorelist.net/shop/products/oyster-shell-trinket-dish.html
+- Open Wood Lanterns with Glass Hurricanes, Set of 2: Beach House · $159.95 https://shorelist.net/shop/products/open-wood-lantern-with-glass-hurricane-set-of-2.html
+- Bronze Candle Lantern with Glass Hurricane: Beach House · $92.95 https://shorelist.net/shop/products/bronze-metal-candle-holder-with-glass-hurricane-stand.html
+- Rattan Table Lamp with Linen Shade: Beach House · $177.95 https://shorelist.net/shop/products/contemporary-rattan-table-lamp-with-linen-shade-natural-matte-black-white.html
+- Ocean's Whisper Shell Candle: Beach House · $22 https://shorelist.net/shop/products/oceans-whisper-sea-shell-candle-jesmonite-vessel.html
+- Jesmonite Seashell Candle: Beach House · $25 https://shorelist.net/shop/products/jesmonite-seashell-candle.html
+- Architectural Seashell Beeswax Candle: Beach House · $24 https://shorelist.net/shop/products/architectural-seashell-design-beeswax-candle.html
+- Seashell and Starfish Dough Bowl Candle: Beach House · $45 https://shorelist.net/shop/products/handcrafted-seashell-starfish-soy-wax-candle-farmhouse-summer-decor-triple-wooden-wicks.html
+- Conch Republic Escape Candle Tin: Beach House · $28.99 https://shorelist.net/shop/products/conch-republic-escape-travel-tin.html
+- White Coral Tree Sculpture: Beach House · $227.82 https://shorelist.net/shop/products/white-resin-coral-tree.html
+- White Coral Sculpture: Beach House · $112.84 https://shorelist.net/shop/products/white-coral-resin-sculpture.html
+- Spiked Spondylus Shell with Barnacles: Beach House · $95 https://shorelist.net/shop/products/spiked-spondylus-shell-with-barnacles-coastal-decor-display-shell-5-4.html
+- Hand-Painted Oyster Shell on a Wood Stand: Beach House · $25 https://shorelist.net/shop/products/hand-painted-oyster-shells-with-wooden-stands-unique-coastal-art-by-local-artist.html
+- White Wood Sailboat Bookends: Beach House · $75 https://shorelist.net/shop/products/white-wood-sail-boat-decorative-bookends.html
+- Tan and Navy Rope Basket: Beach House · $39.95 https://shorelist.net/shop/products/tan-navy-blue-rope-basket.html
+- Five Stripe Rope Basket, Navy and Light Blue: Beach House · $39.95 https://shorelist.net/shop/products/navy-blue-blue-light-blue-five-stripe-rope-basket.html
+- Five Stripe Rope Basket, Navy and Seafoam: Beach House · $39.95 https://shorelist.net/shop/products/navy-blue-gray-seafoam-five-stripe-rope-basket.html
+- Savar Seagrass Basket with Handle, Large: Beach House · $80 https://shorelist.net/shop/products/handwoven-storage-basket-savar-basket-with-handle-l.html
 
 ## Guides and answers by activity
 

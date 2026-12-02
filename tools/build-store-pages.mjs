@@ -8,6 +8,8 @@ const SITE = 'https://shorelist.net';
 const MAIL = 'rj@shorelist.net';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const cat = JSON.parse(fs.readFileSync(new URL('../shop-catalog.json', import.meta.url), 'utf8'));
+const houseUrl = new URL('../shop-beach-house.json', import.meta.url);
+const houseBook = fs.existsSync(houseUrl) ? JSON.parse(fs.readFileSync(houseUrl, 'utf8')) : { items: [] }; // optional: no file, no Beach House page
 const byId = new Map(cat.items.map((i) => [i.id, i]));
 
 const FOOT = `<footer class="ev-foot"><div>&copy; 2026 ShoreList LLC &middot; Wilmington, NC &amp; the Beaches</div><div><a href="/events">Events Guide</a><a href="/things-to-do">Things to Do</a><a href="/shore-picks">Shore Picks</a><a href="/where-to-stay">Where to Stay</a><a href="/wilmington-weather">Weather</a><a href="/guides">PDF Guides</a><a href="/prints">Art Prints</a><a href="/shipping-returns">Shipping &amp; Returns</a><a href="/size-guide">Size Guide</a><a href="/gift-guide">Gift Guide</a><a href="/how-we-verify">How we verify</a><a href="/legal">Privacy &amp; Terms</a></div></footer>`;
@@ -137,6 +139,9 @@ const shipBody = `<ul class="tp-short">
 
 <h2>One shop</h2>
 <p>The embroidered and printed apparel, the beach gear, the can coolers, the ornaments and the framed prints are all in the ShoreList shop and check out together in one bag. The organic cotton market tote is the one piece that opens on its own page and checks out there. Order it with other pieces and you get two orders, which may arrive on different days.</p>
+
+<h2 id="beach-house">Beach House pieces</h2>
+<p>The <a href="/shop/home-decor">Beach House</a> pieces come from independent makers and suppliers and ship directly from them, not from our print partners. They go in the same bag and check out together with everything else, but they are not made to order, and an order with several pieces can arrive in more than one parcel. The made-to-order notes on this page are about ShoreList apparel and goods. If a Beach House piece arrives damaged, write to <a href="mailto:${MAIL}">${MAIL}</a> with your order number and photos, and we will take it up with the maker for you.</p>
 
 <h2>Shipping cost</h2>
 <p>US orders of $75 or more ship free by standard shipping, applied automatically at checkout. Below $75, the shipping cost for your address is shown at checkout before you pay. International shipping is charged at checkout.</p>
@@ -377,6 +382,73 @@ if (harbor.length) {
     ld: harborLd,
     wide: true,
     ogImage: `${SITE}/shop-art/harbor-salt-wash-sloop-garment-dyed-tee.webp`,
+  });
+}
+
+// The Beach House is the shop's home decor section: coastal pieces from independent makers and suppliers (shop-beach-house.json
+// items[], written by tools/ingest-shopify-products.mjs from the live products.json). Cards open the normal product
+// pages, which use the one on-site bag and checkout. Nothing here says the pieces are made by ShoreList or made to order.
+const houseItems = Array.isArray(houseBook.items) ? houseBook.items : [];
+const houseRooms = (Array.isArray(houseBook.rooms) ? houseBook.rooms : []).filter((r) => houseItems.some((i) => i.room === r.id));
+if (houseItems.length && houseRooms.length) {
+  const HOUSE_MAKER = { 'www.goldie-home.com': 'Goldie Home' };
+  const makerOf = (i) => HOUSE_MAKER[i.vendor] || i.vendor || '';
+  const handleOfUrl = (u) => (String(u || '').match(/\/products\/([a-z0-9-]+)/i) || [])[1] || '';
+  const small = (u) => String(u).replace(/_1000x(\.\w+)$/, '_600x$1');
+  const under = 80;
+  const nUnder = houseItems.filter((i) => i.price < under).length;
+  let first = true;
+  const hcard = (i) => {
+    const eager = first; first = false;
+    return `<li data-price="${esc(i.price)}"><a href="/shop/products/${esc(handleOfUrl(i.url))}" data-item-id="${esc(i.id)}"><img src="${esc(small(i.img))}" alt="${esc(i.alt)}" width="600" height="750" ${eager ? 'loading="eager"' : 'loading="lazy"'} decoding="async"/><span class="gg-name">${esc(i.name)}</span><span class="gg-price">${price(i)}</span>${makerOf(i) ? `<span class="gg-line">${esc(makerOf(i))}</span>` : ''}</a></li>`;
+  };
+  const roomNav = `<nav class="bh-rooms" aria-label="Beach House rooms">${houseRooms.map((r) => `<a href="#${esc(r.id)}">${esc(r.name)} <span>${houseItems.filter((i) => i.room === r.id).length}</span></a>`).join('')}<button type="button" class="bh-u80" id="bhUnder" aria-pressed="false" hidden>Under $${under} <span>${nUnder}</span></button></nav>`;
+  const roomHtml = houseRooms.map((r) => {
+    const list = houseItems.filter((i) => i.room === r.id);
+    return `<section class="gg-sec bh-room" id="${esc(r.id)}" aria-labelledby="${esc(r.id)}-h"><h2 id="${esc(r.id)}-h">${esc(r.name)}</h2><p>${esc(r.blurb)}</p><ul class="gg-grid">${list.map(hcard).join('')}</ul><p class="bh-none" hidden>Nothing in this room is under $${under} right now.</p></section>`;
+  }).join('\n');
+  const houseFaq = [
+    ['Who makes the Beach House pieces?', 'Independent makers and suppliers. ShoreList picks each piece for a coastal house, and the maker is named on every product page. ShoreList did not make them.'],
+    ['How does checkout work?', 'Beach House pieces go in the same bag as the rest of the ShoreList shop and check out together on one secure page. Each piece ships directly from its maker or supplier, so an order with several pieces can arrive in more than one parcel.'],
+    ['How much is shipping, and when will it arrive?', 'Shipping, tax and the delivery estimate for your address are shown at checkout, before you pay. We do not quote delivery times for these pieces because each maker ships on its own schedule.'],
+    ['What if something arrives damaged?', 'Write to <a href="mailto:' + MAIL + '">' + MAIL + '</a> with your order number and photos, and we will take it up with the maker for you.'],
+  ];
+  const houseBody = `${roomNav}
+<p class="tp-note">Every piece here comes from an independent maker or supplier and ships directly from them. Open a piece to see its maker, photos and options, then add it to the same bag as the rest of the shop. Prices are before shipping and tax.</p>
+${roomHtml}
+<section class="gg-sec" id="more" aria-labelledby="bh-more-h"><h2 id="bh-more-h">More for the house</h2><p>ShoreList&rsquo;s own printed mugs, tea towels and throw pillows, with the Wrightsville sloop, the lifeguard stand and the Airlie Oak, are in the <a href="/shop?collection=shore-gear#results">main shop</a>. Framed coastal prints are on the <a href="/prints">art prints page</a>, and gifts by budget are in the <a href="/gift-guide">gift guide</a>.</p></section>
+<section class="tp-faq" id="faq"><h2>Beach House questions</h2>${houseFaq.map(([q, a]) => `<h3>${q}</h3><p>${a}</p>`).join('')}</section>
+<script>
+(function(){
+  var b=document.getElementById('bhUnder');if(!b)return;b.hidden=false;
+  b.addEventListener('click',function(){
+    var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on?'true':'false');
+    [].forEach.call(document.querySelectorAll('.bh-room'),function(s){
+      var shown=0;[].forEach.call(s.querySelectorAll('li[data-price]'),function(li){var hide=on&&Number(li.getAttribute('data-price'))>=${under};li.hidden=hide;if(!hide)shown++;});
+      var none=s.querySelector('.bh-none');if(none)none.hidden=shown>0;
+    });
+  });
+})();
+</script>`;
+  const houseLd = [
+    { '@context': 'https://schema.org', '@type': 'ItemList', name: 'ShoreList Beach House', itemListElement: houseItems.map((i, n) => {
+      const url = `${SITE}/shop/products/${handleOfUrl(i.url)}`;
+      return { '@type': 'ListItem', position: n + 1, item: { '@type': 'Product', name: i.name, url, image: i.img, description: i.meta, ...(makerOf(i) ? { brand: { '@type': 'Brand', name: makerOf(i) } } : {}), offers: i.from ? { '@type': 'AggregateOffer', priceCurrency: 'USD', lowPrice: i.price, offerCount: 1, availability: 'https://schema.org/InStock', url } : { '@type': 'Offer', priceCurrency: 'USD', price: i.price, availability: 'https://schema.org/InStock', url } } };
+    }) },
+    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: houseFaq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) },
+  ];
+  const cover = houseItems.find((i) => i.id === 'navy-blue-gray-seafoam-five-stripe-rope-basket') || houseItems[0];
+  out['shop/home-decor.html'] = page({
+    slug: 'shop/home-decor',
+    title: 'Beach House Decor and Coastal Home Decor | ShoreList',
+    desc: 'Beach house decor for Wilmington and Wrightsville Beach homes: alpaca throws, linen runners, lanterns, shell candles and rope baskets from independent makers.',
+    eye: 'The Beach House',
+    h1: 'Beach house decor, <em>Nantucket to Wrightsville</em>',
+    lede: `Coastal home decor for a house near the water, from Wrightsville Beach to Nantucket. ${houseItems.length} pieces from independent makers and suppliers, sorted by room: throws and pillows, table linens, lanterns and candles, shells and coral, and baskets.`,
+    body: houseBody,
+    ld: houseLd,
+    wide: true,
+    ogImage: String(cover.img).replace(/_1000x(\.\w+)$/, '_1200x$1'),
   });
 }
 
