@@ -36,7 +36,20 @@ body.shop nav.sl-hdr{position:sticky;top:0;z-index:60}
 nav.sl-hdr .sl-tools button{min-height:44px;min-width:44px;padding:0 12px;border:0;background:none;color:#F4F1EA;font:500 .76rem var(--sans);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
 nav.sl-hdr .sl-tools button:hover{opacity:.8}
 nav.sl-hdr .sl-tools svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-@media(min-width:861px){nav.sl-hdr.shop-nav .sl-links{margin:0 auto;gap:clamp(14px,2.2vw,32px)}nav.sl-hdr.shop-nav .sl-links a.sl-exp{margin-left:clamp(8px,2vw,28px);padding-left:clamp(14px,2.2vw,32px);border-left:1px solid rgba(217,199,163,.3)}}
+/* seven shop links: below 1241 px they fold into the burger so Search and Bag always stay in view */
+nav.sl-hdr.shop-nav .sl-tools{flex:none}nav.sl-hdr.shop-nav .sl-tools button{white-space:nowrap}
+@media (min-width:921px) and (max-width:1240px){
+ nav.sl-hdr.shop-nav .sl-burger{display:block}
+ nav.sl-hdr.shop-nav .sl-links{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;margin:0;padding:8px clamp(16px,3.2vw,40px) 18px;background:#0E1F33;border-bottom:1px solid rgba(217,199,163,.12);display:none;max-height:calc(100dvh - 64px);overflow-y:auto;overscroll-behavior:contain}
+ nav.sl-hdr.shop-nav.open .sl-links{display:flex}
+ nav.sl-hdr.shop-nav .sl-links a{padding:14px 2px;font-size:.84rem;border-bottom:1px solid rgba(217,199,163,.08)}
+ nav.sl-hdr.shop-nav .mobile-social{display:flex;flex-wrap:wrap;gap:0 18px;border-top:1px solid rgba(217,199,163,.22)}
+ nav.sl-hdr.shop-nav .mobile-social a{min-height:44px}
+ nav.sl-hdr.shop-nav.open .sl-burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+ nav.sl-hdr.shop-nav.open .sl-burger span:nth-child(2){opacity:0}
+ nav.sl-hdr.shop-nav.open .sl-burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+}
+@media(min-width:1241px){nav.sl-hdr.shop-nav .sl-links{margin:0 auto;gap:clamp(14px,2.2vw,32px)}nav.sl-hdr.shop-nav .sl-links a.sl-exp{margin-left:clamp(8px,2vw,28px);padding-left:clamp(14px,2.2vw,32px);border-left:1px solid rgba(217,199,163,.3)}}
 
 /* hero */
 .hero{background:var(--sail)}
@@ -105,6 +118,7 @@ a.hero-img:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .town i,.mtile i{display:block;font:500 .7rem var(--mono);font-style:normal;letter-spacing:.14em;text-transform:uppercase;margin-top:8px}
 /* before the script runs, the town links are plain text tiles with a rule */
 .town:not(:has(.tp)){border-top:1px solid var(--sand);padding:18px 0}
+.chip.town{display:inline-block;padding:0 16px;border-top:1px solid var(--line)}
 .mtile.empty .tp{display:flex;align-items:center;justify-content:center;background:var(--sail);border:1px dashed var(--line)}
 .mtile.empty .tp span{font:500 .7rem var(--mono);letter-spacing:.14em;text-transform:uppercase}
 

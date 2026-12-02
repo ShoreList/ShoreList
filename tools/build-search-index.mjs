@@ -65,6 +65,7 @@ const pages = [
   ['Legal and policies', 'Terms, privacy and refund policy', '/legal', 'terms privacy refund cancellation policy legal'],
   ['Gift finder', 'Ask Wrighty for ShoreList gifts under $25, $35 or $50', '/gift-finder', 'gift finder wrighty presents under 25 35 50 for him for her for the home'],
   ['Holiday gift guide', 'Wrightsville Beach holiday gifts under $25, $35 and $50', '/holiday-gift-guide', 'holiday christmas gift guide ornament wrightsville'],
+  ['Gear and Home: beach house decor picked by ShoreList', 'The second ShoreList store: unbranded throws, pillows, a rattan lamp, baskets, Turkish towels and beach totes from independent makers', '/shop/home-decor', 'gear and home beach house home decor coastal decor alpaca throw blanket pillow lamp rope basket seagrass basket turkish towel beach towel beach tote surf poncho bottle opener'],
 ];
 for (const [title, sub, url, kw] of pages) items.push({ t: 'page', title, sub, url, kw });
 
@@ -91,6 +92,7 @@ for (const e of events) {
 }
 
 const catalog = JSON.parse(fs.readFileSync(new URL('../shop-catalog.json', import.meta.url), 'utf8'));
+const houseBook = JSON.parse(fs.readFileSync(new URL('../shop-beach-house.json', import.meta.url), 'utf8'));
 for (const p of catalog.items || []) {
   if (!p || !p.name || !p.url) continue;
   const handle = String(p.url).split('/products/')[1] || '';
@@ -104,6 +106,22 @@ for (const p of catalog.items || []) {
     kw: [p.town, p.type, p.color, 'shop gift'].filter(Boolean).join(' ').toLowerCase(),
     price: p.price != null ? String(p.price) : '',
     town: strip(p.town || ''),
+  });
+}
+
+// Gear and Home supplier pieces (shop-beach-house.json), on their own product pages
+for (const p of houseBook.items || []) {
+  if (!p || !p.name || !p.url) continue;
+  const handle = String(p.url).split('/products/')[1] || '';
+  const local = handle ? '/shop/products/' + handle.split('?')[0] + '.html' : '';
+  items.push({
+    t: 'shop',
+    title: strip(p.name),
+    sub: ['Gear and Home', p.price != null ? '$' + p.price : ''].filter(Boolean).join(' · '),
+    url: local && fs.existsSync(new URL('../' + local, import.meta.url)) ? local : p.url,
+    kw: ['gear and home beach house home decor', p.room ? p.room.replace(/-/g, ' ') : '', 'shop gift'].filter(Boolean).join(' ').toLowerCase(),
+    price: p.price != null ? String(p.price) : '',
+    town: 'Gear and Home',
   });
 }
 

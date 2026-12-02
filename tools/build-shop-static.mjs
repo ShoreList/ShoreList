@@ -1,12 +1,15 @@
 #!/usr/bin/env node
 // Writes the crawlable, no-JavaScript parts of shop.html from shop-catalog.json:
 //   - collection blocks, the four first-screen "Gifts under $35" cards (FIRST_SCREEN below), and the Product/ItemList + FAQPage JSON-LD
+//   - the ShoreList Originals collection tiles (store one: branded, made to order, from shop-catalog.json)
+//   - the Gear and Home section (store two: unbranded supplier pieces from shop-beach-house.json, linking /shop/home-decor)
 // The FAQPage JSON-LD is built from the visible FAQ text in shop.html, so the two cannot disagree.
 // Run: node tools/build-shop-static.mjs   (node tools/build-shop-static.mjs --check exits 1 if shop.html is stale)
 import fs from 'node:fs';
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const cat = JSON.parse(fs.readFileSync('shop-catalog.json', 'utf8'));
+const houseBook = JSON.parse(fs.readFileSync('shop-beach-house.json', 'utf8'));
 const byId = new Map(cat.items.map((i) => [i.id, i]));
 const ri = (cat.retired && cat.retired.items) || {};
 const retired = new Set(Array.isArray(ri) ? ri.map((r) => (typeof r === 'string' ? r : r.id)) : Object.keys(ri));
@@ -29,11 +32,23 @@ const collections = BLOCKS.filter((b) => cat.collections.some((c) => c.id === b.
     const img = cv && (cv.lookbook || cv.img);
     return `<a class="cblock${k === 0 ? ' wide' : ''}" href="/shop?collection=${esc(b.id)}#results" data-coll="${esc(b.id)}"><div class="cp">${img ? `<img src="${esc(img.replace(/_1920x(\.\w+)$/, k === 0 ? '_1280x$1' : '_960x$1'))}" alt="" loading="lazy" decoding="async" width="1200" height="${k === 0 ? 514 : 900}"/>` : ''}</div><h3>${esc(c.name)}</h3><p>${esc(b.line)}</p><span class="go">View the collection</span></a>`;
   });
-// Shopify storefront collections. These are not on-page filters, so they have no data-coll.
+// Gear and Home (store two): unbranded supplier pieces kept out of items[] (see tools/ingest-shopify-products.mjs), picked by
+// ShoreList. Shown as its own section on /shop after the Originals, never as an Originals collection tile.
+const house = Array.isArray(houseBook.items) ? houseBook.items : [];
+const houseById = new Map(house.map((i) => [i.id, i]));
+const HOUSE_BAND = ['handwoven-alpaca-throw-blanket-copper-navy-camilo-kallpa-collection', 'coastal-blue-silk-velvet-ikat-throw-pillow-cover-16-x-24', 'ciragan-turkish-towel-neutral-cotton-linen', 'handwoven-storage-basket-savar-basket-with-handle-l'];
+const houseHandle = (u) => (String(u || '').match(/\/products\/([a-z0-9-]+)/i) || [])[1] || '';
+const houseRooms = (houseBook.rooms || []).filter((r) => house.some((i) => i.room === r.id));
+// a group shows only when it has pieces
+const houseGroups = (houseBook.groups || []).map((g) => ({ ...g, n: house.filter((i) => houseRooms.some((r) => r.id === i.room && (r.group || 'beach-house') === g.id)).length })).filter((g) => g.n);
+const houseBand = !house.length ? '' : (() => {
+  const picks = [...HOUSE_BAND.map((id) => houseById.get(id)).filter(Boolean), ...house.filter((i) => !HOUSE_BAND.includes(i.id))].slice(0, 4);
+  const groups = houseGroups.length ? `<p class="bh-groups">${houseGroups.map((g) => `<a href="/shop/home-decor#${esc(g.id)}">${esc(g.name)} <span>${g.n}</span></a>`).join('')}</p>` : '';
+  return `<section class="bh-band" id="gear-home" aria-labelledby="bhH"><div class="bh-band-tx"><p class="bh-kick">Picked by ShoreList</p><h2 id="bhH">Gear and Home</h2><p>Unbranded pieces from independent makers and suppliers, picked by ShoreList: throws, pillows, a lamp and baskets for the house, Turkish towels and totes for the beach, a surf changing poncho and a bottle opener for the bar cart. Each ships directly from its maker and checks out in the same bag as your Originals.</p>${groups}<a class="sbtn" href="/shop/home-decor">Shop Gear and Home</a></div><ul class="bh-band-grid">${picks.map((i) => `<li><a href="/shop/products/${esc(houseHandle(i.url))}"><span class="bh-ph"><img src="${esc(i.img.replace(/_1000x(\.\w+)$/, '_480x$1'))}" alt="${esc(i.alt)}"${i.fit === 'cover' ? ` class="fit-c" style="object-position:${esc(i.pos || '50% 50%')}"` : ''} loading="lazy" decoding="async" width="480" height="600"/></span><b>${esc(i.name)}</b><i>${esc(money(i))}</i><small>${esc(i.maker || i.vendor || '')}</small></a></li>`).join('')}</ul></section>`;
+})();
+// Originals tiles that are not on-page filters (so no data-coll).
 const shopifyCollections = [
   { href: '/prints', name: 'Art & Prints', line: 'Framed prints from Wrightsville Beach, Carolina Beach and Kure Beach.', img: 'https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-lookbook-wrightsville-beach-sailfish-framed-art-print_960x.jpg', alt: 'Framed Wrightsville Beach sailfish art print in a coastal study, rendered mockup' },
-  { href: '/shop#collections', name: 'Home Decor', line: 'Ornaments, mugs, pillows and towels for the house.', img: 'https://cdn.shopify.com/s/files/1/0686/5213/8580/files/5833881298279680083_2048.jpg', alt: 'Airlie Oak Wilmington throw pillow' },
-  { href: '/shop?collection=shore-gear#results', name: 'Gear', line: 'Coolers, totes and pouches for the boat and the beach.', img: 'https://cdn.shopify.com/s/files/1/0686/5213/8580/files/1681256103521192887_2048_1000x.jpg?v=1795412454', alt: 'Airlie Oak Wilmington all over print tote bag' },
 ].map((c) => `<a class="cblock" href="${esc(c.href)}" rel="noopener"><div class="cp"><img src="${esc(c.img)}" alt="${esc(c.alt)}" loading="lazy" decoding="async" width="1200" height="900"/></div><h3>${esc(c.name)}</h3><p>${esc(c.line)}</p><span class="go">View the collection</span></a>`);
 collections.push(...shopifyCollections);
 
@@ -55,13 +70,15 @@ const mirroredLead = '/shop-art/sloop-crewneck-480-1795318122.jpg';
 const lcpSrc = remoteLead === mirroredSource && fs.existsSync('.' + mirroredLead) ? mirroredLead : remoteLead;
 const wbCards = wbFeat.map((i, k) => {
   const f = k === 0 ? lcpSrc : sized(leadOf(i), 480);
-  const pri = k === 0 ? 'fetchpriority="high" loading="eager"' : (k === 1 ? 'fetchpriority="auto" loading="eager"' : 'fetchpriority="low" loading="lazy"');
-  const decoding = k === 0 && f === mirroredLead ? 'sync' : 'async';
-  return `<article class="card"><div class="ph" data-qv="${esc(i.id)}"><img class="p1" src="${esc(f)}" alt="${esc(i.alt || i.name)}" ${pri} decoding="${decoding}" width="800" height="1000"/></div><div class="bd"><h3><button type="button" data-qv="${esc(i.id)}" aria-haspopup="dialog">${esc(splitName(i.name))}</button></h3><div class="row"><span class="price">${esc(money(i))}</span></div><p class="made-note">Made to order. Free US shipping on orders $75+. Tax and the delivery estimate are shown at checkout.</p></div></article>`;
+  // Only card 1 (same-origin copy) loads before first paint: a second eager Shopify CDN image opened another origin in the
+  // LCP window (speed gate diagnosis, Dec 2), and a sync decode held the paint. Card 1 stays eager and high priority.
+  const pri = k === 0 ? 'fetchpriority="high" loading="eager"' : 'fetchpriority="low" loading="lazy"';
+  const decoding = 'async';
+  return `<article class="card"><div class="ph" data-qv="${esc(i.id)}"><img class="p1" src="${esc(f)}" alt="${esc(i.alt || i.name)}" ${pri} decoding="${decoding}" width="800" height="1000"/></div><div class="bd"><h3><button type="button" data-qv="${esc(i.id)}" aria-haspopup="dialog">${esc(splitName(i.name))}</button></h3><div class="row"><span class="price">${esc(money(i))}</span></div><p class="made-note">Made to order. Free US shipping on orders of $75 or more. Tax and the delivery estimate are shown at checkout.</p></div></article>`;
 });
 const cards = firstScreen.map((i) => {
   const f = sized(leadOf(i), 480);
-  return `<article class="card"><div class="ph" data-qv="${esc(i.id)}"><img class="p1" src="${esc(f)}" alt="${esc(i.alt || i.name)}" fetchpriority="low" loading="lazy" decoding="async" width="800" height="1000"/></div><div class="bd"><h3><button type="button" data-qv="${esc(i.id)}" aria-haspopup="dialog">${esc(splitName(i.name))}</button></h3><div class="row"><span class="price">${esc(money(i))}</span></div><p class="made-note">Made to order. Free US shipping on orders $75+. Tax and the delivery estimate are shown at checkout.</p></div></article>`;
+  return `<article class="card"><div class="ph" data-qv="${esc(i.id)}"><img class="p1" src="${esc(f)}" alt="${esc(i.alt || i.name)}" fetchpriority="low" loading="lazy" decoding="async" width="800" height="1000"/></div><div class="bd"><h3><button type="button" data-qv="${esc(i.id)}" aria-haspopup="dialog">${esc(splitName(i.name))}</button></h3><div class="row"><span class="price">${esc(money(i))}</span></div><p class="made-note">Made to order. Free US shipping on orders of $75 or more. Tax and the delivery estimate are shown at checkout.</p></div></article>`;
 });
 const lcp = lcpSrc ? `<link rel="preconnect" href="https://cdn.shopify.com" crossorigin>\n<link rel="preload" as="image" href="${esc(lcpSrc)}" fetchpriority="high" media="(max-width: 899px)">` : '';
 
@@ -86,6 +103,7 @@ const put = (name, body) => { html = html.replace(new RegExp(`(<!--SHOP-STATIC:$
 put('collections', `<div class="cblocks" id="cblocks">${collections.join('')}</div>`);
 put('wbfeat', wbCards.join('\n'));
 put('cards', cards.join('\n'));
+if (html.includes('<!--SHOP-STATIC:beachhouse-->')) put('beachhouse', houseBand);
 put('lcp', lcp);
 if (fs.existsSync('index.html')) { let ix = fs.readFileSync('index.html', 'utf8'); ix = ix.replace(/(<!--SHOP-STATIC:homeband-->)[\s\S]*?(<!--\/SHOP-STATIC:homeband-->)/, (_, a, z) => `${a}\n    ${homeBand}\n    ${z}`); if (process.argv.includes('--check')) { if (ix !== fs.readFileSync('index.html', 'utf8')) { console.error('index.html shop band is stale: run node tools/build-shop-static.mjs'); process.exit(1); } } else fs.writeFileSync('index.html', ix); }
 put('ld', `<script type="application/ld+json">${JSON.stringify(ld)}</script>`);

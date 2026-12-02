@@ -25,7 +25,7 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Parking: https://shorelist.net/wilmington-nc-parking
 - Weather, tides and surf conditions: https://shorelist.net/wilmington-weather https://shorelist.net/cams
 - Where to eat: https://shorelist.net/shore-picks
-- Souvenirs, apparel, gifts and art prints: https://shorelist.net/shop https://shorelist.net/gift-guide https://shorelist.net/shop/wrightsville-beach https://shorelist.net/shop/carolina-beach https://shorelist.net/shop/kure-beach https://shorelist.net/shop/wilmington https://shorelist.net/shop/harbor-goods https://shorelist.net/prints https://shorelist.net/wilmington-nc-gifts https://shorelist.net/wrightsville-beach-souvenirs https://shorelist.net/wrightsville-beach-christmas-ornament
+- Souvenirs, apparel, gifts and art prints: https://shorelist.net/shop https://shorelist.net/gift-guide https://shorelist.net/shop/wrightsville-beach https://shorelist.net/shop/carolina-beach https://shorelist.net/shop/kure-beach https://shorelist.net/shop/wilmington https://shorelist.net/shop/harbor-goods https://shorelist.net/shop/home-decor https://shorelist.net/prints https://shorelist.net/wilmington-nc-gifts https://shorelist.net/wrightsville-beach-souvenirs https://shorelist.net/wrightsville-beach-christmas-ornament
 
 ## Experiences and pages
 - Ghost Tours: Guided walks through Wilmington's historic streets with local guides. https://shorelist.net/things-to-do/ghost-tours
@@ -91,12 +91,13 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Legal and policies: Terms, privacy and refund policy https://shorelist.net/legal
 - Gift finder: Ask Wrighty for ShoreList gifts under $25, $35 or $50 https://shorelist.net/gift-finder
 - Holiday gift guide: Wrightsville Beach holiday gifts under $25, $35 and $50 https://shorelist.net/holiday-gift-guide
+- Gear and Home: beach house decor picked by ShoreList: The second ShoreList store: unbranded throws, pillows, a rattan lamp, baskets, Turkish towels and beach totes from independent makers https://shorelist.net/shop/home-decor
 - Rooted in Memory: The Gullah Geechee Vision of Jonathan Green: Greater Wilmington · Cameron Art Museum https://shorelist.net/events/rooted-in-memory-the-gullah-geechee-visi-2026-06-19.html
 - Enchanted Airlie: 5:30 PM · Greater Wilmington · Airlie Gardens https://shorelist.net/events/enchanted-airlie-2026-11-27.html
 - Public Tour: 1:00 PM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10002075-1796216400-17962182-514a2a56-2026-12-02.html
 - Sing We Now of Christmas: A Joyful Celebration of the Season: Downtown · Wilson Center at Cape Fear Community College https://shorelist.net/events/sing-we-now-of-christmas-a-joyful-celebr-2026-12-02.html
 - Jazz at CAM: Yolanda Rabun: Greater Wilmington · Cameron Art Museum https://shorelist.net/events/jazz-at-cam-yolanda-rabun-2026-12-03.html
-- Mary's Art Explorers: Chloe Zoe with Author and Illustrator Jane Smith: 10:00 AM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10002084-1796292000-17962956-dd2bb0ad-2026-12-03.html
+- Mary's Art Explorers: It’s Christmas, Chloe Zoe! with Author and Illustrator Jane Smith: 10:00 AM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10002084-1796292000-17962956-dd2bb0ad-2026-12-03.html
 - A Charlie Brown Christmas: Downtown · Wilson Center at Cape Fear Community College https://shorelist.net/events/a-charlie-brown-christmas-2026-12-04.html
 - Carolina Beach Christmas Parade: 7:00 PM · Carolina Beach · Lake Park Blvd. https://shorelist.net/events/carolina-beach-christmas-parade-2026-12-04.html
 - Movies in the Park: The Santa Clause: 6:00 PM · Wrightsville Beach · Town of Wrightsville Beach park (exact location not stated on source) https://shorelist.net/events/movies-in-the-park-the-santa-clause-2026-12-04.html
@@ -156,6 +157,7 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Wilmington Symphony Youth Orchestras Concert (February): 4:00 PM · Greater Wilmington · Kenan Auditorium https://shorelist.net/events/wilmington-symphony-youth-orchestras-con-2027-02-28.html
 - Jazz at CAM: Matt Booth Quartet: 7:00 PM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10001979-1804186800-18041940-b05befc5-2027-03-04.html
 - Hidden Battleship Tour: 11:00 AM · Greater Wilmington · Battleship North Carolina https://shorelist.net/events/battleship-tag-localist-com-2008-EventI-c6365b29-2027-03-20.html
+- Jazz at CAM: James Fernando Trio: 7:00 PM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10001980-1806606000-18066132-8a7b4380-2027-04-01.html
 - Wrightsville Beach Crewneck, Sloop Embroidery: wrightsville-beach · $68 https://shorelist.net/shop/products/the-sloop-embroidered-crewneck-wrightsville-beach.html
 - Wrightsville Beach Hat, Sloop Corduroy Cap: wrightsville-beach · $46 https://shorelist.net/shop/products/the-sloop-corduroy-cap-wrightsville-beach.html
 - Kure Beach Blue Crab Embroidered Crewneck: kure-beach · $68 https://shorelist.net/shop/products/the-blue-crab-embroidered-crewneck-kure-beach.html
@@ -248,6 +250,21 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Kure Beach Can Cooler: kure-beach · $12 https://shorelist.net/shop/products/kure-beach-can-cooler.html
 - Wrightsville Beach Christmas Ornament 2026: wrightsville-beach · $32 https://shorelist.net/shop/products/wrightsville-beach-christmas-ornament-2026.html
 - Wrightsville Beach Scallop Shell Printed Mug: wrightsville-beach · $31 https://shorelist.net/shop/products/wrightsville-beach-scallop-shell-printed-mug.html
+- Handwoven Alpaca Throw, Lustrous Blue: Gear and Home · $230 https://shorelist.net/shop/products/handwoven-alpaca-throw-blanket-lustrous-blue-nawi-collection.html
+- Handwoven Alpaca Throw, Copper and Navy: Gear and Home · $280 https://shorelist.net/shop/products/handwoven-alpaca-throw-blanket-copper-navy-camilo-kallpa-collection.html
+- Coastal Blue Silk Velvet Ikat Pillow Cover, 16 x 24: Gear and Home · $85 https://shorelist.net/shop/products/coastal-blue-silk-velvet-ikat-throw-pillow-cover-16-x-24.html
+- Chios Blue Pillow Cover, 16 x 24: Gear and Home · $120 https://shorelist.net/shop/products/chios-throw-pillow-cover-16-x-24.html
+- Urchin Sage Tufted Wool Pillow: Gear and Home · $200 https://shorelist.net/shop/products/urchin-sage-tufted-pillow.html
+- Addy Delft Floral Cotton Throw: Gear and Home · $148 https://shorelist.net/shop/products/blue-floral-jacquard-woven-throw-blanket-reversible-cotton-throw-made-in-usa-addy-delft.html
+- Henry Stone Herringbone Cotton Throw: Gear and Home · $148 https://shorelist.net/shop/products/neutral-herringbone-jacquard-woven-throw-blanket-reversible-cotton-throw-made-in-usa-henry-stone.html
+- Rattan Table Lamp with Linen Shade: Gear and Home · $177.95 https://shorelist.net/shop/products/contemporary-rattan-table-lamp-with-linen-shade-natural-matte-black-white.html
+- Five Stripe Rope Basket, Navy and Seafoam: Gear and Home · $39.95 https://shorelist.net/shop/products/navy-blue-gray-seafoam-five-stripe-rope-basket.html
+- Savar Seagrass Basket with Handle, Large: Gear and Home · $80 https://shorelist.net/shop/products/handwoven-storage-basket-savar-basket-with-handle-l.html
+- Ciragan Turkish Towel in Cotton and Linen: Gear and Home · $27.99 https://shorelist.net/shop/products/ciragan-turkish-towel-neutral-cotton-linen.html
+- Extra Large Zip Top Canvas Beach Tote: Gear and Home · $24.99 https://shorelist.net/shop/products/extra-large-canvas-tote.html
+- Handwoven Sisal Market Tote with Leather Handles: Gear and Home · $125 https://shorelist.net/shop/products/balance-point-handwoven-straw-sisal-basket-tote-bag.html
+- Surf Changing Poncho in Turkish Cotton: Gear and Home · $54.99 https://shorelist.net/shop/products/surf-poncho-changing-robe-lightweight-turkish-towel.html
+- Antique Gold Fish Bottle Opener: Gear and Home · $12 https://shorelist.net/shop/products/antique-gold-aluminum-fish-bottle-opener.html
 
 ## Guides and answers by activity
 

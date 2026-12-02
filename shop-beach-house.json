@@ -1,0 +1,757 @@
+{
+ "note": "Gear and Home: non-branded pieces from independent makers and suppliers (Shopify Collective, shipped by the supplier), picked by ShoreList. Written to shop-beach-house.json, not shop-catalog.json items[], so they never land on a town shelf, in the made-to-order copy or in the merch design gate. Groups are the store's sections (The Beach House now, Beach and Adventure for future gear); a group or room renders only when it has products. Prices and variants are refreshed from products.json on every run. The plan names each piece's lead photo and its exact gallery, each with its own alt text, so no unreviewed photo (another colorway, a duplicate, a generated room scene) can slip in when the listing changes. Room, name, alt, meta and facts come from the product listing only.",
+ "groups": [
+  {
+   "id": "beach-house",
+   "name": "The Beach House",
+   "blurb": "Throws, pillows, a lamp and baskets for a house near the water."
+  },
+  {
+   "id": "beach-towels",
+   "name": "Beach Towels",
+   "blurb": "Flat woven Turkish towels for the sand, the boat and the porch."
+  },
+  {
+   "id": "beach-day",
+   "name": "Beach Day",
+   "blurb": "Totes for the walk over the dune."
+  },
+  {
+   "id": "beach-adventure",
+   "name": "Beach and Adventure",
+   "blurb": "Gear for the beach, the boat and the trail."
+  },
+  {
+   "id": "coastal-kitchen",
+   "name": "Coastal Kitchen and Gifts",
+   "blurb": "Small pieces for the bar cart and the kitchen."
+  }
+ ],
+ "rooms": [
+  {
+   "id": "throws-pillows",
+   "group": "beach-house",
+   "name": "Throws and Pillows",
+   "blurb": "Alpaca and cotton throws for a cool night on the porch, and pillows in sea blues, ivory and sage."
+  },
+  {
+   "id": "lighting",
+   "group": "beach-house",
+   "name": "Lighting",
+   "blurb": "A woven rattan table lamp with a linen shade, for the hour after sunset."
+  },
+  {
+   "id": "baskets-storage",
+   "group": "beach-house",
+   "name": "Baskets and Storage",
+   "blurb": "Rope and seagrass baskets for towels, blankets and everything that comes in from the beach."
+  },
+  {
+   "id": "towels-throws",
+   "group": "beach-towels",
+   "name": "Beach Towels",
+   "blurb": "Flat woven Turkish towels that dry fast, fold small and double as a light throw when the evening cools off."
+  },
+  {
+   "id": "beach-bags",
+   "group": "beach-day",
+   "name": "Beach Day",
+   "blurb": "Totes with room for towels, sunscreen, a book and lunch on the walk over the dune."
+  },
+  {
+   "id": "surf-changing",
+   "group": "beach-adventure",
+   "name": "Beach and Adventure",
+   "blurb": "A cotton changing poncho for getting out of a wetsuit after a morning in the water."
+  },
+  {
+   "id": "kitchen-gifts",
+   "group": "coastal-kitchen",
+   "name": "Coastal Kitchen and Gifts",
+   "blurb": "Small pieces for the bar cart and the kitchen counter, and easy to give."
+  }
+ ],
+ "items": [
+  {
+   "id": "handwoven-alpaca-throw-blanket-lustrous-blue-nawi-collection",
+   "room": "throws-pillows",
+   "name": "Handwoven Alpaca Throw, Lustrous Blue",
+   "vendor": "Purple Nest Design",
+   "url": "https://shorelist.myshopify.com/products/handwoven-alpaca-throw-blanket-lustrous-blue-nawi-collection",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/PurpleNest-2025-09-10T143338.497_1000x.jpg",
+   "alt": "Turquoise and marine blue striped alpaca throw draped over a black metal patio table",
+   "meta": "A handwoven alpaca blend throw in turquoise and marine blue stripes, woven by one family of weavers in Otavalo, Ecuador.",
+   "price": 230,
+   "variantCount": 1,
+   "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/vibrant-blue-nawi-image-1.jpg",
+     "alt": "The whole throw hung from a line, in wide stripes of turquoise and deep marine blue",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/vibrant-blue-nawi-image-2.jpg",
+     "alt": "The throw laid flat and folded in half on white, showing its vertical blue stripes",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/5R5A8899-Edit.jpg",
+     "alt": "The throw folded into a square on white, with the soft sheen of the brushed turquoise yarn",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/5R5A8903-Edit.jpg",
+     "alt": "The throw folded lengthwise on white, its finished edge and narrow stripes in view",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/vibrant-blue-nawi-image-3.jpg",
+     "alt": "Close view of the weave where the turquoise and marine blue stripes meet",
+     "styled": false,
+     "fit": "cover",
+     "pos": "50% 50%"
+    }
+   ],
+   "facts": [
+    [
+     "Fiber",
+     "60% alpaca, 40% acrylic"
+    ],
+    [
+     "Size",
+     "92 x 65 inches"
+    ],
+    [
+     "Woven in",
+     "Otavalo, Ecuador"
+    ]
+   ],
+   "store": "shopify",
+   "added": "2026-12-02",
+   "fit": "cover",
+   "pos": "75% 50%"
+  },
+  {
+   "id": "handwoven-alpaca-throw-blanket-copper-navy-camilo-kallpa-collection",
+   "room": "throws-pillows",
+   "name": "Handwoven Alpaca Throw, Copper and Navy",
+   "vendor": "Purple Nest Design",
+   "url": "https://shorelist.myshopify.com/products/handwoven-alpaca-throw-blanket-copper-navy-camilo-kallpa-collection",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/PurpleNest_98_1000x.jpg",
+   "alt": "Navy, copper and white striped alpaca throw with a white fringe over a wood armchair",
+   "meta": "A handwoven alpaca blend throw in navy, copper and white with a hand knotted white fringe, woven in Otavalo, Ecuador.",
+   "price": 280,
+   "variantCount": 1,
+   "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/PurpleNest_1.jpg",
+     "alt": "The throw over the arm of a wood chair, its navy end and white fringe resting on the seat",
+     "styled": false,
+     "fit": "cover",
+     "pos": "50% 50%"
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/square-kallpa-camilo-hanging-throw.jpg",
+     "alt": "The whole throw hung from a line: navy body, copper bands, one white stripe and a white fringe",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/PurpleNest_2.jpg",
+     "alt": "Close view of the hand knotted white fringe falling over a cream chair seat",
+     "styled": false,
+     "fit": "cover",
+     "pos": "50% 50%"
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/square-kallpa-camilo-textile-detail.jpg",
+     "alt": "Detail of the brushed weave across the navy, copper and white stripes",
+     "styled": false,
+     "fit": "cover",
+     "pos": "50% 50%"
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/square-kallpa-camilo-folded-throw.jpg",
+     "alt": "The throw folded on white, copper and white bands above the navy and the fringed end",
+     "styled": false
+    }
+   ],
+   "facts": [
+    [
+     "Fiber",
+     "70% alpaca, 30% acrylic"
+    ],
+    [
+     "Size",
+     "90 x 45 inches"
+    ],
+    [
+     "Woven in",
+     "Otavalo, Ecuador"
+    ]
+   ],
+   "store": "shopify",
+   "added": "2026-12-02",
+   "fit": "cover",
+   "pos": "50% 50%"
+  },
+  {
+   "id": "coastal-blue-silk-velvet-ikat-throw-pillow-cover-16-x-24",
+   "room": "throws-pillows",
+   "name": "Coastal Blue Silk Velvet Ikat Pillow Cover, 16 x 24",
+   "vendor": "Chouchou Touch",
+   "url": "https://shorelist.myshopify.com/products/coastal-blue-silk-velvet-ikat-throw-pillow-cover-16-x-24",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/Coastal-Blue-Silk-Velvet-Ikat-Throw-Pillow-Cover-16-X-24_1000x.jpg",
+   "alt": "Lumbar pillow cover in teal blue and ivory silk velvet ikat with a chevron pattern",
+   "meta": "A lumbar pillow cover with a handwoven silk velvet ikat front in teal blue and ivory. Cover only, insert not included.",
+   "price": 85,
+   "variantCount": 1,
+   "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/coastal-Blue-Silk-Velvet-Ikat-Throw-Pillow-Cover-16-X-24-6.jpg",
+     "alt": "Side view of the cover: teal and ivory velvet front over a plain linen colored back",
+     "styled": false
+    }
+   ],
+   "facts": [
+    [
+     "Size",
+     "16 x 24 inches"
+    ],
+    [
+     "Front",
+     "Handwoven silk velvet ikat"
+    ],
+    [
+     "Insert",
+     "Not included"
+    ]
+   ],
+   "store": "shopify",
+   "added": "2026-12-02"
+  },
+  {
+   "id": "chios-throw-pillow-cover-16-x-24",
+   "room": "throws-pillows",
+   "name": "Chios Blue Pillow Cover, 16 x 24",
+   "vendor": "Chouchou Touch",
+   "url": "https://shorelist.myshopify.com/products/chios-throw-pillow-cover-16-x-24",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/Duz_1-3187_3f94968e-4479-4fa5-a24c-006790e108e9_1000x.jpg",
+   "alt": "Navy blue textured lumbar pillow cover with two offset ivory bands",
+   "meta": "A navy cotton lumbar pillow cover with two offset ivory bands, inspired by the Greek islands. Cover only, insert not included.",
+   "price": 120,
+   "variantCount": 1,
+   "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/chios-throw-pillow-16-x-24_2.jpg",
+     "alt": "The Chios cover seen at an angle, two ivory bands across its textured navy face",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/chios-throw-pillow-16-x-24_3.jpg",
+     "alt": "Closer view of the two ivory bands stitched onto the textured blue cotton",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/chios-throw-pillow-16-x-24_4.jpg",
+     "alt": "Corner detail of the woven navy cotton and the stitched edges of the bands",
+     "styled": false
+    }
+   ],
+   "facts": [
+    [
+     "Size",
+     "16 x 24 inches"
+    ],
+    [
+     "Fabric",
+     "Cotton"
+    ],
+    [
+     "Insert",
+     "Not included"
+    ]
+   ],
+   "store": "shopify",
+   "added": "2026-12-02"
+  },
+  {
+   "id": "urchin-sage-tufted-pillow",
+   "room": "throws-pillows",
+   "name": "Urchin Sage Tufted Wool Pillow",
+   "vendor": "angela adams",
+   "url": "https://shorelist.myshopify.com/products/urchin-sage-tufted-pillow",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/UrchinSagePillowHero_1000x.png",
+   "alt": "Square tufted wool pillow with a deep sage sea urchin on a light sage field",
+   "meta": "A tufted pillow with a sea urchin motif in dense New Zealand wool pile. Square or round.",
+   "price": 200,
+   "from": true,
+   "variantCount": 2,
+   "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/UrchinSageBack.png",
+     "alt": "Back of the square pillow: natural cotton canvas with a zip and a small suede label",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/ANGELA_ADAMS-07.24.26-2533-4x5.jpg",
+     "alt": "Corner close up of the dense sage wool pile beside the cotton canvas back",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/UrchinSageRound.png",
+     "alt": "The 18 inch round size, with the same sage urchin tufted in wool",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/ANGELA_ADAMS-07.24.26-2535-4x5.jpg",
+     "alt": "The metal zip on the canvas back, open to show the white cotton insert",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/ANGELA_ADAMS-07.24.26-2519-4x5.jpg",
+     "alt": "The maker's suede label, stitched in orange thread on the canvas back",
+     "styled": false
+    }
+   ],
+   "facts": [
+    [
+     "Front",
+     "100% New Zealand wool pile"
+    ],
+    [
+     "Sizes",
+     "18 inch round or 20 x 20 inch square"
+    ],
+    [
+     "Insert",
+     "Cotton insert included"
+    ]
+   ],
+   "store": "shopify",
+   "added": "2026-12-02"
+  },
+  {
+   "id": "blue-floral-jacquard-woven-throw-blanket-reversible-cotton-throw-made-in-usa-addy-delft",
+   "room": "throws-pillows",
+   "name": "Addy Delft Floral Cotton Throw",
+   "vendor": "Kindly Woven",
+   "url": "https://shorelist.myshopify.com/products/blue-floral-jacquard-woven-throw-blanket-reversible-cotton-throw-made-in-usa-addy-delft",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/Addy_Delft_Closeup_1000x.jpg",
+   "alt": "Close view of the reversible cotton throw: ivory flowers on Delft blue with a blue fringe",
+   "meta": "A reversible jacquard cotton throw with a painterly floral in layered Delft blues, from an artist designed series. Machine washable.",
+   "price": 148,
+   "variantCount": 1,
+   "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/Addy_Delft_Sideways.jpg",
+     "alt": "The Delft throw folded on a white table, ivory flowers on blue and a fringed edge",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/Addy_Delft_Front.jpg",
+     "alt": "Side view of the folded throw, showing the woven floral pattern and the fringed end",
+     "styled": false
+    }
+   ],
+   "facts": [
+    [
+     "Material",
+     "100% cotton, reversible jacquard weave"
+    ],
+    [
+     "Size",
+     "50 x 70 inches"
+    ],
+    [
+     "Care",
+     "Machine washable"
+    ]
+   ],
+   "store": "shopify",
+   "added": "2026-12-02",
+   "fit": "cover",
+   "pos": "50% 100%"
+  },
+  {
+   "id": "neutral-herringbone-jacquard-woven-throw-blanket-reversible-cotton-throw-made-in-usa-henry-stone",
+   "room": "throws-pillows",
+   "name": "Henry Stone Herringbone Cotton Throw",
+   "vendor": "Kindly Woven",
+   "url": "https://shorelist.myshopify.com/products/neutral-herringbone-jacquard-woven-throw-blanket-reversible-cotton-throw-made-in-usa-henry-stone",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/Henry_Stone_Closeup_1_1000x.jpg",
+   "alt": "Close view of the cream and charcoal herringbone weave and its two tone fringe",
+   "meta": "A reversible jacquard cotton throw with a loose herringbone in cream and charcoal. Machine washable.",
+   "price": 148,
+   "variantCount": 1,
+   "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/Henry_Stone_Side.jpg",
+     "alt": "The Henry Stone throw folded on white, seen from the corner with its charcoal fringe",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/Henry_Stone_Front.jpg",
+     "alt": "Front view of the folded throw and its irregular herringbone in cream and charcoal",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/Henry_Stone_Reversible.jpg",
+     "alt": "The throw folded open to show both faces of the reversible herringbone",
+     "styled": false
+    }
+   ],
+   "facts": [
+    [
+     "Material",
+     "100% cotton, reversible jacquard weave"
+    ],
+    [
+     "Size",
+     "50 x 70 inches"
+    ],
+    [
+     "Care",
+     "Machine washable"
+    ]
+   ],
+   "store": "shopify",
+   "added": "2026-12-02",
+   "fit": "cover",
+   "pos": "50% 100%"
+  },
+  {
+   "id": "contemporary-rattan-table-lamp-with-linen-shade-natural-matte-black-white",
+   "room": "lighting",
+   "name": "Rattan Table Lamp with Linen Shade",
+   "vendor": "HouseOfZazla",
+   "maker": "House of Zazla",
+   "url": "https://shorelist.myshopify.com/products/contemporary-rattan-table-lamp-with-linen-shade-natural-matte-black-white",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/26a8dcf9-d957-45fb-b5fc-951d2691675e_7d116ca3-0b70-4b60-883e-478051fb7624_1000x.jpg",
+   "alt": "Table lamp with a woven natural rattan body, a black metal neck and a white drum shade",
+   "meta": "A natural rattan table lamp with matte black metal details and a crisp white linen shade.",
+   "price": 177.95,
+   "variantCount": 1,
+   "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/5d58d751-c264-405a-bb2d-1f8e45188a7b_f78c3469-ead6-4cb8-9863-b8ab21e4a736.jpg",
+     "alt": "Close view of the open woven rattan base below the black metal neck",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/d8d4e4f8-5a64-4044-af82-c162cf685a55_2ae7fc9d-fadb-4b63-b7e4-40a28ba3d4a2.jpg",
+     "alt": "Detail of the twisted rattan weave beside the white linen shade",
+     "styled": false
+    }
+   ],
+   "facts": [
+    [
+     "Materials",
+     "Rattan body, metal details, linen shade"
+    ],
+    [
+     "Size",
+     "20 x 20 x 28.75 inches high"
+    ],
+    [
+     "Includes",
+     "LED bulb, 3 way rotary switch, indoor use"
+    ]
+   ],
+   "store": "shopify",
+   "added": "2026-12-02"
+  },
+  {
+   "id": "navy-blue-gray-seafoam-five-stripe-rope-basket",
+   "room": "baskets-storage",
+   "name": "Five Stripe Rope Basket, Navy and Seafoam",
+   "vendor": "Little Salty Rope",
+   "url": "https://shorelist.myshopify.com/products/navy-blue-gray-seafoam-five-stripe-rope-basket",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/Navygrayseafoam5stripebasketregular_1000x.jpg",
+   "alt": "Rope basket with rope handles: navy top and base around bands of gray and seafoam, on white",
+   "meta": "A rope basket woven by hand in Maine from marine grade rope, in navy, soft gray and seafoam. Three sizes or a set of all three.",
+   "price": 39.95,
+   "from": true,
+   "variantCount": 4,
+   "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/NavyGraySeafoam5Stripebasketset.jpg",
+     "alt": "All three sizes together: the tall, medium and small baskets in navy, gray and seafoam",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/5StripeBasket_NavyGrayandSeafoamTall.jpg",
+     "alt": "The tall 16 x 18 inch basket with long navy rope handles, on white",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/navygrayseafoam5stripebasketsmall.jpg",
+     "alt": "The small 9 x 9 inch basket with short navy rope handles, on white",
+     "styled": false
+    }
+   ],
+   "facts": [
+    [
+     "Sizes",
+     "9 x 9, 16 x 12 or 16 x 18 inches, or one of each"
+    ],
+    [
+     "Rope",
+     "Marine grade polypropylene, rinses clean"
+    ]
+   ],
+   "store": "shopify",
+   "added": "2026-12-02"
+  },
+  {
+   "id": "handwoven-storage-basket-savar-basket-with-handle-l",
+   "room": "baskets-storage",
+   "name": "Savar Seagrass Basket with Handle, Large",
+   "vendor": "Berry'd Treasures",
+   "url": "https://shorelist.myshopify.com/products/handwoven-storage-basket-savar-basket-with-handle-l",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/f972f7400f9f1e546fb8aa24d6afd76f355ea42f0f9706c8f7bec304fa47db22_1000x.jpg",
+   "alt": "Rectangular natural seagrass basket with a cream jute handle, on white",
+   "meta": "A large seagrass basket with a jute handle, handmade by Fair Trade artisans in Bangladesh.",
+   "price": 80,
+   "variantCount": 1,
+   "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/896049c83c2a140f8c2983fb37ae4598002d7972c80365f1d0bdbe4db920df88.jpg",
+     "alt": "The large Savar basket carried by its handle across a lawn, eucalyptus and a cloth inside",
+     "styled": false,
+     "fit": "cover",
+     "pos": "45% 50%"
+    }
+   ],
+   "facts": [
+    [
+     "Size",
+     "About 6 x 16 x 14 inches"
+    ],
+    [
+     "Material",
+     "Seagrass with a jute handle"
+    ]
+   ],
+   "store": "shopify",
+   "added": "2026-12-02"
+  },
+  {
+   "id": "ciragan-turkish-towel-neutral-cotton-linen",
+   "room": "towels-throws",
+   "name": "Ciragan Turkish Towel in Cotton and Linen",
+   "vendor": "Eastern Woven",
+   "url": "https://shorelist.myshopify.com/products/ciragan-turkish-towel-neutral-cotton-linen",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/EW-4669_1000x.jpg",
+   "alt": "The Ciragan cotton and linen towel hung on a wooden ladder with straw slides",
+   "meta": "A flat woven Turkish peshtemal in undyed cotton and linen with a soft tonal stripe and knotted fringe, woven in Antioch, Turkey. Pick a hand towel, a bath and beach towel, an oversized towel or a bath and hand set.",
+   "price": 27.99,
+   "from": true,
+   "variantCount": 4,
+   "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/35790191-6FBC-4141-8563-18874EFFC9B2.jpg",
+     "alt": "The Ciragan towel laid out on the sand with a straw hat",
+     "styled": false,
+     "fit": "cover",
+     "pos": "50% 50%"
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/3CA6CB41-5B13-4614-834D-FB5D7187C270.jpg",
+     "alt": "The cotton and linen towel draped over a stone wall",
+     "styled": false,
+     "fit": "cover",
+     "pos": "50% 50%"
+    }
+   ],
+   "facts": [
+    [
+     "Fiber",
+     "Undyed cotton and linen blend"
+    ],
+    [
+     "Sizes",
+     "Hand 17 x 30 in, bath and beach 37 x 73 in, oversized 63 x 79 in"
+    ],
+    [
+     "Woven in",
+     "Antioch, Turkey"
+    ],
+    [
+     "Care",
+     "Machine wash cool, tumble dry low"
+    ]
+   ],
+   "store": "shopify",
+   "added": "2026-12-02",
+   "fit": "cover",
+   "pos": "50% 35%"
+  },
+  {
+   "id": "extra-large-canvas-tote",
+   "room": "beach-bags",
+   "name": "Extra Large Zip Top Canvas Beach Tote",
+   "vendor": "Organic Cotton Mart",
+   "url": "https://shorelist.myshopify.com/products/extra-large-canvas-tote",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/extra-large-gray-canvas-tote-bags_1000x.jpg",
+   "alt": "Natural canvas zip top tote with gray straps and base",
+   "meta": "An extra large tote in organic cotton canvas with a zip top and two reinforced handles, 16 by 21 by 5 inches, with room for towels, sunscreen and a paperback. Machine washable.",
+   "price": 24.99,
+   "variantCount": 1,
+   "facts": [
+    [
+     "Material",
+     "100% organic cotton canvas"
+    ],
+    [
+     "Size",
+     "16 x 21 x 5 inches"
+    ],
+    [
+     "Closure",
+     "Zip top, two reinforced handles"
+    ],
+    [
+     "Color",
+     "Gray: natural canvas with gray straps and base"
+    ],
+    [
+     "Care",
+     "Machine washable"
+    ]
+   ],
+   "store": "shopify",
+   "added": "2026-12-02"
+  },
+  {
+   "id": "balance-point-handwoven-straw-sisal-basket-tote-bag",
+   "room": "beach-bags",
+   "name": "Handwoven Sisal Market Tote with Leather Handles",
+   "vendor": "sawasawausa",
+   "maker": "Sawa Sawa",
+   "url": "https://shorelist.myshopify.com/products/balance-point-handwoven-straw-sisal-basket-tote-bag",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/27398949_fpx2104659420513360928_1000x.webp",
+   "alt": "A model with the black and white handwoven sisal tote, studio photo",
+   "meta": "A sisal market tote handwoven by women artisans in Kenya, with leather handles and a button closure. About 19 inches long and 14 inches tall, roomy enough for a beach day or a market run.",
+   "price": 125,
+   "variantCount": 1,
+   "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/71KMi8bgLpL._SL1500.jpg",
+     "alt": "The black and white sisal tote photographed outdoors",
+     "styled": false,
+     "fit": "cover",
+     "pos": "50% 20%"
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/1000016588.webp",
+     "alt": "Artisans who weave the sisal totes",
+     "styled": false
+    }
+   ],
+   "facts": [
+    [
+     "Material",
+     "Sisal with leather handles"
+    ],
+    [
+     "Size",
+     "About 19 in long and 14 in tall, with a 14 in base"
+    ],
+    [
+     "Woven in",
+     "Kenya"
+    ],
+    [
+     "Closure",
+     "Button"
+    ],
+    [
+     "Color",
+     "Black and white"
+    ]
+   ],
+   "store": "shopify",
+   "added": "2026-12-02"
+  },
+  {
+   "id": "surf-poncho-changing-robe-lightweight-turkish-towel",
+   "room": "surf-changing",
+   "name": "Surf Changing Poncho in Turkish Cotton",
+   "vendor": "West Path",
+   "url": "https://shorelist.myshopify.com/products/surf-poncho-changing-robe-lightweight-turkish-towel",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/411f7406e600cb1a48828f99c73e5a6312d3fead064a5bb5b448e25c7c9fb737_1000x.webp",
+   "alt": "A man on an ocean bluff wearing the diamond print surf changing poncho",
+   "meta": "A lightweight Turkish towel poncho in 100% cotton for changing out of a wetsuit at the beach, about 40 inches long, in a southwestern diamond print. Unisex.",
+   "price": 54.99,
+   "variantCount": 1,
+   "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/turkish_towel_poncho_7273607c-6e86-4b4e-94ea-78b8d4401936.jpg",
+     "alt": "Close-up of the Turkish cotton surf poncho",
+     "styled": false,
+     "fit": "cover",
+     "pos": "50% 50%"
+    }
+   ],
+   "facts": [
+    [
+     "Fabric",
+     "100% cotton Turkish towel"
+    ],
+    [
+     "Length",
+     "About 40 inches"
+    ],
+    [
+     "Fit",
+     "Unisex"
+    ],
+    [
+     "Print",
+     "Southwestern diamond"
+    ]
+   ],
+   "store": "shopify",
+   "added": "2026-12-02",
+   "fit": "cover",
+   "pos": "30% 50%"
+  },
+  {
+   "id": "antique-gold-aluminum-fish-bottle-opener",
+   "room": "kitchen-gifts",
+   "name": "Antique Gold Fish Bottle Opener",
+   "vendor": "Rust & Cinder",
+   "url": "https://shorelist.myshopify.com/products/antique-gold-aluminum-fish-bottle-opener",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/antique-gold-fish-bottle-opener_1000x.jpg",
+   "alt": "The antique gold fish bottle opener, studio photo",
+   "meta": "A cast aluminum fish with an antique gold finish, sculpted scales and fins, and a bottle opener in the tail. About 7 inches long, with enough weight to leave out on the bar cart.",
+   "price": 12,
+   "variantCount": 1,
+   "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/DF6832_1.jpg",
+     "alt": "The gold fish opener with a bottle of tonic water",
+     "styled": false,
+     "fit": "cover",
+     "pos": "50% 50%"
+    }
+   ],
+   "facts": [
+    [
+     "Material",
+     "Cast aluminum, antique gold finish"
+    ],
+    [
+     "Length",
+     "7 inches"
+    ],
+    [
+     "Opener",
+     "Built into the tail"
+    ]
+   ],
+   "store": "shopify",
+   "added": "2026-12-02"
+  }
+ ]
+}

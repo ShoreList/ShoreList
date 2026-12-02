@@ -283,7 +283,7 @@
       paintPick(s);
       /* the picker was rebuilt: put focus back on the option that was just chosen */
       var again = s.root.querySelectorAll('.slbag-opt');
-      for (var z = 0; z < again.length; z++) { if (again[z].getAttribute('data-k') === ok && again[z].getAttribute('data-v') === ov) { again[z].focus(); break; } }
+      for (var z = 0; z < again.length; z++) { if (again[z].getAttribute('data-k') === ok && again[z].getAttribute('data-v') === ov) { again[z].focus({ preventScroll: true }); break; } }
       return;
     }
     var add = e.target.closest ? e.target.closest('.slbag-go[data-add]') : null;

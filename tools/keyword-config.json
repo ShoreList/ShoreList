@@ -103,6 +103,7 @@
     { "url": "/shop/kure-beach", "cluster": "shop", "tier": "T1", "primary": "souvenirs", "geo": ["Kure Beach"] },
     { "url": "/shop/wilmington", "cluster": "shop", "tier": "T1", "primary": "souvenirs", "geo": ["Wilmington"] },
     { "url": "/shop/harbor-goods", "cluster": "shop", "tier": "T1", "primary": "harbor goods", "geo": ["Wilmington"] },
+    { "url": "/shop/home-decor", "cluster": "shop", "tier": "T1", "primary": "beach house decor", "also": ["coastal home decor"], "geo": ["Wilmington", "Wrightsville Beach"] },
     { "url": "/prints", "cluster": "shop", "tier": "T1", "primary": "art prints", "geo": ["{city}"] },
     { "url": "/wilmington-nc-gifts", "cluster": "shop", "tier": "T1", "primary": "wilmington nc gifts", "geo": ["Wilmington", "NC"] },
     { "url": "/wrightsville-beach-souvenirs", "cluster": "shop", "tier": "T1", "primary": "wrightsville beach souvenirs", "geo": ["Wrightsville Beach"] },
