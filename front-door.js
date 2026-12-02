@@ -46,19 +46,33 @@
   /* Plain-language parser: dates, budgets, towns and intents. Deterministic rules over the
      ShoreList index, not a language model. */
   var TOWNS = [['wrightsville', /wrightsville|\bwb\b/], ['carolina beach', /carolina beach|\bcarolina\b|pleasure island/], ['kure', /\bkure\b|fort fisher/], ['downtown', /downtown|riverwalk|historic district/]];
+  /* A budget the visitor typed. "kids under 5", "boat for up to 6" or "under 2 hours" is an age, a head count or a
+     duration, not a budget, unless a $ or "dollars" says so; the first number that reads as money wins. */
+  function budget(raw) {
+    var res = [/(?:under|undr|udner|below|less? th[ae]n|max|up to|cheaper than)\s*\$?\s*(\d{1,4})/g, /\$\s*(\d{1,4})\s*(?:or less|and under|max)\b/g, /\b(\d{1,4})\s*(?:dollars?|bucks)\s*(?:or less|and under|max)\b/g];
+    var shop = /\bgifts?\b|\bshop|souvenir|sticker|\bshirts?\b|\bhats?\b|\btees?\b|hoodie|crewneck/.test(raw);
+    for (var i = 0; i < res.length; i++) {
+      var m;
+      res[i].lastIndex = 0;
+      while ((m = res[i].exec(raw))) {
+        var before = raw.slice(0, m.index), after = raw.slice(m.index + m[0].length), n = +m[1];
+        if (m[0].indexOf('$') > -1 || /^\s*(?:dollars?|bucks|usd)\b/.test(after) || /dollars?|bucks/.test(m[0])) return n;
+        if (/^\s*(?:years?|yrs?|y\/o|months?|hours?|hrs?|minutes?|mins?|miles?|mi\b|people|persons|guests|adults|kids|of us|in (?:our|the) group)\b/.test(after)) continue;
+        if (!shop && /\bfor\s*$/.test(before) && /^up to/.test(m[0])) continue;
+        if (!shop && n <= 18 && /(?:kids?|children|child|toddlers?|babies|baby|infants?|teens?|ages?|little ones)\s*$/.test(before)) continue;
+        if (/(?:groups?|party of|family of)\s*$/.test(before) && /^(?:up to|max)/.test(m[0])) continue;
+        return n;
+      }
+    }
+    return null;
+  }
   function parse(q) {
     var n = norm(q), raw = String(q || '').toLowerCase(), out = { when: '', max: null, town: '', intents: {} };
     if (/\btonight\b|this evening/.test(n)) out.when = 'tonight';
     else if (/\btoday\b|right now|\bnow\b/.test(n) && !/best|conditions|beach report/.test(n)) out.when = 'today';
     else if (/tomorrow/.test(n)) out.when = 'tomorrow';
     else if (/weekend|saturday|sunday/.test(n)) out.when = 'weekend';
-    var m = raw.match(/(?:under|undr|udner|below|less? th[ae]n|max|up to|cheaper than)\s*\$?\s*(\d{1,4})/) || (raw.match(/\$\s*(\d{1,4})\s*(?:or less|and under|max)\b/) || raw.match(/\b(\d{1,4})\s*dollars?\s*(?:or less|and under|max)\b/));
-    /* "kids under 5" or "boat for up to 6" is an age or a head count, not a budget, unless a $ or "dollars" says so */
-    if (m && m[0].indexOf('$') < 0) {
-      var before = raw.slice(0, m.index), after = raw.slice(m.index + m[0].length);
-      if (/(?:kids?|children|child|toddlers?|babies|baby|infants?|teens?|ages?|groups?|little ones)\s*$/.test(before) || (/\bfor\s*$/.test(before) && /^up to/.test(m[0])) || /^\s*(?:years?|yrs?|y\/o|months?|people|persons|guests|adults|kids|of us|in (?:our|the) group)\b/.test(after)) m = null;
-    }
-    if (m) out.max = +m[1];
+    out.max = budget(raw);
     TOWNS.forEach(function (t) { if (!out.town && t[1].test(n)) out.town = t[0]; });
     var I = out.intents;
     if (/(best|which|where).*(beach|surf|swim)|beach (conditions|report)|best conditions|surf report|\bflag\b|\btide|\bweather\b/.test(n)) I.conditions = 1;
