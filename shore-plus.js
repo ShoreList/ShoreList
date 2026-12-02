@@ -168,6 +168,7 @@
     '.sp-ans{margin:8px 8px 0;padding:12px 14px;border:1px solid rgba(159,195,184,.35);background:rgba(159,195,184,.08);border-radius:2px;font-size:.88rem;line-height:1.45;color:#F4F1EA}',
     '.sp-ans strong{color:#9FC3B8;font-weight:600}.sp-ans small{display:block;margin-top:6px;font-size:.72rem;opacity:.72}.sp-ans a{color:#D9C7A3}',
     '.sp-ans ol{margin:6px 0 0 18px;padding:0}',
+    '.sp-q .sp-chips{display:none}',
     '.sp-ref{display:none;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 12px 0}.sp-ref.on{display:flex}',
     '.sp-ref span{font:500 .72rem "DM Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:rgba(217,199,163,.72);margin-right:4px}',
     '.sp-ref button{font:500 12px/1 var(--sl-font-mono,"DM Mono",ui-monospace,monospace);letter-spacing:.06em;text-transform:uppercase;color:#9FC3B8;background:transparent;border:1px solid rgba(159,195,184,.38);border-radius:2px;min-height:44px;padding:0 12px;cursor:pointer}',
@@ -365,6 +366,7 @@
   }
   function render(q) {
     results = search(q);
+    ov.classList.toggle('sp-q', !!norm(q));
     ov.querySelector('.sp-note').textContent = 'Matches ShoreList listings by rules, not AI. Prices and times come from each page.';
     aiAssist(q);
     clearTimeout(ansT); ansT = setTimeout(function () { try { answer(q); } catch (e) {} }, 280);
