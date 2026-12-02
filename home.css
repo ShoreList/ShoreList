@@ -350,6 +350,8 @@ main #explore .cats-grid .cat .cat-live{font-size:.75rem}
 .mob-drawer a.mob-cta{display:block;margin-top:18px;background-color:#F4F1EA!important;color:#0E1F33!important;border:1px solid #F4F1EA;border-bottom:1px solid #F4F1EA!important;border-radius:2px;font-weight:600!important;letter-spacing:.04em}
 .mob-drawer a.mob-cta:hover{background-color:#D9C7A3!important;border-color:#D9C7A3!important}
 .mob-drawer a.mob-op{font-size:.86rem;color:rgba(217,199,163,.85);margin-top:10px;border-bottom:0}
+body.nav-open .sp-fab{display:none}
+html[data-sale="SHOREFRIDAY15"] #mob-drawer.mob-drawer,html[data-sale="SHORECYBER15"] #mob-drawer.mob-drawer{padding-top:140px}
 
 /* Keep offscreen homepage sections out of the first layout and paint. */
 @media(max-width:820px){
