@@ -30,7 +30,8 @@
 // duplicate, a room scene nobody reviewed) never appears on its own; every gallery photo carries its own alt text.
 // groups are the store's sections (rooms carry a group). A piece removed from the plan leaves shop-beach-house.json and
 // its variant book leaves shop-variants.json. offer ({option: [values]}) limits a piece to the colors or sizes the review
-// passed, and a variant photo that is not one of the reviewed photos is replaced by the lead in the variant book.
+// passed, and a variant photo that is not one of the reviewed photos is replaced by the lead in the variant book. labels
+// shows clean option text in place of the listing's raw values, and maker names the maker as it writes its own name.
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -201,6 +202,22 @@ if (bh) {
         vars = vars.filter((v) => keep.includes(v.options[k]));
       }
     }
+    // labels: {"Size": {"<listing value>": "<shown value>"}} replaces raw Shopify option text (for example
+    // "Hand Towel 17'' x 30'' (44 cm x 76 cm)") with a clean label in the picker and the bag. Cart lines use the variant
+    // id, so checkout is unchanged. Every labelled value must be one this page offers.
+    const labelOf = (name, val) => (e.labels && e.labels[name] && e.labels[name][val]) || val;
+    if (e.labels && typeof e.labels === 'object') {
+      const names = (p.optionList || []).map((o) => o.name);
+      for (const [opt, map] of Object.entries(e.labels)) {
+        const k = names.indexOf(opt);
+        if (k < 0 || !map || typeof map !== 'object') { fail(`${L}: labels names unknown option ${opt}`); continue; }
+        for (const [val, shown] of Object.entries(map)) {
+          if (!vars.some((v) => v.options[k] === val)) fail(`${L}: label for ${opt} ${val}, which is not offered`);
+          clean(`${L} label ${val}`, shown);
+          if (!String(shown || '').trim()) fail(`${L}: empty label for ${opt} ${val}`);
+        }
+      }
+    }
     if (!vars.some((v) => v.available)) { fail(`${L}: no available variant`); continue; }
     if (!p.images.length) { fail(`${L}: no images`); continue; }
     const avail = vars.filter((v) => v.available).map((v) => v.price);
@@ -223,7 +240,9 @@ if (bh) {
       if (/\blocal\b|made by shorelist/i.test(a)) fail(`${L}: alt for ${g.file} says local or made by ShoreList`);
       rest.push({ m, alt: a });
     }
-    const it = { id: e.handle, room: e.room, name: e.name, vendor: p.vendor, url: `${STORE}/products/${e.handle}`, img: sized(lead.file, 1000), alt: e.alt, meta: e.meta, price: lo };
+    // maker: the maker's name as the maker writes it (Shopify's vendor field can be a store handle, e.g. sawasawausa)
+    if (e.maker != null) clean(`${L} maker`, e.maker);
+    const it = { id: e.handle, room: e.room, name: e.name, vendor: p.vendor, ...(e.maker ? { maker: e.maker } : {}), url: `${STORE}/products/${e.handle}`, img: sized(lead.file, 1000), alt: e.alt, meta: e.meta, price: lo };
     if (hi !== lo) it.from = true;
     it.variantCount = vars.length;
     if (rest.length) it.gallery = rest.map(({ m, alt }) => ({ src: raw(m.file), alt, styled: false }));
@@ -233,12 +252,14 @@ if (bh) {
     for (const u of [it.img, ...(it.gallery || []).map((g) => g.src)]) if (!CDN.test(u)) fail(`${L}: image url off CDN ${u}`);
     house.push(it);
     const opts = (p.optionList || []).filter((o) => !(o.name === 'Title' && o.values.length === 1))
-      .map((o) => { const k = (p.optionList || []).indexOf(o); return { name: o.name, values: o.values.filter((val) => vars.some((v) => v.options[k] === val)) }; });
+      .map((o) => { const k = (p.optionList || []).indexOf(o); return { name: o.name, values: o.values.filter((val) => vars.some((v) => v.options[k] === val)).map((val) => labelOf(o.name, val)) }; });
+    const optNames = (p.optionList || []).map((o) => o.name);
+    const shownOpts = (v) => v.options.map((val, k) => labelOf(optNames[k], val));
     // a variant photo is shown only when it is one of the reviewed photos (the lead or the gallery); otherwise the lead
     const okFile = new Set([lead.file, ...rest.map(({ m }) => m.file)]);
     houseVariants[e.handle] = {
       options: opts.length ? opts : [{ name: 'Title', values: ['Default Title'] }],
-      variants: vars.map((v) => ({ id: v.id, title: v.title, options: v.options, price: v.price, available: v.available, image: v.image && okFile.has(v.image) ? raw(v.image) : raw(lead.file) })),
+      variants: vars.map((v) => ({ id: v.id, title: e.labels ? shownOpts(v).join(' / ') : v.title, options: e.labels ? shownOpts(v) : v.options, price: v.price, available: v.available, image: v.image && okFile.has(v.image) ? raw(v.image) : raw(lead.file) })),
     };
     const skipped = p.images.length - 1 - rest.length;
     const dropped = p.variants.length - vars.length;

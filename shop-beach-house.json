@@ -408,6 +408,7 @@
    "room": "lighting",
    "name": "Rattan Table Lamp with Linen Shade",
    "vendor": "HouseOfZazla",
+   "maker": "House of Zazla",
    "url": "https://shorelist.myshopify.com/products/contemporary-rattan-table-lamp-with-linen-shade-natural-matte-black-white",
    "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/26a8dcf9-d957-45fb-b5fc-951d2691675e_7d116ca3-0b70-4b60-883e-478051fb7624_1000x.jpg",
    "alt": "Table lamp with a woven natural rattan body, a black metal neck and a white drum shade",
@@ -423,11 +424,6 @@
     {
      "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/d8d4e4f8-5a64-4044-af82-c162cf685a55_2ae7fc9d-fadb-4b63-b7e4-40a28ba3d4a2.jpg",
      "alt": "Detail of the twisted rattan weave beside the white linen shade",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/f657d4ab-c653-4050-8fb3-b9259799406d.jpg",
-     "alt": "The lamp on a light wood sideboard beside stacked books, a plant and a round mirror",
      "styled": false
     }
    ],
@@ -528,30 +524,20 @@
    "vendor": "Eastern Woven",
    "url": "https://shorelist.myshopify.com/products/ciragan-turkish-towel-neutral-cotton-linen",
    "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/EW-4669_1000x.jpg",
-   "alt": "Oatmeal Turkish towel in cotton and linen with a tonal stripe, hung on a wooden ladder beside straw slides",
+   "alt": "The Ciragan cotton and linen towel hung on a wooden ladder with straw slides",
    "meta": "A flat woven Turkish peshtemal in undyed cotton and linen with a soft tonal stripe and knotted fringe, woven in Antioch, Turkey. Pick a hand towel, a bath and beach towel, an oversized towel or a bath and hand set.",
    "price": 27.99,
    "from": true,
-   "variantCount": 5,
+   "variantCount": 4,
    "gallery": [
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/IMG_2553-2.jpg",
-     "alt": "A second photo of the undyed cotton and linen towel, its soft tonal stripe in view",
-     "styled": false
-    },
     {
      "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/35790191-6FBC-4141-8563-18874EFFC9B2.jpg",
      "alt": "The oversized towel spread out on the sand with a straw hat",
      "styled": false
     },
     {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/6052059E-5AE3-43AF-9EEA-4753772D2AB5.jpg",
-     "alt": "The towel laid across a table on an outdoor terrace",
-     "styled": false
-    },
-    {
      "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/3CA6CB41-5B13-4614-834D-FB5D7187C270.jpg",
-     "alt": "The oatmeal towel draped over a stone wall",
+     "alt": "The cotton and linen towel draped over a stone wall",
      "styled": false
     }
    ],
@@ -581,19 +567,13 @@
    "room": "towels-throws",
    "name": "Classic Striped Turkish Beach Towel",
    "vendor": "buldano",
+   "maker": "Buldano",
    "url": "https://shorelist.myshopify.com/products/striped-turkish-towel",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/aca-lfstyle-924x784_1000x.jpg",
-   "alt": "Two women at the shoreline with striped Turkish cotton beach towels",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/ACA-Lifestyle-1-924x784_1000x.jpg",
+   "alt": "The latte stripe Turkish cotton beach towel, photographed outdoors",
    "meta": "A handwoven Turkish cotton towel with a classic stripe and hand tied fringe, 37 by 67 inches. It dries fast, folds small and goes from the beach to the boat.",
    "price": 42,
    "variantCount": 5,
-   "gallery": [
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/ACA-Lifestyle-1-924x784.jpg",
-     "alt": "The latte stripe towel outdoors",
-     "styled": false
-    }
-   ],
    "facts": [
     [
      "Fiber",
@@ -622,27 +602,10 @@
    "vendor": "Organic Cotton Mart",
    "url": "https://shorelist.myshopify.com/products/extra-large-canvas-tote",
    "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/extra-large-gray-canvas-tote-bags_1000x.jpg",
-   "alt": "Gray organic cotton canvas tote with a zip top and two handles, studio photo",
+   "alt": "The gray organic cotton canvas beach tote, studio photo",
    "meta": "An extra large tote in organic cotton canvas with a zip top and two reinforced handles, 16 by 21 by 5 inches, with room for towels, sunscreen and a paperback. Machine washable.",
    "price": 24.99,
    "variantCount": 3,
-   "gallery": [
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/stylish-extra-large-heavy-duty-canvas-bag.jpg",
-     "alt": "The heavy canvas tote in a second view, showing its size",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/extra-large-organic-tote-bag-with-zipper.jpg",
-     "alt": "The organic cotton tote with its zipper closure in view",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/extra-large-canvas-tote-bag-with-zipper.jpg",
-     "alt": "Another angle on the zip top canvas tote and its handles",
-     "styled": false
-    }
-   ],
    "facts": [
     [
      "Material",
@@ -673,21 +636,22 @@
    "room": "beach-bags",
    "name": "Handwoven Sisal Market Tote with Leather Handles",
    "vendor": "sawasawausa",
+   "maker": "Sawa Sawa",
    "url": "https://shorelist.myshopify.com/products/balance-point-handwoven-straw-sisal-basket-tote-bag",
    "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/27398949_fpx2104659420513360928_1000x.webp",
-   "alt": "A model carrying a black and white handwoven sisal tote with leather handles, studio photo",
-   "meta": "A sisal market tote handwoven by women artisans in Kenya, with leather handles and a button closure. About 19 inches long and 14 inches high, roomy enough for a beach day or a market run.",
+   "alt": "A model with the black and white handwoven sisal tote, studio photo",
+   "meta": "A sisal market tote handwoven by women artisans in Kenya, with leather handles and a button closure. About 19 inches long and 14 inches tall, roomy enough for a beach day or a market run.",
    "price": 125,
    "variantCount": 1,
    "gallery": [
     {
      "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/71KMi8bgLpL._SL1500.jpg",
-     "alt": "The black and white sisal tote outdoors",
+     "alt": "The black and white sisal tote photographed outdoors",
      "styled": false
     },
     {
      "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/1000016588.webp",
-     "alt": "Artisans in Kenya who handweave the sisal totes",
+     "alt": "Artisans who weave the sisal totes",
      "styled": false
     }
    ],
@@ -698,7 +662,7 @@
     ],
     [
      "Size",
-     "About 19 in long, 14 in high, 14 in across the base"
+     "About 19 in long and 14 in tall, with a 14 in base"
     ],
     [
      "Woven in",
@@ -723,24 +687,14 @@
    "vendor": "West Path",
    "url": "https://shorelist.myshopify.com/products/surf-poncho-changing-robe-lightweight-turkish-towel",
    "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/411f7406e600cb1a48828f99c73e5a6312d3fead064a5bb5b448e25c7c9fb737_1000x.webp",
-   "alt": "A man on an ocean bluff wearing a diamond print cotton surf changing poncho",
+   "alt": "A man on an ocean bluff wearing the diamond print surf changing poncho",
    "meta": "A lightweight Turkish towel poncho in 100% cotton for changing out of a wetsuit at the beach, about 40 inches long, in a southwestern diamond print. Unisex.",
    "price": 54.99,
    "variantCount": 1,
    "gallery": [
     {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/womens_surf_chaning_robe_poncho.jpg",
-     "alt": "A woman wearing the changing poncho",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/womens_surf_changing_poncho.jpg",
-     "alt": "The poncho on a woman, showing how far it falls",
-     "styled": false
-    },
-    {
      "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/turkish_towel_poncho_7273607c-6e86-4b4e-94ea-78b8d4401936.jpg",
-     "alt": "Close view of the diamond print Turkish cotton",
+     "alt": "Close-up of the Turkish cotton surf poncho",
      "styled": false
     }
    ],
@@ -772,29 +726,14 @@
    "vendor": "Rust & Cinder",
    "url": "https://shorelist.myshopify.com/products/antique-gold-aluminum-fish-bottle-opener",
    "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/antique-gold-fish-bottle-opener_1000x.jpg",
-   "alt": "Cast aluminum fish bottle opener with an antique gold finish, studio photo",
+   "alt": "The antique gold fish bottle opener, studio photo",
    "meta": "A cast aluminum fish with an antique gold finish, sculpted scales and fins, and a bottle opener in the tail. About 7 inches long, with enough weight to leave out on the bar cart.",
    "price": 12,
    "variantCount": 1,
    "gallery": [
     {
      "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/DF6832_1.jpg",
-     "alt": "The fish opener with a glass bottle of tonic water",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/DF6832_2.jpg",
-     "alt": "The opener and a tonic water bottle, seen from another side",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/DF6832_4.jpg",
-     "alt": "A further view of the gold fish opener",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/DF6832_5.jpg",
-     "alt": "The fish opener shown on its own from a different angle",
+     "alt": "The gold fish opener with a bottle of tonic water",
      "styled": false
     }
    ],

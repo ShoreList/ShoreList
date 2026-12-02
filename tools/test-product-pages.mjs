@@ -46,9 +46,25 @@ for (const i of items) {
     if (destination.pathname !== `/cart/${one.id}:1` || cta[2] !== 'Add to cart') {
       bad(`${handle}: single available variant does not have its exact cart link`);
     }
-  } else if (destination.pathname !== `/products/${handle}` || cta[2] !== (i.house ? 'Choose options' : 'Choose color and size')) {
+  } else if (i.house) {
+    // Gear and Home may offer fewer variants than the Shopify listing, so no link may reach the Shopify product page:
+    // the button adds the first offered variant and every other link is one offered variant's cart line.
+    const offered = rows.filter((variant) => variant.available === true && /^\d+$/.test(String(variant.id)));
+    if (!offered.length) bad(`${handle}: no offered variant to link`);
+    else if (destination.pathname !== `/cart/${offered[0].id}:1` || cta[2].replaceAll('&quot;', '"').replaceAll('&amp;', '&') !== `Add to cart: ${offered[0].title}`) {
+      bad(`${handle}: button does not add the first offered variant`);
+    }
+    const ids = new Set(offered.map((variant) => String(variant.id)));
+    for (const m of h.matchAll(/href="https:\/\/shorelist\.myshopify\.com(\/[^"?]*)/g)) {
+      const c = /^\/cart\/(\d+):1$/.exec(m[1]);
+      if (!c || !ids.has(c[1])) bad(`${handle}: links to ${m[1]} on Shopify, which is not an offered variant's cart line`);
+    }
+    if (offered.length > 1 && !offered.every((variant) => h.includes(`/cart/${variant.id}:1?`))) bad(`${handle}: an offered variant has no cart link without JavaScript`);
+  } else if (destination.pathname !== `/products/${handle}` || cta[2] !== 'Choose color and size') {
     bad(`${handle}: shoppers must choose their variant before checkout`);
   }
+  // A single option with one value of "Default Title" (or an option named Title) is Shopify's placeholder, never shown.
+  if (/<b>Title<\/b>|Default Title/.test(h)) bad(`${handle}: shows Shopify's Default Title placeholder`);
   for (const m of h.matchAll(/<script>([\s\S]*?)<\/script>/g)) {
     try { new vm.Script(m[1]); } catch (e) { bad(`${handle}: inline script does not parse: ${e.message}`); }
   }

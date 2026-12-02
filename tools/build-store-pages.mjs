@@ -123,8 +123,9 @@ ${sizeTable}
 
 // ------------------------------------------------------- shipping and returns
 const faq = [
-  // Free US shipping on $75+ is a Shopify automatic discount created 2026-12-01; keep in step with FREE_SHIP in shop-cart.js.
-  ['Is shipping free?', 'US orders of $75 or more get free standard shipping, applied automatically at checkout. Below $75, the shipping cost for your address is shown at checkout before you pay. International shipping is charged at checkout.'],
+  // Free US shipping on $75+ is a Shopify automatic discount created 2026-12-01 (US, $75 subtotal, no product limit, so
+  // Gear and Home pieces count too; verified in Shopify admin 2026-12-02); keep in step with FREE_SHIP in shop-cart.js.
+  ['Is shipping free?', 'Free US shipping on orders of $75 or more, Gear and Home pieces included, applied automatically at checkout. Below $75, the shipping cost for your address is shown at checkout before you pay. International shipping is charged at checkout.'],
   ['How long does an order take?', 'Every piece is made after you order, and production begins after checkout. Our print partner says most orders ship within 2 to 7 business days of being submitted, and the exact time depends on the season, the product and the order size. Transit time applies after that. The shipping method, cost and estimated delivery for your address are shown at checkout.'],
   ['Can I return something because I changed my mind or ordered the wrong size?', 'Because each piece is made to order, we do not accept returns for a change of mind or a size preference. A size exchange applies only if the wrong size was sent. Customers in the EU, EEA or UK may have statutory withdrawal rights, which this policy does not limit.'],
   ['What if my order arrives damaged, defective or misprinted?', 'Write to rj@shorelist.net with your order number and photos, and we will arrange a replacement or refund at no cost. Report it within 30 days of delivery. Wrong size or wrong item sent also counts.'],
@@ -144,7 +145,7 @@ const shipBody = `<ul class="tp-short">
 <p>The <a href="/shop/home-decor">Gear and Home</a> pieces come from independent makers and suppliers and ship directly from them, not from our print partners. They go in the same bag and check out together with ShoreList Originals, but they are not made to order, and an order with several pieces can arrive in more than one parcel. The made-to-order notes on this page are about ShoreList Originals. To return a Gear and Home piece, please contact ShoreList at <a href="mailto:${MAIL}">${MAIL}</a> with your order number before you send anything back; returns depend on the maker, and we will tell you how that piece is handled. If a piece arrives damaged, write to the same address with your order number and photos, and we will take it up with the maker for you.</p>
 
 <h2>Shipping cost</h2>
-<p>US orders of $75 or more ship free by standard shipping, applied automatically at checkout. Below $75, the shipping cost for your address is shown at checkout before you pay. International shipping is charged at checkout.</p>
+<p>Free US shipping on orders of $75 or more, Gear and Home pieces included, applied automatically at checkout. Below $75, the shipping cost for your address is shown at checkout before you pay. International shipping is charged at checkout.</p>
 <h2>How long it takes</h2>
 <p><strong>Production.</strong> Production begins after checkout. Our print partner states that most orders ship within 2 to 7 business days of being submitted, and the exact time depends on the season, the product and the order size. We do not quote a faster number for any single piece.</p>
 <p><strong>Delivery.</strong> Transit time depends on where you are. The shipping method, cost and estimated delivery for your address are shown at checkout, before you pay.</p>
@@ -397,7 +398,7 @@ const houseRooms = (Array.isArray(houseBook.rooms) ? houseBook.rooms : []).filte
 const houseGroups = (Array.isArray(houseBook.groups) && houseBook.groups.length ? houseBook.groups : [{ id: 'beach-house', name: 'The Beach House', blurb: '' }])
   .map((g) => ({ ...g, rooms: houseRooms.filter((r) => (r.group || 'beach-house') === g.id) })).filter((g) => g.rooms.length);
 if (houseItems.length && houseRooms.length) {
-  const makerOf = (i) => i.vendor || '';
+  const makerOf = (i) => i.maker || i.vendor || '';
   const handleOfUrl = (u) => (String(u || '').match(/\/products\/([a-z0-9-]+)/i) || [])[1] || '';
   const small = (u) => String(u).replace(/_1000x(\.\w+)$/, '_600x$1');
   const under = 80;
@@ -413,7 +414,7 @@ if (houseItems.length && houseRooms.length) {
     return `<li data-price="${esc(i.price)}"><a href="/shop/products/${esc(handleOfUrl(i.url))}" data-item-id="${esc(i.id)}"><img src="${esc(small(i.img))}" alt="${esc(i.alt)}" width="600" height="750" ${eager ? 'loading="eager"' : 'loading="lazy"'} decoding="async"/><span class="gg-name">${esc(i.name)}</span><span class="gg-price">${price(i)}</span>${makerOf(i) ? `<span class="gg-line">${esc(makerOf(i))}</span>` : ''}</a></li>`;
   };
   const navRooms = houseGroups.flatMap((g) => g.rooms);
-  const roomNav = `<nav class="bh-rooms" aria-label="Gear and Home sections">${navRooms.map((r) => `<a href="#${esc(roomAnchor(r))}" data-room="${esc(roomAnchor(r))}">${esc(roomLabel(r))} <span>${houseItems.filter((i) => i.room === r.id).length}</span></a>`).join('')}${showUnder ? `<button type="button" class="bh-u80" id="bhUnder" aria-pressed="false" hidden>Under $${under} <span>${nUnder}</span></button>` : ''}</nav>`;
+  const roomNav = `<nav class="bh-rooms" aria-label="Gear and Home sections">${navRooms.map((r) => `<a href="#${esc(roomAnchor(r))}" data-room="${esc(roomAnchor(r))}">${esc(roomLabel(r))} <span data-all="${houseItems.filter((i) => i.room === r.id).length}">${houseItems.filter((i) => i.room === r.id).length}</span></a>`).join('')}${showUnder ? `<button type="button" class="bh-u80" id="bhUnder" aria-pressed="false" hidden>Under $${under} <span>${nUnder}</span></button>` : ''}</nav>`;
   const roomHtml = houseGroups.map((g) => {
     if (single(g)) {
       const r = g.rooms[0], list = houseItems.filter((i) => i.room === r.id);
@@ -436,7 +437,7 @@ ${g.rooms.map((r) => {
     [].forEach.call(document.querySelectorAll('.bh-room'),function(s){
       var shown=0;[].forEach.call(s.querySelectorAll('li[data-price]'),function(li){var hide=on&&Number(li.getAttribute('data-price'))>=${under};li.hidden=hide;if(!hide)shown++;});
       s.hidden=on&&!shown;
-      var a=document.querySelector('.bh-rooms a[data-room="'+s.id+'"]');if(a)a.hidden=on&&!shown;
+      var a=document.querySelector('.bh-rooms a[data-room="'+s.id+'"]');if(a){a.hidden=on&&!shown;var n=a.querySelector('span[data-all]');if(n)n.textContent=on?shown:n.getAttribute('data-all');}
     });
     [].forEach.call(document.querySelectorAll('.bh-group'),function(g){if(g.classList.contains('bh-room'))return;var any=[].some.call(g.querySelectorAll('.bh-room'),function(s){return !s.hidden;});g.hidden=!any;});
     if(note)note.hidden=!on;
@@ -446,12 +447,12 @@ ${g.rooms.map((r) => {
   const houseFaq = [
     ['What is Gear and Home?', 'The second ShoreList store. ShoreList Originals are our own pieces with beach names, landmarks and the ShoreList mark, made to order. Gear and Home is unbranded: pieces from independent makers and suppliers that ShoreList picked for a house near the water and a day at the beach. ShoreList did not make them, and the maker is named on every product page.'],
     ['How does checkout work?', 'Gear and Home pieces go in the same bag as ShoreList Originals and check out together on one secure page. Each piece ships directly from its maker or supplier, so an order with several pieces can arrive in more than one parcel.'],
-    ['How much is shipping, and when will it arrive?', 'Shipping, tax and the delivery estimate for your address are shown at checkout, before you pay. We do not quote delivery times for these pieces because each maker ships on its own schedule.'],
+    ['How much is shipping, and when will it arrive?', 'Free US shipping on orders of $75 or more, applied automatically at checkout, and Gear and Home pieces count toward the $75 with your ShoreList Originals. Below $75, shipping, tax and the delivery estimate for your address are shown at checkout, before you pay. We do not quote delivery times for these pieces because each maker ships on its own schedule.'],
     ['Can I return a piece?', 'Gear and Home pieces ship directly from their makers, and a return depends on that maker. Please contact ShoreList at <a href="mailto:' + MAIL + '">' + MAIL + '</a> with your order number before you send anything back, and we will tell you how that piece is handled.'],
     ['What if something arrives damaged?', 'Write to <a href="mailto:' + MAIL + '">' + MAIL + '</a> with your order number and photos, and we will take it up with the maker for you.'],
   ];
   const houseBody = `${roomNav}
-<p class="tp-note">Picked by ShoreList. Every piece here comes from an independent maker or supplier and ships directly from them. Open a piece to see its maker, photos and options, then add it to the same bag as your ShoreList Originals. Prices are before shipping and tax.</p>
+<p class="tp-note">Picked by ShoreList. Every piece here comes from an independent maker or supplier and ships directly from them. Open a piece to see its maker, photos and options, then add it to the same bag as your ShoreList Originals. Prices are before shipping and tax. Free US shipping on orders of $75 or more.</p>
 ${showUnder ? `<p class="bh-none" id="bhUnderNote" role="status" hidden>Showing the ${nUnder} pieces under $${under}. Press Under $${under} again to see everything.</p>` : ''}
 ${roomHtml}
 <section class="gg-sec" id="more" aria-labelledby="bh-more-h"><h2 id="bh-more-h">From ShoreList Originals</h2><p>Our own printed mugs, tea towels and throw pillows, with the Wrightsville sloop, the lifeguard stand and the Airlie Oak, are made to order in the <a href="/shop?collection=shore-gear#results">ShoreList Originals store</a>. Framed coastal prints are on the <a href="/prints">art prints page</a>, and gifts by budget are in the <a href="/gift-guide">gift guide</a>.</p></section>

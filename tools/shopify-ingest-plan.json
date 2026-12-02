@@ -380,13 +380,10 @@
      {
       "file": "d8d4e4f8-5a64-4044-af82-c162cf685a55_2ae7fc9d-fadb-4b63-b7e4-40a28ba3d4a2.jpg",
       "alt": "Detail of the twisted rattan weave beside the white linen shade"
-     },
-     {
-      "file": "f657d4ab-c653-4050-8fb3-b9259799406d.jpg",
-      "alt": "The lamp on a light wood sideboard beside stacked books, a plant and a round mirror"
      }
     ],
-    "reason": "Image 2c2a8c15 left out: a copy of the lead photo."
+    "reason": "Image 2c2a8c15 left out: a copy of the lead photo. The sideboard scene f657d4ab left out: it may be a supplier composite.",
+    "maker": "House of Zazla"
    },
    {
     "handle": "navy-blue-gray-seafoam-five-stripe-rope-basket",
@@ -419,7 +416,15 @@
       "alt": "The small 9 x 9 inch basket with short navy rope handles, on white"
      }
     ],
-    "reason": "Kept only with the real studio photo as its lead (brand review). The porch scene left out as a likely generated image."
+    "reason": "Kept only with the real studio photo as its lead (brand review). The porch scene left out as a likely generated image.",
+    "labels": {
+     "Size": {
+      "9x9 inches": "Small, 9 x 9 in",
+      "16x12 inches": "Medium, 16 x 12 in",
+      "16x18 inches": "Tall, 16 x 18 in",
+      "BUNDLE: includes 1 of each size : 9x9 16x12 16x18": "Set of all three"
+     }
+    }
    },
    {
     "handle": "handwoven-storage-basket-savar-basket-with-handle-l",
@@ -444,13 +449,14 @@
       "alt": "The large Savar basket carried by its handle across a lawn, eucalyptus and a cloth inside"
      }
     ],
-    "reason": "Studio photo now leads. The picnic photo left out because it also shows a smaller size this shop does not sell."
+    "reason": "Studio photo now leads. The picnic photo left out because it also shows a smaller size this shop does not sell.",
+    "source": "Maker's listing in Shopify (Admin API, read 2026-12-02): \"designed and curated by KORISSA, sustainably handmade by Fair Trade artisans in Bangladesh\"; size \"Approximately 6 tall x 16 wide x 14 deep\"."
    },
    {
     "handle": "ciragan-turkish-towel-neutral-cotton-linen",
     "room": "towels-throws",
     "name": "Ciragan Turkish Towel in Cotton and Linen",
-    "alt": "Oatmeal Turkish towel in cotton and linen with a tonal stripe, hung on a wooden ladder beside straw slides",
+    "alt": "The Ciragan cotton and linen towel hung on a wooden ladder with straw slides",
     "meta": "A flat woven Turkish peshtemal in undyed cotton and linen with a soft tonal stripe and knotted fringe, woven in Antioch, Turkey. Pick a hand towel, a bath and beach towel, an oversized towel or a bath and hand set.",
     "facts": [
      [
@@ -473,28 +479,37 @@
     "lead": "EW-4669.jpg",
     "gallery": [
      {
-      "file": "IMG_2553-2.jpg",
-      "alt": "A second photo of the undyed cotton and linen towel, its soft tonal stripe in view"
-     },
-     {
       "file": "35790191-6FBC-4141-8563-18874EFFC9B2.jpg",
       "alt": "The oversized towel spread out on the sand with a straw hat"
      },
      {
-      "file": "6052059E-5AE3-43AF-9EEA-4753772D2AB5.jpg",
-      "alt": "The towel laid across a table on an outdoor terrace"
-     },
-     {
       "file": "3CA6CB41-5B13-4614-834D-FB5D7187C270.jpg",
-      "alt": "The oatmeal towel draped over a stone wall"
+      "alt": "The cotton and linen towel draped over a stone wall"
      }
-    ]
+    ],
+    "offer": {
+     "Size": [
+      "Hand Towel 17'' x 30'' (44 cm x 76 cm)",
+      "Bath/Beach Towel 37'' x 73'' (94 cm x 186 cm)",
+      "Oversized Towel 63'' x 79'' (160 cm x 200 cm)",
+      "Bath & Hand Towel Set"
+     ]
+    },
+    "labels": {
+     "Size": {
+      "Hand Towel 17'' x 30'' (44 cm x 76 cm)": "Hand, 17 x 30 in",
+      "Bath/Beach Towel 37'' x 73'' (94 cm x 186 cm)": "Bath and Beach, 37 x 73 in",
+      "Oversized Towel 63'' x 79'' (160 cm x 200 cm)": "Oversized, 63 x 79 in",
+      "Bath & Hand Towel Set": "Bath and Hand Set"
+     }
+    },
+    "reason": "Gallery keeps only photos the Dec 2 photo review described. IMG_2553-2 left out (not described). The terrace photo 6052059E left out: it is the listing photo of the Oversized (No Tassel) size, which is unavailable and not offered here."
    },
    {
     "handle": "striped-turkish-towel",
     "room": "towels-throws",
     "name": "Classic Striped Turkish Beach Towel",
-    "alt": "Two women at the shoreline with striped Turkish cotton beach towels",
+    "alt": "The latte stripe Turkish cotton beach towel, photographed outdoors",
     "meta": "A handwoven Turkish cotton towel with a classic stripe and hand tied fringe, 37 by 67 inches. It dries fast, folds small and goes from the beach to the boat.",
     "facts": [
      [
@@ -523,19 +538,16 @@
       "Black"
      ]
     },
-    "lead": "aca-lfstyle-924x784.jpg",
-    "gallery": [
-     {
-      "file": "ACA-Lifestyle-1-924x784.jpg",
-      "alt": "The latte stripe towel outdoors"
-     }
-    ]
+    "lead": "ACA-Lifestyle-1-924x784.jpg",
+    "gallery": [],
+    "maker": "Buldano",
+    "reason": "Lead is the latte stripe photo (Latte is offered). aca-lfstyle (two women at the shoreline) left out: the towel colors in it were not recorded. The 3D room renders and variant swatches are left out."
    },
    {
     "handle": "extra-large-canvas-tote",
     "room": "beach-bags",
     "name": "Extra Large Zip Top Canvas Beach Tote",
-    "alt": "Gray organic cotton canvas tote with a zip top and two handles, studio photo",
+    "alt": "The gray organic cotton canvas beach tote, studio photo",
     "meta": "An extra large tote in organic cotton canvas with a zip top and two reinforced handles, 16 by 21 by 5 inches, with room for towels, sunscreen and a paperback. Machine washable.",
     "facts": [
      [
@@ -567,28 +579,15 @@
      ]
     },
     "lead": "extra-large-gray-canvas-tote-bags.jpg",
-    "gallery": [
-     {
-      "file": "stylish-extra-large-heavy-duty-canvas-bag.jpg",
-      "alt": "The heavy canvas tote in a second view, showing its size"
-     },
-     {
-      "file": "extra-large-organic-tote-bag-with-zipper.jpg",
-      "alt": "The organic cotton tote with its zipper closure in view"
-     },
-     {
-      "file": "extra-large-canvas-tote-bag-with-zipper.jpg",
-      "alt": "Another angle on the zip top canvas tote and its handles"
-     }
-    ],
-    "reason": "Gallery is the review's pick less canvas_tote_with_zipper-min.jpg, which is the listing's Black variant photo; Black is not offered. Purple is not offered either."
+    "gallery": [],
+    "reason": "Only the reviewed gray studio photo is shown. Gallery #2 to #4 left out because their colors were not checked; canvas_tote_with_zipper-min is the Black variant photo, and Black and Purple are not offered."
    },
    {
     "handle": "balance-point-handwoven-straw-sisal-basket-tote-bag",
     "room": "beach-bags",
     "name": "Handwoven Sisal Market Tote with Leather Handles",
-    "alt": "A model carrying a black and white handwoven sisal tote with leather handles, studio photo",
-    "meta": "A sisal market tote handwoven by women artisans in Kenya, with leather handles and a button closure. About 19 inches long and 14 inches high, roomy enough for a beach day or a market run.",
+    "alt": "A model with the black and white handwoven sisal tote, studio photo",
+    "meta": "A sisal market tote handwoven by women artisans in Kenya, with leather handles and a button closure. About 19 inches long and 14 inches tall, roomy enough for a beach day or a market run.",
     "facts": [
      [
       "Material",
@@ -596,7 +595,7 @@
      ],
      [
       "Size",
-      "About 19 in long, 14 in high, 14 in across the base"
+      "About 19 in long and 14 in tall, with a 14 in base"
      ],
      [
       "Woven in",
@@ -615,20 +614,22 @@
     "gallery": [
      {
       "file": "71KMi8bgLpL._SL1500.jpg",
-      "alt": "The black and white sisal tote outdoors"
+      "alt": "The black and white sisal tote photographed outdoors"
      },
      {
       "file": "1000016588.webp",
-      "alt": "Artisans in Kenya who handweave the sisal totes"
+      "alt": "Artisans who weave the sisal totes"
      }
     ],
-    "reason": "Screenshot crops (#1, #3, #5), the size chart, the infographic and the collage are left out."
+    "reason": "Screenshot crops (#1, #3, #5), the size chart, the infographic and the collage are left out.",
+    "maker": "Sawa Sawa",
+    "source": "Maker's listing in Shopify (Admin API, read 2026-12-02), maker SAWA SAWA: \"handwoven by Kenyan women artisans\"; size \"19 in length, 14 in height, and with a bottom diameter of 14\". The listing's size table also gives a 22 inch top length; the page uses the 19 by 14 inch figures."
    },
    {
     "handle": "surf-poncho-changing-robe-lightweight-turkish-towel",
     "room": "surf-changing",
     "name": "Surf Changing Poncho in Turkish Cotton",
-    "alt": "A man on an ocean bluff wearing a diamond print cotton surf changing poncho",
+    "alt": "A man on an ocean bluff wearing the diamond print surf changing poncho",
     "meta": "A lightweight Turkish towel poncho in 100% cotton for changing out of a wetsuit at the beach, about 40 inches long, in a southwestern diamond print. Unisex.",
     "facts": [
      [
@@ -651,25 +652,17 @@
     "lead": "411f7406e600cb1a48828f99c73e5a6312d3fead064a5bb5b448e25c7c9fb737.webp",
     "gallery": [
      {
-      "file": "womens_surf_chaning_robe_poncho.jpg",
-      "alt": "A woman wearing the changing poncho"
-     },
-     {
-      "file": "womens_surf_changing_poncho.jpg",
-      "alt": "The poncho on a woman, showing how far it falls"
-     },
-     {
       "file": "turkish_towel_poncho_7273607c-6e86-4b4e-94ea-78b8d4401936.jpg",
-      "alt": "Close view of the diamond print Turkish cotton"
+      "alt": "Close-up of the Turkish cotton surf poncho"
      }
     ],
-    "reason": "The two Golden Gate Bridge photos (poncho.png, surf_changing_robe) and the unreviewed Surf_poncho_turkish_towel.jpg are left out."
+    "reason": "The two Golden Gate Bridge photos and the photos the Dec 2 review did not describe (the two women's photos and Surf_poncho_turkish_towel.jpg) are left out."
    },
    {
     "handle": "antique-gold-aluminum-fish-bottle-opener",
     "room": "kitchen-gifts",
     "name": "Antique Gold Fish Bottle Opener",
-    "alt": "Cast aluminum fish bottle opener with an antique gold finish, studio photo",
+    "alt": "The antique gold fish bottle opener, studio photo",
     "meta": "A cast aluminum fish with an antique gold finish, sculpted scales and fins, and a bottle opener in the tail. About 7 inches long, with enough weight to leave out on the bar cart.",
     "facts": [
      [
@@ -689,22 +682,10 @@
     "gallery": [
      {
       "file": "DF6832_1.jpg",
-      "alt": "The fish opener with a glass bottle of tonic water"
-     },
-     {
-      "file": "DF6832_2.jpg",
-      "alt": "The opener and a tonic water bottle, seen from another side"
-     },
-     {
-      "file": "DF6832_4.jpg",
-      "alt": "A further view of the gold fish opener"
-     },
-     {
-      "file": "DF6832_5.jpg",
-      "alt": "The fish opener shown on its own from a different angle"
+      "alt": "The gold fish opener with a bottle of tonic water"
      }
     ],
-    "reason": "DF6832_3 (small and redundant) is left out; the tonic water photos stay in the gallery, not the lead."
+    "reason": "Only photos the Dec 2 review described are shown. DF6832_2 left out (the same tonic water setting, no separate description); DF6832_3, _4 and _5 left out."
    }
   ],
   "groups": [

@@ -43,8 +43,9 @@ const items = (cat.items || []).filter((i) => i && (i.store === 'shopify' || /my
 const house = (houseBook.items || []).filter((i) => i && /myshopify\.com\/products\//.test(i.url || '') && handleOf(i.url)).map((i) => ({ ...i, house: true }));
 const rooms = new Map((houseBook.rooms || []).map((r) => [r.id, r]));
 // Shown as the maker's name; the vendor field on Shopify is kept as is everywhere else.
+// A plan entry's maker (written by the ingest) wins: it is the maker's name as the maker writes it.
 const MAKER = { 'www.goldie-home.com': 'Goldie Home' };
-const makerOf = (i) => MAKER[i.vendor] || i.vendor || '';
+const makerOf = (i) => i.maker || MAKER[i.vendor] || i.vendor || '';
 const HOUSE_URL = '/shop/home-decor';
 const dir = path.join(root, 'shop', 'products');
 fs.mkdirSync(dir, { recursive: true });
@@ -110,18 +111,27 @@ function page(i) {
   const rows = Array.isArray(book?.variants) ? book.variants : [];
   const onlyVariant = rows.length === 1 ? rows[0] : null;
   const direct = onlyVariant?.available === true && /^\d+$/.test(String(onlyVariant.id));
-  const buy = new URL(direct ? '/cart/' + onlyVariant.id + ':1' : '/products/' + handle, 'https://shorelist.myshopify.com');
-  buy.search = new URLSearchParams({
-    utm_source: 'shorelist.net', utm_medium: 'product', utm_campaign: 'shop-product', utm_content: handle,
-  });
-  const buyLabel = direct ? 'Add to cart' : i.house ? 'Choose options' : 'Choose color and size';
+  const tag = () => new URLSearchParams({ utm_source: 'shorelist.net', utm_medium: 'product', utm_campaign: 'shop-product', utm_content: handle });
+  const cartLink = (v) => { const u = new URL('/cart/' + v.id + ':1', 'https://shorelist.myshopify.com'); u.search = tag(); return u; };
+  // Gear and Home pieces can offer fewer colors or sizes than the Shopify listing (plan offer), so their fallback never
+  // links to the Shopify product page: each offered variant gets its own cart link (the static picker below) and the
+  // button adds the first offered one. With JavaScript the on-site picker replaces all of it.
+  const houseOffered = i.house && !direct ? rows.filter((v) => v && v.available === true && /^\d+$/.test(String(v.id))) : [];
+  const houseFirst = houseOffered[0] || null;
+  const buy = direct ? cartLink(onlyVariant) : houseFirst ? cartLink(houseFirst) : new URL('/products/' + handle, 'https://shorelist.myshopify.com');
+  if (!direct && !houseFirst) buy.search = tag();
+  const buyLabel = direct ? 'Add to cart' : houseFirst ? 'Add to cart: ' + plain(houseFirst.title) : i.house ? 'Choose options' : 'Choose color and size';
   const shown = (from ? 'From $' : '$') + money(price);
   const optionRows = book && Array.isArray(book.options)
-    ? book.options.filter((o) => o && o.name && Array.isArray(o.values) && o.values.length && !(o.values.length === 1 && /^(title|default title)$/i.test(o.name + ' ' + o.values[0])))
+    ? book.options.filter((o) => o && o.name && Array.isArray(o.values) && o.values.length && !(o.values.length === 1 && (/^title$/i.test(o.name) || /^default title$/i.test(o.values[0]))))
     : [];
-  const optionHtml = optionRows.length
-    ? `<div class="tp-opts">${optionRows.map((o) => `<p><b>${esc(plain(o.name))}</b> ${esc(plain(o.values.join(', ')))}</p>`).join('')}</div>`
-    : '';
+  // Gear and Home with one option and several offered variants: each value links to its own cart line (works without JS).
+  const linkPicker = houseOffered.length > 1 && optionRows.length === 1;
+  const optionHtml = linkPicker
+    ? `<div class="tp-opts"><p><b>${esc(plain(optionRows[0].name))}</b> ${houseOffered.map((v) => `<a href="${esc(cartLink(v))}" rel="noopener">${esc(plain(v.title))}</a>`).join(', ')}</p></div>`
+    : optionRows.length
+      ? `<div class="tp-opts">${optionRows.map((o) => `<p><b>${esc(plain(o.name))}</b> ${esc(plain(o.values.join(', ')))}</p>`).join('')}</div>`
+      : '';
   const wear = /\b(crewneck|tee|t-shirt|hoodie|sweatshirt|cap|hat|beanie)\b/i.test(i.name || '');
   const same = (a, b) => String(a || '').split('?')[0].replace(/_\d+x(\.\w+)$/, '$1') === String(b || '').split('?')[0].replace(/_\d+x(\.\w+)$/, '$1');
   const pics = [];
@@ -198,7 +208,7 @@ ${i.meta ? `<p class="pp-lede">${esc(plain(i.meta))}</p>` : ''}
 ${i.house ? `<ul class="pp-trust"><li>Picked by ShoreList. Ships directly from ${makerOf(i) ? esc(makerOf(i)) + ', an independent maker or supplier' : 'an independent maker or supplier'}.</li><li>Shipping, tax and the delivery estimate are shown at checkout.</li><li>Checks out in the same bag as ShoreList Originals.</li><li>To return it, please contact ShoreList first: returns depend on the maker. <a href="/shipping-returns#beach-house">Details</a></li></ul>` : '<ul class="pp-trust"><li>Made to order just for you.</li><li>Shipping, tax and the delivery estimate are shown at checkout.</li><li>Arrives damaged, defective or misprinted? We\'ll replace it.</li></ul>'}
 <div class="pp-pick" data-slbag-pick data-handle="${esc(handle)}" data-name="${esc(plain(i.name))}" data-img="${esc(i.img)}">
 ${optionHtml}
-<p><a class="nav-book buy" href="${esc(buy)}" data-handle="${esc(handle)}" rel="noopener">${buyLabel}</a></p>
+<p><a class="nav-book buy" href="${esc(buy)}" data-handle="${esc(handle)}" rel="noopener">${esc(buyLabel)}</a></p>
 </div>
 ${wear ? '<p class="pp-size"><a href="/size-guide">Size guide</a></p>' : ''}
 ${factHtml}

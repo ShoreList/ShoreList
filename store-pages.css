@@ -41,6 +41,7 @@
 .tp-opts{margin:0 0 14px}
 .tp-opts p{margin:0 0 6px}
 .tp-opts b{font-weight:500}
+.pp-pick .tp-opts a{display:inline-flex;align-items:center;min-height:44px;padding:0 2px;color:inherit;text-underline-offset:3px}
 .gg-pair{margin:8px 0 0;font-size:.82rem;line-height:1.4}
 .gg-pair a{color:inherit}
 .gg-line{display:block;margin-top:4px;font-size:.88rem;line-height:1.45;color:var(--ev-mute)}
