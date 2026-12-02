@@ -864,15 +864,12 @@ a.wk-link,a.more,a.pc-link,a.c-link,a.c-dir{display:inline-block;padding:5px 0}
 /* ShoreList design tokens: the single source of truth for color and type. Linked last on every page.
    Palette: Harbor Navy, Sailcloth, Dune Sand, Sea Glass, Signal Red (one small accent), Weathered Teak (optional).
    Type: Libre Caslon Display (headlines, wordmark), Libre Caslon Text (product names), DM Sans (UI, body), DM Mono (captions). */
-/* DM Mono, self-hosted (SIL OFL 1.1, fonts/OFL-DM-Mono.txt) so captions show the brand mono on the first visit. */
-@font-face{font-family:'SL Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/dm-mono-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'SL Mono';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/dm-mono-500-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{
   --sl-navy:#0E1F33; --sl-sailcloth:#F4F1EA; --sl-sand:#D9C7A3; --sl-seaglass:#9FC3B8; --sl-signal:#B5362F; --sl-teak:#8A5A3B;
   --sl-font-display:'Libre Caslon Display',Georgia,'Times New Roman',serif;
   --sl-font-text:'Libre Caslon Text',Georgia,'Times New Roman',serif;
   --sl-font-ui:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --sl-font-mono:'SL Mono','DM Mono',ui-monospace,'SFMono-Regular',Menlo,monospace;
+  --sl-font-mono:'DM Mono',ui-monospace,'SFMono-Regular',Menlo,monospace;
   --sl-radius:2px;
   --lx-gold:#0E1F33; --lx-shadow:none; --lx-shadow-hi:none;
 }
@@ -1420,18 +1417,19 @@ main #explore .cats-grid .cat .cat-live{font-size:.75rem}
  .pv-chips{position:absolute;top:22px;right:18px;left:84px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
  .pv-chips i{font:500 12px/1 var(--sl-font-mono);font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:rgba(244,241,234,.82);padding:7px 9px;border:1px solid rgba(244,241,234,.18);background:rgba(244,241,234,.04)}
 }
+/* DM Mono, self-hosted (SIL OFL 1.1, fonts/OFL-DM-Mono.txt) on the homepage so captions show the brand mono on the first visit. */
+@font-face{font-family:'SL Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/dm-mono-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'SL Mono';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/dm-mono-500-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+html:root{--sl-font-mono:'SL Mono','DM Mono',ui-monospace,'SFMono-Regular',Menlo,monospace}
 /* ShoreList design tokens: the single source of truth for color and type. Linked last on every page.
    Palette: Harbor Navy, Sailcloth, Dune Sand, Sea Glass, Signal Red (one small accent), Weathered Teak (optional).
    Type: Libre Caslon Display (headlines, wordmark), Libre Caslon Text (product names), DM Sans (UI, body), DM Mono (captions). */
-/* DM Mono, self-hosted (SIL OFL 1.1, fonts/OFL-DM-Mono.txt) so captions show the brand mono on the first visit. */
-@font-face{font-family:'SL Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/dm-mono-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'SL Mono';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/dm-mono-500-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{
   --sl-navy:#0E1F33; --sl-sailcloth:#F4F1EA; --sl-sand:#D9C7A3; --sl-seaglass:#9FC3B8; --sl-signal:#B5362F; --sl-teak:#8A5A3B;
   --sl-font-display:'Libre Caslon Display',Georgia,'Times New Roman',serif;
   --sl-font-text:'Libre Caslon Text',Georgia,'Times New Roman',serif;
   --sl-font-ui:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --sl-font-mono:'SL Mono','DM Mono',ui-monospace,'SFMono-Regular',Menlo,monospace;
+  --sl-font-mono:'DM Mono',ui-monospace,'SFMono-Regular',Menlo,monospace;
   --sl-radius:2px;
   --lx-gold:#0E1F33; --lx-shadow:none; --lx-shadow-hi:none;
 }
