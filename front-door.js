@@ -49,7 +49,7 @@
   /* A budget the visitor typed. "kids under 5", "boat for up to 6" or "under 2 hours" is an age, a head count or a
      duration, not a budget, unless a $ or "dollars" says so; the first number that reads as money wins. */
   function budget(raw) {
-    var res = [/(?:under|undr|udner|below|less? th[ae]n|max|up to|cheaper than)\s*\$?\s*(\d{1,4})/g, /\$\s*(\d{1,4})\s*(?:or less|and under|max)\b/g, /\b(\d{1,4})\s*(?:dollars?|bucks)\s*(?:or less|and under|max)\b/g];
+    var res = [/(?:under|undr|udner|below|less? th[ae]n|max|up to|cheaper than|budget(?: of| is)?)\s*\$?\s*(\d{1,4})/g, /\$\s*(\d{1,4})\s*(?:or less|and under|max)\b/g, /\b(\d{1,4})\s*(?:dollars?|bucks)\s*(?:or less|and under|max)\b/g];
     var shop = /\bgifts?\b|\bshop|souvenir|sticker|\bshirts?\b|\bhats?\b|\btees?\b(?! times?)|hoodie|crewneck/.test(raw);
     var loose = null;
     for (var i = 0; i < res.length; i++) {
@@ -59,12 +59,11 @@
         var before = raw.slice(0, m.index), after = raw.slice(m.index + m[0].length), n = +m[1];
         /* a figure written as money wins over a bare "up to 6" anywhere in the question, so "boat up to 6 under $300" reads $300 */
         if (m[0].indexOf('$') > -1 || /^\s*(?:dollars?|bucks|usd)\b/.test(after) || /dollars?|bucks/.test(m[0])) return n;
-        if (loose != null) continue;
         if (/^\s*(?:years?|yrs?|y\/o|months?|hours?|hrs?|minutes?|mins?|days?|nights?|weeks?|miles?|mi\b|people|persons|guests|adults|kids|of us|in (?:our|the) group)\b/.test(after)) continue;
         if (!shop && /\bfor\s*$/.test(before) && /^up to/.test(m[0])) continue;
         if (!shop && n <= 18 && /(?:kids?|children|child|toddlers?|babies|baby|infants?|teens?|ages?|little ones)\s*$/.test(before)) continue;
         if (/(?:groups?|party of|family of)\s*$/.test(before) && /^(?:up to|max)/.test(m[0])) continue;
-        loose = n;
+        loose = loose == null ? n : Math.max(loose, n);   /* of two bare figures, the larger is the budget: "up to 6 under 800" */
       }
     }
     return loose;
@@ -340,14 +339,17 @@
     if (LAST_FB) LAST_FIX = '';
     return r;
   }
+  var GENERIC = /^(?:sessions?|safe|safety|rentals?|rent|renting|rides?|class(?:es)?|lessons?|trips?|book|booking|reserve|hours|tickets?|deals?|experiences?|adventures?|things?|times?|days?|guided|guides?|private|outing|excursions?|spots?|places?|area)$/;
+  function hayOf(it) { return norm((it.title || '') + ' ' + (it.sub || '') + ' ' + (it.kw || '') + ' ' + (it.cat || '') + ' ' + (it.area || '') + ' ' + (it.town || '') + ' ' + (it.url || '') + ' ' + (it.tags || []).join(' ')); }
   function core(src, q, n, exact) {
+    q = String(q || '').replace(/\bswim(?:ming)? (?:lessons?|class(?:es)?)\b/gi, 'lessons');   /* swim lessons are lessons, not a beach report */
     var nq = clean(q, src, exact);
     CORE_FB = false; CORE_STRAY = false;
     var p = parse(nq);
     p.max = parse(q).max;   /* a typed budget is read from the words as typed, so "$25 or less" keeps its $ */
     var I = p.intents, win = range(p.when), aff = affinity(), hour = nyHour();
     var stop = STOP;
-    var words = nq.replace(/hot dogs?/g, 'hotdog').replace(/\blive (music|bands?|shows?|jazz)\b/g, '$1').split(' '), tokens = words.filter(function (t, i) { return t.length > 2 && !stop[t] && !(FILLER[t] && !NAMEISH[t]) && !(FILLER[t] && /^\d+$/.test(words[i - 1] || '')) && !/^\d+$/.test(t); }), intent = intentOf(nq), scored = [];
+    var words = nq.replace(/hot dogs?/g, 'hotdog').replace(/\blive bands?\b/g, 'music').replace(/\blive (music|shows?|jazz)\b/g, '$1').split(' '), tokens = words.filter(function (t, i) { return t.length > 2 && !stop[t] && !(FILLER[t] && !NAMEISH[t]) && !(FILLER[t] && /^\d+$/.test(words[i - 1] || '')) && !/^\d+$/.test(t); }), intent = intentOf(nq), scored = [];
     var order = { conditions: 6, events: 5, picks: 4, book: 3, shop: 2, guides: 1 };
     var specific = Object.keys(I).some(function (k) { return I[k] && k !== 'book'; }), cheap = /\b(cheap|cheapest|affordable|budget|inexpensive|cheaper)\b/.test(nq);
     /* Subject words (kayak, ghost, cruise) must appear in a result; modifier words (kids, cheap, weekend, a town) only re-rank. */
@@ -360,16 +362,17 @@
     var unread = needQ.length && tokens.some(function (t) { return !NEEDS.test(t) && !/^(?:friendly|accessible|allowed|allow|bring|hotdog)$/.test(t) && !MOD.test(t) && !FILLER[t] && !SYN[t] && !SUBJ[t] && !SUBJ[t.replace(/s$/, '')] && !SUBJ[t + 's']; });
     if (unread) return [];
     /* a word that names nothing we list ("helicopter", "zipline", a typo) means whatever we show is not an answer to it, so the caller labels it */
-    var stray = tokens.some(function (t) { return !NEEDS.test(t) && !/^(?:friendly|accessible|allowed|allow|bring|hotdog|dollars?|bucks|usd|less|under|max|price|prices|cost|costs)$/.test(t) && !MOD.test(t) && !FILLER[t] && !SYN[t] && !SUBJ[t] && !SUBJ[t.replace(/s$/, '')] && !SUBJ[t + 's']; });
+    var strayT = tokens.filter(function (t) { return !NEEDS.test(t) && !/^(?:friendly|accessible|allowed|allow|bring|hotdog|dollars?|bucks|usd|less|under|max|price|prices|cost|costs|adults?|people|persons|guests|group|party)$/.test(t) && !MOD.test(t) && !FILLER[t] && !SYN[t] && !SUBJ[t] && !SUBJ[t.replace(/s$/, '')] && !SUBJ[t + 's']; }), stray = strayT.length > 0;
     var need = subject.length && (needQ.length || p.town || p.max != null || p.when || Object.keys(I).some(function (k) { return I[k] && k !== 'book'; }));
     /* a question with no word to search on and nothing else to go by ("what should i do") gets the same starting points as an empty box */
     if (!tokens.length && !specific && !p.when && !p.town && p.max == null && !needQ.length) return suggestions(src).slice(0, n || 8);
     function run(strict) {
     scored = [];
     src.forEach(function (it) {
-      var b = bucket(it), price = priceOf(it), hay = norm((it.title || '') + ' ' + (it.sub || '') + ' ' + (it.kw || '') + ' ' + (it.cat || '') + ' ' + (it.area || '') + ' ' + (it.town || '') + ' ' + (it.url || '') + ' ' + (it.tags || []).join(' '));
+      var b = bucket(it), price = priceOf(it), hay = hayOf(it);
       /* hard filters: a budget or a date the visitor typed is never ignored */
       if (p.max != null && (price == null || price > p.max)) return;
+      if (p.max != null && (it.t === 'page' && !(I.picks && b === 'picks') || it.t === 'cat' && !subject.length)) return;   /* a guide page has no price, and a category alone is not a price, so neither answers a budget by itself */
       if (win && it.t === 'event' && !overlaps(it, win[0], win[1])) return;
       if (p.when === 'tonight' && it.t === 'event' && it.time && mins(it.time) != null && mins(it.time) < 900) return;
       if (I.shop && p.max != null && it.t !== 'shop') return;
@@ -395,6 +398,7 @@
       if (I.conditions && b === 'conditions') s += 40;
       if (p.town && hay.indexOf(p.town) > -1) s += 22;
       if (p.max != null && price != null) s += 12;
+      if (p.max != null && !subject.length && it.t === 'tour') s += 20;   /* a budget alone: bookable tours that fit come first */
       if (win && it.t === 'event') s += it.verified ? 8 : 4;
       if (s <= 0) return;
       if (CTX.rain && !I.conditions) { if (/museum|indoor|theater|theatre|gallery|market|ghost/.test(hay)) s += 8; if (/kayak|paddle|surf|jet ski|beach chair/.test(hay)) s -= 8; }
@@ -414,7 +418,12 @@
     }
     scored.sort(function (a, b) { return b.s - a.s; });
     /* with nothing else read, the results only fill space, so they are labeled; beside a word we did read, the caller tries a respelling first */
-    if (stray && scored.length) { if (subject.length) CORE_STRAY = true; else CORE_FB = true; }
+    if (stray && scored.length) {
+      var top = scored.slice(0, n || 8);
+      /* a word that names nothing we list and appears in none of the results shown means they answer only part of the question */
+      var miss = strayT.some(function (t) { return !GENERIC.test(t) && !top.some(function (x) { var h = hayOf(x.it); return hasWord(h, t) || hasWord(h, t.replace(/s$/, '')); }); });
+      if (subject.length && !miss) CORE_STRAY = true; else CORE_FB = true;
+    }
     return scored.slice(0, n || 8).map(function (x) { return x.it; });
   }
   function nyHour() {
