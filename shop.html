@@ -611,8 +611,9 @@ details.tools[open]>summary::after{content:"\2212"}
 @media(hover:hover){.card:hover .ph img.p2{opacity:1}}
 .card .bd{padding-top:14px;display:flex;flex-direction:column;gap:4px;flex:1}
 .card h3{font-family:var(--text);font-weight:400;font-size:1.02rem;line-height:1.3;letter-spacing:0}
-.card h3 button,.card h3 a[data-qv]{all:unset;cursor:pointer;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.card h3 button:focus-visible,.card h3 a[data-qv]:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.card a.ph{display:block}
+.card h3 button,.card h3 a[data-qv],.card h3 a.gl{all:unset;cursor:pointer;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card h3 button:focus-visible,.card h3 a[data-qv]:focus-visible,.card h3 a.gl:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .card .made-note{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .card .row{display:flex;align-items:center;gap:10px}
 .price{font:500 .95rem var(--sans)}
@@ -624,7 +625,7 @@ details.tools[open]>summary::after{content:"\2212"}
 .soon-card .meta{font-size:.9rem}
 .more-row{display:flex;justify-content:center;margin-top:40px}
 .empty{grid-column:1/-1}
-@media(pointer:coarse){.card h3 button,.card h3 a[data-qv]{padding:12px 0}.tlink{min-height:44px;display:inline-flex;align-items:center}}
+@media(pointer:coarse){.card h3 button,.card h3 a[data-qv],.card h3 a.gl{padding:12px 0}.tlink{min-height:44px;display:inline-flex;align-items:center}}
 
 /* sign up */
 .drop{margin-top:var(--sp);background:var(--navy);color:var(--on-navy);padding:64px 0}
@@ -991,6 +992,7 @@ window.addEventListener('load',function(){
   function $(id){return document.getElementById(id);}
   var allowed=[];
   function safeUrl(u){var m=/^https:\/\/([a-z0-9.-]+)\//i.exec(u||'');if(!m)return '';var h=m[1].toLowerCase();if(!allowed.length)return u;return allowed.some(function(a){return h===a||h.slice(-a.length-1)==='.'+a;})?u:'';}
+  var gear=null,gearBusy=false,gearFails=0;
   var data={collections:[],items:[]},town='all',type='all',motif='all',q='',sortBy='feat',coll='all',PER=6,PAGE=12,shownN=PAGE;
   var TYPES=[['tops','Crewnecks and tees'],['hats','Caps and beanies'],['prints','Art prints'],['coolers','Can coolers'],['ornaments','Ornaments'],['bags','Totes and bags'],['beach','Beach goods']];
   function byId(id){return data.items.filter(function(i){return i.id===id;})[0];}
@@ -1074,6 +1076,28 @@ window.addEventListener('load',function(){
     if(needle&&(i.name+' '+(i.meta||'')+' '+(i.alt||'')+' '+(i.color||'')+' '+townName(townOf(i))).toLowerCase().indexOf(needle)<0)return false;
     return true;
   }
+  /* Search also covers Gear and Home (shop-beach-house.json), loaded on the first search so the page itself stays light. */
+  function loadGear(){
+    if(gear||gearBusy||gearFails>1)return;gearBusy=true;
+    fetch('/shop-beach-house.json').then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json();}).then(function(j){
+      gear=(j&&Array.isArray(j.items)?j.items:[]).filter(function(i){return i&&/^[a-z0-9-]+$/.test(String(i.id||''))&&i.name&&safeUrl(i.url||'');});
+      gear.forEach(function(i){if(!/^https:\/\/cdn\.shopify\.com\//.test(i.img||''))i.img='';});gearBusy=false;
+      var f=document.activeElement,sh=$('shelves');if(q.trim()&&!(f&&sh&&sh.contains(f)))render();
+    },function(){gearBusy=false;gearFails++;if(q.trim())render();});
+  }
+  function gearHits(needle){
+    if(!gear||!needle||town!=='all'||type!=='all'||motif!=='all'||coll!=='all')return [];
+    return rankByName(sortItems(gear.filter(function(i){return (i.name+' '+(i.meta||'')+' '+(i.alt||'')+' '+(i.vendor||'')).toLowerCase().indexOf(needle)>-1;})),needle);
+  }
+  function gearCard(i){
+    var href='/shop/products/'+i.id,ss=srcset(i.img||''),m=money(i);
+    return '<article class="card"><a class="ph" href="'+esc(href)+'" data-gear="'+esc(i.id)+'" tabindex="-1" aria-hidden="true">'+(i.img?'<img class="p1" src="'+esc(sized(i.img,800))+'" '+(ss?'srcset="'+esc(ss)+'" sizes="(min-width:1040px) 25vw, (min-width:700px) 33vw, 50vw" ':'')+'alt="" loading="lazy" decoding="async" width="800" height="1000"/>':'')+'</a><div class="bd"><h3><a class="gl" href="'+esc(href)+'" data-gear="'+esc(i.id)+'">'+esc(i.name)+'</a></h3><div class="row">'+(m?'<span class="price">'+esc(i.from===true?'From '+m:m)+'</span>':'<span></span>')+'</div><p class="made-note">'+esc(i.vendor?'By '+i.vendor:'Gear and Home')+'</p></div></article>';
+  }
+  /* With a search and the Featured sort, pieces named for the word come before pieces that only mention it. */
+  function rankByName(list,needle){
+    if(!needle||sortBy!=='feat')return list;
+    var a=[],b=[];list.forEach(function(i){(String(i.name||'').toLowerCase().indexOf(needle)>-1?a:b).push(i);});return a.concat(b);
+  }
   function qs(){var s=location.search;return /utm_|[?&](town|type)=/.test(s)?s.replace(/[?&](town|type)=[^&]*/g,'').replace(/^&/,'?').replace(/^([^?])/,'?$1'):'';}
   function syncUrl(){
     try{
@@ -1098,16 +1122,21 @@ window.addEventListener('load',function(){
         html+='<section class="shelf" id="shelf-'+esc(s.id)+'" aria-labelledby="sh-'+esc(s.id)+'"><div class="shelf-h"><div><h2 id="sh-'+esc(s.id)+'">'+esc(s.name)+'</h2>'+(s.tag?'<p class="tag">'+esc(s.tag)+'</p>':'')+'</div>'+(list.length>PER?'<button class="tlink" type="button" data-town="'+esc(s.id)+'">See all '+list.length+'</button>':'<button class="tlink" type="button" data-town="'+esc(s.id)+'">Shop this town</button>')+'</div>'+(s.blurb?'<p class="blurb">'+esc(s.blurb)+'</p>':'')+'<div class="grid">'+shown.map(function(i){return cardHtml(i,false);}).join('')+(list.length<5&&s.id!=='wilmington'?soonCard(s):'')+'</div></section>';
       });
     }else{
-      var list=sortItems(live.filter(function(i){return matches(i,needle);}));total=list.length;
+      var list=rankByName(sortItems(live.filter(function(i){return matches(i,needle);})),needle),gl=gearHits(needle);total=list.length+gl.length;
       if(list.length){
         hook('view_item_list',{list:'filtered',items:list.map(function(i){return {id:i.id,name:i.name,price:i.price,store:i.store};})});
         var shown=list.slice(0,shownN),td=townDefs().filter(function(s){return s.id===town;})[0],ty=TYPES.filter(function(t){return t[0]===type;})[0];
         var cd=(data.collections||[]).filter(function(c){return c.id===coll;})[0],title=(cd?cd.name:(td?td.name:'All towns'))+(motif!=='all'?': '+motifName(motif):'')+(ty?': '+ty[1]:'');
         html+='<section class="shelf" aria-labelledby="flatH"><div class="shelf-h"><div><h2 id="flatH">'+esc(title)+'</h2></div><button class="tlink" type="button" data-clear="1">Clear filters</button></div>'+(td&&td.blurb&&type==='all'&&motif==='all'&&!needle?'<p class="blurb">'+esc(td.blurb)+'</p>':'')+'<div class="grid">'+shown.map(function(i){return cardHtml(i,false);}).join('')+(td&&shown.length===list.length&&list.length<5&&type==='all'&&!needle?soonCard(td):'')+'</div>'+(shown.length<list.length?'<div class="more-row"><button class="sbtn ghost" type="button" data-more="1">Show more ('+(list.length-shown.length)+' left)</button></div>':'')+'</section>';
       }
+      if(gl.length){
+        hook('view_item_list',{list:'gear-search',items:gl.map(function(i){return {id:i.id,name:i.name,price:i.price,store:'shopify',collection:'gear-home'};})});
+        html+='<section class="shelf" aria-labelledby="gearH"><div class="shelf-h"><div><h2 id="gearH">From Gear and Home</h2><p class="tag">Pieces from independent makers, in the same bag</p></div>'+(list.length?'<a class="tlink" href="/shop/home-decor">Shop Gear and Home</a>':'<button class="tlink" type="button" data-clear="1">Clear filters</button>')+'</div><div class="grid">'+gl.map(gearCard).join('')+'</div></section>';
+      }
     }
     $('cnt').textContent=pieces(total)+(narrowed?' shown':'');
-    $('shelves').innerHTML=html||'<p class="empty" style="padding:40px 0">Nothing matches that. Try a beach name or a color, or <button class="tlink" type="button" data-clear="1">clear the filters</button>.</p>';
+    var waiting=!html&&needle&&!gear&&gearBusy&&town==='all'&&type==='all'&&motif==='all'&&coll==='all';
+    $('shelves').innerHTML=html||(waiting?'<p class="empty" style="padding:40px 0">Searching Gear and Home.</p>':'')||'<p class="empty" style="padding:40px 0">Nothing matches that. Try a beach name or a color, or <button class="tlink" type="button" data-clear="1">clear the filters</button>.</p>';
   }
   /* Lead cards follow catalog.startHere. The gifts under $35 row stays under that list. Not a sales-rank row: we have no order data. Do not add the Banks Channel crewneck. */
   var FIRST_SCREEN=['sea-oats-carolina-coast-kiss-cut-vinyl-sticker-3-inch','wrightsville-can-cooler','wrightsville-ornament-2026','airlie-oak-wilmington-all-over-print-zip-pouch'];
@@ -1214,13 +1243,14 @@ window.addEventListener('load',function(){
     if(e.target.closest('[data-clear]')){$('q').value='';q='';sortBy='feat';$('sort').value='feat';setFilter('all','all',false,'all','all');return;}
     var m=e.target.closest('[data-more]');if(m){shownN+=PAGE;render();var cs=document.querySelectorAll('#shelves .card');var g=cs[shownN-PAGE]&&cs[shownN-PAGE].querySelector('h3 button');if(g)g.focus({preventScroll:true});return;}
     var dr=e.target.closest('[data-drop]');if(dr){e.preventDefault();var f=$('drops');f.scrollIntoView({behavior:'smooth'});setTimeout(function(){$('dropEmail').focus({preventScroll:true});},350);return;}
+    var gk=e.target.closest('[data-gear]');if(gk){var gi=(gear||[]).filter(function(x){return x.id===gk.getAttribute('data-gear');})[0];if(gi)hook('select_item',{list:'gear-search',item:{id:gi.id,name:gi.name,price:gi.price,collection:'gear-home',store:'shopify'}});return;}
     var v=e.target.closest('[data-qv]');if(v){if(v.tagName==='A'){if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();}openQv(v.getAttribute('data-qv'));}
   }
   function wire(){
     $('toolsBox').hidden=false;$('filters').hidden=false;
     var mq=window.matchMedia('(min-width:900px)');
     function sync(){$('toolsBox').open=mq.matches;}sync();if(mq.addEventListener)mq.addEventListener('change',sync);
-    $('q').addEventListener('input',function(e){q=e.target.value;shownN=PAGE;render();});
+    $('q').addEventListener('input',function(e){q=e.target.value;shownN=PAGE;if(q.trim())loadGear();render();});
     $('sort').addEventListener('change',function(e){sortBy=e.target.value;shownN=PAGE;render();});
     $('chips').addEventListener('click',function(e){
       var c=e.target.closest('.chip');if(!c)return;
