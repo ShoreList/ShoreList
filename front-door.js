@@ -52,7 +52,7 @@
     else if (/\btoday\b|right now|\bnow\b/.test(n) && !/best|conditions|beach report/.test(n)) out.when = 'today';
     else if (/tomorrow/.test(n)) out.when = 'tomorrow';
     else if (/weekend|saturday|sunday/.test(n)) out.when = 'weekend';
-    var m = raw.match(/(?:under|undr|udner|below|less? th[ae]n|max|up to|cheaper than)\s*\$?\s*(\d{1,4})/) || raw.match(/\$?\s*(\d{1,4})\s*(?:dollars?\s*)?(?:or less|and under|max)\b/);
+    var m = raw.match(/(?:under|undr|udner|below|less? th[ae]n|max|up to|cheaper than)\s*\$?\s*(\d{1,4})/) || (raw.match(/\$\s*(\d{1,4})\s*(?:or less|and under|max)\b/) || raw.match(/\b(\d{1,4})\s*dollars?\s*(?:or less|and under|max)\b/));
     if (m) out.max = +m[1];
     TOWNS.forEach(function (t) { if (!out.town && t[1].test(n)) out.town = t[0]; });
     var I = out.intents;
@@ -163,7 +163,7 @@
     VSET = v; VOCAB = Object.keys(v);
     /* Respelling targets are narrower: words from listing titles and tags only, plus the everyday words in SYN. */
     var t = {};
-    (list || []).forEach(function (it) { norm((it.title || '') + ' ' + (it.tags || []).join(' ')).split(' ').forEach(function (w) { if (w.length > 3 && !/^\d+$/.test(w)) t[w] = 1; }); });
+    (list || []).forEach(function (it) { if (it.t === 'event') return; norm((it.title || '') + ' ' + (it.tags || []).join(' ')).split(' ').forEach(function (w) { if (w.length > 3 && !/^\d+$/.test(w)) t[w] = 1; }); });
     Object.keys(SYN).forEach(function (k) { t[k] = 1; });
     TARGETS = Object.keys(t);
     return VOCAB;

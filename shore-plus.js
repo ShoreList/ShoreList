@@ -237,7 +237,7 @@
     }).catch(function () { if (seq === ansSeq) box.innerHTML = '<div class="sp-ans">Live conditions are not loading right now. <a href="/wilmington-weather">Open the beach report</a></div>'; });
   }
   var ov, input, list, fab, active = -1, results = [], lastFocus = null, EXACT = false;
-  var BUDGET = /\s*(?:(?:under|undr|udner|below|less? th[ae]n|max|up to|cheaper than)\s*\$?\s*\d{1,4}|\$?\s*\d{1,4}\s*(?:dollars?\s*)?(?:or less|and under|max)\b)/i;
+  var BUDGET = /\s*(?:(?:under|undr|udner|below|less? th[ae]n|max|up to|cheaper than)\s*\$?\s*\d{1,4}|\$\s*\d{1,4}\s*(?:or less|and under|max)\b|\d{1,4}\s*dollars?\s*(?:or less|and under|max)\b)/i;
 
   function build() {
     if (ov) return;
@@ -256,7 +256,7 @@
       '' + (SR ? '<button type="button" class="sp-mic" aria-label="Search by voice" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>' : '') + '<button type="button" class="sp-esc" aria-label="Close search">Close</button></div>' +
       '<div class="sp-chips" role="group" aria-label="Common questions"></div>' +
       '<p class="sp-note">Matches ShoreList listings by rules, not AI. Prices and times come from each page.</p><p class="sp-fix" aria-live="polite"></p><div class="sp-und"></div><div class="sp-answ" role="status" aria-live="polite"></div><div class="sp-ref" role="group" aria-label="Narrow these results"></div>' +
-      '<ul class="sp-list" id="sp-list" role="listbox" aria-label="Results"></ul><div class="sp-none" aria-live="polite"></div>' +
+      '<ul class="sp-list" id="sp-list" role="listbox" aria-label="Results"></ul><div class="sp-none"></div>' +
       '<div class="sp-foot"><span class="sp-wx"></span><span>Up and down to move, Enter to open</span><span>Esc to close</span></div></div>';
     document.body.appendChild(ov);
     input = ov.querySelector('#sp-input'); list = ov.querySelector('#sp-list');
@@ -317,7 +317,12 @@
     if (window.ShoreFront && ShoreFront.learn) ShoreFront.learn(it);
   }
   /* Follow-up taps: narrow what is on screen without retyping. Only offers what the query does not already say. */
-  var REFINE = [['Under $50', 'under $50', /\b(cheap|cheaper|cheapest|free|under|below|max|budget)\b|\$/], ['For kids', 'with kids', /\b(kids?|family|children)\b/], ['Downtown', 'downtown', /downtown|riverwalk|wrightsville|carolina beach|kure/], ['This weekend', 'this weekend', /weekend|tonight|today|tomorrow/]];
+  function hay(it) { return norm([it.title, it.sub, it.kw, it.cat, it.area, it.town, it.url, (it.tags || []).join(' ')].join(' ')); }
+  var REFINE = [
+    ['Under $50', 'under $50', /\b(cheap|cheaper|cheapest|free|under|below|max|budget)\b|\$/, function () { return true; }],   /* a hard price filter in the engine */
+    ['For kids', 'with kids', /\b(kids?|family|children)\b/, function (it) { return /\b(kids?|children|family|families|all ages|aquarium|museums?|science|nature|wildlife)\b/.test(hay(it)); }],
+    ['Downtown', 'downtown', /downtown|riverwalk|wrightsville|carolina beach|kure/, function (it) { return /downtown|riverwalk|historic district/.test(hay(it)); }],
+    ['This weekend', 'this weekend', /weekend|tonight|today|tomorrow/, function (it) { return it.t === 'event'; }]];
   var refT;
   function refine(q) {
     clearTimeout(refT);
@@ -330,12 +335,14 @@
     var box = ov.querySelector('.sp-ref'), n = norm(q);
     if (!n || !results.length) { box.innerHTML = ''; box.classList.remove('on'); return; }
     var opts = REFINE.filter(function (r) { return !r[2].test(n); });
-    /* A tap is offered only when it truly narrows: fewer matches, every one of them already a match now. */
+    /* A tap is offered only when it truly narrows and keeps its word: fewer matches, all already matching, and every one fits the label. */
     var F = window.ShoreFront, o = { fix: !EXACT }, base = F ? F.search(INDEX.items, q, 999, o) : [], had = {};
     base.forEach(function (it) { had[it.url] = 1; });
     opts = opts.filter(function (r) {
       var next = F ? F.search(INDEX.items, q + ' ' + r[1], 999, o) : [];
-      return next.length && next.length < base.length && next.every(function (it) { return had[it.url]; });
+      if (!next.length || next.length >= base.length) return false;
+      for (var k = 0; k < next.length; k++) { if (!had[next[k].url] || !r[3](next[k])) return false; }
+      return true;
     });
     box.innerHTML = opts.length ? '<span>Narrow</span>' + opts.map(function (r) { return '<button type="button" data-add="' + esc(r[1]) + '">' + esc(r[0]) + '</button>'; }).join('') : '';
     box.classList.toggle('on', !!opts.length);
