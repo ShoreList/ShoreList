@@ -123,9 +123,9 @@ ${sizeTable}
 
 // ------------------------------------------------------- shipping and returns
 const faq = [
-  // Free US shipping on $75+ is a Shopify automatic discount created 2026-12-01 (US, $75 subtotal, no product limit, so
-  // Gear and Home pieces count too; verified in Shopify admin 2026-12-02); keep in step with FREE_SHIP in shop-cart.js.
-  ['Is shipping free?', 'Free US shipping on orders of $75 or more, Gear and Home pieces included, applied automatically at checkout. Below $75, the shipping cost for your address is shown at checkout before you pay. International shipping is charged at checkout.'],
+  // Free US shipping on $75+ is a Shopify automatic discount created 2026-12-01 (US, $75 subtotal, shipping rates up to $25,
+  // no product limit, so Gear and Home pieces count too; read via Admin API 2026-12-02); keep in step with FREE_SHIP in shop-cart.js.
+  ['Is shipping free?', 'Free US shipping on orders of $75 or more, Gear and Home pieces included, applied automatically at checkout to any shipping rate up to $25. Below $75, the shipping cost for your address is shown at checkout before you pay. International shipping is charged at checkout.'],
   ['How long does an order take?', 'Every piece is made after you order, and production begins after checkout. Our print partner says most orders ship within 2 to 7 business days of being submitted, and the exact time depends on the season, the product and the order size. Transit time applies after that. The shipping method, cost and estimated delivery for your address are shown at checkout.'],
   ['Can I return something because I changed my mind or ordered the wrong size?', 'Because each piece is made to order, we do not accept returns for a change of mind or a size preference. A size exchange applies only if the wrong size was sent. Customers in the EU, EEA or UK may have statutory withdrawal rights, which this policy does not limit.'],
   ['What if my order arrives damaged, defective or misprinted?', 'Write to rj@shorelist.net with your order number and photos, and we will arrange a replacement or refund at no cost. Report it within 30 days of delivery. Wrong size or wrong item sent also counts.'],
@@ -145,7 +145,7 @@ const shipBody = `<ul class="tp-short">
 <p>The <a href="/shop/home-decor">Gear and Home</a> pieces come from independent makers and suppliers and ship directly from them, not from our print partners. They go in the same bag and check out together with ShoreList Originals, but they are not made to order, and an order with several pieces can arrive in more than one parcel. The made-to-order notes on this page are about ShoreList Originals. To return a Gear and Home piece, please contact ShoreList at <a href="mailto:${MAIL}">${MAIL}</a> with your order number before you send anything back; returns depend on the maker, and we will tell you how that piece is handled. If a piece arrives damaged, write to the same address with your order number and photos, and we will take it up with the maker for you.</p>
 
 <h2>Shipping cost</h2>
-<p>Free US shipping on orders of $75 or more, Gear and Home pieces included, applied automatically at checkout. Below $75, the shipping cost for your address is shown at checkout before you pay. International shipping is charged at checkout.</p>
+<p>Free US shipping on orders of $75 or more, Gear and Home pieces included, applied automatically at checkout to any shipping rate up to $25. Below $75, the shipping cost for your address is shown at checkout before you pay. International shipping is charged at checkout.</p>
 <h2>How long it takes</h2>
 <p><strong>Production.</strong> Production begins after checkout. Our print partner states that most orders ship within 2 to 7 business days of being submitted, and the exact time depends on the season, the product and the order size. We do not quote a faster number for any single piece.</p>
 <p><strong>Delivery.</strong> Transit time depends on where you are. The shipping method, cost and estimated delivery for your address are shown at checkout, before you pay.</p>
