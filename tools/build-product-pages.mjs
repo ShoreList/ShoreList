@@ -127,10 +127,11 @@ function page(i) {
   const optionRows = book && Array.isArray(book.options)
     ? book.options.filter((o) => o && o.name && Array.isArray(o.values) && o.values.length && !(o.values.length === 1 && (/^title$/i.test(o.name) || /^default title$/i.test(o.values[0]))))
     : [];
-  // Gear and Home with one option and several offered variants: each value links to its own cart line (works without JS).
-  const linkPicker = houseOffered.length > 1 && optionRows.length === 1;
+  // Gear and Home with several offered variants: each variant (one option, or a color and size pair) links to its own
+  // cart line, so every choice works without JS.
+  const linkPicker = houseOffered.length > 1 && optionRows.length >= 1;
   const optionHtml = linkPicker
-    ? `<div class="tp-opts"><p id="optL-${esc(handle)}"><b>${esc(plain(optionRows[0].name))}</b></p><ul class="tp-optlist" aria-labelledby="optL-${esc(handle)}">${houseOffered.map((v) => `<li><a href="${esc(cartLink(v))}" rel="noopener">${esc(plain(v.title))}</a></li>`).join('')}</ul></div>`
+    ? `<div class="tp-opts"><p id="optL-${esc(handle)}"><b>${esc(plain(optionRows.map((o) => o.name).join(' and ')))}</b></p><ul class="tp-optlist" aria-labelledby="optL-${esc(handle)}">${houseOffered.map((v) => `<li><a href="${esc(cartLink(v))}" rel="noopener">${esc(plain(v.title))}</a></li>`).join('')}</ul></div>`
     : optionRows.length
       ? `<div class="tp-opts">${optionRows.map((o) => `<p><b>${esc(plain(o.name))}</b> ${esc(plain(o.values.join(', ')))}</p>`).join('')}</div>`
       : '';

@@ -72,8 +72,20 @@
    {
     "id": "surf-changing",
     "group": "beach-adventure",
-    "name": "Beach and Adventure",
+    "name": "Surf Changing",
     "blurb": "A cotton changing poncho for getting out of a wetsuit after a morning in the water."
+   },
+   {
+    "id": "snorkel",
+    "group": "beach-adventure",
+    "name": "Snorkel Sets",
+    "blurb": "Cressi mask, snorkel and fin sets for clear water off the beach, the sandbar or the boat."
+   },
+   {
+    "id": "dry-bags",
+    "group": "beach-adventure",
+    "name": "Dry Bags",
+    "blurb": "A floating dry backpack for the boat, the paddleboard and the ride home."
    },
    {
     "id": "kitchen-gifts",
@@ -653,6 +665,127 @@
     "leadPos": "30% 50%"
    },
    {
+    "handle": "adventure-set",
+    "room": "snorkel",
+    "name": "Cressi Adventure Snorkel Set",
+    "maker": "Cressi",
+    "alt": "Cressi Adventure snorkel set in clear and navy: mask, dry top snorkel and short fins, on white",
+    "meta": "A Tino mask with a tempered glass lens and a dual edge silicone skirt, a Scilla dry top snorkel with a purge valve, and short adjustable Tonga fins that pack small for the beach bag or the boat.",
+    "facts": [
+     [
+      "Mask",
+      "Tino, tempered glass, silicone skirt"
+     ],
+     [
+      "Snorkel",
+      "Scilla dry top with purge valve"
+     ],
+     [
+      "Fins",
+      "Tonga, short and adjustable"
+     ],
+     [
+      "Sizes",
+      "S/M or L/XL"
+     ]
+    ],
+    "labels": {
+     "Color": {
+      "Clear/Blue Navy": "Clear and Navy",
+      "Clear/Ice Cyan": "Clear and Ice Cyan",
+      "Black/Graphite": "Black and Graphite"
+     }
+    },
+    "lead": "gwmh6aa1zu54zdca84u2.jpg",
+    "gallery": [
+     {
+      "file": "lmczjydu8z6xtowozxbr.jpg",
+      "alt": "The Adventure snorkel set in clear and ice cyan, on white"
+     },
+     {
+      "file": "izwlgrbgjm11sbgizxxr.jpg",
+      "alt": "The Adventure snorkel set in black and graphite, on white"
+     }
+    ],
+    "reason": "Dec 2 gear review: one studio photo per color. aksp6, pbeu0 and aijnos left out (not reviewed)."
+   },
+   {
+    "handle": "explorer-set",
+    "room": "snorkel",
+    "name": "Cressi Explorer Snorkel Set",
+    "maker": "Cressi",
+    "alt": "Cressi Explorer snorkel set in aqua green with mask, dry snorkel and open heel fins, on white",
+    "meta": "A single lens tempered glass mask in hypoallergenic silicone, a dry valve snorkel that keeps the water out, and Tonga open heel fins for longer swims along the beach.",
+    "facts": [
+     [
+      "Mask",
+      "Single tempered glass lens, hypoallergenic silicone"
+     ],
+     [
+      "Snorkel",
+      "Dry valve"
+     ],
+     [
+      "Fins",
+      "Tonga, open heel"
+     ],
+     [
+      "Sizes",
+      "S/M or L/XL"
+     ]
+    ],
+    "lead": "ojoyzjarnupi7cuiekph.jpg",
+    "gallery": [
+     {
+      "file": "gyk3f8szh46y9jycciof.jpg",
+      "alt": "The Explorer snorkel set in black, on white"
+     },
+     {
+      "file": "gaev15tt3wkjwvx96uxg.jpg",
+      "alt": "The Explorer snorkel set in rose gold, on white"
+     }
+    ],
+    "reason": "Dec 2 gear review: one studio photo per color."
+   },
+   {
+    "handle": "waterproof-floating-backpack-dry-bag-desert-sage",
+    "room": "dry-bags",
+    "name": "Floating Dry Backpack in Desert Sage",
+    "maker": "Dry Pocket",
+    "alt": "The desert sage floating dry backpack from the front, on white",
+    "meta": "A 25 liter TPU backpack with a magnetic closure that seals itself, rated IPX8, and it floats if it goes over the side. A removable padded laptop pouch, padded straps and a chest strap carry it from the dock to the office.",
+    "facts": [
+     [
+      "Capacity",
+      "25 liters"
+     ],
+     [
+      "Closure",
+      "Magnetic, self sealing, IPX8"
+     ],
+     [
+      "Shell",
+      "TPU, floats"
+     ],
+     [
+      "Size",
+      "About 22 x 17 x 7 in, 2.4 lb"
+     ],
+     [
+      "Includes",
+      "Removable padded laptop pouch"
+     ]
+    ],
+    "lead": "Desert_Sage_dry_bag.jpg",
+    "gallery": [
+     {
+      "file": "Desert_Sage_dry_bag_1_f236e8e1-fca6-40b9-8182-4996bb558899.jpg",
+      "alt": "The dry backpack with its removable padded laptop pouch beside it"
+     }
+    ],
+    "reason": "Dec 2 gear review: front and laptop pouch photos only. bottomland_dry_bag_8 (another bag) and photos 2, 4 and 5 left out (not reviewed). Ocean Blue colorway dropped (loud print)."
+   },
+   {
     "handle": "antique-gold-aluminum-fish-bottle-opener",
     "room": "kitchen-gifts",
     "name": "Antique Gold Fish Bottle Opener",
@@ -703,7 +836,7 @@
    {
     "id": "beach-adventure",
     "name": "Beach and Adventure",
-    "blurb": "Gear for the beach, the boat and the trail."
+    "blurb": "Snorkel sets, a floating dry backpack and a surf poncho for the beach, the boat and the water."
    },
    {
     "id": "coastal-kitchen",
