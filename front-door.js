@@ -167,7 +167,7 @@
     kayaking: 'kayak', kayaks: 'kayak', canoe: 'kayak', paddling: 'paddleboard', paddleboarding: 'paddleboard', sup: 'paddleboard',
     dolphin: 'wildlife dolphin', dolphins: 'wildlife dolphin', birds: 'wildlife birding', birding: 'wildlife birding', turtles: 'wildlife turtle',
     boat: 'boat cruises', boats: 'boat cruises', sailing: 'sailboat', sail: 'sailboat', yacht: 'sailboat cruise', haunted: 'ghost', spooky: 'ghost', ghosts: 'ghost',
-    historic: 'history', historical: 'history', architecture: 'history architecture', bars: 'happy hour bar', drinks: 'happy hour bar', cocktails: 'speakeasy bar', pub: 'bar',
+    historic: 'history', history: 'historic', historical: 'history', architecture: 'history architecture', bars: 'happy hour bar', drinks: 'happy hour bar', cocktails: 'speakeasy bar', pub: 'bar',
     biking: 'bike', bicycle: 'bike', cycling: 'bike', ebike: 'ebike bike', surfing: 'surf', jetski: 'jet ski', jetskis: 'jet ski', jetskiing: 'jet ski', surfboard: 'surf', fish: 'fishing', angling: 'fishing',
     food: 'eat restaurant', restaurants: 'eat restaurant', dinner: 'eat restaurant dinner', lunch: 'eat restaurant', brunch: 'eat brunch', coffee: 'coffee cafe',
     shirt: 'tee', shirts: 'tee', tshirt: 'tee', sweatshirt: 'crewneck', sweater: 'crewneck', cap: 'hat', souvenirs: 'souvenir', present: 'gift', presents: 'gift',
@@ -342,7 +342,7 @@
   var GENERIC = /^(?:sessions?|safe|safety|rentals?|rent|renting|rides?|class(?:es)?|lessons?|trips?|book|booking|reserve|hours|tickets?|deals?|experiences?|adventures?|things?|times?|days?|guided|guides?|private|outing|excursions?|spots?|places?|area|watching|watch|viewing|sightseeing|warm|cold|temperature|temp)$/, RECIP = /^(?:mom|mother|moms|dad|father|fathers|dads|wife|husband|girlfriend|boyfriend|friends?|grandma|grandpa|sister|brother|son|daughter|parents|her|him|them|birthday|wedding|housewarming|christmas|anniversary|mothers|valentines?|graduation|retirement|hostess|stocking|stuffers?|presents?|teacher|boss|coworker|boys?|girls?|babys?|babies|toddlers?|teens?|teenagers?|years?|yrs?|olds?|ages?|aged)$/, PAD = /^(?:rentals?|rent|renting|rides?|trips?|things?|spots?|places?|area|experiences?|adventures?|outing|excursions?|sessions?)$/;
   function hayOf(it) { return norm((it.title || '') + ' ' + (it.sub || '') + ' ' + (it.kw || '') + ' ' + (it.cat || '') + ' ' + (it.area || '') + ' ' + (it.town || '') + ' ' + (it.url || '') + ' ' + (it.tags || []).join(' ')); }
   function core(src, q, n, exact) {
-    q = String(q || '').replace(/\bswim(?:ming)? (?:lessons?|class(?:es)?)\b/gi, 'lessons').replace(/\bdeep[ -]sea\b/gi, 'offshore').replace(/\b(?:an? |my |our )?\d{1,2}[ -](?:years?|yrs?)[ -]olds?\b/gi, 'kids').replace(/\b(kids?|children|child)\s+(?:ages?|aged)\s+\d{1,2}(?:\s*(?:and|&|,|to|-)\s*\d{1,2})*\b/gi, '$1').replace(/\bhappy hours?\b/gi, 'happy').replace(/\bpadd?(?:le|el|al) ?board(?:ing|ers?|s)?\b/gi, 'paddleboard');   /* swim lessons are lessons, not a beach report */
+    q = String(q || '').replace(/\bswim(?:ming)? (?:lessons?|class(?:es)?)\b/gi, 'lessons').replace(/\bdeep[ -]sea\b/gi, 'offshore').replace(/\b(?:an? |my |our )?\d{1,2}[ -](?:years?|yrs?)[ -]olds?\b/gi, 'kids').replace(/\b(kids?|children|child)\s+(?:ages?|aged)\s+\d{1,2}(?:\s*(?:and|&|,|to|-)\s*\d{1,2})*\b/gi, '$1').replace(/\bhappy hours?\b/gi, 'happy').replace(/\bwhere (?:can|do|should|to) (?:i |we )?park\b|\bplaces? to park\b/gi, 'parking').replace(/\bhow (?:cold|warm|hot) is the (?:ocean|water)\b|\b(?:water|ocean|sea) temp(?:erature)?s?\b|\bis the (?:water|ocean) (?:warm|cold)\b/gi, 'weather').replace(/\bwhat time is (?:the )?sun(?:set|rise)\b|\bsun(?:set|rise) times?\b|\bwhen is (?:the )?sun(?:set|rise)\b/gi, 'weather').replace(/\bpadd?(?:le|el|al) ?board(?:ing|ers?|s)?\b/gi, 'paddleboard');   /* swim lessons are lessons, not a beach report */
     var nq = clean(q, src, exact);
     CORE_FB = false; CORE_STRAY = false;
     var p = parse(nq);
@@ -368,7 +368,12 @@
     var strayT = tokens.filter(function (t) { return !NEEDS.test(t) && !/^(?:friendly|accessible|allowed|allow|bring|hotdog|dollars?|bucks|usd|less|under|max|price|prices|cost|costs|adults?|people|persons|guests|group|party|than|each|per|person|more)$/.test(t) && !MOD.test(t) && !FILLER[t] && !SYN[t] && !SUBJ[t] && !SUBJ[t.replace(/s$/, '')] && !SUBJ[t + 's']; }), stray = strayT.length > 0;
     var need = subject.length && (needQ.length || p.town || p.max != null || p.when || Object.keys(I).some(function (k) { return I[k] && k !== 'book'; }));
     /* a question with no word to search on and nothing else to go by ("what should i do") gets the same starting points as an empty box */
-    if (!tokens.length && !specific && !p.when && !p.town && p.max == null && !needQ.length) return suggestions(src).slice(0, n || 8);
+    if (!tokens.length && !specific && !p.when && !p.town && p.max == null && !needQ.length) {
+      var sg = suggestions(src);
+      /* "things to do" names our guide page, so it leads the starting points */
+      if (/\bthings to do\b|\bwhat to do\b/.test(nq)) { var guide = src.filter(function (it) { return it.t === 'page' && it.url === '/things-to-do'; }); sg = guide.concat(sg.filter(function (it) { return guide.indexOf(it) < 0; })); }
+      return sg.slice(0, n || 8);
+    }
     function run(strict) {
     scored = [];
     src.forEach(function (it) {
@@ -435,6 +440,8 @@
       });
       if (miss) CORE_FB = true; else if (subject.length) CORE_STRAY = true;
     }
+    /* gear for a town we have none for ("carolina beach hoodie") is not an answer, so another town's piece is labeled */
+    if (p.town && scored.length && scored.slice(0, n || 8).every(function (x) { return x.it.t === 'shop'; }) && !scored.some(function (x) { return x.it.t === 'shop' && hayOf(x.it).indexOf(p.town.replace(/ /g, ' ')) > -1; })) CORE_FB = true;
     return scored.slice(0, n || 8).map(function (x) { return x.it; });
   }
   function nyHour() {

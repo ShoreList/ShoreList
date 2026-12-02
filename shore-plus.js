@@ -390,6 +390,7 @@
       });
     }).catch(function () { return null; });
   }
+  function clip(q) { q = String(q).trim(); return q.length > 40 ? q.slice(0, 39).replace(/\s+\S*$/, '') + '\u2026' : q; }   /* a long question is shortened at a word, with an ellipsis */
   function aiAssist(q) {
     clearTimeout(AI.t);
     var fbk = function () { return window.ShoreFront && ShoreFront.lastFallback && ShoreFront.lastFallback(); };   /* labeled starting points are not an answer, so they count as none */
@@ -406,7 +407,7 @@
         if (!better.length || !wasFb && better.length === results.length && better.every(function (it, i) { return it === results[i]; })) return;
         results = better; paint(q);
         /* the rules found no exact match, so that stays said: the model's reading is a suggestion, and the words it dropped are not answered */
-        if (wasFb) { var fxe = ov.querySelector('.sp-fix'); fxe.innerHTML = 'No exact match for \u201c' + esc(q.trim().slice(0, 40)) + '\u201d. Closest ShoreList listings for how Chrome\u2019s on-device AI read it.'; fxe.classList.add('on'); }
+        if (wasFb) { var fxe = ov.querySelector('.sp-fix'); fxe.innerHTML = 'No exact match for \u201c' + esc(clip(q)) + '\u201d. Closest ShoreList listings for how Chrome\u2019s on-device AI read it.'; fxe.classList.add('on'); }
         var und = ov.querySelector('.sp-und');
         clearTimeout(ansT);
         ov.querySelector('.sp-note').textContent = 'Chrome\u2019s built-in AI read your words on this device. Every result is a ShoreList listing; prices and times come from each page.';
@@ -420,8 +421,8 @@
     results = search(q); AI.moved = false;
     ov.classList.toggle('sp-q', !!norm(q));
     var fx = ov.querySelector('.sp-fix'), lf = window.ShoreFront && ShoreFront.lastFix ? ShoreFront.lastFix() : '', fb = window.ShoreFront && ShoreFront.lastFallback ? ShoreFront.lastFallback() : false;
-    if (fb && results.length) { fx.innerHTML = 'No exact match for \u201c' + esc(q.trim().slice(0, 40)) + '\u201d. Good places to start.'; fx.classList.add('on'); }
-    else if (lf && results.length) { fx.innerHTML = 'Showing results for <b>' + esc(lf) + '</b>. <button type="button">Search for \u201c' + esc(q.trim().slice(0, 40)) + '\u201d instead</button>'; fx.classList.add('on'); }
+    if (fb && results.length) { fx.innerHTML = 'No exact match for \u201c' + esc(clip(q)) + '\u201d. Good places to start.'; fx.classList.add('on'); }
+    else if (lf && results.length) { fx.innerHTML = 'Showing results for <b>' + esc(lf) + '</b>. <button type="button">Search for \u201c' + esc(clip(q)) + '\u201d instead</button>'; fx.classList.add('on'); }
     else { fx.innerHTML = ''; fx.classList.remove('on'); }
     ov.querySelector('.sp-note').textContent = 'Matches ShoreList listings by rules, not AI. Prices and times come from each page.';
     aiAssist(q);
