@@ -70,7 +70,12 @@
   function freeShipLine(t) {
     return t >= FREE_SHIP
       ? '<p class="slbag-free" role="status">Your order qualifies for free US standard shipping.</p>'
-      : '<p class="slbag-free" role="status">Add ' + money(FREE_SHIP - t) + ' more for free US standard shipping.</p>';
+      : '<p class="slbag-free" role="status">Add ' + money(FREE_SHIP - t) + ' more for free US standard shipping.' + freeShipBar(t) + '</p>';
+  }
+  /* a quiet progress bar under the line; the words already say it, so the bar is hidden from screen readers */
+  function freeShipBar(t) {
+    var pc = Math.max(4, Math.min(100, Math.round(t / FREE_SHIP * 100)));
+    return '<span class="slbag-bar" aria-hidden="true"><span style="width:' + pc + '%"></span></span>';
   }
   /* Gift sets (shop-sets.json; Shopify automatic discounts take 10% off a complete set at checkout). build-product-pages.mjs checks this line matches shop-sets.json. */
   var SETS = [["Wrightsville Beach Day Kit",["wrightsville-beach-sailfish-printed-canvas-tote","wrightsville-beach-sailfish-printed-garment-dyed-tee","wrightsville-beach-sloop-can-cooler-sleeve"]],["Carolina Beach Lifeguard Set",["carolina-beach-lifeguard-stand-printed-garment-dyed-tee","the-lifeguard-stand-rope-cap-carolina-beach","carolina-beach-lifeguard-stand-printed-mug"]],["Kure Beach Lifeguard Set",["kure-beach-lifeguard-stand-printed-garment-dyed-tee","the-lifeguard-stand-rope-cap-kure-beach","kure-beach-lifeguard-stand-printed-mug"]],["Kure Beach Sea Turtle Set",["kure-beach-sea-turtle-printed-garment-dyed-tee","kure-beach-sea-turtle-printed-canvas-tote","kure-beach-can-cooler"]],["Airlie Oak Home Set, Wilmington",["airlie-oak-wilmington-printed-mug","airlie-oak-wilmington-tea-towel","airlie-oak-wilmington-ceramic-ornament","airlie-oak-wilmington-throw-pillow"]]];
@@ -143,6 +148,7 @@
     '.slbag-sum{display:flex;justify-content:space-between;font-weight:500;font-size:1.05rem;border-top:1px solid rgba(14,31,51,.18);padding-top:14px}' +
     '.slbag-note{font-size:.82rem;opacity:.8;margin:0}' +
     '.slbag-free{font-size:.86rem;margin:0 0 10px;padding:8px 10px;border-radius:4px;background:rgba(14,31,51,.06)}' +
+    '.slbag-bar{display:block;height:4px;margin-top:7px;border-radius:2px;background:rgba(14,31,51,.12);overflow:hidden}.slbag-bar>span{display:block;height:100%;border-radius:2px;background:#0E1F33;transition:width .35s ease}@media (prefers-reduced-motion:reduce){.slbag-bar>span{transition:none}}' +
     '.slbag-pre{margin:0;border-top:1px solid rgba(14,31,51,.18);font-size:.82rem}' +
     '.slbag-pre div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid rgba(14,31,51,.12)}' +
     '.slbag-pre dt{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;opacity:.7;flex:none;width:36%}' +
