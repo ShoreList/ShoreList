@@ -2045,11 +2045,15 @@ function _setNav(o){
 function toggleNav(){_setNav(!document.getElementById('mob-drawer').classList.contains('open'));}
 function closeNav(){_setNav(false);}
 function menuSearch(){
-  closeNav();document.getElementById('nav-mob').focus();
-  if(!window.ShorePlus&&!document.querySelector('script[data-sl-src="/shore-plus.js"]')){var sp=document.createElement('script');sp.src='/shore-plus.js';sp.setAttribute('data-sl-src','/shore-plus.js');document.body.appendChild(sp);}
-  var n=0;(function go(){if(window.ShorePlus){ShorePlus.open('menu');}else if(++n<30){setTimeout(go,100);}else{location.href='/things-to-do';}})();
+  var btn=document.querySelector('#mob-drawer .mob-search');
+  function go(){closeNav();document.getElementById('nav-mob').focus();ShorePlus.open('menu');}
+  if(window.ShorePlus){go();return;}
+  if(btn.getAttribute('aria-busy')==='true')return;
+  btn.setAttribute('aria-busy','true');btn.lastChild.nodeValue='Opening search\u2026';
+  if(!document.querySelector('script[data-sl-src="/shore-plus.js"]')){var sp=document.createElement('script');sp.src='/shore-plus.js';sp.setAttribute('data-sl-src','/shore-plus.js');document.body.appendChild(sp);}
+  var n=0;(function wait(){if(window.ShorePlus){btn.removeAttribute('aria-busy');btn.lastChild.nodeValue='Search tours, events and the shop';go();}else if(++n<30){setTimeout(wait,100);}else{location.href='/things-to-do';}})();
 }
-if(window.matchMedia){var _navMq=window.matchMedia('(min-width:769px)'),_navWide=function(){if(_navMq.matches&&document.getElementById('mob-drawer').classList.contains('open'))closeNav();};if(_navMq.addEventListener){_navMq.addEventListener('change',_navWide);}else if(_navMq.addListener){_navMq.addListener(_navWide);}}
+if(window.matchMedia){var _navMq=window.matchMedia('(min-width:769px)'),_navWide=function(){if(_navMq.matches&&document.getElementById('mob-drawer').classList.contains('open')){closeNav();var lg=document.querySelector('#nav .logo');if(lg)lg.focus();}};if(_navMq.addEventListener){_navMq.addEventListener('change',_navWide);}else if(_navMq.addListener){_navMq.addListener(_navWide);}}
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.getElementById('mob-drawer').classList.contains('open')){closeNav();document.getElementById('nav-mob').focus();}});
 document.addEventListener('keydown',function(e){
   if(e.key!=='Tab')return;
