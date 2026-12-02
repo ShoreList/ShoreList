@@ -939,6 +939,49 @@
    "added": "2026-12-02",
    "fit": "cover",
    "pos": "50% 60%"
+  },
+  {
+   "id": "ahlat-cotton-linen-towel",
+   "room": "towels-throws",
+   "name": "Ahlat Pinstripe Turkish Towel in Cotton and Linen",
+   "vendor": "Eastern Woven",
+   "maker": "Eastern Woven",
+   "url": "https://shorelist.myshopify.com/products/ahlat-cotton-linen-towel",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/image00036_1000x.jpg",
+   "alt": "The Ahlat off-white pinstripe Turkish towel laid on a stone quay beside clear sea water with a straw hat",
+   "meta": "A flat woven Turkish peshtemal in off-white cotton and linen with a fine charcoal pinstripe and hand-knotted fringe, woven in Antioch, Turkey. Pick a bath and beach towel or a hand towel.",
+   "price": 22.5,
+   "from": true,
+   "variantCount": 2,
+   "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/DSCF2381.jpg",
+     "alt": "The Ahlat towel folded to show its fine charcoal pinstripe and hand-knotted fringe",
+     "styled": false
+    }
+   ],
+   "facts": [
+    [
+     "Fiber",
+     "Cotton and linen blend"
+    ],
+    [
+     "Sizes",
+     "Bath and beach 37 x 73 in, hand 23 x 30 in"
+    ],
+    [
+     "Woven in",
+     "Antioch, Turkey, per the maker"
+    ],
+    [
+     "Care",
+     "Machine wash cool, tumble dry low, no bleach or softener"
+    ]
+   ],
+   "store": "shopify",
+   "added": "2026-12-02",
+   "fit": "cover",
+   "pos": "50% 50%"
   }
  ]
 }

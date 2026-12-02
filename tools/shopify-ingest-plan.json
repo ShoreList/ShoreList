@@ -852,6 +852,54 @@
     ],
     "source": "Maker's listing in Shopify (Admin API, read 2026-12-02), maker Sackcloth & Ashes: \"Size: 72” L x 60” W\"; \"Weight: 2.5 lbs\"; \"50% Recycled Acrylic, 25% Recycled Polyester, 20% Recycled Wool, 5% Other Fibers\"; \"Wash Cool, Gentle Cycle, Tumble Dry Low\".",
     "reason": "Passed the Dec 2 blind review at 8.33 (no score under 7). Lead is the real lifestyle photo the review suggested, studio shot second; the other photos, including two packaging images, were not reviewed and are left out."
+   },
+   {
+    "handle": "ahlat-cotton-linen-towel",
+    "room": "towels-throws",
+    "name": "Ahlat Pinstripe Turkish Towel in Cotton and Linen",
+    "maker": "Eastern Woven",
+    "alt": "The Ahlat off-white pinstripe Turkish towel laid on a stone quay beside clear sea water with a straw hat",
+    "meta": "A flat woven Turkish peshtemal in off-white cotton and linen with a fine charcoal pinstripe and hand-knotted fringe, woven in Antioch, Turkey. Pick a bath and beach towel or a hand towel.",
+    "facts": [
+     [
+      "Fiber",
+      "Cotton and linen blend"
+     ],
+     [
+      "Sizes",
+      "Bath and beach 37 x 73 in, hand 23 x 30 in"
+     ],
+     [
+      "Woven in",
+      "Antioch, Turkey, per the maker"
+     ],
+     [
+      "Care",
+      "Machine wash cool, tumble dry low, no bleach or softener"
+     ]
+    ],
+    "lead": "image00036.jpg",
+    "leadFit": "cover",
+    "leadPos": "50% 50%",
+    "gallery": [
+     {
+      "file": "DSCF2381.jpg",
+      "alt": "The Ahlat towel folded to show its fine charcoal pinstripe and hand-knotted fringe"
+     }
+    ],
+    "offer": {
+     "Size": [
+      "Bath/Beach Towel 37'' x 73'' (90 cm x 180 cm)",
+      "Hand/Hair Towel 23'' x 30'' (55 cm x 76 cm)"
+     ]
+    },
+    "labels": {
+     "Size": {
+      "Bath/Beach Towel 37'' x 73'' (90 cm x 180 cm)": "Bath and Beach, 37 x 73 in",
+      "Hand/Hair Towel 23'' x 30'' (55 cm x 76 cm)": "Hand, 23 x 30 in"
+     }
+    },
+    "reason": "Passed the Dec 2 mid-price blind review at 8.60 (lowest criterion 8). Gallery keeps the two photos the reviewer named: the seaside lead and the folded studio shot. Woven texture and fringe vary piece to piece; the maker gives no blend percentage, so none is stated."
    }
   ],
   "groups": [
