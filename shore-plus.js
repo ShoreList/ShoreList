@@ -319,7 +319,7 @@
   /* Follow-up taps: narrow what is on screen without retyping. Only offers what the query does not already say. */
   function hay(it) { return norm([it.title, it.sub, it.kw, it.cat, it.area, it.town, it.url, (it.tags || []).join(' ')].join(' ')); }
   var REFINE = [
-    ['Under $50', 'under $50', /\b(cheap|cheaper|cheapest|free|under|below|max|budget)\b|\$/, function () { return true; }],   /* a hard price filter in the engine */
+    ['Under $50', 'under $50', /\b(cheap|cheaper|cheapest|free|under|below|max|budget)\b|\$/, function (it) { return it.t === 'tour' || it.t === 'event' || it.t === 'shop'; }],   /* the engine filters by price; only listings with a listed price count */
     ['For kids', 'with kids', /\b(kids?|family|children)\b/, function (it) { return /\b(kids?|children|family|families|all ages|aquarium|museums?|science|nature|wildlife)\b/.test(hay(it)); }],
     ['Downtown', 'downtown', /downtown|riverwalk|wrightsville|carolina beach|kure/, function (it) { return /downtown|riverwalk|historic district/.test(hay(it)); }],
     ['This weekend', 'this weekend', /weekend|tonight|today|tomorrow/, function (it) { return it.t === 'event'; }]];
@@ -334,7 +334,7 @@
     if (input.value !== q) return;
     var box = ov.querySelector('.sp-ref'), n = norm(q);
     if (!n || !results.length) { box.innerHTML = ''; box.classList.remove('on'); return; }
-    var opts = REFINE.filter(function (r) { return !r[2].test(n); });
+    var opts = REFINE.filter(function (r) { return !r[2].test(n + ' ' + q.toLowerCase()); });
     /* A tap is offered only when it truly narrows and keeps its word: fewer matches, all already matching, and every one fits the label. */
     var F = window.ShoreFront, o = { fix: !EXACT }, base = F ? F.search(INDEX.items, q, 999, o) : [], had = {};
     base.forEach(function (it) { had[it.url] = 1; });

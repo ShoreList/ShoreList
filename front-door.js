@@ -53,6 +53,11 @@
     else if (/tomorrow/.test(n)) out.when = 'tomorrow';
     else if (/weekend|saturday|sunday/.test(n)) out.when = 'weekend';
     var m = raw.match(/(?:under|undr|udner|below|less? th[ae]n|max|up to|cheaper than)\s*\$?\s*(\d{1,4})/) || (raw.match(/\$\s*(\d{1,4})\s*(?:or less|and under|max)\b/) || raw.match(/\b(\d{1,4})\s*dollars?\s*(?:or less|and under|max)\b/));
+    /* "kids under 5" or "boat for up to 6" is an age or a head count, not a budget, unless a $ or "dollars" says so */
+    if (m && m[0].indexOf('$') < 0) {
+      var before = raw.slice(0, m.index), after = raw.slice(m.index + m[0].length);
+      if (/(?:kids?|children|child|toddlers?|babies|baby|infants?|teens?|ages?|groups?|little ones)\s*$/.test(before) || (/\bfor\s*$/.test(before) && /^up to/.test(m[0])) || /^\s*(?:years?|yrs?|y\/o|months?|people|persons|guests|adults|kids|of us|in (?:our|the) group)\b/.test(after)) m = null;
+    }
     if (m) out.max = +m[1];
     TOWNS.forEach(function (t) { if (!out.town && t[1].test(n)) out.town = t[0]; });
     var I = out.intents;
