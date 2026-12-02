@@ -163,7 +163,7 @@
   function hasWord(hay, t) { return (' ' + hay + ' ').indexOf(' ' + t + ' ') > -1; }
   /* Synonyms: everyday words mapped onto the words our listings use. */
   var SYN = {
-    swim: 'beach weather safety', swimming: 'beach weather safety',
+    swim: 'beach weather safety', swimming: 'beach weather safety', umbrella: 'umbrellas',
     kayaking: 'kayak', kayaks: 'kayak', canoe: 'kayak', paddling: 'paddleboard', paddleboarding: 'paddleboard', sup: 'paddleboard',
     dolphin: 'wildlife dolphin', dolphins: 'wildlife dolphin', birds: 'wildlife birding', birding: 'wildlife birding', turtles: 'wildlife turtle',
     boat: 'boat cruises', boats: 'boat cruises', sailing: 'sailboat', sail: 'sailboat', yacht: 'sailboat cruise', haunted: 'ghost', spooky: 'ghost', ghosts: 'ghost',
@@ -339,10 +339,10 @@
     if (LAST_FB) LAST_FIX = '';
     return r;
   }
-  var GENERIC = /^(?:sessions?|safe|safety|rentals?|rent|renting|rides?|class(?:es)?|lessons?|trips?|book|booking|reserve|hours|tickets?|deals?|experiences?|adventures?|things?|times?|days?|guided|guides?|private|outing|excursions?|spots?|places?|area)$/;
+  var GENERIC = /^(?:sessions?|safe|safety|rentals?|rent|renting|rides?|class(?:es)?|lessons?|trips?|book|booking|reserve|hours|tickets?|deals?|experiences?|adventures?|things?|times?|days?|guided|guides?|private|outing|excursions?|spots?|places?|area)$/, RECIP = /^(?:mom|mother|moms|dad|father|dads|wife|husband|girlfriend|boyfriend|friends?|grandma|grandpa|sister|brother|son|daughter|parents|her|him|them)$/;
   function hayOf(it) { return norm((it.title || '') + ' ' + (it.sub || '') + ' ' + (it.kw || '') + ' ' + (it.cat || '') + ' ' + (it.area || '') + ' ' + (it.town || '') + ' ' + (it.url || '') + ' ' + (it.tags || []).join(' ')); }
   function core(src, q, n, exact) {
-    q = String(q || '').replace(/\bswim(?:ming)? (?:lessons?|class(?:es)?)\b/gi, 'lessons');   /* swim lessons are lessons, not a beach report */
+    q = String(q || '').replace(/\bswim(?:ming)? (?:lessons?|class(?:es)?)\b/gi, 'lessons').replace(/\bdeep[ -]sea\b/gi, 'offshore').replace(/\bpaddle ?board(?:ing|ers?|s)?\b/gi, 'paddleboard');   /* swim lessons are lessons, not a beach report */
     var nq = clean(q, src, exact);
     CORE_FB = false; CORE_STRAY = false;
     var p = parse(nq);
@@ -357,7 +357,8 @@
     var MOD = /^(kids?|family|families|children|child|toddlers?|little|ones|cheap|cheaper|cheapest|affordable|budget|inexpensive|free|downtown|riverwalk|weekend|week|tonight|today|saturday|sunday|tomorrow|date|night|romantic|couples?|rainy|rain|raining|indoor|indoors|gifts?|shop|buy|eat|food|dinner|lunch|brunch|events?|fun|something|our|two|wrightsville|carolina|kure|beach|wilmington|near|around|wanna|want|need|looking|ideas?|stuff|activities|activity|family|friendly)$/;
     /* Only a word that names something in our listings (title, tags, keywords) can be a subject; filler such as "top", "local" or "are" never narrows. */
     vocab(src);
-    var subject = tokens.filter(function (t) { return !(needQ.length && NEEDS.test(t)) && !/^(?:friendly|accessible|allowed|allow|bring)$/.test(t) && !MOD.test(t) && !FILLER[t] && (SUBJ[t] || SUBJ[t.replace(/s$/, '')] || SUBJ[t + 's']); });
+    /* who it is for ("gift for dad") ranks, but never narrows: a dad hat comes first, and other gifts still count */
+    var subject = tokens.filter(function (t) { return !RECIP.test(t) && !(needQ.length && NEEDS.test(t)) && !/^(?:friendly|accessible|allowed|allow|bring)$/.test(t) && !MOD.test(t) && !FILLER[t] && (SUBJ[t] || SUBJ[t.replace(/s$/, '')] || SUBJ[t + 's']); });
     /* with a stated need, a word we cannot read (a typo, a place we do not list) is not dropped: the need alone never answers for it */
     var unread = needQ.length && tokens.some(function (t) { return !NEEDS.test(t) && !/^(?:friendly|accessible|allowed|allow|bring|hotdog)$/.test(t) && !MOD.test(t) && !FILLER[t] && !SYN[t] && !SUBJ[t] && !SUBJ[t.replace(/s$/, '')] && !SUBJ[t + 's']; });
     if (unread) return [];
@@ -387,7 +388,7 @@
       if (cheap && (it.t === 'tour' || it.t === 'shop' || it.t === 'event') && price != null) s += price === 0 ? 16 : (price != null && price <= 40 ? 12 : (price != null && price > 90 ? -8 : 0));
       if (I.kids && /museum|nature|wildlife|family|kids|all ages|aquarium|garden|science|children/.test(hay)) s += 28;
       if (I.rain) { if (/museum|indoor|theater|theatre|market|shore picks|ghost|gallery/.test(hay)) s += 30; if (/surf|kayak|paddle|beach chair|fishing|jet/.test(hay)) s -= 40; }
-      if (I.romance) { if (/sunset|riverwalk|downtown|wine|happy hour|music|dinner|garden|art|theatre|theater|cruise|21/.test(hay)) s += 30; if (/kids|children/.test(hay)) s -= 10; }
+      if (I.romance && b !== 'guides' && b !== 'conditions') { if (/sunset|riverwalk|downtown|wine|happy hour|music|dinner|garden|art|theatre|theater|cruise|21/.test(hay)) s += 30; if (/kids|children|santa|storytime|reading with/.test(hay)) s -= 30; if (/remembrance|memorial|vigil/.test(hay)) s -= 20; }
       if (I.fishing) { if (/fishing|charter|pier|inshore|offshore|angler/.test(hay)) s += 60; else s -= 6; }
       if (I.picks && b === 'picks') s += 30;
       if (I.shop && b === 'shop') s += 34;
@@ -421,8 +422,14 @@
     if (stray && scored.length) {
       var top = scored.slice(0, n || 8);
       /* a word that names nothing we list and appears in none of the results shown means they answer only part of the question */
-      var miss = strayT.some(function (t) { return !GENERIC.test(t) && !top.some(function (x) { var h = hayOf(x.it); return hasWord(h, t) || hasWord(h, t.replace(/s$/, '')); }); });
-      if (subject.length && !miss) CORE_STRAY = true; else CORE_FB = true;
+      var miss = strayT.some(function (t) {
+        if (GENERIC.test(t) || RECIP.test(t)) return false;
+        var pi = parse(t).intents;   /* a word that names a kind of thing ("souvenirs", "anniversary") is read as that kind, and the results are ranked for it */
+        if (Object.keys(pi).some(function (k) { return pi[k] && k !== 'book' && I[k]; })) return false;
+        var st = t.replace(/(?:ing|es|s)$/, '');
+        return !top.some(function (x) { var h = hayOf(x.it); return hasWord(h, t) || hasWord(h, t + 's') || hasWord(h, t.replace(/s$/, '')) || (st.length > 3 && hasWord(h, st)); });
+      });
+      if (miss) CORE_FB = true; else if (subject.length) CORE_STRAY = true;
     }
     return scored.slice(0, n || 8).map(function (x) { return x.it; });
   }

@@ -405,7 +405,8 @@
         var seen = {}, better = (wasFb ? [] : results).concat(found).filter(function (it) { if (seen[it.url]) return false; seen[it.url] = 1; return true; }).slice(0, 8);
         if (!better.length || !wasFb && better.length === results.length && better.every(function (it, i) { return it === results[i]; })) return;
         results = better; paint(q);
-        if (wasFb) { var fxe = ov.querySelector('.sp-fix'); fxe.innerHTML = ''; fxe.classList.remove('on'); }
+        /* the rules found no exact match, so that stays said: the model's reading is a suggestion, and the words it dropped are not answered */
+        if (wasFb) { var fxe = ov.querySelector('.sp-fix'); fxe.innerHTML = 'No exact match for \u201c' + esc(q.trim().slice(0, 40)) + '\u201d. Closest ShoreList listings for how Chrome\u2019s on-device AI read it.'; fxe.classList.add('on'); }
         var und = ov.querySelector('.sp-und');
         clearTimeout(ansT);
         ov.querySelector('.sp-note').textContent = 'Chrome\u2019s built-in AI read your words on this device. Every result is a ShoreList listing; prices and times come from each page.';
