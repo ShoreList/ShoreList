@@ -64,7 +64,7 @@
     if (/romantic|date night|\bdate\b|anniversary|couples?|honeymoon/.test(n)) I.romance = 1;
     if (/fishing|\bfish\b|charter|offshore|inshore/.test(n)) I.fishing = 1;
     if (/itinerary|plan (my|a|the)|one day|day trip|\bday in\b/.test(n)) I.plan = 1;
-    if (/tonight|weekend|event|festival|concert|live music|show\b/.test(n) || out.when) I.events = 1;
+    if (/tonight|weekend|event|festival|concert|live music|\bshows?\b(?! (?:me|us)\b)/.test(n) || out.when) I.events = 1;
     if (/\bshop|\bgifts?\b|\bbuy\b|\bshirts?\b|\bhats?\b|hoodie|crewneck|\btees?\b|souvenir|sticker/.test(n)) I.shop = 1;
     if (/book|tour|lesson|rent|charter|waitlist|kayak|paddle|surf lesson/.test(n)) I.book = 1;
     return out;
@@ -150,15 +150,15 @@
     food: 'eat restaurant', restaurants: 'eat restaurant', dinner: 'eat restaurant dinner', lunch: 'eat restaurant', brunch: 'eat brunch', coffee: 'coffee cafe',
     shirt: 'tee', shirts: 'tee', tshirt: 'tee', sweatshirt: 'crewneck', sweater: 'crewneck', cap: 'hat', souvenirs: 'souvenir', present: 'gift', presents: 'gift',
     massage: 'wellness spa', yoga: 'wellness yoga', photographer: 'photography', photos: 'photography', picnic: 'picnics', museum: 'museums', aquarium: 'aquarium museums',
-    film: 'film', movie: 'film', movies: 'film', concerts: 'music concert', concert: 'music concert', live: 'live music', show: 'theatre show', shows: 'theatre show'
+    film: 'film', movie: 'film', movies: 'film', concerts: 'music concert', concert: 'music concert'
   };
   /* Typo tolerance: a query word we do not know snaps to the closest word in the listings (one slip for short words, two for long). */
   var VOCAB = null;
   function vocab(list) {
     if (VOCAB) return VOCAB;
     var v = {};
-    (list || []).forEach(function (it) { norm((it.title || '') + ' ' + (it.kw || '') + ' ' + (it.sub || '') + ' ' + (it.tags || []).join(' ')).split(' ').forEach(function (w) { if (w.length > 3 && !/^\d+$/.test(w)) v[w] = 1; }); });
-    Object.keys(SYN).forEach(function (k) { v[k] = 1; });
+    (list || []).forEach(function (it) { norm((it.title || '') + ' ' + (it.kw || '') + ' ' + (it.sub || '') + ' ' + (it.tags || []).join(' ')).split(' ').forEach(function (w) { if (w.length > 2 && !/^\d+$/.test(w)) v[w] = 1; }); });
+    Object.keys(SYN).forEach(function (k) { v[k] = 1; SYN[k].split(' ').forEach(function (x) { v[x] = 1; }); });
     VOCAB = Object.keys(v); return VOCAB;
   }
   function dist(a, b, max) {
@@ -178,21 +178,33 @@
     }
     return prev[b.length];
   }
+  /* Real words we never "correct", even when no listing uses them: an honest empty result beats a wrong guess. */
+  var GUARD = {};
+  ('hike hiking hikes trail trails walk walks walking wine wines winery tasting tastings beer beers brewery breweries cocktail tree trees hill hills ' +
+   'toddler toddlers baby babies teen teens adult adults senior seniors pet pets dog dogs cat cats wedding weddings birthday party parties bachelor bachelorette ' +
+   'fall autumn spring summer winter late early morning afternoon evening night nights cold warm hot snow wind windy storm ' +
+   'hotel hotels motel resort resorts rental rentals park parks parking pool pools swim swimming spa golf tennis pickleball bowling arcade games ' +
+   'movie cinema theater theatre dance dancing comedy show shows live music art arts gallery galleries class classes cooking lesson lessons ' +
+   'pizza tacos seafood oyster oysters shrimp steak sushi vegan gluten bakery donut donuts candy chocolate cake dessert breakfast ' +
+   'house home church cemetery fort lighthouse pier dock docks marina harbor bridge mansion castle ship lake river island ocean sand shell shells ' +
+   'ferry train trains plane airport taxi shuttle drive driving horse horses horseback farm farms market markets festival fair parade fireworks ' +
+   'christmas holiday holidays halloween thanksgiving easter quiet private group groups luxury romantic hidden view views sunset sunrise ' +
+   'ticket tickets price prices cost deal deals coupon card cards map maps directions near nearby close open closed hours local locals').split(' ').forEach(function (w) { GUARD[w] = 1; });
   var fixCache = {};
   function fix(w, list) {
-    if (w.length < 4 || /^\d+$/.test(w)) return w;
+    if (w.length < 4 || /^\d+$/.test(w) || GUARD[w]) return w;
     if (fixCache[w] != null) return fixCache[w];
     var V = vocab(list);
     if (V.indexOf(w) > -1) return (fixCache[w] = w);
     if (w.indexOf('f') > -1 && V.indexOf(w.replace(/f/g, 'ph')) > -1) return (fixCache[w] = w.replace(/f/g, 'ph'));
     if (/s$/.test(w) && V.indexOf(w.slice(0, -1)) > -1) return (fixCache[w] = w.slice(0, -1));
-    var max = w.length >= 7 ? 2 : 1, best = w, bd = max + 1;
+    var max = w.length >= 8 ? 2 : 1, best = w, bd = max + 1;
     for (var k = 0; k < V.length; k++) { var d = dist(w, V[k], max); if (d < bd || (d === bd && V[k][0] === w[0] && best[0] !== w[0])) { bd = d; best = V[k]; if (!d) break; } }
     return (fixCache[w] = bd <= max ? best : w);
   }
   /* Spell-fix then expand synonyms; returns the query the engine actually reads. */
-  function clean(q, list) {
-    var words = norm(q).split(' ').filter(Boolean).map(function (w) { return fix(w, list); });
+  function clean(q, list, exact) {
+    var words = norm(q).split(' ').filter(Boolean).map(function (w) { return exact ? w : fix(w, list); });
     var out = [];
     words.forEach(function (w) { out.push(w); if (SYN[w]) SYN[w].split(' ').forEach(function (x) { if (out.indexOf(x) < 0) out.push(x); }); });
     return out.join(' ');
@@ -249,13 +261,28 @@
     (list || []).forEach(function (it) { if (it.t === 'page' && wanted.indexOf(it.title) > -1) picks.push(it); });
     return picks;
   }
-  function search(list, q, n) {
+  /* The spelling the engine actually searched, when it differs from what was typed; the palette shows it with an undo. */
+  var LAST_FIX = '';
+  function lastFix() { return LAST_FIX; }
+  function search(list, q, n, opts) {
     var src = list || items || [];
-    var nq = norm(q);
+    var nq = norm(q), exact = !!(opts && opts.exact);
+    LAST_FIX = '';
     if (!nq) return suggestions(src).slice(0, n || 8);
-    nq = clean(q, src);
-    var p = parse(nq), I = p.intents, win = range(p.when), aff = affinity(), hour = new Date().getHours();
-    var stop = { the: 1, and: 1, for: 1, with: 1, from: 1, this: 1, that: 1, your: 1, you: 1, what: 1, can: 1, find: 1, plan: 1, which: 1, today: 1, tonight: 1, cheap: 1, cheaper: 1, cheapest: 1, affordable: 1, budget: 1, tour: 1, tours: 1, weekend: 1, under: 1, best: 1, right: 1, now: 1, some: 1, things: 1, thing: 1, good: 1, build: 1, day: 1, one: 1 };
+    if (!exact) {
+      var changed = false, shown = String(q).trim().split(/\s+/).map(function (tok) {
+        var core = norm(tok); if (!core || core.indexOf(' ') > -1) return tok;
+        var f = fix(core, src);
+        if (f === core || f === core.replace(/s$/, '')) return tok;
+        changed = true; return f;
+      }).join(' ');
+      if (changed) LAST_FIX = shown;
+    }
+    nq = clean(q, src, exact);
+    var p = parse(nq), raw = parse(q);
+    p.max = raw.max;   /* a typed budget is read from the words as typed, so "$25 or less" keeps its $ */
+    var I = p.intents, win = range(p.when), aff = affinity(), hour = nyHour();
+    var stop = { the: 1, and: 1, for: 1, with: 1, from: 1, this: 1, that: 1, your: 1, you: 1, what: 1, can: 1, find: 1, plan: 1, which: 1, today: 1, tonight: 1, cheap: 1, cheaper: 1, cheapest: 1, affordable: 1, budget: 1, tour: 1, tours: 1, weekend: 1, under: 1, best: 1, right: 1, now: 1, some: 1, things: 1, thing: 1, good: 1, build: 1, day: 1, one: 1, show: 1, please: 1, give: 1, tell: 1, know: 1 };
     var tokens = nq.split(' ').filter(function (t) { return t.length > 2 && !stop[t] && !/^\d+$/.test(t); }), intent = intentOf(nq), scored = [];
     var order = { conditions: 6, events: 5, picks: 4, book: 3, shop: 2, guides: 1 };
     var specific = Object.keys(I).some(function (k) { return I[k] && k !== 'book'; }), cheap = /\b(cheap|cheapest|affordable|budget|inexpensive|cheaper)\b/.test(nq);
@@ -306,6 +333,10 @@
     if (need && !scored.length && !subject.some(function (t) { var V = vocab(src); return V.indexOf(t) > -1 || V.indexOf(t.replace(/s$/, '')) > -1; })) run(false);
     scored.sort(function (a, b) { return b.s - a.s; });
     return scored.slice(0, n || 8).map(function (x) { return x.it; });
+  }
+  function nyHour() {
+    try { return +new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', hourCycle: 'h23' }).format(new Date()); }
+    catch (e) { return new Date().getHours(); }
   }
   function todayNY() {
     try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
@@ -406,5 +437,5 @@
     return { title: title, narrative: narrative, items: chosen.slice(0, 6) };
   }
 
-  window.ShoreFront = { remember: remember, read: read, load: load, search: search, cta: cta, itinerary: itinerary, chips: CHIPS, parse: parse, understand: understand, clean: clean, setContext: setContext, learn: learn, forget: forget };
+  window.ShoreFront = { remember: remember, read: read, load: load, search: search, cta: cta, itinerary: itinerary, chips: CHIPS, parse: parse, understand: understand, clean: clean, lastFix: lastFix, prime: function (l) { vocab(l); }, setContext: setContext, learn: learn, forget: forget };
 })();
