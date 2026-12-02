@@ -1081,16 +1081,16 @@ window.addEventListener('load',function(){
     if(gear||gearBusy)return;gearBusy=true;
     fetch('/shop-beach-house.json').then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json();}).then(function(j){
       gear=(j&&Array.isArray(j.items)?j.items:[]).filter(function(i){return i&&/^[a-z0-9-]+$/.test(String(i.id||''))&&i.name&&safeUrl(i.url||'');});
-      if(q.trim())render();
+      var f=document.activeElement,sh=$('shelves');if(q.trim()&&!(f&&sh&&sh.contains(f)))render();
     },function(){gearBusy=false;});
   }
   function gearHits(needle){
     if(!gear||!needle||town!=='all'||type!=='all'||motif!=='all'||coll!=='all')return [];
-    return sortItems(gear.filter(function(i){return (i.name+' '+(i.meta||'')+' '+(i.alt||'')+' '+(i.vendor||'')).toLowerCase().indexOf(needle)>-1;}));
+    return rankByName(sortItems(gear.filter(function(i){return (i.name+' '+(i.meta||'')+' '+(i.alt||'')+' '+(i.vendor||'')).toLowerCase().indexOf(needle)>-1;})),needle);
   }
   function gearCard(i){
     var href='/shop/products/'+i.id,ss=srcset(i.img||''),m=money(i);
-    return '<article class="card"><a class="ph" href="'+esc(href)+'" tabindex="-1" aria-hidden="true">'+(i.img?'<img class="p1" src="'+esc(sized(i.img,800))+'" '+(ss?'srcset="'+esc(ss)+'" sizes="(min-width:1040px) 25vw, (min-width:700px) 33vw, 50vw" ':'')+'alt="" loading="lazy" decoding="async" width="800" height="1000"/>':'')+'</a><div class="bd"><h3><a class="gl" href="'+esc(href)+'">'+esc(i.name)+'</a></h3><div class="row">'+(m?'<span class="price">'+esc(i.from===true?'From '+m:m)+'</span>':'<span></span>')+'</div><p class="made-note">'+esc(i.vendor?'By '+i.vendor:'Gear and Home')+'</p></div></article>';
+    return '<article class="card"><a class="ph" href="'+esc(href)+'" data-gear="'+esc(i.id)+'" tabindex="-1" aria-hidden="true">'+(i.img?'<img class="p1" src="'+esc(sized(i.img,800))+'" '+(ss?'srcset="'+esc(ss)+'" sizes="(min-width:1040px) 25vw, (min-width:700px) 33vw, 50vw" ':'')+'alt="" loading="lazy" decoding="async" width="800" height="1000"/>':'')+'</a><div class="bd"><h3><a class="gl" href="'+esc(href)+'" data-gear="'+esc(i.id)+'">'+esc(i.name)+'</a></h3><div class="row">'+(m?'<span class="price">'+esc(i.from===true?'From '+m:m)+'</span>':'<span></span>')+'</div><p class="made-note">'+esc(i.vendor?'By '+i.vendor:'Gear and Home')+'</p></div></article>';
   }
   /* With a search and the Featured sort, pieces named for the word come before pieces that only mention it. */
   function rankByName(list,needle){
@@ -1129,8 +1129,8 @@ window.addEventListener('load',function(){
         html+='<section class="shelf" aria-labelledby="flatH"><div class="shelf-h"><div><h2 id="flatH">'+esc(title)+'</h2></div><button class="tlink" type="button" data-clear="1">Clear filters</button></div>'+(td&&td.blurb&&type==='all'&&motif==='all'&&!needle?'<p class="blurb">'+esc(td.blurb)+'</p>':'')+'<div class="grid">'+shown.map(function(i){return cardHtml(i,false);}).join('')+(td&&shown.length===list.length&&list.length<5&&type==='all'&&!needle?soonCard(td):'')+'</div>'+(shown.length<list.length?'<div class="more-row"><button class="sbtn ghost" type="button" data-more="1">Show more ('+(list.length-shown.length)+' left)</button></div>':'')+'</section>';
       }
       if(gl.length){
-        hook('view_item_list',{list:'gear-search',items:gl.map(function(i){return {id:i.id,name:i.name,price:i.price,store:'gear-home'};})});
-        html+='<section class="shelf" aria-labelledby="gearH"><div class="shelf-h"><div><h2 id="gearH">From Gear and Home</h2><p class="tag">Unbranded pieces from independent makers, in the same bag</p></div>'+(list.length?'<a class="tlink" href="/shop/home-decor">Shop Gear and Home</a>':'<button class="tlink" type="button" data-clear="1">Clear filters</button>')+'</div><div class="grid">'+gl.map(gearCard).join('')+'</div></section>';
+        hook('view_item_list',{list:'gear-search',items:gl.map(function(i){return {id:i.id,name:i.name,price:i.price,store:'shopify',collection:'gear-home'};})});
+        html+='<section class="shelf" aria-labelledby="gearH"><div class="shelf-h"><div><h2 id="gearH">From Gear and Home</h2><p class="tag">Pieces from independent makers, in the same bag</p></div>'+(list.length?'<a class="tlink" href="/shop/home-decor">Shop Gear and Home</a>':'<button class="tlink" type="button" data-clear="1">Clear filters</button>')+'</div><div class="grid">'+gl.map(gearCard).join('')+'</div></section>';
       }
     }
     $('cnt').textContent=pieces(total)+(narrowed?' shown':'');
@@ -1241,6 +1241,7 @@ window.addEventListener('load',function(){
     if(e.target.closest('[data-clear]')){$('q').value='';q='';sortBy='feat';$('sort').value='feat';setFilter('all','all',false,'all','all');return;}
     var m=e.target.closest('[data-more]');if(m){shownN+=PAGE;render();var cs=document.querySelectorAll('#shelves .card');var g=cs[shownN-PAGE]&&cs[shownN-PAGE].querySelector('h3 button');if(g)g.focus({preventScroll:true});return;}
     var dr=e.target.closest('[data-drop]');if(dr){e.preventDefault();var f=$('drops');f.scrollIntoView({behavior:'smooth'});setTimeout(function(){$('dropEmail').focus({preventScroll:true});},350);return;}
+    var gk=e.target.closest('[data-gear]');if(gk){var gi=(gear||[]).filter(function(x){return x.id===gk.getAttribute('data-gear');})[0];if(gi)hook('select_item',{list:'gear-search',item:{id:gi.id,name:gi.name,price:gi.price,collection:'gear-home',store:'shopify'}});return;}
     var v=e.target.closest('[data-qv]');if(v){if(v.tagName==='A'){if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();}openQv(v.getAttribute('data-qv'));}
   }
   function wire(){
