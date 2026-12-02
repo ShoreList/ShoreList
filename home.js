@@ -125,17 +125,16 @@
     function go() {
       w.ShoreWX.get(0).then(function (x) {
         if (!x || x.temp == null) return;
-        var air = Math.round(x.temp) + '\u00b0', water = x.waterF != null ? Math.round(x.waterF) + '\u00b0' : null,
+        var est = x.waterSrc === 'model estimate', air = Math.round(x.temp) + '\u00b0', water = x.waterF != null ? (est ? '~' : '') + Math.round(x.waterF) + '\u00b0' : null,
           surf = x.waveFt != null ? x.waveFt.toFixed(1) + ' ft' : null, t = x.tide && x.tide.next,
-          tide = t ? (x.tide.rising ? '\u2191 ' : '\u2193 ') + tm(t.t) : null;
+          tide = t ? (x.tide.rising ? 'High ' : 'Low ') + tm(t.t) : null;
         set(hud, 'data-hud', 'air', air);
         if (water) set(hud, 'data-hud', 'water', water);
         if (surf) set(hud, 'data-hud', 'surf', surf);
         if (tide) set(hud, 'data-hud', 'tide', tide);
-        if (hud) hud.setAttribute('aria-label', 'Live at Wrightsville Beach: air ' + Math.round(x.temp) + ' degrees' + (water ? ', water ' + Math.round(x.waterF) + ' degrees' : '') + (surf ? ', surf ' + surf : '') + '. See the full beach report');
+        if (hud) hud.classList.add('is-live');
+        if (hud) hud.setAttribute('aria-label', 'Live at Wrightsville Beach: air ' + Math.round(x.temp) + ' degrees' + (water ? ', water ' + (est ? 'about ' : '') + Math.round(x.waterF) + ' degrees' : '') + (tide ? ', next tide ' + tide : '') + (surf ? ', surf ' + surf : '') + '. See the full beach report');
         set(card, 'data-pv', 'air', air);
-        set(card, 'data-pv', 'water', water ? 'Water ' + water : 'Water n/a');
-        set(card, 'data-pv', 'surf', surf ? 'Surf ' + surf : 'Surf n/a');
         if (note) {
           note.textContent = 'Now ' + Math.round(x.temp) + '\u00b0F' + (surf ? ', surf ' + surf : '') + (t ? ', tide ' + (x.tide.rising ? 'rising' : 'falling') : '') + ' at Wrightsville';
           note.classList.add('live');
