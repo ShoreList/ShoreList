@@ -4,6 +4,10 @@ Source: `git log origin/main` (308 non-automated commits as of 2026-11-25; the r
 
 Format: newest first. Each future entry: date, PR or action, what changed, evidence (command/exit code), rollback.
 
+## 2026-12-02
+
+- Shop prices synced to Shopify. Shopify prices were raised on Dec 1 (about 05:17 UTC) but `shop-catalog.json` and `shop-variants.json` still showed the old ones, so 29 cards showed less than checkout charged (ornaments $18 vs $32, beanies $30 vs $41, tea towels $30 vs $39, tumbler and bottle $38/$39 vs $49, mugs, pouches, pillows, dad, rope and bucket hats). Source: Shopify Admin `priceRangeV2` and variant prices read Dec 2. Rebuilt shop, product, town, gift, search and llms outputs. The three live-built gift guides (`build-local-gift-guides.mjs` needs network) were patched with the same logic as the updated generator: beanies and the tea towel move out of the under $35 sections. Concierge anchor prices updated. `sw.js` is `sl-v358-2026-12-02`. Rollback: revert the squash commit and bump `sw.js`.
+
 ## 2026-12-01
 
 - Rolled back the 43 Higgsfield lookbooks from #457, #458 and #460 to studio images for those 24 products. They were merged while the regressions job (test-shop-photo-release test 6, the photo release gate) was failing: no independent blind score, brand review, digests or owner approval of the exact revision. An author audit already failed 10 of them (docs/shop-photo-review.json audit20261201); the other 33 go back only through the gate. Rollback of this rollback: not recommended; re-release through the gate instead.
