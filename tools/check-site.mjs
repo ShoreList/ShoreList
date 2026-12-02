@@ -76,9 +76,10 @@ for (const i of cat.items || []) {
 if (fs.existsSync('gift-guide.html')) {
   const gg = fs.readFileSync('gift-guide.html', 'utf8');
   const byId = new Map((cat.items || []).map((i) => [i.id, i]));
+  if (fs.existsSync('shop-beach-house.json')) for (const i of JSON.parse(fs.readFileSync('shop-beach-house.json', 'utf8')).items || []) if (!byId.has(i.id)) byId.set(i.id, i); // Gear and Home picks
   for (const m of gg.matchAll(/<a href="([^"]+)" data-item-id="([^"]+)">[\s\S]*?<span class="gg-price">([^<]+)<\/span>/g)) {
     const it = byId.get(m[2].replace(/&amp;/g, '&'));
-    if (!it) { bad(`gift-guide: ${m[2]} is not in shop-catalog.json (run node tools/build-store-pages.mjs)`); continue; }
+    if (!it) { bad(`gift-guide: ${m[2]} is not in shop-catalog.json or shop-beach-house.json (run node tools/build-store-pages.mjs)`); continue; }
     if (m[1].replace(/&amp;/g, '&') !== it.url) bad(`gift-guide: ${it.id} url differs from the catalog`);
     if (m[3] !== `${it.from ? 'From ' : ''}$${it.price}`) bad(`gift-guide: ${it.id} price differs from the catalog`);
   }

@@ -28,7 +28,16 @@
 .made-note,.trust{margin:8px 0 14px;font-size:.92rem;line-height:1.45;color:var(--ev-ink)}
 .trust a{color:inherit}
 .gg-wide{max-width:1180px}
-.gg-sec{margin:0 0 clamp(40px,6vw,72px)}
+.gg-sec{margin:0 0 clamp(40px,6vw,72px);scroll-margin-top:90px}
+.gg-jump{margin:22px 0 clamp(32px,5vw,52px);padding:16px 0;border-top:1px solid var(--ev-line);border-bottom:1px solid var(--ev-line)}
+.gg-jump-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0}
+.gg-jump-row+.gg-jump-row{margin-top:10px}
+.gg-jump-row span{flex:0 0 100%;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ev-mute)}
+.gg-jump-row a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--ev-line);border-radius:2px;background:var(--ev-sail);color:var(--ev-navy);font:500 .92rem/1 'DM Sans',system-ui,sans-serif;text-decoration:none}
+.gg-jump-row a:hover{border-color:var(--ev-navy)}
+.gg-jump-row a:focus-visible{outline:2px solid var(--ev-red2);outline-offset:3px}
+.tp-in h2.gg-band{margin:clamp(48px,7vw,80px) 0 18px;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ev-mute);font-weight:600}
+@media(min-width:700px){.gg-jump-row span{flex:0 0 auto;min-width:88px}}
 .gg-sec>p{margin:0 0 6px}
 .tp-in .gg-grid{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:22px 14px}
 .gg-grid li{margin:0;max-width:none}

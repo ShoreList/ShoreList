@@ -24,6 +24,11 @@
 
   var STORE = 'https://shorelist.myshopify.com';
   var KEY = 'slBag';
+  /* Gift note: kept beside the bag, sent with the Shopify cart permalink as the order note (Shopify shows it in the
+     order's Notes) plus a gift attribute. Makers print their own packing slips, so the copy never promises it is printed. */
+  var GIFT_KEY = 'slBagGift', GIFT_MAX = 200, gift = { on: false, note: '' };
+  function loadGift() { try { var g = JSON.parse(localStorage.getItem(GIFT_KEY) || 'null'); if (g && typeof g === 'object') gift = { on: !!g.on, note: String(g.note || '').slice(0, GIFT_MAX) }; } catch (e) { /* memory only */ } }
+  function saveGift() { try { localStorage.setItem(GIFT_KEY, JSON.stringify(gift)); } catch (e) { /* memory only */ } }
   /* Shopify cart permalinks may add to a cart the browser already holds from an earlier checkout visit.
      Setting this to true sends shoppers through /cart/clear first. It is off because it has not been
      tested against the live store from here. Test it, then switch it on. */
@@ -101,6 +106,12 @@
         });
       }
     } catch (e) { /* Attribution must never prevent checkout. */ }
+    loadGift();
+    if (gift.on) {
+      extra.push('attributes%5Bgift%5D=yes');
+      var gn = gift.note.replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, GIFT_MAX);
+      if (gn) extra.push('note=' + encodeURIComponent('Gift note: ' + gn));
+    }
     var params = Object.keys(utm).map(function (key) { return key + '=' + encodeURIComponent(utm[key]); }).concat(extra);
     path += '?' + params.join('&');
     return CLEAR_FIRST ? STORE + '/cart/clear?return_to=' + encodeURIComponent(path) : STORE + path;
@@ -147,6 +158,10 @@
     '.slbag-out{margin-left:0;padding:0;font-weight:500;opacity:1}' +
     '.slbag-sum{display:flex;justify-content:space-between;font-weight:500;font-size:1.05rem;border-top:1px solid rgba(14,31,51,.18);padding-top:14px}' +
     '.slbag-note{font-size:.82rem;opacity:.8;margin:0}' +
+    '.slbag-gift{border-top:1px solid rgba(14,31,51,.18);padding-top:12px;font-size:.88rem}.slbag-gift summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;align-items:center}' +
+    '.slbag-gchk{display:flex;align-items:center;gap:8px;min-height:44px}.slbag-gchk input{width:20px;height:20px;accent-color:#0E1F33}' +
+    '.slbag-glbl{display:block;margin:6px 0 4px;font-weight:500}.slbag-glbl span{font-weight:400;opacity:.7}' +
+    '.slbag-gift textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:8px 10px;border:1px solid rgba(14,31,51,.3);border-radius:2px;background:transparent;color:inherit;resize:vertical;margin-bottom:8px}' +
     '.slbag-free{font-size:.86rem;margin:0 0 10px;padding:8px 10px;border-radius:4px;background:rgba(14,31,51,.06)}' +
     '.slbag-bar{display:block;height:4px;margin-top:7px;border-radius:2px;background:rgba(14,31,51,.12);overflow:hidden}.slbag-bar>span{display:block;height:100%;border-radius:2px;background:#0E1F33;transition:width .35s ease}@media (prefers-reduced-motion:reduce){.slbag-bar>span{transition:none}}' +
     '.slbag-pre{margin:0;border-top:1px solid rgba(14,31,51,.18);font-size:.82rem}' +
@@ -157,7 +172,7 @@
     'nav.ev-nav .nav-right .sl-bag{background:none;border:1px solid rgba(217,199,163,.5);border-radius:2px;color:#D9C7A3;font:500 .76rem "DM Sans",system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;white-space:nowrap;padding:0 12px;min-height:40px;cursor:pointer}' +
     '.slbag-inl{display:flex;flex-direction:column;gap:14px}.slbag-inl .slbag-lbl b{font-weight:500;letter-spacing:normal;text-transform:none}' +
     '@media(max-width:560px){nav.sl-hdr .sl-tools .sl-srch span{display:none}}' +
-    '@media (prefers-color-scheme:dark){dialog.slbag{background:#0E1F33;color:#F4F1EA}dialog.slbag .slbag-opt,dialog.slbag .slbag-qty button{border-color:rgba(244,241,234,.35)}dialog.slbag .slbag-opt[aria-pressed=true]{background:#F4F1EA;color:#0E1F33;border-color:#F4F1EA}dialog.slbag .slbag-go{background:#F4F1EA;color:#0E1F33;border-color:#F4F1EA}dialog.slbag .slbag-go:hover{background:transparent;color:#F4F1EA}dialog.slbag .slbag-go.ghost{background:transparent;color:#F4F1EA}dialog.slbag .slbag-go.ghost:hover{background:#F4F1EA;color:#0E1F33}dialog.slbag .slbag-sum,dialog.slbag .slbag-pre,dialog.slbag .slbag-pre div{border-color:rgba(244,241,234,.2)}dialog.slbag .slbag-two{border-color:rgba(244,241,234,.3)}dialog.slbag .slbag-line .warn{color:#D9C7A3}dialog.slbag .slbag-head img,dialog.slbag .slbag-line img{background:#0E1F33}}';
+    '@media (prefers-color-scheme:dark){dialog.slbag{background:#0E1F33;color:#F4F1EA}dialog.slbag .slbag-opt,dialog.slbag .slbag-qty button,dialog.slbag .slbag-gift textarea{border-color:rgba(244,241,234,.35)}dialog.slbag .slbag-gchk input{accent-color:#F4F1EA}dialog.slbag .slbag-gift{border-top-color:rgba(244,241,234,.2)}dialog.slbag .slbag-opt[aria-pressed=true]{background:#F4F1EA;color:#0E1F33;border-color:#F4F1EA}dialog.slbag .slbag-go{background:#F4F1EA;color:#0E1F33;border-color:#F4F1EA}dialog.slbag .slbag-go:hover{background:transparent;color:#F4F1EA}dialog.slbag .slbag-go.ghost{background:transparent;color:#F4F1EA}dialog.slbag .slbag-go.ghost:hover{background:#F4F1EA;color:#0E1F33}dialog.slbag .slbag-sum,dialog.slbag .slbag-pre,dialog.slbag .slbag-pre div{border-color:rgba(244,241,234,.2)}dialog.slbag .slbag-two{border-color:rgba(244,241,234,.3)}dialog.slbag .slbag-line .warn{color:#D9C7A3}dialog.slbag .slbag-head img,dialog.slbag .slbag-line img{background:#0E1F33}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   /* ---------- bag button: always in the header ---------- */
@@ -452,6 +467,14 @@
   }
 
   /* ---------- drawer ---------- */
+  function giftHtml() {
+    loadGift();
+    return '<details class="slbag-gift"' + (gift.on ? ' open' : '') + '><summary>Sending it as a gift?</summary>' +
+      '<label class="slbag-gchk"><input type="checkbox" id="slbagGiftOn"' + (gift.on ? ' checked' : '') + '/> This order is a gift</label>' +
+      '<label class="slbag-glbl" for="slbagGiftNote">Gift note <span>(optional, up to ' + GIFT_MAX + ' characters)</span></label>' +
+      '<textarea id="slbagGiftNote" maxlength="' + GIFT_MAX + '" rows="3" placeholder="Merry Christmas from the beach. Love, Sam">' + esc(gift.note) + '</textarea>' +
+      '<p class="slbag-note">We save it on your order and mark the order as a gift. Makers print their own packing slips, so the note may not be printed in the box. Ship to the recipient\'s address at checkout.</p></details>';
+  }
   function shopHtml() {
     var sl = shopLines(); if (!sl.length) return '';
     var gone = sl.some(function (l) { return l.gone; }), n = buyable().reduce(function (a, l) { return a + l.qty; }, 0);
@@ -462,7 +485,7 @@
         (l.gone ? '<span class="warn">No longer available</span>' : (l.moved ? '<span>Price updated to ' + money(l.price) + '</span>' : '')) +
         '<div class="slbag-qty">' + (l.gone ? '' : '<button type="button" data-d="-1" data-k="' + k + '" aria-label="One fewer">&minus;</button><b>' + l.qty + '</b><button type="button" data-d="1" data-k="' + k + '" aria-label="One more">+</button>') + '<button type="button" class="rm" data-rm="' + k + '">Remove</button></div></div><b>' + (l.gone ? '' : money(l.price * l.qty)) + '</b></li>';
     }).join('') + '</ul>' +
-      (n ? '<div class="slbag-sum"><span>Subtotal</span><span>' + money(total()) + '</span></div>' + freeShipLine(total()) + setLines() + '<a class="slbag-go" id="slbagPay" href="' + esc(checkoutUrl()) + '">Checkout</a><p class="slbag-note">Secure checkout by Shopify. Free US standard shipping on orders $75+; tax and any shipping are added there before you pay.</p>' : '<p class="slbag-note">Nothing here can be checked out right now. Remove the unavailable pieces to continue.</p>') +
+      (n ? '<div class="slbag-sum"><span>Subtotal</span><span>' + money(total()) + '</span></div>' + freeShipLine(total()) + setLines() + giftHtml() + '<a class="slbag-go" id="slbagPay" href="' + esc(checkoutUrl()) + '">Checkout</a><p class="slbag-note">Secure checkout by Shopify. Free US standard shipping on orders $75+; tax and any shipping are added there before you pay.</p>' : '<p class="slbag-note">Nothing here can be checked out right now. Remove the unavailable pieces to continue.</p>') +
       (gone ? '<button type="button" class="slbag-go ghost" data-gone="1">Remove unavailable pieces</button>' : '') + '</section>';
   }
   function goodsHtml() {
@@ -498,6 +521,16 @@
     load(); paintBtn(); paintDrawer(); openD(drawer); refresh();
     track('view_cart', { currency: 'USD', value: total(), items: gaLines() });
   }
+  function onGift(e) {
+    var t = e.target; if (!t || (t.id !== 'slbagGiftOn' && t.id !== 'slbagGiftNote')) return;
+    loadGift();
+    if (t.id === 'slbagGiftOn') gift.on = !!t.checked;
+    else { gift.note = String(t.value || '').slice(0, GIFT_MAX); if (gift.note.trim()) { gift.on = true; var c = drawer.querySelector('#slbagGiftOn'); if (c) c.checked = true; } }
+    saveGift();
+    var pay = drawer.querySelector('#slbagPay'); if (pay) pay.setAttribute('href', checkoutUrl());
+  }
+  drawer.addEventListener('input', onGift);
+  drawer.addEventListener('change', onGift);
   drawer.addEventListener('click', function (e) {
     var t = e.target.closest ? (e.target.closest('button,a') || e.target) : e.target;
     if (t.hasAttribute && t.hasAttribute('data-close')) { shut(drawer); return; }
