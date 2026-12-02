@@ -17,12 +17,15 @@
 .pp-buy h1{font-family:'Libre Caslon Display',Georgia,serif;font-weight:400;font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.12}
 .pp-price{font-size:1.25rem;font-weight:500}
 .pp-lede{font-size:.98rem;opacity:.9}
-.pp-trust{display:flex;flex-direction:column;gap:4px;font-size:.86rem;border-top:1px solid rgba(14,31,51,.14);border-bottom:1px solid rgba(14,31,51,.14);padding:10px 0}
-.pp-trust li{padding-left:18px;position:relative}.pp-trust li::before{content:'';position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:#9FC3B8}
 .pp-pick .tp-opts p{font-size:.92rem;margin:0 0 6px}
 .pp-pick .nav-book{display:flex;align-items:center;justify-content:center;min-height:50px;padding:0 20px;background:#0E1F33;color:#F4F1EA;text-decoration:none;font:700 .78rem 'DM Sans',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;border-radius:2px}
 .pp-pick .slbag-go{width:100%}
-.pp-size{font-size:.88rem}.pp-size a{font-weight:500}
+.pp-ship{margin:0;font-size:.86rem;border-top:1px solid rgba(14,31,51,.14)}
+.pp-ship div{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid rgba(14,31,51,.1)}
+.pp-ship dt{flex:none;width:32%;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;opacity:.7;padding-top:2px}
+.pp-ship dd{margin:0;flex:1;line-height:1.5}
+.pp-ship a{font-weight:500}
+html[data-sale]:not([data-sale="xmas"]) .pp-ship .pp-xmas{display:none}
 .pp-buy .tp-facts{margin:0;font-size:.86rem;border-top:1px solid rgba(14,31,51,.14)}
 .pp-buy .tp-facts div{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid rgba(14,31,51,.1)}
 .pp-buy .tp-facts dt{flex:none;width:32%;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;opacity:.7;padding-top:2px}
