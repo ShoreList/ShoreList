@@ -815,6 +815,43 @@
      }
     ],
     "reason": "Only photos the Dec 2 review described are shown. DF6832_2 left out (the same tonic water setting, no separate description); DF6832_3, _4 and _5 left out."
+   },
+   {
+    "handle": "camp-coast",
+    "name": "Camp Coast Striped Throw Blanket",
+    "room": "throws-pillows",
+    "maker": "Sackcloth & Ashes",
+    "meta": "A soft throw blanket in warm sand with navy, coral, gold and sea blue stripes and fringed ends, made from recycled fibers by Sackcloth & Ashes. 72 x 60 inches.",
+    "lead": "lifestyle-camp-coast-1.jpg",
+    "leadFit": "cover",
+    "leadPos": "50% 60%",
+    "alt": "A woman wrapped in the Camp Coast striped throw blanket on a bluff above a calm sea",
+    "gallery": [
+     {
+      "file": "blanket-camp-coast-front.png",
+      "alt": "The whole Camp Coast blanket hung flat, sand with navy, coral, gold and sea blue stripes and fringed ends"
+     }
+    ],
+    "facts": [
+     [
+      "Fiber",
+      "50% recycled acrylic, 25% recycled polyester, 20% recycled wool, 5% other fibers"
+     ],
+     [
+      "Size",
+      "72 x 60 inches"
+     ],
+     [
+      "Weight",
+      "2.5 pounds"
+     ],
+     [
+      "Care",
+      "Wash cool on gentle, tumble dry low"
+     ]
+    ],
+    "source": "Maker's listing in Shopify (Admin API, read 2026-12-02), maker Sackcloth & Ashes: \"Size: 72” L x 60” W\"; \"Weight: 2.5 lbs\"; \"50% Recycled Acrylic, 25% Recycled Polyester, 20% Recycled Wool, 5% Other Fibers\"; \"Wash Cool, Gentle Cycle, Tumble Dry Low\".",
+    "reason": "Passed the Dec 2 blind review at 8.33 (no score under 7). Lead is the real lifestyle photo the review suggested, studio shot second; the other photos, including two packaging images, were not reviewed and are left out."
    }
   ],
   "groups": [
