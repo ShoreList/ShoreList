@@ -146,21 +146,27 @@
     dolphin: 'wildlife dolphin', dolphins: 'wildlife dolphin', birds: 'wildlife birding', birding: 'wildlife birding', turtles: 'wildlife turtle',
     boat: 'boat cruises', boats: 'boat cruises', sailing: 'sailboat', sail: 'sailboat', yacht: 'sailboat cruise', haunted: 'ghost', spooky: 'ghost', ghosts: 'ghost',
     historic: 'history', historical: 'history', architecture: 'history architecture', bars: 'happy hour bar', drinks: 'happy hour bar', cocktails: 'speakeasy bar', pub: 'bar',
-    biking: 'bike', bicycle: 'bike', cycling: 'bike', ebike: 'ebike bike', surfing: 'surf', surfboard: 'surf', fish: 'fishing', angling: 'fishing',
+    biking: 'bike', bicycle: 'bike', cycling: 'bike', ebike: 'ebike bike', surfing: 'surf', jetski: 'jet ski', jetskis: 'jet ski', jetskiing: 'jet ski', surfboard: 'surf', fish: 'fishing', angling: 'fishing',
     food: 'eat restaurant', restaurants: 'eat restaurant', dinner: 'eat restaurant dinner', lunch: 'eat restaurant', brunch: 'eat brunch', coffee: 'coffee cafe',
     shirt: 'tee', shirts: 'tee', tshirt: 'tee', sweatshirt: 'crewneck', sweater: 'crewneck', cap: 'hat', souvenirs: 'souvenir', present: 'gift', presents: 'gift',
     massage: 'wellness spa', yoga: 'wellness yoga', photographer: 'photography', photos: 'photography', picnic: 'picnics', museum: 'museums', aquarium: 'aquarium museums',
     film: 'film', movie: 'film', movies: 'film', concerts: 'music concert', concert: 'music concert'
   };
   /* Typo tolerance: a query word we do not know snaps to the closest word in the listings (one slip for short words, two for long). */
-  var VOCAB = null, VSET = {};
+  var VOCAB = null, VSET = {}, TARGETS = [];
   function known(w) { return !!VSET[w]; }
   function vocab(list) {
     if (VOCAB) return VOCAB;
     var v = {};
     (list || []).forEach(function (it) { norm((it.title || '') + ' ' + (it.kw || '') + ' ' + (it.sub || '') + ' ' + (it.tags || []).join(' ')).split(' ').forEach(function (w) { if (w.length > 2 && !/^\d+$/.test(w)) v[w] = 1; }); });
     Object.keys(SYN).forEach(function (k) { v[k] = 1; SYN[k].split(' ').forEach(function (x) { v[x] = 1; }); });
-    VSET = v; VOCAB = Object.keys(v); return VOCAB;
+    VSET = v; VOCAB = Object.keys(v);
+    /* Respelling targets are narrower: words from listing titles and tags only, plus the everyday words in SYN. */
+    var t = {};
+    (list || []).forEach(function (it) { norm((it.title || '') + ' ' + (it.tags || []).join(' ')).split(' ').forEach(function (w) { if (w.length > 3 && !/^\d+$/.test(w)) t[w] = 1; }); });
+    Object.keys(SYN).forEach(function (k) { t[k] = 1; });
+    TARGETS = Object.keys(t);
+    return VOCAB;
   }
   function dist(a, b, max) {
     if (Math.abs(a.length - b.length) > max) return max + 1;
@@ -194,14 +200,15 @@
    'under less than below above over camp camps spot spots kart karts karting rainy then them they place places dollars').split(' ').forEach(function (w) { GUARD[w] = 1; });
   var fixCache = {};
   function fix(w, list) {
-    if (w.length < 4 || /^\d+$/.test(w) || GUARD[w]) return w;
+    if (w.length < 4 || /^\d+$/.test(w) || GUARD[w] || STOP[w]) return w;
     if (fixCache[w] != null) return fixCache[w];
     var V = vocab(list);
     if (known(w)) return (fixCache[w] = w);
     if (w.indexOf('f') > -1 && known(w.replace(/f/g, 'ph'))) return (fixCache[w] = w.replace(/f/g, 'ph'));
     if (/s$/.test(w) && known(w.slice(0, -1))) return (fixCache[w] = w.slice(0, -1));
-    var max = w.length >= 8 ? 2 : 1, best = w, bd = max + 1;
-    for (var k = 0; k < V.length; k++) { var d = dist(w, V[k], max); if (d < bd || (d === bd && V[k][0] === w[0] && best[0] !== w[0])) { bd = d; best = V[k]; if (!d) break; } }
+    /* One slip (a missing, extra or swapped letter; a swapped-in different letter would turn real words into other words), two for 9+ letters. */
+    var T = TARGETS, max = w.length >= 9 ? 2 : 1, best = w, bd = max + 1, sw = w.split('').sort().join('');
+    for (var k = 0; k < T.length; k++) { if (max === 1 && T[k].length === w.length && T[k].split('').sort().join('') !== sw) continue; var d = dist(w, T[k], max); if (d < bd || (d === bd && T[k][0] === w[0] && best[0] !== w[0])) { bd = d; best = T[k]; if (!d) break; } }
     return (fixCache[w] = bd <= max ? best : w);
   }
   /* Spell-fix then expand synonyms; returns the query the engine actually reads. */
@@ -265,6 +272,7 @@
     return picks;
   }
   /* The spelling the engine actually searched, when it differs from what was typed; the palette shows it with an undo. */
+  var STOP = { the: 1, and: 1, for: 1, with: 1, from: 1, this: 1, that: 1, your: 1, you: 1, what: 1, can: 1, find: 1, plan: 1, which: 1, today: 1, tonight: 1, cheap: 1, cheaper: 1, cheapest: 1, affordable: 1, budget: 1, tour: 1, tours: 1, weekend: 1, under: 1, best: 1, right: 1, now: 1, some: 1, things: 1, thing: 1, good: 1, build: 1, day: 1, one: 1, show: 1, please: 1, give: 1, tell: 1, know: 1, take: 1, there: 1, must: 1, see: 1, wife: 1, husband: 1, team: 1, have: 1, here: 1, where: 1, when: 1, want: 1, like: 1, about: 1, into: 1, more: 1, most: 1, very: 1, just: 1, them: 1, they: 1, their: 1, will: 1, would: 1, could: 1, should: 1, been: 1, were: 1, does: 1, doing: 1, going: 1, visiting: 1, around: 1, near: 1 };
   var LAST_FIX = '';
   function lastFix() { return LAST_FIX; }
   /* Spelling help is a last resort: what the visitor typed is searched first, and a respelling is used (and shown, with an undo)
@@ -274,15 +282,16 @@
     LAST_FIX = '';
     if (!norm(q)) return suggestions(src).slice(0, n || 8);
     var plain = core(src, q, n, true);
-    if (opts && opts.exact) return plain;
+    /* Respelling is opt-in (the search palette asks for it, with a visible notice) and only for short queries: a sentence is left as typed. */
+    if (!(opts && opts.fix) || norm(q).split(' ').length > 3) return plain;
     var changed = [], shown = String(q).trim().split(/\s+/).map(function (tok) {
       var c = norm(tok); if (!c || c.indexOf(' ') > -1) return tok;
       var f = fix(c, src);
       if (f === c || f + 's' === c || c + 's' === f) return tok;
       changed.push([c, f]); return tok.toLowerCase().replace(c, f);
     }).join(' ');
-    if (!changed.length) return core(src, q, n, false);
-    var r = core(src, shown, n, false);
+    if (!changed.length) return plain;
+    var r = core(src, shown, n, true);
     /* When the words as typed already find something, a respelling wins only for long words (7+ letters) whose fix names the top result, like a town. */
     var sure = r.length && changed.every(function (x) { return x[0].length >= 7 && norm(r[0].title).indexOf(x[1]) > -1; });
     if (plain.length && !sure) return plain;
@@ -294,14 +303,14 @@
     var p = parse(nq);
     p.max = parse(q).max;   /* a typed budget is read from the words as typed, so "$25 or less" keeps its $ */
     var I = p.intents, win = range(p.when), aff = affinity(), hour = nyHour();
-    var stop = { the: 1, and: 1, for: 1, with: 1, from: 1, this: 1, that: 1, your: 1, you: 1, what: 1, can: 1, find: 1, plan: 1, which: 1, today: 1, tonight: 1, cheap: 1, cheaper: 1, cheapest: 1, affordable: 1, budget: 1, tour: 1, tours: 1, weekend: 1, under: 1, best: 1, right: 1, now: 1, some: 1, things: 1, thing: 1, good: 1, build: 1, day: 1, one: 1, show: 1, please: 1, give: 1, tell: 1, know: 1 };
+    var stop = STOP;
     var tokens = nq.split(' ').filter(function (t) { return t.length > 2 && !stop[t] && !/^\d+$/.test(t); }), intent = intentOf(nq), scored = [];
     var order = { conditions: 6, events: 5, picks: 4, book: 3, shop: 2, guides: 1 };
     var specific = Object.keys(I).some(function (k) { return I[k] && k !== 'book'; }), cheap = /\b(cheap|cheapest|affordable|budget|inexpensive|cheaper)\b/.test(nq);
     /* Subject words (kayak, ghost, cruise) must appear in a result; modifier words (kids, cheap, weekend, a town) only re-rank. */
     var MOD = /^(kids?|family|families|children|child|toddlers?|little|ones|cheap|cheaper|cheapest|affordable|budget|inexpensive|free|downtown|riverwalk|weekend|saturday|sunday|tomorrow|date|night|romantic|couples?|rainy|rain|raining|indoor|indoors|gifts?|shop|buy|eat|food|dinner|lunch|brunch|events?|fun|something|our|two|wrightsville|carolina|kure|beach|wilmington|near|around|wanna|want|need|looking|ideas?|stuff|activities|activity|family|friendly)$/;
     var subject = tokens.filter(function (t) { return !MOD.test(t); });
-    var need = subject.length && (p.town || Object.keys(I).some(function (k) { return I[k] && k !== 'book'; }));
+    var need = subject.length && (p.town || p.max != null || p.when || Object.keys(I).some(function (k) { return I[k] && k !== 'book'; }));
     function run(strict) {
     scored = [];
     src.forEach(function (it) {
