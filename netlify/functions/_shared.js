@@ -74,8 +74,15 @@ function getBlobStore(event, name) {
     if (blobsMod === undefined) { try { blobsMod = require('@netlify/blobs'); } catch (e) { blobsMod = null; } }
     if (!blobsMod) return null;
     if (event && typeof blobsMod.connectLambda === 'function') { try { blobsMod.connectLambda(event); } catch (e) { /* already connected or not needed */ } }
-    return blobsMod.getStore({ name, consistency: 'strong' });
+    // connectLambda keeps only the edge URL and token, and every strong read then throws BlobsConsistencyError.
+    // Netlify's payload also carries the uncached URL that strong reads need, so pass it on when it is there.
+    const uncachedEdgeURL = lambdaUncachedURL(event);
+    return blobsMod.getStore(uncachedEdgeURL ? { name, consistency: 'strong', uncachedEdgeURL } : { name, consistency: 'strong' });
   } catch (e) { return null; }
+}
+function lambdaUncachedURL(event) {
+  if (!event || typeof event.blobs !== 'string') return null;
+  try { const d = JSON.parse(Buffer.from(event.blobs, 'base64').toString('utf8')); return d && typeof d.url_uncached === 'string' && /^https?:\/\//.test(d.url_uncached) ? d.url_uncached : null; } catch (e) { return null; }
 }
 function setBlobStoreFactory(fn) { storeFactory = fn || null; }
 
