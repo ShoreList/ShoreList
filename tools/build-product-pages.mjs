@@ -136,6 +136,24 @@ function page(i) {
       ? `<div class="tp-opts">${optionRows.map((o) => `<p><b>${esc(plain(o.name))}</b> ${esc(plain(o.values.join(', ')))}</p>`).join('')}</div>`
       : '';
   const wear = /\b(crewneck|tee|t-shirt|hoodie|sweatshirt|cap|hat|beanie)\b/i.test(i.name || '');
+  // Delivery panel under the button: what it costs to ship, when it leaves, the Christmas order-by date and returns, before checkout.
+  // Sources: free US shipping on $75+ is the Shopify automatic discount (shipping-returns.html, FREE_SHIP in shop-cart.js);
+  // 2 to 7 business days is the print partner's stated production window (shipping-returns.html); Dec 8 is HOLIDAY below,
+  // the same line as the gift guide. The Christmas row hides after Dec 8 through shop-promo.js (data-sale leaves 'xmas').
+  const FREE_SHIP = 75;
+  const maker = makerOf(i);
+  const shipRows = [
+    ['Shipping', price >= FREE_SHIP ? 'Ships free in the US: at $75 or more, this piece covers the free shipping minimum on its own.' : `Free US shipping on orders of $75 or more, applied at checkout. Below that, the cost for your address shows at checkout.`],
+    i.house
+      ? ['Ships', `Directly from ${maker ? esc(maker) : 'its maker'}, on the maker's own schedule. Checks out in the same bag as ShoreList Originals.`]
+      : ['Production', 'Made to order, just for you. Most orders ship within 2 to 7 business days, then transit. The delivery estimate for your address shows at checkout.'],
+    ...(i.house ? [] : [['Christmas', 'For Christmas delivery, we recommend ordering by December 8 (US standard shipping). Arrival is not guaranteed.', 'pp-xmas']]),
+    ...(wear ? [['Fit', '<a href="/size-guide">Size guide</a>. Between sizes? Email <a href="mailto:rj@shorelist.net">rj@shorelist.net</a> with your usual size.']] : []),
+    i.house
+      ? ['Returns', 'Returns depend on the maker, so please contact ShoreList first. <a href="/shipping-returns#beach-house">Details</a>']
+      : ['Returns', 'Damaged, misprinted or the wrong size sent? Free replacement or refund if you tell us within 30 days of delivery. <a href="/shipping-returns#returns">Details</a>'],
+  ];
+  const shipHtml = `<dl class="pp-ship" aria-label="Shipping, delivery and returns">${shipRows.map(([k, v, c]) => `<div${c ? ` class="${c}"` : ''}><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
   const same = (a, b) => String(a || '').split('?')[0].replace(/_\d+x(\.\w+)$/, '$1') === String(b || '').split('?')[0].replace(/_\d+x(\.\w+)$/, '$1');
   const pics = [];
   const addPic = (src, alt, styled, look) => { if (src && /^https:\/\//.test(src) && !deadImages.some((id) => src.includes('/files/' + id)) && !pics.some((x) => same(x.src, src))) pics.push({ src, alt, styled, ...(look && look.fit === 'cover' ? { fit: 'cover', pos: look.pos || '50% 50%' } : {}) }); };
@@ -208,12 +226,11 @@ ${aiNote}
 <h1>${esc(plain(i.name))}</h1>
 <p class="pp-price" id="ppPrice">${shown}</p>
 ${i.meta ? `<p class="pp-lede">${esc(plain(i.meta))}</p>` : ''}
-${i.house ? `<ul class="pp-trust"><li>Picked by ShoreList. Ships directly from ${makerOf(i) ? esc(makerOf(i)) + ', an independent maker or supplier' : 'an independent maker or supplier'}.</li><li>Shipping, tax and the delivery estimate are shown at checkout.</li><li>Checks out in the same bag as ShoreList Originals.</li><li>To return it, please contact ShoreList first: returns depend on the maker. <a href="/shipping-returns#beach-house">Details</a></li></ul>` : '<ul class="pp-trust"><li>Made to order just for you.</li><li>Shipping, tax and the delivery estimate are shown at checkout.</li><li>Arrives damaged, defective or misprinted? We\'ll replace it.</li></ul>'}
 <div class="pp-pick" data-slbag-pick data-handle="${esc(handle)}" data-name="${esc(plain(i.name))}" data-img="${esc(i.img)}">
 ${optionHtml}
 <p><a class="nav-book buy" href="${esc(buy)}" data-handle="${esc(handle)}" rel="noopener">${esc(buyLabel)}</a></p>
 </div>
-${wear ? '<p class="pp-size"><a href="/size-guide">Size guide</a></p>' : ''}
+${shipHtml}
 ${factHtml}
 <p class="pp-help">Questions? Email <a href="mailto:rj@shorelist.net">rj@shorelist.net</a>. See <a href="/shipping-returns">delivery and returns</a>.</p>
 </div>
@@ -227,6 +244,7 @@ ${setHtml ? setHtml + '\n' : ''}${relatedHtml}
 <footer class="ev-foot"><div>&copy; 2026 ShoreList LLC &middot; Wilmington, NC &amp; the Beaches</div><div><a href="/shop">Shop</a><a href="/gift-guide">Gift guide</a><a href="/shipping-returns">Shipping &amp; Returns</a><a href="/legal">Privacy &amp; Terms</a></div></footer>
 <script src="/attrib.js" defer></script>
 <script src="/shop-cart.js" defer></script>
+<script src="/shop-promo.js" defer></script>
 <script>
 (function(){
   var main=document.getElementById('ppImg'),price=document.getElementById('ppPrice');

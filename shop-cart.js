@@ -236,8 +236,8 @@
     return '<dl class="slbag-pre">' +
       (wearable(name) ? '<div><dt>Size and fit</dt><dd><a href="/size-guide">Size guide</a></dd></div>' : '') +
       '<div><dt>Delivery</dt><dd><a href="/shipping-returns">Delivery and returns</a></dd></div>' +
-      '<div><dt>Made to order</dt><dd>Made after you order, so allow production time before it ships.</dd></div>' +
-      '<div><dt>Returns</dt><dd>No returns for change of mind or size preference. Damaged, defective, misprinted or wrong-size items are replaced at no cost if reported within 30 days of delivery. <a href="/shipping-returns">Full details</a></dd></div>' +
+      '<div><dt>Production</dt><dd>ShoreList Originals are made after you order, so allow production time before they ship. Gear and Home pieces ship directly from their makers.</dd></div>' +
+      '<div><dt>Returns</dt><dd>Originals: no returns for change of mind or size preference; damaged, defective, misprinted or wrong-size items are replaced at no cost if reported within 30 days of delivery. Gear and Home: returns depend on the maker, so contact us first. <a href="/shipping-returns">Full details</a></dd></div>' +
       (cartMode ? '' : '<div><dt>Checkout</dt><dd>Shipping and tax are shown at checkout.</dd></div>') + '</dl>';
   }
 
