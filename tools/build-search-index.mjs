@@ -67,6 +67,9 @@ const pages = [
   ['Holiday gift guide', 'Wrightsville Beach holiday gifts under $25, $35 and $50', '/holiday-gift-guide', 'holiday christmas gift guide ornament wrightsville'],
   ['Gear and Home: beach house decor picked by ShoreList', 'The second ShoreList store: unbranded throws, pillows, a rattan lamp, baskets, Turkish towels and beach totes from independent makers', '/shop/home-decor', 'gear and home beach house home decor coastal decor alpaca throw blanket pillow lamp rope basket seagrass basket turkish towel beach towel beach tote surf poncho bottle opener'],
 ];
+// Shop category pages: one entry per live category (tools/shop-categories.mjs), so search never points at an empty one.
+const { liveCategories } = await import('./shop-categories.mjs');
+for (const c of liveCategories()) pages.push([`Shop ${c.name}`, `${c.items.length} pieces: ${c.desc.replace(/\.$/, '')}`, `/shop/${c.id}`, `${c.name} ${c.short} category shop ${[...new Set(c.items.map((i) => i.kind))].join(' ')}`.toLowerCase()]);
 for (const [title, sub, url, kw] of pages) items.push({ t: 'page', title, sub, url, kw });
 
 const events = JSON.parse(fs.readFileSync(new URL('../events-data.json', import.meta.url), 'utf8')).events || [];

@@ -39,6 +39,15 @@
   <url><loc>https://shorelist.net/shop/wilmington</loc><lastmod>2026-11-22</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://shorelist.net/shop/harbor-goods</loc><lastmod>2026-11-28</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://shorelist.net/shop/home-decor</loc><lastmod>2026-12-02</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <!-- shop-categories:start (written by tools/build-store-pages.mjs) -->
+  <url><loc>https://shorelist.net/shop/christmas</loc><lastmod>2026-12-02</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://shorelist.net/shop/azalea-festival</loc><lastmod>2026-12-02</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://shorelist.net/shop/summer</loc><lastmod>2026-12-02</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://shorelist.net/shop/gear-and-gifts</loc><lastmod>2026-12-02</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://shorelist.net/shop/coastal-home-decor</loc><lastmod>2026-12-02</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://shorelist.net/shop/winter-gear</loc><lastmod>2026-12-02</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://shorelist.net/shop/surf</loc><lastmod>2026-12-02</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <!-- shop-categories:end -->
   <url><loc>https://shorelist.net/planner</loc><lastmod>2026-11-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://shorelist.net/map</loc><lastmod>2026-11-22</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://shorelist.net/join</loc><lastmod>2026-11-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>

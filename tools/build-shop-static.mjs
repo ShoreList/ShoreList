@@ -6,6 +6,7 @@
 // The FAQPage JSON-LD is built from the visible FAQ text in shop.html, so the two cannot disagree.
 // Run: node tools/build-shop-static.mjs   (node tools/build-shop-static.mjs --check exits 1 if shop.html is stale)
 import fs from 'node:fs';
+import { liveCategories } from './shop-categories.mjs';
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const cat = JSON.parse(fs.readFileSync('shop-catalog.json', 'utf8'));
@@ -105,6 +106,9 @@ const ld = {
 const HOME = ['carolina-beach-lifeguard-stand-embroidered-crewneck-sweatshirt', 'the-pelican-corduroy-cap-carolina-beach', 'airlie-oak-framed-art-print-wrightsville-beach-and-wilmington'].map((id) => byId.get(id)).filter((i) => i && !retired.has(i.id));
 const homeBand = `<ul class="hx-shop-grid">${HOME.map((i) => `<li><a href="/shop/${esc(i.town || 'wilmington')}"><span class="hx-shop-ph"><img src="${esc(sized(i.studio || i.img, 800))}" alt="${esc(i.alt || i.name)}" loading="lazy" decoding="async" width="800" height="1000"/></span><span class="hx-shop-n">${esc(splitName(i.name))}</span></a></li>`).join('')}</ul>`;
 const put = (name, body) => { html = html.replace(new RegExp(`(<!--SHOP-STATIC:${name}-->)[\\s\\S]*?(<!--/SHOP-STATIC:${name}-->)`), (_, a, z) => `${a}\n${body}\n${z}`); };
+// Shop by category: a link per live category page (tools/shop-categories.mjs); empty categories never show.
+const catLinks = liveCategories().map((c) => `<a href="/shop/${esc(c.id)}">${esc(c.short)}</a>`).join('');
+if (html.includes('<!--SHOP-STATIC:cats-->')) put('cats', catLinks ? `<nav class="shop-cats" aria-label="Shop by category"><span>Shop by</span>${catLinks}</nav>` : '');
 put('collections', `<div class="cblocks" id="cblocks">${collections.join('')}</div>`);
 put('wbfeat', wbCards.join('\n'));
 put('cards', cards.join('\n'));

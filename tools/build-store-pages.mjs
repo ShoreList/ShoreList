@@ -3,6 +3,7 @@
 // The gift guide is generated from shop-catalog.json (read only) so every link, name and price is the catalog's.
 // tools/check-site.mjs fails if a gift-guide link is not a live catalog item, so re-run this after the catalog changes.
 import fs from 'node:fs';
+import { liveCategories, KINDS } from './shop-categories.mjs';
 
 const SITE = 'https://shorelist.net';
 const MAIL = 'rj@shorelist.net';
@@ -554,5 +555,63 @@ ${roomHtml}
   });
 }
 
+// ---------------------------------------------------------------- shop categories (/shop/<slug>)
+// One page per live category from tools/shop-categories.mjs. A category spans both stores; it gets a page only once it
+// holds enough reviewed pieces, and an empty one is never written (an old file for it is removed so it cannot go stale).
+const cats = liveCategories();
+const kindName = new Map(KINDS.map(([k, n]) => [k, n]));
+const catNav = (cur) => `<p class="gg-jump-row"><span>Categories</span>${cats.map((c) => c.id === cur ? `<a href="/shop/${c.id}" aria-current="page">${esc(c.short)}</a>` : `<a href="/shop/${c.id}">${esc(c.short)}</a>`).join('')}</p>`;
+const catCard = (i) => {
+  const line = i.store === 'house' ? (houseById.get(i.id) || i).meta : i.meta;
+  const img = i.store === 'house' ? String(i.img).replace(/_1000x(\.\w+)$/, '_600x$1') : i.img;
+  const fit = i.store === 'house' && i.fit === 'cover' ? ` class="fit-c" style="object-position:${esc(i.pos || '50% 50%')}"` : '';
+  const ai = i.lookbookGenerator === 'Higgsfield' || i.lookbookGenerator === 'ChatGPT' ? '<small class="gg-line">AI-generated lookbook</small>' : '';
+  return `<li><a href="${esc(i.href)}" data-item-id="${esc(i.id)}"><img src="${esc(img)}" alt="${esc(i.alt || i.name)}"${fit} width="800" height="1000" loading="lazy" decoding="async"/>${ai}<span class="gg-name">${esc(i.name)}</span><span class="gg-price">${price(i)}</span><span class="gg-line">${i.store === 'house' ? `Gear and Home${i.maker ? ' &middot; ' + esc(i.maker) : ''}` : 'ShoreList Originals'}</span><span class="gg-line">${esc(line || '')}</span></a></li>`;
+};
+for (const f of fs.existsSync(new URL('../shop/', import.meta.url)) ? fs.readdirSync(new URL('../shop/', import.meta.url)) : []) {
+  const id = f.replace(/\.html$/, '');
+  if (f.endsWith('.html') && fs.readFileSync(new URL('../shop/' + f, import.meta.url), 'utf8').includes('data-shop-category=') && !cats.some((c) => c.id === id)) fs.unlinkSync(new URL('../shop/' + f, import.meta.url));
+}
+for (const c of cats) {
+  // a hand-picked category (ids) keeps its own order as one list; a rule category is grouped into sections by kind
+  const picked = (c.ids || []).length > 0;
+  const groups = picked ? [{ k: 'all', items: c.items }] : KINDS.map(([k]) => ({ k, items: c.items.filter((i) => i.kind === k) })).filter((g) => g.items.length);
+  const kindJump = groups.length > 1 ? `<p class="gg-jump-row"><span>In ${esc(c.name)}</span>${groups.map((g) => `<a href="#${c.id}-${g.k}">${esc(kindName.get(g.k))}</a>`).join('')}</p>` : '';
+  const nStore = (s) => c.items.filter((i) => i.store === s).length;
+  const stores = [nStore('originals') ? `${nStore('originals')} from ShoreList Originals` : '', nStore('house') ? `${nStore('house')} from Gear and Home` : ''].filter(Boolean).join(' and ');
+  const secs = groups.map((g) => g.k === 'all'
+    ? `<section class="gg-sec" id="${c.id}-all" aria-labelledby="${c.id}-all-h"><h2 id="${c.id}-all-h">${esc(c.name)} picks</h2><p>${esc(c.about)}</p><ul class="gg-grid">${g.items.map(catCard).join('')}</ul></section>`
+    : `<section class="gg-sec" id="${c.id}-${g.k}" aria-labelledby="${c.id}-${g.k}-h"><h2 id="${c.id}-${g.k}-h">${esc(kindName.get(g.k))}</h2><ul class="gg-grid">${g.items.map(catCard).join('')}</ul></section>`).join('\n');
+  const faqs = [...(c.faq || []),
+    ['How does shipping work?', 'Free US shipping on orders of $75 or more, applied at checkout. ShoreList Originals are made to order and most ship within 2 to 7 business days; Gear and Home pieces ship directly from their makers. Pieces from both stores check out in one bag. <a href="/shipping-returns">Shipping and returns</a>.'],
+  ];
+  const body = `<nav class="gg-jump" aria-label="Shop categories">${catNav(c.id)}${kindJump}</nav>
+${c.orderBy ? `<p class="order-by">${holidayDelivery}</p>\n` : ''}<p class="tp-note">${c.items.length} pieces, ${stores}. Prices are before shipping and tax.${picked ? '' : ' ' + esc(c.about)}</p>
+${secs}
+<section class="gg-sec" id="more" aria-labelledby="${c.id}-more-h"><h2 id="${c.id}-more-h">More from the shop</h2><p>See every piece on the <a href="/shop">ShoreList shop</a>, shop by beach town on the <a href="/shop/wrightsville-beach">Wrightsville Beach</a>, <a href="/shop/carolina-beach">Carolina Beach</a>, <a href="/shop/kure-beach">Kure Beach</a> and <a href="/shop/wilmington">Wilmington</a> pages, or by person and price in the <a href="/gift-guide">gift guide</a>.</p></section>
+<section class="tp-faq" id="faq"><h2>Questions</h2>${faqs.map(([q, a]) => `<h3>${q}</h3><p>${a}</p>`).join('')}</section>`;
+  const url = (i) => (i.href.startsWith('/') ? SITE + i.href : i.href);
+  const ld = [
+    { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `ShoreList ${c.name}`, url: `${SITE}/shop/${c.id}`, description: c.desc, mainEntity: { '@type': 'ItemList', numberOfItems: c.items.length, itemListElement: c.items.map((i, n) => ({ '@type': 'ListItem', position: n + 1, url: url(i), name: i.name })) } },
+    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) },
+  ];
+  const cover = c.items.find((i) => i.store === 'originals' && (i.lookbook || i.img)) || c.items[0];
+  const html = page({ slug: `shop/${c.id}`, title: c.title, desc: c.desc, eye: c.name, h1: c.h1, lede: c.lede, body, ld, wide: true, orderBy: !!c.orderBy, ogImage: String(cover.lookbook || cover.img).replace(/_1000x(\.\w+)$/, '_1200x$1'), nav: SHOP_NAV, tail: SHOP_TAIL });
+  out[`shop/${c.id}.html`] = html.replace('<body class="ev-page">', `<body class="ev-page" data-shop-category="${c.id}">`);
+}
+
+// The sitemap lists exactly the live category pages, between its shop-categories markers.
+{
+  const smUrl = new URL('../sitemap.xml', import.meta.url);
+  const sm = fs.existsSync(smUrl) ? fs.readFileSync(smUrl, 'utf8') : '';
+  const a = sm.indexOf('<!-- shop-categories:start'), b = sm.indexOf('  <!-- shop-categories:end');
+  if (a >= 0 && b > a) {
+    const head = sm.slice(0, sm.indexOf('\n', a) + 1);
+    const prev = sm.slice(head.length, b);
+    const lastmod = (id) => (prev.match(new RegExp(`/shop/${id}</loc><lastmod>([^<]+)<`)) || [])[1] || new Date().toISOString().slice(0, 10);
+    const rows = cats.map((c) => `  <url><loc>${SITE}/shop/${c.id}</loc><lastmod>${lastmod(c.id)}</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>\n`).join('');
+    fs.writeFileSync(smUrl, head + rows + sm.slice(b));
+  }
+}
 for (const [f, h] of Object.entries(out)) fs.writeFileSync(new URL('../' + f, import.meta.url), h);
 console.log('wrote', Object.keys(out).join(', '), `(${used.length} gift items)`);
