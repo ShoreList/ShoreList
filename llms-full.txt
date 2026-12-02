@@ -97,7 +97,7 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Public Tour: 1:00 PM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10002075-1796216400-17962182-514a2a56-2026-12-02.html
 - Sing We Now of Christmas: A Joyful Celebration of the Season: Downtown · Wilson Center at Cape Fear Community College https://shorelist.net/events/sing-we-now-of-christmas-a-joyful-celebr-2026-12-02.html
 - Jazz at CAM: Yolanda Rabun: Greater Wilmington · Cameron Art Museum https://shorelist.net/events/jazz-at-cam-yolanda-rabun-2026-12-03.html
-- Mary's Art Explorers: Chloe Zoe with Author and Illustrator Jane Smith: 10:00 AM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10002084-1796292000-17962956-dd2bb0ad-2026-12-03.html
+- Mary's Art Explorers: It’s Christmas, Chloe Zoe! with Author and Illustrator Jane Smith: 10:00 AM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10002084-1796292000-17962956-dd2bb0ad-2026-12-03.html
 - A Charlie Brown Christmas: Downtown · Wilson Center at Cape Fear Community College https://shorelist.net/events/a-charlie-brown-christmas-2026-12-04.html
 - Carolina Beach Christmas Parade: 7:00 PM · Carolina Beach · Lake Park Blvd. https://shorelist.net/events/carolina-beach-christmas-parade-2026-12-04.html
 - Movies in the Park: The Santa Clause: 6:00 PM · Wrightsville Beach · Town of Wrightsville Beach park (exact location not stated on source) https://shorelist.net/events/movies-in-the-park-the-santa-clause-2026-12-04.html
@@ -157,6 +157,7 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Wilmington Symphony Youth Orchestras Concert (February): 4:00 PM · Greater Wilmington · Kenan Auditorium https://shorelist.net/events/wilmington-symphony-youth-orchestras-con-2027-02-28.html
 - Jazz at CAM: Matt Booth Quartet: 7:00 PM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10001979-1804186800-18041940-b05befc5-2027-03-04.html
 - Hidden Battleship Tour: 11:00 AM · Greater Wilmington · Battleship North Carolina https://shorelist.net/events/battleship-tag-localist-com-2008-EventI-c6365b29-2027-03-20.html
+- Jazz at CAM: James Fernando Trio: 7:00 PM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10001980-1806606000-18066132-8a7b4380-2027-04-01.html
 - Wrightsville Beach Crewneck, Sloop Embroidery: wrightsville-beach · $68 https://shorelist.net/shop/products/the-sloop-embroidered-crewneck-wrightsville-beach.html
 - Wrightsville Beach Hat, Sloop Corduroy Cap: wrightsville-beach · $46 https://shorelist.net/shop/products/the-sloop-corduroy-cap-wrightsville-beach.html
 - Kure Beach Blue Crab Embroidered Crewneck: kure-beach · $68 https://shorelist.net/shop/products/the-blue-crab-embroidered-crewneck-kure-beach.html
@@ -260,7 +261,6 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Five Stripe Rope Basket, Navy and Seafoam: Gear and Home · $39.95 https://shorelist.net/shop/products/navy-blue-gray-seafoam-five-stripe-rope-basket.html
 - Savar Seagrass Basket with Handle, Large: Gear and Home · $80 https://shorelist.net/shop/products/handwoven-storage-basket-savar-basket-with-handle-l.html
 - Ciragan Turkish Towel in Cotton and Linen: Gear and Home · $27.99 https://shorelist.net/shop/products/ciragan-turkish-towel-neutral-cotton-linen.html
-- Classic Striped Turkish Beach Towel: Gear and Home · $42 https://shorelist.net/shop/products/striped-turkish-towel.html
 - Extra Large Zip Top Canvas Beach Tote: Gear and Home · $24.99 https://shorelist.net/shop/products/extra-large-canvas-tote.html
 - Handwoven Sisal Market Tote with Leather Handles: Gear and Home · $125 https://shorelist.net/shop/products/balance-point-handwoven-straw-sisal-basket-tote-bag.html
 - Surf Changing Poncho in Turkish Cotton: Gear and Home · $54.99 https://shorelist.net/shop/products/surf-poncho-changing-robe-lightweight-turkish-towel.html

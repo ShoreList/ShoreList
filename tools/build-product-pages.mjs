@@ -37,6 +37,8 @@ const sized = (u, w) => {
   if (/_\d+x\.\w+(\?|$)/.test(src)) return src.replace(/_\d+x(\.\w+)(\?|$)/, `_${w}x$1$2`);
   return src.replace(/\.(\w+)(\?|$)/, (m, ext, q) => `_${w}x.${ext}${q}`);
 };
+// Gear and Home photos marked fit cover (lifestyle shots, not on white) fill their 4:5 frame around a focal point.
+const lookAttr = (x) => (x && x.fit === 'cover' ? ` class="fit-c" style="object-position:${esc(x.pos || '50% 50%')}"` : '');
 const money = (n) => (Math.round(Number(n) * 100) % 100 === 0 ? Number(n).toFixed(0) : Number(n).toFixed(2));
 
 const items = (cat.items || []).filter((i) => i && (i.store === 'shopify' || /myshopify\.com\/products\//.test(i.url || '')) && handleOf(i.url));
@@ -98,7 +100,7 @@ function page(i) {
     ? [...pool.filter((x) => x.room === i.room), ...pool.filter((x) => x.room !== i.room)].slice(0, 4)
     : [...pool.filter((x) => x.type !== i.type), ...pool.filter((x) => x.type === i.type)].slice(0, 4);
   const relatedHtml = related.length >= 2
-    ? `<h2 class="pp-h">More from ${i.house ? esc(townName) : `the ${esc(townName)} shop`}</h2><ul class="pp-rel">${related.map((x) => `<li><a href="/shop/products/${handleOf(x.url)}"><img src="${esc(x.img)}" alt="${esc(plain(x.alt || x.name))}" width="160" height="200" loading="lazy" decoding="async"/><span>${esc(plain(x.name))}</span><b>${x.from ? 'From $' : '$'}${money(Number(x.price))}</b></a></li>`).join('')}</ul>`
+    ? `<h2 class="pp-h">More from ${i.house ? esc(townName) : `the ${esc(townName)} shop`}</h2><ul class="pp-rel">${related.map((x) => `<li><a href="/shop/products/${handleOf(x.url)}"><img src="${esc(i.house ? sized(x.img, 320) : x.img)}" alt="${esc(plain(x.alt || x.name))}"${i.house ? lookAttr(x) : ''} width="160" height="200" loading="lazy" decoding="async"/><span>${esc(plain(x.name))}</span><b>${x.from ? 'From $' : '$'}${money(Number(x.price))}</b></a></li>`).join('')}</ul>`
     : '';
   // MN4: gift sets at a set discount (Shopify automatic discounts, see shop-sets.json).
   const set = sets.find((x) => x.handles.includes(handle));
@@ -128,26 +130,26 @@ function page(i) {
   // Gear and Home with one option and several offered variants: each value links to its own cart line (works without JS).
   const linkPicker = houseOffered.length > 1 && optionRows.length === 1;
   const optionHtml = linkPicker
-    ? `<div class="tp-opts"><p><b>${esc(plain(optionRows[0].name))}</b> ${houseOffered.map((v) => `<a href="${esc(cartLink(v))}" rel="noopener">${esc(plain(v.title))}</a>`).join(', ')}</p></div>`
+    ? `<div class="tp-opts"><p id="optL-${esc(handle)}"><b>${esc(plain(optionRows[0].name))}</b></p><ul class="tp-optlist" aria-labelledby="optL-${esc(handle)}">${houseOffered.map((v) => `<li><a href="${esc(cartLink(v))}" rel="noopener">${esc(plain(v.title))}</a></li>`).join('')}</ul></div>`
     : optionRows.length
       ? `<div class="tp-opts">${optionRows.map((o) => `<p><b>${esc(plain(o.name))}</b> ${esc(plain(o.values.join(', ')))}</p>`).join('')}</div>`
       : '';
   const wear = /\b(crewneck|tee|t-shirt|hoodie|sweatshirt|cap|hat|beanie)\b/i.test(i.name || '');
   const same = (a, b) => String(a || '').split('?')[0].replace(/_\d+x(\.\w+)$/, '$1') === String(b || '').split('?')[0].replace(/_\d+x(\.\w+)$/, '$1');
   const pics = [];
-  const addPic = (src, alt, styled) => { if (src && /^https:\/\//.test(src) && !deadImages.some((id) => src.includes('/files/' + id)) && !pics.some((x) => same(x.src, src))) pics.push({ src, alt, styled }); };
+  const addPic = (src, alt, styled, look) => { if (src && /^https:\/\//.test(src) && !deadImages.some((id) => src.includes('/files/' + id)) && !pics.some((x) => same(x.src, src))) pics.push({ src, alt, styled, ...(look && look.fit === 'cover' ? { fit: 'cover', pos: look.pos || '50% 50%' } : {}) }); };
   // Lookbook first (PH1), matching the shop card rule: a distinct img wins, otherwise the lookbook leads.
   const imgIsStudio = !i.img || same(i.img, i.studio || i.img);
   if (i.lookbook && imgIsStudio) addPic(i.lookbook, 'Lookbook image of the ' + plain(i.name), true);
-  addPic(i.img, i.alt || i.name, false);
+  addPic(i.img, i.alt || i.name, false, i.house ? i : null);
   addPic(i.lookbook, 'Lookbook image of the ' + plain(i.name), true);
   addPic(i.studio, i.alt || i.name, false);
-  (Array.isArray(i.gallery) ? i.gallery : []).forEach((g) => g && addPic(g.src, g.alt || i.name, g.styled !== false));
+  (Array.isArray(i.gallery) ? i.gallery : []).forEach((g) => g && addPic(g.src, g.alt || i.name, g.styled !== false, i.house ? g : null));
   const colorOpt = book && Array.isArray(book.options) ? book.options.findIndex((o) => /colou?r/i.test(o.name || '')) : -1;
   if (!i.house) rows.forEach((v) => addPic(v.image, plain(i.name) + (colorOpt >= 0 && v.options ? ', ' + v.options[colorOpt] : ''), false));
   if (!pics.length) pics.push({ src: i.img, alt: i.alt || i.name, styled: false });
   const thumbHtml = pics.length > 1
-    ? `<div class="pp-th" role="group" aria-label="Photos">${pics.slice(0, 8).map((p, k) => `<button type="button" aria-pressed="${k === 0}" data-src="${esc(sized(p.src, 1200))}" data-alt="${esc(plain(p.alt))}" aria-label="Photo ${k + 1} of ${Math.min(pics.length, 8)}"><img src="${esc(sized(p.src, 160))}" alt="" width="64" height="80" loading="lazy" decoding="async"/></button>`).join('')}</div>`
+    ? `<div class="pp-th" role="group" aria-label="Photos">${pics.slice(0, 8).map((p, k) => `<button type="button" aria-pressed="${k === 0}" data-src="${esc(sized(p.src, 1200))}" data-alt="${esc(plain(p.alt))}"${i.house ? ` data-fit="${p.fit === 'cover' ? 'cover' : 'contain'}" data-pos="${esc(p.pos || '50% 50%')}"` : ''} aria-label="Photo ${k + 1} of ${Math.min(pics.length, 8)}"><img src="${esc(sized(p.src, 160))}" alt=""${i.house ? lookAttr(p) : ''} width="64" height="80" loading="lazy" decoding="async"/></button>`).join('')}</div>`
     : '';
   const aiNote = pics.some((p) => p.styled) ? '<p class="pp-ai">Lookbook image created with AI from the real product photo. The other photos show the actual product.</p>' : '';
   return `<!DOCTYPE html>
@@ -192,11 +194,11 @@ window.addEventListener('load',function(){
 <body class="ev-page">
 <a class="skip-link" href="#main">Skip to content</a>
 <nav class="ev-nav" aria-label="Primary"><a class="nav-logo" href="/" aria-label="ShoreList home">Shore<span>List</span></a><div class="nav-right"><a href="/shop">Shop</a><a href="${townHref}">${esc(townName)}</a><a href="/gift-finder">Gift finder</a></div></nav>
-<main id="main" class="pp">
+<main id="main" class="pp${i.house ? ' pp-house' : ''}">
 <p class="pp-crumb"><a href="/shop">Shop</a> <span aria-hidden="true">/</span> <a href="${townHref}">${esc(townName)}</a></p>
 <div class="pp-grid">
 <div class="pp-gal">
-<div class="pp-main"><img id="ppImg" src="${esc(sized(pics[0].src, 1200))}" alt="${esc(plain(pics[0].alt || i.alt || i.name))}" width="800" height="1000" fetchpriority="high" decoding="async"/></div>
+<div class="pp-main"><img id="ppImg" src="${esc(sized(pics[0].src, 1200))}" alt="${esc(plain(pics[0].alt || i.alt || i.name))}"${i.house ? lookAttr(pics[0]) : ''} width="800" height="1000" fetchpriority="high" decoding="async"/></div>
 ${thumbHtml}
 ${aiNote}
 </div>
@@ -228,10 +230,10 @@ ${setHtml ? setHtml + '\n' : ''}${relatedHtml}
 (function(){
   var main=document.getElementById('ppImg'),price=document.getElementById('ppPrice');
   var th=document.querySelector('.pp-th');
-  function show(src,alt){if(!src||!main)return;main.src=src;if(alt!=null)main.alt=alt;}
-  if(th)th.addEventListener('click',function(e){var b=e.target.closest('button[data-src]');if(!b)return;[].forEach.call(th.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});show(b.getAttribute('data-src'),b.getAttribute('data-alt'));});
+  function show(src,alt${i.house ? ',b' : ''}){if(!src||!main)return;main.src=src;if(alt!=null)main.alt=alt;${i.house ? `if(b){var c=b.getAttribute('data-fit')==='cover';main.classList.toggle('fit-c',c);main.style.objectPosition=c?b.getAttribute('data-pos'):'';}` : ''}}
+  if(th)th.addEventListener('click',function(e){var b=e.target.closest('button[data-src]');if(!b)return;[].forEach.call(th.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});show(b.getAttribute('data-src'),b.getAttribute('data-alt')${i.house ? ',b' : ''});});
   function fmt(n){return '$'+(Math.round(n*100)%100===0?n.toFixed(0):n.toFixed(2));}
-  document.addEventListener('slbagvariant',function(e){var x=e.detail||{};if(x.image){var f=x.image.split('?')[0].split('/').pop(),stem=f.slice(0,f.lastIndexOf('.')),hit=null;if(th)[].forEach.call(th.querySelectorAll('button[data-src]'),function(b){if(!hit&&b.getAttribute('data-src').indexOf(stem)>-1)hit=b;});if(hit){[].forEach.call(th.querySelectorAll('button'),function(y){y.setAttribute('aria-pressed',y===hit?'true':'false');});show(hit.getAttribute('data-src'),hit.getAttribute('data-alt'));}}if(price&&typeof x.price==='number')price.textContent=(x.from?'From ':'')+fmt(x.price);});
+  document.addEventListener('slbagvariant',function(e){var x=e.detail||{};if(x.image){var f=x.image.split('?')[0].split('/').pop(),stem=f.slice(0,f.lastIndexOf('.')),hit=null;if(th)[].forEach.call(th.querySelectorAll('button[data-src]'),function(b){if(!hit&&b.getAttribute('data-src').indexOf(stem)>-1)hit=b;});if(hit){[].forEach.call(th.querySelectorAll('button'),function(y){y.setAttribute('aria-pressed',y===hit?'true':'false');});show(hit.getAttribute('data-src'),hit.getAttribute('data-alt')${i.house ? ',hit' : ''});}}if(price&&typeof x.price==='number')price.textContent=(x.from?'From ':'')+fmt(x.price);});
   var a=document.querySelector('a.nav-book');if(!a)return;a.addEventListener('click',function(){try{var attrib=window.ShoreAttrib&&window.ShoreAttrib.get();if(!attrib)return;var u=new URL(a.href,location.origin);if(u.hostname!=='shorelist.myshopify.com')return;var map={utm_source:'source',utm_medium:'medium',utm_campaign:'campaign'};Object.keys(map).forEach(function(k){if(typeof attrib[k]==='string'&&attrib[k]){if(!u.searchParams.get(k))u.searchParams.set(k,attrib[k]);u.searchParams.set('attributes[shorelist_'+map[k]+']',attrib[k]);}});a.href=u.toString();}catch(e){}});
 })();
 </script>

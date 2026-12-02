@@ -32,6 +32,9 @@
 // its variant book leaves shop-variants.json. offer ({option: [values]}) limits a piece to the colors or sizes the review
 // passed, and a variant photo that is not one of the reviewed photos is replaced by the lead in the variant book. labels
 // shows clean option text in place of the listing's raw values, and maker names the maker as it writes its own name.
+// A photo not shot on white (a room, a porch, a beach) is marked fit "cover" with a focal point pos ("x% y%"), leadFit and
+// leadPos for the lead, fit and pos on a gallery photo, so the page fills its 4:5 frame with it instead of white bars;
+// studio photos on white are left contained so the whole product stays in frame.
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -169,6 +172,15 @@ for (const e of BEACH_ONLY ? [] : plan.items || []) {
 }
 
 // ---- Beach House (supplier home decor)
+// fit/pos for one photo: only "cover" is stored (contain is the default), and the focal point must be "x% y%"
+function fitOf(label, fit, pos) {
+  if (fit == null && pos == null) return {};
+  if (fit !== 'cover' && fit !== 'contain') { fail(`${label}: fit must be cover or contain`); return {}; }
+  if (fit === 'contain') return {};
+  const p = pos == null ? '50% 50%' : String(pos);
+  if (!/^(100|\d{1,2})% (100|\d{1,2})%$/.test(p)) { fail(`${label}: pos must read like "50% 30%"`); return {}; }
+  return { fit: 'cover', pos: p };
+}
 const house = [], houseVariants = {};
 const bh = plan.beachHouse || null;
 if (bh) {
@@ -238,17 +250,20 @@ if (bh) {
       if (a.length >= 125) fail(`${L}: alt for ${g.file} is 125 characters or more`);
       if (a.trim().toLowerCase() === e.name.trim().toLowerCase() || a === e.alt) fail(`${L}: alt for ${g.file} repeats the title or the lead alt`);
       if (/\blocal\b|made by shorelist/i.test(a)) fail(`${L}: alt for ${g.file} says local or made by ShoreList`);
-      rest.push({ m, alt: a });
+      const look = fitOf(L + ' ' + g.file, g.fit, g.pos);
+      rest.push({ m, alt: a, look });
     }
+    const leadLook = fitOf(L + ' lead', e.leadFit, e.leadPos);
     // maker: the maker's name as the maker writes it (Shopify's vendor field can be a store handle, e.g. sawasawausa)
     if (e.maker != null) clean(`${L} maker`, e.maker);
     const it = { id: e.handle, room: e.room, name: e.name, vendor: p.vendor, ...(e.maker ? { maker: e.maker } : {}), url: `${STORE}/products/${e.handle}`, img: sized(lead.file, 1000), alt: e.alt, meta: e.meta, price: lo };
     if (hi !== lo) it.from = true;
     it.variantCount = vars.length;
-    if (rest.length) it.gallery = rest.map(({ m, alt }) => ({ src: raw(m.file), alt, styled: false }));
+    if (rest.length) it.gallery = rest.map(({ m, alt, look }) => ({ src: raw(m.file), alt, styled: false, ...look }));
     if (Array.isArray(e.facts) && e.facts.length) it.facts = e.facts;
     it.store = 'shopify';
     it.added = (houseBook.items || []).find((x) => x.id === e.handle)?.added || new Date().toISOString().slice(0, 10);
+    Object.assign(it, leadLook);
     for (const u of [it.img, ...(it.gallery || []).map((g) => g.src)]) if (!CDN.test(u)) fail(`${L}: image url off CDN ${u}`);
     house.push(it);
     const opts = (p.optionList || []).filter((o) => !(o.name === 'Title' && o.values.length === 1))

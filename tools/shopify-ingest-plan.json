@@ -36,7 +36,7 @@
    ]
   }
  ],
- "beachHouse_note": "Gear and Home: non-branded pieces from independent makers and suppliers (Shopify Collective, shipped by the supplier), picked by ShoreList. Written to shop-beach-house.json, not shop-catalog.json items[], so they never land on a town shelf, in the made-to-order copy or in the merch design gate. Groups are the store's sections (The Beach House now, Beach and Adventure for future gear); a group or room renders only when it has products. Prices and variants are refreshed from products.json on every run. The plan names each piece's lead photo and its exact gallery, each with its own alt text, so no unreviewed photo (another colorway, a duplicate, a generated room scene) can slip in when the listing changes. Room, name, alt, meta and facts come from the product listing only.",
+ "beachHouse_note": "Gear and Home: non-branded pieces from independent makers and suppliers (Shopify Collective, shipped by the supplier), picked by ShoreList. Written to shop-beach-house.json, not shop-catalog.json items[], so they never land on a town shelf, in the made-to-order copy or in the merch design gate. Groups are the store's sections (The Beach House now, Beach and Adventure for future gear); a group or room renders only when it has products. Prices and variants are refreshed from products.json on every run. The plan names each piece's lead photo and its exact gallery, each with its own alt text, so no unreviewed photo (another colorway, a duplicate, a generated room scene) can slip in when the listing changes. Room, name, alt, meta and facts come from the product listing only. A photo not shot on white (a room, a porch, a beach) is marked fit cover with a focal point (leadFit and leadPos for the lead, fit and pos for a gallery photo), so it fills its 4:5 frame instead of sitting between white bars; studio photos on white stay contained.",
  "beachHouse": {
   "rooms": [
    {
@@ -60,7 +60,7 @@
    {
     "id": "towels-throws",
     "group": "beach-towels",
-    "name": "Beach Towels and Throws",
+    "name": "Beach Towels",
     "blurb": "Flat woven Turkish towels that dry fast, fold small and double as a light throw when the evening cools off."
    },
    {
@@ -123,9 +123,14 @@
      },
      {
       "file": "vibrant-blue-nawi-image-3.jpg",
-      "alt": "Close view of the weave where the turquoise and marine blue stripes meet"
+      "alt": "Close view of the weave where the turquoise and marine blue stripes meet",
+      "fit": "cover",
+      "pos": "50% 50%"
      }
-    ]
+    ],
+    "source": "Maker's listing in Shopify (Admin API, read 2026-12-02), maker Purple Nest Design: \"Woven by hand in Otavalo, Ecuador, by one family of four artisan weavers\"; \"Made with 60% alpaca and 40% acrylic\"; \"Measures 92 x 65 inches\".",
+    "leadFit": "cover",
+    "leadPos": "75% 50%"
    },
    {
     "handle": "handwoven-alpaca-throw-blanket-copper-navy-camilo-kallpa-collection",
@@ -151,7 +156,9 @@
     "gallery": [
      {
       "file": "PurpleNest_1.jpg",
-      "alt": "The throw over the arm of a wood chair, its navy end and white fringe resting on the seat"
+      "alt": "The throw over the arm of a wood chair, its navy end and white fringe resting on the seat",
+      "fit": "cover",
+      "pos": "50% 50%"
      },
      {
       "file": "square-kallpa-camilo-hanging-throw.jpg",
@@ -159,17 +166,24 @@
      },
      {
       "file": "PurpleNest_2.jpg",
-      "alt": "Close view of the hand knotted white fringe falling over a cream chair seat"
+      "alt": "Close view of the hand knotted white fringe falling over a cream chair seat",
+      "fit": "cover",
+      "pos": "50% 50%"
      },
      {
       "file": "square-kallpa-camilo-textile-detail.jpg",
-      "alt": "Detail of the brushed weave across the navy, copper and white stripes"
+      "alt": "Detail of the brushed weave across the navy, copper and white stripes",
+      "fit": "cover",
+      "pos": "50% 50%"
      },
      {
       "file": "square-kallpa-camilo-folded-throw.jpg",
       "alt": "The throw folded on white, copper and white bands above the navy and the fringed end"
      }
-    ]
+    ],
+    "source": "Maker's listing in Shopify (Admin API, read 2026-12-02), maker Purple Nest Design: \"Woven by hand in Otavalo, Ecuador, by one family of four artisan weavers\"; \"hand-knotted white fringe on the long ends\"; \"Made with 70% alpaca and 30% acrylic\"; \"Measures 90 x 45 inches\".",
+    "leadFit": "cover",
+    "leadPos": "50% 50%"
    },
    {
     "handle": "coastal-blue-silk-velvet-ikat-throw-pillow-cover-16-x-24",
@@ -198,7 +212,8 @@
       "alt": "Side view of the cover: teal and ivory velvet front over a plain linen colored back"
      }
     ],
-    "reason": "Room scenes 1 and 5 left out as likely generated images; back view 3 left out because another colorway shows at its corners."
+    "reason": "Room scenes 1 and 5 left out as likely generated images; back view 3 left out because another colorway shows at its corners.",
+    "source": "Maker's listing in Shopify (Admin API, read 2026-12-02), maker Chouchou Touch: \"Handwoven silk velvet front for a luxurious texture and sheen\"; size 16 x 24 inches; \"Insert not included\"."
    },
    {
     "handle": "chios-throw-pillow-cover-16-x-24",
@@ -312,7 +327,9 @@
       "alt": "Side view of the folded throw, showing the woven floral pattern and the fringed end"
      }
     ],
-    "reason": "Addy_All_Colors left out (other colorways). Addy_folded_over_arm_of_chair left out (shows the charcoal colorway, not Delft). The dog room scene left out as a likely generated image."
+    "reason": "Addy_All_Colors left out (other colorways). Addy_folded_over_arm_of_chair left out (shows the charcoal colorway, not Delft). The dog room scene left out as a likely generated image.",
+    "leadFit": "cover",
+    "leadPos": "50% 100%"
    },
    {
     "handle": "neutral-herringbone-jacquard-woven-throw-blanket-reversible-cotton-throw-made-in-usa-henry-stone",
@@ -349,7 +366,9 @@
       "alt": "The throw folded open to show both faces of the reversible herringbone"
      }
     ],
-    "reason": "Henry_All_Colors_Square left out (other colorways). The guest room scene left out as a likely generated image."
+    "reason": "Henry_All_Colors_Square left out (other colorways). The guest room scene left out as a likely generated image.",
+    "leadFit": "cover",
+    "leadPos": "50% 100%"
    },
    {
     "handle": "contemporary-rattan-table-lamp-with-linen-shade-natural-matte-black-white",
@@ -424,7 +443,8 @@
       "16x18 inches": "Tall, 16 x 18 in",
       "BUNDLE: includes 1 of each size : 9x9 16x12 16x18": "Set of all three"
      }
-    }
+    },
+    "source": "Maker's listing in Shopify (Admin API, read 2026-12-02), maker Little Salty Rope: \"Every basket is woven by hand, one at a time, in our coastal Maine workshop using marine-grade polypropylene rope\"; \"Origin: Handwoven in coastal Maine, USA\"."
    },
    {
     "handle": "handwoven-storage-basket-savar-basket-with-handle-l",
@@ -446,7 +466,9 @@
     "gallery": [
      {
       "file": "896049c83c2a140f8c2983fb37ae4598002d7972c80365f1d0bdbe4db920df88.jpg",
-      "alt": "The large Savar basket carried by its handle across a lawn, eucalyptus and a cloth inside"
+      "alt": "The large Savar basket carried by its handle across a lawn, eucalyptus and a cloth inside",
+      "fit": "cover",
+      "pos": "45% 50%"
      }
     ],
     "reason": "Studio photo now leads. The picnic photo left out because it also shows a smaller size this shop does not sell.",
@@ -480,11 +502,15 @@
     "gallery": [
      {
       "file": "35790191-6FBC-4141-8563-18874EFFC9B2.jpg",
-      "alt": "The oversized towel spread out on the sand with a straw hat"
+      "alt": "The Ciragan towel laid out on the sand with a straw hat",
+      "fit": "cover",
+      "pos": "50% 50%"
      },
      {
       "file": "3CA6CB41-5B13-4614-834D-FB5D7187C270.jpg",
-      "alt": "The cotton and linen towel draped over a stone wall"
+      "alt": "The cotton and linen towel draped over a stone wall",
+      "fit": "cover",
+      "pos": "50% 50%"
      }
     ],
     "offer": {
@@ -503,51 +529,15 @@
       "Bath & Hand Towel Set": "Bath and Hand Set"
      }
     },
-    "reason": "Gallery keeps only photos the Dec 2 photo review described. IMG_2553-2 left out (not described). The terrace photo 6052059E left out: it is the listing photo of the Oversized (No Tassel) size, which is unavailable and not offered here."
-   },
-   {
-    "handle": "striped-turkish-towel",
-    "room": "towels-throws",
-    "name": "Classic Striped Turkish Beach Towel",
-    "alt": "The latte stripe Turkish cotton beach towel, photographed outdoors",
-    "meta": "A handwoven Turkish cotton towel with a classic stripe and hand tied fringe, 37 by 67 inches. It dries fast, folds small and goes from the beach to the boat.",
-    "facts": [
-     [
-      "Fiber",
-      "100% Turkish cotton"
-     ],
-     [
-      "Size",
-      "37 x 67 inches"
-     ],
-     [
-      "Woven in",
-      "Turkey, on hand looms"
-     ],
-     [
-      "Colors",
-      "Navy, Blue, Latte, Light Grey or Black"
-     ]
-    ],
-    "offer": {
-     "Color": [
-      "Navy",
-      "Blue",
-      "Latte",
-      "Light Grey",
-      "Black"
-     ]
-    },
-    "lead": "ACA-Lifestyle-1-924x784.jpg",
-    "gallery": [],
-    "maker": "Buldano",
-    "reason": "Lead is the latte stripe photo (Latte is offered). aca-lfstyle (two women at the shoreline) left out: the towel colors in it were not recorded. The 3D room renders and variant swatches are left out."
+    "reason": "Gallery keeps only photos the Dec 2 photo review described. IMG_2553-2 left out (not described). The terrace photo 6052059E left out: it is the listing photo of the Oversized (No Tassel) size, which is unavailable and not offered here.",
+    "leadFit": "cover",
+    "leadPos": "50% 35%"
    },
    {
     "handle": "extra-large-canvas-tote",
     "room": "beach-bags",
     "name": "Extra Large Zip Top Canvas Beach Tote",
-    "alt": "The gray organic cotton canvas beach tote, studio photo",
+    "alt": "Natural canvas zip top tote with gray straps and base",
     "meta": "An extra large tote in organic cotton canvas with a zip top and two reinforced handles, 16 by 21 by 5 inches, with room for towels, sunscreen and a paperback. Machine washable.",
     "facts": [
      [
@@ -563,8 +553,8 @@
       "Zip top, two reinforced handles"
      ],
      [
-      "Colors",
-      "Gray, Navy or Sage Green"
+      "Color",
+      "Gray: natural canvas with gray straps and base"
      ],
      [
       "Care",
@@ -573,14 +563,12 @@
     ],
     "offer": {
      "Color": [
-      "Gray",
-      "Navy",
-      "Sage Green"
+      "Gray"
      ]
     },
     "lead": "extra-large-gray-canvas-tote-bags.jpg",
     "gallery": [],
-    "reason": "Only the reviewed gray studio photo is shown. Gallery #2 to #4 left out because their colors were not checked; canvas_tote_with_zipper-min is the Black variant photo, and Black and Purple are not offered."
+    "reason": "Only the reviewed studio photo is shown, and only the Gray variant is offered: the photo shows natural canvas with gray straps and base, and no checked photo shows Navy or Sage Green. Gallery #2 to #4 left out because their colors were not checked; canvas_tote_with_zipper-min is the Black variant photo, and Black and Purple are not offered."
    },
    {
     "handle": "balance-point-handwoven-straw-sisal-basket-tote-bag",
@@ -614,7 +602,9 @@
     "gallery": [
      {
       "file": "71KMi8bgLpL._SL1500.jpg",
-      "alt": "The black and white sisal tote photographed outdoors"
+      "alt": "The black and white sisal tote photographed outdoors",
+      "fit": "cover",
+      "pos": "50% 20%"
      },
      {
       "file": "1000016588.webp",
@@ -653,10 +643,14 @@
     "gallery": [
      {
       "file": "turkish_towel_poncho_7273607c-6e86-4b4e-94ea-78b8d4401936.jpg",
-      "alt": "Close-up of the Turkish cotton surf poncho"
+      "alt": "Close-up of the Turkish cotton surf poncho",
+      "fit": "cover",
+      "pos": "50% 50%"
      }
     ],
-    "reason": "The two Golden Gate Bridge photos and the photos the Dec 2 review did not describe (the two women's photos and Surf_poncho_turkish_towel.jpg) are left out."
+    "reason": "The two Golden Gate Bridge photos and the photos the Dec 2 review did not describe (the two women's photos and Surf_poncho_turkish_towel.jpg) are left out.",
+    "leadFit": "cover",
+    "leadPos": "30% 50%"
    },
    {
     "handle": "antique-gold-aluminum-fish-bottle-opener",
@@ -682,7 +676,9 @@
     "gallery": [
      {
       "file": "DF6832_1.jpg",
-      "alt": "The gold fish opener with a bottle of tonic water"
+      "alt": "The gold fish opener with a bottle of tonic water",
+      "fit": "cover",
+      "pos": "50% 50%"
      }
     ],
     "reason": "Only photos the Dec 2 review described are shown. DF6832_2 left out (the same tonic water setting, no separate description); DF6832_3, _4 and _5 left out."
@@ -696,7 +692,7 @@
    },
    {
     "id": "beach-towels",
-    "name": "Beach Towels and Throws",
+    "name": "Beach Towels",
     "blurb": "Flat woven Turkish towels for the sand, the boat and the porch."
    },
    {

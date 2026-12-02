@@ -8,7 +8,7 @@
   },
   {
    "id": "beach-towels",
-   "name": "Beach Towels and Throws",
+   "name": "Beach Towels",
    "blurb": "Flat woven Turkish towels for the sand, the boat and the porch."
   },
   {
@@ -49,7 +49,7 @@
   {
    "id": "towels-throws",
    "group": "beach-towels",
-   "name": "Beach Towels and Throws",
+   "name": "Beach Towels",
    "blurb": "Flat woven Turkish towels that dry fast, fold small and double as a light throw when the evening cools off."
   },
   {
@@ -107,7 +107,9 @@
     {
      "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/vibrant-blue-nawi-image-3.jpg",
      "alt": "Close view of the weave where the turquoise and marine blue stripes meet",
-     "styled": false
+     "styled": false,
+     "fit": "cover",
+     "pos": "50% 50%"
     }
    ],
    "facts": [
@@ -125,7 +127,9 @@
     ]
    ],
    "store": "shopify",
-   "added": "2026-12-02"
+   "added": "2026-12-02",
+   "fit": "cover",
+   "pos": "75% 50%"
   },
   {
    "id": "handwoven-alpaca-throw-blanket-copper-navy-camilo-kallpa-collection",
@@ -142,7 +146,9 @@
     {
      "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/PurpleNest_1.jpg",
      "alt": "The throw over the arm of a wood chair, its navy end and white fringe resting on the seat",
-     "styled": false
+     "styled": false,
+     "fit": "cover",
+     "pos": "50% 50%"
     },
     {
      "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/square-kallpa-camilo-hanging-throw.jpg",
@@ -152,12 +158,16 @@
     {
      "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/PurpleNest_2.jpg",
      "alt": "Close view of the hand knotted white fringe falling over a cream chair seat",
-     "styled": false
+     "styled": false,
+     "fit": "cover",
+     "pos": "50% 50%"
     },
     {
      "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/square-kallpa-camilo-textile-detail.jpg",
      "alt": "Detail of the brushed weave across the navy, copper and white stripes",
-     "styled": false
+     "styled": false,
+     "fit": "cover",
+     "pos": "50% 50%"
     },
     {
      "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/square-kallpa-camilo-folded-throw.jpg",
@@ -180,7 +190,9 @@
     ]
    ],
    "store": "shopify",
-   "added": "2026-12-02"
+   "added": "2026-12-02",
+   "fit": "cover",
+   "pos": "50% 50%"
   },
   {
    "id": "coastal-blue-silk-velvet-ikat-throw-pillow-cover-16-x-24",
@@ -356,7 +368,9 @@
     ]
    ],
    "store": "shopify",
-   "added": "2026-12-02"
+   "added": "2026-12-02",
+   "fit": "cover",
+   "pos": "50% 100%"
   },
   {
    "id": "neutral-herringbone-jacquard-woven-throw-blanket-reversible-cotton-throw-made-in-usa-henry-stone",
@@ -401,7 +415,9 @@
     ]
    ],
    "store": "shopify",
-   "added": "2026-12-02"
+   "added": "2026-12-02",
+   "fit": "cover",
+   "pos": "50% 100%"
   },
   {
    "id": "contemporary-rattan-table-lamp-with-linen-shade-natural-matte-black-white",
@@ -501,7 +517,9 @@
     {
      "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/896049c83c2a140f8c2983fb37ae4598002d7972c80365f1d0bdbe4db920df88.jpg",
      "alt": "The large Savar basket carried by its handle across a lawn, eucalyptus and a cloth inside",
-     "styled": false
+     "styled": false,
+     "fit": "cover",
+     "pos": "45% 50%"
     }
    ],
    "facts": [
@@ -532,13 +550,17 @@
    "gallery": [
     {
      "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/35790191-6FBC-4141-8563-18874EFFC9B2.jpg",
-     "alt": "The oversized towel spread out on the sand with a straw hat",
-     "styled": false
+     "alt": "The Ciragan towel laid out on the sand with a straw hat",
+     "styled": false,
+     "fit": "cover",
+     "pos": "50% 50%"
     },
     {
      "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/3CA6CB41-5B13-4614-834D-FB5D7187C270.jpg",
      "alt": "The cotton and linen towel draped over a stone wall",
-     "styled": false
+     "styled": false,
+     "fit": "cover",
+     "pos": "50% 50%"
     }
    ],
    "facts": [
@@ -560,40 +582,9 @@
     ]
    ],
    "store": "shopify",
-   "added": "2026-12-02"
-  },
-  {
-   "id": "striped-turkish-towel",
-   "room": "towels-throws",
-   "name": "Classic Striped Turkish Beach Towel",
-   "vendor": "buldano",
-   "maker": "Buldano",
-   "url": "https://shorelist.myshopify.com/products/striped-turkish-towel",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/ACA-Lifestyle-1-924x784_1000x.jpg",
-   "alt": "The latte stripe Turkish cotton beach towel, photographed outdoors",
-   "meta": "A handwoven Turkish cotton towel with a classic stripe and hand tied fringe, 37 by 67 inches. It dries fast, folds small and goes from the beach to the boat.",
-   "price": 42,
-   "variantCount": 5,
-   "facts": [
-    [
-     "Fiber",
-     "100% Turkish cotton"
-    ],
-    [
-     "Size",
-     "37 x 67 inches"
-    ],
-    [
-     "Woven in",
-     "Turkey, on hand looms"
-    ],
-    [
-     "Colors",
-     "Navy, Blue, Latte, Light Grey or Black"
-    ]
-   ],
-   "store": "shopify",
-   "added": "2026-12-02"
+   "added": "2026-12-02",
+   "fit": "cover",
+   "pos": "50% 35%"
   },
   {
    "id": "extra-large-canvas-tote",
@@ -602,10 +593,10 @@
    "vendor": "Organic Cotton Mart",
    "url": "https://shorelist.myshopify.com/products/extra-large-canvas-tote",
    "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/extra-large-gray-canvas-tote-bags_1000x.jpg",
-   "alt": "The gray organic cotton canvas beach tote, studio photo",
+   "alt": "Natural canvas zip top tote with gray straps and base",
    "meta": "An extra large tote in organic cotton canvas with a zip top and two reinforced handles, 16 by 21 by 5 inches, with room for towels, sunscreen and a paperback. Machine washable.",
    "price": 24.99,
-   "variantCount": 3,
+   "variantCount": 1,
    "facts": [
     [
      "Material",
@@ -620,8 +611,8 @@
      "Zip top, two reinforced handles"
     ],
     [
-     "Colors",
-     "Gray, Navy or Sage Green"
+     "Color",
+     "Gray: natural canvas with gray straps and base"
     ],
     [
      "Care",
@@ -647,7 +638,9 @@
     {
      "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/71KMi8bgLpL._SL1500.jpg",
      "alt": "The black and white sisal tote photographed outdoors",
-     "styled": false
+     "styled": false,
+     "fit": "cover",
+     "pos": "50% 20%"
     },
     {
      "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/1000016588.webp",
@@ -695,7 +688,9 @@
     {
      "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/turkish_towel_poncho_7273607c-6e86-4b4e-94ea-78b8d4401936.jpg",
      "alt": "Close-up of the Turkish cotton surf poncho",
-     "styled": false
+     "styled": false,
+     "fit": "cover",
+     "pos": "50% 50%"
     }
    ],
    "facts": [
@@ -717,7 +712,9 @@
     ]
    ],
    "store": "shopify",
-   "added": "2026-12-02"
+   "added": "2026-12-02",
+   "fit": "cover",
+   "pos": "30% 50%"
   },
   {
    "id": "antique-gold-aluminum-fish-bottle-opener",
@@ -734,7 +731,9 @@
     {
      "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/DF6832_1.jpg",
      "alt": "The gold fish opener with a bottle of tonic water",
-     "styled": false
+     "styled": false,
+     "fit": "cover",
+     "pos": "50% 50%"
     }
    ],
    "facts": [
