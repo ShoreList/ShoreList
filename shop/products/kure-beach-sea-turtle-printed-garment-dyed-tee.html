@@ -39,7 +39,7 @@ window.addEventListener('load',function(){
 </head>
 <body class="ev-page">
 <a class="skip-link" href="#main">Skip to content</a>
-<nav class="ev-nav" aria-label="Primary"><a class="nav-logo" href="/" aria-label="ShoreList home">Shore<span>List</span></a><div class="nav-right"><a href="/shop">Shop</a><a href="/shop/kure-beach">Kure Beach</a><a href="/gift-finder">Gift finder</a></div></nav>
+<nav class="ev-nav shop-mini" aria-label="Primary"><a class="nav-logo" href="/" aria-label="ShoreList home">Shore<span>List</span></a><div class="nav-right"><a class="sm-shop" href="/shop">Shop</a><a href="/shop/kure-beach">Kure Beach</a><a href="/gift-finder">Gift finder</a><button type="button" class="sl-srch" aria-label="Search ShoreList"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>Search</span></button></div></nav>
 <main id="main" class="pp">
 <p class="pp-crumb"><a href="/shop">Shop</a> <span aria-hidden="true">/</span> <a href="/shop/kure-beach">Kure Beach</a></p>
 <div class="pp-grid">
@@ -73,6 +73,18 @@ window.addEventListener('load',function(){
 <script src="/attrib.js" defer></script>
 <script src="/shop-cart.js" defer></script>
 <script src="/shop-promo.js" defer></script>
+<script>
+(function(){
+  var b=document.querySelector('.shop-mini .sl-srch');if(!b)return;
+  b.addEventListener('click',function(){
+    if(window.ShorePlus&&window.ShorePlus.open){window.ShorePlus.open('shop');return;}
+    if(b.getAttribute('aria-busy')==='true')return;
+    b.setAttribute('aria-busy','true');
+    if(!document.querySelector('script[data-sl-src="/shore-plus.js"]')){var s=document.createElement('script');s.src='/shore-plus.js';s.setAttribute('data-sl-src','/shore-plus.js');document.body.appendChild(s);}
+    var n=0;(function wait(){if(window.ShorePlus&&window.ShorePlus.open){b.removeAttribute('aria-busy');window.ShorePlus.open('shop');}else if(++n<30){setTimeout(wait,100);}else{location.href='/shop';}})();
+  });
+})();
+</script>
 <script>
 (function(){
   var main=document.getElementById('ppImg'),price=document.getElementById('ppPrice');
