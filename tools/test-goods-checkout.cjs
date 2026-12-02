@@ -536,7 +536,7 @@ test('wiring: catalog blocked publicly, functions bundle the catalog, schedules 
   assert(!/[–—]|&mdash;|&ndash;/.test(page.replace(/<script[\s\S]*?<\/script>/g, '')));
   assert(/goods-success/.test(fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8')));
   for (const d of fs.readdirSync(path.join(FN, '_suppliers'))) assert(!/^(index|_suppliers)\.js$/.test(d), 'would deploy as a function');
-  for (const f of ['_goods.js', '_fulfill.js', '_supplier-registry.js', 'create-goods-checkout.js', 'get-goods-session.js', 'sync-supplier-orders.js', 'check-supplier-drift.js', '_suppliers/printify.js', '_suppliers/cj.js', '_suppliers/manual.js']) assert(!/[–—]/.test(fs.readFileSync(path.join(FN, f), 'utf8')), f + ' has a dash');
+  for (const f of ['_goods.js', '_fulfill.js', '_supplier-registry.js', 'create-goods-checkout.js', 'get-goods-session.js', 'sync-supplier-orders.mjs', 'check-supplier-drift.js', '_suppliers/printify.js', '_suppliers/cj.js', '_suppliers/manual.js']) assert(!/[–—]/.test(fs.readFileSync(path.join(FN, f), 'utf8')), f + ' has a dash');
 });
 test('wiring: no real supplier or Stripe URL is ever called by these tests (fetch is mocked everywhere)', async () => {
   mockFetch(() => ({ body: {} })); assert.strictEqual(typeof global.fetch, 'function'); await global.fetch('https://api.printify.com/x'); assert.strictEqual(calls.length, 1);
