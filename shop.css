@@ -179,8 +179,9 @@ details.tools[open]>summary::after{content:"\2212"}
 @media(hover:hover){.card:hover .ph img.p2{opacity:1}}
 .card .bd{padding-top:14px;display:flex;flex-direction:column;gap:4px;flex:1}
 .card h3{font-family:var(--text);font-weight:400;font-size:1.02rem;line-height:1.3;letter-spacing:0}
-.card h3 button{all:unset;cursor:pointer;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.card h3 button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.card h3 button,.card h3 a[data-qv]{all:unset;cursor:pointer;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card h3 button:focus-visible,.card h3 a[data-qv]:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.card .made-note{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .card .row{display:flex;align-items:center;gap:10px}
 .price{font:500 .95rem var(--sans)}
 .made-note,.trust{margin:6px 0 0;font:400 12px/1.4 var(--sans);color:#3d4d5c}
@@ -191,7 +192,7 @@ details.tools[open]>summary::after{content:"\2212"}
 .soon-card .meta{font-size:.9rem}
 .more-row{display:flex;justify-content:center;margin-top:40px}
 .empty{grid-column:1/-1}
-@media(pointer:coarse){.card h3 button{padding:12px 0}.tlink{min-height:44px;display:inline-flex;align-items:center}}
+@media(pointer:coarse){.card h3 button,.card h3 a[data-qv]{padding:12px 0}.tlink{min-height:44px;display:inline-flex;align-items:center}}
 
 /* sign up */
 .drop{margin-top:var(--sp);background:var(--navy);color:var(--on-navy);padding:64px 0}

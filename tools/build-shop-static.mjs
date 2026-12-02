@@ -44,7 +44,7 @@ const houseGroups = (houseBook.groups || []).map((g) => ({ ...g, n: house.filter
 const houseBand = !house.length ? '' : (() => {
   const picks = [...HOUSE_BAND.map((id) => houseById.get(id)).filter(Boolean), ...house.filter((i) => !HOUSE_BAND.includes(i.id))].slice(0, 4);
   const groups = houseGroups.length ? `<p class="bh-groups">${houseGroups.map((g) => `<a href="/shop/home-decor#${esc(g.id)}">${esc(g.name)} <span>${g.n}</span></a>`).join('')}</p>` : '';
-  return `<section class="bh-band" id="gear-home" aria-labelledby="bhH"><div class="bh-band-tx"><p class="bh-kick">Picked by ShoreList</p><h2 id="bhH">Gear and Home</h2><p>Unbranded pieces from independent makers and suppliers, picked by ShoreList: throws, pillows, a lamp and baskets for the house, a Turkish towel and totes for the beach, a surf changing poncho and a bottle opener for the bar cart. Each ships directly from its maker and checks out in the same bag as your Originals.</p>${groups}<a class="sbtn" href="/shop/home-decor">Shop Gear and Home</a></div><ul class="bh-band-grid">${picks.map((i) => `<li><a href="/shop/products/${esc(houseHandle(i.url))}"><span class="bh-ph"><img src="${esc(i.img.replace(/_1000x(\.\w+)$/, '_480x$1'))}" alt="${esc(i.alt)}"${i.fit === 'cover' ? ` class="fit-c" style="object-position:${esc(i.pos || '50% 50%')}"` : ''} loading="lazy" decoding="async" width="480" height="600"/></span><b>${esc(i.name)}</b><i>${esc(money(i))}</i><small>${esc(i.maker || i.vendor || '')}</small></a></li>`).join('')}</ul></section>`;
+  return `<section class="bh-band" id="gear-home" aria-labelledby="bhH"><div class="bh-band-tx"><p class="bh-kick">Picked by ShoreList</p><h2 id="bhH">Gear and Home</h2><p>Unbranded pieces from independent makers and suppliers, ${house.length} in all, picked by ShoreList: throws, pillows, a lamp and baskets for the house, a Turkish towel and totes for the beach, a surf changing poncho and a bottle opener for the bar cart. Each ships directly from its maker and checks out in the same bag as your Originals. Here are ${picks.length} of them; see all ${house.length} in Gear and Home.</p>${groups}<a class="sbtn" href="/shop/home-decor">Shop Gear and Home</a></div><ul class="bh-band-grid">${picks.map((i) => `<li><a href="/shop/products/${esc(houseHandle(i.url))}"><span class="bh-ph"><img src="${esc(i.img.replace(/_1000x(\.\w+)$/, '_480x$1'))}" alt="${esc(i.alt)}"${i.fit === 'cover' ? ` class="fit-c" style="object-position:${esc(i.pos || '50% 50%')}"` : ''} loading="lazy" decoding="async" width="480" height="600"/></span><b>${esc(i.name)}</b><i>${esc(money(i))}</i><small>${esc(i.maker || i.vendor || '')}</small></a></li>`).join('')}</ul></section>`;
 })();
 // Originals tiles that are not on-page filters (so no data-coll).
 const shopifyCollections = [
@@ -68,17 +68,22 @@ const remoteLead = wbFeat[0] ? sized(leadOf(wbFeat[0]), 480) : '';
 const mirroredSource = 'https://cdn.shopify.com/s/files/1/0686/5213/8580/files/180126218099143496_2048_480x.jpg?v=1795318122';
 const mirroredLead = '/shop-art/sloop-crewneck-480-1795318122.jpg';
 const lcpSrc = remoteLead === mirroredSource && fs.existsSync('.' + mirroredLead) ? mirroredLead : remoteLead;
+// A card title is a real link to the product's own page where one exists, so crawlers and visitors without JavaScript reach it.
+// With JavaScript, a plain click opens the quick view instead (onGrid), and a modified click opens the page.
+const titleLink = (i) => fs.existsSync(`shop/products/${i.id}.html`)
+  ? `<a href="/shop/products/${esc(i.id)}" data-qv="${esc(i.id)}" aria-haspopup="dialog">${esc(splitName(i.name))}</a>`
+  : `<button type="button" data-qv="${esc(i.id)}" aria-haspopup="dialog">${esc(splitName(i.name))}</button>`;
 const wbCards = wbFeat.map((i, k) => {
   const f = k === 0 ? lcpSrc : sized(leadOf(i), 480);
   // Only card 1 (same-origin copy) loads before first paint: a second eager Shopify CDN image opened another origin in the
   // LCP window (speed gate diagnosis, Dec 2), and a sync decode held the paint. Card 1 stays eager and high priority.
   const pri = k === 0 ? 'fetchpriority="high" loading="eager"' : 'fetchpriority="low" loading="lazy"';
   const decoding = 'async';
-  return `<article class="card"><div class="ph" data-qv="${esc(i.id)}"><img class="p1" src="${esc(f)}" alt="${esc(i.alt || i.name)}" ${pri} decoding="${decoding}" width="800" height="1000"/></div><div class="bd"><h3><button type="button" data-qv="${esc(i.id)}" aria-haspopup="dialog">${esc(splitName(i.name))}</button></h3><div class="row"><span class="price">${esc(money(i))}</span></div><p class="made-note">Made to order. Free US shipping on orders of $75 or more. Tax and the delivery estimate are shown at checkout.</p></div></article>`;
+  return `<article class="card"><div class="ph" data-qv="${esc(i.id)}"><img class="p1" src="${esc(f)}" alt="${esc(i.alt || i.name)}" ${pri} decoding="${decoding}" width="800" height="1000"/></div><div class="bd"><h3>${titleLink(i)}</h3><div class="row"><span class="price">${esc(money(i))}</span></div><p class="made-note">${esc(i.meta || '')}</p></div></article>`;
 });
 const cards = firstScreen.map((i) => {
   const f = sized(leadOf(i), 480);
-  return `<article class="card"><div class="ph" data-qv="${esc(i.id)}"><img class="p1" src="${esc(f)}" alt="${esc(i.alt || i.name)}" fetchpriority="low" loading="lazy" decoding="async" width="800" height="1000"/></div><div class="bd"><h3><button type="button" data-qv="${esc(i.id)}" aria-haspopup="dialog">${esc(splitName(i.name))}</button></h3><div class="row"><span class="price">${esc(money(i))}</span></div><p class="made-note">Made to order. Free US shipping on orders of $75 or more. Tax and the delivery estimate are shown at checkout.</p></div></article>`;
+  return `<article class="card"><div class="ph" data-qv="${esc(i.id)}"><img class="p1" src="${esc(f)}" alt="${esc(i.alt || i.name)}" fetchpriority="low" loading="lazy" decoding="async" width="800" height="1000"/></div><div class="bd"><h3>${titleLink(i)}</h3><div class="row"><span class="price">${esc(money(i))}</span></div><p class="made-note">${esc(i.meta || '')}</p></div></article>`;
 });
 const lcp = lcpSrc ? `<link rel="preconnect" href="https://cdn.shopify.com" crossorigin>\n<link rel="preload" as="image" href="${esc(lcpSrc)}" fetchpriority="high" media="(max-width: 899px)">` : '';
 
