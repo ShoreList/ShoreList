@@ -132,7 +132,10 @@
         if (water) set(hud, 'data-hud', 'water', water);
         if (surf) set(hud, 'data-hud', 'surf', surf);
         if (tide) set(hud, 'data-hud', 'tide', tide);
-        if (hud) hud.classList.add('is-live');
+        if (hud) {
+          ['water', 'surf', 'tide'].forEach(function (k) { var b = hud.querySelector('[data-hud="' + k + '"]'); if (b && /^--/.test(b.textContent)) b.parentNode.hidden = true; });
+          hud.classList.add('is-live');
+        }
         if (hud) hud.setAttribute('aria-label', 'Live at Wrightsville Beach: air ' + Math.round(x.temp) + ' degrees' + (water ? ', water ' + (est ? 'about ' : '') + Math.round(x.waterF) + ' degrees' : '') + (tide ? ', next tide ' + tide : '') + (surf ? ', surf ' + surf : '') + '. See the full beach report');
         set(card, 'data-pv', 'air', air);
         if (note) {

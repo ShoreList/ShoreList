@@ -125,7 +125,7 @@ html[data-sale="SHOREFRIDAY15"] .hero,html[data-sale="SHORECYBER15"] .hero{paddi
 .hero-static .hud-cell b{font:500 1.05rem/1 var(--sl-font-mono);font-variant-numeric:tabular-nums;letter-spacing:-.01em;color:#F4F1EA;white-space:nowrap}
 .hero-static .hero-hud:hover,.hero-static .hero-hud:focus-visible{border-color:rgba(217,199,163,.7)}
 @keyframes hudping{0%{box-shadow:0 0 0 0 rgba(159,195,184,.6)}70%,100%{box-shadow:0 0 0 9px rgba(159,195,184,0)}}
-.hero-static .hero-hud{transition:opacity .5s,visibility .5s}.hero-static .hero-hud:not(.is-live){opacity:0;visibility:hidden;pointer-events:none}
+.hero-static .hero-hud{transition:opacity .5s,visibility .5s}.hero-static .hero-hud:not(.is-live){opacity:0;visibility:hidden;pointer-events:none}.hero-static .hero-hud>span[hidden]{display:none!important}
 @keyframes heroDrift{from{transform:scale(1.02)}to{transform:scale(1.1) translate3d(-1.2%,-1%,0)}}
 .hero-static .hero-photo{animation:heroDrift 28s ease-in-out infinite alternate}
 @media(max-width:420px){.hero-static .hero-hud>span{padding:8px 10px}.hero-static .hud-tide{display:none!important}}
@@ -475,7 +475,7 @@ window.addEventListener('load',function(){
         <li class="pv-b"><a class="hx-tile pv-card pv-photo" href="/events/this-weekend"><span class="pv-ph"><img src="/img/hero/riverwalk-bridge-1080.webp" alt="The Wilmington Riverwalk and the Cape Fear Memorial Bridge at dusk" width="1080" height="771" loading="lazy" decoding="async"></span><span class="pv-tag">This weekend</span><span class="pv-txt"><b>Events this weekend</b><span class="d" data-plan="weekend">Dated listings, Saturday and Sunday</span></span><span class="pv-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
         <li class="pv-c"><a class="hx-tile pv-card pv-photo pv-wx" href="/wilmington-weather"><span class="pv-ph"><picture><source type="image/avif" srcset="/img/hero-mobile/wb-twilight.avif"><img src="/img/hero-mobile/wb-twilight.webp" alt="Waves rolling onto Wrightsville Beach seen from the pier" width="960" height="638" loading="lazy" decoding="async"></picture></span><span class="pv-tag"><span class="pv-live" aria-hidden="true"></span>Live</span><span class="pv-read" aria-hidden="true"><span data-pv="air"></span></span><span class="pv-txt"><b>Live weather and surf</b><span class="d" data-plan="weather">Forecast, tides and water temperature</span></span><span class="pv-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
         <li class="pv-d"><a class="hx-tile pv-card pv-photo" href="/where-to-stay"><span class="pv-ph"><picture><source type="image/avif" srcset="/img/hero-mobile/wb-golden.avif"><img src="/img/hero-mobile/wb-golden.webp" alt="Sunset over the beach houses and surf at Wrightsville Beach" width="960" height="638" loading="lazy" decoding="async"></picture></span><span class="pv-tag">Stay</span><span class="pv-txt"><b>Where to stay</b><span class="d">Downtown, the beaches and midtown</span></span><span class="pv-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
-        <li class="pv-e"><a class="hx-tile pv-card pv-glass" href="/shore-picks"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v8a2 2 0 0 0 2 2v8M11 3v8a2 2 0 0 1-2 2M9 3v6M17 21V3c-2.2 1.2-3 4-3 7v3h3"/><path class="f" d="M17 3c-2.2 1.2-3 4-3 7v3h3z"/></svg></span><span class="pv-txt"><b>Where to eat</b><span class="d">Shore Picks: restaurants and caf&eacute;s</span></span><span class="pv-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+        <li class="pv-e"><a class="hx-tile pv-card pv-glass" href="/shore-picks"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v8a2 2 0 0 0 2 2v8M11 3v8a2 2 0 0 1-2 2M9 3v6M17 21V3c-2.2 1.2-3 4-3 7v3h3"/><path class="f" d="M17 3c-2.2 1.2-3 4-3 7v3h3z"/></svg></span><span class="pv-chips" aria-hidden="true"><i>Eat &amp; drink</i><i>Coffee</i><i>Nightlife</i></span><span class="pv-txt"><b>Where to eat</b><span class="d">Shore Picks: restaurants and caf&eacute;s</span></span><span class="pv-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
         <li class="pv-f"><a class="hx-tile pv-card pv-glass pv-ai" href="/planner"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.6a2 2 0 0 0 1.5 1.5L21 12l-5.6 1.9a2 2 0 0 0-1.5 1.5L12 21l-1.9-5.6a2 2 0 0 0-1.5-1.5L3 12l5.6-1.9a2 2 0 0 0 1.5-1.5z"/><path class="f" d="M12 3l1.9 5.6a2 2 0 0 0 1.5 1.5L21 12l-5.6 1.9a2 2 0 0 0-1.5 1.5L12 21l-1.9-5.6a2 2 0 0 0-1.5-1.5L3 12l5.6-1.9a2 2 0 0 0 1.5-1.5z"/></svg></span><span class="pv-txt"><b>Trip planner</b><span class="d">Build a day around your group</span></span><span class="pv-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
         <li class="pv-g"><a class="hx-tile pv-card pv-glass" href="/wilmington-nc-faq"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="f" cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM9.2 9a3 3 0 0 1 5.8 1c0 2-3 2.6-3 4.2M12 17.5h.01"/></svg></span><span class="pv-txt"><b>Visitor FAQ</b><span class="d">The basics, beaches and booking</span></span><span class="pv-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
         <li class="pv-h"><a class="hx-tile pv-card pv-glass" href="/map"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6.5V20l6-2.5 6 2.5 6-2.5V4l-6 2.5zM9 4v13.5M15 6.5V20"/><circle class="f" cx="12" cy="10" r="2.2"/></svg></span><span class="pv-txt"><b>Map</b><span class="d">See it all in one view</span></span><span class="pv-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
@@ -864,12 +864,15 @@ a.wk-link,a.more,a.pc-link,a.c-link,a.c-dir{display:inline-block;padding:5px 0}
 /* ShoreList design tokens: the single source of truth for color and type. Linked last on every page.
    Palette: Harbor Navy, Sailcloth, Dune Sand, Sea Glass, Signal Red (one small accent), Weathered Teak (optional).
    Type: Libre Caslon Display (headlines, wordmark), Libre Caslon Text (product names), DM Sans (UI, body), DM Mono (captions). */
+/* DM Mono, self-hosted (SIL OFL 1.1, fonts/OFL-DM-Mono.txt) so captions show the brand mono on the first visit. */
+@font-face{font-family:'SL Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/dm-mono-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'SL Mono';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/dm-mono-500-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{
   --sl-navy:#0E1F33; --sl-sailcloth:#F4F1EA; --sl-sand:#D9C7A3; --sl-seaglass:#9FC3B8; --sl-signal:#B5362F; --sl-teak:#8A5A3B;
   --sl-font-display:'Libre Caslon Display',Georgia,'Times New Roman',serif;
   --sl-font-text:'Libre Caslon Text',Georgia,'Times New Roman',serif;
   --sl-font-ui:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --sl-font-mono:'DM Mono',ui-monospace,'SFMono-Regular',Menlo,monospace;
+  --sl-font-mono:'SL Mono','DM Mono',ui-monospace,'SFMono-Regular',Menlo,monospace;
   --sl-radius:2px;
   --lx-gold:#0E1F33; --lx-shadow:none; --lx-shadow-hi:none;
 }
@@ -1408,17 +1411,27 @@ main #explore .cats-grid .cat .cat-live{font-size:.75rem}
 @media(max-width:359px){
  .pv-grid{grid-template-columns:1fr!important;grid-template-areas:"a" "b" "c" "d" "e" "f" "g" "h"!important}
  .hx-plan .pv-card,.hx-plan .pv-b .pv-card,.hx-plan .pv-c .pv-card{min-height:200px}
+ .hx-plan .pv-glass,.hx-plan .pv-f .pv-card{min-height:120px}
  .hx-plan .pv-d .pv-ph img{object-position:50% 30%}
+}
+/* Where to eat: the three Shore Picks sections as quiet chips (desktop, where the card is roomy) */
+.pv-chips{display:none}
+@media(min-width:1021px){
+ .pv-chips{position:absolute;top:22px;right:18px;left:84px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+ .pv-chips i{font:500 12px/1 var(--sl-font-mono);font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:rgba(244,241,234,.82);padding:7px 9px;border:1px solid rgba(244,241,234,.18);background:rgba(244,241,234,.04)}
 }
 /* ShoreList design tokens: the single source of truth for color and type. Linked last on every page.
    Palette: Harbor Navy, Sailcloth, Dune Sand, Sea Glass, Signal Red (one small accent), Weathered Teak (optional).
    Type: Libre Caslon Display (headlines, wordmark), Libre Caslon Text (product names), DM Sans (UI, body), DM Mono (captions). */
+/* DM Mono, self-hosted (SIL OFL 1.1, fonts/OFL-DM-Mono.txt) so captions show the brand mono on the first visit. */
+@font-face{font-family:'SL Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/dm-mono-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'SL Mono';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/dm-mono-500-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{
   --sl-navy:#0E1F33; --sl-sailcloth:#F4F1EA; --sl-sand:#D9C7A3; --sl-seaglass:#9FC3B8; --sl-signal:#B5362F; --sl-teak:#8A5A3B;
   --sl-font-display:'Libre Caslon Display',Georgia,'Times New Roman',serif;
   --sl-font-text:'Libre Caslon Text',Georgia,'Times New Roman',serif;
   --sl-font-ui:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --sl-font-mono:'DM Mono',ui-monospace,'SFMono-Regular',Menlo,monospace;
+  --sl-font-mono:'SL Mono','DM Mono',ui-monospace,'SFMono-Regular',Menlo,monospace;
   --sl-radius:2px;
   --lx-gold:#0E1F33; --lx-shadow:none; --lx-shadow-hi:none;
 }

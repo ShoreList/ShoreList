@@ -446,5 +446,12 @@ main #explore .cats-grid .cat .cat-live{font-size:.75rem}
 @media(max-width:359px){
  .pv-grid{grid-template-columns:1fr!important;grid-template-areas:"a" "b" "c" "d" "e" "f" "g" "h"!important}
  .hx-plan .pv-card,.hx-plan .pv-b .pv-card,.hx-plan .pv-c .pv-card{min-height:200px}
+ .hx-plan .pv-glass,.hx-plan .pv-f .pv-card{min-height:120px}
  .hx-plan .pv-d .pv-ph img{object-position:50% 30%}
+}
+/* Where to eat: the three Shore Picks sections as quiet chips (desktop, where the card is roomy) */
+.pv-chips{display:none}
+@media(min-width:1021px){
+ .pv-chips{position:absolute;top:22px;right:18px;left:84px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+ .pv-chips i{font:500 12px/1 var(--sl-font-mono);font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:rgba(244,241,234,.82);padding:7px 9px;border:1px solid rgba(244,241,234,.18);background:rgba(244,241,234,.04)}
 }
