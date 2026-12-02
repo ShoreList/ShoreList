@@ -202,8 +202,8 @@ const giftFaq = [
   "Something that carries the town: an embroidered crewneck or cap with a Wrightsville Beach, Kure Beach or Wilmington mark, or one of the Wrightsville varsity pieces. The gift guide leads with those eight, then beanies and caps. To pair a gift with an outing, Airlie Gardens and the Wilmington Riverwalk are easy local favorites."
  ],
  [
-  "Are there Wilmington NC gifts under $20?",
-  "This guide leads with the crewnecks, the Sloop cap and the Wrightsville varsity pieces. The full shop lists every current piece and its price."
+  "Are there Wilmington NC gifts under $25?",
+  "Yes. The gifts under $25 section lists the current ones, from 3 inch vinyl stickers and can coolers to the gold fish bottle opener, each at its live shop price. The PDF guides at $14 and art print files at $12 also need no shipping."
  ],
  [
   "Will a gift arrive in time for the holidays?",
@@ -215,7 +215,7 @@ const giftFaq = [
  ],
  [
   "Can I return a gift if it does not fit?",
-  "Because each piece is made after you order, we cannot take returns for a change of mind or size preference. Damaged, defective, misprinted or wrong-size pieces are replaced at no cost when reported within 30 days of delivery. See <a href=\"/shipping-returns\">shipping and returns</a>."
+  "Because each ShoreList Original is made after you order, we cannot take returns of Originals for a change of mind or size preference. Gear and Home pieces ship from their makers, and returns depend on the maker, so write to us first. Damaged, defective, misprinted or wrong-size pieces are replaced at no cost when reported within 30 days of delivery. See <a href=\"/shipping-returns\">shipping and returns</a>."
  ]
 ];
 const sections = [
@@ -223,24 +223,72 @@ const sections = [
     ids: ['the-sloop-embroidered-crewneck-wrightsville-beach', 'the-sloop-corduroy-cap-wrightsville-beach', 'the-blue-crab-embroidered-crewneck-kure-beach', 'kure-beach-lifeguard-stand-embroidered-crewneck-sweatshirt', 'airlie-oak-framed-art-print-wrightsville-beach-and-wilmington', 'wrightsville-beach-hoodie-varsity', 'wrightsville-beach-tee-varsity', 'wrightsville-beach-signature-crewneck'] },
   { id: 'hats', h: 'Beanies and caps', p: 'Smaller than a sweatshirt, and the same stitched icon. The Sloop cap is in the list above. Check each product page for sizing.',
     ids: ['the-sloop-cuffed-beanie-wrightsville-beach', 'the-blue-crab-cuffed-beanie-kure-beach', 'the-blue-crab-corduroy-cap-kure-beach'] },
+  // By person: written around who the gift is for, never by gender. Gear and Home picks come from shop-beach-house.json.
+  { id: 'beach-day', short: 'Beach day regular', h: 'For the beach day regular', group: 'person', p: 'For the friend who is on the sand by nine and in the water by ten: a towel that dries fast, a snorkel set for the sound side, a dry bag that floats, and a tumbler that keeps ice through a long afternoon.',
+    ids: ['ciragan-turkish-towel-neutral-cotton-linen', 'surf-poncho-changing-robe-lightweight-turkish-towel', 'adventure-set', 'waterproof-floating-backpack-dry-bag-desert-sage', 'sea-oats-carolina-coast-insulated-stainless-tumbler-20-oz', 'blue-crab-carolina-coast-insulated-stainless-water-bottle-20-oz'] },
+  { id: 'host', short: 'Beach house host', h: 'For the host with the beach house', group: 'person', p: 'For whoever has the porch everyone ends up on: a throw for cool evenings, a pillow, a rope basket for the towels, and a fish bottle opener for the bar cart.',
+    ids: ['handwoven-alpaca-throw-blanket-lustrous-blue-nawi-collection', 'chios-throw-pillow-cover-16-x-24', 'navy-blue-gray-seafoam-five-stripe-rope-basket', 'antique-gold-aluminum-fish-bottle-opener', 'wrightsville-beach-sloop-printed-tea-towel', 'airlie-oak-wilmington-throw-pillow'] },
+  { id: 'missing', short: 'Misses the coast', h: 'For someone who misses the coast', group: 'person', p: 'For the person who moved away, or only gets here once a summer. Something for the wall, the mantel or the morning coffee that carries a town they love.',
+    ids: ['wrightsville-beach-sea-oats-framed-art-print', 'kure-beach-sea-turtle-framed-art-print', 'wrightsville-ornament-2026', 'airlie-oak-wilmington-ceramic-ornament', 'wrightsville-beach-sloop-printed-mug', 'kure-beach-lifeguard-stand-printed-mug'] },
+  // By price: bands follow the live price, so a piece that moves price moves band (see PRICE_BANDS below).
+  { id: 'under-25', h: 'Under $25', group: 'price', band: [0, 25], p: 'Stocking stuffers and add-ons that still feel like the coast.',
+    ids: ['sea-oats-carolina-coast-kiss-cut-vinyl-sticker-3-inch', 'blue-crab-carolina-coast-kiss-cut-vinyl-sticker-3-inch', 'carolina-beach-can-cooler', 'wrightsville-can-cooler', 'wrightsville-beach-sloop-can-cooler-sleeve', 'extra-large-canvas-tote'] },
+  { id: 'under-50', h: '$25 to $50', group: 'price', band: [25, 50], p: 'The sweet spot for a coworker, a host or a Secret Santa.',
+    ids: ['carolina-beach-lifeguard-stand-printed-mug', 'airlie-oak-wilmington-tea-towel', 'daymark-cuffed-beanie-wrightsville-beach', 'the-pelican-corduroy-cap-carolina-beach', 'kure-beach-sea-turtle-printed-canvas-tote', 'brown-pelican-carolina-coast-printed-garment-dyed-tee'] },
+  { id: 'under-100', h: '$50 to $100', group: 'price', band: [50, 100], p: 'A crewneck they will wear every winter, a framed print, or a proper snorkel set.',
+    ids: ['the-pelican-embroidered-crewneck-carolina-beach', 'wilmington-varsity-crewneck', 'carolina-beach-brown-pelican-framed-art-print', 'kure-beach-sea-turtle-printed-crewneck-sweatshirt', 'banks-channel-sunset-sail-crewneck', 'coastal-blue-silk-velvet-ikat-throw-pillow-cover-16-x-24'] },
+  { id: 'over-100', h: '$100 and up', group: 'price', band: [100, Infinity], p: 'The big gift under the tree: handwoven throws, a lamp and serious water gear.',
+    ids: ['handwoven-alpaca-throw-blanket-copper-navy-camilo-kallpa-collection', 'blue-floral-jacquard-woven-throw-blanket-reversible-cotton-throw-made-in-usa-addy-delft', 'contemporary-rattan-table-lamp-with-linen-shade-natural-matte-black-white', 'explorer-set', 'balance-point-handwoven-straw-sisal-basket-tote-bag', 'urchin-sage-tufted-pillow'] },
 ];
+// Gear and Home pieces for the guide: catalog card fields, with a short line written for the card (the shop data's meta runs long).
+const houseLine = {
+  'ciragan-turkish-towel-neutral-cotton-linen': 'A cotton and linen Turkish towel that packs flat and dries fast.',
+  'surf-poncho-changing-robe-lightweight-turkish-towel': 'A hooded Turkish towel poncho for changing on the beach.',
+  'adventure-set': 'Cressi mask, snorkel and fins in one set, for calm water.',
+  'explorer-set': 'Cressi mask, dry snorkel and fins, a step up for longer swims.',
+  'waterproof-floating-backpack-dry-bag-desert-sage': 'A roll-top dry backpack that floats if it goes over the side.',
+  'handwoven-alpaca-throw-blanket-lustrous-blue-nawi-collection': 'A handwoven alpaca throw in lustrous blue.',
+  'handwoven-alpaca-throw-blanket-copper-navy-camilo-kallpa-collection': 'A handwoven alpaca throw in copper and navy.',
+  'chios-throw-pillow-cover-16-x-24': 'A 16 by 24 inch lumbar pillow cover in a woven coastal stripe.',
+  'navy-blue-gray-seafoam-five-stripe-rope-basket': 'A rope basket in navy, gray and seafoam stripes.',
+  'antique-gold-aluminum-fish-bottle-opener': 'A cast aluminum fish with a bottle opener in the tail.',
+  'extra-large-canvas-tote': 'An extra large canvas tote for towels, chairs and the cooler.',
+  'coastal-blue-silk-velvet-ikat-throw-pillow-cover-16-x-24': 'A silk velvet ikat lumbar pillow cover in coastal blue.',
+  'blue-floral-jacquard-woven-throw-blanket-reversible-cotton-throw-made-in-usa-addy-delft': 'A reversible cotton jacquard throw, woven in the USA.',
+  'contemporary-rattan-table-lamp-with-linen-shade-natural-matte-black-white': 'A rattan table lamp with a linen shade.',
+  'balance-point-handwoven-straw-sisal-basket-tote-bag': 'A handwoven sisal basket tote for the market or the beach.',
+  'urchin-sage-tufted-pillow': 'A hand-tufted pillow with a sage sea urchin motif.',
+};
+const houseById = new Map((Array.isArray(houseBook.items) ? houseBook.items : []).map((i) => [i.id, { ...i, meta: houseLine[i.id] || String(i.meta || '').split(/(?<=\.)\s/)[0] }]));
+const giftItem = (id) => byId.get(id) || houseById.get(id);
 const money = (n) => (Math.round(n * 100) % 100 === 0 ? n.toFixed(0) : n.toFixed(2));
 const price = (i) => `${i.from ? 'From ' : ''}$${money(i.price)}`;
 const cardPhoto = (i) => `<img src="${esc(i.img)}" alt="${esc(i.alt)}" width="800" height="1000" loading="lazy" decoding="async"/>` +
   (i.lookbookGenerator === 'Higgsfield' || i.lookbookGenerator === 'ChatGPT' ? '<small class="gg-line">AI-generated lookbook</small>' : '');
 const card = (i) => `<li><a href="${esc(i.url)}" data-item-id="${esc(i.id)}">${cardPhoto(i)}<span class="gg-name">${esc(i.name)}</span><span class="gg-price">${price(i)}</span><span class="gg-line">${esc(i.meta)}</span></a></li>`;
 const used = [];
-const giftSections = sections.map((s) => {
-  const items = s.ids.map((id) => byId.get(id)).filter(Boolean); // an item that left the catalog drops out of the guide; it returns when it is back in items[]
-  if (!items.length) return '';
-  items.forEach((i) => used.push(i));
-  return `<section class="gg-sec" id="${s.id}" aria-labelledby="${s.id}-h"><h2 id="${s.id}-h">${s.h}</h2><p>${s.p}</p><ul class="gg-grid">${items.map(card).join('')}</ul></section>`;
-}).filter(Boolean).join('\n');
+const inBand = (s, i) => !s.band || (i.price >= s.band[0] && i.price < s.band[1]); // a piece whose price left its band drops out of that band
+const live = sections.map((s) => ({ ...s, items: s.ids.map(giftItem).filter(Boolean).filter((i) => inBand(s, i)) })) // an item that left the catalog drops out of the guide; it returns when it is back
+  .filter((s) => s.items.length);
+{ const fish = houseById.get('antique-gold-aluminum-fish-bottle-opener'), u25 = live.find((x) => x.id === 'under-25');
+  if (fish && u25 && fish.price < 25 && live.some((x) => x.id === 'host' && x.items.includes(fish))) u25.p += ` The gold fish bottle opener, shown above for the beach house host, is ${price(fish)} too.`; }
+const secHtml = (s) => {
+  s.items.forEach((i) => { if (!used.includes(i)) used.push(i); });
+  return `<section class="gg-sec" id="${s.id}" aria-labelledby="${s.id}-h"><h2 id="${s.id}-h">${s.h}</h2><p>${s.p}</p><ul class="gg-grid">${s.items.map(card).join('')}</ul></section>`;
+};
+const jumpGroup = (g, label) => { const l = live.filter((s) => s.group === g); return l.length ? `<p class="gg-jump-row"><span>${label}</span>${l.map((s) => `<a href="#${s.id}">${s.short || s.h}</a>`).join('')}</p>` : ''; };
+const giftJump = live.some((s) => s.group) ? `<nav class="gg-jump" aria-label="Gift guide sections">${jumpGroup('person', 'By person')}${jumpGroup('price', 'By price')}</nav>` : '';
+const giftSections = live.filter((s) => !s.group).map(secHtml).join('\n');
+const giftPerson = live.filter((s) => s.group === 'person').map(secHtml).join('\n');
+const giftPrice = live.filter((s) => s.group === 'price').map(secHtml).join('\n');
 const giftFaqHtml = `<section class="tp-faq" id="faq"><h2>Gift questions</h2>${giftFaq.map(([q, a]) => `<h3>${q}</h3><p>${a}</p>`).join('')}</section>`;
 const giftBody = `<p class="order-by">${holidayDelivery}</p>
 <p class="made-note">Free US shipping on orders $75+, applied automatically at checkout.</p>
-<p>Prices and links come straight from the shop, so what you see here is what you pay before shipping and tax. Everything is made to order. Shipping and delivery estimates for your address are shown at checkout, and the <a href="/shipping-returns">shipping and returns page</a> covers the rest.</p>
+<p>Prices and links come straight from the shop, so what you see here is what you pay before shipping and tax. ShoreList Originals are made to order, and Gear and Home pieces ship directly from their makers. Shipping and delivery estimates for your address are shown at checkout, and the <a href="/shipping-returns">shipping and returns page</a> covers the rest.</p>
+${giftJump}
 ${giftSections}
+${giftPerson ? `<h2 class="gg-band">Gifts by person</h2>\n${giftPerson}` : ''}
+${giftPrice ? `<h2 class="gg-band">Gifts by price</h2>\n${giftPrice}` : ''}
 <section class="gg-sec" id="no-shipping" aria-labelledby="ns-h"><h2 id="ns-h">Nothing to ship</h2>
 <p>For a visitor coming to town, the <a href="/guides">PDF guides</a> are $14 each and download right after checkout, including Wilmington Holidays 2026. The <a href="/prints">art prints</a> are $12 each as print-ready files. Seven percent North Carolina sales tax is added at checkout on both.</p></section>
 ${giftFaqHtml}
@@ -251,7 +299,7 @@ const out = {
   'size-guide.html': page({ slug: 'size-guide', title: 'Size Guide | ShoreList Shop', desc: 'Garment measurements for ShoreList embroidered crewnecks in inches, how to measure a piece you own, and who to ask when a size is not listed.', eye: 'Size guide', h1: 'Fit, <em>measured</em>', lede: 'Every piece is made to order, so the right size matters. Here are the real numbers where we have them, and a straight answer where we do not.', body: sizeBody }),
   'shipping-returns.html': page({ slug: 'shipping-returns', title: 'Shipping and Returns | ShoreList Shop', desc: 'How ShoreList orders are made, how long they take, and what happens if a piece arrives damaged, defective or misprinted. Plain answers, nothing buried.', eye: 'Shipping and returns', h1: 'Shipping &amp; returns, <em>plainly</em>', lede: 'ShoreList Originals are made to order and shipped by our partners, Gear and Home pieces ship from their makers, and anything that arrives wrong gets fixed. Here is exactly how that works.', body: shipBody,
     ld: [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] }),
-  'gift-guide.html': page({ slug: 'gift-guide', title: 'Coastal Carolina Gift Guide | ShoreList Shop', desc: 'A coastal Carolina gift guide from the ShoreList shop, leading with embroidered crewnecks, the Sloop cap and the Wrightsville varsity pieces, at current prices.', eye: 'Gift guide', h1: 'Gifts for people who <em>love the coast</em>', lede: 'This Wilmington NC gift guide leads with eight coastal Carolina pieces: the Sloop crewneck and cap, the Blue Crab crewneck, the Kure Beach lifeguard crewneck, the Airlie Oak framed print, and the Wrightsville varsity hoodie, tee and signature crewneck. Every item is in the shop today at its current price, and everything is made to order.', body: giftBody, orderBy: true, ogImage: `${SITE}/img/hero/wb-banks-1920.webp`, ld: [...(giftLd ? [giftLd] : []), { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: giftFaq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) }], wide: true }),
+  'gift-guide.html': page({ slug: 'gift-guide', title: 'Coastal Carolina Gift Guide | ShoreList Shop', desc: 'Coastal Carolina and Wilmington NC gift guide by person and price: embroidered crewnecks, caps, beach gear and beach house decor, under $25 to $100 and up.', eye: 'Gift guide', h1: 'Gifts for people who <em>love the coast</em>', lede: 'This Wilmington NC gift guide leads with eight coastal Carolina pieces: the Sloop crewneck and cap, the Blue Crab crewneck, the Kure Beach lifeguard crewneck, the Airlie Oak framed print, and the Wrightsville varsity hoodie, tee and signature crewneck. After those come gifts by person, for the beach day regular, the beach house host and someone who misses the coast, then gifts by price from under $25 to $100 and up. Every item is in the shop today at its current price.', body: giftBody, orderBy: true, ogImage: `${SITE}/img/hero/wb-banks-1920.webp`, ld: [...(giftLd ? [giftLd] : []), { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: giftFaq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) }], wide: true }),
 };
 
 // ------------------------------------------------------------ town shop pages

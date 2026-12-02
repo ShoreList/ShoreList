@@ -456,6 +456,34 @@ test('shop-cart: Shopify checkout retains first-touch campaign slugs and exclude
     assert.strictEqual(href, fallback);
   }
 });
+test('shop-cart: a gift note travels as the Shopify order note with a gift attribute, cleaned and capped; no note when off', () => {
+  const { win, store, made } = runCart();
+  store.slBag = JSON.stringify([{ id: '12345', qty: 1, price: 25, handle: 'test-tee', name: 'Test Tee' }]);
+  win.ShoreAttrib.get = () => ({});
+  win.ShoreBag.open();
+  const drawer = made.filter((element) => element.tag === 'dialog')[1];
+  assert.match(drawer.querySelector('.slbag-in').innerHTML, /Sending it as a gift\?/);
+  assert.match(drawer.querySelector('.slbag-in').innerHTML, /may not be printed in the box/);
+  let href;
+  const checkout = { id: 'slbagPay', setAttribute(name, value) { href = value; } };
+  const click = () => drawer.listeners.click.forEach((handler) => handler({ target: checkout, preventDefault() {} }));
+  click();
+  assert.strictEqual(new URL(href).searchParams.get('note'), null, 'no note while the gift box is off');
+  const box = { id: 'slbagGiftOn', checked: true }, area = { id: 'slbagGiftNote', value: 'Merry Christmas\n\nLove, Sam ' + 'x'.repeat(300) };
+  drawer.listeners.change.forEach((h) => h({ target: box }));
+  drawer.listeners.input.forEach((h) => h({ target: area }));
+  click();
+  const url = new URL(href);
+  assert.strictEqual(url.searchParams.get('attributes[gift]'), 'yes');
+  const note = url.searchParams.get('note');
+  assert.ok(note.startsWith('Gift note: Merry Christmas Love, Sam x'), note.slice(0, 40));
+  assert.ok(note.length <= 'Gift note: '.length + 200);
+  assert.ok(!/[\n\r]/.test(note));
+  drawer.listeners.change.forEach((h) => h({ target: { id: 'slbagGiftOn', checked: false } }));
+  click();
+  assert.strictEqual(new URL(href).searchParams.get('note'), null);
+  assert.strictEqual(new URL(href).searchParams.get('attributes[gift]'), null);
+});
 test('shop-cart: goods lines join the bag as their own group, honest multi-store notice, checkout posts item/variant/qty and follows the Stripe url; Shopify and Fourthwall unchanged', async () => {
   const c = runCart(); const bag = c.win.ShoreBag; assert(typeof bag.addGoods === 'function');
   assert.strictEqual(bag.addGoods({ item: 'tee', variant: 'm', name: 'Test Tee', variantLabel: 'M', cents: 2500, lead: [5, 12], max: 4 }), true);
