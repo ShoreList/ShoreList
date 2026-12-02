@@ -171,15 +171,22 @@
 
   /* ---------- instant navigation: Speculation Rules (Chromium; other browsers ignore it). Prefetch on hover, prerender on press.
      Same-site pages only; never carts, checkout, forms or anything with a query. ---------- */
-  try {
+  /* Added only after the visitor first touches, points or types, so it never competes with the first paint, and phones
+     (no hover) only speculate on press, so nothing downloads on a scroll. */
+  function addRules() {
+    ['pointerover', 'touchstart', 'keydown'].forEach(function (t) { document.removeEventListener(t, addRules, true); });
+    try {
     if (HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules') && !document.querySelector('script[type=speculationrules]')) {
+      var hover = window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches;
       var not = [{ href_matches: '/*\\?*' }, { href_matches: '/*#*' }, { href_matches: '/.netlify/*' }, { href_matches: '/api/*' }, { href_matches: '/*checkout*' }, { href_matches: '/*cart*' }, { href_matches: '/dashboard*' }, { selector_matches: '[rel~=nofollow],[download],[target=_blank],[data-no-prefetch]' }];
       var where = { and: [{ href_matches: '/*' }].concat(not.map(function (n) { return { not: n }; })) };
       var sr = document.createElement('script'); sr.type = 'speculationrules';
-      sr.textContent = JSON.stringify({ prefetch: [{ source: 'document', where: where, eagerness: 'moderate' }], prerender: [{ source: 'document', where: where, eagerness: 'conservative' }] });
+      sr.textContent = JSON.stringify({ prefetch: [{ source: 'document', where: where, eagerness: hover ? 'moderate' : 'conservative' }], prerender: [{ source: 'document', where: where, eagerness: 'conservative' }] });
       document.head.appendChild(sr);
     }
-  } catch (e) {}
+    } catch (e) {}
+  }
+  ['pointerover', 'touchstart', 'keydown'].forEach(function (t) { document.addEventListener(t, addRules, { capture: true, passive: true }); });
 
   /* ---------- UI ---------- */
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
