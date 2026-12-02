@@ -116,6 +116,20 @@
     } else loadEvents(eventList);
   }
 
+  /* ---------- Ask ShoreList: hero bar and chips open the concierge palette with the question filled in ---------- */
+  function ask(e) {
+    var a = e.target.closest && e.target.closest('[data-ask]');
+    if (!a || !w.ShorePlus) return;
+    if (e.type === 'keydown' && e.key !== ' ' && e.key !== 'Spacebar') return;
+    e.preventDefault();
+    w.ShorePlus.open('hero');
+    var q = a.getAttribute('data-ask'), inp = d.getElementById('sp-input');
+    if (q && inp) { inp.value = q; inp.dispatchEvent(new Event('input', { bubbles: true })); }
+  }
+  d.addEventListener('click', ask);
+  d.addEventListener('keydown', ask);
+  /* With the palette ready these open a dialog, so announce them as buttons; without it they stay links to the planner. */
+  if (w.ShorePlus) [].forEach.call(d.querySelectorAll('[data-ask]'), function (a) { a.setAttribute('role', 'button'); a.setAttribute('aria-haspopup', 'dialog'); });
   /* ---------- live conditions: hero HUD, Plan your visit readout and weather note (shared ShoreWX feed, Wrightsville) ---------- */
   (function () {
     var note = d.querySelector('[data-plan="weather"]'), hud = d.querySelector('.hero-hud'), card = d.querySelector('.pv-wx');

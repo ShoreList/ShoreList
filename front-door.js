@@ -34,12 +34,57 @@
   var CHIPS = [
     ['Tonight', 'tonight'],
     ['This weekend', 'this weekend'],
+    ['Kids today', 'with kids today'],
+    ['Date night', 'date night downtown'],
     ['Rainy day', 'rainy day'],
-    ['With kids', 'with kids'],
-    ['Free', 'free'],
-    ['Where to eat', 'where to eat'],
-    ['Beach report', 'beach report']
+    ['Fishing charter', 'fishing charter'],
+    ['Gifts under $25', 'gifts under $25'],
+    ['Best beach now', 'which beach is best right now'],
+    ['Free', 'free']
   ];
+
+  /* Plain-language parser: dates, budgets, towns and intents. Deterministic rules over the
+     ShoreList index, not a language model. */
+  var TOWNS = [['wrightsville', /wrightsville|\bwb\b/], ['carolina beach', /carolina beach|\bcarolina\b|pleasure island/], ['kure', /\bkure\b|fort fisher/], ['downtown', /downtown|riverwalk|historic district/]];
+  function parse(q) {
+    var n = norm(q), raw = String(q || '').toLowerCase(), out = { when: '', max: null, town: '', intents: {} };
+    if (/\btonight\b|this evening/.test(n)) out.when = 'tonight';
+    else if (/\btoday\b|right now|\bnow\b/.test(n) && !/best|conditions|beach report/.test(n)) out.when = 'today';
+    else if (/tomorrow/.test(n)) out.when = 'tomorrow';
+    else if (/weekend|saturday|sunday/.test(n)) out.when = 'weekend';
+    var m = raw.match(/(?:under|below|less than|max|up to|cheaper than)\s*\$?\s*(\d{1,4})/) || raw.match(/\$\s*(\d{1,4})\s*(?:or less|and under|max)/);
+    if (m) out.max = +m[1];
+    TOWNS.forEach(function (t) { if (!out.town && t[1].test(n)) out.town = t[0]; });
+    var I = out.intents;
+    if (/(best|which|where).*(beach|surf|swim)|beach (conditions|report)|best conditions|surf report|\bflag\b|\btide|\bweather\b/.test(n)) I.conditions = 1;
+    if (/rainy|\brains?\b|raining|indoor|storm/.test(n)) I.rain = 1;
+    if (/where to eat|\beat\b|food|dinner|lunch|brunch|coffee|restaurant|\bbar\b|drinks/.test(n)) I.picks = 1;
+    if (/with kids|\bkids?\b|family|children|toddler/.test(n)) I.kids = 1;
+    if (/\bfree\b/.test(n)) I.free = 1;
+    if (/romantic|date night|\bdate\b|anniversary|couples?|honeymoon/.test(n)) I.romance = 1;
+    if (/fishing|\bfish\b|charter|offshore|inshore/.test(n)) I.fishing = 1;
+    if (/itinerary|plan (my|a|the)|one day|day trip|\bday in\b/.test(n)) I.plan = 1;
+    if (/tonight|weekend|event|festival|concert|live music|show\b/.test(n) || out.when) I.events = 1;
+    if (/\bshop|\bgifts?\b|\bbuy\b|\bshirts?\b|\bhats?\b|hoodie|crewneck|\btees?\b|souvenir|sticker/.test(n)) I.shop = 1;
+    if (/book|tour|lesson|rent|charter|waitlist|kayak|paddle|surf lesson/.test(n)) I.book = 1;
+    return out;
+  }
+  function understand(q) {
+    var p = parse(q), L = [], I = p.intents;
+    var names = { conditions: 'live beach conditions', rain: 'rainy day', picks: 'food and drink', kids: 'good with kids', free: 'free', romance: 'date night', fishing: 'fishing', plan: 'day plan', shop: 'shop', book: 'bookable' };
+    Object.keys(names).forEach(function (k) { if (I[k]) L.push(names[k]); });
+    if (p.when) L.push({ tonight: 'tonight', today: 'today', tomorrow: 'tomorrow', weekend: 'this weekend' }[p.when]);
+    if (p.max != null) L.push('under $' + p.max);
+    if (p.town) L.push(p.town === 'downtown' ? 'downtown' : p.town.replace(/\b\w/g, function (c) { return c.toUpperCase(); }) + (p.town === 'kure' ? ' Beach' : p.town === 'wrightsville' ? ' Beach' : ''));
+    return { labels: L, parsed: p };
+  }
+  function range(when) {
+    var t = todayNY(), dow = utc(t).getUTCDay();
+    if (when === 'today' || when === 'tonight') return [t, t];
+    if (when === 'tomorrow') return [plus(t, 1), plus(t, 1)];
+    if (when === 'weekend') { var fri = dow === 0 ? plus(t, -2) : dow === 6 ? plus(t, -1) : plus(t, (5 - dow + 7) % 7); return [dow >= 5 || dow === 0 ? t : fri, plus(fri, 2)]; }
+    return null;
+  }
 
   function intentOf(q) {
     if (/beach report|weather|tide|surf report|\bflag\b|\bwind\b/.test(q)) return 'conditions';
@@ -141,19 +186,41 @@
     var src = list || items || [];
     var nq = norm(q);
     if (!nq) return suggestions(src).slice(0, n || 8);
-    var stop = { the: 1, and: 1, for: 1, with: 1, from: 1, this: 1, that: 1, your: 1, you: 1 };
-    var tokens = nq.split(' ').filter(function (t) { return t.length > 2 && !stop[t]; }), intent = intentOf(nq), scored = [];
+    var p = parse(q), I = p.intents, win = range(p.when);
+    var stop = { the: 1, and: 1, for: 1, with: 1, from: 1, this: 1, that: 1, your: 1, you: 1, what: 1, can: 1, find: 1, plan: 1, which: 1, today: 1, tonight: 1, weekend: 1, under: 1, best: 1, right: 1, now: 1, some: 1, things: 1, thing: 1, good: 1, build: 1, day: 1, one: 1 };
+    var tokens = nq.split(' ').filter(function (t) { return t.length > 2 && !stop[t] && !/^\d+$/.test(t); }), intent = intentOf(nq), scored = [];
     var order = { conditions: 6, events: 5, picks: 4, book: 3, shop: 2, guides: 1 };
     src.forEach(function (it) {
+      var b = bucket(it), price = priceOf(it), hay = norm((it.title || '') + ' ' + (it.sub || '') + ' ' + (it.kw || '') + ' ' + (it.cat || '') + ' ' + (it.area || '') + ' ' + (it.town || '') + ' ' + (it.url || '') + ' ' + (it.tags || []).join(' '));
+      /* hard filters: a budget or a date the visitor typed is never ignored */
+      if (p.max != null && (price == null || price > p.max)) return;
+      if (win && it.t === 'event' && !overlaps(it, win[0], win[1])) return;
+      if (p.when === 'tonight' && it.t === 'event' && it.time && mins(it.time) != null && mins(it.time) < 900) return;
+      if (I.shop && p.max != null && it.t !== 'shop') return;
+      if (I.fishing && !/fishing|charter|pier|inshore|offshore|angler/.test(hay)) return;
+      if (!I.shop && it.t === 'shop' && (I.kids || I.rain || I.romance || I.plan || I.events || I.conditions || I.picks)) return;
       var s = score(it, nq, tokens) + boost(it, intent);
+      if (I.kids && /museum|nature|wildlife|family|kids|all ages|aquarium|garden|science|children/.test(hay)) s += 28;
+      if (I.rain) { if (/museum|indoor|theater|theatre|market|shore picks|ghost|gallery/.test(hay)) s += 30; if (/surf|kayak|paddle|beach chair|fishing|jet/.test(hay)) s -= 40; }
+      if (I.romance) { if (/sunset|riverwalk|downtown|wine|happy hour|music|dinner|garden|art|theatre|theater|cruise|21/.test(hay)) s += 30; if (/kids|children/.test(hay)) s -= 10; }
+      if (I.fishing) { if (/fishing|charter|pier|inshore|offshore|angler/.test(hay)) s += 60; else s -= 6; }
+      if (I.picks && b === 'picks') s += 30;
+      if (I.shop && b === 'shop') s += 34;
+      if (I.shop && /gift/.test(nq) && it.t === 'shop') s += 10;
+      if (I.events && b === 'events') s += (p.when ? 34 : 18);
+      if (I.book && (it.t === 'tour' || it.t === 'cat')) s += 14;
+      if (I.plan && it.t === 'page' && /planner|plan my day|plan your trip/.test(hay)) s += 80;
+      if (I.conditions && b === 'conditions') s += 40;
+      if (p.town && hay.indexOf(p.town) > -1) s += 22;
+      if (p.max != null && price != null) s += 12;
+      if (win && it.t === 'event') s += it.verified ? 8 : 4;
       if (s <= 0) return;
-      s += (order[bucket(it)] || 0) * 0.01;
+      s += (order[b] || 0) * 0.01;
       scored.push({ it: it, s: s });
     });
     scored.sort(function (a, b) { return b.s - a.s; });
     return scored.slice(0, n || 8).map(function (x) { return x.it; });
   }
-
   function todayNY() {
     try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
     catch (e) { return new Date().toISOString().slice(0, 10); }
@@ -253,5 +320,5 @@
     return { title: title, narrative: narrative, items: chosen.slice(0, 6) };
   }
 
-  window.ShoreFront = { remember: remember, read: read, load: load, search: search, cta: cta, itinerary: itinerary, chips: CHIPS };
+  window.ShoreFront = { remember: remember, read: read, load: load, search: search, cta: cta, itinerary: itinerary, chips: CHIPS, parse: parse, understand: understand };
 })();
