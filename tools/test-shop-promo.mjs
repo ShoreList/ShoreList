@@ -108,21 +108,15 @@ test('the Christmas note is the code only after Cyber Monday and through Dec 7',
   assert.equal(render(Date.parse('2026-11-29T17:00:00Z')).code, 'off');
 });
 
-test('home and shop render the sale in HTML with the Eastern codes', () => {
-  assert.match(home, /Black Friday: 15% off applied automatically at checkout, ends 11:59 PM ET tonight/);
-  assert.match(home, /Cyber Monday: 15% off applied automatically at checkout, ends 11:59 PM ET/);
-  assert.match(home, /href="\/shop"/);
-  assert.match(home, /data-code="SHOREFRIDAY15"/);
-  assert.match(home, /data-code="SHORECYBER15"/);
-  assert.match(home, /min-height:56px/);
-  assert.match(shop, /Black Friday: 15% off applied automatically at checkout, ends 11:59 PM ET tonight/);
-  assert.match(shop, /Cyber Monday: 15% off applied automatically at checkout, ends 11:59 PM ET/);
+test('the expired Black Friday and Cyber Monday banners are gone from the HTML', () => {
+  assert.doesNotMatch(home, /Black Friday: 15% off|Cyber Monday: 15% off/);
+  assert.doesNotMatch(shop, /Black Friday: 15% off|Cyber Monday: 15% off/);
   assert.ok(shop.includes(holidayDelivery));
   assert.ok(!shop.includes('Order by Dec 8 for Christmas delivery (US standard shipping).'));
   assert.match(shop, /data-orderby/);
   assert.match(shop, /Date\.UTC\(2026,11,9,5,0,0\)/);
   assert.match(shop, /min-height:44px/);
-  assert.doesNotMatch(home.match(/class="sl-sale"[\s\S]{0,400}/)[0], /\u2014|\u2013/);
+  assert.ok(!home.includes('class="sl-sale"'));
   assert.doesNotMatch(shop.match(/class="sl-sale"[\s\S]{0,900}/)[0], /\u2014|\u2013/);
 });
 
