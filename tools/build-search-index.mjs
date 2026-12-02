@@ -65,7 +65,7 @@ const pages = [
   ['Legal and policies', 'Terms, privacy and refund policy', '/legal', 'terms privacy refund cancellation policy legal'],
   ['Gift finder', 'Ask Wrighty for ShoreList gifts under $25, $35 or $50', '/gift-finder', 'gift finder wrighty presents under 25 35 50 for him for her for the home'],
   ['Holiday gift guide', 'Wrightsville Beach holiday gifts under $25, $35 and $50', '/holiday-gift-guide', 'holiday christmas gift guide ornament wrightsville'],
-  ['Gear and Home: beach house decor picked by ShoreList', 'The second ShoreList store: unbranded throws, pillows, a rattan lamp and baskets from independent makers', '/shop/home-decor', 'gear and home beach house home decor coastal decor alpaca throw blanket pillow lamp rope basket seagrass basket'],
+  ['Gear and Home: beach house decor picked by ShoreList', 'The second ShoreList store: unbranded throws, pillows, a rattan lamp, baskets, Turkish towels and beach totes from independent makers', '/shop/home-decor', 'gear and home beach house home decor coastal decor alpaca throw blanket pillow lamp rope basket seagrass basket turkish towel beach towel beach tote surf poncho bottle opener'],
 ];
 for (const [title, sub, url, kw] of pages) items.push({ t: 'page', title, sub, url, kw });
 

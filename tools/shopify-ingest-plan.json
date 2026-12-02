@@ -56,6 +56,30 @@
     "group": "beach-house",
     "name": "Baskets and Storage",
     "blurb": "Rope and seagrass baskets for towels, blankets and everything that comes in from the beach."
+   },
+   {
+    "id": "towels-throws",
+    "group": "beach-towels",
+    "name": "Beach Towels and Throws",
+    "blurb": "Flat woven Turkish towels that dry fast, fold small and double as a light throw when the evening cools off."
+   },
+   {
+    "id": "beach-bags",
+    "group": "beach-day",
+    "name": "Beach Day",
+    "blurb": "Totes with room for towels, sunscreen, a book and lunch on the walk over the dune."
+   },
+   {
+    "id": "surf-changing",
+    "group": "beach-adventure",
+    "name": "Beach and Adventure",
+    "blurb": "A cotton changing poncho for getting out of a wetsuit after a morning in the water."
+   },
+   {
+    "id": "kitchen-gifts",
+    "group": "coastal-kitchen",
+    "name": "Coastal Kitchen and Gifts",
+    "blurb": "Small pieces for the bar cart and the kitchen counter, and easy to give."
    }
   ],
   "items": [
@@ -421,6 +445,266 @@
      }
     ],
     "reason": "Studio photo now leads. The picnic photo left out because it also shows a smaller size this shop does not sell."
+   },
+   {
+    "handle": "ciragan-turkish-towel-neutral-cotton-linen",
+    "room": "towels-throws",
+    "name": "Ciragan Turkish Towel in Cotton and Linen",
+    "alt": "Oatmeal Turkish towel in cotton and linen with a tonal stripe, hung on a wooden ladder beside straw slides",
+    "meta": "A flat woven Turkish peshtemal in undyed cotton and linen with a soft tonal stripe and knotted fringe, woven in Antioch, Turkey. Pick a hand towel, a bath and beach towel, an oversized towel or a bath and hand set.",
+    "facts": [
+     [
+      "Fiber",
+      "Undyed cotton and linen blend"
+     ],
+     [
+      "Sizes",
+      "Hand 17 x 30 in, bath and beach 37 x 73 in, oversized 63 x 79 in"
+     ],
+     [
+      "Woven in",
+      "Antioch, Turkey"
+     ],
+     [
+      "Care",
+      "Machine wash cool, tumble dry low"
+     ]
+    ],
+    "lead": "EW-4669.jpg",
+    "gallery": [
+     {
+      "file": "IMG_2553-2.jpg",
+      "alt": "A second photo of the undyed cotton and linen towel, its soft tonal stripe in view"
+     },
+     {
+      "file": "35790191-6FBC-4141-8563-18874EFFC9B2.jpg",
+      "alt": "The oversized towel spread out on the sand with a straw hat"
+     },
+     {
+      "file": "6052059E-5AE3-43AF-9EEA-4753772D2AB5.jpg",
+      "alt": "The towel laid across a table on an outdoor terrace"
+     },
+     {
+      "file": "3CA6CB41-5B13-4614-834D-FB5D7187C270.jpg",
+      "alt": "The oatmeal towel draped over a stone wall"
+     }
+    ]
+   },
+   {
+    "handle": "striped-turkish-towel",
+    "room": "towels-throws",
+    "name": "Classic Striped Turkish Beach Towel",
+    "alt": "Two women at the shoreline with striped Turkish cotton beach towels",
+    "meta": "A handwoven Turkish cotton towel with a classic stripe and hand tied fringe, 37 by 67 inches. It dries fast, folds small and goes from the beach to the boat.",
+    "facts": [
+     [
+      "Fiber",
+      "100% Turkish cotton"
+     ],
+     [
+      "Size",
+      "37 x 67 inches"
+     ],
+     [
+      "Woven in",
+      "Turkey, on hand looms"
+     ],
+     [
+      "Colors",
+      "Navy, Blue, Latte, Light Grey or Black"
+     ]
+    ],
+    "offer": {
+     "Color": [
+      "Navy",
+      "Blue",
+      "Latte",
+      "Light Grey",
+      "Black"
+     ]
+    },
+    "lead": "aca-lfstyle-924x784.jpg",
+    "gallery": [
+     {
+      "file": "ACA-Lifestyle-1-924x784.jpg",
+      "alt": "The latte stripe towel outdoors"
+     }
+    ]
+   },
+   {
+    "handle": "extra-large-canvas-tote",
+    "room": "beach-bags",
+    "name": "Extra Large Zip Top Canvas Beach Tote",
+    "alt": "Gray organic cotton canvas tote with a zip top and two handles, studio photo",
+    "meta": "An extra large tote in organic cotton canvas with a zip top and two reinforced handles, 16 by 21 by 5 inches, with room for towels, sunscreen and a paperback. Machine washable.",
+    "facts": [
+     [
+      "Material",
+      "100% organic cotton canvas"
+     ],
+     [
+      "Size",
+      "16 x 21 x 5 inches"
+     ],
+     [
+      "Closure",
+      "Zip top, two reinforced handles"
+     ],
+     [
+      "Colors",
+      "Gray, Navy or Sage Green"
+     ],
+     [
+      "Care",
+      "Machine washable"
+     ]
+    ],
+    "offer": {
+     "Color": [
+      "Gray",
+      "Navy",
+      "Sage Green"
+     ]
+    },
+    "lead": "extra-large-gray-canvas-tote-bags.jpg",
+    "gallery": [
+     {
+      "file": "stylish-extra-large-heavy-duty-canvas-bag.jpg",
+      "alt": "The heavy canvas tote in a second view, showing its size"
+     },
+     {
+      "file": "extra-large-organic-tote-bag-with-zipper.jpg",
+      "alt": "The organic cotton tote with its zipper closure in view"
+     },
+     {
+      "file": "extra-large-canvas-tote-bag-with-zipper.jpg",
+      "alt": "Another angle on the zip top canvas tote and its handles"
+     }
+    ],
+    "reason": "Gallery is the review's pick less canvas_tote_with_zipper-min.jpg, which is the listing's Black variant photo; Black is not offered. Purple is not offered either."
+   },
+   {
+    "handle": "balance-point-handwoven-straw-sisal-basket-tote-bag",
+    "room": "beach-bags",
+    "name": "Handwoven Sisal Market Tote with Leather Handles",
+    "alt": "A model carrying a black and white handwoven sisal tote with leather handles, studio photo",
+    "meta": "A sisal market tote handwoven by women artisans in Kenya, with leather handles and a button closure. About 19 inches long and 14 inches high, roomy enough for a beach day or a market run.",
+    "facts": [
+     [
+      "Material",
+      "Sisal with leather handles"
+     ],
+     [
+      "Size",
+      "About 19 in long, 14 in high, 14 in across the base"
+     ],
+     [
+      "Woven in",
+      "Kenya"
+     ],
+     [
+      "Closure",
+      "Button"
+     ],
+     [
+      "Color",
+      "Black and white"
+     ]
+    ],
+    "lead": "27398949_fpx2104659420513360928.webp",
+    "gallery": [
+     {
+      "file": "71KMi8bgLpL._SL1500.jpg",
+      "alt": "The black and white sisal tote outdoors"
+     },
+     {
+      "file": "1000016588.webp",
+      "alt": "Artisans in Kenya who handweave the sisal totes"
+     }
+    ],
+    "reason": "Screenshot crops (#1, #3, #5), the size chart, the infographic and the collage are left out."
+   },
+   {
+    "handle": "surf-poncho-changing-robe-lightweight-turkish-towel",
+    "room": "surf-changing",
+    "name": "Surf Changing Poncho in Turkish Cotton",
+    "alt": "A man on an ocean bluff wearing a diamond print cotton surf changing poncho",
+    "meta": "A lightweight Turkish towel poncho in 100% cotton for changing out of a wetsuit at the beach, about 40 inches long, in a southwestern diamond print. Unisex.",
+    "facts": [
+     [
+      "Fabric",
+      "100% cotton Turkish towel"
+     ],
+     [
+      "Length",
+      "About 40 inches"
+     ],
+     [
+      "Fit",
+      "Unisex"
+     ],
+     [
+      "Print",
+      "Southwestern diamond"
+     ]
+    ],
+    "lead": "411f7406e600cb1a48828f99c73e5a6312d3fead064a5bb5b448e25c7c9fb737.webp",
+    "gallery": [
+     {
+      "file": "womens_surf_chaning_robe_poncho.jpg",
+      "alt": "A woman wearing the changing poncho"
+     },
+     {
+      "file": "womens_surf_changing_poncho.jpg",
+      "alt": "The poncho on a woman, showing how far it falls"
+     },
+     {
+      "file": "turkish_towel_poncho_7273607c-6e86-4b4e-94ea-78b8d4401936.jpg",
+      "alt": "Close view of the diamond print Turkish cotton"
+     }
+    ],
+    "reason": "The two Golden Gate Bridge photos (poncho.png, surf_changing_robe) and the unreviewed Surf_poncho_turkish_towel.jpg are left out."
+   },
+   {
+    "handle": "antique-gold-aluminum-fish-bottle-opener",
+    "room": "kitchen-gifts",
+    "name": "Antique Gold Fish Bottle Opener",
+    "alt": "Cast aluminum fish bottle opener with an antique gold finish, studio photo",
+    "meta": "A cast aluminum fish with an antique gold finish, sculpted scales and fins, and a bottle opener in the tail. About 7 inches long, with enough weight to leave out on the bar cart.",
+    "facts": [
+     [
+      "Material",
+      "Cast aluminum, antique gold finish"
+     ],
+     [
+      "Length",
+      "7 inches"
+     ],
+     [
+      "Opener",
+      "Built into the tail"
+     ]
+    ],
+    "lead": "antique-gold-fish-bottle-opener.jpg",
+    "gallery": [
+     {
+      "file": "DF6832_1.jpg",
+      "alt": "The fish opener with a glass bottle of tonic water"
+     },
+     {
+      "file": "DF6832_2.jpg",
+      "alt": "The opener and a tonic water bottle, seen from another side"
+     },
+     {
+      "file": "DF6832_4.jpg",
+      "alt": "A further view of the gold fish opener"
+     },
+     {
+      "file": "DF6832_5.jpg",
+      "alt": "The fish opener shown on its own from a different angle"
+     }
+    ],
+    "reason": "DF6832_3 (small and redundant) is left out; the tonic water photos stay in the gallery, not the lead."
    }
   ],
   "groups": [
@@ -430,9 +714,24 @@
     "blurb": "Throws, pillows, a lamp and baskets for a house near the water."
    },
    {
+    "id": "beach-towels",
+    "name": "Beach Towels and Throws",
+    "blurb": "Flat woven Turkish towels for the sand, the boat and the porch."
+   },
+   {
+    "id": "beach-day",
+    "name": "Beach Day",
+    "blurb": "Totes for the walk over the dune."
+   },
+   {
     "id": "beach-adventure",
     "name": "Beach and Adventure",
     "blurb": "Gear for the beach, the boat and the trail."
+   },
+   {
+    "id": "coastal-kitchen",
+    "name": "Coastal Kitchen and Gifts",
+    "blurb": "Small pieces for the bar cart and the kitchen."
    }
   ]
  }

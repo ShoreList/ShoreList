@@ -29,7 +29,8 @@
 // piece's lead photo (lead) and its exact gallery ([{file, alt}]), so a photo the listing adds later (another colorway, a
 // duplicate, a room scene nobody reviewed) never appears on its own; every gallery photo carries its own alt text.
 // groups are the store's sections (rooms carry a group). A piece removed from the plan leaves shop-beach-house.json and
-// its variant book leaves shop-variants.json.
+// its variant book leaves shop-variants.json. offer ({option: [values]}) limits a piece to the colors or sizes the review
+// passed, and a variant photo that is not one of the reviewed photos is replaced by the lead in the variant book.
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -188,9 +189,21 @@ if (bh) {
     for (const f of e.facts || []) { clean(`${L} fact label`, f[0]); clean(`${L} fact`, f[1]); }
     // supplier pieces: never say local or made by ShoreList
     if (/\blocal\b|handmade in wilmington|made by shorelist/i.test([e.name, e.alt, e.meta].join(' '))) fail(`${L}: says local or made by ShoreList`);
-    if (!p.variants.some((v) => v.available)) { fail(`${L}: no available variant`); continue; }
+    // offer: {"Color": ["Navy", ...]} sells only those option values (colors the review did not pass, or whose variant
+    // photo shows another color, stay off the site); every listed value must exist on the listing.
+    let vars = p.variants;
+    if (e.offer && typeof e.offer === 'object') {
+      const names = (p.optionList || []).map((o) => o.name);
+      for (const [opt, keep] of Object.entries(e.offer)) {
+        const k = names.indexOf(opt);
+        if (k < 0 || !Array.isArray(keep) || !keep.length) { fail(`${L}: offer names unknown option ${opt}`); continue; }
+        for (const val of keep) if (!p.variants.some((v) => v.options[k] === val)) fail(`${L}: offer ${opt} ${val} is not on the listing`);
+        vars = vars.filter((v) => keep.includes(v.options[k]));
+      }
+    }
+    if (!vars.some((v) => v.available)) { fail(`${L}: no available variant`); continue; }
     if (!p.images.length) { fail(`${L}: no images`); continue; }
-    const avail = p.variants.filter((v) => v.available).map((v) => v.price);
+    const avail = vars.filter((v) => v.available).map((v) => v.price);
     const lo = Math.min(...avail), hi = Math.max(...avail);
     if (!(lo > 0)) { fail(`${L}: bad price`); continue; }
     const byFile = new Map(p.images.map((m) => [m.file, m]));
@@ -212,20 +225,24 @@ if (bh) {
     }
     const it = { id: e.handle, room: e.room, name: e.name, vendor: p.vendor, url: `${STORE}/products/${e.handle}`, img: sized(lead.file, 1000), alt: e.alt, meta: e.meta, price: lo };
     if (hi !== lo) it.from = true;
-    it.variantCount = p.variants.length;
+    it.variantCount = vars.length;
     if (rest.length) it.gallery = rest.map(({ m, alt }) => ({ src: raw(m.file), alt, styled: false }));
     if (Array.isArray(e.facts) && e.facts.length) it.facts = e.facts;
     it.store = 'shopify';
     it.added = (houseBook.items || []).find((x) => x.id === e.handle)?.added || new Date().toISOString().slice(0, 10);
     for (const u of [it.img, ...(it.gallery || []).map((g) => g.src)]) if (!CDN.test(u)) fail(`${L}: image url off CDN ${u}`);
     house.push(it);
-    const opts = (p.optionList || []).filter((o) => !(o.name === 'Title' && o.values.length === 1));
+    const opts = (p.optionList || []).filter((o) => !(o.name === 'Title' && o.values.length === 1))
+      .map((o) => { const k = (p.optionList || []).indexOf(o); return { name: o.name, values: o.values.filter((val) => vars.some((v) => v.options[k] === val)) }; });
+    // a variant photo is shown only when it is one of the reviewed photos (the lead or the gallery); otherwise the lead
+    const okFile = new Set([lead.file, ...rest.map(({ m }) => m.file)]);
     houseVariants[e.handle] = {
       options: opts.length ? opts : [{ name: 'Title', values: ['Default Title'] }],
-      variants: p.variants.map((v) => ({ id: v.id, title: v.title, options: v.options, price: v.price, available: v.available, image: v.image ? raw(v.image) : raw(lead.file) })),
+      variants: vars.map((v) => ({ id: v.id, title: v.title, options: v.options, price: v.price, available: v.available, image: v.image && okFile.has(v.image) ? raw(v.image) : raw(lead.file) })),
     };
     const skipped = p.images.length - 1 - rest.length;
-    console.log(`+ beach house ${e.handle} -> ${e.room}  $${lo}${it.from ? ' (from)' : ''}  ${p.variants.length} variants  ${1 + rest.length} of ${p.images.length} photos${skipped ? ` (${skipped} left out)` : ''}  ${p.vendor}`);
+    const dropped = p.variants.length - vars.length;
+    console.log(`+ beach house ${e.handle} -> ${e.room}  $${lo}${it.from ? ' (from)' : ''}  ${vars.length} variants${dropped ? ` (${dropped} not offered)` : ''}  ${1 + rest.length} of ${p.images.length} photos${skipped ? ` (${skipped} left out)` : ''}  ${p.vendor}`);
   }
 }
 

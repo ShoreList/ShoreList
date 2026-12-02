@@ -36,7 +36,7 @@ const collections = BLOCKS.filter((b) => cat.collections.some((c) => c.id === b.
 // ShoreList. Shown as its own section on /shop after the Originals, never as an Originals collection tile.
 const house = Array.isArray(houseBook.items) ? houseBook.items : [];
 const houseById = new Map(house.map((i) => [i.id, i]));
-const HOUSE_BAND = ['handwoven-alpaca-throw-blanket-copper-navy-camilo-kallpa-collection', 'coastal-blue-silk-velvet-ikat-throw-pillow-cover-16-x-24', 'urchin-sage-tufted-pillow', 'handwoven-storage-basket-savar-basket-with-handle-l'];
+const HOUSE_BAND = ['handwoven-alpaca-throw-blanket-copper-navy-camilo-kallpa-collection', 'coastal-blue-silk-velvet-ikat-throw-pillow-cover-16-x-24', 'ciragan-turkish-towel-neutral-cotton-linen', 'handwoven-storage-basket-savar-basket-with-handle-l'];
 const houseHandle = (u) => (String(u || '').match(/\/products\/([a-z0-9-]+)/i) || [])[1] || '';
 const houseRooms = (houseBook.rooms || []).filter((r) => house.some((i) => i.room === r.id));
 // a group shows only when it has pieces
@@ -44,7 +44,7 @@ const houseGroups = (houseBook.groups || []).map((g) => ({ ...g, n: house.filter
 const houseBand = !house.length ? '' : (() => {
   const picks = [...HOUSE_BAND.map((id) => houseById.get(id)).filter(Boolean), ...house.filter((i) => !HOUSE_BAND.includes(i.id))].slice(0, 4);
   const groups = houseGroups.length ? `<p class="bh-groups">${houseGroups.map((g) => `<a href="/shop/home-decor#${esc(g.id)}">${esc(g.name)} <span>${g.n}</span></a>`).join('')}</p>` : '';
-  return `<section class="bh-band" id="gear-home" aria-labelledby="bhH"><div class="bh-band-tx"><p class="bh-kick">Store two</p><h2 id="bhH">Gear and Home</h2><p>Unbranded pieces from independent makers and suppliers, picked by ShoreList. ${houseGroups.map((g) => esc(g.blurb)).join(' ')} Each ships directly from its maker and checks out in the same bag as your Originals.</p>${groups}<a class="sbtn" href="/shop/home-decor">Shop Gear and Home</a></div><ul class="bh-band-grid">${picks.map((i) => `<li><a href="/shop/products/${esc(houseHandle(i.url))}"><span class="bh-ph"><img src="${esc(i.img.replace(/_1000x(\.\w+)$/, '_480x$1'))}" alt="${esc(i.alt)}" loading="lazy" decoding="async" width="480" height="600"/></span><b>${esc(i.name)}</b><i>${esc(money(i))}</i><small>${esc(i.vendor || '')}</small></a></li>`).join('')}</ul></section>`;
+  return `<section class="bh-band" id="gear-home" aria-labelledby="bhH"><div class="bh-band-tx"><p class="bh-kick">Store two</p><h2 id="bhH">Gear and Home</h2><p>Unbranded pieces from independent makers and suppliers, picked by ShoreList: throws, pillows, a lamp and baskets for the house, Turkish towels and totes for the beach, a surf changing poncho and a bottle opener for the bar cart. Each ships directly from its maker and checks out in the same bag as your Originals.</p>${groups}<a class="sbtn" href="/shop/home-decor">Shop Gear and Home</a></div><ul class="bh-band-grid">${picks.map((i) => `<li><a href="/shop/products/${esc(houseHandle(i.url))}"><span class="bh-ph"><img src="${esc(i.img.replace(/_1000x(\.\w+)$/, '_480x$1'))}" alt="${esc(i.alt)}" loading="lazy" decoding="async" width="480" height="600"/></span><b>${esc(i.name)}</b><i>${esc(money(i))}</i><small>${esc(i.vendor || '')}</small></a></li>`).join('')}</ul></section>`;
 })();
 // Originals tiles that are not on-page filters (so no data-coll).
 const shopifyCollections = [
