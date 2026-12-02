@@ -898,6 +898,47 @@
    ],
    "store": "shopify",
    "added": "2026-12-02"
+  },
+  {
+   "id": "camp-coast",
+   "room": "throws-pillows",
+   "name": "Camp Coast Striped Throw Blanket",
+   "maker": "Sackcloth & Ashes",
+   "url": "https://shorelist.myshopify.com/products/camp-coast",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/lifestyle-camp-coast-1_1000x.jpg",
+   "alt": "A woman wrapped in the Camp Coast striped throw blanket on a bluff above a calm sea",
+   "meta": "A soft throw blanket in warm sand with navy, coral, gold and sea blue stripes and fringed ends, made from recycled fibers by Sackcloth & Ashes. 72 x 60 inches.",
+   "price": 105,
+   "variantCount": 1,
+   "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/blanket-camp-coast-front.png",
+     "alt": "The whole Camp Coast blanket hung flat, sand with navy, coral, gold and sea blue stripes and fringed ends",
+     "styled": false
+    }
+   ],
+   "facts": [
+    [
+     "Fiber",
+     "50% recycled acrylic, 25% recycled polyester, 20% recycled wool, 5% other fibers"
+    ],
+    [
+     "Size",
+     "72 x 60 inches"
+    ],
+    [
+     "Weight",
+     "2.5 pounds"
+    ],
+    [
+     "Care",
+     "Wash cool on gentle, tumble dry low"
+    ]
+   ],
+   "store": "shopify",
+   "added": "2026-12-02",
+   "fit": "cover",
+   "pos": "50% 60%"
   }
  ]
 }
