@@ -169,6 +169,7 @@
     food: 'eat restaurant', restaurants: 'eat restaurant', dinner: 'eat restaurant dinner', lunch: 'eat restaurant', brunch: 'eat brunch', coffee: 'coffee cafe',
     shirt: 'tee', shirts: 'tee', tshirt: 'tee', sweatshirt: 'crewneck', sweater: 'crewneck', cap: 'hat', souvenirs: 'souvenir', present: 'gift', presents: 'gift',
     massage: 'wellness spa', yoga: 'wellness yoga', photographer: 'photography', photos: 'photography', picnic: 'picnics', museum: 'museums', aquarium: 'aquarium museums',
+    pizza: 'eat restaurant', tacos: 'eat restaurant', sushi: 'eat restaurant', seafood: 'eat restaurant', burger: 'eat restaurant', burgers: 'eat restaurant', bbq: 'eat restaurant', barbecue: 'eat restaurant', oysters: 'eat restaurant', shrimp: 'eat restaurant', beer: 'happy hour bar', brewery: 'happy hour bar', breweries: 'happy hour bar',
     film: 'film', movie: 'film', movies: 'film', concerts: 'music concert', concert: 'music concert'
   };
   /* Typo tolerance: a query word we do not know snaps to the closest word in the listings (one slip for short words, two for long). */
@@ -294,21 +295,24 @@
   }
   /* The spelling the engine actually searched, when it differs from what was typed; the palette shows it with an undo. */
   var FILLER = {};
-  ('are how any get got all out has who why was not too also only else other much many lot lots let lets kind maybe really place places spot spots options recommend suggestions suggest cool nice great top rated local locals visit visitors trip open close closer closest nearby happening going bored fun new first time our its was who whats anything everything somewhere ideas good awesome amazing popular famous worth must people persons guests group groups favorite favorites love loves').split(' ').forEach(function (w) { FILLER[w] = 1; });
+  ('are how any get got all out has who why was not too also only else other much many lot lots let lets kind maybe really place places spot spots options recommend suggestions suggest cool nice great top rated local locals visit visitors trip open close closer closest nearby happening going bored fun new first time our its was who whats anything everything somewhere ideas good awesome amazing popular famous worth must favorite favorites love loves people persons guests group groups').split(' ').forEach(function (w) { FILLER[w] = 1; });
   /* filler that can still be part of a name ("open mic", "new years", "first surfboard") stays searchable, it just never narrows */
   /* a requirement the visitor typed (access, pets) is never answered with general starting points */
   var NEEDS = /wheelchair|accessib|\bada\b|handicap|mobility|stroller|\bpets?\b|\bdogs?\b|service animal|allerg|gluten|vegan|vegetarian|kosher|halal/;
-  var NAMEISH = { open: 1, close: 1, 'new': 1, first: 1, time: 1, spot: 1, spots: 1, place: 1, places: 1 };
+  var NAMEISH = { open: 1, close: 1, 'new': 1, first: 1, time: 1, spot: 1, spots: 1, place: 1, places: 1, people: 1, persons: 1, guests: 1, group: 1, groups: 1 };
   var STOP = { the: 1, and: 1, for: 1, with: 1, from: 1, this: 1, that: 1, your: 1, you: 1, what: 1, can: 1, find: 1, plan: 1, which: 1, today: 1, tonight: 1, cheap: 1, cheaper: 1, cheapest: 1, affordable: 1, budget: 1, tour: 1, tours: 1, weekend: 1, under: 1, best: 1, right: 1, now: 1, some: 1, things: 1, thing: 1, good: 1, build: 1, day: 1, one: 1, show: 1, please: 1, give: 1, tell: 1, know: 1, take: 1, there: 1, must: 1, see: 1, wife: 1, husband: 1, team: 1, have: 1, here: 1, where: 1, when: 1, want: 1, like: 1, about: 1, into: 1, more: 1, most: 1, very: 1, just: 1, them: 1, they: 1, their: 1, will: 1, would: 1, could: 1, should: 1, been: 1, were: 1, does: 1, doing: 1, going: 1, visiting: 1, around: 1, near: 1 };
-  var LAST_FIX = '';
+  var LAST_FIX = '', LAST_FB = false, CORE_FB = false;
   function lastFix() { return LAST_FIX; }
+  /* true when the last search found no exact match and answered with general starting points */
+  function lastFallback() { return LAST_FB; }
   /* Spelling help is a last resort: what the visitor typed is searched first, and a respelling is used (and shown, with an undo)
      only when the words as typed find nothing. Adding or dropping a plural s is silent. */
   function search(list, q, n, opts) {
     var src = list || items || [];
-    LAST_FIX = '';
+    LAST_FIX = ''; LAST_FB = false;
     if (!norm(q)) return suggestions(src).slice(0, n || 8);
-    var plain = core(src, q, n, true);
+    var plain = core(src, q, n, true), plainFb = CORE_FB;
+    LAST_FB = plainFb;
     /* Respelling is opt-in (the search palette asks for it, with a visible notice) and only for short queries: a sentence is left as typed. */
     if (!(opts && opts.fix) || norm(q).split(' ').length > 3) return plain;
     var changed = [], shown = String(q).trim().split(/\s+/).map(function (tok) {
@@ -323,10 +327,12 @@
     var sure = r.length && changed.every(function (x) { return x[0].length >= 7 && norm(r[0].title).indexOf(x[1]) > -1; });
     if (plain.length && !sure) return plain;
     if (r.length) LAST_FIX = shown;
+    LAST_FB = CORE_FB;
     return r;
   }
   function core(src, q, n, exact) {
     var nq = clean(q, src, exact);
+    CORE_FB = false;
     var p = parse(nq);
     p.max = parse(q).max;   /* a typed budget is read from the words as typed, so "$25 or less" keeps its $ */
     var I = p.intents, win = range(p.when), aff = affinity(), hour = nyHour();
@@ -382,7 +388,11 @@
     run(need);
     if (need && !scored.length && !subject.some(function (t) { vocab(src); return known(t) || known(t.replace(/s$/, '')); })) run(false);
     /* an open question made only of everyday words ("where can i go", "how much") gets the best starting points, not an empty list */
-    if (!scored.length && p.max == null && !p.when && !subject.length && !NEEDS.test(nq) && nq.split(' ').some(function (t) { return FILLER[t] || STOP[t]; })) return suggestions(src).slice(0, n || 8);
+    if (!scored.length && p.max == null && !p.when && !subject.length && !NEEDS.test(nq) && nq.split(' ').some(function (t) { return FILLER[t] || STOP[t]; })) {
+      /* a leftover word we do not know ("pizza", "helicopter") means this is not an answer, so the caller says so */
+      CORE_FB = nq.split(' ').some(function (t) { return t.length > 2 && !STOP[t] && !FILLER[t] && !MOD.test(t) && !/^\d+$/.test(t); });
+      return suggestions(src).slice(0, n || 8);
+    }
     scored.sort(function (a, b) { return b.s - a.s; });
     return scored.slice(0, n || 8).map(function (x) { return x.it; });
   }
@@ -489,5 +499,5 @@
     return { title: title, narrative: narrative, items: chosen.slice(0, 6) };
   }
 
-  window.ShoreFront = { remember: remember, read: read, load: load, search: search, cta: cta, itinerary: itinerary, chips: CHIPS, parse: parse, understand: understand, clean: clean, lastFix: lastFix, prime: function (l) { vocab(l); }, setContext: setContext, learn: learn, forget: forget };
+  window.ShoreFront = { remember: remember, read: read, load: load, search: search, cta: cta, itinerary: itinerary, chips: CHIPS, parse: parse, understand: understand, clean: clean, lastFix: lastFix, lastFallback: lastFallback, prime: function (l) { vocab(l); }, setContext: setContext, learn: learn, forget: forget };
 })();

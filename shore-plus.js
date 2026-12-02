@@ -337,6 +337,7 @@
     var opts = REFINE.filter(function (r) { return !r[2].test(n + ' ' + q.toLowerCase()); });
     /* A tap is offered only when it truly narrows and keeps its word: fewer matches, all already matching, and every one fits the label. */
     var F = window.ShoreFront, o = { fix: !EXACT }, base = F ? F.search(INDEX.items, q, 999, o) : [], had = {};
+    if (F && F.lastFallback && F.lastFallback()) { box.innerHTML = ''; box.classList.remove('on'); return; }   /* no taps on general starting points */
     base.forEach(function (it) { had[it.url] = 1; });
     opts = opts.filter(function (r) {
       var next = F ? F.search(INDEX.items, q + ' ' + r[1], 999, o) : [];
@@ -411,8 +412,9 @@
   function render(q) {
     results = search(q); AI.moved = false;
     ov.classList.toggle('sp-q', !!norm(q));
-    var fx = ov.querySelector('.sp-fix'), lf = window.ShoreFront && ShoreFront.lastFix ? ShoreFront.lastFix() : '';
-    if (lf && results.length) { fx.innerHTML = 'Showing results for <b>' + esc(lf) + '</b>. <button type="button">Search for \u201c' + esc(q.trim().slice(0, 40)) + '\u201d instead</button>'; fx.classList.add('on'); }
+    var fx = ov.querySelector('.sp-fix'), lf = window.ShoreFront && ShoreFront.lastFix ? ShoreFront.lastFix() : '', fb = window.ShoreFront && ShoreFront.lastFallback ? ShoreFront.lastFallback() : false;
+    if (fb && results.length) { fx.innerHTML = 'No exact match for \u201c' + esc(q.trim().slice(0, 40)) + '\u201d. Good places to start.'; fx.classList.add('on'); }
+    else if (lf && results.length) { fx.innerHTML = 'Showing results for <b>' + esc(lf) + '</b>. <button type="button">Search for \u201c' + esc(q.trim().slice(0, 40)) + '\u201d instead</button>'; fx.classList.add('on'); }
     else { fx.innerHTML = ''; fx.classList.remove('on'); }
     ov.querySelector('.sp-note').textContent = 'Matches ShoreList listings by rules, not AI. Prices and times come from each page.';
     aiAssist(q);

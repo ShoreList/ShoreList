@@ -9,7 +9,7 @@
   function norm(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9\s]/g, ' '); }
   var STOP = { the: 1, a: 1, and: 1, for: 1, to: 1, in: 1, of: 1, is: 1, what: 1, where: 1, can: 1, i: 1, we: 1, do: 1, with: 1, on: 1, my: 1, me: 1, near: 1, good: 1 };
   function find(q, n) {
-    if (window.ShoreFront) return window.ShoreFront.search(index || [], q, n || 4);
+    if (window.ShoreFront) { var r = window.ShoreFront.search(index || [], q, n || 4); return window.ShoreFront.lastFallback && window.ShoreFront.lastFallback() ? [] : r; }   /* starting points are not an answer */
     var t = norm(q).split(/\s+/).filter(function (w) { return w.length > 1 && !STOP[w]; });
     return (index || []).map(function (it) {
       var hay = norm(it.title + ' ' + (it.sub || '') + ' ' + (it.slug || '')), s = 0;
