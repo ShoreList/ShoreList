@@ -299,8 +299,8 @@
   ('are how any get got all out has who why was not too also only else other much many lot lots let lets kind maybe really place places spot spots options recommend suggestions suggest cool nice great top rated local locals visit visitors trip open close closer closest nearby happening going bored fun new first time our its was who whats anything everything somewhere ideas good awesome amazing popular famous worth must favorite favorites love loves people persons guests group groups').split(' ').forEach(function (w) { FILLER[w] = 1; });
   /* filler that can still be part of a name ("open mic", "new years", "first surfboard") stays searchable, it just never narrows */
   /* a requirement the visitor typed (access, pets) is never answered with general starting points */
-  var NEEDS = /wheelchair|accessib|\bada\b|handicap|mobility|stroller|\bpets?\b|\bdogs?\b|service animal|allerg|gluten|vegan|vegetarian|kosher|halal/;
-  var NEED_KINDS = [/wheelchair|accessib|\bada\b|handicap|mobility/, /stroller/, /\bpets?\b|\bdogs?\b|service animal/, /allerg/, /gluten/, /vegan/, /vegetarian/, /kosher/, /halal/];
+  var NEEDS = /wheel ?ch[ai]+r|weelchair|accessib|accessab|acessib|\bada\b|handicap|mobility|stroller|\bpets?\b|\bdogs?\b|service animal|allerg|gluten|glutn|vegan|vegn|vegen|vegetarian|kosher|halal/;
+  var NEED_KINDS = [/wheel ?ch[ai]+r|weelchair|accessib|accessab|acessib|\bada\b|handicap|mobility/, /stroller/, /\bpets?\b|\bdogs?\b|service animal/, /allerg/, /gluten|glutn/, /vegan|vegn|vegen/, /vegetarian/, /kosher/, /halal/];
   /* the needs a query names (access, pets, diet), so callers never answer it with listings that do not say so */
   function needs(q) { var n = norm(q).replace(/hot dogs?/g, ''); return NEED_KINDS.some(function (k) { return k.test(n); }); }
   var NAMEISH = { open: 1, close: 1, 'new': 1, first: 1, time: 1, spot: 1, spots: 1, place: 1, places: 1, people: 1, persons: 1, guests: 1, group: 1, groups: 1 };
@@ -343,7 +343,7 @@
     p.max = parse(q).max;   /* a typed budget is read from the words as typed, so "$25 or less" keeps its $ */
     var I = p.intents, win = range(p.when), aff = affinity(), hour = nyHour();
     var stop = STOP;
-    var words = nq.split(' '), tokens = words.filter(function (t, i) { return t.length > 2 && !stop[t] && !(FILLER[t] && !NAMEISH[t]) && !(FILLER[t] && /^\d+$/.test(words[i - 1] || '')) && !/^\d+$/.test(t); }), intent = intentOf(nq), scored = [];
+    var words = nq.replace(/hot dogs?/g, 'hotdog').split(' '), tokens = words.filter(function (t, i) { return t.length > 2 && !stop[t] && !(FILLER[t] && !NAMEISH[t]) && !(FILLER[t] && /^\d+$/.test(words[i - 1] || '')) && !/^\d+$/.test(t); }), intent = intentOf(nq), scored = [];
     var order = { conditions: 6, events: 5, picks: 4, book: 3, shop: 2, guides: 1 };
     var specific = Object.keys(I).some(function (k) { return I[k] && k !== 'book'; }), cheap = /\b(cheap|cheapest|affordable|budget|inexpensive|cheaper)\b/.test(nq);
     /* Subject words (kayak, ghost, cruise) must appear in a result; modifier words (kids, cheap, weekend, a town) only re-rank. */
@@ -351,8 +351,8 @@
     var MOD = /^(kids?|family|families|children|child|toddlers?|little|ones|cheap|cheaper|cheapest|affordable|budget|inexpensive|free|downtown|riverwalk|weekend|week|tonight|today|saturday|sunday|tomorrow|date|night|romantic|couples?|rainy|rain|raining|indoor|indoors|gifts?|shop|buy|eat|food|dinner|lunch|brunch|events?|fun|something|our|two|wrightsville|carolina|kure|beach|wilmington|near|around|wanna|want|need|looking|ideas?|stuff|activities|activity|family|friendly)$/;
     /* Only a word that names something in our listings (title, tags, keywords) can be a subject; filler such as "top", "local" or "are" never narrows. */
     vocab(src);
-    var subject = tokens.filter(function (t) { return !MOD.test(t) && !FILLER[t] && (SUBJ[t] || SUBJ[t.replace(/s$/, '')] || SUBJ[t + 's']); });
-    var need = subject.length && (p.town || p.max != null || p.when || Object.keys(I).some(function (k) { return I[k] && k !== 'book'; }));
+    var subject = tokens.filter(function (t) { return !(needQ.length && NEEDS.test(t)) && !/^(?:friendly|accessible|allowed|allow|bring)$/.test(t) && !MOD.test(t) && !FILLER[t] && (SUBJ[t] || SUBJ[t.replace(/s$/, '')] || SUBJ[t + 's']); });
+    var need = subject.length && (needQ.length || p.town || p.max != null || p.when || Object.keys(I).some(function (k) { return I[k] && k !== 'book'; }));
     function run(strict) {
     scored = [];
     src.forEach(function (it) {
@@ -396,7 +396,7 @@
     run(need);
     if (need && !scored.length && !subject.some(function (t) { vocab(src); return known(t) || known(t.replace(/s$/, '')); })) run(false);
     /* an open question made only of everyday words ("where can i go", "how much") gets the best starting points, not an empty list */
-    if (!scored.length && p.max == null && !p.when && !subject.length && !NEEDS.test(nq) && nq.split(' ').some(function (t) { return FILLER[t] || STOP[t]; })) {
+    if (!scored.length && p.max == null && !p.when && !subject.length && !NEEDS.test(nq.replace(/hot dogs?/g, '')) && nq.split(' ').some(function (t) { return FILLER[t] || STOP[t]; })) {
       /* a leftover word we do not know ("pizza", "helicopter") means this is not an answer, so the caller says so */
       CORE_FB = nq.split(' ').some(function (t) { return t.length > 2 && !STOP[t] && !FILLER[t] && !MOD.test(t) && !/^\d+$/.test(t); });
       return suggestions(src).slice(0, n || 8);
