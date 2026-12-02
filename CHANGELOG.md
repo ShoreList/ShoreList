@@ -6,6 +6,8 @@ Format: newest first. Each future entry: date, PR or action, what changed, evide
 
 ## 2026-12-02
 
+- Gift sets at 10% off: Wrightsville Beach Day Kit, Carolina Beach Lifeguard Set, Kure Beach Lifeguard Set, Kure Beach Sea Turtle Set and Airlie Oak Home Set. Each is a Shopify automatic discount on exactly those products with a minimum subtotal equal to the set's full price, combining with free shipping only (no stacking with codes). PR1 margin at 10% off passes for every set ($26 to $56 with 3XL costs, ESTIMATED $7 per item shipping and ESTIMATED 2.9% + $0.30 fees). Product pages for set pieces show "Complete the set, 10% off" with the set price; the bag shows the set line when a full set is in it. Source of truth: `shop-sets.json` (the build checks `shop-cart.js` matches). `sw.js` is `sl-v359-2026-12-02`. Rollback: revert the squash commit, bump `sw.js`, and deactivate the five "Set 10%" automatic discounts in Shopify.
+
 - Shop prices synced to Shopify. Shopify prices were raised on Dec 1 (about 05:17 UTC) but `shop-catalog.json` and `shop-variants.json` still showed the old ones, so 29 cards showed less than checkout charged (ornaments $18 vs $32, beanies $30 vs $41, tea towels $30 vs $39, tumbler and bottle $38/$39 vs $49, mugs, pouches, pillows, dad, rope and bucket hats). Source: Shopify Admin `priceRangeV2` and variant prices read Dec 2. Rebuilt shop, product, town, gift, search and llms outputs. The three live-built gift guides (`build-local-gift-guides.mjs` needs network) were patched with the same logic as the updated generator: beanies and the tea towel move out of the under $35 sections. Concierge anchor prices updated. `sw.js` is `sl-v358-2026-12-02`. Rollback: revert the squash commit and bump `sw.js`.
 
 ## 2026-12-01

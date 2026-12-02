@@ -72,6 +72,12 @@
       ? '<p class="slbag-free" role="status">Your order qualifies for free US standard shipping.</p>'
       : '<p class="slbag-free" role="status">Add ' + money(FREE_SHIP - t) + ' more for free US standard shipping.</p>';
   }
+  /* Gift sets (shop-sets.json; Shopify automatic discounts take 10% off a complete set at checkout). build-product-pages.mjs checks this line matches shop-sets.json. */
+  var SETS = [["Wrightsville Beach Day Kit",["wrightsville-beach-sailfish-printed-canvas-tote","wrightsville-beach-sailfish-printed-garment-dyed-tee","wrightsville-beach-sloop-can-cooler-sleeve"]],["Carolina Beach Lifeguard Set",["carolina-beach-lifeguard-stand-printed-garment-dyed-tee","the-lifeguard-stand-rope-cap-carolina-beach","carolina-beach-lifeguard-stand-printed-mug"]],["Kure Beach Lifeguard Set",["kure-beach-lifeguard-stand-printed-garment-dyed-tee","the-lifeguard-stand-rope-cap-kure-beach","kure-beach-lifeguard-stand-printed-mug"]],["Kure Beach Sea Turtle Set",["kure-beach-sea-turtle-printed-garment-dyed-tee","kure-beach-sea-turtle-printed-canvas-tote","kure-beach-can-cooler"]],["Airlie Oak Home Set, Wilmington",["airlie-oak-wilmington-printed-mug","airlie-oak-wilmington-tea-towel","airlie-oak-wilmington-ceramic-ornament","airlie-oak-wilmington-throw-pillow"]]];
+  function setLines() {
+    var have = buyable().map(function (l) { return l.handle; });
+    return SETS.filter(function (x) { return x[1].every(function (h) { return have.indexOf(h) > -1; }); }).map(function (x) { return '<p class="slbag-free" role="status">10% off the ' + esc(x[0]) + ' is applied at checkout.</p>'; }).join('');
+  }
   function total() { return buyable().reduce(function (a, l) { return a + l.qty * l.price; }, 0); }
   function checkoutUrl() {
     var path = '/cart/' + buyable().map(function (l) { return l.id + ':' + l.qty; }).join(',');
@@ -450,7 +456,7 @@
         (l.gone ? '<span class="warn">No longer available</span>' : (l.moved ? '<span>Price updated to ' + money(l.price) + '</span>' : '')) +
         '<div class="slbag-qty">' + (l.gone ? '' : '<button type="button" data-d="-1" data-k="' + k + '" aria-label="One fewer">&minus;</button><b>' + l.qty + '</b><button type="button" data-d="1" data-k="' + k + '" aria-label="One more">+</button>') + '<button type="button" class="rm" data-rm="' + k + '">Remove</button></div></div><b>' + (l.gone ? '' : money(l.price * l.qty)) + '</b></li>';
     }).join('') + '</ul>' +
-      (n ? '<div class="slbag-sum"><span>Subtotal</span><span>' + money(total()) + '</span></div>' + freeShipLine(total()) + '<a class="slbag-go" id="slbagPay" href="' + esc(checkoutUrl()) + '">Checkout</a><p class="slbag-note">Secure checkout by Shopify. Free US standard shipping on orders $75+; tax and any shipping are added there before you pay.</p>' : '<p class="slbag-note">Nothing here can be checked out right now. Remove the unavailable pieces to continue.</p>') +
+      (n ? '<div class="slbag-sum"><span>Subtotal</span><span>' + money(total()) + '</span></div>' + freeShipLine(total()) + setLines() + '<a class="slbag-go" id="slbagPay" href="' + esc(checkoutUrl()) + '">Checkout</a><p class="slbag-note">Secure checkout by Shopify. Free US standard shipping on orders $75+; tax and any shipping are added there before you pay.</p>' : '<p class="slbag-note">Nothing here can be checked out right now. Remove the unavailable pieces to continue.</p>') +
       (gone ? '<button type="button" class="slbag-go ghost" data-gone="1">Remove unavailable pieces</button>' : '') + '</section>';
   }
   function goodsHtml() {
