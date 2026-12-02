@@ -156,6 +156,7 @@
     '.sp-empty a{color:#D9C7A3;font-weight:500}',
     '.sp-chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px 0}',
     '.sp-chips button{font:500 12px/1 var(--sl-font-mono,"DM Mono",ui-monospace,monospace);letter-spacing:.06em;text-transform:uppercase;color:#D9C7A3;background:transparent;border:1px solid rgba(217,199,163,.3);border-radius:2px;min-height:44px;padding:0 12px;cursor:pointer}.sp-chips button:hover,.sp-chips button:focus-visible{border-color:#D9C7A3}',
+    '@media(max-width:600px){.sp-chips button:nth-child(n+5){display:none}}',
     '.sp-note{margin:0;padding:8px 16px 0;font-size:.75rem;color:rgba(217,199,163,.72)}',
     '.sp-foot{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap;padding:10px 16px;border-top:1px solid rgba(217,199,163,.12);font-size:.74rem;opacity:.85}',
     '.sp-wx{color:#D9C7A3}',
@@ -289,14 +290,14 @@
     var html = '', lastType = '', labels = { tour: 'Book now', cat: 'Experiences', page: 'Explore', event: 'Events', shop: 'Shop' };
     if (!results.length) {
       list.innerHTML = '<li class="sp-empty">Nothing matches "' + esc(q) + '" yet.<br/>Try a plain word like <em>surf</em>, <em>ghost</em> or <em>events</em>, or <a href="/category">browse all experiences</a>.</li>';
-      input.removeAttribute('aria-activedescendant'); active = -1; return;
+      input.removeAttribute('aria-activedescendant'); input.setAttribute('aria-expanded', 'false'); active = -1; return;
     }
     results.forEach(function (it, i) {
       if (it.t !== lastType) { html += '<li class="sp-h" role="presentation">' + labels[it.t] + '</li>'; lastType = it.t; }
       html += '<li class="sp-li" role="presentation"><a id="sp-o' + i + '" role="option" data-i="' + i + '" href="' + esc(it.url) + '" aria-selected="false"><span><div class="sp-t">' + esc(it.title) + '</div><div class="sp-s">' + esc(it.sub) + '</div></span>' + badge(it) + '</a></li>';
     });
     if (deferredInstall && !norm(q)) html += '<li class="sp-li" role="presentation"><a role="option" href="#install" data-install="1" id="sp-install" aria-selected="false"><span><div class="sp-t">Install the ShoreList app</div><div class="sp-s">Add it to your home screen for quick access</div></span></a></li>';
-    list.innerHTML = html;
+    list.innerHTML = html; input.setAttribute('aria-expanded', 'true');
     var ia = list.querySelector('[data-install]');
     if (ia) ia.addEventListener('click', function (e) { e.preventDefault(); promptInstall(); });
     setActive(0);
