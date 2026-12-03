@@ -496,3 +496,10 @@ body.town .t-evs:has(.t-ev-sk){min-height:0!important}
 /* weather fallback: when live readings are unavailable, the note sits under the intro, not in an empty column */
 body.town .t-now-grid:has(.bw>.bwn:only-child){grid-template-columns:minmax(0,640px);gap:0}
 body.town .t-now-grid:has(.bw>.bwn:only-child) .t-now-card .bw{min-height:0!important}
+/* pass 6: no full-width bar on phone (the hero and each row carry the action); even section gaps */
+@media(max-width:768px){body.town .sticky-cta{display:none!important}body.town footer{padding-bottom:revert}}
+body.town .t-on .t-on-all{margin-bottom:0}
+body.town .t-on .t-ev-live{margin-bottom:0}
+body.town .t-on>.t-wrap>*:last-child{margin-bottom:0}
+body.town .dt-gal{padding-top:96px;padding-bottom:96px}
+@media(max-width:768px){body.town .dt-gal{padding-top:64px;padding-bottom:64px}body.town[data-town="kure"] section.hero[data-photo] .hero-photo{object-position:50% 85%}}
