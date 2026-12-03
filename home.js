@@ -60,10 +60,10 @@
      For tonight (night = true) the answer is the evening start time it found, true when the text gives no time, or false. */
   function runsOn(e, day, night) {
     if (e.start === e.end) return true;
-    var s = e.sched || '', d = utc(day), mon = MON[d.getUTCMonth()], dd = String(d.getUTCDate()), x = d.getUTCDay(), m, cur, re;
+    var s = (e.sched || '').replace(/\b(Sun|Mon|Tue|Wed|Thu|Fri|Sat)(?:s|days?|nesdays?|sdays?|rsdays?|urdays?|rs)?\b/g, '$1'), d = utc(day), mon = MON[d.getUTCMonth()], dd = String(d.getUTCDate()), x = d.getUTCDay(), m, cur, re;
     /* First evening start time in a piece of schedule text; the end of a range ("10 am to 5 pm") is never a start. */
     function eve(txt) {
-      var t, tr = /(\d{1,2})(?::(\d\d))?\s*(?:([ap])\.?m\b)?(?:\s*(?:to|until|-)\s*\d{1,2}(?::\d\d)?\s*(?:([ap])\.?m\b)?)?/gi, any = false;
+      var t, tr = /(?:^|[^\d:])(\d{1,2})(?::(\d\d))?\s*(?:([ap])\.?m\b)?(?:\s*(?:to|until|-)\s*\d{1,2}(?::\d\d)?\s*(?:([ap])\.?m\b)?)?/gi, any = false;
       while ((t = tr.exec(txt || ''))) {
         var ap = t[3] || t[4] || ((/([ap])\.?m\b/i.exec(txt.slice(t.index)) || [])[1]);
         if (!ap) continue;
@@ -72,7 +72,7 @@
       }
       return !any;
     }
-    var list = /^(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{1,2}(?:(?:,? and|,| &) (?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) )?\d{1,2})+\b/.exec(s);
+    var list = /^(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{1,2}(?!\s*(?::\d|[ap]\.?m)|\d)(?:(?:,? and|,| &) (?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) )?\d{1,2}(?!\s*(?::\d|[ap]\.?m)|\d))+/.exec(s);
     if (list) {
       re = /(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)|(\d{1,2})/g;
       while ((m = re.exec(list[0]))) { if (m[1]) cur = m[1]; else if (cur === mon && m[2] === dd) return night ? eve(s.slice(list[0].length)) : true; }
