@@ -24,15 +24,6 @@ const ctx = {}; vm.createContext(ctx);
 vm.runInContext(app.slice(a, o + 5 + m) + ';this.CAT_DATA=CAT_DATA;this.OPS=OPS;', ctx);
 ctx.OPS = toPublic(loadOperators()).categories; // operators now live in data/operators.json
 const CANCEL_H = toPublic(loadOperators()).cancellationHours ?? 24;
-// hero badges, same markup category-app.js renders, so the client render does not move the page
-const heroMeta = (slug, ops) => {
-  const b = (t, live) => `<div class="hm-badge${live ? ' live' : ''}">${t}</div>`;
-  if (slug === 'museums') return b('Museum Guide', 1) + b('Seasonal Hours') + b('Tickets &amp; Events');
-  const lv = ops.filter((o) => o.live);
-  if (lv.length) return b('Bookings Open Now', 1) + b(lv.length + ' Experience' + (lv.length > 1 ? 's' : '') + ' Live') + b('Secure Checkout via Stripe') + b('Free Cancellation ' + CANCEL_H + 'hrs+');
-  if (ops.length) return b('Waitlist Open Now', 1) + b(ops.length + ' Local Operator' + (ops.length > 1 ? 's' : '')) + b('Bookings Opening Soon');
-  return b('Coming Soon') + b('Notify Me');
-};
 const slugs = Object.keys(ctx.CAT_DATA);
 for (const s of slugs) if (!CATS[s]) throw new Error('missing copy for ' + s);
 
@@ -106,7 +97,7 @@ for (const slug of slugs) {
     .replace('<span id="hbc">Experiences</span>', `<a href="/things-to-do">Things to Do</a> &nbsp;&#8250;&nbsp; <span id="hbc">${esc(strip(d.title))}</span>`)
     .replace('<h1 class="hero-title" id="htitle">Loading...</h1>', `<h1 class="hero-title" id="htitle">${esc(c.h1)}</h1>`)
     .replace('<p class="hero-sub" id="hsub"></p>', `<p class="hero-sub" id="hsub">${esc(sub)}</p>`)
-    .replace('<div class="hero-meta" id="hmeta"></div>', `<div class="hero-meta" id="hmeta">${heroMeta(slug, ctx.OPS[slug] || [])}</div>`)
+    .replace(/\n[ \t]*<div class="hero-meta" id="hmeta"><\/div>/, '')
     .replace('</head>', `<script>window.__CAT=${JSON.stringify(slug)};window.__H1=${JSON.stringify(c.h1)};</script>\n</head>`);
 
   const ops = ctx.OPS[slug] || [];
@@ -116,7 +107,7 @@ for (const slug of slugs) {
     : `<p>ShoreList is signing local operators in this category now. Add your email above and we will tell you when booking opens. In the meantime, the guide below will help you plan.</p>`;
   // facts row: status comes from the same live data the booking app renders
   const fact = live.length
-    ? ['on', 'Bookable now', (live.length === 1 ? '1 experience' : live.length + ' experiences') + ' with dates, times and secure checkout', 'Book']
+    ? ['on', 'Bookable now', (live.length === 1 ? '1 experience' : live.length + ' experiences') + ' with dates, times and secure checkout. Free cancellation up to ' + CANCEL_H + ' hours before your start time', 'Book']
     : slug === 'museums'
       ? ['', 'Visitor guide', 'Tickets, hours and events on the partner page', 'See listing']
       : ops.length
