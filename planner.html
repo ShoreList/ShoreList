@@ -9,12 +9,12 @@
 <link rel="canonical" href="https://shorelist.net/planner"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
 <title>Trip Planner | ShoreList Wilmington, NC</title>
-<meta name="description" content="Tell us what you're into and our AI suggests a Wilmington coastal itinerary, with direct links to browse and book experiences."/>
+<meta name="description" content="Build a one-day Wilmington, NC plan from real tour times, events on your date, sunset and local guides, with links to book."/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500&family=Libre+Caslon+Display&family=Libre+Caslon+Text:wght@400&display=swap" onload="this.onload=null;this.rel='stylesheet'"/><noscript><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500&family=Libre+Caslon+Display&family=Libre+Caslon+Text:wght@400&display=swap" rel="stylesheet"/></noscript>
 <style>
-:root{--navy:#0E1F33;--navy2:#0E1F33;--sail:#F4F1EA;--sand:#D9C7A3;--glass:#9FC3B8;--red:#B5362F;--red-t:#B5362F;--coral:#D9C7A3;--teal:#0E1F33;--ink:#0E1F33;--mid:#0E1F33;--line:rgba(14,31,51,.12)}
+:root{--navy:#0E1F33;--navy2:#0E1F33;--sail:#F4F1EA;--sand:#D9C7A3;--glass:#85CED1;--red:#0E1F33;--red-t:#1F6E73;--coral:#85CED1;--teal:#0E1F33;--ink:#0E1F33;--mid:#0E1F33;--line:rgba(14,31,51,.12)}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{font-family:'DM Sans',system-ui,sans-serif;background:var(--sail);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -40,7 +40,8 @@ nav.pl-nav .r{display:flex;gap:20px;align-items:center}nav.pl-nav .r a{color:rgb
 .pl-lede{font-size:1.14rem;max-width:560px;color:rgba(244,241,234,.92);margin-bottom:26px}
 .pl-cta-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .pl-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 28px;border-radius:2px;border:0;background:var(--red);color:#fff;font:inherit;font-weight:500;font-size:1rem;text-decoration:none;cursor:pointer;transition:transform .25s cubic-bezier(.2,.7,.2,1),background .2s}
-.pl-btn:hover{background:#B5362F}
+.pl-btn:hover{background:#1F6E73}
+.pl-hero .pl-btn:not(.ghost),.pl-side .pl-btn{background:var(--sail);color:var(--navy)}.pl-hero .pl-btn:not(.ghost):hover,.pl-side .pl-btn:hover{background:#E4F4F4}
 .pl-btn[disabled]{opacity:.65;cursor:progress;transform:none}
 .pl-btn.ghost{background:rgba(244,241,234,.1);border:1.5px solid rgba(244,241,234,.4);color:var(--sail)}
 .pl-btn.ghost:hover{background:rgba(244,241,234,.18)}
@@ -48,7 +49,7 @@ nav.pl-nav .r{display:flex;gap:20px;align-items:center}nav.pl-nav .r a{color:rgb
 .pl-btn.line:hover{background:var(--sail);border-color:rgba(14,31,51,.3)}
 .pl-live{display:inline-flex;align-items:center;gap:8px;min-height:34px;margin-top:22px;padding:6px 14px;border-radius:2px;background:rgba(244,241,234,.1);border:1px solid rgba(244,241,234,.22);font-size:.86rem;font-weight:500;color:var(--sail);text-decoration:none}
 [hidden]{display:none!important}
-.pl-live i{width:7px;height:7px;border-radius:50%;background:#9FC3B8}
+.pl-live i{width:7px;height:7px;border-radius:50%;background:var(--glass)}
 .pl-live-slot{min-height:56px}
 /* preview card */
 .pl-prev{border-radius:2px;padding:26px;background:rgba(244,241,234,.1);border:1px solid rgba(244,241,234,.24);}
@@ -69,7 +70,7 @@ nav.pl-nav .r{display:flex;gap:20px;align-items:center}nav.pl-nav .r a{color:rgb
 /* BUILDER */
 .pl-sec{padding:72px 24px}
 .pl-sec h2.t{font-family:'Libre Caslon Display',Georgia,serif;font-size:clamp(1.8rem,3.8vw,2.7rem);font-weight:400;color:var(--navy);line-height:1.1;margin-bottom:10px}
-.pl-sec h2.t em{color:var(--red-t);font-style:normal}
+.pl-sec h2.t em,.pl-hero h1 em{color:inherit;font-style:normal}
 .pl-sub{color:var(--mid);max-width:640px;margin-bottom:30px;font-size:1.02rem}
 .pl-build{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;align-items:start}
 .pl-steps{display:grid;gap:16px}
@@ -115,7 +116,7 @@ span.pl-lab:first-of-type{margin-top:0}
 .pl-res-head h2{font-family:'Libre Caslon Display',Georgia,serif;font-size:clamp(1.8rem,3.8vw,2.7rem);font-weight:400;color:var(--navy);line-height:1.1}
 .pl-res-actions{display:flex;gap:10px;flex-wrap:wrap}
 .pl-alert{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;padding:20px 22px;border-radius:2px;background:#F4F1EA;border:1px solid #D9C7A3;color:#0E1F33;margin-bottom:22px}
-.pl-alert svg{width:28px;height:28px;stroke:#8A5A3B;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
+.pl-alert svg{width:28px;height:28px;stroke:var(--navy);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
 .pl-alert b{display:block;font-size:1.05rem;color:#0E1F33;margin-bottom:2px}
 .pl-alert p{font-size:.95rem}
 .pl-alert .pl-btn{margin-top:12px}
@@ -131,18 +132,20 @@ span.pl-lab:first-of-type{margin-top:0}
 .pl-tags{display:flex;flex-wrap:wrap;gap:6px}
 .pl-tags span{font-size:.8rem;font-weight:500;padding:4px 11px;border-radius:2px;background:#D9C7A3;color:var(--navy)}
 .pl-tags span.ok{background:#F4F1EA;color:#0E1F33}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pl-date{min-height:50px;max-width:280px;resize:none}
 .pl-dlinks{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:2px}
 .pl-dlinks a{display:inline-flex;align-items:center;min-height:44px;font-weight:500;color:var(--red-t);text-decoration:none;border-bottom:2px solid transparent}
 .pl-dlinks a:hover{border-bottom-color:var(--red-t)}
 .pl-dlinks a.main{padding:0 20px;border-radius:2px;background:var(--red);color:#fff;border:0}
-.pl-dlinks a.main:hover{background:#B5362F}
+.pl-dlinks a.main:hover{background:#1F6E73}
 @keyframes plIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .pl-day{animation:plIn .5s cubic-bezier(.2,.7,.2,1) both}
 .pl-day:nth-child(2){animation-delay:.07s}.pl-day:nth-child(3){animation-delay:.14s}.pl-day:nth-child(4){animation-delay:.21s}.pl-day:nth-child(5){animation-delay:.28s}.pl-day:nth-child(6){animation-delay:.35s}
 /* loading */
 .pl-load{padding:8px 0}
 .pl-load-msg{display:flex;align-items:center;gap:12px;font-weight:500;color:var(--navy);font-size:1.05rem;margin-bottom:18px}
-.pl-load-msg i{width:18px;height:18px;border-radius:2px;border:3px solid rgba(14,31,51,.18);border-top-color:var(--red);animation:plSpin .8s linear infinite}
+.pl-load-msg i{width:18px;height:18px;border-radius:2px;border:3px solid rgba(14,31,51,.18);border-top-color:var(--red);animation:none}
 @keyframes plSpin{to{transform:rotate(360deg)}}
 .pl-sk{height:132px;border-radius:2px;background:#fff;border:1px solid var(--line);margin-bottom:14px;position:relative;overflow:hidden}
 .pl-sk::before,.pl-sk::after{content:"";position:absolute;left:24px;border-radius:8px;background:#D9C7A3;animation:plPulse 1.4s ease-in-out infinite}
@@ -238,7 +241,7 @@ window.addEventListener('load',function(){
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 gtag('js',new Date());gtag('config','G-EN91RH3PZV');
 </script>
-<meta property="og:title" content="AI Trip Planner | ShoreList Wilmington, NC"/>
+<meta property="og:title" content="Plan Your Day | ShoreList Wilmington, NC"/>
 <meta property="og:description" content="Tell us who you're with and what you love. Get a custom Wilmington coastal itinerary in seconds, with links to the pages for each stop."/>
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="https://shorelist.net/planner"/>
@@ -248,7 +251,7 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
 <meta property="og:site_name" content="ShoreList"/>
 <meta name="twitter:card" content="summary_large_image"/><meta name="twitter:image" content="https://shorelist.net/img/hero/wb-banks-1920.webp"/>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"ShoreList AI Trip Planner","url":"https://shorelist.net/planner","applicationCategory":"TravelApplication","description":"AI-assisted Wilmington, NC coastal trip itinerary planner.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","@id":"https://shorelist.net/#org","name":"ShoreList","url":"https://shorelist.net/"},"inLanguage":"en-US"}
+{"@context":"https://schema.org","@type":"WebApplication","name":"ShoreList Day Planner","url":"https://shorelist.net/planner","applicationCategory":"TravelApplication","description":"Rules-based Wilmington, NC day planner built from live tour schedules, dated events and local guides.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","@id":"https://shorelist.net/#org","name":"ShoreList","url":"https://shorelist.net/"},"inLanguage":"en-US"}
 </script>
 <link rel="manifest" href="/manifest.webmanifest"/>
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"/>
@@ -272,29 +275,28 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
   <div class="wrap">
     <div class="pl-hero-grid">
       <div>
-        <div class="pl-eye"><i></i>AI trip planner &middot; Wilmington, NC</div>
-        <h1>Your Wilmington day, <em>drafted in seconds.</em></h1>
-        <p class="pl-lede">Tell us who is coming, what you like and when. An AI model drafts a one-day plan of four to six timed stops, and we link each stop to the matching ShoreList page so you can see what is open to book.</p>
+        <div class="pl-eye"><i></i>Day planner &middot; Wilmington, NC</div>
+        <h1>Your Wilmington day, planned around what is really on.</h1>
+        <p class="pl-lede">Pick who is coming, what you like and the date. We build the day from real tour times, events listed for that date, the calculated sunset and the places in our guides.</p>
         <div class="pl-cta-row">
           <a class="pl-btn" href="#builder">Start my plan</a>
-          <a class="pl-btn ghost" href="#how">How it works</a>
         </div>
         <div class="pl-live-slot"><a class="pl-live" id="pl-live" href="/wilmington-weather" hidden><i></i><span id="pl-live-t"></span></a></div>
       </div>
       <aside class="pl-prev" aria-labelledby="pl-prev-h">
         <div class="k">What you will get</div>
         <h2 id="pl-prev-h">A one-day plan you can act on</h2>
-        <p>The layout below is an example of the format, not a real result.</p>
+        <p>An example of the layout, not a real result.</p>
         <ol class="pl-mini" aria-label="Example itinerary layout">
-          <li><time>9:00 AM</time><div><b>A morning stop</b><span>Two sentences on why it suits your group</span></div></li>
-          <li><time>1:00 PM</time><div><b>An afternoon stop</b><span>Short tags such as length and pace</span></div></li>
-          <li><time>7:00 PM</time><div><b>An evening stop</b><span>A link to the matching ShoreList page</span></div></li>
+          <li><time>9:00 AM</time><div><b>A morning stop</b><span>A place from our guides, with the facts we checked</span></div></li>
+          <li><time>1:00 PM</time><div><b>A tour at its real start time</b><span>Price and a link to book</span></div></li>
+          <li><time>7:00 PM</time><div><b>Sunset and dinner</b><span>Sunset calculated for your date</span></div></li>
         </ol>
         <ul class="pl-gets">
-          <li>A title and a short intro written for your group</li>
-          <li>Four to six stops with suggested times</li>
-          <li>Links to tours and rentals, Shore Picks, weekend events and the live forecast</li>
-          <li>Suggestions only. Nothing is booked and times are not checked against operators.</li>
+          <li>Tour times from the operator's booking calendar</li>
+          <li>Events listed for your date, with their start times</li>
+          <li>Indoor stops when rain is forecast or you pick a rainy day</li>
+          <li>Nothing is booked until you book it</li>
         </ul>
       </aside>
     </div>
@@ -347,7 +349,7 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
 
         <fieldset class="pl-step" id="step-when">
           <legend><span class="pl-num" aria-hidden="true">3</span>When?</legend>
-          <p class="pl-hint">The planner drafts one day at a time.</p>
+          <p class="pl-hint">The planner builds one day at a time.</p>
           <span class="pl-lab" id="lab-day">Which day</span>
           <div class="pl-chips" data-group="day" data-mode="one" role="group" aria-labelledby="lab-day">
             <button type="button" class="pl-chip" aria-pressed="false" data-v="today">Today</button>
@@ -361,9 +363,8 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
             <button type="button" class="pl-chip" aria-pressed="false" data-v="the morning only">Morning</button>
             <button type="button" class="pl-chip" aria-pressed="false" data-v="the afternoon and evening">Afternoon and evening</button>
           </div>
-          <label class="pl-lab" for="trip-input">Anything else? (optional)</label>
-          <textarea class="pl-notes" id="trip-input" maxlength="280" placeholder="Ages of kids, budget, mobility needs, a must-see, where you are staying"></textarea>
-          <p class="pl-count"><span id="pl-count">0</span> / 280</p>
+          <label class="pl-lab" for="trip-input">Or pick a date</label>
+          <input class="pl-notes pl-date" id="trip-input" type="date"/>
         </fieldset>
 
         <fieldset class="pl-step" id="step-shape">
@@ -401,13 +402,13 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
 
       <aside class="pl-side" aria-labelledby="pl-side-h">
         <div class="k">Your brief</div>
-        <h3 id="pl-side-h">What the planner will read</h3>
+        <h3 id="pl-side-h">Your choices</h3>
         <div class="pl-prog" aria-hidden="true"><i></i><i></i><i></i></div>
         <p class="pl-brief empty" id="pl-brief" aria-live="polite">Tap a few answers and your brief appears here.</p>
         <p class="pl-wxnote" id="pl-wxnote"></p>
-        <button class="pl-btn" id="btn-plan" type="button">Draft my itinerary</button>
+        <button class="pl-btn" id="btn-plan" type="button">Build my day</button>
         <p class="pl-err" id="pl-err" role="alert"></p>
-        <p class="pl-fine">AI-assisted suggestions, not bookings. The planner does not check live availability or prices.</p>
+        <p class="pl-fine">Built by fixed rules from ShoreList data. Nothing is booked until you book it.</p>
       </aside>
     </div>
   </div>
@@ -426,13 +427,13 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
     <div id="result-content"></div>
     <div class="pl-go" id="pl-go" hidden>
       <h3>Before you go</h3>
-      <p>The plan above is a draft. These three pages have the live details it cannot see.</p>
+      <p>Check these before you head out.</p>
       <div class="pl-tiles">
         <a class="pl-tile" href="/wilmington-weather"><small id="tile-wx">Forecast</small><b>Check the weather</b><span>Hourly and 7-day forecast, plus surf, tides and water temperature for the beaches.</span><u>Wilmington weather &rarr;</u></a>
         <a class="pl-tile" href="/events/this-weekend"><small id="tile-ev">Events</small><b>See what is on this weekend</b><span>Concerts, markets and festivals around Wilmington and the beaches.</span><u>This weekend &rarr;</u></a>
         <a class="pl-tile" href="/shore-picks"><small>Food and drink</small><b>Pick where to eat</b><span>Shore Picks is our guide to local restaurants, coffee and bars for the gaps between stops.</span><u>Shore Picks &rarr;</u></a>
       </div>
-      <p class="pl-disc">Itineraries are generated by AI and provided as suggestions only. Times, availability, pricing, and operating details are not guaranteed. Always confirm directly with each experience operator before making plans. See our <a href="/legal#ai-planner">AI Trip Planner Disclaimer</a> for details.</p>
+      <p class="pl-disc">Plans are built by fixed rules from ShoreList data and are suggestions, not bookings. Opening hours, prices and conditions can change, so confirm with each place before you go.</p>
     </div>
   </div>
 </section>
@@ -442,9 +443,9 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
     <h2 class="t" id="how-h">How the planner <em>works</em></h2>
     <p class="pl-sub">A plain description, so you know what you are getting.</p>
     <div class="pl-how">
-      <div class="pl-hcard"><div class="n">1</div><h3>You describe the day</h3><p>Your taps and any note you add become one short brief of up to 600 characters. That text is the only thing sent to the planner.</p></div>
-      <div class="pl-hcard"><div class="n">2</div><h3>An AI model drafts it</h3><p>The model works from a list of experience types on ShoreList, such as ghost tours, film tours, surf lessons and nature walks, and writes four to six timed stops for one day.</p></div>
-      <div class="pl-hcard"><div class="n">3</div><h3>You check and book</h3><p>Each stop links to its ShoreList page, where you can see what is bookable now. The planner does not look up availability, prices, tides or opening hours, so confirm before you go.</p></div>
+      <div class="pl-hcard"><div class="n">1</div><h3>You describe the day</h3><p>Pick who is coming, what you like, the date and the area. Nothing you pick leaves your browser.</p></div>
+      <div class="pl-hcard"><div class="n">2</div><h3>Fixed rules build it</h3><p>The planner reads the tour schedules on ShoreList, the events listed for your date and the places in our guides, keeps the day to one area when you walk, and adds the sunset calculated for your date.</p></div>
+      <div class="pl-hcard"><div class="n">3</div><h3>You check and book</h3><p>Tours link straight to booking, where you see the spots left. The planner does not know opening hours or tides, so confirm those before you go.</p></div>
     </div>
   </div>
 </section>
@@ -459,7 +460,7 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
       <a href="/shore-picks"><b>Shore Picks</b><span>Where to eat and drink</span></a>
       <a href="/wilmington-weather"><b>Weather</b><span>Live forecast and beach conditions</span></a>
     </div>
-    <p class="pl-disc">Itineraries are generated by AI and provided as suggestions only. Times, availability, pricing, and operating details are not guaranteed. Always confirm directly with each experience operator before making plans. See our <a href="/legal#ai-planner">AI Trip Planner Disclaimer</a> for details.</p>
+    <p class="pl-disc">Plans are built by fixed rules from ShoreList data and are suggestions, not bookings. Opening hours, prices and conditions can change, so confirm with each place before you go.</p>
   </div>
 </section>
 
@@ -471,12 +472,12 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
 </footer>
 
 <script src="/front-door.js"></script>
+<script src="/planner-day.js"></script>
 <script>
 (function(){
   'use strict';
   var d=document, $=function(id){return d.getElementById(id);};
-  var ENDPOINT='/.netlify/functions/plan-itinerary';
-  /* Category keys the planner function may return, mapped to pages that exist on the site. */
+  /* Category keys the sample day links to, mapped to pages that exist on the site. */
   var CATS={'film-tours':1,'ghost-tours':1,'surf-lessons':1,'nature-walks':1,'walking-tours':1,'kayak-tours':1,'fishing-charters':1,'river-cruises':1,'paddleboard':1,'bike-tours':1,'wildlife-tours':1,'beach-picnics':1,'jet-ski-rentals':1,'golf-cart-rentals':1,'beach-photography':1,'sailboat-rides':1,'wellness':1,'museums':1,'beach-chairs':1,'ebike-rentals':1};
   var ALIAS={'historic-tours':'walking-tours','sup':'paddleboard','spa':'wellness'};
   var sel={who:[],like:[],day:[],part:[],mode:[],area:[],budget:[],move:[]}, live=null, liveText='', liveCat={}, busy=false, lastBrief='';
@@ -487,28 +488,26 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
 
   /* ---- brief ---- */
   function brief(){
-    var s=[], notes=$('trip-input').value.replace(/\s+/g,' ').trim();
+    var s=[], date=$('trip-input').value;
     if(sel.who.length)s.push('Group: '+sel.who[0]+'.');
     if(sel.like.length)s.push('We like '+list(sel.like)+'.');
-    if(sel.day.length||sel.part.length)s.push('Visiting '+(sel.day[0]||'soon')+(sel.part.length?', planning '+sel.part[0]:'')+'.');
+    if(sel.day.length||sel.part.length||date)s.push('Visiting '+(date?'on '+date:(sel.day[0]||'soon'))+(sel.part.length?', planning '+sel.part[0]:'')+'.');
     if(sel.mode.length)s.push('Plan type: '+sel.mode[0]+'.');
     if(sel.area.length)s.push('Area: '+sel.area[0]+'.');
     if(sel.budget.length)s.push('Budget: '+sel.budget[0]+'.');
     if(sel.move.length)s.push('Getting around: '+sel.move[0]+'.');
-    if(notes)s.push('Notes: '+notes);
     if(s.length&&sel.day[0]==='today'&&liveText)s.push('Conditions right now: '+liveText+'.');
     return s.join(' ').slice(0,600);
   }
   function paint(){
-    var b=brief(), el=$('pl-brief'), done=[sel.who.length>0,sel.like.length>0,(sel.day.length+sel.part.length)>0];
+    var b=brief(), el=$('pl-brief'), done=[sel.who.length>0,sel.like.length>0,(sel.day.length+sel.part.length)>0||!!$('trip-input').value];
     el.textContent=b||'Tap a few answers and your brief appears here.';
     el.classList.toggle('empty',!b);
     var bars=d.querySelectorAll('.pl-prog i');
     ['step-who','step-like','step-when'].forEach(function(id,i){$(id).classList.toggle('done',done[i]);if(bars[i])bars[i].classList.toggle('on',done[i]);});
     var wn=$('pl-wxnote'), on=!!(b&&sel.day[0]==='today'&&liveText);
     wn.classList.toggle('show',on);
-    wn.textContent=on?'Live conditions at Wrightsville Beach are included because you picked today.':'';
-    $('pl-count').textContent=$('trip-input').value.length;
+    wn.textContent=on?'Live conditions at Wrightsville Beach are included because you picked today. If rain is showing, the plan keeps to indoor stops.':'';
     if(b)$('pl-err').classList.remove('show');
   }
   d.querySelectorAll('.pl-chips').forEach(function(g){
@@ -523,7 +522,8 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
       paint();
     });
   });
-  $('trip-input').addEventListener('input',paint);
+  $('trip-input').addEventListener('input',paint); $('trip-input').addEventListener('change',paint);
+  try{$('trip-input').min=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York'}).format(new Date());}catch(e){}
 
   /* ---- live helpers (real data already on the site; each one fails quietly) ---- */
   function wxWord(c){return c===0?'clear':c<4?'partly cloudy':c<50?'foggy':c<70?'rain':c<80?'snow':c<95?'showers':'storms';}
@@ -554,7 +554,7 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
     else if (q === 'kids') { press('who', 'a family with kids'); }
     else if (q === 'free') { press('budget', 'free'); }
     else if (q === 'eat') { press('like', 'good food and drink'); }
-    else if (q === 'beach') { if (!$('trip-input').value) $('trip-input').value = 'Start from the beach report.'; }
+    else if (q === 'beach') { press('like', 'beach time'); }
     if (window.ShoreFront) ShoreFront.remember({ q: q, mode: sel.mode[0] || '', area: sel.area[0] || '', budget: sel.budget[0] || '', move: sel.move[0] || '' });
     paint();
   }
@@ -604,10 +604,10 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
   function catOf(item){var c=String(item.category||'').toLowerCase().trim(); c=ALIAS[c]||c; return CATS[c]?c:null;}
   function render(plan,mode){
     var isSample=mode!=='ok'&&mode!=='index', h='';
-    $('result-kicker').textContent=mode==='index'?'From ShoreList pages':isSample?'Sample itinerary':'Your itinerary';
+    $('result-kicker').textContent=mode==='ok'?'Your day':mode==='index'?'From ShoreList pages':'Sample itinerary';
     $('result-title').textContent=plan.title||'Your Wilmington Itinerary';
     if(mode==='down'){
-      h+='<div class="pl-alert" role="alert"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4.5M12 17.5v.5"/></svg><div><b>The planner is not reachable right now</b><p>We could not get a custom plan back, and nothing you entered was lost. Here is a ready-made sample day in the meantime. You can try again, or browse <a href="/things-to-do">things to do</a> and <a href="/events/this-weekend">this weekend\'s events</a> directly.</p><button type="button" class="pl-btn line" id="btn-retry">Try again</button></div></div>';
+      h+='<div class="pl-alert" role="alert"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4.5M12 17.5v.5"/></svg><div><b>We could not load today\'s schedules</b><p>Nothing you picked was lost. Here is a ready-made sample day in the meantime. You can try again, or browse <a href="/things-to-do">things to do</a> and <a href="/events/this-weekend">this weekend\'s events</a> directly.</p><button type="button" class="pl-btn line" id="btn-retry">Try again</button></div></div>';
     }
     if(plan.narrative)h+='<p class="pl-narr">'+esc(plan.narrative)+'</p>';
     h+='<ol class="pl-days">';
@@ -617,23 +617,24 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
         if(liveCat[c]>0)tags='<span class="ok">Bookable on ShoreList now</span>'+tags;
         links+='<a class="main" href="/things-to-do/'+c+'">'+(liveCat[c]>0?'See times and book':'See options')+' &rarr;</a>';
       }
-      (item.links||[]).forEach(function(l){links+='<a href="'+esc(l[0])+'">'+esc(l[1])+' &rarr;</a>';});
+      if(item.main){links+='<a class="main" href="'+esc(item.main[0])+'">'+esc(item.main[1])+' &rarr;</a>';if(item.tour)tags='<span class="ok">Book on ShoreList</span>'+tags;}
+      (item.links||[]).forEach(function(l){var x=/^https:/.test(l[0]);links+='<a href="'+esc(l[0])+'"'+(x?' target="_blank" rel="noopener"':'')+'>'+esc(l[1])+(x?' <span class="vh">(opens in a new tab)</span>':'')+' &rarr;</a>';});
       if(!links)links='<a href="/things-to-do">Browse things to do &rarr;</a><a href="/shore-picks">Shore Picks &rarr;</a>';
       h+='<li class="pl-day"><time>'+esc(item.time||'')+'</time><span class="dot" aria-hidden="true"></span><article class="pl-dcard"><h3>'+esc(item.name||'')+'</h3>'+(item.description?'<p>'+esc(item.description)+'</p>':'')+(tags?'<div class="pl-tags">'+tags+'</div>':'')+'<div class="pl-dlinks">'+links+'</div></article></li>';
     });
     h+='</ol>';
     $('result-content').innerHTML=h;
     $('pl-go').hidden=false;
-    $('result-status').textContent=mode==='ok'?'Your itinerary is ready.':mode==='index'?'This plan is built from ShoreList pages and listings.':'The planner could not be reached. A sample itinerary is shown instead.';
-    var r=$('btn-retry'); if(r)r.addEventListener('click',function(){build(lastBrief);});
+    $('result-status').textContent=mode==='ok'?'Your day is ready.':mode==='index'?'This plan is built from ShoreList pages and listings.':'Schedules could not be loaded. A sample itinerary is shown instead.';
+    var r=$('btn-retry'); if(r)r.addEventListener('click',function(){build();});
     try{$('result-title').focus({preventScroll:true});}catch(e){}
   }
   function loading(){
     $('result-kicker').textContent='Working on it';
-    $('result-title').textContent='Drafting your day';
+    $('result-title').textContent='Building your day';
     $('pl-go').hidden=true;
-    $('result-content').innerHTML='<div class="pl-load"><p class="pl-load-msg"><i aria-hidden="true"></i><span id="pl-load-t">Sending your brief to the planner</span></p><div class="pl-sk"></div><div class="pl-sk"></div><div class="pl-sk"></div></div>';
-    $('result-status').textContent='Drafting your itinerary. This usually takes a few seconds.';
+    $('result-content').innerHTML='<div class="pl-load"><p class="pl-load-msg"><i aria-hidden="true"></i><span id="pl-load-t">Reading tour times and events for your date</span></p><div class="pl-sk"></div><div class="pl-sk"></div><div class="pl-sk"></div></div>';
+    $('result-status').textContent='Building your day.';
   }
   function show(){var s=$('result-section'); s.classList.add('show'); s.style.paddingTop=''; try{s.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){s.scrollIntoView();}}
 
@@ -646,32 +647,33 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
       track('planner_index',{mode:sel.mode[0]||'day',items:plan.items.length});
     }).catch(function(){render(SAMPLE,'down');});
   }
-  function build(text){
+  function done(){busy=false;var b=$('btn-plan');b.disabled=false;b.textContent='Build my day';}
+  function build(){
     if(busy)return;
-    var input=text||brief(), err=$('pl-err');
-    if(input.replace(/\s+/g,' ').trim().length<3){
-      err.textContent='Pick at least one answer, or add a note, so the planner has something to work with.';
+    var err=$('pl-err'), date=$('trip-input').value;
+    if(!sel.day.length&&!date&&!sel.mode.length){
+      err.textContent='Pick a day, or a date, so the planner can check real tour times.';
       err.classList.add('show');
-      var first=d.querySelector('#step-who .pl-chip'); if(first)first.focus();
+      var first=d.querySelector('[data-group="day"] .pl-chip'); if(first)first.focus();
       return;
+    }
+    if(sel.day[0]==='on a future trip'&&!date){
+      err.textContent='Pick the date of your trip so the planner can check real tour times.';
+      err.classList.add('show'); $('trip-input').focus(); return;
     }
     err.classList.remove('show');
-    lastBrief=input; busy=true;
-    var btn=$('btn-plan'); btn.disabled=true; btn.textContent='Drafting your day';
-    if(sel.mode[0]==='tonight'||sel.mode[0]==='weekend'||sel.mode[0]==='rain'){
-      loading(); show();
-      fromIndex().then(function(){busy=false;btn.disabled=false;btn.textContent='Draft my itinerary';});
-      return;
-    }
+    lastBrief=brief(); busy=true;
+    var btn=$('btn-plan'); btn.disabled=true; btn.textContent='Building your day';
     loading(); show();
-    var msgs=['Sending your brief to the planner','Drafting your stops','Matching stops to ShoreList pages'], mi=0;
-    var tick=setInterval(function(){var t=$('pl-load-t'); if(t&&mi<msgs.length-1)t.textContent=msgs[++mi];},2600);
-    var ctl=('AbortController' in window)?new AbortController():null, to=setTimeout(function(){if(ctl)ctl.abort();},30000);
-    fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({input:input}),signal:ctl?ctl.signal:undefined})
-      .then(function(r){if(!r.ok)throw new Error('planner '+r.status);return r.json();})
-      .then(function(plan){if(!plan||!Array.isArray(plan.items)||!plan.items.length)throw new Error('empty plan');render(plan,'ok');track('planner_result',{items:plan.items.length});})
+    if(!window.ShoreDay){fromIndex().then(done);return;}
+    var day=sel.day[0]||(sel.mode[0]==='weekend'?'this weekend':'today');
+    window.ShoreDay.build({day:day,date:date,part:sel.part[0],mode:sel.mode[0],who:sel.who[0],like:sel.like,area:sel.area[0],budget:sel.budget[0],move:sel.move[0],wxCode:live&&live.code})
+      .then(function(plan){
+        if(!plan||!plan.items.length){plan={title:plan?plan.title:'Your day',narrative:'Nothing on our lists fits every choice for this date. Try another area, a wider budget or a car.',items:[]};}
+        render(plan,'ok');track('planner_day',{items:plan.items.length,rain:!!plan.rain});
+      })
       .catch(function(e){track('planner_fallback',{reason:String(e&&e.message||e).slice(0,60)});return fromIndex();})
-      .then(function(){clearInterval(tick);clearTimeout(to);busy=false;btn.disabled=false;btn.textContent='Draft my itinerary';});
+      .then(done);
   }
   $('btn-plan').addEventListener('click',function(){build();});
   $('btn-print').addEventListener('click',function(){window.print();});
