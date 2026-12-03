@@ -4,7 +4,19 @@
 // copied to Shopify Files as shorelist-cat2-<slug>.jpg. Sizes use Shopify's _WxH suffix.
 const CDN = 'https://cdn.shopify.com/s/files/1/0686/5213/8580/files/';
 const PREFIX = { 'scooter-rentals': 'shorelist-cat4-', 'beach-chairs': 'shorelist-cat4-', 'fat-bike-rentals': 'shorelist-cat3-' };
-export const PHOTO = (slug, size) => CDN + (PREFIX[slug] || 'shorelist-cat2-') + slug + (size ? '_' + size : '') + '.jpg';
+// Source files framed with a white mat: crop to the photo itself (Shopify region crop).
+// box = the photo inside the mat, fy = vertical focus, in original pixels.
+const MAT = { 'beach-photography': { l: 360, t: 340, w: 1950, h: 2990, fy: 2060 } };
+const matCrop = (m, size) => {
+  const [, W, H] = String(size || '1920x').match(/^(\d+)x(\d*)/) || [, '1920', ''];
+  const a = H ? W / H : 1.6;
+  const w = Math.round(Math.min(m.w, m.h * a)), h = Math.round(w / a);
+  const l = m.l + Math.round((m.w - w) / 2), t = Math.max(m.t, Math.min(m.t + m.h - h, Math.round(m.fy - h / 2)));
+  return `?crop=region&crop_left=${l}&crop_top=${t}&crop_width=${w}&crop_height=${h}&width=${W}`;
+};
+export const PHOTO = (slug, size) => MAT[slug]
+  ? CDN + (PREFIX[slug] || 'shorelist-cat2-') + slug + '.jpg' + matCrop(MAT[slug], size)
+  : CDN + (PREFIX[slug] || 'shorelist-cat2-') + slug + (size ? '_' + size : '') + '.jpg';
 // slug: [author, licence, Commons file name]
 export const PHOTO_CREDIT = {
   'ghost-tours': ['Geakins', 'CC BY-SA 4.0', 'Downtown_Wilmington_Historic_District.jpg'],
