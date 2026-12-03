@@ -141,11 +141,13 @@
   if (eventList && w.fetch) {
     if ('IntersectionObserver' in w) {
       var eventObserver = new IntersectionObserver(function (entries) {
-        if (!entries[0].isIntersecting) return;
+        if (!entries.some(function (en) { return en.isIntersecting; })) return;
         eventObserver.disconnect();
         loadEvents(eventList);
       }, { rootMargin: '500px' });
       eventObserver.observe(eventList);
+      var rails = d.getElementById('tonight-rails');
+      if (rails) eventObserver.observe(rails);
     } else loadEvents(eventList);
   }
 
