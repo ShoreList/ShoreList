@@ -209,3 +209,4 @@ body.sl-std .fq summary::after{border-color:rgba(14,31,51,.6)}
 body.sl-std.ev-page .ev-hero .ev-jump a{padding:18px 32px!important}}
 @media (min-width:480px) and (max-width:899px){body.sl-std .wx-hero .tabs{max-width:100%;margin-right:0!important;padding-right:0!important}}
 @media (max-width:899px){body.sl-std.ev-page .ev-hero-img[src*="wb-golden"]{top:auto!important;bottom:0!important;height:124%!important;object-position:50% 100%!important}}
+html:has(body.sl-std)::after{background:#9FC3B8!important;height:2px!important}
