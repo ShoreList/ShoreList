@@ -566,6 +566,15 @@ button.cal-d:focus-visible{outline:3px solid #B5362F;outline-offset:2px;z-index:
 .book-form-wrap .cal-d{aspect-ratio:auto;min-height:44px;}
 .ob-price{opacity:0.75;font-weight:500;margin-left:6px;}
 @media(max-width:600px){.op-price-tag{text-align:left;display:flex;align-items:baseline;gap:8px;}.op-price-tag>*{margin:0;padding:0;}.ob-price{display:none;}}
+/* Mobile: reach the first experience sooner. Badges get smaller and the Stripe badge is left
+   out (the line above the cards says it), and the "Bookable now" fact is hidden because the
+   badges above already say it. */
+@media(max-width:680px){
+  .hero.ph .hero-meta{gap:8px;margin-top:20px;}
+  .hero.ph .hm-badge{font-size:.72rem;padding:5px 10px;}
+  .hero.ph .hm-badge.hm-wide{display:none;}
+  body[data-cat] .facts .fact:has(.fact-s.on){display:none;}
+}
 /* Small-screen guards: nothing may push the page wider than the viewport. */
 html,body{max-width:100%;overflow-x:clip;overflow-y:auto}
 @media(max-width:700px){

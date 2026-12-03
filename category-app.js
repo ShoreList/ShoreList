@@ -244,7 +244,7 @@ function renderPage(){
   var ops=OPS[cat]||[];
   var mh='';
   var liveOps=ops.filter(function(o){return o.live;});
-  if(liveOps.length>0){mh+='<div class="hm-badge live">Bookings Open Now</div>';mh+='<div class="hm-badge">'+liveOps.length+' Experience'+(liveOps.length>1?'s':'')+' Live</div>';mh+='<div class="hm-badge">Secure Checkout via Stripe</div>';mh+='<div class="hm-badge">Free Cancellation '+CANCEL_H+'hrs+</div>';}
+  if(liveOps.length>0){mh+='<div class="hm-badge live">Bookings Open Now</div>';mh+='<div class="hm-badge">'+liveOps.length+' Experience'+(liveOps.length>1?'s':'')+' Live</div>';mh+='<div class="hm-badge">Free Cancellation '+CANCEL_H+'hrs+</div>';mh+='<div class="hm-badge hm-wide">Secure Checkout via Stripe</div>';}
   else if(ops.length>0){mh+='<div class="hm-badge live">Waitlist Open Now</div>';mh+='<div class="hm-badge">'+ops.length+' Local Operator'+(ops.length>1?'s':'')+'</div>';mh+='<div class="hm-badge">Bookings Opening Soon</div>';}
   else{mh+='<div class="hm-badge">Coming Soon</div>';mh+='<div class="hm-badge">Notify Me</div>';}
   document.getElementById('hmeta').innerHTML=mh;
