@@ -175,7 +175,7 @@ body.sl-std.ev-page main .sl-toc a{color:#0E1F33;text-decoration-color:#D9C7A3;t
 body.sl-std.ev-page .ev-hero-img[src*="kure-dawn2"]{filter:none!important;transform:none!important;object-position:50% 92%}
 body.sl-std .wx-hero.wx-off .now .c{font-size:1.0625rem;font-weight:400;color:rgba(244,241,234,.9)}
 body.sl-std .wx-hero.wx-off .now .f{font-size:.9375rem;color:rgba(244,241,234,.78)}
-body.sl-std.ev-page .ev-hero-img[src*="cb-dunes"]{filter:sepia(.14) saturate(.78) brightness(1.03) contrast(.97)!important}
+body.sl-std.ev-page .ev-hero-img[src*="cb-dunes"]{filter:sepia(.24) saturate(.6) brightness(1.06) contrast(.95)!important}
 body.sl-std #events-feed h2.fq-h{font-size:clamp(2rem,3.3vw,2.75rem);line-height:1.1;letter-spacing:-.015em;margin:clamp(64px,8vw,120px) 0 24px}
 body.sl-std #events-feed h2.fq-h#basics{margin-top:0}
 body.sl-std .fq summary{font-size:1.1875rem!important;font-weight:400!important;min-height:72px}
