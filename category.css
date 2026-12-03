@@ -256,7 +256,7 @@ button.cal-d:focus-visible{outline:3px solid #B5362F;outline-offset:2px;z-index:
    Markup comes from tools/build-seo-pages.mjs. Palette: Harbor Navy #0E1F33,
    Sailcloth #F4F1EA, Dune Sand #D9C7A3, Sea Glass #9FC3B8, Signal Red #B5362F.
    =================================================================== */
-:root{--navy:#0E1F33;--sail:#F4F1EA;--sand:#D9C7A3;--glass:#9FC3B8;--red:#B5362F;--red2:#B5362F;--ink:#0E1F33;--ink2:#0E1F33;}
+:root{--navy:#0E1F33;--sail:#F4F1EA;--sand:#D9C7A3;--glass:#9FC3B8;--red:#B5362F;--red2:#1F6E73;--ink:#0E1F33;--ink2:#0E1F33;}
 /* reserve the booking area until the client render fills it, so the guide below stays off screen (no layout shift) */
 #mc:empty{min-height:min(100vh,900px);}
 #guide,#faq,#mc,.hub-sec,.trip-sec,.tiles-sec,#today-plan{scroll-margin-top:88px;}
@@ -305,7 +305,7 @@ body[data-cat] .ph-credit{bottom:58px;}/* clear of the facts card that overlaps 
 .credit-list a{color:#1F6E73;font-weight:500;text-decoration:underline;text-decoration-color:rgba(31,110,115,.35);text-underline-offset:3px;}
 .credit-list li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding:14px 0;border-bottom:1px solid rgba(14,31,51,.14);}
 .credit-list span{font-family:var(--sl-font-mono,'DM Mono',ui-monospace,monospace);font-size:13px;color:rgba(14,31,51,.72);}
-.pg a.txt,.seo p a,.seo li a,.seo td a{color:var(--red2);font-weight:500;text-decoration:underline;text-decoration-color:rgba(181,54,47,.35);text-underline-offset:3px;}
+.pg a.txt,.seo p a,.seo li a,.seo td a{color:var(--red2);font-weight:500;text-decoration:underline;text-decoration-color:rgba(31,110,115,.35);text-underline-offset:3px;}
 .pg a.txt:hover,.seo p a:hover,.seo li a:hover,.seo td a:hover{text-decoration-color:currentColor;}
 
 /* ---- category facts row ---- */
@@ -323,7 +323,7 @@ body[data-cat] .ph-credit{bottom:58px;}/* clear of the facts card that overlaps 
 .fact-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:2px;border:1.5px solid rgba(14,31,51,.16);color:var(--navy);text-decoration:none;font-weight:500;font-size:.86rem;transition:border-color .2s,background .2s;}
 .fact-links a:hover{border-color:var(--navy);background:var(--sail);}
 .fact-links a.fl-go{background:var(--red2);border-color:var(--red2);color:#fff;}
-.fact-links a.fl-go:hover{background:#B5362F;border-color:#B5362F;}
+.fact-links a.fl-go:hover{background:#174F53;border-color:#174F53;}
 
 /* ---- guide + FAQ band (category pages, hub, trip guide) ---- */
 .seo-band{background:var(--sail);border-top:1px solid rgba(14,31,51,.08);padding:76px 0 84px;}
