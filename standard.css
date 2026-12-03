@@ -22,7 +22,7 @@ body.sl-std.ev-page .hero-credit a{color:inherit!important;padding:13px 2px}
 /* Text links on the light ground */
 body.sl-std.ev-page main a:not([class]),body.sl-std.ev-page .lk{color:var(--sl-aqua-ink)}
 /* Links on the dark hero stay light */
-body.sl-std.ev-page .ev-hero a:not([class]){color:var(--ev-sail)!important;text-decoration-color:rgba(244,241,234,.5)}
+body.sl-std.ev-page .ev-hero a:not([class]){color:var(--ev-sail)!important;text-decoration:underline!important;text-decoration-color:rgba(244,241,234,.6)!important;text-underline-offset:3px}
 @media (prefers-reduced-motion:reduce){body.sl-std *{animation:none!important;transition:none!important}}
 /* Let the photograph breathe on wide screens; text sits on the darker left side */
 @media (min-width:900px){body.sl-std.ev-page .ev-hero::before{background:linear-gradient(100deg,rgba(14,31,51,.88) 8%,rgba(14,31,51,.5) 48%,rgba(14,31,51,.08) 100%),linear-gradient(0deg,rgba(14,31,51,.7),rgba(14,31,51,0) 45%)}}

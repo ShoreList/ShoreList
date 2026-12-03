@@ -58,6 +58,11 @@ for (const [p, floors] of PAGES) {
     const slowTasks = j.audits['long-tasks']?.details?.items?.slice(0, 3).map(({ url, duration }) => [url, Math.round(duration)]);
     console.log('Performance details', JSON.stringify({ candidate, image, lcpPhases, slowTasks }));
   }
+  if (got.accessibility < floors.accessibility) {
+    const ids = (j.categories.accessibility.auditRefs || []).map((r) => r.id);
+    const failed = ids.filter((id) => j.audits[id] && j.audits[id].score === 0).map((id) => [id, (j.audits[id].details?.items || []).slice(0, 3).map((it) => it.node?.selector || '')]);
+    console.log('Accessibility details', JSON.stringify(failed));
+  }
   for (const [k, min] of Object.entries(floors)) if (got[k] < min) fails.push(`${p}: ${k} ${got[k]} is under the floor of ${min}`);
 }
 server.close();
