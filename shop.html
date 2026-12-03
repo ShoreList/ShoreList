@@ -876,7 +876,7 @@ body.shop{--tile:#ECE6DB}
 .hero-start{padding:0 var(--gut,20px) 28px}
 @media(max-width:899px){.hero-txt{padding-bottom:0}.hero-start{margin:20px 0 0}}
 @media(min-width:900px){
- .hero-in,body.shop .hero-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"txt img" "start start";min-height:0}
+ .hero-in,body.shop .hero-in{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);grid-template-areas:"txt img" "start start";min-height:0}
  .hero-txt{grid-area:txt;padding-top:64px;padding-bottom:64px}
  .hero-img,body.shop .hero-img{grid-area:img;position:relative;top:auto;align-self:stretch;height:auto;min-height:min(70vh,620px);max-height:820px;aspect-ratio:auto}
  .hero-start{grid-area:start;width:100%;max-width:1280px;margin:0 auto;padding:72px var(--gut) 8px}
@@ -886,15 +886,12 @@ body.shop{--tile:#ECE6DB}
  .hero-start-grid,.grid.hero-start-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 24px}
  .hero-start-grid .card h3{font-size:1rem}
 }
-/* product and tile photos: studio shots sit on one warm ground instead of loose white boxes */
+/* product and tile photos sit on one warm ground; photos keep their true colors (no blend) */
 body.shop .card .ph,body.shop .hero-start-grid .card .ph,body.shop .cblock .cp,body.shop .town .tp,body.shop .mtile .tp,body.shop .bh-ph{background:var(--tile);isolation:isolate}
-body.shop .card .ph img,body.shop .hero-start-grid .card .ph img,body.shop .cblock img,body.shop .town img,body.shop .mtile img,body.shop .bh-ph img{background:transparent;mix-blend-mode:multiply}
 body.shop .card .ph img{transition:transform .5s ease,opacity .35s}
 @media(hover:hover){body.shop .card:hover .ph img.p1{transform:scale(1.03)}body.shop .cblock:hover img,body.shop .town:hover img{transform:scale(1.03)}}
 body.shop .cblock img,body.shop .town img{transition:transform .5s ease}
 body.shop .cblock .cp,body.shop .town .tp{overflow:hidden}
-/* grids show name, price and color only; the details live in the product view */
-body.shop .grid .card .made-note{display:none}
 body.shop .card .price{font-size:.92rem;letter-spacing:.01em;font-variant-numeric:tabular-nums}
 @media(prefers-reduced-motion:reduce){body.shop .card .ph img,body.shop .cblock img,body.shop .town img{transition:none!important;transform:none!important}}
 /* collections: five equal tiles in one row on wide screens, a swipeable row on phones */
