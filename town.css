@@ -374,3 +374,4 @@ body.town .aq-block-value a{color:#1F6E73}
 /* brighter scrim on the overcast and dawn heroes; text side stays dark */
 body.town:is([data-town="carolina"],[data-town="kure"]) section.hero[data-photo] .scene-scrim{background:linear-gradient(90deg,rgba(14,31,51,.74) 0%,rgba(14,31,51,.44) 48%,rgba(14,31,51,.02) 100%),linear-gradient(180deg,rgba(14,31,51,0) 65%,rgba(14,31,51,.4) 100%)}
 body.town main .exp-price-free{font-family:'Libre Caslon Display',Georgia,serif!important;font-size:22px!important;font-weight:400;color:#1F6E73}
+body.town main figcaption a:not([class]),body.town main .dt-gal figcaption a{color:#D9C7A3}
