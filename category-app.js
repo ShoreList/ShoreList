@@ -34,8 +34,27 @@ var CS={};
 var MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
 var DW=['Su','Mo','Tu','We','Th','Fr','Sa'];
 
+/* First date the schedule runs, from tomorrow on (null if none within a year). Display only: real seats come from get-availability. */
+function nextRun(sched){
+  if(!sched||!sched.days) return null;
+  var d=new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate()+1);
+  for(var i=0;i<370;i++){
+    if(sched.days.indexOf(d.getDay())!==-1&&(!sched.months||sched.months.indexOf(d.getMonth())!==-1)) return new Date(d);
+    d.setDate(d.getDate()+1);
+  }
+  return null;
+}
+function bookLbl(op){return 'Check Dates &amp; Book <span class="ob-price">'+esc(op.price)+' '+esc(op.priceLabel)+'</span>';}
+/* Map link for a meeting point named in the note ("Starts at Front Street Inn."). Search only: no coordinates are invented. */
+function mapLink(op){
+  var m=/\b(?:starts|meets?) at ([^.]+)\./i.exec(op.note||''); if(!m) return '';
+  var town=(op.tags||[]).indexOf('Carolina Beach')!==-1?'Carolina Beach, NC':'Wilmington, NC';
+  return ' <a class="op-map" href="https://www.google.com/maps/search/?api=1&amp;query='+encodeURIComponent(m[1]+', '+town)+'" target="_blank" rel="noopener">Map<span class="op-sr"> of '+esc(m[1])+' (opens in a new tab)</span></a>';
+}
+function ico(n){return '<svg class="ico-sm" aria-hidden="true" focusable="false"><use href="#i-'+n+'" xlink:href="#i-'+n+'"/></svg>';}
 function calInit(id,sched){
-  var n=new Date();
+  var n=new Date(), nr=nextRun(sched);
+  if(nr&&(nr.getFullYear()>n.getFullYear()||nr.getMonth()>n.getMonth())) n=nr;
   CS[id]={y:n.getFullYear(),m:n.getMonth(),date:null,slot:null,sched:sched,booked:{},loaded:{}};
   calDraw(id);
   calLoad(id,n.getFullYear(),n.getMonth()+1);
@@ -232,31 +251,34 @@ function renderPage(){
       ? '<p class="section-sub">Pick your experience, choose a date and time, and book securely online. Checkout is powered by Stripe, with a full refund if you cancel '+CANCEL_H+'+ hours before your experience.</p>'
       : '<p class="section-sub">Bookings open soon. Drop your email below or <a href="/waitlist" style="color:var(--coral);font-weight:500;">join the full waitlist</a> to tell us more about your trip.</p>';
     h+='<div class=\"guarantee-bar\">';
-    h+='<span class=\"gb-ico\" style=\"color:#1a7a4a;display:inline-flex;align-items:center;\"><svg class=\"ico-sm\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#i-shield\" xlink:href=\"#i-shield\"/></svg></span>';
     h+='<div class=\"gb-text\">ShoreList Guarantee: <span>Operators we know personally. Full refund if you cancel '+CANCEL_H+'+ hours before your experience.</span></div>';
     h+='</div>';
-    h+='<div class=\"booking-steps\">';
-    h+='<div class=\"bs-step\"><span class=\"bs-step-n\">1</span><span>Browse</span></div>';
-    h+='<div class=\"bs-step active\"><span class=\"bs-step-n\">2</span><span>Experience</span></div>';
-    h+='<div class=\"bs-step\"><span class=\"bs-step-n\">3</span><span>Book Securely</span></div>';
-    h+='<div class=\"bs-step\"><span class=\"bs-step-n\">4</span><span>Show Up &amp; Enjoy</span></div>';
-    h+='</div>';
     h+='<div class=\"operator-grid\">';
-    ops.forEach(function(op){
-      var oid=esc(op.id);
+    var nr={}; ops.forEach(function(o){nr[o.id]=o.live?nextRun(o.schedule):null;});
+    var soon=new Date(); soon.setHours(0,0,0,0); soon.setDate(soon.getDate()+31);
+    ops.slice().sort(function(a,b){
+      if(!!a.live!==!!b.live) return a.live?-1:1;
+      var x=nr[a.id], y=nr[b.id]; if(!x||!y) return (x?-1:y?1:0);
+      return x-y;
+    }).forEach(function(op){
+      var oid=esc(op.id), nd=nr[op.id], later=nd&&nd>soon;
+      var dur=''; (op.tags||[]).forEach(function(t){if(!dur&&/\b(hours?|hrs?|minutes?|mins?)\b/i.test(t))dur=t;});
       h+='<div class="op-card" id="card-'+oid+'">';
       h+='<div class="op-card-body">';
-      h+='<div class="op-card-header"><div><div class="op-live-badge"><span class="op-live-dot"></span>'+(op.live?'Available to Book':'Waitlist Open')+'</div><div class="op-business-name">'+esc(op.business)+'</div><div class="op-operator-name">'+esc(op.operator)+' &nbsp;&middot;&nbsp; '+esc(op.title)+'</div></div><div class="op-price-tag"><div class="op-price">'+esc(op.price)+'</div><div class="op-price-label">'+esc(op.priceLabel)+'</div></div></div>';
+      h+='<div class="op-card-header"><div><div class="op-live-badge'+(later?' later':'')+'">'+(later?'':'<span class="op-live-dot"></span>')+(op.live?(later?'Season opens '+MN[nd.getMonth()]:'Booking now'):'Waitlist Open')+'</div><div class="op-business-name">'+esc(op.business)+'</div><div class="op-operator-name">'+esc(op.operator)+' &nbsp;&middot;&nbsp; '+esc(op.title)+'</div></div><div class="op-price-tag"><div class="op-price">'+esc(op.price)+'</div><div class="op-price-label">'+esc(op.priceLabel)+'</div></div></div>';
       h+='<p class="op-desc">'+rich(op.desc)+'</p>';
       h+='<div class="op-tags">'; op.tags.forEach(function(t){h+='<span class="op-tag">'+esc(t)+'</span>';}); h+='</div>';
       h+='<div class="op-divider"></div>';
-      h+='<div style="display:flex;flex-wrap:wrap;gap:16px;font-size:0.78rem;color:#0E1F33;font-weight:500;margin:0 0 14px;"><span>&#10003; Free cancellation '+CANCEL_H+'hrs</span><span>&#10003; Local Wilmington operator</span>'+(op.live?'<span>&#10003; Secure checkout</span>':'')+'</div>';
+      h+='<ul class="op-facts">';
+      if(op.note) h+='<li>'+(/\b(starts|meets?) at\b/i.test(op.note)?ico('pin'):'<span class="op-dot" aria-hidden="true"></span>')+'<span>'+esc(op.note)+mapLink(op)+'</span></li>';
+      if(dur) h+='<li>'+ico('clock')+'<span>'+esc(dur)+'</span></li>';
+      if(op.live) h+='<li>'+ico('check')+'<span>Free cancellation up to '+CANCEL_H+' hours before</span></li>';
+      h+='</ul>';
       if(op.live){
-        h+='<div class="op-book-row"><button type="button" class="btn-sub" style="width:100%;font-size:1rem;" id="ob-'+oid+'" aria-expanded="false" aria-controls="bf-'+oid+'" onclick="toggleBook(\''+oid+'\')">Book This Experience: '+esc(op.price)+' <span style="opacity:0.75;font-weight:500;">'+esc(op.priceLabel)+'</span></button></div>';
+        h+='<div class="op-book-row"><button type="button" class="btn-sub" style="width:100%;font-size:1rem;" id="ob-'+oid+'" aria-expanded="false" aria-controls="bf-'+oid+'" onclick="toggleBook(\''+oid+'\')">'+bookLbl(op)+'</button></div>';
       } else {
         h+='<div class="op-book-row"><div class="op-book-note-pre">Bookings open <strong>soon</strong>. Join the early list to lock your spot before we open to the public.</div></div>';
       }
-      h+='<div style="font-size:0.75rem;color:rgba(14,31,51,0.74);margin-top:8px;line-height:1.6;">By booking through ShoreList you acknowledge activities involve inherent risks and agree to our <a href="/legal#risk" style="color:var(--teal2);">Terms &amp; Assumption of Risk</a>. Full refunds available with '+CANCEL_H+'+ hours cancellation notice. Operators are independent contractors, not employees of ShoreList.</div>';
       h+='</div>'; // end op-card-body
       if(op.live){
         h+='<div class="book-form-wrap" id="bf-'+oid+'">';
@@ -282,6 +304,7 @@ function renderPage(){
         h+='</div>';
         h+='<div class="bk-row full"><div class="bk-field"><label class="bk-label" for="bo-'+oid+'">Notes for Your Guide (optional)</label><textarea class="bk-input" id="bo-'+oid+'" placeholder="Anything we should know? Mobility needs, celebrations, questions&hellip;"></textarea></div></div>';
         h+='<div class="dep-row"><div><div class="dep-lbl">Total: <span id="bqty-'+oid+'">1 guest</span></div><div class="dep-note">Includes 7% NC sales tax &middot; Paid securely via Stripe &middot; Full refund if you cancel '+CANCEL_H+'+ hours before</div></div><div class="dep-amt" id="btot-'+oid+'">'+esc(op.price)+'</div></div>';
+        h+='<p class="bk-legal">By booking through ShoreList you acknowledge activities involve inherent risks and agree to our <a href="/legal#risk">Terms &amp; Assumption of Risk</a>. Full refunds available with '+CANCEL_H+'+ hours cancellation notice. Operators are independent contractors, not employees of ShoreList.</p>';
         h+='<div class="bk-err" id="berr-'+oid+'" role="alert"></div>';
         h+='<div class="bk-acts"><button type="button" class="btn-sub" id="bb-'+oid+'" onclick="doBook(\''+oid+'\')">Confirm &amp; Pay '+esc(op.price)+' &#8594;</button></div>';
         h+='</div>';
@@ -324,7 +347,7 @@ function toggleBook(id){
   var b=document.getElementById('ob-'+id);
   if(b)b.setAttribute('aria-expanded',open?'true':'false');
   var op=getOp(id);
-  if(b&&op)b.innerHTML=open?'Hide Booking Form &#8593;':'Book This Experience: '+esc(op.price)+' <span style="opacity:0.75;font-weight:500;">'+esc(op.priceLabel)+'</span>';
+  if(b&&op)b.innerHTML=open?'Hide Booking Form &#8593;':bookLbl(op);
   if(open){
     if(!CS[id]&&op)calInit(id,op.schedule);
     updTotal(id);
