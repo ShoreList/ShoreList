@@ -69,7 +69,7 @@
     var T = $('wxT'), C = $('wxC'); T.classList.remove('sk'); C.classList.remove('sk');
     T.innerHTML = Math.round(c.temperature_2m) + '<span class="deg">&deg;F</span>';
     C.textContent = label(c.weather_code) + ' in ' + P[i].n;
-    $('wxF').textContent = 'Feels like ' + Math.round(c.apparent_temperature) + '°F. High ' + Math.round(dly.temperature_2m_max[0]) + '°, low ' + Math.round(dly.temperature_2m_min[0]) + '°.';
+    $('wxF').textContent = 'Feels like ' + Math.round(c.apparent_temperature) + '°F. High ' + Math.round(dly.temperature_2m_max[0]) + '°F, low ' + Math.round(dly.temperature_2m_min[0]) + '°F.';
     var stats = [
       ['Wind', Math.round(c.wind_speed_10m) + ' mph ' + compass(c.wind_direction_10m)],
       ['Humidity', Math.round(c.relative_humidity_2m) + '%'],
@@ -93,7 +93,7 @@
       return '<div class="day"><span class="n">' + (n === 0 ? 'Today' : DOW[dt.getDay()]) + '</span>' + icon(dly.weather_code[n]) + '<span class="d">' + label(dly.weather_code[n]) + ', ' + (dly.precipitation_probability_max[n] == null ? 0 : dly.precipitation_probability_max[n]) + '% rain</span><span class="hl">' + Math.round(dly.temperature_2m_max[n]) + '&deg; <span>' + Math.round(dly.temperature_2m_min[n]) + '&deg;</span></span></div>';
     }).join('');
     $('wxSug').innerHTML = suggest(c).map(function (s) { return '<a href="' + s.href + '" data-sug="' + esc(s.title) + '"><b>' + esc(s.title) + '</b><span>' + esc(s.why) + '</span><i>See options</i></a>'; }).join('');
-    var u = $('wxUpd'); if (u && !u.querySelector('time')) u.insertAdjacentHTML('afterbegin', '<time></time> ');
+    var u = $('wxUpd'); if (u && !u.querySelector('time')) u.insertAdjacentHTML('afterbegin', '<time></time>');
     if (u) u.querySelector('time').textContent = 'Updated ' + clock(c.time) + '.';
   }
   function fail() {

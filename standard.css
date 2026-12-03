@@ -94,3 +94,14 @@ body.sl-std .fq-wrap>.sl-toc{grid-column:2;grid-row:1/span 60;align-self:start;p
 body.sl-std .wx-hero .tabs::-webkit-scrollbar{display:none}
 body.sl-std .wx-hero .tabs button{flex:0 0 auto;padding:8px 14px!important}
 body.sl-std .wx-hero .tabs button:first-child{padding-left:0!important}}
+/* v6: quieter credits; weather phone photo band; reserved live-data space; aerial crop on where to stay */
+body.sl-std.ev-page .hero-credit{font-size:.6875rem!important;letter-spacing:.04em;color:rgba(244,241,234,.6)!important;text-shadow:none;margin-top:22px!important}
+body.sl-std.ev-page .hero-credit a{text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:rgba(244,241,234,.28)!important}
+body.sl-std .wx-hero .stat{min-height:74px}
+body.sl-std .wx-hero .upd time{display:block;min-height:1.5em}
+@media (max-width:899px){body.sl-std.ev-page .wx-hero{--wxh:min(68vh,500px)}
+body.sl-std.ev-page .wx-hero .ev-hero-img{height:var(--wxh);bottom:auto;object-position:50% 50%}
+body.sl-std.ev-page .wx-hero::before{background:linear-gradient(180deg,rgba(14,31,51,.62) 0,rgba(14,31,51,.3) 24%,rgba(14,31,51,.36) 58%,#0E1F33 var(--wxh))}
+body.sl-std.ev-page .wx-hero .now .c,body.sl-std.ev-page .wx-hero .now .f{text-shadow:0 1px 12px rgba(14,31,51,.55)}
+body.sl-std.ev-page .sl-hero-r .ev-hero-img{object-position:40% 50%}}
+@media (min-width:900px){body.sl-std.ev-page .sl-hero-r .ev-hero-img{object-position:50% 58%}}
