@@ -124,8 +124,8 @@ body.sl-std.ev-page .wx-hero h1,body.sl-std.ev-page .wx-hero .ev-lede{text-shado
 @media (min-width:900px){body.sl-std.ev-page .wx-hero .ev-hero-img{object-position:50% 92%}
 body.sl-std.ev-page .wx-hero::before{background:linear-gradient(90deg,rgba(14,31,51,.86) 0,rgba(14,31,51,.7) 30%,rgba(14,31,51,.22) 50%,rgba(14,31,51,0) 66%),linear-gradient(0deg,rgba(14,31,51,.5) 0,rgba(14,31,51,0) 22%)}}
 body.sl-std.ev-page .hero-credit{color:rgba(244,241,234,.5)!important}
-body.sl-std.ev-page .hero-credit a{text-decoration:none}
-body.sl-std.ev-page .hero-credit a[rel~=license]{text-decoration:underline}
+body.sl-std.ev-page .ev-hero .hero-credit a:not([class]){color:inherit!important;text-decoration:none!important}
+body.sl-std.ev-page .ev-hero .hero-credit a[rel~=license]:not([class]){text-decoration:underline!important;text-decoration-color:rgba(244,241,234,.3)!important}
 @media (min-width:900px){body.sl-std .fq-wrap>.sl-toc::after{content:none}
 body.sl-std .fq-wrap>.sl-toc a{position:relative;text-decoration:none;color:#5B6573;font-weight:400;min-height:40px;transition:color .2s}
 body.sl-std .fq-wrap>.sl-toc a:hover{color:#0E1F33}
