@@ -25,16 +25,43 @@ body.sl-std.ev-page main a:not([class]),body.sl-std.ev-page .lk{color:var(--sl-a
 body.sl-std.ev-page .ev-hero a:not([class]){color:var(--ev-sail)!important;text-decoration:underline!important;text-decoration-color:rgba(244,241,234,.6)!important;text-underline-offset:3px}
 @media (prefers-reduced-motion:reduce){body.sl-std *{animation:none!important;transition:none!important}}
 /* Let the photograph breathe on wide screens; text sits on the darker left side */
-@media (min-width:900px){body.sl-std.ev-page .ev-hero::before{background:linear-gradient(100deg,rgba(14,31,51,.88) 8%,rgba(14,31,51,.5) 48%,rgba(14,31,51,.08) 100%),linear-gradient(0deg,rgba(14,31,51,.7),rgba(14,31,51,0) 45%)}}
+@media (min-width:900px){body.sl-std.ev-page .ev-hero::before{background:linear-gradient(90deg,rgba(14,31,51,.8) 0,rgba(14,31,51,.48) 42%,rgba(14,31,51,0) 72%),linear-gradient(0deg,rgba(14,31,51,.6),rgba(14,31,51,0) 42%)}
+body.sl-std.ev-page .wx-hero::before{background:linear-gradient(90deg,rgba(14,31,51,.86) 0,rgba(14,31,51,.62) 50%,rgba(14,31,51,.25) 100%)}}
 /* One main action: the first hero link is the primary button, the rest stay quiet text links */
 body.sl-std.ev-page .ev-jump{align-items:center}
 body.sl-std.ev-page .ev-jump a:first-child{background:var(--ev-sail)!important;color:#0E1F33!important;text-decoration:none;min-height:48px;padding:0 24px!important;border-radius:2px;font-weight:500;margin-right:8px}
 body.sl-std.ev-page .ev-jump a:first-child:hover{background:var(--sl-aqua)!important}
 /* Phones: show more of the photograph, darker at the bottom where the text ends */
-@media (max-width:899px){body.sl-std.ev-page .ev-hero::before{background:linear-gradient(180deg,rgba(14,31,51,.72) 0%,rgba(14,31,51,.6) 45%,rgba(14,31,51,.9) 100%)}
+@media (max-width:899px){body.sl-std.ev-page .ev-hero::before{background:linear-gradient(0deg,rgba(14,31,51,.94) 0,rgba(14,31,51,.74) 42%,rgba(14,31,51,.12) 78%)}
+body.sl-std.ev-page .wx-hero::before{background:linear-gradient(180deg,rgba(14,31,51,.62) 0,rgba(14,31,51,.8) 40%,rgba(14,31,51,.92) 100%)}
 body.sl-std.ev-page .ev-hero h1,body.sl-std.ev-page .ev-lede{text-shadow:0 1px 14px rgba(14,31,51,.45)}}
 /* Weather: live readings as plain figures with hairlines, not boxed tiles */
 body.sl-std .wx-hero .stats{gap:0 24px}
 body.sl-std .wx-hero .stat{background:none!important;border:0!important;border-top:1px solid rgba(244,241,234,.28)!important;border-radius:0!important;padding:12px 0!important;min-height:0}
 /* Links on sand surfaces: navy and underlined (aqua-ink is too light on sand) */
 body.sl-std .wx-sec.alt a:not([class]){color:#0E1F33!important;text-decoration:underline;text-underline-offset:3px}
+
+/* v2 after second review: tall photo heroes, text anchored low, one action */
+body.sl-std.ev-page .ev-hero:not(.wx-hero){min-height:min(80vh,780px);display:flex;flex-direction:column;justify-content:flex-end;padding-top:140px}
+body.sl-std.ev-page .ev-hero>.ev-wrap,body.sl-std.ev-page .ev-hero>.hero-credit{width:100%}
+@media (max-width:899px){body.sl-std.ev-page .ev-hero:not(.wx-hero){min-height:max(560px,76svh);padding-top:120px}}
+body.sl-std.ev-page .ev-jump a:first-child{margin-right:0}
+/* weather: location switch as one quiet tab row, temperature at headline size */
+body.sl-std .wx-hero .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;max-width:620px;border-bottom:1px solid rgba(244,241,234,.3);margin-bottom:28px}
+body.sl-std .wx-hero .tabs button{background:none!important;border:0!important;border-bottom:2px solid transparent!important;border-radius:0!important;margin-bottom:-1px;min-height:48px;padding:8px 6px!important;font-size:.84rem;line-height:1.2;color:rgba(244,241,234,.8)!important;text-wrap:balance}
+body.sl-std .wx-hero .tabs button:hover{color:#F4F1EA!important}
+body.sl-std .wx-hero .tabs button[aria-pressed=true]{color:#F4F1EA!important;border-bottom-color:var(--sl-aqua)!important}
+body.sl-std .wx-hero .now{min-height:0}
+body.sl-std .wx-hero .now .t{font-size:clamp(3rem,7vw,4.6rem);line-height:1}
+body.sl-std .wx-hero .upd a{display:inline;padding:0}
+/* in-page contents row at the top of the body */
+body.sl-std .sl-toc{display:flex;flex-wrap:wrap;gap:0 28px;padding-bottom:20px;margin-bottom:clamp(28px,4vw,44px);border-bottom:1px solid rgba(14,31,51,.14)}
+body.sl-std .sl-toc::before{content:"On this page";flex-basis:100%;font-family:'DM Mono',ui-monospace,monospace;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:#4A5563;margin-bottom:4px}
+body.sl-std .sl-toc a{display:inline-flex;align-items:center;min-height:44px;color:#0E1F33;text-decoration:underline;text-decoration-color:rgba(14,31,51,.35);text-underline-offset:4px;font-weight:500}
+body.sl-std .sl-toc a:hover{text-decoration-color:currentColor}
+html:has(body.sl-std){scroll-padding-top:88px}
+/* one container: body aligns with the hero text, prose stays readable */
+body.sl-std .fq-wrap{max-width:1180px!important;margin-inline:auto}
+body.sl-std .fq-wrap>*{max-width:860px}
+/* accordion questions in the body face; Caslon is for headings */
+body.sl-std .fq summary{font-family:'DM Sans',system-ui,sans-serif!important;font-weight:500!important;font-size:1.06rem!important;line-height:1.35}
