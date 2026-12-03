@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02",
+ "updated": "2026-12-03",
  "events": [
   {
    "id": "rooted-in-memory-the-gullah-geechee-visi-2026-06-19",
@@ -29,33 +29,6 @@
    "tickets": "Advance tickets required, $35 per carload; page currently marked SOLD OUT",
    "verified": "https://airliegardens.org/events/enchanted-airlie/",
    "sched": "Nightly Nov 27 to 28 and Dec 1 to 21 (not Nov 29 or 30); timed entry 5:30, 6:30, 7:30, 8:30 pm"
-  },
-  {
-   "id": "cameron-10002075-1796216400-17962182-514a2a56-2026-12-02",
-   "title": "Public Tour",
-   "start": "2026-12-02",
-   "end": "2026-12-02",
-   "venue": "Cameron Art Museum",
-   "area": "Wilmington",
-   "cat": "Arts",
-   "url": "https://cameronartmuseum.org/event/public-tour-93/",
-   "source": "cameron",
-   "sourceUrl": "https://cameronartmuseum.org/event/public-tour-93/",
-   "via": "Cameron Art Museum events calendar",
-   "time": "1:00 PM"
-  },
-  {
-   "id": "sing-we-now-of-christmas-a-joyful-celebr-2026-12-02",
-   "title": "Sing We Now of Christmas: A Joyful Celebration of the Season",
-   "start": "2026-12-02",
-   "end": "2026-12-02",
-   "venue": "Wilson Center at Cape Fear Community College",
-   "area": "Downtown",
-   "cat": "Music",
-   "url": "https://www.wilsoncentertickets.com/events/detail/sing-we-now-of-christmas-1575279",
-   "source": "curated",
-   "tickets": "Tickets required",
-   "verified": "https://www.wilsoncentertickets.com/"
   },
   {
    "id": "jazz-at-cam-yolanda-rabun-2026-12-03",
