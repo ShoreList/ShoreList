@@ -296,12 +296,13 @@ button.cal-d:focus-visible{outline:3px solid #B5362F;outline-offset:2px;z-index:
 .pg h2,.seo h2{font-family:'Libre Caslon Display',Georgia,serif;font-weight:400;color:var(--navy);font-size:clamp(1.7rem,3.2vw,2.4rem);line-height:1.1;letter-spacing:-.3px;margin:0 0 12px;}
 .pg h2 em,.seo h2 em{color:var(--red);font-style:normal;}
 .pg-sub{color:var(--ink2);font-size:1.02rem;line-height:1.65;max-width:640px;margin:0;}
-.ph-credit{position:absolute;right:16px;bottom:10px;z-index:1;font-family:var(--sl-font-mono,'DM Mono',ui-monospace,monospace);font-size:12px;line-height:24px;padding:0 4px;color:rgba(244,241,234,.78);text-decoration:none;}
+.ph-credit{position:absolute;right:16px;bottom:10px;z-index:1;font-family:var(--sl-font-mono,'DM Mono',ui-monospace,monospace);font-size:12px;line-height:24px;padding:0 4px;color:rgba(244,241,234,.86);text-decoration:none;text-shadow:0 1px 8px rgba(14,31,51,.7);}
 body[data-cat] .ph-credit{bottom:58px;}/* clear of the facts card that overlaps the hero's last 48px */
 .ph-credit:hover,.ph-credit:focus-visible{color:#F4F1EA;text-decoration:underline;}
 .ph-credits{margin:22px 0 0;font-family:var(--sl-font-mono,'DM Mono',ui-monospace,monospace);font-size:12px;line-height:24px;}
 .ph-credits a{color:#1F6E73;}
 .credit-list{list-style:none;margin:20px 0 0;padding:0;max-width:760px;border-top:1px solid rgba(14,31,51,.14);}
+.credit-list a{color:#1F6E73;font-weight:500;text-decoration:underline;text-decoration-color:rgba(31,110,115,.35);text-underline-offset:3px;}
 .credit-list li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding:14px 0;border-bottom:1px solid rgba(14,31,51,.14);}
 .credit-list span{font-family:var(--sl-font-mono,'DM Mono',ui-monospace,monospace);font-size:13px;color:rgba(14,31,51,.72);}
 .pg a.txt,.seo p a,.seo li a,.seo td a{color:var(--red2);font-weight:500;text-decoration:underline;text-decoration-color:rgba(181,54,47,.35);text-underline-offset:3px;}
