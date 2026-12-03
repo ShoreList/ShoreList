@@ -163,7 +163,7 @@ footer.pl-foot a:hover{color:var(--sl-aqua)}
   .pl-how,.pl-rows{grid-template-columns:1fr}
   .pl-day{grid-template-columns:96px minmax(0,1fr);gap:24px}
 }
-@media(max-width:640px){.pl-hero::before{background:linear-gradient(180deg,rgba(14,31,51,.45) 0%,rgba(14,31,51,.6) 30%,rgba(14,31,51,.88) 100%)}.pl-hero .pl-eye{color:var(--sail)}.pl-hero>img{object-position:62% 55%}}
+@media(max-width:640px){.pl-hero::before{background:linear-gradient(180deg,rgba(14,31,51,.45) 0%,rgba(14,31,51,.52) 30%,rgba(14,31,51,.72) 100%)}.pl-hero .pl-eye{color:var(--sail)}.pl-hero>img{object-position:62% 55%}}
 @media(max-width:640px){
   :root{--pad:64px}
   nav.pl-nav{padding:12px 20px}nav.pl-nav .r{display:none}
@@ -477,8 +477,8 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
     sel[group] = [].map.call(g.querySelectorAll('.pl-chip[aria-pressed=true]'), function (x) { return x.getAttribute('data-v'); });
   }
   function applyQuick(q) {
-    if (q === 'tonight') { press('mode', 'tonight'); press('day', 'today'); press('part', 'the afternoon and evening'); }
-    else if (q === 'weekend') { press('mode', 'weekend'); press('day', 'this weekend'); }
+    if (q === 'tonight') { press('day', 'today'); press('part', 'the afternoon and evening'); }
+    else if (q === 'weekend') { press('day', 'this weekend'); }
     else if (q === 'rain') { press('mode', 'rain'); }
     else if (q === 'kids') { press('who', 'a family with kids'); }
     else if (q === 'free') { press('budget', 'free'); }
@@ -500,11 +500,12 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
     part: { 'a full day': 'full', 'the morning only': 'morning', 'the afternoon and evening': 'evening' } };
   function slug(k, v) { return (SLUG[k] && SLUG[k][v]) || v; }
   function unslug(k, v) { var m = SLUG[k]; if (m) for (var x in m) if (m[x] === v) return x; return v; }
-  function save() {
+  /* A shared link keeps the date the plan was built for, not "today", so it opens the same plan tomorrow. */
+  function save(dt) {
     try {
       var q = new URLSearchParams();
-      KEYS.forEach(function (k) { if (sel[k].length) q.set(k, sel[k].map(function (v) { return slug(k, v); }).join('|')); });
-      if ($('trip-input').value) q.set('date', $('trip-input').value);
+      KEYS.forEach(function (k) { if (sel[k].length && !(dt && k === 'day')) q.set(k, sel[k].map(function (v) { return slug(k, v); }).join('|')); });
+      if (dt || $('trip-input').value) q.set('date', dt || $('trip-input').value);
       history.replaceState(null, '', location.pathname + '?' + q.toString() + '#result-section');
     } catch (e) {}
   }
@@ -537,7 +538,7 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
     to.setTime(from.getTime()); to.setDate(from.getDate()+(from.getDay()===0?0:7-from.getDay()));   /* through Sunday */
     var a=iso(from), b=iso(to), n=0;
     (j.events||[]).forEach(function(e){if(e.start&&e.start<=b&&(e.end||e.start)>=a)n++;});
-    if(n>0)$('tile-ev').textContent=n+(n===1?' event':' events')+' listed this weekend';
+    if(n>0){evTile=n+(n===1?' event':' events')+' listed this weekend';if(!thinShown)$('tile-ev').textContent=evTile;}
   }).catch(function(){});
 
   /* ---- sample itinerary: every link is a page that exists on ShoreList ---- */
@@ -567,8 +568,10 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
     pts.forEach(function(p){h+='<a href="#stop-'+p.i+'" data-i="'+p.i+'" style="left:'+pc(p.m)+'" aria-label="'+esc(clk(p.m)+', '+p.n)+'"></a>';});
     return h+'</div><div class="pl-sky-k" aria-hidden="true">'+lab(pts[0].m,clk(pts[0].m))+lab(pts[pts.length-1].m,clk(pts[pts.length-1].m))+'</div></div>';
   }
+  var evTile='', thinShown=false;
   function render(plan,mode){
-    var h='', credits=[], srcs=[];
+    var h='', credits=[], srcs=[], thin=mode==='ok'&&(plan.thin||plan.late);
+    thinShown=thin; $('tile-ev').textContent=thin||!evTile?'Events':evTile;
     $('result-kicker').textContent=mode==='ok'?'Your day':mode==='index'?'From ShoreList pages':'Sample day';
     $('result-title').textContent=plan.title||'Your Wilmington day';
     if(mode==='down'){
@@ -577,7 +580,7 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
     if(plan.narrative)h+='<p class="pl-narr">'+esc(plan.narrative)+'</p>';
     if(mode==='ok'&&plan.photo){credits.push(plan.photo);h+='<figure class="pl-ph"><img src="'+esc(plan.photo.src)+'" alt="" width="1200" height="600" decoding="async"/></figure>';}
     if(mode==='ok')h+=sky(plan);
-    if(mode==='ok'&&(plan.thin||plan.late)&&plan.date)h+='<button class="pl-btn pl-next" type="button" id="btn-next">Plan the next day instead</button>';
+    if(thin&&plan.date&&plan.reason!=='free-rain')h+='<button class="pl-btn pl-next" type="button" id="btn-next">Find the next day that works</button>';
     if((plan.items||[]).length){
       h+='<ol class="pl-days">';
       (plan.items||[]).slice(0,9).forEach(function(item,i){
@@ -602,10 +605,10 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
       row.addEventListener('mouseenter',function(){a.classList.add('on');}); row.addEventListener('mouseleave',function(){a.classList.remove('on');});
     });
     $('pl-go').hidden=false;
-    if(mode!=='down')save();
-    $('result-status').textContent=mode==='ok'?'Your day is ready.':mode==='index'?'This plan is built from ShoreList pages and listings.':'Schedules could not be loaded. A sample day is shown instead.';
+    if(mode!=='down')save(mode==='ok'&&plan.date);
+    $('result-status').textContent=thin?plan.narrative:mode==='ok'?'Your day is ready.':mode==='index'?'This plan is built from ShoreList pages and listings.':'Schedules could not be loaded. A sample day is shown instead.';
     var r=$('btn-retry'); if(r)r.addEventListener('click',function(){build();});
-    var nx=$('btn-next'); if(nx)nx.addEventListener('click',function(){var t=new Date(plan.date+'T12:00:00Z');t.setUTCDate(t.getUTCDate()+1);$('trip-input').value=t.toISOString().slice(0,10);paint();build();});
+    var nx=$('btn-next'); if(nx)nx.addEventListener('click',function(){nextDay(plan.date,nx);});
     try{$('result-title').focus({preventScroll:true});}catch(e){}
   }
   function loading(){
@@ -626,6 +629,22 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
       track('planner_index',{mode:sel.mode[0]||'day',items:plan.items.length});
     }).catch(function(){render(SAMPLE,'down');});
   }
+  /* Try the next seven days with the same picks and open the first one that makes a real day. */
+  function nextDay(from,btn){
+    btn.disabled=true; btn.textContent='Checking the next few days'; $('result-status').textContent='Checking the next few days.';
+    var i=0, step=function(){
+      if(++i>7){btn.textContent='Nothing fits the next week either';$('result-status').textContent='Nothing fits the next week either. Try fewer limits or another area.';return;}
+      var t=new Date(from+'T12:00:00Z'); t.setUTCDate(t.getUTCDate()+i); var dt=t.toISOString().slice(0,10);
+      window.ShoreDay.build(opts('',dt)).then(function(p){
+        if(p&&!p.thin&&!p.late&&p.items.length){
+          d.querySelectorAll('[data-group="day"] .pl-chip').forEach(function(x){x.setAttribute('aria-pressed','false');}); sel.day=[];
+          $('trip-input').value=dt; paint(); build();
+        } else step();
+      }).catch(function(){btn.textContent='Could not check the next days';});
+    };
+    step();
+  }
+  function opts(day,date){return {day:day,date:date,part:sel.part[0],mode:sel.mode[0],who:sel.who[0],like:sel.like,area:sel.area[0],budget:sel.budget[0],move:sel.move[0],wxCode:live&&live.code};}
   function done(){busy=false;var b=$('btn-plan');b.disabled=false;b.textContent='Build my day';}
   function build(){
     if(busy)return;
@@ -645,8 +664,7 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
     var btn=$('btn-plan'); btn.disabled=true; btn.textContent='Building your day';
     loading(); show();
     if(!window.ShoreDay){fromIndex().then(done);return;}
-    var day=sel.day[0]||(sel.mode[0]==='weekend'?'this weekend':'today');
-    window.ShoreDay.build({day:day,date:date,part:sel.part[0],mode:sel.mode[0],who:sel.who[0],like:sel.like,area:sel.area[0],budget:sel.budget[0],move:sel.move[0],wxCode:live&&live.code})
+    window.ShoreDay.build(opts(sel.day[0]||'today',date))
       .then(function(plan){
         if(!plan||(!plan.items.length&&!plan.late&&!plan.thin)){plan={title:plan?plan.title:'Your day',narrative:'Nothing on our lists fits every choice for this date. Try another area, a wider budget or a car.',items:[]};}
         render(plan,'ok');track('planner_day',{items:plan.items.length,rain:!!plan.rain});
