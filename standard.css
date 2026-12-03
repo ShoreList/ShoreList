@@ -118,7 +118,8 @@ body.sl-std.ev-page .fq-hero .ev-hero-img,body.sl-std.ev-page .ev-hero-img[src*=
 /* v8: full place names on phone tabs, clearer weather photo, no glow, quieter credit, FAQ rail with current section */
 @media (max-width:899px){body.sl-std .wx-hero .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin-right:calc(-1*clamp(20px,5vw,48px));padding-right:clamp(20px,5vw,48px)}
 body.sl-std .wx-hero .tabs::-webkit-scrollbar{display:none}
-body.sl-std .wx-hero .tabs button{flex:none;white-space:nowrap}
+body.sl-std .wx-hero .tabs{display:flex;gap:26px}
+body.sl-std .wx-hero .tabs button,body.sl-std .wx-hero .tabs button:first-child{flex:none;white-space:nowrap;padding:8px 0!important}
 body.sl-std .wx-hero .tabs .sl-wide{display:inline}}
 body.sl-std.ev-page .wx-hero h1,body.sl-std.ev-page .wx-hero .ev-lede{text-shadow:none}
 @media (min-width:900px){body.sl-std.ev-page .wx-hero .ev-hero-img{object-position:50% 92%}
