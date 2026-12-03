@@ -11,8 +11,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
+      - run: |
+          mkdir -p out && for n in shorelist-real-dt-trolley shorelist-real-dt-riverwalk; do curl -sfL -o out/$n.webp https://cdn.shopify.com/s/files/1/0686/5213/8580/files/${n}_1280x.webp; done; ls -la out
       - run: node .github/shots/shots.mjs
         env: { URL_: 'https://deploy-preview-495--stellular-yeot-4f4d8a.netlify.app/' }
       - run: |
           git config user.name shots-bot && git config user.email shots-bot@users.noreply.github.com
-          mkdir -p shots-out && mv out/*.png shots-out/ && git add shots-out && git commit -qm "Temporary screenshots [skip ci]" && git push
+          mkdir -p shots-out && mv out/*.png out/*.webp shots-out/ && git add shots-out && git commit -qm "Temporary screenshots [skip ci]" && git push
