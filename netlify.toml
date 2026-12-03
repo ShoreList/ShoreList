@@ -32,6 +32,9 @@
   included_files = ["dropship-catalog.json"]
   schedule = "@daily"
 
+# The app API (dormant until the app ships) reads the city list and per-city places.
+[functions."app-api"]
+  included_files = ["data/operators.json", "data/cities.json", "data/places/*.json"]
 # The paid PDF guides are bundled into the guide-download function only.
 [functions."guide-download"]
   included_files = ["netlify/guides-private/**"]

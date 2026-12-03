@@ -52,3 +52,11 @@ test('a town picks its own sun point; bad input is ignored or refused', async ()
   assert.equal((await get({}, 'POST')).statusCode, 405);
   assert.equal((await get({}, 'HEAD')).body, '');
 });
+
+test('market list is data/cities.json, the same list the app API reads', async () => {
+  const cities = require('../data/cities.json');
+  const r = await get({});
+  const d = JSON.parse(r.body);
+  assert.equal(d.market.id, cities.default);
+  assert.deepEqual(d.markets.map((m) => m.id), cities.cities.filter((c) => c.live).map((c) => c.id));
+});

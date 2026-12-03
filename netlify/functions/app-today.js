@@ -13,9 +13,14 @@ const eventsData = require('../../events-data.json');
 
 const SITE = 'https://shorelist.net';
 const DEFAULT_TZ = 'America/New_York';
-// Markets the app can switch between. Today there is one; a new market is a
-// new entry in this list with the same shape as data/market.json.
-const MARKETS = [market];
+// Markets the app can switch between. The list itself is data/cities.json, the
+// same file the app API (/api/app/v1/locations) reads, so there is one list.
+// Each live city needs its local data (towns, stations) in the shape of
+// data/market.json; today that is Wilmington only.
+const cities = require('../../data/cities.json');
+const MARKET_DATA = { [market.id]: market };
+const MARKETS = cities.cities.filter((c) => c.live && MARKET_DATA[c.id]).map((c) => Object.assign({ tz: c.timezone }, MARKET_DATA[c.id]));
+const DEFAULT_MARKET = MARKETS.some((m) => m.id === cities.default) ? cities.default : MARKETS[0].id;
 
 function marketTz(m) { return m.tz || DEFAULT_TZ; }
 
@@ -133,7 +138,7 @@ exports.handler = async (event) => {
   if (event.httpMethod === 'OPTIONS') return { statusCode: 204, headers, body: '' };
   if (event.httpMethod !== 'GET' && event.httpMethod !== 'HEAD') return { statusCode: 405, headers, body: '{}' };
   const q = event.queryStringParameters || {};
-  const id = String(q.market || MARKETS[0].id).slice(0, 60);
+  const id = String(q.market || DEFAULT_MARKET).slice(0, 60);
   const m = MARKETS.find((x) => x.id === id);
   if (!m) return { statusCode: 404, headers, body: JSON.stringify({ error: 'unknown market', markets: MARKETS.map((x) => x.id) }) };
   const town = typeof q.town === 'string' && /^[a-z0-9-]{1,60}$/.test(q.town) ? q.town : null;
