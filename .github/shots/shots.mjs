@@ -1,0 +1,44 @@
+// Temporary: phone and desktop screenshots of homepage sections on a deploy preview. Not part of the site.
+import { spawn } from 'node:child_process';
+import { writeFileSync, mkdirSync } from 'node:fs';
+const URL_ = process.env.URL_;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+mkdirSync('out', { recursive: true });
+const chrome = spawn('google-chrome', ['--headless=new', '--remote-debugging-port=9222', '--no-sandbox', '--hide-scrollbars', '--disable-gpu', 'about:blank'], { stdio: 'ignore' });
+let list;
+for (let i = 0; i < 40; i++) { try { list = await (await fetch('http://127.0.0.1:9222/json/list')).json(); if (list.find(t => t.type === 'page')) break; } catch {} await sleep(250); }
+const ws = new WebSocket(list.find(t => t.type === 'page').webSocketDebuggerUrl);
+await new Promise(r => ws.addEventListener('open', r, { once: true }));
+let id = 0; const pend = new Map(); const evs = [];
+ws.addEventListener('message', e => { const m = JSON.parse(e.data); if (m.id && pend.has(m.id)) { pend.get(m.id)(m); pend.delete(m.id); } else if (m.method) evs.push(m); });
+const send = (method, params = {}) => new Promise(r => { const i = ++id; pend.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
+const ev = async (expr) => (await send('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true })).result?.result?.value;
+await send('Page.enable'); await send('Runtime.enable');
+const iphone = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1';
+for (const [w, h, dpr, mobile] of [[390, 844, 3, true], [320, 640, 2, true], [1440, 900, 1, false]]) {
+  await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: dpr, mobile });
+  await send('Emulation.setUserAgentOverride', { userAgent: mobile ? iphone : 'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36' });
+  await send('Emulation.setTouchEmulationEnabled', { enabled: mobile });
+  await send('Page.navigate', { url: URL_ + '?shot=' + w }); await sleep(6000);
+  // scroll the whole page slowly so reveals and lazy images run, like a visitor would
+  await ev(`(async()=>{for(let y=0;y<document.body.scrollHeight;y+=${Math.round(h * 0.6)}){scrollTo(0,y);await new Promise(r=>setTimeout(r,250))}scrollTo(0,0)})()`); await sleep(2500);
+  for (const sel of ['#plan-visit', '#tonight-rails']) {
+    const name = sel.slice(1);
+    // viewport frames as the visitor sees them, from the section top
+    const top = await ev(`(()=>{const e=document.querySelector('${sel}');return e.getBoundingClientRect().top+scrollY})()`);
+    const hgt = await ev(`document.querySelector('${sel}').offsetHeight`);
+    let k = 0;
+    for (let y = top - 64; y < top + hgt && k < 6; y += h - 120, k++) {
+      await ev(`scrollTo(0,${Math.max(0, y)})`); await sleep(1200);
+      const s = await send('Page.captureScreenshot', { format: 'png' });
+      writeFileSync(`out/${name}-${w}-frame${k + 1}.png`, Buffer.from(s.result.data, 'base64'));
+    }
+    // the whole section in one image
+    await ev(`scrollTo(0,${Math.max(0, top - 64)})`); await sleep(800);
+    const s = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { x: 0, y: top, width: w, height: Math.min(hgt, 6000), scale: 1 } });
+    writeFileSync(`out/${name}-${w}-full.png`, Buffer.from(s.result.data, 'base64'));
+  }
+  const ov = await ev(`[...document.querySelectorAll('#plan-visit *,#tonight-rails *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1).map(e=>e.tagName+'.'+e.className).slice(0,10)`);
+  console.log(w, 'overflow:', JSON.stringify(ov));
+}
+ws.close(); chrome.kill();
