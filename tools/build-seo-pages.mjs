@@ -52,7 +52,7 @@ const heroSet = (slug) => [800, 1280, 1920].map((w) => `${PHOTO(slug, w + 'x')} 
 // one small DM Mono credit line in the photo's corner (design standard section 9)
 const credit = (slug) => { const [by, lic] = PHOTO_CREDIT[slug]; return `<a class="ph-credit" href="${esc(creditUrl(slug))}" rel="noopener">Photo: ${esc(by)}, ${lic}</a>`; };
 // per-photo crop where the default centre misses the subject
-const HERO_POS = { 'scooter-rentals': 'center 22%', 'beach-photography': '26% 16%' };
+const HERO_POS = { 'scooter-rentals': 'center 22%', 'beach-photography': '84% 78%' };
 const heroOpen = (slug, extra = '') => `<section class="hero ph${extra}" aria-label="Page header">
   <img class="hero-photo"${HERO_POS[slug] ? ` style="object-position:${HERO_POS[slug]}"` : ''} src="${PHOTO(slug, '1920x')}" srcset="${heroSet(slug)}" sizes="100vw" width="1920" height="1072" alt="" fetchpriority="high" decoding="async"/>`;
 // the credit goes last inside the hero, so it follows the heading in reading and tab order
