@@ -150,13 +150,8 @@
   document.addEventListener('shore:ask', function (e) { box.hidden = false; fab.setAttribute('aria-expanded', 'true'); ask(String(e.detail || '')); });
 
 
-  // ---------- floating quick dock + tilt ----------
+  // ---------- card tilt (the old floating icon dock is gone: the sticky nav already carries those links) ----------
   (function () {
-    var d = document.createElement('div'); d.className = 'dock'; d.setAttribute('role', 'navigation'); d.setAttribute('aria-label', 'Quick links');
-    d.innerHTML = '<a href="/category" aria-label="Experiences">&#9875;<span>Experiences</span></a><a href="/events" aria-label="Events">&#9733;<span>Events</span></a><a href="/shop" aria-label="Shop">&#9728;<span>Shop</span></a><a href="/planner" aria-label="Plan my day">&#10022;<span>Plan my day</span></a>';
-    document.body.appendChild(d);
-    var tick = false; function upd() { tick = false; d.classList.toggle('show', window.scrollY > 520); }
-    window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true }); upd();
     if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce), (hover: none)').matches)) {
       document.querySelectorAll('.path').forEach(function (p) {
         p.addEventListener('pointermove', function (e) { var r = p.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; p.style.transform = 'perspective(600px) rotateX(' + (-y * 9) + 'deg) rotateY(' + (x * 11) + 'deg) translateY(-4px)'; p.style.animation = 'none'; });
