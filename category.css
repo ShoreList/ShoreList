@@ -269,7 +269,7 @@ button.cal-d:focus-visible{outline:3px solid #B5362F;outline-offset:2px;z-index:
 .hero.ph::after{display:none;}
 .hero.ph .hero-inner{width:100%;}
 .hero.ph .hero-breadcrumb{color:#F4F1EA;margin-bottom:18px;text-shadow:0 1px 10px rgba(14,31,51,.6);}
-.hero.ph .hero-breadcrumb a{color:rgba(244,241,234,.86);display:inline-block;padding:14px 0;margin:-14px 0;}
+.hero.ph .hero-breadcrumb a{color:rgba(244,241,234,.86)!important;display:inline-block;padding:14px 0;margin:-14px 0;}
 .hero.ph .hero-breadcrumb a:hover{text-decoration:underline;}
 .hero.ph .hero-top{margin-bottom:0;}
 .hero.ph .hero-tag{text-shadow:0 1px 10px rgba(14,31,51,.6);display:inline-flex;align-items:center;gap:10px;color:rgba(244,241,234,.86)!important;letter-spacing:.22em;font-weight:500;margin-bottom:14px;}
@@ -472,9 +472,10 @@ body[data-cat] .ph-credit{bottom:66px;}/* clear of the facts card that overlaps 
   .fact:nth-child(3){grid-column:1/-1;border-left:0;border-top:1px solid rgba(14,31,51,.10);}
 }
 @media(max-width:680px){
-  .hero.ph,body[data-cat] .hero.ph{min-height:560px;padding:200px 20px 76px;}
-  .hero.ph.tall{min-height:600px;}
-  .hero.ph::before{background:linear-gradient(180deg,rgba(14,31,51,.25) 0%,rgba(14,31,51,.32) 18%,rgba(14,31,51,.84) 30%,rgba(14,31,51,.84) 100%);}
+  .hero.ph,body[data-cat] .hero.ph{min-height:580px;padding:236px 20px 76px;}
+  .hero.ph.tall{min-height:620px;}
+  .hero.ph::before{background:linear-gradient(180deg,rgba(14,31,51,.2) 0,rgba(14,31,51,.3) 130px,rgba(14,31,51,.84) 224px,rgba(14,31,51,.84) 100%);}
+  body[data-cat="beach-photography"] .hero-photo{object-position:66% 50%!important;}
   .hero.ph .hero-sub{font-size:1rem;}
   .hero.ph .hero-top{display:block;}
   .hero-jump{flex-wrap:nowrap;overflow-x:auto;margin:22px -20px 0;padding:2px 20px 6px;scrollbar-width:none;}
