@@ -151,3 +151,4 @@ body.sl-std.ev-page .wx-hero::before{background:linear-gradient(90deg,rgba(14,31
 body.sl-std.ev-page .sl-hero-r::before{background:linear-gradient(90deg,rgba(14,31,51,.7) 0,rgba(14,31,51,.42) 36%,rgba(14,31,51,0) 60%),linear-gradient(0deg,rgba(14,31,51,.6) 0,rgba(14,31,51,0) 32%)}}
 @media (max-width:899px){body.sl-std.ev-page .ev-hero-sub h1{font-size:clamp(2.25rem,8.4vw,2.75rem)}
 body.sl-std.ev-page .ev-hero-img[src*="wb-twilight"]{transform:scale(1.22);transform-origin:50% 88%}}
+@media (min-width:900px){body.sl-std.ev-page .wx-hero .ev-hero-img{transform:scale(1.34);transform-origin:0 30%}}
