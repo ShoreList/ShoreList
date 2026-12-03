@@ -94,11 +94,11 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Gear and Home: beach house decor picked by ShoreList: The second ShoreList store: unbranded throws, pillows, a rattan lamp, baskets, Turkish towels and beach totes from independent makers https://shorelist.net/shop/home-decor
 - Shop Christmas: 15 pieces: Coastal Christmas gifts from Wilmington NC and Wrightsville Beach: ornaments, embroidered crewnecks, beanies, framed prints and beach house throws https://shorelist.net/shop/christmas
 - Shop Azalea Festival: 9 pieces: Azalea Festival apparel and spring gifts for Wilmington NC: the Azalea and Camellia tees, and Airlie Oak tees, totes, mugs and prints from ShoreList https://shorelist.net/shop/azalea-festival
-- Shop Summer: 48 pieces: Summer beach apparel and gear for Wrightsville Beach, Carolina Beach and Kure Beach: garment-dyed tees, caps, totes, can coolers, Turkish towels and tumblers https://shorelist.net/shop/summer
+- Shop Summer: 49 pieces: Summer beach apparel and gear for Wrightsville Beach, Carolina Beach and Kure Beach: garment-dyed tees, caps, totes, can coolers, Turkish towels and tumblers https://shorelist.net/shop/summer
 - Shop Gear and Gifts: 22 pieces: Beach gear and coastal gifts from Wilmington NC: snorkel sets, a floating dry backpack, can coolers, tumblers, mugs, zip pouches, stickers and a fish bottle opener https://shorelist.net/shop/gear-and-gifts
 - Shop Home Decor: 29 pieces: Coastal home decor for a Wilmington or Wrightsville Beach house: handwoven throws, pillows, a rattan lamp, rope baskets, framed prints, mugs and tea towels https://shorelist.net/shop/coastal-home-decor
 - Shop Winter Gear: 34 pieces: Winter coastal apparel from Wilmington NC: embroidered crewnecks, varsity hoodies, cuffed beanies, corduroy caps, alpaca throws and a surf poncho for cold water https://shorelist.net/shop/winter-gear
-- Shop Surf: 5 pieces: Surf and water gear for Wrightsville Beach and the Cape Fear coast: a surf poncho changing robe, a floating dry backpack, Cressi snorkel sets and a Turkish towel https://shorelist.net/shop/surf
+- Shop Surf: 6 pieces: Surf and water gear for Wrightsville Beach and the Cape Fear coast: a surf poncho changing robe, a floating dry backpack, Cressi snorkel sets and a Turkish towel https://shorelist.net/shop/surf
 - Rooted in Memory: The Gullah Geechee Vision of Jonathan Green: Greater Wilmington · Cameron Art Museum https://shorelist.net/events/rooted-in-memory-the-gullah-geechee-visi-2026-06-19.html
 - Enchanted Airlie: 5:30 PM · Greater Wilmington · Airlie Gardens https://shorelist.net/events/enchanted-airlie-2026-11-27.html
 - Public Tour: 1:00 PM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10002075-1796216400-17962182-514a2a56-2026-12-02.html
@@ -276,6 +276,7 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Floating Dry Backpack in Desert Sage: Gear and Home · $129.99 https://shorelist.net/shop/products/waterproof-floating-backpack-dry-bag-desert-sage.html
 - Antique Gold Fish Bottle Opener: Gear and Home · $12 https://shorelist.net/shop/products/antique-gold-aluminum-fish-bottle-opener.html
 - Camp Coast Striped Throw Blanket: Gear and Home · $105 https://shorelist.net/shop/products/camp-coast.html
+- Ahlat Pinstripe Turkish Towel in Cotton and Linen: Gear and Home · $22.5 https://shorelist.net/shop/products/ahlat-cotton-linen-towel.html
 
 ## Guides and answers by activity
 
@@ -294,6 +295,12 @@ Q: How long is a walking tour of downtown Wilmington?
 A: Most guided tours run between one and two hours and cover about a mile to a mile and a half at a relaxed pace.
 Q: What should I bring on a walking tour?
 A: Comfortable shoes, water in the warm months and sun protection. Summer afternoons are hot and humid, so morning and evening tours are the most comfortable.
+Q: Is there a Christmas walking tour in Wilmington?
+A: Yes. The Christmas Candlelight Victorians Walk runs in December only, through the decorated Victorian homes of the downtown historic district, with candles provided. [See dates and book](#mc) at the top of this page.
+Q: Are there evening walking tours for adults?
+A: Yes. The Historic Happy Hour Tour and the Speakeasy and Prohibition Walking Tour are 21 and over, run every other Friday evening downtown, and stop at local bars. Drinks are not included. [See dates and book](#mc).
+Q: Are there walking tours in Carolina Beach?
+A: Yes, from May to September: the Carolina Beach History and Mural Walk starts at Carolina Beach Lake Park, and the History and Dive Bar Tour, for ages 21 and over, starts at The Sea Witch. [See dates and book](#mc).
 
 ### Museums & Attractions in Wilmington, NC (https://shorelist.net/things-to-do/museums)
 Wilmington packs a lot of museums into a small downtown: railroad history, a World War II battleship moored across the river, historic house museums and gardens. They make a good plan for a rainy day or a break from the beach, and most are within a short walk or drive of the Riverwalk.
@@ -327,8 +334,8 @@ A: No. Most guided tours use stable sit-on-top kayaks in protected water and sta
 Q: When is the best time to kayak near Wilmington?
 A: Spring and fall have the most comfortable temperatures. In summer, go early in the morning or near sunset to avoid the heat and afternoon thunderstorms.
 
-### River Cruises in Wilmington, NC (https://shorelist.net/things-to-do/river-cruises)
-Downtown Wilmington sits right on the Cape Fear River, and a cruise is the easiest way to see it: the Riverwalk, the Battleship North Carolina across the water and the bridges at sunset. Boats leave from the downtown waterfront, a short walk from restaurants and hotels.
+### Boat Tours and River Cruises in Wilmington, NC (https://shorelist.net/things-to-do/river-cruises)
+Downtown Wilmington sits right on the Cape Fear River, and a boat tour or cruise is the easiest way to see it: the Riverwalk, the Battleship North Carolina across the water and the bridges at sunset. Boats leave from the downtown waterfront, a short walk from restaurants and hotels.
 Where: Downtown Wilmington waterfront on the Cape Fear River.
 Q: Where do Wilmington river cruises leave from?
 A: From docks along the downtown Riverwalk, within walking distance of most downtown hotels and parking decks.

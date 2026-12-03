@@ -28,12 +28,15 @@ export const CATS = {
   'walking-tours': {
     h1: 'Walking & History Tours in Wilmington, NC',
     title: 'Wilmington, NC Walking Tours | History & Architecture',
-    desc: 'Guided walking and history tours of downtown Wilmington, NC and Carolina Beach. Architecture, port history and local stories, bookable on ShoreList.',
+    desc: 'Guided walking tours of downtown Wilmington, NC and Carolina Beach: history and architecture, speakeasy and happy hour walks, and a December candlelight walk.',
     intro: 'The easiest way to understand Wilmington is on foot. The downtown historic district has Colonial, Greek Revival, Italianate and Queen Anne homes on streets you can cover in an afternoon. Guided walking tours add the stories: the port, the railroad, the Civil War blockade runners and the people who built the city.',
     where: 'Downtown Wilmington historic district and Carolina Beach.',
     faq: [
       ['How long is a walking tour of downtown Wilmington?', 'Most guided tours run between one and two hours and cover about a mile to a mile and a half at a relaxed pace.'],
       ['What should I bring on a walking tour?', 'Comfortable shoes, water in the warm months and sun protection. Summer afternoons are hot and humid, so morning and evening tours are the most comfortable.'],
+      ['Is there a Christmas walking tour in Wilmington?', 'Yes. The Christmas Candlelight Victorians Walk runs in December only, through the decorated Victorian homes of the downtown historic district, with candles provided. [See dates and book](#mc) at the top of this page.'],
+      ['Are there evening walking tours for adults?', 'Yes. The Historic Happy Hour Tour and the Speakeasy and Prohibition Walking Tour are 21 and over, run every other Friday evening downtown, and stop at local bars. Drinks are not included. [See dates and book](#mc).'],
+      ['Are there walking tours in Carolina Beach?', 'Yes, from May to September: the Carolina Beach History and Mural Walk starts at Carolina Beach Lake Park, and the History and Dive Bar Tour, for ages 21 and over, starts at The Sea Witch. [See dates and book](#mc).'],
     ],
     related: ['ghost-tours', 'museums', 'bike-tours'],
   },
@@ -86,10 +89,10 @@ export const CATS = {
     related: ['paddleboard', 'wildlife-tours', 'nature-walks'],
   },
   'river-cruises': {
-    h1: 'River Cruises in Wilmington, NC',
-    title: 'Cape Fear River Cruises in Wilmington, NC | Sunset Cruises',
-    desc: 'Sunset and sightseeing river cruises on the Cape Fear River in downtown Wilmington, NC. See the skyline, the battleship and the bridges from the water.',
-    intro: 'Downtown Wilmington sits right on the Cape Fear River, and a cruise is the easiest way to see it: the Riverwalk, the Battleship North Carolina across the water and the bridges at sunset. Boats leave from the downtown waterfront, a short walk from restaurants and hotels.',
+    h1: 'Boat Tours and River Cruises in Wilmington, NC',
+    title: 'Boat Tours and River Cruises in Wilmington, NC',
+    desc: 'Boat tours and sunset river cruises on the Cape Fear River in downtown Wilmington, NC. See the skyline, the battleship and the bridges from the water.',
+    intro: 'Downtown Wilmington sits right on the Cape Fear River, and a boat tour or cruise is the easiest way to see it: the Riverwalk, the Battleship North Carolina across the water and the bridges at sunset. Boats leave from the downtown waterfront, a short walk from restaurants and hotels.',
     where: 'Downtown Wilmington waterfront on the Cape Fear River.',
     faq: [
       ['Where do Wilmington river cruises leave from?', 'From docks along the downtown Riverwalk, within walking distance of most downtown hotels and parking decks.'],
@@ -270,7 +273,7 @@ export const CATS = {
       ['Are golf carts street legal in Carolina Beach?', 'Registered, street-legal carts are allowed on town roads with lower speed limits. The driver needs a valid driver\'s license, and rental companies explain where carts can and cannot go.'],
       ['Can I park a golf cart at the beach access?', 'Carts must use legal parking spaces and paid parking rules still apply in season. Check the town\'s current parking rules.'],
     ],
-    related: ['ebike-rentals', 'scooter-rentals', 'beach-chairs'],
+    related: ['ebike-rentals', 'scooter-rentals', 'walking-tours'],
   },
   wellness: {
     h1: 'Beach Yoga, Spa & Wellness near Wilmington, NC',
