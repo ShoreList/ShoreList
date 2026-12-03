@@ -231,8 +231,8 @@ window.addEventListener('load',function(){
 <noscript><style>.t-evs{display:none!important}.t-chip{display:none!important}</style></noscript>
 <script data-idle="/luxe.js"></script>
 <style id="scene-hero">
-.hero-photo{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 78%;z-index:0}
-@media(max-width:768px){.hero-photo{object-position:34% 82%}}
+.hero-photo{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 100%;z-index:0}
+@media(max-width:768px){.hero-photo{object-position:40% 94%}}
 section.hero[data-photo]{background:#0E1F33!important;min-height:min(78vh,720px);display:flex;align-items:center}
 section.hero[data-photo]>.hero-inner{position:relative;z-index:2;width:100%}
 section.hero[data-photo] .scene-scrim{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(14,31,51,.62) 0%,rgba(14,31,51,.36) 50%,rgba(14,31,51,.06) 100%)}
@@ -302,12 +302,12 @@ body.town .hero .hero-credit{font-family:var(--sl-font-mono,'DM Mono',ui-monospa
   <div class="scene-scrim" aria-hidden="true"></div>
   <div class="hero-inner">
     <div>
-      <div class="hero-bc"><a href="/">ShoreList</a> &nbsp;&#8250;&nbsp; <a href="/map">Wilmington &amp; the Beaches</a> &nbsp;&#8250;&nbsp; Kure Beach</div>
-      <div class="hero-tag">Pleasure Island &nbsp;&middot;&nbsp; Southern NC Coast</div>
-      <h1 class="hero-title">Kure Beach, NC<br/><em>Where the Cape Fear Meets the Atlantic.</em></h1>
+      <div class="hero-bc"><a href="/">ShoreList</a> &nbsp;&#8250;&nbsp; <span class="bc-mid"><a href="/map">Wilmington &amp; the Beaches</a> &nbsp;&#8250;&nbsp; </span>Kure Beach</div>
+      <div class="hero-tag">Pleasure Island<span class="tag-2"> &nbsp;&middot;&nbsp; NC Coast</span></div>
+      <h1 class="hero-title">Kure Beach, NC</h1>
       <p class="hero-sub">Wild dunes, undisturbed coastline, and the site of a major Civil War sea-land battle.</p>
       <div class="hero-btns">
-        <a href="#experiences" class="btn-fill">Book a Kure Beach Experience &#8594;</a>
+        <a href="#experiences" class="btn-fill">Book an experience</a>
       </div>
     </div>
   </div>
@@ -351,11 +351,10 @@ body.town .hero .hero-credit{font-family:var(--sl-font-mono,'DM Mono',ui-monospa
     <h2 id="t-do-h">Top things to do at <em>Kure Beach</em></h2>
     <p class="t-lede">Start with the activities this guide covers for Kure Beach. Each card opens the full category page.</p>
     <ul class="t-cards t-cards-odd">
-      <li><a class="t-card" href="/things-to-do/nature-walks"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-nature-walks_800x600_crop_center.webp" width="800" height="600" alt="A coastal trail near Wilmington" loading="lazy" decoding="async"/><span class="t-card-b"><b>Nature Walks</b><span>Maritime forest, coastal dunes and tidal wetlands.</span><i>See options</i></span></a></li>
-      <li><a class="t-card" href="/things-to-do/museums"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-museums_800x600_crop_center.webp" width="800" height="600" alt="A museum gallery in Wilmington" loading="lazy" decoding="async"/><span class="t-card-b"><b>Museums &amp; Attractions</b><span>Fort Fisher earthworks and museum. The aquarium is closed.</span><i>See options</i></span></a></li>
-      <li><a class="t-card" href="/things-to-do/wildlife-tours"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-wildlife-tours_800x600_crop_center.webp" width="800" height="600" alt="A boat on the water, for wildlife tours toward Masonboro Island" loading="lazy" decoding="async"/><span class="t-card-b"><b>Wildlife Tours</b><span>Sea turtle and shorebird habitat at Fort Fisher.</span><i>See options</i></span></a></li>
+      <li><a class="t-card" href="/things-to-do/nature-walks"><span class="t-card-b"><b>Nature Walks</b><span>Maritime forest, coastal dunes and tidal wetlands.</span><i>See options</i></span></a></li>
+      <li><a class="t-card" href="/things-to-do/museums"><span class="t-card-b"><b>Museums &amp; Attractions</b><span>Fort Fisher earthworks and museum. The aquarium is closed.</span><i>See options</i></span></a></li>
+      <li><a class="t-card" href="/things-to-do/wildlife-tours"><span class="t-card-b"><b>Wildlife Tours</b><span>Sea turtle and shorebird habitat at Fort Fisher.</span><i>See options</i></span></a></li>
     </ul>
-    <p class="t-cards-note">Category photos are representative of each activity.</p>
   </div>
 </section>
 <section class="t-on" id="events" aria-labelledby="t-on-h">
@@ -398,7 +397,7 @@ body.town .hero .hero-credit{font-family:var(--sl-font-mono,'DM Mono',ui-monospa
         </div>
         <div class="exp-foot">
           <div class="exp-price">From $35 <span>per person</span></div>
-          <a href="/things-to-do/nature-walks" class="btn-fill" style="padding:10px 20px;font-size:0.84rem;">Join Waitlist &#8594;</a>
+          <a href="/things-to-do/nature-walks" class="exp-link">Join Waitlist &#8594;</a>
         </div>
       </div>
       <div class="exp-card">
@@ -411,7 +410,7 @@ body.town .hero .hero-credit{font-family:var(--sl-font-mono,'DM Mono',ui-monospa
         </div>
         <div class="exp-foot">
           <div class="exp-price-free">Free Admission</div>
-          <a href="https://www.ncdcr.gov/about/history/division-historical-resources/nc-historic-sites/fort-fisher" target="_blank" rel="noopener noreferrer" class="btn-fill" style="padding:10px 20px;font-size:0.84rem;background:var(--teal);">Visit Site &#8599;</a>
+          <a href="https://www.ncdcr.gov/about/history/division-historical-resources/nc-historic-sites/fort-fisher" target="_blank" rel="noopener noreferrer" class="exp-link">Visit Site &#8599;</a>
         </div>
       </div>
       <div class="exp-card">
@@ -424,7 +423,7 @@ body.town .hero .hero-credit{font-family:var(--sl-font-mono,'DM Mono',ui-monospa
         </div>
         <div class="exp-foot">
           <div class="exp-price-free">Free Beach Access</div>
-          <a href="/map" class="btn-fill" style="padding:10px 20px;font-size:0.84rem;background:var(--teal);">View on Map &#8594;</a>
+          <a href="/map" class="exp-link">View on Map &#8594;</a>
         </div>
       </div>
       <div class="aquarium-card">
@@ -466,7 +465,7 @@ body.town .hero .hero-credit{font-family:var(--sl-font-mono,'DM Mono',ui-monospa
           </div>
           <div class="aq-foot">
             <div class="aq-foot-text"><strong>Visiting Kure Beach while the aquarium is closed?</strong> ShoreList lists these experiences on Pleasure Island right now: nature walks, Fort Fisher history, wild beaches, and more.</div>
-            <a href="#experiences" class="btn-fill" style="padding:10px 20px;font-size:0.84rem;">See What&rsquo;s Open &#8594;</a>
+            <a href="#experiences" class="btn-fill">See What&rsquo;s Open &#8594;</a>
           </div>
         </div>
       </div>
