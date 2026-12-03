@@ -78,3 +78,5 @@ body.sl-std .wx-hero .tabs button{white-space:nowrap}
 @media (max-width:519px){body.sl-std .wx-hero .tabs .sl-wide{display:none}}
 body.sl-std.ev-page .hero-credit{color:rgba(244,241,234,.72)}
 body.sl-std.ev-page .hero-credit a{text-decoration-color:rgba(244,241,234,.35)!important}
+/* v4: busy riverwalk photo needs a deeper left shade behind the copy on desktop */
+@media (min-width:900px){body.sl-std.ev-page .sl-hero-r::before{background:linear-gradient(0deg,rgba(14,31,51,.8) 0,rgba(14,31,51,.35) 34%,rgba(14,31,51,0) 64%),linear-gradient(90deg,rgba(14,31,51,.78) 0,rgba(14,31,51,.62) 32%,rgba(14,31,51,.2) 52%,rgba(14,31,51,0) 66%)}}
