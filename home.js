@@ -54,6 +54,20 @@
     var set = new Date((jt + Math.acos(cw) / rad / 360 - 2440587.5) * 864e5);
     try { return new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' }).format(set); } catch (x) { return ''; }
   }
+  function runsOn(e, day) {
+    if (e.start === e.end) return true;
+    var s = e.sched || '', d = utc(day), mon = MON[d.getUTCMonth()], dd = String(d.getUTCDate()), x = d.getUTCDay();
+    var list = /^([A-Z][a-z]{2}) (\d{1,2}(?:, \d{1,2})+)\b/.exec(s);
+    if (list) return list[1] === mon && list[2].split(/,\s*/).indexOf(dd) >= 0;
+    if (/^Daily\b/.test(s)) return true;
+    if (!/^Nightly\b/.test(s)) return false;
+    var not = /\(not ([A-Z][a-z]{2}) ([^)]*)\)/.exec(s);
+    if (not && not[1] === mon && not[2].split(/\D+/).indexOf(dd) >= 0) return false;
+    var rg = /\b(Sun|Mon|Tue|Wed|Thu|Fri|Sat) to (Sun|Mon|Tue|Wed|Thu|Fri|Sat)\b/.exec(s);
+    if (!rg) return true;
+    var a = DOW.indexOf(rg[1]), b = DOW.indexOf(rg[2]);
+    return a <= b ? x >= a && x <= b : x >= a || x <= b;
+  }
   function fillRails(all, today) {
     var tn = d.getElementById('tn-list'), we = d.getElementById('we-list');
     if (!tn || !we) return;
@@ -63,7 +77,7 @@
     if (dow === 6) { fri = plus(today, -1); sun = plus(today, 1); }
     if (dow === 0) { fri = plus(today, -2); sun = today; }
     var src = all.filter(checked);
-    var tonight = src.filter(function (e) { return e.start <= today && e.end >= today && evening(e); });
+    var tonight = src.filter(function (e) { return e.start <= today && e.end >= today && evening(e) && runsOn(e, today); });
     var seen = {};
     tonight.forEach(function (e) { seen[e.id] = 1; });
     var weekend = src.filter(function (e) { return e.start <= sun && e.end >= fri && e.end >= today && !seen[e.id]; });

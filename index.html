@@ -1103,7 +1103,9 @@ body.home .cc-fab,body.home .cc{display:none!important}
 .tn-foot{margin:22px 0 0;max-width:760px;font-size:.82rem;line-height:1.55;color:rgba(14,31,51,.7)}
 .tn-foot a{color:var(--hn);font-weight:500;text-decoration:underline;text-decoration-color:rgba(14,31,51,.3);text-underline-offset:3px}
 .tn-foot a:hover{text-decoration-color:currentColor}
-@media(max-width:560px){.tn-night{padding:22px 18px 18px}.tn-row{grid-template-columns:64px minmax(0,1fr) 16px;gap:14px;padding:15px 2px}.tn-night .tn-when b{font-size:1.45rem}.tn-what b{font-size:1.06rem}}
+.tn-note a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.pv-g .pv-ph img{object-position:50% 18%}
+@media(max-width:560px){.tn-night{padding:22px 18px 18px}.tn-row{grid-template-columns:70px minmax(0,1fr) 16px;gap:12px;padding:15px 2px}.tn-night .tn-when b{font-size:1.45rem}.tn-what b{font-size:1.06rem}}
 @media(prefers-reduced-motion:reduce){.tn-row,.tn-go,.tn-plan,.tn-plan svg{transition:none}}
 /* ---------- beach report frame (cards are drawn by beachwx.js) ---------- */
 .hx-beach{background:linear-gradient(180deg,#F4F1EA 0%,#F4F1EA 100%);padding-top:60px}
@@ -1404,11 +1406,6 @@ html[data-sale="SHOREFRIDAY15"] #mob-drawer.mob-drawer,html[data-sale="SHORECYBE
 .hx-plan .pv-glass .ic{width:44px;height:44px;border-radius:50%;background:transparent!important;box-shadow:none!important;border:1px solid rgba(217,199,163,.45);display:grid;place-items:center;margin-bottom:22px}
 .hx-plan .pv-glass .ic svg{width:21px;height:21px;fill:none;stroke:#D9C7A3;stroke-width:1.6}
 .hx-plan .pv-glass .ic svg .f{fill:rgba(217,199,163,.18);stroke:none}
-.pv-ai{background:linear-gradient(120deg,rgba(46,139,140,.28),rgba(14,31,51,.2) 45%,rgba(217,199,163,.16))!important}
-.pv-ai::after{content:"";position:absolute;inset:-1px;z-index:-1;border-radius:inherit;padding:1px;background:conic-gradient(from var(--pva,0deg),transparent 0 60%,rgba(159,224,200,.9) 75%,rgba(217,199,163,.9) 85%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:pvspin 6s linear infinite}
-@property --pva{syntax:'<angle>';inherits:false;initial-value:0deg}
-@keyframes pvspin{to{--pva:360deg}}
-.pv-ai b{font-size:1.45rem!important}
 .pv-credit{margin:16px 0 0;font-size:.75rem;line-height:1.45;color:rgba(244,241,234,.6)}
 .pv-credit a{color:#D9C7A3;text-decoration:underline;text-decoration-color:rgba(217,199,163,.45);text-underline-offset:2px}.pv-credit a:hover{color:#F4F1EA}
 @media(hover:hover){
@@ -1444,7 +1441,7 @@ html[data-sale="SHOREFRIDAY15"] #mob-drawer.mob-drawer,html[data-sale="SHORECYBE
  .hx-plan .pv-glass .ic{width:40px;height:40px;margin-bottom:16px}
 }
 @media(prefers-reduced-motion:reduce){
- .pv-ai::after,.pv-live{animation:none}
+ .pv-live{animation:none}
  .pv-ph img,.hx-plan .pv-card,.pv-go{transition:none}
  .pv-reveal .pv-grid>li{opacity:1;transform:none;transition:none}
 }
