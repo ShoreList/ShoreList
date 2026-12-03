@@ -450,3 +450,49 @@ body.town main .dt-grid .dt-cr{font-family:'DM Mono',ui-monospace,monospace!impo
 body.town main .dt-grid figcaption a{color:#1F6E73!important}
 
 /* Kure: the hero and tile use the bottom crop of the photo, toward the dunes (set in the image URLs) */
+
+/* ===== pass 5 (review 4): fewer sizes, no badges, calmer loading, readable phone heroes ===== */
+/* events: sailcloth with a hairline, category as a quiet mono label, not a chip */
+body.town main>section.t-on{background:#F4F1EA;border-top:1px solid rgba(14,31,51,.12)}
+body.town .t-on .t-ev>a,body.town .t-on .t-ev>div{background:transparent}
+body.town .t-ev-c{background:none!important;padding:0;font-family:'DM Mono',ui-monospace,monospace;font-size:12px;font-weight:400;letter-spacing:.08em;color:#1F6E73}
+body.town .t-ev-d span{font-family:'DM Sans',system-ui,sans-serif;font-size:22px;font-weight:500}
+
+/* experiences: prices in DM Sans, free entry as a mono label, readable measure */
+body.town main .t-guide .exp-price{font-family:'DM Sans',system-ui,sans-serif!important;font-size:17px!important;font-weight:500;color:#0E1F33}
+body.town main .t-guide .exp-price span{font-weight:400;color:#3a4a5c}
+body.town main .exp-price-free{font-family:'DM Mono',ui-monospace,monospace!important;font-size:13px!important;letter-spacing:.06em;text-transform:uppercase;color:#1F6E73}
+body.town .t-guide .exp-desc{max-width:68ch}
+body.town main .exp-soon{display:block;margin-top:8px;font-family:'DM Mono',ui-monospace,monospace;font-size:13px!important;font-style:normal;color:#1F6E73}
+body.town .t-faq .t-lede,body.town .t-faq>.t-wrap>p{max-width:68ch}
+
+/* at a glance: three across, balanced figures */
+body.town .t-facts .facts-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 48px}
+body.town main .t-facts .fact-n{text-wrap:balance}
+@media(max-width:768px){body.town .t-facts .facts-grid{grid-template-columns:1fr;gap:24px}}
+
+/* weather: start-aligned, a compact skeleton instead of a tall empty card */
+body.town .t-now-grid{align-items:start}
+body.town .t-now-card .bw.bw-loading{min-height:320px!important}
+@media(max-width:768px){body.town .t-now-card .bw.bw-loading{min-height:280px!important}}
+
+/* phone: one slim booking button instead of a split strip, and room for it below the content */
+@media(max-width:768px){
+  body.town .sticky-cta{padding:10px 20px calc(10px + env(safe-area-inset-bottom))}
+  body.town .sticky-cta .sc-text{display:none}
+  body.town .sticky-cta .sc-btn{flex:1;justify-content:center;border-radius:2px;background:#F4F1EA;color:#0E1F33;font-size:15px}
+  body.town footer{padding-bottom:88px}
+  body.town section.hero[data-photo] .scene-scrim{background:linear-gradient(to top,rgba(14,31,51,.88) 0%,rgba(14,31,51,.6) 45%,rgba(14,31,51,.15) 80%)!important}
+}
+
+/* photo band framing */
+body.town .t-band-aerial img{object-position:center 40%}
+/* events loading: one quiet line instead of empty boxes */
+body.town .t-evs .t-ev-sk{display:none}
+body.town .t-evs .t-ev-sk:first-child{display:block;background:none!important;border:0!important;box-shadow:none!important;min-height:0;height:auto;padding:8px 0;animation:none}
+body.town .t-evs .t-ev-sk:first-child>div{display:none}
+body.town .t-evs .t-ev-sk:first-child::before{content:"Loading the next dates\2026";font-family:'DM Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#1F6E73}
+body.town .t-evs:has(.t-ev-sk){min-height:0!important}
+/* weather fallback: when live readings are unavailable, the note sits under the intro, not in an empty column */
+body.town .t-now-grid:has(.bw>.bwn:only-child){grid-template-columns:minmax(0,640px);gap:0}
+body.town .t-now-grid:has(.bw>.bwn:only-child) .t-now-card .bw{min-height:0!important}
