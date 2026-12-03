@@ -25,11 +25,34 @@
     var mins = ((+m[1] % 12) + (/p/i.test(m[3]) ? 12 : 0)) * 60 + +m[2];
     return mins >= 16 * 60;
   }
-  function railCard(e) {
-    var page = '/events/' + e.id + '.html';
-    var when = (e.time ? e.time + ' · ' : '') + (e.area || '');
-    var mark = e.verified ? 'Verified' : 'Listed';
-    return '<li><a class="tn-card" href="' + esc(page) + '"><b>' + esc(e.title) + '</b><span>' + esc(when) + (e.venue ? ' · ' + esc(e.venue) : '') + '</span><span>' + esc(mark) + '</span></a></li>';
+  /* An event has its own page only when its source was checked (same rule as tools/build-events-pages.mjs). */
+  function checked(e) { return !!e.verified || e.source !== 'curated'; }
+  /* Visible venue text: drop editor notes such as "(exact location not stated on source)"; the event page keeps the detail. */
+  function place(v) { return String(v || '').replace(/\s*\([^)]*\b(source|stated|confirm|tbd|tba)\b[^)]*\)/gi, '').trim(); }
+  function railCard(e, today, night) {
+    var page = '/events/' + e.id + '.html', multi = e.end !== e.start, k, v;
+    var t = /^(\d+:\d\d)\s*([AP]M)$/i.exec(e.time || '');
+    if (night) { k = t ? t[1] : 'Tonight'; v = t ? t[2].toUpperCase() : ''; }
+    else if (multi) { k = e.start <= today ? 'Through' : short(e.start); v = e.start <= today ? short(e.end) : 'to ' + short(e.end); }
+    else { k = DOW[utc(e.start).getUTCDay()]; v = e.time || short(e.start); }
+    var venue = place(e.venue), meta = [e.cat, e.area].filter(Boolean).join(' · ');
+    var at = venue + (multi && night ? ' · through ' + short(e.end) : '');
+    if (!night && multi && e.time) at += (at ? ' · ' : '') + 'from ' + e.time;
+    return '<li><a class="tn-row" href="' + esc(page) + '"><span class="tn-when"><b>' + esc(k) + '</b>' + (v ? '<small>' + esc(v) + '</small>' : '') + '</span>' +
+      '<span class="tn-what">' + (meta ? '<small>' + esc(meta) + '</small>' : '') + '<b>' + esc(e.title) + '</b>' + (at ? '<span>' + esc(at) + '</span>' : '') + '</span>' +
+      '<svg class="tn-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>';
+  }
+  /* Sunset for Wilmington, NC from the standard solar equations (NOAA approximation, within a minute or two). */
+  function sunset(day) {
+    var rad = Math.PI / 180, lat = 34.2257, lon = -77.9447;
+    var n = utc(day).getTime() / 864e5 + 2440587.5 - 2451545 + 0.0008 + 0.5, js = n - lon / 360;
+    var M = (357.5291 + 0.98560028 * js) % 360, C = 1.9148 * Math.sin(M * rad) + 0.02 * Math.sin(2 * M * rad) + 0.0003 * Math.sin(3 * M * rad);
+    var L = (M + C + 180 + 102.9372) % 360, jt = 2451545 + js + 0.0053 * Math.sin(M * rad) - 0.0069 * Math.sin(2 * L * rad);
+    var dec = Math.asin(Math.sin(L * rad) * Math.sin(23.4397 * rad));
+    var cw = (Math.sin(-0.833 * rad) - Math.sin(lat * rad) * Math.sin(dec)) / (Math.cos(lat * rad) * Math.cos(dec));
+    if (cw < -1 || cw > 1) return '';
+    var set = new Date((jt + Math.acos(cw) / rad / 360 - 2440587.5) * 864e5);
+    try { return new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' }).format(set); } catch (x) { return ''; }
   }
   function fillRails(all, today) {
     var tn = d.getElementById('tn-list'), we = d.getElementById('we-list');
@@ -39,19 +62,29 @@
     if (dow === 5) fri = today;
     if (dow === 6) { fri = plus(today, -1); sun = plus(today, 1); }
     if (dow === 0) { fri = plus(today, -2); sun = today; }
-    var tonight = all.filter(function (e) { return e.start <= today && e.end >= today && evening(e); });
-    var weekend = all.filter(function (e) { return e.start <= sun && e.end >= fri; });
+    var src = all.filter(checked);
+    var tonight = src.filter(function (e) { return e.start <= today && e.end >= today && evening(e); });
+    var seen = {};
+    tonight.forEach(function (e) { seen[e.id] = 1; });
+    var weekend = src.filter(function (e) { return e.start <= sun && e.end >= fri && e.end >= today && !seen[e.id]; });
     weekend.sort(function (a, b) {
-      var av = a.verified ? 0 : 1, bv = b.verified ? 0 : 1;
-      if (av !== bv) return av - bv;
+      var am = a.end !== a.start ? 1 : 0, bm = b.end !== b.start ? 1 : 0;
+      if (am !== bm) return am - bm;
+      if (a.start !== b.start) return a.start < b.start ? -1 : 1;
       if (!!a.time !== !!b.time) return a.time ? -1 : 1;
-      return (a.start < b.start ? -1 : a.start > b.start ? 1 : 0);
+      return clockMin(a.time) - clockMin(b.time);
     });
-    tn.innerHTML = tonight.length ? tonight.map(railCard).join('') : '<li class="tn-note">No timed evening events on the calendar yet. <a href="/events">Open the events guide</a>.</li>';
-    we.innerHTML = weekend.length ? weekend.slice(0, 6).map(railCard).join('') : '<li class="tn-note">No weekend listings are on the calendar yet. <a href="/events/this-weekend">This weekend</a>.</li>';
+    var x = utc(today), dl = d.querySelector('[data-tn="date"]'), wl = d.querySelector('[data-tn="weekend"]'), sl = d.querySelector('[data-tn="sun"]');
+    if (dl) dl.textContent = DOW[x.getUTCDay()] + ', ' + short(today);
+    if (wl) wl.textContent = short(fri) + ' to ' + (fri.slice(5, 7) === sun.slice(5, 7) ? String(utc(sun).getUTCDate()) : short(sun));
+    var ss = sunset(today);
+    if (sl && ss) { sl.lastChild.textContent = 'Sunset ' + ss; sl.title = 'Calculated for Wilmington, NC'; sl.hidden = false; }
+    tn.innerHTML = tonight.length ? tonight.slice(0, 4).map(function (e) { return railCard(e, today, true); }).join('') : '<li class="tn-note">Nothing timed is on the calendar for this evening yet.</li>';
+    we.innerHTML = weekend.length ? weekend.slice(0, 6).map(function (e) { return railCard(e, today, false); }).join('') : '<li class="tn-note">No weekend listings are on the calendar yet. <a href="/events">Open the events guide</a>.</li>';
     tn.removeAttribute('aria-busy');
     we.removeAttribute('aria-busy');
   }
+  function clockMin(t) { var m = /^(\d+):(\d\d)\s*([AP])M$/i.exec(t || ''); return m ? ((+m[1] % 12) + (/p/i.test(m[3]) ? 12 : 0)) * 60 + +m[2] : 1440; }
   function loadEvents(list) {
     var today = todayNY(), dow = utc(today).getUTCDay();
     var sat = dow === 0 ? today : plus(today, 6 - dow), sun = dow === 0 ? today : plus(sat, 1);

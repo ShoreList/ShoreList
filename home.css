@@ -69,7 +69,7 @@ body.home .cc-fab,body.home .cc{display:none!important}
 @keyframes hxTick{to{transform:translateX(-50%)}}
 
 /* ---------- plan your visit ---------- */
-.hx-plan{padding:64px 24px 28px}
+.hx-plan{padding:64px 24px 28px;scroll-margin-top:24px}
 .hx-plan-band{border-radius:2px;background:var(--hn);color:var(--hs);padding:40px 40px 34px;position:relative;overflow:hidden;isolation:isolate;}
 .hx-plan-band::before{content:"";position:absolute;inset:0;z-index:-1;background:none}
 .hx-plan-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px 28px;flex-wrap:wrap;margin-bottom:24px}
@@ -85,16 +85,56 @@ body.home .cc-fab,body.home .cc{display:none!important}
 .hx-tile .d.live{color:#9FC3B8;font-weight:500}
 @media(hover:hover){.hx-tile:hover{transform:translateY(-4px);background:rgba(244,241,234,.15);border-color:rgba(255,155,123,.7)}}
 
-.tn-grid{display:grid;grid-template-columns:1fr;gap:22px;min-height:280px}
-@media(min-width:800px){.tn-grid{grid-template-columns:1fr 1fr}}
-.tn-grid h3{font-family:Georgia,serif;font-weight:400;font-size:1.35rem;margin:0 0 10px}
-.tn-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
-.tn-skel{display:block;height:72px;border-radius:8px;background:rgba(14,31,51,.06)}
-.tn-card{display:block;padding:12px 14px;border:1px solid rgba(14,31,51,.12);border-radius:10px;background:#fff;text-decoration:none;color:#0E1F33}
-.tn-card b{display:block;font-weight:500}
-.tn-card span{display:block;font-size:.84rem;opacity:.8}
-.tn-note{margin:0;font-size:.95rem}
-#tonight-rails .sbtn{min-height:44px}
+/* ---------- tonight and this weekend: a navy evening panel beside an editorial weekend list ---------- */
+.tn-grid{display:grid;grid-template-columns:1fr;gap:20px;align-items:start}
+@media(min-width:880px){.tn-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px}}
+.tn-grid h3{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0;font-family:var(--sl-font-display);font-weight:400;font-size:1.5rem;line-height:1.15;letter-spacing:-.01em}
+.tn-date{font:500 11.5px/1 var(--sl-font-mono);letter-spacing:.14em;text-transform:uppercase;opacity:.72}
+.tn-list{list-style:none;margin:0;padding:0}
+.tn-skel{display:block;height:76px;border-top:1px solid rgba(14,31,51,.1);background:linear-gradient(90deg,transparent,rgba(14,31,51,.045),transparent)}
+.tn-row{display:grid;grid-template-columns:78px minmax(0,1fr) 20px;align-items:center;gap:18px;padding:17px 4px;text-decoration:none;color:inherit;border-top:1px solid rgba(14,31,51,.12);transition:background .25s var(--hease),padding .25s var(--hease)}
+.tn-when{display:flex;flex-direction:column;gap:5px;font-family:var(--sl-font-mono);font-variant-numeric:tabular-nums;line-height:1}
+.tn-when b{font-weight:500;font-size:.95rem;letter-spacing:.02em}
+.tn-when small{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;opacity:.66}
+.tn-what{display:flex;flex-direction:column;gap:4px;min-width:0}
+.tn-what small{font:500 .68rem/1.2 var(--sl-font-ui);letter-spacing:.16em;text-transform:uppercase;color:var(--hred)}
+.tn-what b{font-family:var(--sl-font-display);font-weight:400;font-size:1.16rem;line-height:1.22;letter-spacing:-.005em}
+.tn-what>span{font-size:.86rem;line-height:1.4;opacity:.74}
+.tn-go{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.45;transition:transform .25s var(--hease),opacity .25s}
+.tn-row:focus-visible{outline:2px solid var(--hn);outline-offset:2px}
+@media(hover:hover){.tn-row:hover{background:rgba(14,31,51,.035);padding-left:10px}.tn-row:hover .tn-go{opacity:1;transform:translateX(3px)}}
+.tn-note{margin:0;padding:18px 4px;border-top:1px solid rgba(14,31,51,.12);font-size:.95rem;line-height:1.55}
+.tn-week h3{padding:0 4px 14px}
+.tn-week .tn-list{border-bottom:1px solid rgba(14,31,51,.12)}
+/* evening panel */
+.tn-night{position:relative;display:flex;flex-direction:column;gap:6px;padding:26px 26px 22px;border-radius:2px;color:var(--hs);background:radial-gradient(120% 90% at 100% 0%,rgba(46,139,140,.2),transparent 58%),radial-gradient(80% 70% at 0% 100%,rgba(217,199,163,.1),transparent 60%),linear-gradient(180deg,#0E1F33,#0A1828);box-shadow:0 24px 60px rgba(8,18,32,.18)}
+.tn-night-top{display:flex;align-items:flex-end;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;padding-bottom:14px}
+.tn-night h3{color:var(--hs)}
+.tn-night .tn-date{color:var(--hd);opacity:1}
+.tn-sun{display:inline-flex;align-items:center;gap:8px;margin:0;font:500 11.5px/1 var(--sl-font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--hg)}
+.tn-sun[hidden]{display:none}
+.tn-sun svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+.tn-night .tn-row,.tn-night .tn-note,.tn-night .tn-skel{border-top-color:rgba(244,241,234,.14)}
+.tn-night .tn-skel{background:linear-gradient(90deg,transparent,rgba(244,241,234,.05),transparent)}
+.tn-night .tn-when b{font-family:var(--sl-font-display);font-weight:400;font-size:1.7rem;letter-spacing:-.01em}
+.tn-night .tn-when small{color:var(--hd);opacity:1}
+.tn-night .tn-what small{color:var(--hg)}
+.tn-night .tn-what>span{opacity:.8}
+.tn-night .tn-row:focus-visible{outline-color:var(--hs)}
+@media(hover:hover){.tn-night .tn-row:hover{background:rgba(244,241,234,.05)}}
+.tn-night .tn-note{color:rgba(244,241,234,.82)}
+.tn-plan{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:14px;min-height:64px;padding:14px 18px;border:1px solid rgba(217,199,163,.5);border-radius:2px;color:var(--hs);text-decoration:none;background:rgba(244,241,234,.04);transition:background .25s var(--hease),border-color .25s,color .25s}
+.tn-plan span{display:flex;flex-direction:column;gap:4px}
+.tn-plan b{font:500 .78rem/1 var(--sl-font-ui);letter-spacing:.16em;text-transform:uppercase}
+.tn-plan small{font-size:.84rem;line-height:1.35;color:rgba(244,241,234,.74)}
+.tn-plan svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s var(--hease)}
+.tn-plan:focus-visible{outline:2px solid var(--hs);outline-offset:3px}
+@media(hover:hover){.tn-plan:hover{background:var(--hs);border-color:var(--hs);color:var(--hn)}.tn-plan:hover small{color:rgba(14,31,51,.72)}.tn-plan:hover svg{transform:translateX(3px)}}
+.tn-foot{margin:22px 0 0;max-width:760px;font-size:.82rem;line-height:1.55;color:rgba(14,31,51,.7)}
+.tn-foot a{color:var(--hn);font-weight:500;text-decoration:underline;text-decoration-color:rgba(14,31,51,.3);text-underline-offset:3px}
+.tn-foot a:hover{text-decoration-color:currentColor}
+@media(max-width:560px){.tn-night{padding:22px 18px 18px}.tn-row{grid-template-columns:64px minmax(0,1fr) 16px;gap:14px;padding:15px 2px}.tn-night .tn-when b{font-size:1.45rem}.tn-what b{font-size:1.06rem}}
+@media(prefers-reduced-motion:reduce){.tn-row,.tn-go,.tn-plan,.tn-plan svg{transition:none}}
 /* ---------- beach report frame (cards are drawn by beachwx.js) ---------- */
 .hx-beach{background:linear-gradient(180deg,#F4F1EA 0%,#F4F1EA 100%);padding-top:60px}
 .hx-beach .bw{min-height:660px}
@@ -286,7 +326,7 @@ footer.hx-foot .foot-links li a:hover{color:var(--hcoral)!important}
 }
 @media(max-width:768px){
  .hx{padding:60px 18px}
- .hx-plan{padding:40px 14px 14px}
+ .hx-plan{padding:40px 14px 14px;scroll-margin-top:52px}
  .hx-plan-band{padding:28px 18px 20px;border-radius:2px}
  .hx-plan-grid{gap:10px}
  .hx-tile{flex-direction:column;align-items:flex-start;gap:10px;padding:14px;min-height:150px}
@@ -472,3 +512,18 @@ html[data-sale="SHOREFRIDAY15"] #mob-drawer.mob-drawer,html[data-sale="SHORECYBE
 @font-face{font-family:'SL Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/dm-mono-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'SL Mono';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/dm-mono-500-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 html:root{--sl-font-mono:'SL Mono','DM Mono',ui-monospace,'SFMono-Regular',Menlo,monospace}
+/* Plan your visit, Dec 3 polish: anchored sections clear the sticky nav; feature photo framed on the island; photo and map treatment for the bottom row */
+#tonight-rails,#this-week{scroll-margin-top:72px}
+.pv-feature .pv-ph img{object-position:34% 50%}
+.pv-feature.pv-photo::after{background:linear-gradient(180deg,rgba(10,22,38,.18) 0%,rgba(10,22,38,0) 30%,rgba(10,22,38,.5) 62%,rgba(10,22,38,.92) 100%)}
+.pv-wide .pv-ph img{object-position:50% 62%}
+.pv-map{justify-content:flex-end!important}
+.pv-map-art{position:absolute;z-index:1;top:18px;right:20px;bottom:64px;width:44%;max-width:150px;display:flex;justify-content:flex-end;pointer-events:none}
+.pv-map-art svg{height:100%;width:auto;max-width:100%;overflow:visible}
+.pv-map-art .rt{fill:none;stroke:rgba(217,199,163,.55);stroke-width:1.6;stroke-dasharray:3 5;stroke-linecap:round}
+.pv-map-art .pt circle{fill:rgba(159,195,184,.16);stroke:rgba(159,195,184,.5);stroke-width:1}
+.pv-map-art .dt circle{fill:#F4F1EA}
+.pv-map-art text{font:500 15px var(--sl-font-mono);letter-spacing:.08em;text-transform:uppercase;fill:rgba(244,241,234,.86)}
+.pv-map-art text.sea{font-size:12px;letter-spacing:.42em;fill:rgba(159,195,184,.5);text-anchor:middle}
+.pv-map .pv-txt{max-width:56%}
+@media(max-width:768px){.hx-plan .pv-f .pv-card{min-height:150px}.pv-map-art{top:14px;right:14px;bottom:56px}.pv-map .pv-txt{max-width:58%}}
