@@ -89,3 +89,8 @@ body.sl-std .wx-hero .upd{max-width:620px}
 body.sl-std .fq-wrap:has(>.sl-toc){display:grid;grid-template-columns:minmax(0,860px) 220px;column-gap:clamp(48px,6vw,96px)}
 body.sl-std .fq-wrap:has(>.sl-toc)>*{grid-column:1}
 body.sl-std .fq-wrap>.sl-toc{grid-column:2;grid-row:1/span 60;align-self:start;position:sticky;top:112px;flex-direction:column;gap:0;padding:0 0 0 20px;margin:8px 0 0;border-bottom:0;border-left:1px solid rgba(14,31,51,.14)}}
+/* v5: under 480px the four place tabs scroll sideways instead of squeezing */
+@media (max-width:479px){body.sl-std .wx-hero .tabs{display:flex;overflow-x:auto;scrollbar-width:none;margin-right:-20px;padding-right:20px}
+body.sl-std .wx-hero .tabs::-webkit-scrollbar{display:none}
+body.sl-std .wx-hero .tabs button{flex:0 0 auto;padding:8px 14px!important}
+body.sl-std .wx-hero .tabs button:first-child{padding-left:0!important}}
