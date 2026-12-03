@@ -56,50 +56,67 @@
     var set = new Date((jt + Math.acos(cw) / rad / 360 - 2440587.5) * 864e5);
     try { return new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' }).format(set); } catch (x) { return ''; }
   }
-  /* Multi-day listings: read the schedule text. Unknown wording counts as running, so a listing is never hidden by a phrase we cannot parse.
-     For tonight (night = true) the answer is the evening start time it found, true when the text gives no time, or false. */
+  /* Multi-day listings: read the schedule text. It fails open: wording we cannot read counts as running, so a listing is never hidden by a phrase.
+     For tonight (night = true) the answer is the evening start time it found, true when it runs but the text gives no evening time, or false. */
+  var DAYS = 'Sun|Mon|Tue|Wed|Thu|Fri|Sat', MONS = MON.join('|'), DASH = '\\s*[-\\u2013\\u2014]\\s*';
+  var DATES = new RegExp('\\b(' + MONS + ')\\.? (\\d{1,2})((?:\\s*(?:,? and|,|&|or|to|through|' + DASH + ')\\s*\\d{1,2}(?![\\d:]|\\s*[ap]\\.?m))*)(?:,\\s*\\d{4})?', 'g');
+  function eve(txt) {
+    txt = String(txt || '').replace(/\bnoon\b/gi, '12 pm').replace(DATES, ' ');
+    var t, tr = /(?:^|[^\d:])(\d{1,2})(?::(\d\d))?\s*(?:([ap])\.?m\b)?(?:\s*(?:to|until|[-–—])\s*(\d{1,2})(?::\d\d)?\s*(?:([ap])\.?m\b)?)?/gi, any = false;
+    while ((t = tr.exec(txt))) {
+      var h = +t[1], ap = t[3];
+      if (h < 1 || h > 12) continue;
+      if (!ap && t[5]) ap = +t[4] < h && h !== 12 ? 'a' : t[5];
+      if (!ap) ap = (/([ap])\.?m\b/i.exec(txt.slice(t.index + t[0].length)) || [])[1];
+      if (!ap) continue;
+      any = true;
+      if (/p/i.test(ap) && h % 12 >= 4) return h + ':' + (t[2] || '00') + ' PM';
+    }
+    return !any;
+  }
+  function inDays(g, x) {
+    var a = DOW.indexOf(g[1]), b = g[2] ? DOW.indexOf(g[2]) : a;
+    return g[2] ? (a <= b ? x >= a && x <= b : x >= a || x <= b) : [g[1]].concat((g[3] || '').match(/\w{3}/g) || []).indexOf(DOW[x]) >= 0;
+  }
   function runsOn(e, day, night) {
     if (e.start === e.end) return true;
-    var s = (e.sched || '').replace(/\b(Sun|Mon|Tue|Wed|Thu|Fri|Sat)(?:s|days?|nesdays?|sdays?|rsdays?|urdays?|rs)?\b/g, '$1'), d = utc(day), mon = MON[d.getUTCMonth()], dd = String(d.getUTCDate()), x = d.getUTCDay(), m, cur, re;
-    /* First evening start time in a piece of schedule text; the end of a range ("10 am to 5 pm") is never a start. */
-    function eve(txt) {
-      txt = String(txt || '').replace(/\bnoon\b/gi, '12 pm');
-      var t, tr = /(?:^|[^\d:])(\d{1,2})(?::(\d\d))?\s*(?:([ap])\.?m\b)?(?:\s*(?:to|until|[-\u2013\u2014])\s*\d{1,2}(?::\d\d)?\s*(?:([ap])\.?m\b)?)?/gi, any = false;
-      while ((t = tr.exec(txt))) {
-        var ap = t[3] || t[4] || ((/([ap])\.?m\b/i.exec(txt.slice(t.index)) || [])[1]);
-        if (!ap) continue;
-        any = true;
-        if (/p/i.test(ap) && +t[1] % 12 >= 4) return t[1] + ':' + (t[2] || '00') + ' PM';
-      }
-      return !any;
-    }
-    var list = /^(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{1,2}(?!\s*(?::\d|[ap]\.?m)|\d)(?:(?:,? and|,| &) (?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) )?\d{1,2}(?!\s*(?::\d|[ap]\.?m)|\d))+/.exec(s);
-    if (list) {
-      re = /(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)|(\d{1,2})/g;
-      while ((m = re.exec(list[0]))) { if (m[1]) cur = m[1]; else if (cur === mon && m[2] === dd) return night ? eve(s.slice(list[0].length)) : true; }
+    var s = (e.sched || '').replace(/\b(Sun|Mon|Tue|Wed|Thu|Fri|Sat)(?:s|days?|nesdays?|sdays?|rsdays?|urdays?|rs)?\.?(?=\W|$)/g, '$1');
+    var d = utc(day), mon = MON[d.getUTCMonth()], dd = +d.getUTCDate(), x = d.getUTCDay(), m, n, re;
+    var not = /\((?:not|no shows?|closed) ([^)]*)\)/i.exec(s);
+    if (not) { DATES.lastIndex = 0; while ((m = DATES.exec(not[1]))) if (hasDate(m)) return false; s = s.replace(not[0], ''); }
+    function hasDate(c) {
+      if (c[1] !== mon) return false;
+      var nums = [+c[2]], ops = [], r2 = /\s*(,? and|,|&|or|to|through|[-–—])\s*(\d{1,2})/g;
+      while ((n = r2.exec(c[3] || ''))) { ops.push(/^(to|through|[-–—])$/.test(n[1].trim()) ? 'r' : 'l'); nums.push(+n[2]); }
+      for (var i = 0; i < nums.length; i++) { if (nums[i] === dd) return true; if (ops[i] === 'r' && dd > nums[i] && dd < nums[i + 1]) return true; }
       return false;
     }
-    var not = /\(not ([^)]*)\)/.exec(s);
-    if (not) { re = /(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)|(\d{1,2})/g; while ((m = re.exec(not[1]))) { if (m[1]) cur = m[1]; else if (cur === mon && m[2] === dd) return false; } }
-    /* "Sat Dec 12 2 pm" style extra shows. */
-    var extra = /\b(?:Sun|Mon|Tue|Wed|Thu|Fri|Sat) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{1,2})\b((?: (?:at )?\d{1,2}(?::\d\d)? ?[ap]\.?m\b)*)/gi;
-    while ((m = extra.exec(s))) if (m[1] === mon && m[2] === dd) { var ev = night ? eve(m[3]) : true; if (ev) return ev; }
-    var body = s.replace(extra, '');
-    if (body !== s && !/\b(?:Sun|Mon|Tue|Wed|Thu|Fri|Sat|Daily|Nightly)\b/.test(body)) return false;
-    /* "Fri and Sat 7:30 pm, Sun 2:00 pm" or "Wed to Sat 7:30 pm": day groups, each with its own times. */
-    if (/^(?:Sun|Mon|Tue|Wed|Thu|Fri|Sat)\b/.test(body)) {
-      re = /\b(Sun|Mon|Tue|Wed|Thu|Fri|Sat)(?:(?: to | through |\s*[-\u2013\u2014]\s*)(Sun|Mon|Tue|Wed|Thu|Fri|Sat)|((?:(?:,| and) (?:Sun|Mon|Tue|Wed|Thu|Fri|Sat))*))\b([^;]*?)(?=(?:,|;)?\s*\b(?:Sun|Mon|Tue|Wed|Thu|Fri|Sat)\b|;|$)/g;
-      while ((m = re.exec(body))) {
-        var a = DOW.indexOf(m[1]), b = m[2] ? DOW.indexOf(m[2]) : a;
-        var on = m[2] ? (a <= b ? x >= a && x <= b : x >= a || x <= b) : [m[1]].concat((m[3] || '').match(/\w{3}/g) || []).indexOf(DOW[x]) >= 0;
-        if (on) { var r = night ? eve(m[4]) : true; if (r) return r; }
-      }
+    /* Dated listings: "Dec 11, 12 and 13; 6:30 pm", "Dec 11 and 12 at 7 pm, Dec 13 at 2 pm", "extra shows Sat Dec 12 2 pm". */
+    var lead = new RegExp('^(?:' + DAYS + ')?,?\\s*(?:' + MONS + ')\\.? \\d').test(s), dated = false;
+    DATES.lastIndex = 0;
+    while ((m = DATES.exec(s))) {
+      if (/(?:through|until|thru|by)\s*$/i.test(s.slice(0, m.index))) continue;
+      dated = true;
+      if (!hasDate(m)) continue;
+      if (!night) return true;
+      DATES.lastIndex = m.index + m[0].length;
+      var next = DATES.exec(s), seg = s.slice(m.index + m[0].length, next ? next.index : s.length);
+      var ev = eve(seg);
+      if (ev) return ev;
+      DATES.lastIndex = next ? next.index : s.length;
+    }
+    var body = s.replace(DATES, ' ');
+    if (lead || (dated && !new RegExp('\\b(?:' + DAYS + '|Daily|Nightly)\\b').test(body))) return false;
+    /* Day groups, each with its own times: "Fri and Sat 7:30 pm, Sun 2 pm", "Every Thu to Sat at 8 pm". */
+    body = body.replace(new RegExp('^[A-Za-z ]*?\\b(?=(?:' + DAYS + ')\\b)'), '');
+    if (new RegExp('^(?:' + DAYS + ')\\b').test(body)) {
+      re = new RegExp('\\b(' + DAYS + ')(?:(?: to | through |' + DASH + ')(' + DAYS + ')|((?:(?:,| and| &) (?:' + DAYS + '))*))\\b([^;]*?)(?=(?:,|;)?\\s*\\b(?:' + DAYS + ')\\b|;|$)', 'g');
+      while ((m = re.exec(body))) if (inDays(m, x)) { var r = night ? eve(m[4]) : true; if (r) return r; }
       return false;
     }
-    var rg = /\b(Sun|Mon|Tue|Wed|Thu|Fri|Sat)(?: to | through |\s*[-\u2013\u2014]\s*)(Sun|Mon|Tue|Wed|Thu|Fri|Sat)\b/.exec(s);
-    if (!rg) return true;
-    var ra = DOW.indexOf(rg[1]), rb = DOW.indexOf(rg[2]);
-    return ra <= rb ? x >= ra && x <= rb : x >= ra || x <= rb;
+    var rg = new RegExp('\\b(' + DAYS + ')(?: to | through |' + DASH + ')(' + DAYS + ')\\b').exec(s);
+    if (rg && !inDays(rg, x)) return false;
+    return night ? eve(body) || true : true;
   }
   function fillRails(all, today) {
     var tn = d.getElementById('tn-list'), we = d.getElementById('we-list');
