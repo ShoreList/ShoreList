@@ -26,6 +26,8 @@ jobs:
       - run: node --test tools/test-gift-finder.cjs
       - run: node --test tools/test-guide.cjs
       - run: node --test tools/test-app-today.cjs
+      - run: node --test tools/test-app-api.cjs
+      - run: node tools/build-app-places.mjs --check
   speed:
     # Mobile Lighthouse budget on the homepage, shop, events and a category page: a speed or accessibility regression fails the PR.
     runs-on: ubuntu-latest
