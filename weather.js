@@ -67,7 +67,7 @@
   function paint(i, x) {
     var c = x.current, dly = x.daily, h = x.hourly;
     var T = $('wxT'), C = $('wxC'); T.classList.remove('sk'); C.classList.remove('sk');
-    T.innerHTML = Math.round(c.temperature_2m) + '&deg;';
+    T.innerHTML = Math.round(c.temperature_2m) + '<span class="deg">&deg;</span>';
     C.textContent = label(c.weather_code) + ' in ' + P[i].n;
     $('wxF').textContent = 'Feels like ' + Math.round(c.apparent_temperature) + '°F. High ' + Math.round(dly.temperature_2m_max[0]) + '°, low ' + Math.round(dly.temperature_2m_min[0]) + '°.';
     var stats = [
@@ -97,7 +97,7 @@
     if (u) u.querySelector('time').textContent = 'Updated ' + clock(c.time) + '.';
   }
   function fail() {
-    var C = $('wxC'); C.classList.remove('sk'); $('wxT').classList.remove('sk'); $('wxT').innerHTML = '--&deg;';
+    var C = $('wxC'); C.classList.remove('sk'); $('wxT').classList.remove('sk'); $('wxT').innerHTML = '--<span class="deg">&deg;</span>';
     C.textContent = 'Live weather is not loading right now';
     $('wxF').innerHTML = 'Try again in a moment, or see the <a href="https://www.weather.gov/ilm/" target="_blank" rel="noopener" style="color:inherit">National Weather Service</a>.';
     $('wxStats').innerHTML = '';
