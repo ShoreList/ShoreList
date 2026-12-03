@@ -181,7 +181,7 @@ function shell({ url, title, desc, image, lds, photo, heroExtra, breadcrumb, tag
   const s1 = h.indexOf('<script data-idle="/category-app.js">', h.indexOf('</footer>')), s2 = h.indexOf('<script data-idle="/sound.js"');
   if (s1 < 0 || s2 < 0) throw new Error('template scripts missing');
   h = h.slice(0, s1) + h.slice(s2);                       // drop the booking scripts
-  h = h.replace('<script src="/directory.js"></script>\n', (scripts || ''));   // local directory is for category pages only
+  h = h.replace(/<script (?:src|data-idle)="\/directory\.js"><\/script>\n/, (scripts || ''));   // local directory is for category pages only
   for (const [a, b] of [
     ['<body>', '<body class="pg">'],
     [HERO_OPEN, heroOpen(photo, ' tall')],
@@ -289,7 +289,11 @@ ${hubSections}
   </div>
 </div>
 </section>`;
-fs.writeFileSync('things-to-do/index.html', shell({
+// The hub now carries a hand-written local's top 15 (title, meta, ItemList and section) that this
+// generator does not know about. Never overwrite it: edit things-to-do/index.html by hand instead.
+const HUB_HAND = fs.existsSync('things-to-do/index.html') && fs.readFileSync('things-to-do/index.html', 'utf8').includes('id="top-15"');
+if (HUB_HAND) console.log('hub kept: things-to-do/index.html is hand-maintained (top 15)');
+else fs.writeFileSync('things-to-do/index.html', shell({
   url: '/things-to-do', title: 'Wilmington NC Activities: Tours, Rentals & Water Sports',
   desc: 'Browse Wilmington, NC activities by type: ghost tours, kayaking, surf lessons, fishing charters, museums and rentals at Wrightsville, Carolina and Kure Beach.',
   image: SITE + '/og-category.jpg',
