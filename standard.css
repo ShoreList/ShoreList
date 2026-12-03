@@ -201,3 +201,11 @@ body.sl-std.ev-page .ev-hero::before,body.sl-std.ev-page .wx-hero::before,body.s
 @media (max-width:899px){body.sl-std.ev-page .ev-hero-img[src*="wb-golden"],body.sl-std.ev-page .ev-hero-img[src*="wb-twilight"]{object-position:50% 50%!important}
 body.sl-std.ev-page .ev-hero::before,body.sl-std.ev-page .wx-hero::before{background:linear-gradient(0deg,rgba(14,31,51,.8) 0,rgba(14,31,51,.62) 40%,rgba(14,31,51,.22) 70%,rgba(14,31,51,.12) 100%)!important}}
 @media (max-width:899px){body.sl-std.ev-page .wx-hero::before{background:linear-gradient(180deg,rgba(14,31,51,.38) 0,rgba(14,31,51,.46) 30%,rgba(14,31,51,.5) 60%,rgba(14,31,51,.78) 100%)!important}}
+/* v14: one shared grade on all three heroes, weather phone framed on the beach, tidier FAQ rhythm, credit pinned to the corner, roomier buttons */
+body.sl-std.ev-page .ev-hero-img[src*="wb-aerial2"]{filter:saturate(.88) contrast(.97)!important}
+body.sl-std #events-feed h2.fq-h{margin-top:clamp(48px,5.5vw,80px)}
+body.sl-std .fq summary::after{border-color:rgba(14,31,51,.6)}
+@media (min-width:900px){body.sl-std.ev-page .ev-hero>.hero-credit{position:absolute;right:24px;bottom:20px;left:auto;width:auto;max-width:none;margin:0!important;padding:0;text-align:right;z-index:2}
+body.sl-std.ev-page .ev-hero .ev-jump a{padding:18px 32px!important}}
+@media (min-width:480px) and (max-width:899px){body.sl-std .wx-hero .tabs{max-width:100%;margin-right:0!important;padding-right:0!important}}
+@media (max-width:899px){body.sl-std.ev-page .ev-hero-img[src*="wb-golden"]{top:auto!important;bottom:0!important;height:124%!important;object-position:50% 100%!important}}
