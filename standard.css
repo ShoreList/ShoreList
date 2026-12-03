@@ -33,7 +33,7 @@ body.sl-std.ev-page .ev-jump a:first-child{background:var(--ev-sail)!important;c
 body.sl-std.ev-page .ev-jump a:first-child:hover{background:var(--sl-aqua)!important}
 /* Phones: show more of the photograph, darker at the bottom where the text ends */
 @media (max-width:899px){body.sl-std.ev-page .ev-hero::before{background:linear-gradient(0deg,rgba(14,31,51,.94) 0,rgba(14,31,51,.74) 42%,rgba(14,31,51,.12) 78%)}
-body.sl-std.ev-page .wx-hero::before{background:linear-gradient(180deg,rgba(14,31,51,.62) 0,rgba(14,31,51,.8) 40%,rgba(14,31,51,.92) 100%)}
+body.sl-std.ev-page .wx-hero::before{background:linear-gradient(180deg,rgba(14,31,51,.5) 0,rgba(14,31,51,.7) 38%,rgba(14,31,51,.88) 100%)}
 body.sl-std.ev-page .ev-hero h1,body.sl-std.ev-page .ev-lede{text-shadow:0 1px 14px rgba(14,31,51,.45)}}
 /* Weather: live readings as plain figures with hairlines, not boxed tiles */
 body.sl-std .wx-hero .stats{gap:0 24px}
