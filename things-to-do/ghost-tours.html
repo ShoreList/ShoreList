@@ -324,6 +324,7 @@ button.cal-d:focus-visible{outline:3px solid #B5362F;outline-offset:2px;z-index:
 .pg h2 em,.seo h2 em{color:var(--red);font-style:normal;}
 .pg-sub{color:var(--ink2);font-size:1.02rem;line-height:1.65;max-width:640px;margin:0;}
 .ph-credit{position:absolute;right:16px;bottom:10px;z-index:1;font-family:var(--sl-font-mono,'DM Mono',ui-monospace,monospace);font-size:12px;line-height:24px;padding:0 4px;color:rgba(244,241,234,.78);text-decoration:none;}
+body[data-cat] .ph-credit{bottom:58px;}/* clear of the facts card that overlaps the hero's last 48px */
 .ph-credit:hover,.ph-credit:focus-visible{color:#F4F1EA;text-decoration:underline;}
 .ph-credits{margin:22px 0 0;font-family:var(--sl-font-mono,'DM Mono',ui-monospace,monospace);font-size:12px;line-height:24px;}
 .ph-credits a{color:#1F6E73;}
@@ -1221,7 +1222,6 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
 <main id="main">
 <section class="hero ph" aria-label="Page header">
   <img class="hero-photo" src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat2-ghost-tours_1920x.jpg" srcset="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat2-ghost-tours_800x.jpg 800w, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat2-ghost-tours_1280x.jpg 1280w, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat2-ghost-tours_1920x.jpg 1920w" sizes="100vw" width="1920" height="1072" alt="" fetchpriority="high" decoding="async"/>
-  <a class="ph-credit" href="https://commons.wikimedia.org/wiki/File:Downtown_Wilmington_Historic_District.jpg" rel="noopener">Photo: Geakins, CC BY-SA 4.0</a>
   <div class="hero-inner">
     <div class="hero-breadcrumb"><a href="/">ShoreList</a> &nbsp;&#8250;&nbsp; <a href="/things-to-do">Things to Do</a> &nbsp;&#8250;&nbsp; <span id="hbc">Ghost Tours</span></div>
     <div class="hero-top">
@@ -1233,6 +1233,7 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
       </div>
     </div>
   </div>
+  <a class="ph-credit" href="https://commons.wikimedia.org/wiki/File:Downtown_Wilmington_Historic_District.jpg" rel="noopener">Photo: Geakins, CC BY-SA 4.0</a>
 </section>
 
 

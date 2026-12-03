@@ -52,8 +52,9 @@ const heroSet = (slug) => [800, 1280, 1920].map((w) => `${PHOTO(slug, w + 'x')} 
 // one small DM Mono credit line in the photo's corner (design standard section 9)
 const credit = (slug) => { const [by, lic] = PHOTO_CREDIT[slug]; return `<a class="ph-credit" href="${esc(creditUrl(slug))}" rel="noopener">Photo: ${esc(by)}, ${lic}</a>`; };
 const heroOpen = (slug, extra = '') => `<section class="hero ph${extra}" aria-label="Page header">
-  <img class="hero-photo" src="${PHOTO(slug, '1920x')}" srcset="${heroSet(slug)}" sizes="100vw" width="1920" height="1072" alt="" fetchpriority="high" decoding="async"/>
-  ${credit(slug)}`;
+  <img class="hero-photo" src="${PHOTO(slug, '1920x')}" srcset="${heroSet(slug)}" sizes="100vw" width="1920" height="1072" alt="" fetchpriority="high" decoding="async"/>`;
+// the credit goes last inside the hero, so it follows the heading in reading and tab order
+const withCredit = (h, slug) => { const a = h.indexOf('<section class="hero ph'), b = h.indexOf('</section>', a); if (a < 0 || b < 0) throw new Error('hero for credit missing'); return h.slice(0, b) + '  ' + credit(slug) + '\n' + h.slice(b); };
 const title = (slug) => strip(ctx.CAT_DATA[slug].title);
 const crop = (slug, w, h) => PHOTO(slug, `${w}x${h}_crop_center`);
 const thumb = (slug, w, h, alt, sizes) => `<img src="${crop(slug, w, h)}"${sizes ? ` srcset="${w >= 480 ? `${crop(slug, w / 2, h / 2)} ${w / 2}w, ` : ''}${crop(slug, w, h)} ${w}w, ${crop(slug, w * 2, h * 2)} ${w * 2}w" sizes="${sizes}"` : ''} width="${w}" height="${h}" alt="${esc(alt)}" loading="lazy" decoding="async"/>`;
@@ -169,7 +170,7 @@ ${liveHtml}
       .replaceAll('&display=swap', '&display=optional')
       .replace('</head>', `<link rel="preload" as="image" imagesrcset="${heroSet(slug)}" imagesizes="100vw" fetchpriority="high"/>\n</head>`));
   }
-  fs.writeFileSync(`things-to-do/${slug}.html`, h);
+  fs.writeFileSync(`things-to-do/${slug}.html`, withCredit(h, slug));
 }
 
 // ---------- shell for hub + guide (template without the booking app) ----------
@@ -191,7 +192,7 @@ function shell({ url, title, desc, image, lds, photo, heroExtra, breadcrumb, tag
   ]) { if (!h.includes(a)) throw new Error('template marker missing: ' + a.slice(0, 40)); h = h.replace(a, b); }
   h = h.replace(/<div class="hero-icon" id="hico">[\s\S]*?<\/div>\n/, '');
   if (/category-app\.js|directory\.js/.test(h)) throw new Error('shell must not load the booking app');
-  return h;
+  return withCredit(h, photo);
 }
 
 // ---------- hub ----------

@@ -297,6 +297,7 @@ button.cal-d:focus-visible{outline:3px solid #B5362F;outline-offset:2px;z-index:
 .pg h2 em,.seo h2 em{color:var(--red);font-style:normal;}
 .pg-sub{color:var(--ink2);font-size:1.02rem;line-height:1.65;max-width:640px;margin:0;}
 .ph-credit{position:absolute;right:16px;bottom:10px;z-index:1;font-family:var(--sl-font-mono,'DM Mono',ui-monospace,monospace);font-size:12px;line-height:24px;padding:0 4px;color:rgba(244,241,234,.78);text-decoration:none;}
+body[data-cat] .ph-credit{bottom:58px;}/* clear of the facts card that overlaps the hero's last 48px */
 .ph-credit:hover,.ph-credit:focus-visible{color:#F4F1EA;text-decoration:underline;}
 .ph-credits{margin:22px 0 0;font-family:var(--sl-font-mono,'DM Mono',ui-monospace,monospace);font-size:12px;line-height:24px;}
 .ph-credits a{color:#1F6E73;}
