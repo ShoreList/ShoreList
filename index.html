@@ -1067,7 +1067,7 @@ body.home .cc-fab,body.home .cc{display:none!important}
 .tn-when b{font-weight:500;font-size:.95rem;letter-spacing:.02em}
 .tn-when small{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;opacity:.66}
 .tn-what{display:flex;flex-direction:column;gap:4px;min-width:0}
-.tn-what small{font:500 .68rem/1.2 var(--sl-font-ui);letter-spacing:.16em;text-transform:uppercase;color:var(--hred)}
+.tn-what small{font:500 .68rem/1.2 var(--sl-font-ui);letter-spacing:.16em;text-transform:uppercase;color:var(--sl-aqua-ink)}
 .tn-what b{font-family:var(--sl-font-display);font-weight:400;font-size:1.16rem;line-height:1.22;letter-spacing:-.005em}
 .tn-what>span{font-size:.86rem;line-height:1.4;opacity:.74}
 .tn-go{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.45;transition:transform .25s var(--hease),opacity .25s}
@@ -1077,18 +1077,18 @@ body.home .cc-fab,body.home .cc{display:none!important}
 .tn-week h3{padding:0 4px 14px}
 .tn-week .tn-list{border-bottom:1px solid rgba(14,31,51,.12)}
 /* evening panel */
-.tn-night{position:relative;display:flex;flex-direction:column;gap:6px;padding:26px 26px 22px;border-radius:2px;color:var(--hs);background:radial-gradient(120% 90% at 100% 0%,rgba(46,139,140,.2),transparent 58%),radial-gradient(80% 70% at 0% 100%,rgba(217,199,163,.1),transparent 60%),linear-gradient(180deg,#0E1F33,#0A1828);box-shadow:0 24px 60px rgba(8,18,32,.18)}
+.tn-night{position:relative;display:flex;flex-direction:column;gap:6px;padding:26px 26px 22px;border-radius:2px;color:var(--hs);background:var(--hn)}
 .tn-night-top{display:flex;align-items:flex-end;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;padding-bottom:14px}
 .tn-night h3{color:var(--hs)}
 .tn-night .tn-date{color:var(--hd);opacity:1}
-.tn-sun{display:inline-flex;align-items:center;gap:8px;margin:0;font:500 11.5px/1 var(--sl-font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--hg)}
+.tn-sun{display:inline-flex;align-items:center;gap:8px;margin:0;font:500 11.5px/1 var(--sl-font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--sl-aqua)}
 .tn-sun[hidden]{display:none}
 .tn-sun svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
 .tn-night .tn-row,.tn-night .tn-note,.tn-night .tn-skel{border-top-color:rgba(244,241,234,.14)}
 .tn-night .tn-skel{background:linear-gradient(90deg,transparent,rgba(244,241,234,.05),transparent)}
 .tn-night .tn-when b{font-family:var(--sl-font-display);font-weight:400;font-size:1.7rem;letter-spacing:-.01em}
 .tn-night .tn-when small{color:var(--hd);opacity:1}
-.tn-night .tn-what small{color:var(--hg)}
+.tn-night .tn-what small{color:var(--sl-aqua)}
 .tn-night .tn-what>span{opacity:.8}
 .tn-night .tn-row:focus-visible{outline-color:var(--hs)}
 @media(hover:hover){.tn-night .tn-row:hover{background:rgba(244,241,234,.05)}}
@@ -1384,8 +1384,9 @@ html[data-sale="SHOREFRIDAY15"] #mob-drawer.mob-drawer,html[data-sale="SHORECYBE
 @font-face{font-family:'SL Mono';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/dm-mono-500-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 html:root{--sl-font-mono:'SL Mono','DM Mono',ui-monospace,'SFMono-Regular',Menlo,monospace}
 /* Plan your visit v4 (Dec 3, site design standard sections 1, 2, 6, 9, 10): sailcloth ground, navy type, one card style: 4:3 photo, mono eyebrow, Caslon title, one line, text link */
+:root{--sl-aqua:#85CED1;--sl-aqua-ink:#1F6E73}
 #tonight-rails,#this-week{scroll-margin-top:72px}
-.hx-plan{--sl-aqua:#85CED1;--sl-aqua-ink:#1F6E73;padding:96px 24px;background:var(--hs)}
+.hx-plan{padding:96px 24px;background:var(--hs)}
 .hx-plan .hx-plan-band{background:none;color:var(--hn);padding:0;border-radius:0;box-shadow:none;overflow:visible}
 .hx-plan .hx-plan-band::before{content:none}
 .hx-plan .hx-plan-top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 48px;flex-wrap:wrap;margin:0 0 48px}
