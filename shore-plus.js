@@ -557,7 +557,12 @@
   function leadBar() {
     if (/^\/(legal|dashboard|success|lookbook-kit|offline|404|join|waitlist)/.test(location.pathname)) return;
     var slot = document.getElementById('locals-list');
-    if (slot && slot.querySelector('form')) { wireLead(slot); return; }
+    if (slot && slot.querySelector('form')) {
+      wireLead(slot);
+      // Content above loads late and pushes the band down, so land on it again once the page settles.
+      if (location.hash === '#locals-list') window.addEventListener('load', function () { setTimeout(function () { slot.scrollIntoView(); }, 300); });
+      return;
+    }
     if (document.querySelector('input[type=email]')) return;
     var foot = document.querySelector('body > footer') || document.querySelector('footer');
     if (!foot) return;
