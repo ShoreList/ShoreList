@@ -21,4 +21,6 @@ body.sl-std.ev-page .hero-credit{font-family:'DM Mono',ui-monospace,monospace;fo
 body.sl-std.ev-page .hero-credit a{color:inherit!important;padding:13px 2px}
 /* Text links on the light ground */
 body.sl-std.ev-page main a:not([class]),body.sl-std.ev-page .lk{color:var(--sl-aqua-ink)}
+/* Links on the dark hero stay light */
+body.sl-std.ev-page .ev-hero a:not([class]){color:var(--ev-sail)!important;text-decoration-color:rgba(244,241,234,.5)}
 @media (prefers-reduced-motion:reduce){body.sl-std *{animation:none!important;transition:none!important}}
