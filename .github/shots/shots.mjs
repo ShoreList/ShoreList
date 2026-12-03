@@ -19,7 +19,7 @@ for (const [w, h, dpr, mobile] of [[390, 844, 3, true], [320, 640, 2, true], [14
   await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: dpr, mobile });
   await send('Emulation.setUserAgentOverride', { userAgent: mobile ? iphone : 'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36' });
   await send('Emulation.setTouchEmulationEnabled', { enabled: mobile });
-  await send('Page.navigate', { url: URL_ + '?shot=' + w }); await sleep(6000);
+  await send('Page.navigate', { url: URL_ + '?shot=' + w }); await sleep(6000); await ev('document.fonts.ready.then(()=>1)');
   const drop = await ev(`(()=>{const out=[];document.querySelectorAll('body > *').forEach(e=>{const cs=getComputedStyle(e);if(cs.position==='fixed'&&(e.tagName==='IFRAME'||e.querySelector('iframe'))){out.push(e.tagName+'#'+e.id+' '+(e.querySelector('iframe')||e).src);e.remove()}});return out})()`);
   console.log(w, 'removed preview-only fixed iframes:', JSON.stringify(drop));
   // scroll the whole page slowly so reveals and lazy images run, like a visitor would
@@ -40,9 +40,12 @@ for (const [w, h, dpr, mobile] of [[390, 844, 3, true], [320, 640, 2, true], [14
     const s = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { x: 0, y: top, width: w, height: Math.min(hgt, 6000), scale: 1 } });
     writeFileSync(`out/${name}-${w}-full.png`, Buffer.from(s.result.data, 'base64'));
   }
-  const ov = await ev(`[...document.querySelectorAll('#plan-visit *,#tonight-rails *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1).map(e=>e.tagName+'.'+e.className).slice(0,10)`);
+  await send('Page.navigate', { url: URL_ + 'photo-credits?shot=' + w }); await sleep(5000); await ev('document.fonts.ready.then(()=>1)');
+  { const s = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { x: 0, y: 0, width: w, height: Math.min(await ev('document.body.scrollHeight'), 5000), scale: 1 } }); writeFileSync(`out/credits-${w}-full.png`, Buffer.from(s.result.data, 'base64')); }
+  await send('Page.navigate', { url: URL_ + '?shot=' + w + 'b' }); await sleep(5000);
+  const ov = await ev(`[...document.querySelectorAll('#plan-visit *,#tonight-rails *,#this-week *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1).map(e=>e.tagName+'.'+e.className).slice(0,10)`);
   console.log(w, 'overflow:', JSON.stringify(ov));
-  const info = await ev(`(()=>{const sz=new Set();document.querySelectorAll('#tonight-rails *,#plan-visit *').forEach(e=>{if(e.children.length===0&&e.textContent.trim()&&e.offsetParent)sz.add(getComputedStyle(e).fontSize)});const n=document.querySelector('.tn-night'),l=document.querySelector('.tn-week');const ids=[...document.querySelectorAll('#tonight-rails a.tn-row')].map(a=>a.textContent.trim().slice(0,40));const nx=[...document.querySelectorAll('#hx-events h3')].map(h=>h.textContent.trim().slice(0,40));return {sizes:[...sz].sort(),nightBottom:n&&Math.round(n.getBoundingClientRect().bottom),listBottom:l&&Math.round(l.getBoundingClientRect().bottom),dupes:nx.filter(t=>ids.some(i=>i.includes(t.slice(0,20)))),plan:document.querySelector('[data-plan=weekend]')?.textContent,fonts:[...document.fonts].filter(f=>f.status==='loaded').map(f=>f.family+' '+f.weight)}})()`);
+  const info = await ev(`(()=>{const sz=new Set();document.querySelectorAll('#tonight-rails *,#plan-visit *,#this-week *').forEach(e=>{if(e.children.length===0&&e.textContent.trim()&&e.offsetParent)sz.add(getComputedStyle(e).fontSize)});const n=document.querySelector('.tn-night'),l=document.querySelector('.tn-week');const ids=[...document.querySelectorAll('#tonight-rails a.tn-row')].map(a=>a.textContent.trim().slice(0,40));const nx=[...document.querySelectorAll('#hx-events .tn-what b')].map(h=>h.textContent.trim().slice(0,40));return {sizes:[...sz].sort(),nightBottom:n&&Math.round(n.getBoundingClientRect().bottom),listBottom:l&&Math.round(l.getBoundingClientRect().bottom),dupes:nx.filter(t=>ids.some(i=>i.includes(t.slice(0,20)))),plan:document.querySelector('[data-plan=weekend]')?.textContent,fonts:[...document.fonts].filter(f=>f.status==='loaded').map(f=>f.family+' '+f.weight)}})()`);
   console.log(w, 'info:', JSON.stringify(info));
 }
 ws.close(); chrome.kill();
