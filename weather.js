@@ -67,16 +67,16 @@
   function paint(i, x) {
     var c = x.current, dly = x.daily, h = x.hourly;
     var T = $('wxT'), C = $('wxC'); T.classList.remove('sk'); C.classList.remove('sk');
-    T.innerHTML = Math.round(c.temperature_2m) + '<span class="deg">&deg;</span>';
+    T.innerHTML = Math.round(c.temperature_2m) + '<span class="deg">&deg;F</span>';
     C.textContent = label(c.weather_code) + ' in ' + P[i].n;
     $('wxF').textContent = 'Feels like ' + Math.round(c.apparent_temperature) + '°F. High ' + Math.round(dly.temperature_2m_max[0]) + '°, low ' + Math.round(dly.temperature_2m_min[0]) + '°.';
     var stats = [
       ['Wind', Math.round(c.wind_speed_10m) + ' mph ' + compass(c.wind_direction_10m)],
-      ['Gusts', Math.round(c.wind_gusts_10m) + ' mph'],
       ['Humidity', Math.round(c.relative_humidity_2m) + '%'],
       ['Rain chance', (dly.precipitation_probability_max[0] == null ? '--' : dly.precipitation_probability_max[0]) + '%'],
       ['UV index', dly.uv_index_max[0] == null ? '--' : Math.round(dly.uv_index_max[0])],
-      ['Sun', clock(dly.sunrise[0]).replace(' AM', '') + ' / ' + clock(dly.sunset[0]).replace(' PM', '')]
+      ['Sunrise', clock(dly.sunrise[0])],
+      ['Sunset', clock(dly.sunset[0])]
     ];
     $('wxStats').innerHTML = stats.map(function (s) { return '<div class="stat"><small>' + s[0] + '</small><b>' + esc(s[1]) + '</b></div>'; }).join('');
     var sky = c.weather_code >= 51 ? 'rain' : !c.is_day ? 'night' : c.weather_code <= 2 ? 'clear' : 'day';
@@ -97,7 +97,7 @@
     if (u) u.querySelector('time').textContent = 'Updated ' + clock(c.time) + '.';
   }
   function fail() {
-    var C = $('wxC'); C.classList.remove('sk'); $('wxT').classList.remove('sk'); $('wxT').innerHTML = '--<span class="deg">&deg;</span>';
+    var C = $('wxC'); C.classList.remove('sk'); $('wxT').classList.remove('sk'); $('wxT').innerHTML = '--<span class="deg">&deg;F</span>';
     C.textContent = 'Live weather is not loading right now';
     $('wxF').innerHTML = 'Try again in a moment, or see the <a href="https://www.weather.gov/ilm/" target="_blank" rel="noopener" style="color:inherit">National Weather Service</a>.';
     $('wxStats').innerHTML = '';

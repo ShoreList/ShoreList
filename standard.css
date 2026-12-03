@@ -80,3 +80,12 @@ body.sl-std.ev-page .hero-credit{color:rgba(244,241,234,.72)}
 body.sl-std.ev-page .hero-credit a{text-decoration-color:rgba(244,241,234,.35)!important}
 /* v4: busy riverwalk photo needs a deeper left shade behind the copy on desktop */
 @media (min-width:900px){body.sl-std.ev-page .sl-hero-r::before{background:linear-gradient(0deg,rgba(14,31,51,.8) 0,rgba(14,31,51,.35) 34%,rgba(14,31,51,0) 64%),linear-gradient(90deg,rgba(14,31,51,.78) 0,rgba(14,31,51,.62) 32%,rgba(14,31,51,.2) 52%,rgba(14,31,51,0) 66%)}}
+/* v5: weather readings on a calm left panel, unit tight to the number; FAQ contents as a side rail on desktop */
+body.sl-std .wx-hero .now .t .deg{font-family:'DM Sans',system-ui,sans-serif;font-size:.3em;font-weight:500;letter-spacing:.02em;vertical-align:top;position:relative;top:.38em;margin-left:.1em}
+@media (max-width:899px){body.sl-std.ev-page .wx-hero::before{background:linear-gradient(180deg,rgba(14,31,51,.32) 0,rgba(14,31,51,.64) 34%,rgba(14,31,51,.88) 100%)}}
+@media (min-width:900px){body.sl-std.ev-page .wx-hero::before{background:linear-gradient(90deg,rgba(14,31,51,.9) 0,rgba(14,31,51,.8) 42%,rgba(14,31,51,.28) 66%,rgba(14,31,51,.06) 100%)}
+body.sl-std .wx-hero .stats{max-width:620px;grid-template-columns:repeat(3,minmax(0,1fr))}
+body.sl-std .wx-hero .upd{max-width:620px}
+body.sl-std .fq-wrap:has(>.sl-toc){display:grid;grid-template-columns:minmax(0,860px) 220px;column-gap:clamp(48px,6vw,96px)}
+body.sl-std .fq-wrap:has(>.sl-toc)>*{grid-column:1}
+body.sl-std .fq-wrap>.sl-toc{grid-column:2;grid-row:1/span 60;align-self:start;position:sticky;top:112px;flex-direction:column;gap:0;padding:0 0 0 20px;margin:8px 0 0;border-bottom:0;border-left:1px solid rgba(14,31,51,.14)}}
