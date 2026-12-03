@@ -330,10 +330,10 @@ body.town .aq-status-dot{background:#D9C7A3!important;animation:none!important}
 body.town .aq-notice{background:rgba(217,199,163,.18)!important;border-color:rgba(217,199,163,.6)!important}
 body.town .aq-notice-ico svg{color:#0E1F33!important}
 /* design standard pass 3: small size 13, phone credit fix, text rows, section rhythm */
-body.town main :is(.hero-bc,.hero-breadcrumb,.hero-bc a,.hero-breadcrumb a,small,.t-src,.t-sr,.fact-l,.aq-h-sub,.aq-block-value,.aq-foot-text,.exp-price span,.exp-price-free,.t-near,figcaption,.ot-sub,.t-on-all small){font-size:13px!important}
+body.town main :is(.hero-bc,.hero-breadcrumb,.hero-bc a,.hero-breadcrumb a,small,.t-src,.t-sr,.fact-l,.aq-h-sub,.aq-block-value,.aq-foot-text,.exp-price span,.t-near,figcaption,.ot-sub,.t-on-all small){font-size:13px!important}
 @media(max-width:768px){
   body.town main :is(.sec-label,.exp-tag,.aa-tag,.hero-tag,.t-eye,.hero-credit,.ot-credit,.aq-status,.aq-block-label){font-size:12px!important}
-  body.town main :is(.hero-bc,.hero-breadcrumb,.hero-bc a,.hero-breadcrumb a,small,.t-src,.fact-l,.aq-h-sub,.aq-block-value,.aq-foot-text,.exp-price span,.exp-price-free,.t-near,figcaption,.ot-sub,.t-on-all small){font-size:13px!important}
+  body.town main :is(.hero-bc,.hero-breadcrumb,.hero-bc a,.hero-breadcrumb a,small,.t-src,.fact-l,.aq-h-sub,.aq-block-value,.aq-foot-text,.exp-price span,.t-near,figcaption,.ot-sub,.t-on-all small){font-size:13px!important}
   body.town .hero .hero-credit{left:auto;right:16px;max-width:calc(100% - 32px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
   body.town .hero{padding-bottom:56px}
 }
@@ -373,3 +373,4 @@ body.town .aq-block-value{color:#0E1F33}
 body.town .aq-block-value a{color:#1F6E73}
 /* brighter scrim on the overcast and dawn heroes; text side stays dark */
 body.town:is([data-town="carolina"],[data-town="kure"]) section.hero[data-photo] .scene-scrim{background:linear-gradient(90deg,rgba(14,31,51,.74) 0%,rgba(14,31,51,.44) 48%,rgba(14,31,51,.02) 100%),linear-gradient(180deg,rgba(14,31,51,0) 65%,rgba(14,31,51,.4) 100%)}
+body.town main .exp-price-free{font-family:'Libre Caslon Display',Georgia,serif!important;font-size:22px!important;font-weight:400;color:#1F6E73}
