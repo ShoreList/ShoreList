@@ -37,7 +37,7 @@
   var BANNER = { wrightsville: 'wb-golden', carolina: 'cb-dunes', kure: 'ff-oaks' };
   var TITLE = { downtown: 'downtown Wilmington', wrightsville: 'Wrightsville Beach', carolina: 'Carolina Beach', kure: 'Kure Beach' };
   var GUIDE = { downtown: ['/downtown', 'Downtown guide'], wrightsville: ['/wrightsville-beach', 'Wrightsville Beach guide'], carolina: ['/carolina-beach', 'Carolina Beach guide'], kure: ['/kure-beach', 'Kure Beach guide'] };
-  /* A pick is matched directly (+2) or by a close cousin (+1). With picks made, a guide stop must match one way or the other. */
+  /* A pick is matched directly (+2) or by a close cousin (+1). With picks made, a guide stop must match one way or the other, except on a rain plan. */
   var NEAR = { water: 'beach', beach: 'water', nature: 'active', active: 'nature', film: 'history', food: '', relaxed: 'food', history: '' };
   function photoSrc(k) { return 'https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-hero-' + k + '_480x360_crop_center.jpg'; }
   /* Events a rain plan leaves out: outdoor categories, and titles or venues that say outdoors. */
@@ -178,7 +178,7 @@
           if (p.a !== a && p.a !== area && !(!walking && NEXT[a] === p.a) && !(p.a === 'city' && !walking && !AREA[o.area]) && !(rain && !walking && !AREA[o.area])) return;
           var fit = 0;
           likes.forEach(function (l) { if (p.k.indexOf(l) > -1) fit += 2; else if (NEAR[l] && p.k.indexOf(NEAR[l]) > -1) fit += 1; });
-          if (likes.length && !fit) return;
+          if (likes.length && !fit && !rain) return; /* on a rain plan any indoor stop beats an empty slot */
           var sc = (p.a === a ? 3 : NEXT[a] === p.a ? 2 : 1) + (kids && p.kid ? 1 : 0) + fit;
           if (sc > score) { best = p; score = sc; }
         });
@@ -221,7 +221,7 @@
         if (p1.m - p0.m <= 150 || p1.m - start < 90) continue;
         var ga = GUIDE[start >= 780 ? later : area] || GUIDE.downtown;
         open.push({ m: start, time: clock(start), name: 'Open ' + (start < 720 ? 'morning' : start < 1020 ? 'afternoon' : 'evening'), open: 1,
-          description: 'Nothing on our lists fits here until ' + clock(p1.m) + ', so this is time to wander. The ' + ga[1].replace(/ guide$/, '') + ' guide has more nearby.',
+          description: 'Nothing on our lists fits here until ' + clock(p1.m) + (rain ? '.' : ', so this is time to wander.') + ' The ' + ga[1].replace(/ guide$/, '') + ' guide has more nearby.',
           tags: ['Free time'], links: [ga] });
       }
       items = items.concat(open).sort(function (a, b) { return a.m - b.m; }).concat(extra);
