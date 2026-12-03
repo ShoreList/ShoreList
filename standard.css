@@ -188,3 +188,5 @@ body.sl-std.ev-page .wx-hero::before{background:linear-gradient(90deg,rgba(14,31
 @media (max-width:899px){body.sl-std.ev-page .ev-hero-img[src*="kure-dawn2"]{object-position:50% 100%}
 body.sl-std.ev-page .wx-hero::before{background:linear-gradient(0deg,rgba(14,31,51,.8) 0,rgba(14,31,51,.66) 40%,rgba(14,31,51,.28) 64%,rgba(14,31,51,0) 82%)}}
 @media (max-width:899px){body.sl-std.ev-page .ev-hero:not(.wx-hero)::before{background:linear-gradient(0deg,rgba(14,31,51,.8) 0,rgba(14,31,51,.62) 40%,rgba(14,31,51,0) 74%)}}
+@media (max-width:899px){body.sl-std.ev-page .wx-hero .ev-hero-img[src*="kure-dawn2"],body.sl-std.ev-page .wx-hero picture .ev-hero-img{height:100%;top:0;bottom:0}
+body.sl-std.ev-page .wx-hero::before{background:linear-gradient(180deg,rgba(14,31,51,.4) 0,rgba(14,31,51,.64) 30%,rgba(14,31,51,.74) 62%,rgba(14,31,51,.84) 100%)}}
