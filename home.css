@@ -265,7 +265,7 @@ footer.hx-foot nav.foot-links{display:grid;grid-template-columns:repeat(5,minmax
 .hx-foot ul{list-style:none;margin:0;padding:0}
 footer.hx-foot .foot-links li a{display:flex;align-items:center;justify-content:flex-start;min-height:40px;min-width:0;padding:0;font-size:.9rem;line-height:1.35;color:rgba(244,241,234,.86)!important;text-decoration:none;transition:color .2s}
 footer.hx-foot .foot-links li a:hover{color:#85CED1!important}
-body.home{padding-bottom:0}
+body.home{padding-bottom:0}/* the footer carries the safe-area inset itself (see max-width:640px rule), so the page body adds none */
 .hx-foot-bot{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;padding-top:22px}
 .hx-foot .foot-copy{font-size:.82rem;color:rgba(244,241,234,.72)!important}
 

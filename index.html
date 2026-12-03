@@ -1231,7 +1231,7 @@ footer.hx-foot nav.foot-links{display:grid;grid-template-columns:repeat(5,minmax
 .hx-foot ul{list-style:none;margin:0;padding:0}
 footer.hx-foot .foot-links li a{display:flex;align-items:center;justify-content:flex-start;min-height:40px;min-width:0;padding:0;font-size:.9rem;line-height:1.35;color:rgba(244,241,234,.86)!important;text-decoration:none;transition:color .2s}
 footer.hx-foot .foot-links li a:hover{color:#85CED1!important}
-body.home{padding-bottom:0}
+body.home{padding-bottom:0}/* the footer carries the safe-area inset itself (see max-width:640px rule), so the page body adds none */
 .hx-foot-bot{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;padding-top:22px}
 .hx-foot .foot-copy{font-size:.82rem;color:rgba(244,241,234,.72)!important}
 
@@ -1994,8 +1994,8 @@ body:not(.home):not(.pg-home) .dock{display:none!important}
         <div>
           <h2>Plan</h2>
           <ul>
-            <li><a href="/plan-your-trip">Plan Your Trip</a></li>
-            <li><a href="/planner">Trip Planner</a></li>
+            <li><a href="/plan-your-trip">Trip Guide</a></li>
+            <li><a href="/planner">Itinerary Builder</a></li>
             <li><a href="/wilmington-weather">Wilmington Weather</a></li>
             <li><a href="/where-to-stay">Where to Stay</a></li>
             <li><a href="/wilmington-nc-parking">Parking Guide</a></li>
@@ -2004,7 +2004,7 @@ body:not(.home):not(.pg-home) .dock{display:none!important}
           </ul>
         </div>
         <div>
-          <h2>Beaches</h2>
+          <h2>Places</h2>
           <ul>
             <li><a href="/downtown">Downtown</a></li>
             <li><a href="/wrightsville-beach">Wrightsville Beach</a></li>
@@ -2025,7 +2025,6 @@ body:not(.home):not(.pg-home) .dock{display:none!important}
         <div>
           <h2>ShoreList</h2>
           <ul>
-            <li><a href="/join">For Operators</a></li>
             <li><a href="/waitlist">Join Waitlist</a></li>
             <li><a href="mailto:shorelistwilmington@gmail.com">Contact</a></li>
             <li><a href="/legal">Privacy &amp; Terms</a></li>

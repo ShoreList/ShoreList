@@ -13,3 +13,6 @@ wb-twilight  Wrightsville Beach 1.JPG                  NCSU16               CC B
 riverwalk-bridge  Wilmington, NC Riverwalk and Cape Fear Memorial Bridge at Sunset.jpg  Unexpected Snacks  CC BY-SA 4.0 https://commons.wikimedia.org/wiki/File:Wilmington,_NC_Riverwalk_and_Cape_Fear_Memorial_Bridge_at_Sunset.jpg
 
 License texts: https://creativecommons.org/publicdomain/zero/1.0/  https://creativecommons.org/licenses/by-sa/2.0/  https://creativecommons.org/licenses/by-sa/3.0/  https://creativecommons.org/licenses/by-sa/4.0/
+
+Weekly email band (shore-plus.js leadBar)
+sunset-gulls  /img/coast/sunset-gulls-{wide,tall}-*.{avif,webp}  RJ Brideau (ShoreList founder)  Owned by ShoreList, used with permission  Added 2026-12-03
