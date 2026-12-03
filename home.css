@@ -426,7 +426,7 @@ html:root{--sl-font-mono:'SL Mono','DM Mono',ui-monospace,'SFMono-Regular',Menlo
 .hx-plan .hx-plan-top .pv-lede{margin:0;max-width:380px;font-size:1rem;line-height:1.55;color:rgba(14,31,51,.78)}
 .hx-plan .pv-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:270px 270px 240px;grid-template-areas:"a a b c" "a a d e" "f f g g";gap:14px}
 .pv-a{grid-area:a}.pv-b{grid-area:b}.pv-c{grid-area:c}.pv-d{grid-area:d}.pv-e{grid-area:e}.pv-f{grid-area:f}.pv-g{grid-area:g}
-.hx-plan .pv-card{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;height:100%;min-height:220px;padding:22px;border-radius:4px;overflow:hidden;color:#F4F1EA;text-decoration:none;background:#0E1F33;box-shadow:0 1px 2px rgba(14,31,51,.08),0 14px 34px rgba(14,31,51,.12);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+.hx-plan .pv-card{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:0;border:0;height:100%;min-height:220px;padding:22px;border-radius:4px;overflow:hidden;color:#F4F1EA;text-decoration:none;background:#0E1F33;box-shadow:0 1px 2px rgba(14,31,51,.08),0 14px 34px rgba(14,31,51,.12);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
 .hx-plan .pv-card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,22,38,.2) 0%,rgba(10,22,38,0) 30%,rgba(10,22,38,.42) 60%,rgba(10,22,38,.9) 100%)}
 .hx-plan .pv-card b{font-family:'Libre Caslon Display',Georgia,serif;font-size:1.4rem;font-weight:400;line-height:1.12}
 .hx-plan .pv-card .d{display:block;margin-top:6px;font-size:.9rem;line-height:1.4;color:rgba(244,241,234,.9)}
@@ -450,7 +450,7 @@ html:root{--sl-font-mono:'SL Mono','DM Mono',ui-monospace,'SFMono-Regular',Menlo
 }
 .hx-plan .pv-card:focus-visible,.hx-plan .pv-credit :focus-visible{outline:3px solid #1F6F72;outline-offset:3px;box-shadow:none}
 .pv-feature .pv-ph img{object-position:34% 50%}
-.pv-e .pv-ph img{object-position:78% 50%}
+.pv-e .pv-ph img{object-position:92% 50%}
 .pv-f .pv-ph img{object-position:50% 38%}
 .pv-g .pv-ph img{object-position:50% 30%}
 .pv-swipe{display:none}
