@@ -1,0 +1,153 @@
+/* ShoreList day builder. Rules-based, no AI and no paid service.
+   It builds one day from data the site already publishes:
+   live tour times (operators-public.json, same slot rules as category-app.js getSlots),
+   events listed for the chosen date (events-data.json), a short list of places
+   described on ShoreList guides, and a sunset time calculated for Wilmington.
+   window.ShoreDay.build(opts) -> Promise<{title, narrative, items, date}> */
+(function () {
+  'use strict';
+  var AREA = { downtown: 'Downtown', wrightsville: 'Wrightsville Beach', carolina: 'Carolina Beach', kure: 'Kure Beach' };
+  var EV = { 'Downtown': 'downtown', 'Wrightsville Beach': 'wrightsville', 'Carolina Beach': 'carolina', 'Kure Beach': 'kure', 'Wilmington': 'city', 'Greater Wilmington': 'city' };
+  var TOUR_AREA = { wwt: 'downtown', cbt: 'carolina' };
+  /* Every fact below is copied from a ShoreList page (linked). cost 'free' only where that page says so.
+     w = windows the stop suits, in: indoors, car: needs a car from downtown, k: likes it matches. */
+  var PLACES = [
+    { id: 'riverwalk', a: 'downtown', w: 'am pm sun', cost: 'free', k: 'history relaxed food', n: 'Walk the Riverwalk', d: 'The Riverwalk runs nearly two miles along the Cape Fear River, from Nun Street to the Isabella Holmes Bridge, per the visitors bureau.', l: ['/downtown', 'Downtown guide'] },
+    { id: 'rail', a: 'downtown', w: 'am pm', inn: 1, kid: 1, k: 'history', n: 'Wilmington Railroad Museum', d: 'Climb aboard a real 1911 steam locomotive and watch more than 20 model trains run on a 1,600 square foot layout. Indoors in any weather.', l: ['/wilmington-railroad-museum', 'Railroad Museum guide'] },
+    { id: 'battleship', a: 'downtown', car: 1, w: 'am', kid: 1, k: 'history', n: 'Battleship North Carolina', d: 'The World War II battleship is moored at 1 Battleship Road, across the river from downtown, and is open for self-guided tours. Check hours and tickets on its own site.', l: ['/things-to-do/museums', 'Museums guide'] },
+    { id: 'cam', a: 'city', car: 1, w: 'am pm', inn: 1, k: 'relaxed', n: 'Cameron Art Museum', d: 'An art museum at 3201 South 17th Street and a calm indoor choice when the weather turns.', l: ['/things-to-do/museums', 'Museums guide'] },
+    { id: 'wb', a: 'wrightsville', w: 'am pm', kid: 1, k: 'beach water active', n: 'Beach time at Wrightsville Beach', d: 'About 20 minutes from downtown. Check surf, tides and the flag on the live conditions page before you go.', l: ['/wrightsville-beach', 'Wrightsville Beach guide'], l2: ['/wilmington-weather', 'Live conditions'] },
+    { id: 'cb', a: 'carolina', w: 'am pm', cost: 'free', kid: 1, k: 'beach water', n: 'Beach time at Carolina Beach', d: 'The visitors bureau says there is no charge to access the beach. Check the flag and surf before you go.', l: ['/carolina-beach', 'Carolina Beach guide'], l2: ['/wilmington-weather', 'Live conditions'] },
+    { id: 'boardwalk', a: 'carolina', w: 'pm sun', kid: 1, k: 'food relaxed', n: 'Carolina Beach Boardwalk', d: 'Walk the historic wooden boardwalk and the Boardwalk Business District behind the beach.', l: ['/carolina-beach-boardwalk', 'Boardwalk guide'] },
+    { id: 'flytrap', a: 'carolina', w: 'am', kid: 1, k: 'nature active', n: 'Look for wild Venus flytraps', d: 'Wild Venus flytraps grow in only one place in the world, a narrow band of the North Carolina coastal plain, and Carolina Beach State Park is part of it.', l: ['/things-to-do/nature-walks', 'Nature walks'] },
+    { id: 'fisher', a: 'kure', w: 'am pm', cost: 'free', kid: 1, k: 'history nature', n: 'Fort Fisher State Historic Site', d: 'South of Kure Beach. General admission is free and donations are welcome.', l: ['/kure-beach', 'Kure Beach guide'] },
+    { id: 'kpier', a: 'kure', w: 'pm sun', cost: 'free', kid: 1, k: 'water relaxed', n: 'Kure Beach Pier and Ocean Front Park', d: 'The town calls it the oldest fishing pier on the East Coast. The pier is free to walk on and sits next to Ocean Front Park at 105 Atlantic Avenue.', l: ['/kure-beach', 'Kure Beach guide'] }
+  ];
+  var LIKE = { 'time on the water': 'water', 'beach time': 'beach', 'history and ghost stories': 'history', 'film and TV locations': 'film', 'nature and wildlife': 'nature', 'good food and drink': 'food', 'active, high-energy things': 'active', 'a relaxed, easygoing pace': 'relaxed' };
+  var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var cache = {};
+
+  function getJSON(u) { return cache[u] || (cache[u] = fetch(u, { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); })); }
+  function pad(n) { return ('0' + n).slice(-2); }
+  /* Today's date in Wilmington, whatever the visitor's clock says. */
+  function todayISO() {
+    try { var p = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); if (/^\d{4}-\d{2}-\d{2}$/.test(p)) return p; } catch (e) {}
+    var t = new Date(); return t.getFullYear() + '-' + pad(t.getMonth() + 1) + '-' + pad(t.getDate());
+  }
+  function addDays(iso, n) { var t = new Date(iso + 'T12:00:00Z'); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); }
+  function dow(iso) { return new Date(iso + 'T12:00:00Z').getUTCDay(); }
+  function pickDate(day, chosen) {
+    if (/^\d{4}-\d{2}-\d{2}$/.test(chosen || '')) return chosen;
+    var t = todayISO(), w = dow(t);
+    if (day === 'tomorrow') return addDays(t, 1);
+    if (day === 'this weekend') return w === 6 || w === 0 ? t : addDays(t, 6 - w);
+    if (day === 'on a future trip') return '';
+    return t;
+  }
+  function label(iso) { var t = new Date(iso + 'T12:00:00Z'); return DAYS[t.getUTCDay()] + ', ' + MONTHS[t.getUTCMonth()] + ' ' + t.getUTCDate(); }
+  function toMin(s) { var m = /^(\d{1,2}):(\d{2})\s*([AP])M$/i.exec(String(s || '').trim()); if (!m) return null; var h = +m[1] % 12 + (m[3].toUpperCase() === 'P' ? 12 : 0); return h * 60 + +m[2]; }
+  function clock(min) { var h = Math.floor(min / 60), m = min % 60; return (h % 12 || 12) + ':' + pad(m) + (h < 12 ? ' AM' : ' PM'); }
+
+  /* Sunset for Wilmington (34.2257 N, 77.9447 W), NOAA general solar position formula.
+     US Eastern time: daylight time from the second Sunday of March to the first Sunday of November. */
+  function sunset(iso) {
+    var y = +iso.slice(0, 4), t = new Date(iso + 'T12:00:00Z'), n = Math.round((t - Date.UTC(y, 0, 1, 12)) / 864e5) + 1;
+    var g = 2 * Math.PI / ((y % 4 === 0 && y % 100 !== 0) || y % 400 === 0 ? 366 : 365) * (n - 1);
+    var eq = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
+    var dec = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
+    var r = Math.PI / 180, lat = 34.2257 * r, lng = -77.9447;
+    var ha = Math.acos(Math.cos(90.833 * r) / (Math.cos(lat) * Math.cos(dec)) - Math.tan(lat) * Math.tan(dec)) / r;
+    var mar = 8 + (7 - new Date(Date.UTC(y, 2, 8)).getUTCDay()) % 7, nov = 1 + (7 - new Date(Date.UTC(y, 10, 1)).getUTCDay()) % 7;
+    var md = iso.slice(5), dst = md >= '03-' + pad(mar) && md < '11-' + pad(nov);
+    return Math.round(720 - 4 * (lng - ha) - eq + (dst ? -240 : -300));
+  }
+
+  function slotsFor(s, iso) {
+    if (s.months && s.months.indexOf(+iso.slice(5, 7) - 1) < 0) return [];
+    if (s.days && s.days.indexOf(dow(iso)) < 0) return [];
+    var rules = s.rules || [];
+    for (var i = 0; i < rules.length; i++) {
+      var r = rules[i];
+      if (r.mdFrom && r.mdUntil) { var md = iso.slice(5); if (r.mdFrom <= r.mdUntil ? md >= r.mdFrom && md <= r.mdUntil : md >= r.mdFrom || md <= r.mdUntil) return r.slots; }
+      else if (!(r.from && iso < r.from) && !(r.until && iso > r.until)) return r.slots;
+    }
+    return s.slots || [];
+  }
+  function cents(t) { return t.priceCents != null ? t.priceCents : Math.round(parseFloat(String(t.price || '').replace(/[^0-9.]/g, '')) * 100) || 0; }
+
+  function build(o) {
+    o = o || {};
+    var iso = pickDate(o.day, o.date);
+    if (!iso) return Promise.reject(new Error('no-date'));
+    var kids = o.who === 'a family with kids', walking = o.move === 'walking', budget = o.budget || 'any';
+    var rain = o.mode === 'rain' || (iso === todayISO() && o.wxCode != null && o.wxCode >= 51);
+    var part = o.mode === 'tonight' ? 'the afternoon and evening' : o.part || 'a full day';
+    var win = part === 'the morning only' ? [540, 750] : part === 'the afternoon and evening' ? [780, 1290] : [540, 1290];
+    var likes = (o.like || []).map(function (x) { return LIKE[x]; }).filter(Boolean);
+    var area = AREA[o.area] ? o.area : walking ? 'downtown' : likes.indexOf('beach') > -1 || likes.indexOf('water') > -1 ? 'wrightsville' : likes.indexOf('nature') > -1 ? 'carolina' : 'downtown';
+    var later = walking || AREA[o.area] || rain ? area : area === 'downtown' ? 'wrightsville' : 'downtown';
+    var areas = walking ? [area] : [area, 'city', later];
+    var sun = sunset(iso), items = [], untimed = [];
+    var maxCents = budget === 'free' ? 0 : budget === 'under25' ? 2500 : budget === 'under75' ? 7500 : 1e9;
+
+    return Promise.all([getJSON('/operators-public.json').catch(function () { return {}; }), getJSON('/events-data.json').catch(function () { return {}; })]).then(function (res) {
+      var cats = (res[0] && res[0].categories) || {};
+      Object.keys(cats).forEach(function (slug) {
+        (Array.isArray(cats[slug]) ? cats[slug] : (cats[slug] && cats[slug].tours) || []).forEach(function (t) {
+          if (!t.live || !t.schedule) return;
+          var ta = TOUR_AREA[String(t.id).split('-')[0]] || 'downtown', tags = (t.tags || []).join(' ');
+          if (areas.indexOf(ta) < 0 || (kids && /21\+/.test(tags)) || cents(t) > maxCents) return;
+          slotsFor(t.schedule, iso).forEach(function (s) {
+            var m = toMin(s); if (m == null || m < win[0] || m > win[1]) return;
+            items.push({ m: m, fixed: 1, time: s, name: t.business || t.name || 'Walking tour', tour: 1,
+              description: (t.desc || '').split('. ').slice(0, 2).join('. ').replace(/\.?$/, '.') + (/every other/i.test(tags) ? ' This one runs every other Friday, so check that your date is on the booking page.' : ''),
+              tags: [t.price ? t.price + ' per person' : '', AREA[ta] || ''].filter(Boolean), main: ['/things-to-do/' + slug, 'See times and book'] });
+          });
+        });
+      });
+      ((res[1] && res[1].events) || []).forEach(function (e) {
+        if (!e.start || e.start > iso || (e.end || e.start) < iso) return;
+        var ea = EV[e.area] || 'city'; if (areas.indexOf(ea) < 0 && !(ea === 'city' && !walking)) return;
+        var m = toMin(e.time), href = /^https:\/\//.test(e.url || '') ? e.url : '';
+        var it = { m: m, fixed: 1, time: e.time || '', name: e.title, description: (e.venue ? e.venue + '. ' : '') + 'Listed on the ShoreList events calendar. Check the event page for times, cost and any changes.', tags: [e.cat || 'Event', e.area || ''].filter(Boolean), links: [['/events', 'Events calendar']].concat(href ? [[href, 'Event page']] : []), ext: href };
+        if (m == null) { if ((Date.parse(e.end || e.start) - Date.parse(e.start)) / 864e5 <= 3) { it.time = 'Time not listed'; untimed.push(it); } } else if (m >= win[0] && m <= win[1]) items.push(it);
+      });
+      items.sort(function (a, b) { return a.m - b.m; });
+      items = items.filter(function (it, i) { return !items.slice(0, i).some(function (p) { return p.name === it.name || Math.abs(p.m - it.m) < 75; }); }).slice(0, 3);
+
+      var dinner = sun > 1170 ? 1095 : Math.ceil(Math.max(sun + 60, 1080) / 15) * 15, used = {}, slots = [[540, 'am'], [630, 'am'], [870, 'pm'], [990, 'pm'], [sun - 75, 'sun']];
+      function near(m, gap) { return items.some(function (it) { return Math.abs(it.m - m) < gap; }); }
+      function free(m) { return !near(m, 90) && (win[1] < 1140 || Math.abs(dinner - m) >= 60 || near(dinner, 75)); }
+      slots.forEach(function (s, i) {
+        if (s[0] < win[0] || s[0] > win[1] || !free(s[0])) return;
+        var a = i < 2 ? area : later;
+        var best = null, score = -1;
+        PLACES.forEach(function (p) {
+          if (used[p.id] || p.w.indexOf(s[1]) < 0 || (walking && p.car) || (rain && !p.inn) || (budget === 'free' && p.cost !== 'free')) return;
+          if (p.a !== a && p.a !== area && !(p.a === 'city' && !walking && !AREA[o.area])) return;
+          var sc = (p.a === a ? 3 : 1) + (kids && p.kid ? 1 : 0);
+          likes.forEach(function (l) { if (p.k.indexOf(l) > -1) sc += 2; });
+          if (sc > score) { best = p; score = sc; }
+        });
+        if (!best) return;
+        used[best.id] = 1;
+        items.push({ m: s[0], time: clock(s[0]), name: best.n, description: best.d, tags: [AREA[best.a] || 'Wilmington', best.cost === 'free' ? 'Free' : best.inn ? 'Indoors' : 'Outdoors'], links: [best.l].concat(best.l2 ? [best.l2] : []) });
+      });
+      if (win[0] <= 720 && win[1] >= 720 && free(720)) items.push({ m: 720, time: '12:00 PM', name: 'Lunch near your stops', description: 'Shore Picks lists local places to eat. Pick one close to where your morning ends.', tags: ['Meal'], links: [['/shore-picks#eat', 'Shore Picks: eat']] });
+      if (win[1] >= 1140 && !near(dinner, 75)) items.push({ m: dinner, time: clock(dinner), name: 'Dinner', description: 'Shore Picks lists local places to eat and drink, picked by people who live here.', tags: ['Meal'], links: [['/shore-picks#eat', 'Shore Picks: eat']].concat(kids ? [] : [['/shore-picks#drinks', 'Drinks']]) });
+      if (!rain && win[1] >= sun) items.push({ m: sun, time: clock(sun), name: 'Sunset', description: 'Calculated for Wilmington with the standard solar formula. Over the water it can look a few minutes later.', tags: ['Calculated'], links: [['/wilmington-weather', 'Sky and forecast']] });
+      items.sort(function (a, b) { return a.m - b.m; });
+      items = items.concat(untimed.slice(0, 2));
+
+      var where = walking || o.area && AREA[o.area] ? AREA[area] : 'Wilmington and the beaches';
+      return {
+        date: iso, rain: rain, count: items.length,
+        title: label(iso) + (part === 'the morning only' ? ' morning' : part === 'the afternoon and evening' ? ' afternoon and evening' : '') + ' in ' + where,
+        narrative: 'Built from the live tour schedule on ShoreList, events listed for this date and places described in our guides' + (rain ? ', keeping to indoor stops because rain is in the picture' : '') + '. Tour times come from the operator\'s booking calendar. Confirm hours with each place before you go.',
+        items: items.map(function (it) { delete it.m; delete it.fixed; return it; })
+      };
+    });
+  }
+  window.ShoreDay = { build: build, sunset: sunset, slotsFor: slotsFor, pickDate: pickDate, clock: clock };
+})();
