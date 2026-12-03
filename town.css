@@ -375,3 +375,78 @@ body.town .aq-block-value a{color:#1F6E73}
 body.town:is([data-town="carolina"],[data-town="kure"]) section.hero[data-photo] .scene-scrim{background:linear-gradient(90deg,rgba(14,31,51,.74) 0%,rgba(14,31,51,.44) 48%,rgba(14,31,51,.02) 100%),linear-gradient(180deg,rgba(14,31,51,0) 65%,rgba(14,31,51,.4) 100%)}
 body.town main .exp-price-free{font-family:'Libre Caslon Display',Georgia,serif!important;font-size:22px!important;font-weight:400;color:#1F6E73}
 body.town main figcaption a:not([class]),body.town main .dt-gal figcaption a{color:#D9C7A3}
+
+/* ===== pass 4 (review 3): one rhythm, rows not boxes, a photo band, quieter loading ===== */
+/* eyebrows are labels: 13px; credits stay 12px mono */
+body.town main :is(.sec-label,.hero-tag,.t-eye){font-size:13px!important}
+@media(max-width:768px){body.town main :is(.sec-label,.hero-tag,.t-eye){font-size:13px!important}}
+
+/* rhythm: navy weather, then sailcloth sections split by hairlines, one mist band (events), navy towns */
+body.town main>section.t-plan{background:#F4F1EA}
+body.town main>section:is(.t-guide,.t-facts,.t-faq,.t-plan){border-top:1px solid rgba(14,31,51,.12)}
+body.town main>section.t-guide{border-top:0}
+
+/* At a glance: light, open figures instead of dark boxes */
+body.town .t-facts{background:#F4F1EA;color:#0E1F33}
+body.town .t-facts .sec-label{color:#1F6E73!important}
+body.town .t-facts .sec-title{color:#0E1F33}
+body.town .t-facts .sec-title em{color:#1F6E73}
+body.town .t-facts .facts-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 40px;margin-top:36px!important}
+body.town .t-facts .fact{background:none;border:0;border-top:1px solid rgba(14,31,51,.2);border-radius:0;padding:22px 0 0;text-align:left}
+body.town main .t-facts .fact-n{font-family:'Libre Caslon Display',Georgia,serif;font-size:clamp(28px,3.5vw,44px)!important;line-height:1.08;color:#1F6E73!important;margin:0 0 10px}
+body.town main .t-facts .fact-l{color:#0E1F33!important;font-weight:400}
+body.town .t-facts :focus-visible{outline-color:#0E1F33}
+@media(max-width:1000px){body.town .t-facts .facts-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 32px}}
+@media(max-width:768px){body.town .t-facts .facts-grid{grid-template-columns:1fr;gap:24px}}
+
+/* experiences: hairline rows, no chips, one filled button (the founding partner) */
+body.town .t-guide .exp-grid{display:block;border-bottom:1px solid rgba(14,31,51,.14)}
+body.town .t-guide .exp-card{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:12px 48px;align-items:center;background:none;border:0;border-top:1px solid rgba(14,31,51,.14);border-radius:0;box-shadow:none;padding:30px 0;transform:none}
+body.town .t-guide .exp-card:hover{transform:none;box-shadow:none}
+body.town .t-guide :is(.exp-body,.exp-card-body){padding:0}
+body.town .t-guide .exp-desc{margin:0;max-width:64ch}
+body.town .t-guide .exp-tags{display:none}
+body.town .t-guide .exp-foot{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:0;border:0;background:none}
+body.town .t-guide .aquarium-card{grid-column:auto;display:block;border-radius:0;border:0;border-top:1px solid rgba(14,31,51,.14);padding:30px 0;background:none}
+@media(max-width:768px){
+  body.town .t-guide .exp-card{grid-template-columns:1fr;gap:14px;padding:26px 0}
+  body.town .t-guide .exp-foot{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;width:100%}
+}
+
+/* events: the live list runs full width now that the seasonal note is gone */
+body.town .t-on-grid{grid-template-columns:1fr}
+body.town .t-on .t-ev-live{max-width:none}
+
+/* photo band between things to do and events */
+body.town .t-band{position:relative;margin:0;background:#0E1F33}
+body.town .t-band img{display:block;width:100%;height:clamp(300px,52vw,640px);object-fit:cover;object-position:center 55%}
+body.town .t-band figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;max-width:1180px;margin:0 auto;padding:14px 24px 16px;color:rgba(244,241,234,.86)}
+body.town .t-band figcaption>span:first-child{font-size:13px!important}
+body.town main .t-band .t-band-c{font-family:'DM Mono',ui-monospace,monospace!important;font-size:12px!important}
+body.town .t-band a{color:#D9C7A3}
+body.town .t-band :focus-visible{outline-color:#F4F1EA}
+@media(max-width:768px){body.town .t-band img{height:300px}body.town .t-band figcaption{padding:12px 16px 14px}}
+
+/* weather: a quiet skeleton while readings load, so the reserved space reads as a card, not a void */
+body.town .t-now-card .bw.bw-loading{background:#F4F1EA linear-gradient(#E4F4F4,#E4F4F4) 28px 72px/55% 26px no-repeat;border-radius:2px;overflow:hidden}
+body.town .t-now-card .bw.bw-loading::before{content:"";position:absolute;left:28px;right:28px;top:128px;bottom:28px;background:repeating-linear-gradient(180deg,rgba(14,31,51,.06) 0 1px,transparent 1px 88px)}
+body.town .t-now-card .bw.bw-loading::after{content:"Reading live conditions\2026";inset:auto auto auto 28px;top:28px;display:block;color:#1F6E73;font-family:'DM Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+
+/* FAQ: custom +/− marker in aqua-ink */
+body.town .t-faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:24px}
+body.town .t-faq summary::-webkit-details-marker{display:none}
+body.town .t-faq summary::after{content:"+";flex:none;font-family:'DM Sans',system-ui,sans-serif;font-size:24px;font-weight:300;line-height:1;color:#1F6E73}
+body.town .t-faq details[open]>summary::after{content:"\2212"}
+
+/* Downtown gallery: photo first, then a title and one mono credit line */
+body.town .dt-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto;gap:28px}
+body.town .dt-grid figure{grid-row:auto!important;background:none;overflow:visible;border-radius:0}
+body.town .dt-grid img{aspect-ratio:4/3;height:auto;min-height:0;border-radius:2px;background:#0E1F33}
+body.town .dt-grid figure:hover img{transform:none}
+body.town .dt-grid figcaption{position:static;padding:14px 0 0;background:none;color:#0E1F33}
+@media(max-width:900px){body.town .dt-grid{grid-template-columns:1fr;gap:28px}}
+body.town main .dt-grid figcaption b{display:block;margin:0 0 6px;color:#0E1F33}
+body.town main .dt-grid .dt-cr{font-family:'DM Mono',ui-monospace,monospace!important;font-size:12px!important;color:#3a4a5c}
+body.town main .dt-grid figcaption a{color:#1F6E73!important}
+
+/* Kure: the hero and tile use the bottom crop of the photo, toward the dunes (set in the image URLs) */
