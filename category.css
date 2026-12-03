@@ -274,7 +274,7 @@ button.cal-d:focus-visible{outline:3px solid #B5362F;outline-offset:2px;z-index:
 .hero.ph .hero-top{margin-bottom:0;}
 .hero.ph .hero-tag{text-shadow:0 1px 10px rgba(14,31,51,.6);display:inline-flex;align-items:center;gap:10px;color:#85CED1!important;letter-spacing:.22em;font-weight:500;margin-bottom:14px;}
 .hero.ph .hero-tag::before{content:"";width:26px;height:1px;background:#85CED1;}
-.hero.ph .hero-title{color:#F4F1EA!important;font-size:clamp(2.3rem,5.2vw,4rem);line-height:1.03;letter-spacing:-.6px;margin-bottom:16px;max-width:900px;text-wrap:balance;text-shadow:0 2px 26px rgba(14,31,51,.45);}
+.hero.ph .hero-title{color:#F4F1EA!important;font-size:clamp(2.5rem,5.2vw,4rem);line-height:1.03;letter-spacing:-.6px;margin-bottom:16px;max-width:900px;text-wrap:balance;text-shadow:0 2px 26px rgba(14,31,51,.45);}
 .hero.ph .hero-title em{color:#D9C7A3;font-style:normal;}
 .hero.ph .hero-sub{color:rgba(244,241,234,.94)!important;font-size:1.08rem;line-height:1.65;max-width:640px;text-shadow:0 1px 14px rgba(14,31,51,.5);}
 .hero.ph .hero-meta{margin-top:22px;min-height:34px;}
@@ -296,7 +296,7 @@ button.cal-d:focus-visible{outline:3px solid #B5362F;outline-offset:2px;z-index:
 .pg h2,.seo h2{font-family:'Libre Caslon Display',Georgia,serif;font-weight:400;color:var(--navy);font-size:clamp(1.7rem,3.2vw,2.4rem);line-height:1.1;letter-spacing:-.3px;margin:0 0 12px;}
 .pg h2 em,.seo h2 em{color:var(--red);font-style:normal;}
 .pg-sub{color:var(--ink2);font-size:1.02rem;line-height:1.65;max-width:640px;margin:0;}
-.ph-credit{position:absolute;right:16px;bottom:10px;z-index:1;font-family:var(--sl-font-mono,'DM Mono',ui-monospace,monospace);font-size:12px;line-height:24px;padding:0 4px;color:rgba(244,241,234,.86);text-decoration:none;text-shadow:0 1px 8px rgba(14,31,51,.7);}
+.ph-credit{position:absolute;right:16px;bottom:10px;z-index:1;font-family:var(--sl-font-mono,'DM Mono',ui-monospace,monospace);font-size:12px;line-height:24px;padding:0 8px;border-radius:2px;background:rgba(14,31,51,.62);color:#F4F1EA;text-decoration:none;}
 body[data-cat] .ph-credit{bottom:58px;}/* clear of the facts card that overlaps the hero's last 48px */
 .ph-credit:hover,.ph-credit:focus-visible{color:#F4F1EA;text-decoration:underline;}
 .ph-credits{margin:22px 0 0;font-family:var(--sl-font-mono,'DM Mono',ui-monospace,monospace);font-size:12px;line-height:24px;}

@@ -3,7 +3,7 @@
 // Real, credited photos of Wilmington and its beaches from Wikimedia Commons, one per page,
 // copied to Shopify Files as shorelist-cat2-<slug>.jpg. Sizes use Shopify's _WxH suffix.
 const CDN = 'https://cdn.shopify.com/s/files/1/0686/5213/8580/files/';
-const PREFIX = { 'scooter-rentals': 'shorelist-cat4-', 'beach-chairs': 'shorelist-cat4-', 'beach-photography': 'shorelist-cat5-', 'fat-bike-rentals': 'shorelist-cat3-' };
+const PREFIX = { 'scooter-rentals': 'shorelist-cat4-', 'beach-chairs': 'shorelist-cat4-', 'beach-photography': 'shorelist-cat6-', 'fat-bike-rentals': 'shorelist-cat3-' };
 export const PHOTO = (slug, size) => CDN + (PREFIX[slug] || 'shorelist-cat2-') + slug + (size ? '_' + size : '') + '.jpg';
 // slug: [author, licence, Commons file name]
 export const PHOTO_CREDIT = {
@@ -23,7 +23,7 @@ export const PHOTO_CREDIT = {
   'fat-bike-rentals': ['DiscoA340', 'CC BY-SA 4.0', 'Wrightsville_Beach_in_August_2022.jpg'],
   'sailboat-rides': ['J Guth', 'CC BY-SA 3.0', 'Sunset_On_The_Sound_(55013284).jpeg'],
   'nature-walks': ['DiscoA340', 'CC BY-SA 4.0', 'Carolina_Beach_State_Park_(6_May_2023)_24.jpg'],
-  'beach-photography': ['muffinn', 'CC BY 2.0', 'Praia_de_Faro_-_sunset_-_couple_on_the_beach_(13376551503).jpg'],
+  'beach-photography': ['Checkingfax', 'CC BY-SA 4.0', 'Sunset_portrait_White_Sands_Beach_Boracay_Philippines.jpg'],
   'beach-picnics': ['Lucasmj', 'CC BY-SA 3.0', 'Masonboro_Island.JPG'],
   'beach-chairs': ['Sergiy Galyonkin', 'CC BY-SA 4.0', 'Carolina_Beach_-_Flickr_-_Sergiy_Galyonkin_(1).jpg'],
   'jet-ski-rentals': ['DiscoA340', 'CC BY-SA 4.0', 'Intracoastal_Waterway_at_Wrightsville_Beach.jpg'],

@@ -52,7 +52,7 @@ const heroSet = (slug) => [800, 1280, 1920].map((w) => `${PHOTO(slug, w + 'x')} 
 // one small DM Mono credit line in the photo's corner (design standard section 9)
 const credit = (slug) => { const [by, lic] = PHOTO_CREDIT[slug]; return `<a class="ph-credit" href="${esc(creditUrl(slug))}" rel="noopener">Photo: ${esc(by)}, ${lic}</a>`; };
 // per-photo crop where the default centre misses the subject
-const HERO_POS = { 'scooter-rentals': 'center 22%', 'beach-photography': '84% 78%' };
+const HERO_POS = { 'scooter-rentals': 'center 22%', 'beach-photography': 'center 62%' };
 const heroOpen = (slug, extra = '') => `<section class="hero ph${extra}" aria-label="Page header">
   <img class="hero-photo"${HERO_POS[slug] ? ` style="object-position:${HERO_POS[slug]}"` : ''} src="${PHOTO(slug, '1920x')}" srcset="${heroSet(slug)}" sizes="100vw" width="1920" height="1072" alt="" fetchpriority="high" decoding="async"/>`;
 // the credit goes last inside the hero, so it follows the heading in reading and tab order
@@ -62,7 +62,7 @@ const crop = (slug, w, h) => PHOTO(slug, `${w}x${h}_crop_center`);
 const thumb = (slug, w, h, alt, sizes) => `<img src="${crop(slug, w, h)}"${sizes ? ` srcset="${w >= 480 ? `${crop(slug, w / 2, h / 2)} ${w / 2}w, ` : ''}${crop(slug, w, h)} ${w}w, ${crop(slug, w * 2, h * 2)} ${w * 2}w" sizes="${sizes}"` : ''} width="${w}" height="${h}" alt="${esc(alt)}" loading="lazy" decoding="async"/>`;
 const ico = (id) => `<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-${id}"/></svg>`;
 const tile = ([u, name, small, icon, cls]) => `<li><a class="tile${cls ? ' ' + cls : ''}" href="${u}">${ico(icon)}<span><b>${esc(name)}</b><small>${esc(small)}</small></span></a></li>`;
-const PHOTO_NOTE = '<p class="ph-credits"><a href="/photo-credits">Photo credits</a></p>';
+const PHOTO_NOTE = '<p class="ph-credits"><a href="/things-to-do/photo-credits">Photo credits</a></p>';
 // live weather chip: static link text first, replaced by a live reading when beachwx.js answers
 const WX_CHIP = '<a class="wx-chip" id="wxchip" href="/wilmington-weather"><i aria-hidden="true"></i><span>Live weather and beach report</span><b aria-hidden="true">&rarr;</b></a>';
 const WX_SCRIPT = `<script>
@@ -613,11 +613,11 @@ fs.writeFileSync('pleasure-island.html', shell({
 // ---------- photo credits (linked from every Things to Do page) ----------
 const creditRows = slugs.map((s) => { const [by, lic] = PHOTO_CREDIT[s]; return `<li><a href="/things-to-do/${s}">${esc(title(s))}</a><span>Photo: <a href="${esc(creditUrl(s))}" rel="noopener">${esc(by)}</a>, ${lic}, via Wikimedia Commons</span></li>`; }).join('\n      ');
 const creditsHtml = shell({
-  url: '/photo-credits', title: 'Photo Credits | ShoreList Things to Do in Wilmington, NC',
+  url: '/things-to-do/photo-credits', title: 'Photo Credits | ShoreList Things to Do in Wilmington, NC',
   desc: 'Credits and licenses for the photographs of Wilmington, NC and its beaches used on ShoreList things to do pages.',
-  image: og('paddleboard'),
-  lds: [crumbs([['ShoreList', '/'], ['Things to Do in Wilmington, NC', '/things-to-do'], ['Photo credits', '/photo-credits']])],
-  photo: 'paddleboard',
+  image: og('surf-lessons'),
+  lds: [crumbs([['ShoreList', '/'], ['Things to Do in Wilmington, NC', '/things-to-do'], ['Photo credits', '/things-to-do/photo-credits']])],
+  photo: 'surf-lessons',
   scripts: '',
   breadcrumb: '<a href="/things-to-do">Things to Do</a> &nbsp;&#8250;&nbsp; <span>Photo credits</span>', tag: 'Photography',
   h1: 'Photo credits',
@@ -634,6 +634,6 @@ const creditsHtml = shell({
 </div>`,
 }).replace('<meta name="robots" content="index,follow"/>', '<meta name="robots" content="noindex,follow"/>');
 if (!creditsHtml.includes('noindex,follow')) throw new Error('credits page must be noindex');
-fs.writeFileSync('photo-credits.html', creditsHtml);
+fs.writeFileSync('things-to-do/photo-credits.html', creditsHtml);
 
 console.log('built', slugs.length, 'category pages + hub + trip guide + parking guide + Pleasure Island guide + photo credits');
