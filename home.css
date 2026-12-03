@@ -244,7 +244,6 @@ body.home .cc-fab,body.home .cc{display:none!important}
 .hx-faq-more{margin-top:26px;text-align:center}
 
 /* ---------- signup bar (injected by shore-plus.js) and surf line ---------- */
-.sl-lead h2{font-size:clamp(1.6rem,3vw,2.1rem)!important;font-weight:500}
 .sl-lead button,.sl-lead input{min-height:48px}
 .sl-lead .msg{color:#0E1F33!important;font-weight:500}
 
