@@ -8,6 +8,7 @@
   'use strict';
   var AREA = { downtown: 'Downtown', wrightsville: 'Wrightsville Beach', carolina: 'Carolina Beach', kure: 'Kure Beach' };
   var EV = { 'Downtown': 'downtown', 'Wrightsville Beach': 'wrightsville', 'Carolina Beach': 'carolina', 'Kure Beach': 'kure', 'Wilmington': 'city', 'Greater Wilmington': 'city' };
+  var NEXT = { carolina: 'kure', kure: 'carolina' };
   var TOUR_AREA = { wwt: 'downtown', cbt: 'carolina' };
   /* Every fact below is copied from a ShoreList page (linked). cost 'free' only where that page says so.
      w = windows the stop suits, in: indoors, car: needs a car from downtown, k: likes it matches. */
@@ -107,9 +108,12 @@
     if (today) { var nw = Math.ceil((nowNY() + 30) / 15) * 15; if (nw > win[0]) win = [nw, win[1]]; if (win[0] > win[1] - 60) late = true; }
     var month = +iso.slice(5, 7) - 1, cold = month >= 10 || month <= 2, wd = dow(iso);
     var likes = (o.like || []).map(function (x) { return LIKE[x]; }).filter(Boolean);
-    var area = AREA[o.area] ? o.area : walking || rain ? 'downtown' : likes.indexOf('beach') > -1 || likes.indexOf('water') > -1 ? 'wrightsville' : likes.indexOf('nature') > -1 ? 'carolina' : 'downtown';
-    var later = walking || AREA[o.area] || rain ? area : area === 'downtown' ? 'wrightsville' : 'downtown';
-    var areas = walking ? [area] : [area, 'city', later];
+    var area = AREA[o.area] ? o.area : walking || rain ? 'downtown' : likes.indexOf('beach') > -1 && cold ? 'carolina' : likes.indexOf('beach') > -1 || likes.indexOf('water') > -1 ? 'wrightsville' : likes.indexOf('nature') > -1 ? 'carolina' : 'downtown';
+    /* Winter beach plans stay south all day: the beach itself waits for the afternoon, and the
+       flytrap trail and Fort Fisher fill the morning. Kure Beach counts as next door to Carolina Beach. */
+    var later = walking || AREA[o.area] || rain || area === 'carolina' && likes.indexOf('beach') > -1 ? area : area === 'downtown' ? 'wrightsville' : 'downtown';
+    var south = area === 'carolina' && later === 'carolina';
+    var areas = walking ? [area] : south ? ['carolina', 'kure'] : [area, 'city', later];
     var sun = sunset(iso), items = [], untimed = [];
     var maxCents = budget === 'free' ? 0 : budget === 'under25' ? 2500 : budget === 'under75' ? 7500 : 1e9;
 
@@ -131,7 +135,7 @@
       });
       ((res[1] && res[1].events) || []).forEach(function (e) {
         if (!e.start || e.start > iso || (e.end || e.start) < iso) return;
-        var ea = EV[e.area] || 'city'; if (areas.indexOf(ea) < 0 && !(ea === 'city' && !walking && !AREA[o.area])) return;
+        var ea = EV[e.area] || 'city'; if (areas.indexOf(ea) < 0 && !(ea === 'city' && !walking && !south && !AREA[o.area])) return;
         if (rain && (/^(Outdoors|Sports|Markets)$/.test(e.cat || '') || WET.test((e.title || '') + ' ' + (e.venue || '')))) return;
         var m = toMin(e.time), href = /^https:\/\//.test(e.url || '') ? e.url : '';
         var it = { m: m, fixed: 1, k: EVK[e.cat] || '', fam: e.cat === 'Family', time: e.time || '', name: e.title, description: (e.venue ? e.venue + '. ' : '') + 'Listed on the ShoreList events calendar. Check the event page for times, cost and any changes.', tags: [e.cat || 'Event', e.area || ''].filter(Boolean), links: [['/events', 'Events calendar']].concat(href ? [[href, 'Event page']] : []), ext: href };
@@ -157,8 +161,8 @@
           if (p.h === 'ask' && (s[0] < 630 || s[0] > 930)) return;
           if (Array.isArray(p.h)) { var oh = p.h[wd]; if (!oh || s[0] < oh[0] || s[0] + 60 > oh[1]) return; }
           if (used[p.id] || p.w.indexOf(s[1]) < 0 || (walking && p.car) || (rain && !p.inn) || (budget === 'free' && p.cost !== 'free')) return;
-          if (p.a !== a && p.a !== area && !(p.a === 'city' && !walking && !AREA[o.area]) && !(rain && !walking && !AREA[o.area])) return;
-          var sc = (p.a === a ? 3 : 1) + (kids && p.kid ? 1 : 0);
+          if (p.a !== a && p.a !== area && !(!walking && NEXT[a] === p.a) && !(p.a === 'city' && !walking && !AREA[o.area]) && !(rain && !walking && !AREA[o.area])) return;
+          var sc = (p.a === a ? 3 : NEXT[a] === p.a ? 2 : 1) + (kids && p.kid ? 1 : 0);
           likes.forEach(function (l) { if (p.k.indexOf(l) > -1) sc += 2; });
           if (sc > score) { best = p; score = sc; }
         });
@@ -177,7 +181,7 @@
       items.sort(function (a, b) { return a.m - b.m; });
       items = items.concat(untimed.filter(function (it) { return !likes.length || likes.some(function (l) { return it.k.indexOf(l) > -1; }); }).slice(0, 2));
 
-      var where = walking || o.area && AREA[o.area] ? AREA[area] : 'Wilmington and the beaches';
+      var where = walking || o.area && AREA[o.area] ? AREA[area] : south ? 'Carolina Beach and Kure Beach' : 'Wilmington and the beaches';
       return {
         date: iso, rain: rain, count: items.length, sunset: sun, win: win, today: today,
         title: label(iso) + (part === 'the morning only' ? ' morning' : part === 'the afternoon and evening' ? ' afternoon and evening' : '') + ' in ' + where,
