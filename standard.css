@@ -115,3 +115,20 @@ body.sl-std.ev-page .sl-hero-r .ev-hero-img{top:auto;bottom:0;height:114%}}
 body.sl-std.ev-page .wx-hero::before{background:linear-gradient(90deg,rgba(14,31,51,.88) 0,rgba(14,31,51,.74) 36%,rgba(14,31,51,.36) 58%,rgba(14,31,51,.08) 82%,rgba(14,31,51,0) 100%),linear-gradient(0deg,rgba(14,31,51,.45) 0,rgba(14,31,51,0) 30%)}}
 /* v7: FAQ hero, calmer highlights */
 body.sl-std.ev-page .fq-hero .ev-hero-img,body.sl-std.ev-page .ev-hero-img[src*="wb-golden"]{filter:contrast(.96) brightness(.94) saturate(.92)}
+/* v8: full place names on phone tabs, clearer weather photo, no glow, quieter credit, FAQ rail with current section */
+@media (max-width:899px){body.sl-std .wx-hero .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin-right:calc(-1*clamp(20px,5vw,48px));padding-right:clamp(20px,5vw,48px)}
+body.sl-std .wx-hero .tabs::-webkit-scrollbar{display:none}
+body.sl-std .wx-hero .tabs button{flex:none;white-space:nowrap}
+body.sl-std .wx-hero .tabs .sl-wide{display:inline}}
+body.sl-std.ev-page .wx-hero h1,body.sl-std.ev-page .wx-hero .ev-lede{text-shadow:none}
+@media (min-width:900px){body.sl-std.ev-page .wx-hero .ev-hero-img{object-position:50% 92%}
+body.sl-std.ev-page .wx-hero::before{background:linear-gradient(90deg,rgba(14,31,51,.86) 0,rgba(14,31,51,.7) 30%,rgba(14,31,51,.22) 50%,rgba(14,31,51,0) 66%),linear-gradient(0deg,rgba(14,31,51,.5) 0,rgba(14,31,51,0) 22%)}}
+body.sl-std.ev-page .hero-credit{color:rgba(244,241,234,.5)!important}
+body.sl-std.ev-page .hero-credit a{text-decoration:none}
+body.sl-std.ev-page .hero-credit a[rel~=license]{text-decoration:underline}
+@media (min-width:900px){body.sl-std .fq-wrap>.sl-toc::after{content:none}
+body.sl-std .fq-wrap>.sl-toc a{position:relative;text-decoration:none;color:#5B6573;font-weight:400;min-height:40px;transition:color .2s}
+body.sl-std .fq-wrap>.sl-toc a:hover{color:#0E1F33}
+body.sl-std .fq-wrap>.sl-toc a[aria-current]{color:#0E1F33;font-weight:500}
+body.sl-std .fq-wrap>.sl-toc a[aria-current]::before{content:"";position:absolute;left:-21px;top:10px;bottom:10px;width:2px;background:#0E1F33}
+body.sl-std.ev-page .fq-hero .ev-hero-img,body.sl-std.ev-page .ev-hero-img[src*="wb-golden"]{object-position:50% 34%;filter:contrast(.95) brightness(.9) saturate(.9)}}
