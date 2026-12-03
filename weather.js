@@ -97,6 +97,7 @@
     if (u) u.querySelector('time').textContent = 'Updated ' + clock(c.time) + '.';
   }
   function fail() {
+    var W = $('wxStats').parentNode; if (!W.style.minHeight) W.style.minHeight = W.offsetHeight + 'px';
     var C = $('wxC'); C.classList.remove('sk'); $('wxT').classList.remove('sk'); $('wxT').innerHTML = ''; $('wxT').hidden = true;
     C.textContent = 'Live weather is not loading right now';
     $('wxF').innerHTML = 'Try again in a moment, or see the <a href="https://www.weather.gov/ilm/" target="_blank" rel="noopener" style="color:inherit">National Weather Service</a>.';
