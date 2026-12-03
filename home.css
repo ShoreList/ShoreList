@@ -249,9 +249,11 @@ body.home .cc-fab,body.home .cc{display:none!important}
 
 /* ---------- footer ---------- */
 footer.hx-foot{display:block;text-align:left;padding:64px 24px 32px;background:#0E1F33;color:rgba(244,241,234,.8);border-top:1px solid rgba(217,199,163,.16)}
-.hx-foot-in{max-width:1180px;margin:0 auto}
+.hx-foot-in{max-width:none;margin:0}
+/* Same 48px side margin as the header, so header and footer share one left edge. */
+@media(min-width:1025px){footer.hx-foot{padding-left:48px;padding-right:48px}}
 .hx-foot-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3.4fr);gap:48px;padding-bottom:48px;border-bottom:1px solid rgba(244,241,234,.12)}
-footer.hx-foot a.foot-logo{display:inline-flex;font-size:1.7rem;min-height:44px;align-items:center;justify-content:flex-start}
+footer.hx-foot a.foot-logo{display:inline-flex;font-size:1.7rem;min-height:48px;align-items:center;justify-content:flex-start}
 .hx-foot .foot-l{color:#D9C7A3}
 .hx-foot-tag{margin:12px 0 24px;font-size:13px;line-height:1.65;max-width:280px;color:rgba(244,241,234,.78)}
 .hx-foot-social{display:flex;gap:24px}
@@ -259,7 +261,7 @@ footer.hx-foot .hx-foot-social a,footer.hx-foot a.foot-mail{display:inline-flex;
 footer.hx-foot .hx-foot-social a:hover,footer.hx-foot a.foot-mail:hover{color:var(--sl-aqua,#85CED1)!important}
 footer.hx-foot a.foot-mail{display:flex}
 /* text links: color plus an underline on hover */
-footer.hx-foot a:hover,footer.hx-foot a:focus-visible{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+footer.hx-foot a:not(.foot-logo):hover,footer.hx-foot a:not(.foot-logo):focus-visible{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 footer.hx-foot nav.foot-links{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;align-items:start}
 .hx-foot h2{margin:0 0 12px;font:500 13px 'DM Mono',ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--sl-aqua,#85CED1)}
 .hx-foot ul{list-style:none;margin:0;padding:0}
@@ -503,3 +505,7 @@ html:root{--sl-font-mono:'SL Mono','DM Mono',ui-monospace,'SFMono-Regular',Menlo
 .sl-lead button{width:100%}
 }
 .sl-lead .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* Signal red is for errors and safety only: no red scroll bar on the homepage, and the page-change bar is aqua. */
+html::after{content:none!important;animation:none!important}
+#lx-bar{background:var(--sl-aqua,#85CED1)!important}

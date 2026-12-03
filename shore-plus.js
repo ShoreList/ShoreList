@@ -560,7 +560,11 @@
     if (slot && slot.querySelector('form')) {
       wireLead(slot);
       // Content above loads late and pushes the band down, so land on it again once the page settles.
-      if (location.hash === '#locals-list') window.addEventListener('load', function () { setTimeout(function () { slot.scrollIntoView(); }, 300); });
+      if (location.hash === '#locals-list') {
+        var land = function () { setTimeout(function () { slot.scrollIntoView(); }, 300); };
+        // This script itself may load after the load event, so run at once when the page is already complete.
+        if (document.readyState === 'complete') land(); else window.addEventListener('load', land);
+      }
       return;
     }
     if (document.querySelector('input[type=email]')) return;
