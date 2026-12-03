@@ -1,8 +1,7 @@
 ShoreList shop editorial photos: credits
-Added 2026-12-03 for /shop. All photos taken by ShoreList (RJ Brideau) and owned by ShoreList LLC.
-Source files: owner's phone photos sent 2026-12-03 (IMG_3750, IMG_4060, IMG_8434, IMG_8376). Cropped, resized and re-encoded; camera metadata removed. No location is claimed for any photo.
+Added 2026-12-03 for /shop. All photos taken by ShoreList and owned by ShoreList LLC.
+Source files: owner's phone photos sent 2026-12-03 (IMG_3750, IMG_4060, IMG_8434). Cropped, resized and re-encoded (oak and seabirds lightly warmed and desaturated to sit with the site palette); camera metadata removed. No location is claimed for any photo.
 
 shorelist-photo-oak-*    IMG_3750  Live oak with Spanish moss over a flower bed   "How the Originals are made"
 shorelist-photo-shore-*  IMG_4060  Waves under a peach and lavender sky, gulls     full-width band above "Looking for a gift?"
 shorelist-photo-birds-*  IMG_8434  A line of seabirds over the dunes, blue sky     beside the shop email signup (900px and up)
-shorelist-photo-sand-*   IMG_8376  Rippled sand texture, shown at 12% opacity      background of "Looking for a gift?"
