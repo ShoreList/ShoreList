@@ -6,7 +6,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 mkdirSync('out', { recursive: true });
 const chrome = spawn('google-chrome', ['--headless=new', '--remote-debugging-port=9222', '--no-sandbox', '--hide-scrollbars', '--disable-gpu', 'about:blank'], { stdio: 'ignore' });
 let list;
-for (let i = 0; i < 40; i++) { try { list = await (await fetch('http://127.0.0.1:9222/json/list')).json(); if (list.find(t => t.type === 'page')) break; } catch {} await sleep(250); }
+for (let i = 0; i < 200; i++) { try { list = await (await fetch('http://127.0.0.1:9222/json/list')).json(); if (list.find(t => t.type === 'page')) break; } catch {} await sleep(250); }
 const ws = new WebSocket(list.find(t => t.type === 'page').webSocketDebuggerUrl);
 await new Promise(r => ws.addEventListener('open', r, { once: true }));
 let id = 0; const pend = new Map(); const evs = [];
