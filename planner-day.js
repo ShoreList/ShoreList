@@ -185,7 +185,7 @@
       if (win[1] >= 1140 && !near(dinner, 75)) items.push({ m: dinner, time: clock(dinner), name: 'Dinner', description: 'Shore Picks lists local places to eat and drink near the evening stops.', tags: ['Meal'], links: [['/shore-picks#eat', 'Shore Picks: eat']].concat(kids ? [] : [['/shore-picks#drinks', 'Drinks']]) });
       var during = items.filter(function (it) { return it.tour && it.m <= sun && it.m > sun - 90; })[0];
       if (during) during.description += ' Sunset is at ' + clock(sun) + ', during this tour.';
-      if (!rain && win[1] >= sun && !during) items.push({ m: sun, time: clock(sun), name: 'Sunset', description: 'Times are calculated for Wilmington. Over the water it can look a few minutes later.', tags: ['Sunset'], sun: 1, links: [['/wilmington-weather', 'Sky and forecast']] });
+      if (!rain && win[1] >= sun && !during) items.push({ m: sun, time: clock(sun), name: 'Sunset', description: 'Times are calculated for Wilmington. Over the water it can look a few minutes later.', tags: [], sun: 1, links: [['/wilmington-weather', 'Sky and forecast']] });
       items.sort(function (a, b) { return a.m - b.m; });
       items = items.concat(untimed.filter(function (it) { return !likes.length || likes.some(function (l) { return it.k.indexOf(l) > -1; }); }).slice(0, 2));
 
