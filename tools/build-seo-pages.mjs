@@ -72,8 +72,10 @@ window.ShoreWX.get(0).then(function(x){if(x==null||x.temp==null)return;var t='Wr
 </script>`;
 
 const chips = (links) => '<ul class="chips">' + links.map(([u, n]) => `<li><a href="${u}">${esc(n)}</a></li>`).join('') + '</ul>';
-const faqHtml = (faq) => faq.map(([q, ans]) => `<details><summary>${esc(q)}</summary><p>${esc(ans)}</p></details>`).join('\n');
-const faqLd = (faq) => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, ans]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: ans } })) });
+// FAQ answers may hold [label](/path) links: a link on the page, plain text in the JSON-LD.
+const FAQ_LINK = /\[([^\]]+)\]\((\/[^)\s]*|#[\w-]+)\)/g;
+const faqHtml = (faq) => faq.map(([q, ans]) => `<details><summary>${esc(q)}</summary><p>${esc(ans).replace(FAQ_LINK, '<a class="txt" href="$2">$1</a>')}</p></details>`).join('\n');
+const faqLd = (faq) => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, ans]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: ans.replace(FAQ_LINK, '$1') } })) });
 const crumbs = (items) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map(([name, url], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + url })) });
 
 fs.mkdirSync('things-to-do', { recursive: true });
@@ -164,6 +166,10 @@ ${liveHtml}
   if (!h.includes('<div class="main" id="mc"></div>')) throw new Error('template main missing');
   h = h.replace('<div class="main" id="mc"></div>', facts + '\n<div class="main" id="mc"></div>\n' + guide);
   if (slug === 'ghost-tours') {
+    const gImg = heroOpen(slug).split('\n')[1].trim();
+    if (!h.includes(gImg)) throw new Error('ghost hero img missing');
+    // phone hero: a tall local 1080w crop, preloaded below (kept from #401)
+    h = h.replace(gImg, `<picture><img class="hero-photo" src="${PHOTO(slug)}_1920x.webp" srcset="/img/hero/ghost-tours-1080.webp 1080w, ${PHOTO(slug)}_1920x.webp 1920w" sizes="100vw" width="1920" height="2383" alt="" fetchpriority="high" decoding="async"/></picture>`);
     h = inlinePageCss('things-to-do/ghost-tours.html', h
       .replace('<link rel="preconnect" href="https://fonts.googleapis.com"/>',
         '<link rel="preconnect" href="https://cdn.shopify.com"/>\n<link rel="preconnect" href="https://fonts.googleapis.com"/>')
@@ -202,6 +208,7 @@ const hubFaq = [
   ['What are the best things to do in Wilmington, NC?', 'Walk the Riverwalk and the historic district downtown, tour the Battleship North Carolina, take a river cruise at sunset, and spend a day at Wrightsville Beach, Carolina Beach or Kure Beach. Ghost tours, film location tours, surf lessons, kayak trips and fishing charters are common guided experiences.'],
   ['How far are the beaches from downtown Wilmington?', 'Wrightsville Beach is about 20 minutes east of downtown. Carolina Beach is about 30 minutes south, and Kure Beach is just beyond it on the same island. Allow extra time on summer weekends.'],
   ['What is there to do in Wilmington when it rains?', 'Museums such as the Wilmington Railroad Museum, historic house tours, film location tours, and spa and wellness experiences all work in bad weather.'],
+  ['What is there to do in Wilmington in December?', 'The Christmas Candlelight Victorians Walk runs in December only, past the decorated Victorian homes of the downtown historic district. Museums and film location tours work in cooler weather, and the [events guide](/events) lists holiday happenings.'],
   ['Which beach near Wilmington should I choose?', 'Wrightsville Beach is closest and popular for surfing and paddleboarding. Carolina Beach has the boardwalk, a state park and a lively family atmosphere. Kure Beach is the quietest, with a fishing pier and Fort Fisher nearby.'],
 ];
 // Directory groups: how visitors think about the day. Every category must appear exactly once.

@@ -34,9 +34,9 @@ export const CATS = {
     faq: [
       ['How long is a walking tour of downtown Wilmington?', 'Most guided tours run between one and two hours and cover about a mile to a mile and a half at a relaxed pace.'],
       ['What should I bring on a walking tour?', 'Comfortable shoes, water in the warm months and sun protection. Summer afternoons are hot and humid, so morning and evening tours are the most comfortable.'],
-      ['Is there a Christmas walking tour in Wilmington?', 'Yes. The Christmas Candlelight Victorians Walk runs in December only, through the decorated Victorian homes of the downtown historic district, with candles provided. Dates, times and price are on the listing above.'],
-      ['Are there evening walking tours for adults?', 'Yes. The Historic Happy Hour Tour and the Speakeasy and Prohibition Walking Tour are 21 and over, run every other Friday evening downtown, and stop at local bars. Drinks are not included.'],
-      ['Are there walking tours in Carolina Beach?', 'Yes, from May to September: the Carolina Beach History and Mural Walk starts at Carolina Beach Lake Park, and the History and Dive Bar Tour, for ages 21 and over, starts at The Sea Witch.'],
+      ['Is there a Christmas walking tour in Wilmington?', 'Yes. The Christmas Candlelight Victorians Walk runs in December only, through the decorated Victorian homes of the downtown historic district, with candles provided. [See dates and book](#mc) at the top of this page.'],
+      ['Are there evening walking tours for adults?', 'Yes. The Historic Happy Hour Tour and the Speakeasy and Prohibition Walking Tour are 21 and over, run every other Friday evening downtown, and stop at local bars. Drinks are not included. [See dates and book](#mc).'],
+      ['Are there walking tours in Carolina Beach?', 'Yes, from May to September: the Carolina Beach History and Mural Walk starts at Carolina Beach Lake Park, and the History and Dive Bar Tour, for ages 21 and over, starts at The Sea Witch. [See dates and book](#mc).'],
     ],
     related: ['ghost-tours', 'museums', 'bike-tours'],
   },
@@ -90,9 +90,9 @@ export const CATS = {
   },
   'river-cruises': {
     h1: 'Boat Tours and River Cruises in Wilmington, NC',
-    title: 'Boat Tours and River Cruises in Wilmington, NC | Sunset',
-    desc: 'Sunset and sightseeing river cruises on the Cape Fear River in downtown Wilmington, NC. See the skyline, the battleship and the bridges from the water.',
-    intro: 'Downtown Wilmington sits right on the Cape Fear River, and a cruise is the easiest way to see it: the Riverwalk, the Battleship North Carolina across the water and the bridges at sunset. Boats leave from the downtown waterfront, a short walk from restaurants and hotels.',
+    title: 'Boat Tours and River Cruises in Wilmington, NC',
+    desc: 'Boat tours and sunset river cruises on the Cape Fear River in downtown Wilmington, NC. See the skyline, the battleship and the bridges from the water.',
+    intro: 'Downtown Wilmington sits right on the Cape Fear River, and a boat tour or cruise is the easiest way to see it: the Riverwalk, the Battleship North Carolina across the water and the bridges at sunset. Boats leave from the downtown waterfront, a short walk from restaurants and hotels.',
     where: 'Downtown Wilmington waterfront on the Cape Fear River.',
     faq: [
       ['Where do Wilmington river cruises leave from?', 'From docks along the downtown Riverwalk, within walking distance of most downtown hotels and parking decks.'],
