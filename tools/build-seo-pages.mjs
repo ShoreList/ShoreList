@@ -614,14 +614,14 @@ fs.writeFileSync('pleasure-island.html', shell({
 const creditRows = slugs.map((s) => { const [by, lic] = PHOTO_CREDIT[s]; return `<li><a href="/things-to-do/${s}">${esc(title(s))}</a><span>Photo: <a href="${esc(creditUrl(s))}" rel="noopener">${esc(by)}</a>, ${lic}, via Wikimedia Commons</span></li>`; }).join('\n      ');
 const creditsHtml = shell({
   url: '/photo-credits', title: 'Photo Credits | ShoreList Things to Do in Wilmington, NC',
-  desc: 'Credits and licences for the photographs of Wilmington, NC and its beaches used on ShoreList things to do pages.',
-  image: og('river-cruises'),
+  desc: 'Credits and licenses for the photographs of Wilmington, NC and its beaches used on ShoreList things to do pages.',
+  image: og('beach-photography'),
   lds: [crumbs([['ShoreList', '/'], ['Things to Do in Wilmington, NC', '/things-to-do'], ['Photo credits', '/photo-credits']])],
-  photo: 'river-cruises',
+  photo: 'beach-photography',
   scripts: '',
   breadcrumb: '<a href="/things-to-do">Things to Do</a> &nbsp;&#8250;&nbsp; <span>Photo credits</span>', tag: 'Photography',
   h1: 'Photo credits',
-  sub: 'The photographers behind our Things to Do pages. Each picture is a real photograph, shared by its photographer under the licence shown.',
+  sub: 'The photographers behind our Things to Do pages. Each picture is a real photograph, shared by its photographer under the license shown.',
   main: `
 <div class="pg-in">
   <section class="trip-sec" aria-labelledby="h-credits">
