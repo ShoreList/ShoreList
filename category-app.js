@@ -46,10 +46,16 @@ function nextRun(sched){
 }
 function bookLbl(op){return 'Check Dates &amp; Book <span class="ob-price">'+esc(op.price)+' '+esc(op.priceLabel)+'</span>';}
 /* Map link for a meeting point named in the note ("Starts at Front Street Inn."). Search only: no coordinates are invented. */
+/* The note with the map link placed right after the meeting-point sentence. */
+function noteHtml(op){
+  var n=String(op.note||''), m=/\b(?:starts|meets?) at [^.]+\./i.exec(n); if(!m) return esc(n);
+  var end=m.index+m[0].length-1; // just before the period: "Starts at Front Street Inn (map)."
+  return esc(n.slice(0,end))+' ('+mapLink(op)+')'+esc(n.slice(end));
+}
 function mapLink(op){
   var m=/\b(?:starts|meets?) at ([^.]+)\./i.exec(op.note||''); if(!m) return '';
   var town=(op.tags||[]).indexOf('Carolina Beach')!==-1?'Carolina Beach, NC':'Wilmington, NC';
-  return ' <a class="op-map" href="https://www.google.com/maps/search/?api=1&amp;query='+encodeURIComponent(m[1]+', '+town)+'" target="_blank" rel="noopener">Map<span class="op-sr"> of '+esc(m[1])+' (opens in a new tab)</span></a>';
+  return '<a class="op-map" href="https://www.google.com/maps/search/?api=1&amp;query='+encodeURIComponent(m[1]+', '+town)+'" target="_blank" rel="noopener">map<span class="op-sr"> of '+esc(m[1])+' (opens in a new tab)</span></a>';
 }
 function ico(n){return '<svg class="ico-sm" aria-hidden="true" focusable="false"><use href="#i-'+n+'" xlink:href="#i-'+n+'"/></svg>';}
 function calInit(id,sched){
@@ -267,10 +273,10 @@ function renderPage(){
       h+='<div class="op-card-body">';
       h+='<div class="op-card-header"><div><div class="op-live-badge'+(later?' later':'')+'">'+(later?'':'<span class="op-live-dot"></span>')+(op.live?(later?'Season opens '+MN[nd.getMonth()]:'Booking now'):'Waitlist Open')+'</div><div class="op-business-name">'+esc(op.business)+'</div><div class="op-operator-name">'+esc(op.operator)+' &nbsp;&middot;&nbsp; '+esc(op.title)+'</div></div><div class="op-price-tag"><div class="op-price">'+esc(op.price)+'</div><div class="op-price-label">'+esc(op.priceLabel)+'</div></div></div>';
       h+='<p class="op-desc">'+rich(op.desc)+'</p>';
-      h+='<div class="op-tags">'; op.tags.forEach(function(t){h+='<span class="op-tag">'+esc(t)+'</span>';}); h+='</div>';
+      h+='<div class="op-tags">'; op.tags.forEach(function(t){if(t!==dur)h+='<span class="op-tag">'+esc(t)+'</span>';}); h+='</div>';
       h+='<div class="op-divider"></div>';
       h+='<ul class="op-facts">';
-      if(op.note) h+='<li>'+(/\b(starts|meets?) at\b/i.test(op.note)?ico('pin'):'<span class="op-dot" aria-hidden="true"></span>')+'<span>'+esc(op.note)+mapLink(op)+'</span></li>';
+      if(op.note) h+='<li>'+(/\b(starts|meets?) at\b/i.test(op.note)?ico('pin'):'<span class="op-dot" aria-hidden="true"></span>')+'<span>'+noteHtml(op)+'</span></li>';
       if(dur) h+='<li>'+ico('clock')+'<span>'+esc(dur)+'</span></li>';
       if(op.live) h+='<li>'+ico('check')+'<span>Free cancellation up to '+CANCEL_H+' hours before</span></li>';
       h+='</ul>';
