@@ -2,4 +2,5 @@ ShoreList shop editorial photo: credits
 Added 2026-12-03 for /shop. Photo taken by ShoreList and owned by ShoreList LLC.
 Source file: owner's phone photo sent 2026-12-03 (IMG_4060). Cropped, resized and re-encoded; camera metadata removed. No location is claimed for the photo.
 
-shorelist-photo-shore-*  IMG_4060  Waves under a peach and lavender sky, seabirds    full-width band above "Looking for a gift?"
+shorelist-photo-shore-*  IMG_4060  Waves under a peach and lavender sky, seabirds    hero photo at the top of /shop
+shorelist-og-shop-1200.jpg  IMG_4060  same photo, cropped to 1200x630    social share image for /shop
