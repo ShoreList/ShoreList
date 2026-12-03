@@ -254,7 +254,7 @@ function renderPage(){
     h+='<div class="section-label">Book an Experience</div>';
     h+='<h2 class="section-title">Our <em>Local Operators</em></h2>';
     h+= liveOps.length>0
-      ? '<p class="section-sub">Pick your experience, choose a date and time, and book securely online. Checkout is powered by Stripe, with a full refund if you cancel '+CANCEL_H+'+ hours before your experience.</p>'
+      ? '<p class="section-sub">Pick an experience, choose a date and time, and check out securely with Stripe.</p>'
       : '<p class="section-sub">Bookings open soon. Drop your email below or <a href="/waitlist" style="color:var(--coral);font-weight:500;">join the full waitlist</a> to tell us more about your trip.</p>';
     h+='<div class=\"guarantee-bar\">';
     h+='<div class=\"gb-text\">ShoreList Guarantee: <span>Operators we know personally. Full refund if you cancel '+CANCEL_H+'+ hours before your experience.</span></div>';
@@ -331,6 +331,8 @@ function renderPage(){
 
   h+='<div class="list-cta"><div class="lc-text"><div class="lc-tag">For Local Operators</div><div class="lc-title">Run a '+esc(d.title)+' business in Wilmington?</div><div class="lc-sub">Get listed on ShoreList free. No upfront cost, no monthly fees. Commission only on completed bookings. We put your listing directly in front of visitors who are already looking for something to do.</div></div><a href="/join" class="lc-btn">List Your Business Free &rarr;</a></div>';
 
+  // Generated pages already end with photo cards for related categories (.seo-more), so the icon tiles only show where those are missing.
+  if(!document.querySelector('.seo-more')){
   h+='<div class="more-sec"><div class="section-label">Keep Exploring</div><h2 class="section-title">More Adventures Await</h2><div class="more-grid">';
   var shown=0; var keys=Object.keys(CAT_DATA);
   for(var i=0;i<keys.length&&shown<8;i++){
@@ -340,6 +342,7 @@ function renderPage(){
     shown++;
   }
   h+='</div></div>';
+  }
 
   document.getElementById('mc').innerHTML=h;
 }
