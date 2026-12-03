@@ -1,0 +1,25 @@
+{
+  "name": "shorelist-app",
+  "private": true,
+  "version": "0.1.0",
+  "description": "ShoreList for iPhone, Android, Apple Watch and Wear OS. Native shell around shorelist.net with widgets, watch views and voice.",
+  "license": "UNLICENSED",
+  "scripts": {
+    "assets": "node scripts/copy-assets.mjs",
+    "sync": "node scripts/copy-assets.mjs && npx cap sync",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "9.0.0",
+    "@capacitor/app": "9.0.2",
+    "@capacitor/browser": "9.0.2",
+    "@capacitor/core": "9.0.0",
+    "@capacitor/haptics": "9.0.0",
+    "@capacitor/ios": "9.0.0",
+    "@capacitor/preferences": "9.0.2",
+    "@capacitor-community/speech-recognition": "8.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.0.0"
+  }
+}

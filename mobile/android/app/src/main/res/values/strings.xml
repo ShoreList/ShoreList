@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">ShoreList</string>
+    <string name="title_activity_main">ShoreList</string>
+    <string name="package_name">net.shorelist.app</string>
+    <string name="custom_url_scheme">shorelist</string>
+    <string name="widget_description">Sunset and what's happening today, from ShoreList.</string>
+    <string name="widget_empty">Nothing listed for today yet.</string>
+    <string name="widget_offline">Open ShoreList to load today.</string>
+</resources>
