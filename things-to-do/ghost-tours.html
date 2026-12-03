@@ -566,14 +566,28 @@ button.cal-d:focus-visible{outline:3px solid #B5362F;outline-offset:2px;z-index:
 .book-form-wrap .cal-d{aspect-ratio:auto;min-height:44px;}
 .ob-price{opacity:0.75;font-weight:500;margin-left:6px;}
 @media(max-width:600px){.op-price-tag{text-align:left;display:flex;align-items:baseline;gap:8px;}.op-price-tag>*{margin:0;padding:0;}.ob-price{display:none;}}
-/* Mobile: reach the first experience sooner. Badges get smaller and the Stripe badge is left
-   out (the line above the cards says it), and the "Bookable now" fact is hidden because the
-   badges above already say it. */
+/* Category pages: the facts card sits one scale step (48px) under the hero line (on top of the
+   card's overlap into the hero), and the hero text, facts card and page column share one left
+   edge. The old hero badges are gone (design standard, section 5); the facts card's Book is the
+   hero action: one navy primary, with Guide and Questions as text links (section 7). */
+body[data-cat]{--sl-aqua-ink:#1F6E73;}
+body[data-cat] .hero.ph{padding-bottom:calc(52px + 48px);}
+body[data-cat] .facts,body[data-cat] .main{max-width:1196px;}
+body[data-cat] .fact-k{font-family:var(--sl-font-mono,'DM Mono',ui-monospace,monospace);font-size:.75rem;font-weight:400;letter-spacing:.12em;}
+body[data-cat] .fact-v{text-wrap:pretty;}
+body[data-cat] .fact-links{align-items:center;gap:4px 24px;}
+body[data-cat] .fact-links a{min-height:44px;padding:0;border:0;border-radius:0;background:none;color:var(--sl-aqua-ink);font-size:.9375rem;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;transition:text-decoration-color .2s;}
+body[data-cat] .fact-links a:hover{background:none;text-decoration-color:currentColor;}
+body[data-cat] .fact-links a.fl-go{min-height:48px;padding:0 24px;border-radius:2px;background:var(--navy);color:var(--sail);text-decoration:none;transition:opacity .2s;}
+body[data-cat] .fact-links a.fl-go:hover{background:var(--navy);opacity:.88;}
+body[data-cat] .fact-links a:focus-visible{outline:2px solid var(--sl-aqua-ink);outline-offset:3px;}
+body[data-cat] .op-live-dot{background:var(--navy);animation:none;}
 @media(max-width:680px){
-  .hero.ph .hero-meta{gap:8px;margin-top:20px;}
-  .hero.ph .hm-badge{font-size:.72rem;padding:5px 10px;}
-  .hero.ph .hm-badge.hm-wide{display:none;}
-  body[data-cat] .facts .fact:has(.fact-s.on){display:none;}
+  body[data-cat] .hero.ph{padding-bottom:calc(44px + 48px);}
+  body[data-cat] .facts{padding:0 20px;}
+}
+@media(max-width:380px){
+  body[data-cat] .fact-links a.fl-go{flex:1 0 100%;justify-content:center;}
 }
 /* Small-screen guards: nothing may push the page wider than the viewport. */
 html,body{max-width:100%;overflow-x:clip;overflow-y:auto}
@@ -1211,7 +1225,6 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
         <p class="hero-sub" id="hsub">Guided walks through Wilmington's historic streets with local guides.</p>
       </div>
     </div>
-    <div class="hero-meta" id="hmeta"><div class="hm-badge live">Waitlist Open Now</div><div class="hm-badge">1 Local Operator</div><div class="hm-badge">Bookings Opening Soon</div></div>
   </div>
 </section>
 
