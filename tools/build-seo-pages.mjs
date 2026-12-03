@@ -52,7 +52,7 @@ const heroSet = (slug) => [800, 1280, 1920].map((w) => `${PHOTO(slug, w + 'x')} 
 // one small DM Mono credit line in the photo's corner (design standard section 9)
 const credit = (slug) => { const [by, lic] = PHOTO_CREDIT[slug]; return `<a class="ph-credit" href="${esc(creditUrl(slug))}" rel="noopener">Photo: ${esc(by)}, ${lic}</a>`; };
 // per-photo crop where the default centre misses the subject
-const HERO_POS = { 'scooter-rentals': 'center 22%' };
+const HERO_POS = { 'scooter-rentals': 'center 22%', 'beach-photography': '62% 45%' };
 const heroOpen = (slug, extra = '') => `<section class="hero ph${extra}" aria-label="Page header">
   <img class="hero-photo"${HERO_POS[slug] ? ` style="object-position:${HERO_POS[slug]}"` : ''} src="${PHOTO(slug, '1920x')}" srcset="${heroSet(slug)}" sizes="100vw" width="1920" height="1072" alt="" fetchpriority="high" decoding="async"/>`;
 // the credit goes last inside the hero, so it follows the heading in reading and tab order
@@ -615,9 +615,9 @@ const creditRows = slugs.map((s) => { const [by, lic] = PHOTO_CREDIT[s]; return 
 const creditsHtml = shell({
   url: '/photo-credits', title: 'Photo Credits | ShoreList Things to Do in Wilmington, NC',
   desc: 'Credits and licenses for the photographs of Wilmington, NC and its beaches used on ShoreList things to do pages.',
-  image: og('beach-photography'),
+  image: og('paddleboard'),
   lds: [crumbs([['ShoreList', '/'], ['Things to Do in Wilmington, NC', '/things-to-do'], ['Photo credits', '/photo-credits']])],
-  photo: 'beach-photography',
+  photo: 'paddleboard',
   scripts: '',
   breadcrumb: '<a href="/things-to-do">Things to Do</a> &nbsp;&#8250;&nbsp; <span>Photo credits</span>', tag: 'Photography',
   h1: 'Photo credits',

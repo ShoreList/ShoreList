@@ -3,20 +3,8 @@
 // Real, credited photos of Wilmington and its beaches from Wikimedia Commons, one per page,
 // copied to Shopify Files as shorelist-cat2-<slug>.jpg. Sizes use Shopify's _WxH suffix.
 const CDN = 'https://cdn.shopify.com/s/files/1/0686/5213/8580/files/';
-const PREFIX = { 'scooter-rentals': 'shorelist-cat4-', 'beach-chairs': 'shorelist-cat4-', 'fat-bike-rentals': 'shorelist-cat3-' };
-// Source files framed with a white mat: crop to the photo itself (Shopify region crop).
-// box = the photo inside the mat, fy = vertical focus, in original pixels.
-const MAT = { 'beach-photography': { l: 360, t: 340, w: 1950, h: 2990, fy: 2060 } };
-const matCrop = (m, size) => {
-  const [, W, H] = String(size || '1920x').match(/^(\d+)x(\d*)/) || [, '1920', ''];
-  const a = H ? W / H : 1.6;
-  const w = Math.round(Math.min(m.w, m.h * a)), h = Math.round(w / a);
-  const l = m.l + Math.round((m.w - w) / 2), t = Math.max(m.t, Math.min(m.t + m.h - h, Math.round(m.fy - h / 2)));
-  return `?crop=region&crop_left=${l}&crop_top=${t}&crop_width=${w}&crop_height=${h}&width=${W}`;
-};
-export const PHOTO = (slug, size) => MAT[slug]
-  ? CDN + (PREFIX[slug] || 'shorelist-cat2-') + slug + '.jpg' + matCrop(MAT[slug], size)
-  : CDN + (PREFIX[slug] || 'shorelist-cat2-') + slug + (size ? '_' + size : '') + '.jpg';
+const PREFIX = { 'scooter-rentals': 'shorelist-cat4-', 'beach-chairs': 'shorelist-cat4-', 'beach-photography': 'shorelist-cat4-', 'fat-bike-rentals': 'shorelist-cat3-' };
+export const PHOTO = (slug, size) => CDN + (PREFIX[slug] || 'shorelist-cat2-') + slug + (size ? '_' + size : '') + '.jpg';
 // slug: [author, licence, Commons file name]
 export const PHOTO_CREDIT = {
   'ghost-tours': ['Geakins', 'CC BY-SA 4.0', 'Downtown_Wilmington_Historic_District.jpg'],
@@ -35,7 +23,7 @@ export const PHOTO_CREDIT = {
   'fat-bike-rentals': ['DiscoA340', 'CC BY-SA 4.0', 'Wrightsville_Beach_in_August_2022.jpg'],
   'sailboat-rides': ['J Guth', 'CC BY-SA 3.0', 'Sunset_On_The_Sound_(55013284).jpeg'],
   'nature-walks': ['DiscoA340', 'CC BY-SA 4.0', 'Carolina_Beach_State_Park_(6_May_2023)_24.jpg'],
-  'beach-photography': ['Jake Lester', 'CC BY 2.0', 'Wrightsville_Beach,_North_Carolina,_2021_(Explored_August_26,_2021)_-_Flickr_-_Jake_Lester_Photography.jpg'],
+  'beach-photography': ['Mike Baird', 'CC BY 2.0', 'Wedding_photographer_preparing_shot.jpg'],
   'beach-picnics': ['Lucasmj', 'CC BY-SA 3.0', 'Masonboro_Island.JPG'],
   'beach-chairs': ['Sergiy Galyonkin', 'CC BY-SA 4.0', 'Carolina_Beach_-_Flickr_-_Sergiy_Galyonkin_(1).jpg'],
   'jet-ski-rentals': ['DiscoA340', 'CC BY-SA 4.0', 'Intracoastal_Waterway_at_Wrightsville_Beach.jpg'],
