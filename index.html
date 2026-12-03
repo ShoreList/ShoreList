@@ -1484,6 +1484,13 @@ body.home .sl-sky{display:none!important}
 .cat:hover{background:rgba(133,206,209,.18)}
 @media(hover:hover){a.hx-ev:hover{border-color:rgba(14,31,51,.4)}}
 .hx-ev-fail a{color:#B5362F}
+/* Live cam: on wide screens the picture sits left with its title, reading and credits beside it, so the row has no empty half. Links use the navy palette. */
+.hx-cam a{color:#0E1F33;text-decoration:underline;text-underline-offset:3px}
+.hx-cam .cam-close{min-height:48px}
+@media(min-width:1025px){.hx-cam{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);column-gap:48px;align-content:start;max-width:none}
+.hx-cam .cam-frame{grid-column:1;grid-row:1/span 4}
+.hx-cam>:not(.cam-frame){grid-column:2}
+.hx-cam h3{margin-top:0}}
 /* ShoreList design tokens: the single source of truth for color and type. Linked last on every page.
    Palette: Harbor Navy, Sailcloth, Dune Sand, Sea Glass, Signal Red (one small accent), Weathered Teak (optional).
    Type: Libre Caslon Display (headlines, wordmark), Libre Caslon Text (product names), DM Sans (UI, body), DM Mono (captions). */
