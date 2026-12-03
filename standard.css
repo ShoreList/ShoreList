@@ -25,7 +25,7 @@ body.sl-std.ev-page main a:not([class]),body.sl-std.ev-page .lk{color:var(--sl-a
 body.sl-std.ev-page .ev-hero a:not([class]){color:var(--ev-sail)!important;text-decoration:underline!important;text-decoration-color:rgba(244,241,234,.6)!important;text-underline-offset:3px}
 @media (prefers-reduced-motion:reduce){body.sl-std *{animation:none!important;transition:none!important}}
 /* Let the photograph breathe on wide screens; text sits on the darker left side */
-@media (min-width:900px){body.sl-std.ev-page .ev-hero::before{background:linear-gradient(90deg,rgba(14,31,51,.8) 0,rgba(14,31,51,.48) 42%,rgba(14,31,51,0) 72%),linear-gradient(0deg,rgba(14,31,51,.6),rgba(14,31,51,0) 42%)}
+@media (min-width:900px){body.sl-std.ev-page .ev-hero::before{background:linear-gradient(90deg,rgba(14,31,51,.84) 0,rgba(14,31,51,.58) 48%,rgba(14,31,51,0) 80%),linear-gradient(0deg,rgba(14,31,51,.66),rgba(14,31,51,0) 50%)}
 body.sl-std.ev-page .wx-hero::before{background:linear-gradient(90deg,rgba(14,31,51,.86) 0,rgba(14,31,51,.62) 50%,rgba(14,31,51,.25) 100%)}}
 /* One main action: the first hero link is the primary button, the rest stay quiet text links */
 body.sl-std.ev-page .ev-jump{align-items:center}
@@ -65,3 +65,4 @@ body.sl-std .fq-wrap{max-width:1180px!important;margin-inline:auto}
 body.sl-std .fq-wrap>*{max-width:860px}
 /* accordion questions in the body face; Caslon is for headings */
 body.sl-std .fq summary{font-family:'DM Sans',system-ui,sans-serif!important;font-weight:500!important;font-size:1.06rem!important;line-height:1.35}
+body.sl-std.ev-page .ev-hero h1,body.sl-std.ev-page .ev-lede{text-shadow:0 1px 18px rgba(14,31,51,.5)}
