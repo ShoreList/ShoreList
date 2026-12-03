@@ -273,7 +273,7 @@
     (function wait(n) { if (w.ShoreWX && w.ShoreWX.get) go(); else if (n < 50) setTimeout(function () { wait(n + 1); }, 400); })(0);
   })();
 
-  /* ---------- plan your visit: staggered reveal and pointer glow on glass cards ---------- */
+  /* ---------- plan your visit: staggered reveal ---------- */
   (function () {
     var band = d.querySelector('.hx-plan-band'), items = band ? [].slice.call(band.querySelectorAll('.pv-grid > li')) : [];
     if (!items.length) return;
@@ -290,11 +290,6 @@
       }, { rootMargin: '0px 0px -8% 0px' });
       items.forEach(function (li) { io.observe(li); });
       setTimeout(function () { items.forEach(function (li) { li.classList.add('pv-in'); }); }, 4000);
-    }
-    if (w.matchMedia && w.matchMedia('(hover: hover)').matches) {
-      [].forEach.call(band.querySelectorAll('.pv-glass'), function (c) {
-        c.addEventListener('pointermove', function (e) { var r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
-      });
     }
   })();
 
