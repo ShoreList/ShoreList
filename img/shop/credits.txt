@@ -4,3 +4,4 @@ Source file: owner's phone photo sent 2026-12-03 (IMG_4060). Leveled by 1.8 degr
 
 shorelist-photo-shore-*  IMG_4060  Waves under a peach and lavender sky, seabirds; cropped to a 4:5 portrait of sky, birds and surf    hero photo at the top of /shop
 shorelist-og-shop-1200.jpg  IMG_4060  same photo, cropped to 1200x630    social share image for /shop
+shorelist-print-sailfish-*  Sailfish Wrightsville Beach print product image (ShoreList design)  cropped to the artwork inside the frame    Art & Prints collection tile on /shop
