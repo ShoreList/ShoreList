@@ -37,9 +37,11 @@
     else { k = DOW[utc(e.start).getUTCDay()]; v = e.time || short(e.start); }
     var venue = place(e.venue), meta = [e.cat, e.area].filter(Boolean).join(' · ');
     var at = venue + (multi && night ? ' · through ' + short(e.end) : '');
-    if (!night && multi && e.time) at += (at ? ' · ' : '') + 'from ' + e.time;
-    return '<li><a class="tn-row" href="' + esc(page) + '"><span class="tn-when"><b>' + esc(k) + '</b>' + (v ? '<small>' + esc(v) + '</small>' : '') + '</span>' +
-      '<span class="tn-what">' + (meta ? '<small>' + esc(meta) + '</small>' : '') + '<b>' + esc(e.title) + '</b>' + (at ? '<span>' + esc(at) + '</span>' : '') + '</span>' +
+    var times = (e.sched || '').toLowerCase().match(/\d{1,2}(?::\d\d)? ?[ap]m/g) || [];
+    /* Skip "from 7:30 PM" when the schedule has shows at different times (a Sunday matinee, say). */
+    if (!night && multi && e.time && times.filter(function (t, i) { return times.indexOf(t) === i; }).length < 2) at += (at ? ' · ' : '') + 'from ' + e.time;
+    return '<li><a class="tn-row" href="' + esc(page) + '"><span class="tn-when"><b>' + esc(k) + '</b>' + (v ? ' <small>' + esc(v) + '</small>' : '') + '</span> ' +
+      '<span class="tn-what">' + (meta ? '<small>' + esc(meta) + '</small> ' : '') + '<b>' + esc(e.title) + '</b>' + (at ? '<span>' + esc(at) + '</span>' : '') + '</span>' +
       '<svg class="tn-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>';
   }
   /* Sunset for Wilmington, NC from the standard solar equations (NOAA approximation, within a minute or two). */
@@ -57,20 +59,30 @@
   /* Multi-day listings: read the schedule text. Unknown wording counts as running, so a listing is never hidden by a phrase we cannot parse. */
   function runsOn(e, day, night) {
     if (e.start === e.end) return true;
-    var s = e.sched || '', d = utc(day), mon = MON[d.getUTCMonth()], dd = String(d.getUTCDate()), x = d.getUTCDay(), m;
-    var list = /^([A-Z][a-z]{2}) (\d{1,2}(?:, \d{1,2})+)\b/.exec(s);
-    if (list) return list[1] === mon && list[2].split(/,\s*/).indexOf(dd) >= 0;
-    var not = /\(not ([^)]*)\)/.exec(s), cur = '';
-    if (not) { var re = /([A-Z][a-z]{2})|(\d{1,2})/g; while ((m = re.exec(not[1]))) { if (m[1]) cur = m[1]; else if (cur === mon && m[2] === dd) return false; } }
-    /* "Sat Dec 12 2 pm" style extra shows; for tonight only an evening start counts. */
+    var s = e.sched || '', d = utc(day), mon = MON[d.getUTCMonth()], dd = String(d.getUTCDate()), x = d.getUTCDay(), m, cur, re;
+    function late(h, ap) { return !ap || (ap === 'pm' && +h % 12 >= 4); }
+    var list = /^[A-Z][a-z]{2} \d{1,2}(?:, (?:[A-Z][a-z]{2} )?\d{1,2})+\b/.exec(s);
+    if (list) { re = /([A-Z][a-z]{2})|(\d{1,2})/g; while ((m = re.exec(list[0]))) { if (m[1]) cur = m[1]; else if (cur === mon && m[2] === dd) return true; } return false; }
+    var not = /\(not ([^)]*)\)/.exec(s);
+    if (not) { re = /([A-Z][a-z]{2})|(\d{1,2})/g; while ((m = re.exec(not[1]))) { if (m[1]) cur = m[1]; else if (cur === mon && m[2] === dd) return false; } }
+    /* "Sat Dec 12 2 pm" style extra shows; for tonight only an evening (or untimed) start counts. */
     var extra = /\b(?:Sun|Mon|Tue|Wed|Thu|Fri|Sat) ([A-Z][a-z]{2}) (\d{1,2})\b(?: (\d{1,2})(?::\d\d)? ?([ap]m))?/g;
-    while ((m = extra.exec(s))) if (m[1] === mon && m[2] === dd && (!night || (m[4] === 'pm' && +m[3] % 12 >= 4))) return true;
-    var lead = /^((?:Sun|Mon|Tue|Wed|Thu|Fri|Sat)(?:(?:,| and) (?:Sun|Mon|Tue|Wed|Thu|Fri|Sat))*)\b/.exec(s);
-    if (lead) return ((night ? lead[1] : s.replace(extra, '')).match(/\b(Sun|Mon|Tue|Wed|Thu|Fri|Sat)\b/g) || []).indexOf(DOW[x]) >= 0;
+    while ((m = extra.exec(s))) if (m[1] === mon && m[2] === dd && (!night || late(m[3], m[4]))) return true;
+    var body = s.replace(extra, '');
+    /* "Fri and Sat 7:30 pm, Sun 2:00 pm" or "Wed to Sat 7:30 pm": day groups, each with its own time. */
+    if (/^(?:Sun|Mon|Tue|Wed|Thu|Fri|Sat)\b/.test(body)) {
+      re = /\b(Sun|Mon|Tue|Wed|Thu|Fri|Sat)(?: to (Sun|Mon|Tue|Wed|Thu|Fri|Sat)|((?:(?:,| and) (?:Sun|Mon|Tue|Wed|Thu|Fri|Sat))*))\b(?: (\d{1,2})(?::\d\d)? ?([ap]m))?/g;
+      while ((m = re.exec(body))) {
+        var a = DOW.indexOf(m[1]), b = m[2] ? DOW.indexOf(m[2]) : a;
+        var on = m[2] ? (a <= b ? x >= a && x <= b : x >= a || x <= b) : [m[1]].concat((m[3] || '').match(/\w{3}/g) || []).indexOf(DOW[x]) >= 0;
+        if (on && (!night || late(m[4], m[5]))) return true;
+      }
+      return false;
+    }
     var rg = /\b(Sun|Mon|Tue|Wed|Thu|Fri|Sat) to (Sun|Mon|Tue|Wed|Thu|Fri|Sat)\b/.exec(s);
     if (!rg) return true;
-    var a = DOW.indexOf(rg[1]), b = DOW.indexOf(rg[2]);
-    return a <= b ? x >= a && x <= b : x >= a || x <= b;
+    var ra = DOW.indexOf(rg[1]), rb = DOW.indexOf(rg[2]);
+    return ra <= rb ? x >= ra && x <= rb : x >= ra || x <= rb;
   }
   function fillRails(all, today) {
     var tn = d.getElementById('tn-list'), we = d.getElementById('we-list');
