@@ -169,3 +169,4 @@ body.sl-std.ev-page .ev-hero-img[src*="cb-dunes"]{filter:none;object-position:50
 @media (min-width:900px){body.sl-std.ev-page .fq-hero::before,body.sl-std.ev-page .ev-hero:has(.ev-hero-img[src*="cb-dunes"])::before{background:linear-gradient(90deg,rgba(14,31,51,.72) 0,rgba(14,31,51,.5) 34%,rgba(14,31,51,.08) 58%,rgba(14,31,51,0) 70%),linear-gradient(0deg,rgba(14,31,51,.5) 0,rgba(14,31,51,0) 36%)}}
 @media (max-width:899px){body.sl-std.ev-page .ev-hero-img[src*="cb-dunes"]{object-position:50% 50%}
 body.sl-std.ev-page main .sl-toc a{color:#0E1F33;text-decoration-color:#D9C7A3;text-decoration-thickness:1px;text-underline-offset:6px;font-weight:400}}
+@media (max-width:899px){body.sl-std.ev-page .ev-hero-img[src*="cb-dunes"]{top:-30%;bottom:auto;height:130%;object-position:50% 100%}}
