@@ -223,13 +223,6 @@ footer{background:#0E1F33;padding:40px 48px;text-align:center;}
 .gb-text span{font-weight:400;color:rgba(14,31,51,0.70);}
 
 /* -- PROGRESS STEPS -- */
-.booking-steps{display:flex;align-items:center;gap:0;margin-bottom:28px;background:rgba(14,31,51,0.03);border:1px solid var(--border);border-radius:2px;overflow:hidden;}
-.bs-step{flex:1;padding:10px 14px;display:flex;align-items:center;gap:6px;font-size:0.72rem;font-weight:500;color:rgba(14,31,51,.74);border-right:1px solid var(--border);justify-content:center;white-space:nowrap;}
-.bs-step:last-child{border-right:none;}
-.bs-step.active{background:var(--teal);color:white;}
-.bs-step-n{font-size:0.65rem;background:rgba(14,31,51,0.15);border-radius:2px;width:18px;height:18px;display:flex;align-items:center;justify-content:center;font-weight:500;flex-shrink:0;}
-.bs-step.active .bs-step-n{background:rgba(255,255,255,0.25);}
-@media(max-width:600px){.bs-step span:not(.bs-step-n){display:none;}.bs-step{padding:10px 8px;}}
 
 
 /* PARANORMAL GHOST TOURS THEME */
@@ -557,6 +550,22 @@ button.cal-d:focus-visible{outline:3px solid #B5362F;outline-offset:2px;z-index:
   #today-plan.tp-strip .tp-fallback{animation:none;}
   .kc,.kc-ph img,.rel a,.rel a img,.tile{transition:none;}
 }
+
+/* Experience cards: key facts, season label, one terms line at the point of booking, compact calendar */
+.op-live-badge.later{background:rgba(217,199,163,0.28);border-color:rgba(138,90,59,0.32);color:#6b4429;}
+.op-facts{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:10px;}
+.op-facts li{display:flex;align-items:flex-start;gap:10px;font-size:0.88rem;color:var(--teal);line-height:1.55;}
+.op-facts .ico-sm{flex-shrink:0;width:16px;height:16px;margin-top:2px;color:#8A5A3B;}
+.op-facts .op-dot{flex-shrink:0;width:16px;height:16px;position:relative;}
+.op-facts .op-dot::before{content:'';position:absolute;left:5px;top:9px;width:6px;height:6px;border-radius:50%;background:#8A5A3B;}
+.op-map{color:var(--teal2,#0E1F33);font-weight:500;text-underline-offset:3px;margin-left:4px;white-space:nowrap;display:inline-block;padding:2px 0;}
+.op-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;}
+.bk-legal{font-size:0.75rem;color:rgba(14,31,51,0.74);line-height:1.6;margin:14px 0 0;}
+.bk-legal a{color:var(--teal2,#0E1F33);}
+.book-form-wrap .cal-box{max-width:460px;}
+.book-form-wrap .cal-d{aspect-ratio:auto;min-height:44px;}
+.ob-price{opacity:0.75;font-weight:500;margin-left:6px;}
+@media(max-width:600px){.op-price-tag{text-align:left;display:flex;align-items:baseline;gap:8px;}.op-price-tag>*{margin:0;padding:0;}.ob-price{display:none;}}
 /* Small-screen guards: nothing may push the page wider than the viewport. */
 html,body{max-width:100%;overflow-x:clip;overflow-y:auto}
 @media(max-width:700px){
