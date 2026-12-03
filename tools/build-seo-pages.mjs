@@ -619,7 +619,7 @@ const creditsHtml = shell({
   scripts: '',
   breadcrumb: '<a href="/things-to-do">Things to Do</a> &nbsp;&#8250;&nbsp; <span>Photo credits</span>', tag: 'Photography',
   h1: 'Photo credits',
-  sub: 'The photographers behind our Things to Do pages. Each picture was taken in Wilmington or at its beaches and is shared under the licence shown.',
+  sub: 'The photographers behind our Things to Do pages. Each picture is a real photograph, shared by its photographer under the licence shown.',
   main: `
 <div class="pg-in">
   <section class="trip-sec" aria-labelledby="h-credits">
