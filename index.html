@@ -52,6 +52,7 @@ body{font-family:'DM Sans',sans-serif;background:#0E1F33;color:#F4F1EA;}
   --cream:#D9C7A3;--cream2:#F4F1EA;
   --dark:#0E1F33;--mid:#0E1F33;
   --lgray:#F4F1EA;}
+html{scroll-padding-top:88px;}
 @keyframes fadeIn{to{opacity:1;}}
 nav{position:fixed;top:0;left:0;right:0;z-index:200;
   display:flex;justify-content:space-between;align-items:center;
@@ -66,13 +67,13 @@ nav.scrolled{background:#0E1F33;}
 .logo-l{font-family:'DM Sans',sans-serif;font-weight:500;color:#D9C7A3;}
 .nav-links{display:flex;gap:26px;align-items:center;}
 .nav-links a{font-size:0.78rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:rgba(217,199,163,0.82);text-decoration:none;white-space:nowrap;transition:color 0.2s;}
-.nav-links a:hover{color:var(--cream);}
-.nav-links a.nav-planner{color:#D9C7A3;}
-.nav-links a.nav-events-link{color:var(--cream);font-weight:500;position:relative;}
-.nav-links a.nav-events-link::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:2px;background:var(--coral);border-radius:2px;}
-.nav-links a.nav-events-link:hover{color:#fff;}
-.nav-links a.nav-op{color:rgba(217,199,163,0.52)!important;font-size:0.72rem!important;letter-spacing:0.06em!important;}
-.nav-links a.nav-op:hover{color:rgba(217,199,163,0.80)!important;}
+.nav-links a{position:relative;}
+.nav-links a:not(.nav-cta)::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:#85CED1;transform:scaleX(0);transform-origin:left;transition:transform .25s ease;}
+.nav-links a:hover,.nav-links a[aria-current="page"]{color:#F4F1EA;}
+.nav-links a:not(.nav-cta):hover::after,.nav-links a:not(.nav-cta):focus-visible::after,.nav-links a[aria-current="page"]::after{transform:scaleX(1);}
+nav#nav .nav-links a.nav-cta{margin-left:6px;}
+nav#nav .nav-links a.nav-cta:hover,nav#nav .nav-links a.nav-cta:focus-visible{background:#85CED1!important;border-color:#85CED1!important;color:#0E1F33!important;opacity:1!important;}
+@media(prefers-reduced-motion:reduce){.nav-links a::after{transition:none;}}
 .nav-cta{background:#0E1F33!important;color:white!important;padding:9px 22px!important;border-radius:6px;font-weight:500!important;transition:background 0.2s!important;}
 .nav-cta:hover{background:var(--navy);opacity:.88!important;}
 .nav-mob{display:none;flex-direction:column;gap:5px;background:transparent;border:none;cursor:pointer;padding:5px;z-index:201;}
@@ -253,7 +254,6 @@ html[data-sale="SHOREFRIDAY15"] .hero,html[data-sale="SHORECYBER15"] .hero{paddi
 .mob-drawer.open{visibility:visible;transition:transform 0.34s cubic-bezier(0.4,0,0.2,1),visibility 0s;}
 .mob-drawer a{min-height:44px;}
 .nav-mob{padding:11px;margin:-6px;min-width:44px;min-height:44px;justify-content:center;}
-.nav-links a.nav-op{color:rgba(217,199,163,0.80)!important;}
 .nav-links a{position:relative;}
 .nav-links a::before{content:"";position:absolute;left:-4px;right:-4px;top:-10px;bottom:-10px;}
 .tod button,.cond button{position:relative;}
@@ -371,15 +371,13 @@ window.addEventListener('load',function(){
 <nav id="nav" aria-label="Primary">
   <a href="/" class="logo" aria-label="ShoreList home"><span class="logo-s">Shore</span><span class="logo-l">List</span></a>
   <div class="nav-links">
-    <a href="#explore">Experiences</a>
-    <a href="/events" class="nav-events-link">Events Guide</a>
+    <a href="/things-to-do">Things to Do</a>
+    <a href="/events">Events</a>
     <a href="/shore-picks">Shore Picks</a>
-    <a href="/cams">Live cams</a>
-    <a href="/wilmington-weather">Weather</a>
+    <a href="/cams">Live Cams</a>
     <a href="/shop">Shop</a>
-    <a href="/planner" class="nav-planner">✦ Plan My Trip</a>
-    <a href="/join" class="nav-op">Operators</a>
-    <a href="/things-to-do" class="nav-cta">Book Experiences</a>
+    <a href="/planner">Plan a Trip</a>
+    <a href="/things-to-do" class="nav-cta">Book an Experience</a>
   </div>
   <button class="nav-mob" id="nav-mob" type="button" onclick="toggleNav()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mob-drawer">
     <span></span><span></span><span></span>
@@ -874,6 +872,9 @@ a.wk-link,a.more,a.pc-link,a.c-link,a.c-dir{display:inline-block;padding:5px 0}
    Type: Libre Caslon Display (headlines, wordmark), Libre Caslon Text (product names), DM Sans (UI, body), DM Mono (captions). */
 :root{
   --sl-navy:#0E1F33; --sl-sailcloth:#F4F1EA; --sl-sand:#D9C7A3; --sl-seaglass:#9FC3B8; --sl-signal:#B5362F; --sl-teak:#8A5A3B;
+  /* Aqua Splash (Pantone 14-4812, Color of the Year 2027): signature accent. Navy text on it, never white.
+     --sl-aqua on navy 9.3:1, navy on --sl-aqua 9.3:1, --sl-aqua-ink on Sailcloth 5.3:1 (for small aqua text on light grounds). */
+  --sl-aqua:#85CED1; --sl-aqua-mist:#E4F4F4; --sl-aqua-ink:#1F6E73;
   --sl-font-display:'Libre Caslon Display',Georgia,'Times New Roman',serif;
   --sl-font-text:'Libre Caslon Text',Georgia,'Times New Roman',serif;
   --sl-font-ui:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
@@ -886,7 +887,7 @@ h1,h2,h3,h4,.hero-title,.hero-h,.sec-title,.hx-h{font-family:var(--sl-font-displ
 h1 em,h2 em,h3 em,.hero-title em,.hero-h em{font-style:normal;color:inherit}
 strong,b,th{font-weight:500}
 code,kbd,samp,.mono,.eyebrow,.sec-label{font-family:var(--sl-font-mono)}
-::selection{background:var(--sl-navy);color:var(--sl-sailcloth)}
+::selection{background:var(--sl-aqua);color:var(--sl-navy)}
 
 /* wordmark: one word, one color, one typeface, everywhere */
 .nav-logo,.logo,.brand,.pl-logo,.foot-logo,.sl-logo,.login-logo{font-family:var(--sl-font-display)!important;font-weight:400!important;font-style:normal!important;letter-spacing:-.01em!important;text-transform:none!important}
@@ -968,6 +969,11 @@ body{padding-bottom:88px}
 @media(max-width:1099px){.dock{display:none!important}}
 body:not(.home):not(.pg-home) .dock{display:none!important}
 .sl-sky{z-index:-1!important}
+
+/* Aqua Splash helpers, opt-in only (nothing changes until a page uses these classes) */
+.sl-band-aqua{background:var(--sl-aqua);color:var(--sl-navy)}
+.sl-band-mist{background:var(--sl-aqua-mist);color:var(--sl-navy)}
+.sl-tag-aqua{display:inline-block;background:var(--sl-aqua);color:var(--sl-navy);font:500 .72rem/1 var(--sl-font-mono);letter-spacing:.08em;text-transform:uppercase;padding:6px 9px;border-radius:var(--sl-radius)}
 /* ShoreList home page: everything below the hero. Loaded from the body, after the hero markup,
    so it never delays first paint. Hero, nav and intro styles stay inline in index.html. */
 body.home .cc-fab,body.home .cc{display:none!important}
@@ -1221,24 +1227,31 @@ body.home .cc-fab,body.home .cc{display:none!important}
 .sl-lead .msg{color:#9FC3B8!important}
 
 /* ---------- footer ---------- */
-footer.hx-foot{display:block;text-align:left;padding:56px 24px 28px;background:#0E1F33;color:rgba(244,241,234,.8);border-top:1px solid rgba(217,199,163,.16)}
+footer.hx-foot{display:block;text-align:left;padding:72px 24px 32px;background:#0E1F33;color:rgba(244,241,234,.8);border-top:1px solid rgba(217,199,163,.16)}
 .hx-foot-in{max-width:1180px;margin:0 auto}
-.hx-foot-top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,2.75fr);gap:44px;padding-bottom:36px;border-bottom:1px solid rgba(244,241,234,.12)}
+.hx-foot-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3.4fr);gap:56px;padding-bottom:44px;border-bottom:1px solid rgba(244,241,234,.12)}
 .hx-foot .foot-logo{font-size:1.7rem;min-height:44px;align-items:center}
 .hx-foot .foot-l{color:#D9C7A3}
-.hx-foot-tag{margin:10px 0 18px;font-size:.92rem;line-height:1.65;max-width:300px;color:rgba(244,241,234,.78)}
-footer.hx-foot a.foot-op{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:2px;border:1px solid rgba(244,241,234,.3);font-size:.86rem;font-weight:500;color:var(--hs)!important;text-decoration:none;transition:border-color .2s,background .2s}
-footer.hx-foot a.foot-op:hover{border-color:var(--hcoral);background:rgba(244,241,234,.08)}
-footer.hx-foot nav.foot-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;align-items:start}
-.hx-foot h2{margin:0 0 8px;font:800 .75rem 'DM Sans',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--hd)}
+.hx-foot-tag{margin:12px 0 22px;font-size:.92rem;line-height:1.65;max-width:280px;color:rgba(244,241,234,.78)}
+.hx-foot-social{display:flex;gap:20px;margin-top:14px}
+footer.hx-foot .hx-foot-social a,footer.hx-foot a.foot-mail{display:inline-flex;align-items:center;justify-content:flex-start;min-height:44px;min-width:0;font-size:.86rem;color:rgba(244,241,234,.86)!important;text-decoration:none;border-bottom:1px solid transparent;transition:color .2s}
+footer.hx-foot .hx-foot-social a:hover,footer.hx-foot a.foot-mail:hover{color:#85CED1!important}
+footer.hx-foot a.foot-mail{display:flex}
+footer.hx-foot a.foot-op{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:2px;border:1px solid #85CED1;font-size:.84rem;font-weight:500;letter-spacing:.02em;color:#F4F1EA!important;text-decoration:none;transition:background .2s,color .2s}
+footer.hx-foot a.foot-op:hover{background:#85CED1;color:#0E1F33!important}
+footer.hx-foot nav.foot-links{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px;align-items:start}
+.hx-foot h2{margin:0 0 10px;font:500 .72rem 'DM Mono',ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:#85CED1}
 .hx-foot ul{list-style:none;margin:0;padding:0}
-footer.hx-foot .foot-links li a{display:flex;align-items:center;min-height:44px;padding:0;font-size:.94rem;color:rgba(244,241,234,.86)!important;text-decoration:none;transition:color .2s}
-footer.hx-foot .foot-links li a:hover{color:var(--hcoral)!important}
+footer.hx-foot .foot-links li a{display:flex;align-items:center;justify-content:flex-start;min-height:40px;min-width:0;padding:0;font-size:.9rem;line-height:1.35;color:rgba(244,241,234,.86)!important;text-decoration:none;transition:color .2s}
+footer.hx-foot .foot-links li a:hover{color:#85CED1!important}
+body.home{padding-bottom:0}
 .hx-foot-bot{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;padding-top:22px}
 .hx-foot .foot-copy{font-size:.82rem;color:rgba(244,241,234,.72)!important}
 
 /* ---------- responsive ---------- */
 @media(max-width:1020px){
+ .hx-foot-top{grid-template-columns:1fr;gap:36px}
+ footer.hx-foot nav.foot-links{grid-template-columns:repeat(3,minmax(0,1fr))}
  .hx-plan-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .hx-ev-grid{grid-template-columns:repeat(2,minmax(0,1fr));min-height:520px}
  .hx-spot{grid-template-columns:1fr;gap:32px}
@@ -1270,7 +1283,7 @@ footer.hx-foot .foot-links li a:hover{color:var(--hcoral)!important}
  .hx-planner{padding:44px 14px}
  .hx-pl-band{padding:36px 22px 24px;border-radius:2px}
  .hx-foot-top{grid-template-columns:1fr;gap:30px}
- footer.hx-foot nav.foot-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px}
+ footer.hx-foot nav.foot-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 18px}
  footer.hx-foot .foot-links li a{min-height:44px}
  footer.hx-foot{padding:44px 20px 96px!important}
 }
@@ -1447,6 +1460,9 @@ html:root{--sl-font-mono:'SL Mono','DM Mono',ui-monospace,'SFMono-Regular',Menlo
    Type: Libre Caslon Display (headlines, wordmark), Libre Caslon Text (product names), DM Sans (UI, body), DM Mono (captions). */
 :root{
   --sl-navy:#0E1F33; --sl-sailcloth:#F4F1EA; --sl-sand:#D9C7A3; --sl-seaglass:#9FC3B8; --sl-signal:#B5362F; --sl-teak:#8A5A3B;
+  /* Aqua Splash (Pantone 14-4812, Color of the Year 2027): signature accent. Navy text on it, never white.
+     --sl-aqua on navy 9.3:1, navy on --sl-aqua 9.3:1, --sl-aqua-ink on Sailcloth 5.3:1 (for small aqua text on light grounds). */
+  --sl-aqua:#85CED1; --sl-aqua-mist:#E4F4F4; --sl-aqua-ink:#1F6E73;
   --sl-font-display:'Libre Caslon Display',Georgia,'Times New Roman',serif;
   --sl-font-text:'Libre Caslon Text',Georgia,'Times New Roman',serif;
   --sl-font-ui:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
@@ -1459,7 +1475,7 @@ h1,h2,h3,h4,.hero-title,.hero-h,.sec-title,.hx-h{font-family:var(--sl-font-displ
 h1 em,h2 em,h3 em,.hero-title em,.hero-h em{font-style:normal;color:inherit}
 strong,b,th{font-weight:500}
 code,kbd,samp,.mono,.eyebrow,.sec-label{font-family:var(--sl-font-mono)}
-::selection{background:var(--sl-navy);color:var(--sl-sailcloth)}
+::selection{background:var(--sl-aqua);color:var(--sl-navy)}
 
 /* wordmark: one word, one color, one typeface, everywhere */
 .nav-logo,.logo,.brand,.pl-logo,.foot-logo,.sl-logo,.login-logo{font-family:var(--sl-font-display)!important;font-weight:400!important;font-style:normal!important;letter-spacing:-.01em!important;text-transform:none!important}
@@ -1541,6 +1557,11 @@ body{padding-bottom:88px}
 @media(max-width:1099px){.dock{display:none!important}}
 body:not(.home):not(.pg-home) .dock{display:none!important}
 .sl-sky{z-index:-1!important}
+
+/* Aqua Splash helpers, opt-in only (nothing changes until a page uses these classes) */
+.sl-band-aqua{background:var(--sl-aqua);color:var(--sl-navy)}
+.sl-band-mist{background:var(--sl-aqua-mist);color:var(--sl-navy)}
+.sl-tag-aqua{display:inline-block;background:var(--sl-aqua);color:var(--sl-navy);font:500 .72rem/1 var(--sl-font-mono);letter-spacing:.08em;text-transform:uppercase;padding:6px 9px;border-radius:var(--sl-radius)}
 </style><!--HOME-CSS:end-->
 <!-- ── BEACH REPORT (cards drawn by beachwx.js into .bw) ── -->
 <section class="hx hx-beach" id="beach-report" aria-labelledby="br-h">
@@ -1972,21 +1993,22 @@ body:not(.home):not(.pg-home) .dock{display:none!important}
       <div>
         <a href="/" class="foot-logo" aria-label="ShoreList home"><span class="foot-s">Shore</span><span class="foot-l">List</span></a>
         <p class="hx-foot-tag">Things to do, events, live beach conditions and local tours for Wilmington, NC and the beaches.</p>
-        <a href="/join" class="foot-op">Are you a local operator? →</a>
-        <a href="/weekly#join" class="foot-op">Sign up for ShoreList emails</a>
-        <a href="https://www.instagram.com/shorelist" class="foot-op" target="_blank" rel="noopener noreferrer" aria-label="ShoreList on Instagram">Follow ShoreList on Instagram →</a>
-        <a href="https://www.tiktok.com/@shorelist" class="foot-op" target="_blank" rel="noopener noreferrer" aria-label="ShoreList on TikTok">TikTok</a>
+        <a href="/join" class="foot-op">List your business</a>
+        <a href="/weekly#join" class="foot-mail">Get the weekly picks by email</a>
+        <div class="hx-foot-social">
+          <a href="https://www.instagram.com/shorelist" target="_blank" rel="noopener noreferrer" aria-label="ShoreList on Instagram">Instagram</a>
+          <a href="https://www.tiktok.com/@shorelist" target="_blank" rel="noopener noreferrer" aria-label="ShoreList on TikTok">TikTok</a>
+        </div>
       </div>
       <nav class="foot-links" aria-label="Footer">
         <div>
           <h2>Explore</h2>
           <ul>
-            <li><a href="/things-to-do">Things to Do in Wilmington</a></li>
-            <li><a href="#explore">Experiences</a></li>
+            <li><a href="/things-to-do">Things to Do</a></li>
             <li><a href="/events">Events Guide</a></li>
             <li><a href="/events/this-weekend">This Weekend</a></li>
             <li><a href="/shore-picks">Shore Picks</a></li>
-            <li><a href="/shop">Shop</a></li>
+            <li><a href="/cams">Live Cams</a></li>
             <li><a href="/map">Map</a></li>
           </ul>
         </div>
@@ -1998,8 +2020,13 @@ body:not(.home):not(.pg-home) .dock{display:none!important}
             <li><a href="/wilmington-weather">Wilmington Weather</a></li>
             <li><a href="/where-to-stay">Where to Stay</a></li>
             <li><a href="/wilmington-nc-parking">Parking Guide</a></li>
-            <li><a href="/guides">PDF Guides</a><a href="/prints">Art Prints</a><a href="/shipping-returns">Shipping &amp; Returns</a><a href="/size-guide">Size Guide</a><a href="/gift-guide">Gift Guide</a></li>
             <li><a href="/wilmington-nc-faq">Visitor FAQ</a></li>
+            <li><a href="/guides">PDF Guides</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Beaches</h2>
+          <ul>
             <li><a href="/downtown">Downtown Wilmington</a></li>
             <li><a href="/wrightsville-beach">Wrightsville Beach</a></li>
             <li><a href="/carolina-beach">Carolina Beach</a></li>
@@ -2007,8 +2034,19 @@ body:not(.home):not(.pg-home) .dock{display:none!important}
           </ul>
         </div>
         <div>
+          <h2>Shop</h2>
+          <ul>
+            <li><a href="/shop">Shop All</a></li>
+            <li><a href="/gift-guide">Gift Guide</a></li>
+            <li><a href="/prints">Art Prints</a></li>
+            <li><a href="/size-guide">Size Guide</a></li>
+            <li><a href="/shipping-returns">Shipping &amp; Returns</a></li>
+          </ul>
+        </div>
+        <div>
           <h2>ShoreList</h2>
           <ul>
+            <li><a href="/join">For Operators</a></li>
             <li><a href="/waitlist">Join Waitlist</a></li>
             <li><a href="mailto:shorelistwilmington@gmail.com">Contact</a></li>
             <li><a href="/legal">Privacy &amp; Terms</a></li>

@@ -937,6 +937,9 @@ a.wk-link,a.more,a.pc-link,a.c-link,a.c-dir{display:inline-block;padding:5px 0}
    Type: Libre Caslon Display (headlines, wordmark), Libre Caslon Text (product names), DM Sans (UI, body), DM Mono (captions). */
 :root{
   --sl-navy:#0E1F33; --sl-sailcloth:#F4F1EA; --sl-sand:#D9C7A3; --sl-seaglass:#9FC3B8; --sl-signal:#B5362F; --sl-teak:#8A5A3B;
+  /* Aqua Splash (Pantone 14-4812, Color of the Year 2027): signature accent. Navy text on it, never white.
+     --sl-aqua on navy 9.3:1, navy on --sl-aqua 9.3:1, --sl-aqua-ink on Sailcloth 5.3:1 (for small aqua text on light grounds). */
+  --sl-aqua:#85CED1; --sl-aqua-mist:#E4F4F4; --sl-aqua-ink:#1F6E73;
   --sl-font-display:'Libre Caslon Display',Georgia,'Times New Roman',serif;
   --sl-font-text:'Libre Caslon Text',Georgia,'Times New Roman',serif;
   --sl-font-ui:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
@@ -949,7 +952,7 @@ h1,h2,h3,h4,.hero-title,.hero-h,.sec-title,.hx-h{font-family:var(--sl-font-displ
 h1 em,h2 em,h3 em,.hero-title em,.hero-h em{font-style:normal;color:inherit}
 strong,b,th{font-weight:500}
 code,kbd,samp,.mono,.eyebrow,.sec-label{font-family:var(--sl-font-mono)}
-::selection{background:var(--sl-navy);color:var(--sl-sailcloth)}
+::selection{background:var(--sl-aqua);color:var(--sl-navy)}
 
 /* wordmark: one word, one color, one typeface, everywhere */
 .nav-logo,.logo,.brand,.pl-logo,.foot-logo,.sl-logo,.login-logo{font-family:var(--sl-font-display)!important;font-weight:400!important;font-style:normal!important;letter-spacing:-.01em!important;text-transform:none!important}
@@ -1031,6 +1034,11 @@ body{padding-bottom:88px}
 @media(max-width:1099px){.dock{display:none!important}}
 body:not(.home):not(.pg-home) .dock{display:none!important}
 .sl-sky{z-index:-1!important}
+
+/* Aqua Splash helpers, opt-in only (nothing changes until a page uses these classes) */
+.sl-band-aqua{background:var(--sl-aqua);color:var(--sl-navy)}
+.sl-band-mist{background:var(--sl-aqua-mist);color:var(--sl-navy)}
+.sl-tag-aqua{display:inline-block;background:var(--sl-aqua);color:var(--sl-navy);font:500 .72rem/1 var(--sl-font-mono);letter-spacing:.08em;text-transform:uppercase;padding:6px 9px;border-radius:var(--sl-radius)}
 </style><!--HOME-CSS:end-->
 <noscript><style>#mc:empty{min-height:0}</style></noscript>
 <!-- ── ANALYTICS: Replace G-EN91RH3PZV with your GA4 Measurement ID from analytics.google.com ── -->
