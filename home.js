@@ -54,17 +54,19 @@
     var set = new Date((jt + Math.acos(cw) / rad / 360 - 2440587.5) * 864e5);
     try { return new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' }).format(set); } catch (x) { return ''; }
   }
-  function runsOn(e, day) {
+  /* Multi-day listings: read the schedule text. Unknown wording counts as running, so a listing is never hidden by a phrase we cannot parse. */
+  function runsOn(e, day, night) {
     if (e.start === e.end) return true;
-    var s = e.sched || '', d = utc(day), mon = MON[d.getUTCMonth()], dd = String(d.getUTCDate()), x = d.getUTCDay();
+    var s = e.sched || '', d = utc(day), mon = MON[d.getUTCMonth()], dd = String(d.getUTCDate()), x = d.getUTCDay(), m;
     var list = /^([A-Z][a-z]{2}) (\d{1,2}(?:, \d{1,2})+)\b/.exec(s);
     if (list) return list[1] === mon && list[2].split(/,\s*/).indexOf(dd) >= 0;
-    var days = /^((?:Sun|Mon|Tue|Wed|Thu|Fri|Sat)(?:(?:,| and) (?:Sun|Mon|Tue|Wed|Thu|Fri|Sat))*)\b/.exec(s);
-    if (days) return days[1].split(/,\s*| and /).indexOf(DOW[x]) >= 0;
-    if (/^Daily\b/.test(s)) return true;
-    if (!/^Nightly\b/.test(s)) return false;
-    var not = /\(not ([^)]*)\)/.exec(s), m, cur = '';
+    var not = /\(not ([^)]*)\)/.exec(s), cur = '';
     if (not) { var re = /([A-Z][a-z]{2})|(\d{1,2})/g; while ((m = re.exec(not[1]))) { if (m[1]) cur = m[1]; else if (cur === mon && m[2] === dd) return false; } }
+    /* "Sat Dec 12 2 pm" style extra shows; for tonight only an evening start counts. */
+    var extra = /\b(?:Sun|Mon|Tue|Wed|Thu|Fri|Sat) ([A-Z][a-z]{2}) (\d{1,2})\b(?: (\d{1,2})(?::\d\d)? ?([ap]m))?/g;
+    while ((m = extra.exec(s))) if (m[1] === mon && m[2] === dd && (!night || (m[4] === 'pm' && +m[3] % 12 >= 4))) return true;
+    var lead = /^((?:Sun|Mon|Tue|Wed|Thu|Fri|Sat)(?:(?:,| and) (?:Sun|Mon|Tue|Wed|Thu|Fri|Sat))*)\b/.exec(s);
+    if (lead) return ((night ? lead[1] : s.replace(extra, '')).match(/\b(Sun|Mon|Tue|Wed|Thu|Fri|Sat)\b/g) || []).indexOf(DOW[x]) >= 0;
     var rg = /\b(Sun|Mon|Tue|Wed|Thu|Fri|Sat) to (Sun|Mon|Tue|Wed|Thu|Fri|Sat)\b/.exec(s);
     if (!rg) return true;
     var a = DOW.indexOf(rg[1]), b = DOW.indexOf(rg[2]);
@@ -79,10 +81,10 @@
     if (dow === 6) { fri = plus(today, -1); sun = plus(today, 1); }
     if (dow === 0) { fri = plus(today, -2); sun = today; }
     var src = all.filter(checked);
-    var tonight = src.filter(function (e) { return e.start <= today && e.end >= today && evening(e) && runsOn(e, today); });
+    var tonight = src.filter(function (e) { return e.start <= today && e.end >= today && evening(e) && runsOn(e, today, true); });
     tonight.sort(function (a, b) { return clockMin(a.time) - clockMin(b.time); });
     var seen = {}, from = today > fri ? today : fri;
-    if (today >= fri) tonight.forEach(function (e) { seen[e.id] = 1; seen.any = 1; });
+    if (today >= fri) tonight.slice(0, 4).forEach(function (e) { seen[e.id] = 1; seen.any = 1; });
     var weekend = src.filter(function (e) {
       if (e.start > sun || e.end < from || seen[e.id]) return false;
       for (var dd = from; dd <= sun; dd = plus(dd, 1)) if (e.start <= dd && e.end >= dd && runsOn(e, dd)) return true;
@@ -91,13 +93,14 @@
     weekend.sort(function (a, b) {
       var am = a.start < fri && a.end !== a.start ? 1 : 0, bm = b.start < fri && b.end !== b.start ? 1 : 0;
       if (am !== bm) return am - bm;
+      if (am && a.end !== b.end) return a.end < b.end ? -1 : 1;
       if (a.start !== b.start) return a.start < b.start ? -1 : 1;
       if (!!a.time !== !!b.time) return a.time ? -1 : 1;
       return clockMin(a.time) - clockMin(b.time);
     });
     var x = utc(today), dl = d.querySelector('[data-tn="date"]'), wl = d.querySelector('[data-tn="weekend"]'), sl = d.querySelector('[data-tn="sun"]');
     if (dl) dl.textContent = DOW[x.getUTCDay()] + ', ' + short(today);
-    if (wl) wl.textContent = short(fri) + ' to ' + (fri.slice(5, 7) === sun.slice(5, 7) ? String(utc(sun).getUTCDate()) : short(sun));
+    if (wl) wl.textContent = from === sun ? short(sun) : short(from) + ' to ' + (from.slice(5, 7) === sun.slice(5, 7) ? String(utc(sun).getUTCDate()) : short(sun));
     var ss = sunset(today);
     if (sl && ss) { sl.lastChild.textContent = 'Sunset ' + ss; sl.title = 'Calculated for Wilmington, NC'; sl.hidden = false; }
     tn.innerHTML = tonight.length ? tonight.slice(0, 4).map(function (e) { return railCard(e, today, true); }).join('') : '<li class="tn-note">Nothing timed is on the calendar for this evening yet.</li>';
