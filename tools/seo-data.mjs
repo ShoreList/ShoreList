@@ -3,7 +3,8 @@
 // Real, credited photos of Wilmington and its beaches from Wikimedia Commons, one per page,
 // copied to Shopify Files as shorelist-cat2-<slug>.jpg. Sizes use Shopify's _WxH suffix.
 const CDN = 'https://cdn.shopify.com/s/files/1/0686/5213/8580/files/';
-export const PHOTO = (slug, size) => CDN + 'shorelist-cat2-' + slug + (size ? '_' + size : '') + '.jpg';
+const CAT3 = new Set(['scooter-rentals', 'fat-bike-rentals', 'beach-chairs']);
+export const PHOTO = (slug, size) => CDN + (CAT3.has(slug) ? 'shorelist-cat3-' : 'shorelist-cat2-') + slug + (size ? '_' + size : '') + '.jpg';
 // slug: [author, licence, Commons file name]
 export const PHOTO_CREDIT = {
   'ghost-tours': ['Geakins', 'CC BY-SA 4.0', 'Downtown_Wilmington_Historic_District.jpg'],
@@ -18,13 +19,13 @@ export const PHOTO_CREDIT = {
   'bike-tours': ['APK', 'CC BY 4.0', 'Wilmington_Riverwalk_flags.jpg'],
   'wildlife-tours': ['Gerry Dincher', 'CC BY-SA 2.0', 'Piping_Plover_(24707378456).jpg'],
   'ebike-rentals': ['FOCIIS Photography', 'CC BY-SA 4.0', 'Wrightsville_Beach_Neighborhood.jpg'],
-  'scooter-rentals': ['DiscoA340', 'CC BY-SA 4.0', 'Downtown_Wilmington_Skyline_(July_2023)_01.jpg'],
-  'fat-bike-rentals': ['DiscoA340', 'CC BY-SA 4.0', 'Beach_sand_dunes_in_Wrightsville_Beach_2.jpg'],
+  'scooter-rentals': ['Sergiy Galyonkin', 'CC BY-SA 2.0', 'Carolina_Beach_(52969910828).jpg'],
+  'fat-bike-rentals': ['DiscoA340', 'CC BY-SA 4.0', 'Wrightsville_Beach_in_August_2022.jpg'],
   'sailboat-rides': ['J Guth', 'CC BY-SA 3.0', 'Sunset_On_The_Sound_(55013284).jpeg'],
   'nature-walks': ['DiscoA340', 'CC BY-SA 4.0', 'Carolina_Beach_State_Park_(6_May_2023)_24.jpg'],
   'beach-photography': ['Jake Lester', 'CC BY 2.0', 'Wrightsville_Beach,_North_Carolina,_2021_(Explored_August_26,_2021)_-_Flickr_-_Jake_Lester_Photography.jpg'],
   'beach-picnics': ['Lucasmj', 'CC BY-SA 3.0', 'Masonboro_Island.JPG'],
-  'beach-chairs': ['DiscoA340', 'CC BY-SA 4.0', 'Wrightsville_Beach_in_August_2022.jpg'],
+  'beach-chairs': ['Sergiy Galyonkin', 'CC BY-SA 4.0', 'Carolina_Beach_-_Flickr_-_Sergiy_Galyonkin_(1).jpg'],
   'jet-ski-rentals': ['DiscoA340', 'CC BY-SA 4.0', 'Intracoastal_Waterway_at_Wrightsville_Beach.jpg'],
   'golf-cart-rentals': ['FOCIIS Photography', 'CC BY-SA 4.0', 'Wrightsville_Beach_South_End.jpg'],
   'wellness': ['NCSU16', 'CC BY-SA 3.0', 'Willow_Tree_at_Airlie_Gardens.JPG'],
