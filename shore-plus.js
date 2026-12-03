@@ -550,10 +550,10 @@
       '.sl-lead h2{font-family:"Libre Caslon Display",Georgia,serif;font-size:1.6rem;margin:0 0 8px;color:#F4F1EA}' +
       '.sl-lead p{margin:0 auto 18px;max-width:46ch;color:#D9C7A3;line-height:1.55}' +
       '.sl-lead form{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:520px;margin:0 auto}' +
-      '.sl-lead input{flex:1;min-width:220px;min-height:44px;padding:13px 18px;border-radius:100px;border:1.5px solid rgba(244,241,234,.35);background:rgba(244,241,234,.08);color:#F4F1EA;font:inherit}' +
-      '.sl-lead input::placeholder{color:rgba(244,241,234,.6)}.sl-lead input:focus{outline:2px solid #9FC3B8;outline-offset:2px}' +
-      '.sl-lead button{border:0;border-radius:100px;background:#B5362F;color:#fff;font:700 .95rem "DM Sans",system-ui,sans-serif;padding:13px 24px;cursor:pointer}' +
-      '.sl-lead .msg{flex-basis:100%;min-height:1.4em;margin:6px 0 0;color:#9FC3B8;font-size:.92rem}' +
+      '.sl-lead input{flex:1;min-width:220px;min-height:48px;padding:13px 16px;border-radius:2px;border:1px solid rgba(244,241,234,.35);background:rgba(244,241,234,.06);color:#F4F1EA;font:inherit}' +
+      '.sl-lead input::placeholder{color:rgba(244,241,234,.6)}.sl-lead input:focus{outline:2px solid #85CED1;outline-offset:2px}' +
+      '.sl-lead button{border:1px solid #85CED1;border-radius:2px;background:#85CED1;color:#0E1F33;font:500 .9rem "DM Sans",system-ui,sans-serif;letter-spacing:.02em;min-height:48px;padding:13px 26px;cursor:pointer;transition:background .2s,color .2s}.sl-lead button:hover{background:transparent;color:#F4F1EA}' +
+      '.sl-lead .msg{flex-basis:100%;min-height:1.4em;margin:6px 0 0;color:#85CED1;font-size:.92rem}' +
       '.sl-lead .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}';
     document.head.appendChild(st);
     var s = document.createElement('section'); s.className = 'sl-lead'; s.setAttribute('aria-label', 'Email signup');

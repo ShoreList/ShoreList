@@ -872,9 +872,6 @@ a.wk-link,a.more,a.pc-link,a.c-link,a.c-dir{display:inline-block;padding:5px 0}
    Type: Libre Caslon Display (headlines, wordmark), Libre Caslon Text (product names), DM Sans (UI, body), DM Mono (captions). */
 :root{
   --sl-navy:#0E1F33; --sl-sailcloth:#F4F1EA; --sl-sand:#D9C7A3; --sl-seaglass:#9FC3B8; --sl-signal:#B5362F; --sl-teak:#8A5A3B;
-  /* Aqua Splash (Pantone 14-4812, Color of the Year 2027): signature accent. Navy text on it, never white.
-     --sl-aqua on navy 9.3:1, navy on --sl-aqua 9.3:1, --sl-aqua-ink on Sailcloth 5.3:1 (for small aqua text on light grounds). */
-  --sl-aqua:#85CED1; --sl-aqua-mist:#E4F4F4; --sl-aqua-ink:#1F6E73;
   --sl-font-display:'Libre Caslon Display',Georgia,'Times New Roman',serif;
   --sl-font-text:'Libre Caslon Text',Georgia,'Times New Roman',serif;
   --sl-font-ui:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
@@ -887,7 +884,7 @@ h1,h2,h3,h4,.hero-title,.hero-h,.sec-title,.hx-h{font-family:var(--sl-font-displ
 h1 em,h2 em,h3 em,.hero-title em,.hero-h em{font-style:normal;color:inherit}
 strong,b,th{font-weight:500}
 code,kbd,samp,.mono,.eyebrow,.sec-label{font-family:var(--sl-font-mono)}
-::selection{background:var(--sl-aqua);color:var(--sl-navy)}
+::selection{background:var(--sl-navy);color:var(--sl-sailcloth)}
 
 /* wordmark: one word, one color, one typeface, everywhere */
 .nav-logo,.logo,.brand,.pl-logo,.foot-logo,.sl-logo,.login-logo{font-family:var(--sl-font-display)!important;font-weight:400!important;font-style:normal!important;letter-spacing:-.01em!important;text-transform:none!important}
@@ -969,11 +966,6 @@ body{padding-bottom:88px}
 @media(max-width:1099px){.dock{display:none!important}}
 body:not(.home):not(.pg-home) .dock{display:none!important}
 .sl-sky{z-index:-1!important}
-
-/* Aqua Splash helpers, opt-in only (nothing changes until a page uses these classes) */
-.sl-band-aqua{background:var(--sl-aqua);color:var(--sl-navy)}
-.sl-band-mist{background:var(--sl-aqua-mist);color:var(--sl-navy)}
-.sl-tag-aqua{display:inline-block;background:var(--sl-aqua);color:var(--sl-navy);font:500 .72rem/1 var(--sl-font-mono);letter-spacing:.08em;text-transform:uppercase;padding:6px 9px;border-radius:var(--sl-radius)}
 /* ShoreList home page: everything below the hero. Loaded from the body, after the hero markup,
    so it never delays first paint. Hero, nav and intro styles stay inline in index.html. */
 body.home .cc-fab,body.home .cc{display:none!important}
@@ -1230,7 +1222,7 @@ body.home .cc-fab,body.home .cc{display:none!important}
 footer.hx-foot{display:block;text-align:left;padding:72px 24px 32px;background:#0E1F33;color:rgba(244,241,234,.8);border-top:1px solid rgba(217,199,163,.16)}
 .hx-foot-in{max-width:1180px;margin:0 auto}
 .hx-foot-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3.4fr);gap:56px;padding-bottom:44px;border-bottom:1px solid rgba(244,241,234,.12)}
-.hx-foot .foot-logo{font-size:1.7rem;min-height:44px;align-items:center}
+footer.hx-foot a.foot-logo{display:inline-flex;font-size:1.7rem;min-height:44px;align-items:center;justify-content:flex-start}
 .hx-foot .foot-l{color:#D9C7A3}
 .hx-foot-tag{margin:12px 0 22px;font-size:.92rem;line-height:1.65;max-width:280px;color:rgba(244,241,234,.78)}
 .hx-foot-social{display:flex;gap:20px;margin-top:14px}
@@ -1460,9 +1452,6 @@ html:root{--sl-font-mono:'SL Mono','DM Mono',ui-monospace,'SFMono-Regular',Menlo
    Type: Libre Caslon Display (headlines, wordmark), Libre Caslon Text (product names), DM Sans (UI, body), DM Mono (captions). */
 :root{
   --sl-navy:#0E1F33; --sl-sailcloth:#F4F1EA; --sl-sand:#D9C7A3; --sl-seaglass:#9FC3B8; --sl-signal:#B5362F; --sl-teak:#8A5A3B;
-  /* Aqua Splash (Pantone 14-4812, Color of the Year 2027): signature accent. Navy text on it, never white.
-     --sl-aqua on navy 9.3:1, navy on --sl-aqua 9.3:1, --sl-aqua-ink on Sailcloth 5.3:1 (for small aqua text on light grounds). */
-  --sl-aqua:#85CED1; --sl-aqua-mist:#E4F4F4; --sl-aqua-ink:#1F6E73;
   --sl-font-display:'Libre Caslon Display',Georgia,'Times New Roman',serif;
   --sl-font-text:'Libre Caslon Text',Georgia,'Times New Roman',serif;
   --sl-font-ui:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
@@ -1475,7 +1464,7 @@ h1,h2,h3,h4,.hero-title,.hero-h,.sec-title,.hx-h{font-family:var(--sl-font-displ
 h1 em,h2 em,h3 em,.hero-title em,.hero-h em{font-style:normal;color:inherit}
 strong,b,th{font-weight:500}
 code,kbd,samp,.mono,.eyebrow,.sec-label{font-family:var(--sl-font-mono)}
-::selection{background:var(--sl-aqua);color:var(--sl-navy)}
+::selection{background:var(--sl-navy);color:var(--sl-sailcloth)}
 
 /* wordmark: one word, one color, one typeface, everywhere */
 .nav-logo,.logo,.brand,.pl-logo,.foot-logo,.sl-logo,.login-logo{font-family:var(--sl-font-display)!important;font-weight:400!important;font-style:normal!important;letter-spacing:-.01em!important;text-transform:none!important}
@@ -1557,11 +1546,6 @@ body{padding-bottom:88px}
 @media(max-width:1099px){.dock{display:none!important}}
 body:not(.home):not(.pg-home) .dock{display:none!important}
 .sl-sky{z-index:-1!important}
-
-/* Aqua Splash helpers, opt-in only (nothing changes until a page uses these classes) */
-.sl-band-aqua{background:var(--sl-aqua);color:var(--sl-navy)}
-.sl-band-mist{background:var(--sl-aqua-mist);color:var(--sl-navy)}
-.sl-tag-aqua{display:inline-block;background:var(--sl-aqua);color:var(--sl-navy);font:500 .72rem/1 var(--sl-font-mono);letter-spacing:.08em;text-transform:uppercase;padding:6px 9px;border-radius:var(--sl-radius)}
 </style><!--HOME-CSS:end-->
 <!-- ── BEACH REPORT (cards drawn by beachwx.js into .bw) ── -->
 <section class="hx hx-beach" id="beach-report" aria-labelledby="br-h">
@@ -2027,7 +2011,7 @@ body:not(.home):not(.pg-home) .dock{display:none!important}
         <div>
           <h2>Beaches</h2>
           <ul>
-            <li><a href="/downtown">Downtown Wilmington</a></li>
+            <li><a href="/downtown">Downtown</a></li>
             <li><a href="/wrightsville-beach">Wrightsville Beach</a></li>
             <li><a href="/carolina-beach">Carolina Beach</a></li>
             <li><a href="/kure-beach">Kure Beach</a></li>
