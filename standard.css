@@ -113,3 +113,5 @@ body.sl-std.ev-page .wx-hero::before{background:linear-gradient(180deg,rgba(14,3
 body.sl-std.ev-page .sl-hero-r .ev-hero-img{top:auto;bottom:0;height:114%}}
 @media (min-width:900px){body.sl-std.ev-page .wx-hero .ev-hero-img{object-position:50% 70%}
 body.sl-std.ev-page .wx-hero::before{background:linear-gradient(90deg,rgba(14,31,51,.88) 0,rgba(14,31,51,.74) 36%,rgba(14,31,51,.36) 58%,rgba(14,31,51,.08) 82%,rgba(14,31,51,0) 100%),linear-gradient(0deg,rgba(14,31,51,.45) 0,rgba(14,31,51,0) 30%)}}
+/* v7: FAQ hero, calmer highlights */
+body.sl-std.ev-page .fq-hero .ev-hero-img,body.sl-std.ev-page .ev-hero-img[src*="wb-golden"]{filter:contrast(.96) brightness(.94) saturate(.92)}
