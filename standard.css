@@ -36,3 +36,5 @@ body.sl-std.ev-page .ev-hero h1,body.sl-std.ev-page .ev-lede{text-shadow:0 1px 1
 /* Weather: live readings as plain figures with hairlines, not boxed tiles */
 body.sl-std .wx-hero .stats{gap:0 24px}
 body.sl-std .wx-hero .stat{background:none!important;border:0!important;border-top:1px solid rgba(244,241,234,.28)!important;border-radius:0!important;padding:12px 0!important;min-height:0}
+/* Links on sand surfaces: navy and underlined (aqua-ink is too light on sand) */
+body.sl-std .wx-sec.alt a:not([class]){color:#0E1F33!important;text-decoration:underline;text-underline-offset:3px}
