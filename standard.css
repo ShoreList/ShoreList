@@ -190,3 +190,13 @@ body.sl-std.ev-page .wx-hero::before{background:linear-gradient(0deg,rgba(14,31,
 @media (max-width:899px){body.sl-std.ev-page .ev-hero:not(.wx-hero)::before{background:linear-gradient(0deg,rgba(14,31,51,.8) 0,rgba(14,31,51,.62) 40%,rgba(14,31,51,0) 74%)}}
 @media (max-width:899px){body.sl-std.ev-page .wx-hero .ev-hero-img[src*="kure-dawn2"],body.sl-std.ev-page .wx-hero picture .ev-hero-img{height:100%;top:0;bottom:0}
 body.sl-std.ev-page .wx-hero::before{background:linear-gradient(180deg,rgba(14,31,51,.3) 0,rgba(14,31,51,.54) 30%,rgba(14,31,51,.56) 62%,rgba(14,31,51,.8) 100%)}}
+/* v13: one photo family (two NCSU16 Wrightsville frames from the same evening beside the FOCIIS aerial), one grade, one overlay, balanced headlines, sea glass progress line */
+body.sl-std.ev-page .ev-hero-img[src*="wb-golden"],body.sl-std.ev-page .ev-hero-img[src*="wb-twilight"]{filter:saturate(.94) contrast(.97)!important;transform:none!important;top:0!important;bottom:0!important;height:100%!important}
+body.sl-std.ev-page .ev-hero h1{text-wrap:balance}
+body.sl-std #lx-bar{background:#9FC3B8!important;height:2px!important}
+@media (max-width:599px){body.sl-std .wx-hero .tabs .sl-wide{display:none!important}}
+@media (min-width:900px){body.sl-std.ev-page .ev-hero-img[src*="wb-golden"]{object-position:50% 62%!important}
+body.sl-std.ev-page .ev-hero-img[src*="wb-twilight"]{object-position:50% 72%!important}
+body.sl-std.ev-page .ev-hero::before,body.sl-std.ev-page .wx-hero::before,body.sl-std.ev-page .fq-hero::before,body.sl-std.ev-page .sl-hero-r::before{background:linear-gradient(90deg,rgba(14,31,51,.58) 0,rgba(14,31,51,.32) 32%,rgba(14,31,51,0) 50%),linear-gradient(0deg,rgba(14,31,51,.5) 0,rgba(14,31,51,0) 32%)!important}}
+@media (max-width:899px){body.sl-std.ev-page .ev-hero-img[src*="wb-golden"],body.sl-std.ev-page .ev-hero-img[src*="wb-twilight"]{object-position:50% 50%!important}
+body.sl-std.ev-page .ev-hero::before,body.sl-std.ev-page .wx-hero::before{background:linear-gradient(0deg,rgba(14,31,51,.8) 0,rgba(14,31,51,.62) 40%,rgba(14,31,51,.22) 70%,rgba(14,31,51,.12) 100%)!important}}
