@@ -540,31 +540,8 @@
   }
 
   /* sitewide signup: one slim email form above the footer on pages that have no email field */
-  function leadBar() {
-    if (/^\/(legal|dashboard|success|lookbook-kit|offline|404|join|waitlist)/.test(location.pathname)) return;
-    if (document.querySelector('input[type=email]')) return;
-    var foot = document.querySelector('body > footer') || document.querySelector('footer');
-    if (!foot) return;
-    var st = document.createElement('style');
-    st.textContent = '.sl-lead{position:relative;isolation:isolate;scroll-margin-top:96px;overflow:hidden;background:var(--sl-sand,#D9C7A3);color:#0E1F33;min-height:clamp(440px,38vw,580px);padding:64px 24px 128px;text-align:center;font-family:"DM Sans",system-ui,sans-serif}' +
-      '.sl-lead picture,.sl-lead .bg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}.sl-lead .bg{object-fit:cover;object-position:50% 100%}' +
-      '.sl-lead h2{font-family:"Libre Caslon Display",Georgia,serif;font-weight:400;font-size:clamp(28px,3.5vw,44px);line-height:1.12;letter-spacing:-.01em;text-wrap:balance;margin:0 0 12px;color:#0E1F33}' +
-      '.sl-lead p{margin:0 auto 24px;max-width:44ch;color:#0E1F33;line-height:1.55;text-wrap:pretty}.sl-lead button:focus-visible,.sl-lead input:focus-visible{outline:2px solid #0E1F33;outline-offset:3px}' +
-      '.sl-lead form{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;max-width:520px;margin:0 auto}' +
-      '.sl-lead input{flex:1;min-width:220px;min-height:48px;padding:12px 16px;border-radius:2px;border:1px solid rgba(14,31,51,.55);background:rgba(244,241,234,.92);color:#0E1F33;font:inherit}' +
-      '.sl-lead input::placeholder{color:rgba(14,31,51,.62)}.sl-lead input:focus{outline:2px solid #0E1F33;outline-offset:2px}' +
-      '.sl-lead button{border:1px solid #0E1F33;border-radius:2px;background:#0E1F33;color:#F4F1EA;font:500 15px "DM Sans",system-ui,sans-serif;letter-spacing:.02em;min-height:48px;padding:12px 24px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}.sl-lead button:hover{background:var(--sl-aqua,#85CED1);border-color:var(--sl-aqua,#85CED1);color:#0E1F33}' +
-      '.sl-lead .msg{flex-basis:100%;min-height:1.4em;margin:8px 0 0;color:#0E1F33;font-weight:500;font-size:13px}' +
-      '.sl-lead .cr{position:absolute;right:12px;bottom:12px;margin:0;padding:4px 8px;border-radius:2px;background:rgba(14,31,51,.72);font:400 .75rem var(--sl-font-mono,"DM Mono",ui-monospace,"SFMono-Regular",Menlo,monospace);letter-spacing:.04em;color:#F4F1EA}' +
-      '@media(min-width:769px){.sl-lead{padding-top:96px}}@media(max-width:520px){.sl-lead form{flex-direction:column;align-items:stretch}.sl-lead input{min-width:0}.sl-lead button{width:100%}}' +
-      '.sl-lead .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}';
-    document.head.appendChild(st);
-    var s = document.createElement('section'); s.className = 'sl-lead'; s.id = 'locals-list'; s.setAttribute('aria-label', 'Email signup');
-    var pic = '<picture><source media="(max-width:640px)" type="image/avif" srcset="/img/coast/sunset-gulls-tall-480.avif 480w, /img/coast/sunset-gulls-tall-768.avif 768w, /img/coast/sunset-gulls-tall-1080.avif 1080w" sizes="100vw"><source media="(max-width:640px)" type="image/webp" srcset="/img/coast/sunset-gulls-tall-480.webp 480w, /img/coast/sunset-gulls-tall-768.webp 768w, /img/coast/sunset-gulls-tall-1080.webp 1080w" sizes="100vw"><source type="image/avif" srcset="/img/coast/sunset-gulls-wide-768.avif 768w, /img/coast/sunset-gulls-wide-1200.avif 1200w, /img/coast/sunset-gulls-wide-1512.avif 1512w" sizes="100vw"><img class="bg" src="/img/coast/sunset-gulls-wide-1200.webp" srcset="/img/coast/sunset-gulls-wide-768.webp 768w, /img/coast/sunset-gulls-wide-1200.webp 1200w, /img/coast/sunset-gulls-wide-1512.webp 1512w" sizes="100vw" width="1512" height="640" alt="" loading="lazy" decoding="async"></picture>';
-    s.innerHTML = pic + '<h2>Get the locals’ list</h2><p>One email when new tours, events and shop drops go live around Wilmington and the beaches. Unsubscribe any time.</p>' +
-      '<form id="slLead" novalidate><label class="sr" for="slLeadEmail">Email address</label><input id="slLeadEmail" type="email" name="email" inputmode="email" autocomplete="email" placeholder="you@email.com" required/><button type="submit">Sign me up</button><p class="msg" role="status" aria-live="polite"></p></form><p class="cr">Photo: RJ Brideau, ShoreList</p>';
-    var surf = document.querySelector('.sl-surf');
-    foot.parentNode.insertBefore(s, surf || foot);
+  // The homepage ships this band in its HTML (it works without JS); other pages get it built below.
+  function wireLead(s) {
     var f = s.querySelector('form'), i = s.querySelector('input'), m = s.querySelector('.msg'), busy = false;
     f.addEventListener('submit', function (e) {
       e.preventDefault(); if (busy) return;
@@ -576,6 +553,36 @@
         .catch(function () { m.textContent = 'That didn’t go through. Please try again in a moment.'; })
         .then(function () { busy = false; });
     });
+  }
+  function leadBar() {
+    if (/^\/(legal|dashboard|success|lookbook-kit|offline|404|join|waitlist)/.test(location.pathname)) return;
+    var slot = document.getElementById('locals-list');
+    if (slot && slot.querySelector('form')) { wireLead(slot); return; }
+    if (document.querySelector('input[type=email]')) return;
+    var foot = document.querySelector('body > footer') || document.querySelector('footer');
+    if (!foot) return;
+    var st = document.createElement('style');
+    st.textContent = '.sl-lead{position:relative;isolation:isolate;scroll-margin-top:96px;overflow:hidden;background:var(--sl-sand,#D9C7A3);color:#0E1F33;min-height:clamp(440px,38vw,580px);padding:64px 24px;text-align:center;font-family:"DM Sans",system-ui,sans-serif}' +
+      '.sl-lead picture,.sl-lead .bg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}.sl-lead .bg{object-fit:cover;object-position:50% 100%}' +
+      '.sl-lead h2{font-family:"Libre Caslon Display",Georgia,serif;font-weight:400;font-size:clamp(28px,3.5vw,44px);line-height:1.12;letter-spacing:-.01em;text-wrap:balance;margin:0 0 12px;color:#0E1F33}' +
+      '.sl-lead p{margin:0 auto 24px;max-width:44ch;color:#0E1F33;line-height:1.55;text-wrap:pretty}.sl-lead button:focus-visible,.sl-lead input:focus-visible{outline:2px solid #0E1F33;outline-offset:3px}' +
+      '.sl-lead form{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;max-width:520px;margin:0 auto}' +
+      '.sl-lead input{flex:1;min-width:220px;min-height:48px;padding:12px 16px;border-radius:2px;border:1px solid rgba(14,31,51,.55);background:rgba(244,241,234,.92);color:#0E1F33;font:inherit}' +
+      '.sl-lead input::placeholder{color:rgba(14,31,51,.62)}.sl-lead input:focus{outline:2px solid #0E1F33;outline-offset:2px}' +
+      '.sl-lead button{border:1px solid #0E1F33;border-radius:2px;background:#0E1F33;color:#F4F1EA;font:500 15px "DM Sans",system-ui,sans-serif;letter-spacing:.02em;min-height:48px;padding:12px 24px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}.sl-lead button:hover{background:var(--sl-aqua,#85CED1);border-color:var(--sl-aqua,#85CED1);color:#0E1F33}' +
+      '.sl-lead .msg{flex-basis:100%;min-height:1.4em;margin:8px 0 0;color:#0E1F33;font-weight:500;font-size:13px}' +
+      '.sl-lead .cr{position:absolute;right:12px;bottom:12px;margin:0;padding:4px 8px;border-radius:2px;background:rgba(14,31,51,.72);font:400 .75rem var(--sl-font-mono,"DM Mono",ui-monospace,"SFMono-Regular",Menlo,monospace);letter-spacing:.04em;color:#F4F1EA}' +
+      '@media(min-width:769px){.sl-lead{padding:96px 24px}}@media(max-width:520px){.sl-lead form{flex-direction:column;align-items:stretch}.sl-lead input{min-width:0}.sl-lead button{width:100%}}' +
+      '.sl-lead .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}';
+    document.head.appendChild(st);
+    var s = document.createElement('section'); s.className = 'sl-lead'; s.id = 'locals-list'; s.setAttribute('aria-label', 'Email signup');
+    var pic = '<picture><source media="(max-width:640px)" type="image/avif" srcset="/img/coast/sunset-gulls-tall-480.avif 480w, /img/coast/sunset-gulls-tall-768.avif 768w, /img/coast/sunset-gulls-tall-1080.avif 1080w" sizes="100vw"><source media="(max-width:640px)" type="image/webp" srcset="/img/coast/sunset-gulls-tall-480.webp 480w, /img/coast/sunset-gulls-tall-768.webp 768w, /img/coast/sunset-gulls-tall-1080.webp 1080w" sizes="100vw"><source type="image/avif" srcset="/img/coast/sunset-gulls-wide-768.avif 768w, /img/coast/sunset-gulls-wide-1200.avif 1200w, /img/coast/sunset-gulls-wide-1512.avif 1512w" sizes="100vw"><img class="bg" src="/img/coast/sunset-gulls-wide-1200.webp" srcset="/img/coast/sunset-gulls-wide-768.webp 768w, /img/coast/sunset-gulls-wide-1200.webp 1200w, /img/coast/sunset-gulls-wide-1512.webp 1512w" sizes="100vw" width="1512" height="640" alt="" loading="lazy" decoding="async"></picture>';
+    s.innerHTML = pic + '<h2>Get the locals’ list</h2><p>One email when new tours, events and shop drops go live around Wilmington and the beaches. Unsubscribe any time.</p>' +
+      '<form id="slLead" novalidate><label class="sr" for="slLeadEmail">Email address</label><input id="slLeadEmail" type="email" name="email" inputmode="email" autocomplete="email" placeholder="you@email.com" required/><button type="submit">Sign me up</button><p class="msg" role="status" aria-live="polite"></p></form><p class="cr">Photo: RJ Brideau, ShoreList</p>';
+    var surf = document.querySelector('.sl-surf');
+    foot.parentNode.insertBefore(s, surf || foot);
+    wireLead(s);
+    if (location.hash === '#locals-list') s.scrollIntoView();
   }
 
   /* Contrast fixer: brand coral text on dark panels and white text on coral fills fall below 4.5:1.
