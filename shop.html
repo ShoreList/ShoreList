@@ -895,7 +895,8 @@ body.shop .cblock img,body.shop .town img{transition:transform .5s ease}
 body.shop .cblock .cp,body.shop .town .tp{overflow:hidden}
 /* grids show name, price and color only; the details live in the product view */
 body.shop .grid .card .made-note{display:none}
-body.shop .card .price{font-size:.92rem;letter-spacing:.01em}
+body.shop .card .price{font-size:.92rem;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:reduce){body.shop .card .ph img,body.shop .cblock img,body.shop .town img{transition:none!important;transform:none!important}}
 /* collections: five equal tiles in one row on wide screens, a swipeable row on phones */
 body.shop .cblocks{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(64%,1fr);grid-template-columns:none;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut);scrollbar-width:none;margin:0 calc(var(--gut) * -1);padding:0 var(--gut) 6px}
 body.shop .cblocks::-webkit-scrollbar{display:none}
