@@ -8,7 +8,7 @@
 <meta name="robots" content="index,follow"/>
 <link rel="canonical" href="https://shorelist.net/planner"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
-<title>Wilmington NC Day Planner: Things to Do on Your Date | ShoreList</title>
+<title>Wilmington NC Day Planner: Things to Do by Date | ShoreList</title>
 <meta name="description" content="Build a one-day Wilmington, NC plan from real tour times, events on your date, sunset and local guides, with links to book."/>
 <link rel="preload" as="image" imagesrcset="/img/hero/riverwalk-bridge-720.webp 720w, /img/hero/riverwalk-bridge-1080.webp 1080w, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-real-dt-bridge_1920x.webp 1920w" imagesizes="100vw" fetchpriority="high"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -113,7 +113,7 @@ nav.pl-nav .r{display:flex;gap:24px;align-items:center}nav.pl-nav .r a{color:rgb
 .pl-days{list-style:none;border-top:1px solid var(--line)}
 .pl-day{display:grid;grid-template-columns:120px minmax(0,1fr);gap:32px;padding:32px 0;border-bottom:1px solid var(--line);scroll-margin-top:96px;transition:background .3s}
 .pl-day.on{background:rgba(133,206,209,.12)}
-.pl-day time{font-family:var(--f-m);font-size:var(--s-s);letter-spacing:.06em;text-transform:uppercase;padding-top:6px}
+.pl-day time{font-family:var(--f-m);font-size:var(--s-s);letter-spacing:.06em;text-transform:uppercase;padding-top:8px}
 .pl-day h3{font-family:var(--f-t);font-weight:400;font-size:var(--s-h3);line-height:1.25;margin-bottom:8px}
 .pl-day p{color:var(--muted);max-width:62ch}
 .pl-meta{font-family:var(--f-m);font-size:var(--s-s);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
@@ -122,7 +122,8 @@ nav.pl-nav .r{display:flex;gap:24px;align-items:center}nav.pl-nav .r a{color:rgb
 .pl-dlinks a:hover{border-bottom-color:currentColor}
 .pl-dlinks a.main{color:var(--navy);border-bottom-color:var(--navy)}
 #result-title:focus{outline:none}
-.pl-ph{margin:24px 0 0;max-width:480px}
+.pl-ph{margin:24px 0 0;max-width:480px;grid-column:2}
+@media(min-width:1100px){.pl-day{grid-template-columns:120px minmax(0,1fr) 360px}.pl-day>div{grid-column:2}.pl-day .pl-ph{grid-column:3;grid-row:1;margin:6px 0 0;max-width:none}}
 .pl-ph img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:2px;background:var(--sand)}
 .pl-credits,.pl-srcs{font-family:var(--f-m);font-size:12px;color:var(--muted);margin-top:16px}
 .pl-credits a{color:inherit}
@@ -160,16 +161,16 @@ footer.pl-foot a:hover{color:var(--sl-aqua)}
   .pl-how,.pl-rows{grid-template-columns:1fr}
   .pl-day{grid-template-columns:96px minmax(0,1fr);gap:24px}
 }
-@media(max-width:640px){.pl-hero::before{background:linear-gradient(180deg,rgba(14,31,51,.35) 0%,rgba(14,31,51,.6) 45%,rgba(14,31,51,.85) 100%)}}
+@media(max-width:640px){.pl-hero::before{background:linear-gradient(180deg,rgba(14,31,51,.15) 0%,rgba(14,31,51,.35) 40%,rgba(14,31,51,.82) 100%)}.pl-hero>img{object-position:62% 55%}}
 @media(max-width:640px){
   :root{--pad:64px}
   nav.pl-nav{padding:12px 20px}nav.pl-nav .r{display:none}
-  .pl-hero{min-height:0;padding:96px 20px 64px}
+  .pl-hero{min-height:560px;padding:96px 20px 48px}
   .pl-credit{left:20px;right:auto}
   .pl-sec{padding:var(--pad) 20px}
   .pl-side{padding:24px}
   .pl-day{grid-template-columns:1fr;gap:8px;padding:24px 0}
-  .pl-ph{margin-top:16px}
+  .pl-day .pl-ph{margin-top:16px;grid-column:1}
   .pl-day time{padding-top:0}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
@@ -234,7 +235,7 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
   <img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-real-dt-bridge_1920x.webp" srcset="/img/hero/riverwalk-bridge-720.webp 720w, /img/hero/riverwalk-bridge-1080.webp 1080w, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-real-dt-bridge_1920x.webp 1920w" sizes="100vw" width="1920" height="1371" alt="The Wilmington Riverwalk at sunset with the Cape Fear Memorial Bridge lit in the distance" fetchpriority="high" decoding="async"/>
   <div class="wrap">
     <span class="pl-eye">Day planner &middot; Wilmington, NC</span>
-    <h1>Your Wilmington day, planned around what is really on.</h1>
+    <h1>Plan a Wilmington day around what&rsquo;s on.</h1>
     <p class="pl-lede">Pick who is coming, what you like and the date. We build the day from real tour times, events listed for that date, the calculated sunset and the places in our guides.</p>
     <a class="pl-btn" href="#builder">Start my plan</a>
   </div>
@@ -327,7 +328,6 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
       </div>
 
       <aside class="pl-side" aria-labelledby="pl-side-h">
-        <span class="pl-eye">Your brief</span>
         <h3 id="pl-side-h">Your choices</h3>
         <div class="pl-prog" aria-hidden="true"><i></i><i></i><i></i></div>
         <p class="pl-brief empty" id="pl-brief" aria-live="polite">Tap a few answers and your brief appears here.</p>
@@ -368,10 +368,9 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
 <section class="pl-sec" id="how" aria-labelledby="how-h">
   <div class="wrap">
     <span class="pl-eye">How it works</span>
-    <h2 class="t" id="how-h">Fixed rules, real data</h2>
-    <p class="pl-sub">A plain description, so you know what you are getting.</p>
+    <h2 class="t" id="how-h">How your day is built</h2>
     <div class="pl-how">
-      <div><span class="pl-num">01</span><h3>You describe the day</h3><p>Pick who is coming, what you like, the date and the area. Nothing you pick leaves your browser.</p></div>
+      <div><span class="pl-num">01</span><h3>You describe the day</h3><p>Pick who is coming, what you like, the date and the area. Your choices are saved in the plan&rsquo;s link so you can share it.</p></div>
       <div><span class="pl-num">02</span><h3>Fixed rules build it</h3><p>The planner reads the tour schedules on ShoreList, the events listed for your date, the opening hours on our guides and the sunset calculated for your date. What you like is placed first.</p></div>
       <div><span class="pl-num">03</span><h3>You check and book</h3><p>Tours link straight to booking, where you see the spots left. Hours and conditions can change, so confirm with each place before you go.</p></div>
     </div>
@@ -417,14 +416,15 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
   /* ---- brief ---- */
   function lbl(g){var c=d.querySelector('.pl-chips[data-group="'+g+'"] .pl-chip[aria-pressed=true]');return c?c.textContent.trim():sel[g][0];}
   function brief(){
-    var s=[], date=$('trip-input').value;
-    if(sel.who.length)s.push('Group: '+sel.who[0]+'.');
-    if(sel.like.length)s.push('We like '+list(sel.like)+'.');
-    if(sel.day.length||sel.part.length||date)s.push('Visiting '+(date?'on '+niceDate(date):(sel.day[0]||'soon'))+(sel.part.length?', planning '+sel.part[0]:'')+'.');
+    var s=[], date=$('trip-input').value, when=date?'on '+niceDate(date):sel.day[0]||'', one=[];
+    if(sel.who.length||sel.like.length||when||sel.part.length){
+      var t=(sel.who[0]||'visitors')+(sel.like.length?' who enjoy '+list(sel.like):'')+(when?', visiting '+when:'')+(sel.part.length&&sel.part[0]!=='a full day'?', for '+sel.part[0]:'');
+      s.push(t.charAt(0).toUpperCase()+t.slice(1)+'.');
+    }
+    ['area','budget'].forEach(function(g){var v=lbl(g);if(sel[g].length&&v!=='Any')one.push(g==='budget'?v.charAt(0).toLowerCase()+v.slice(1):v);});
+    if(sel.move.length)one.push(sel.move[0]==='walking'?'on foot':'by car');
+    if(one.length)s.push(one.join(', ').replace(/^./,function(c){return c.toUpperCase();})+'.');
     if(sel.mode.length)s.push('Planning for rain.');
-    if(sel.area.length)s.push('Area: '+lbl('area')+'.');
-    if(sel.budget.length)s.push('Budget: '+lbl('budget')+'.');
-    if(sel.move.length)s.push('Getting around: '+lbl('move')+'.');
     if(s.length&&sel.day[0]==='today'&&liveText)s.push('Conditions right now: '+liveText+'.');
     return s.join(' ').slice(0,600);
   }
@@ -550,7 +550,7 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
   function clk(n){var h=Math.floor(n/60),m=n%60;return (h%12||12)+':'+('0'+m).slice(-2)+(h<12?' AM':' PM');}
   /* The day at a glance: one line from the first stop to the last, light until the calculated sunset. */
   function sky(plan){
-    var pts=(plan.items||[]).map(function(it,i){return {i:i,m:toMin(it.time),n:it.name,c:(it.tags||[]).indexOf('Calculated')>-1};}).filter(function(p){return p.m!=null&&!p.c;});
+    var pts=(plan.items||[]).map(function(it,i){return {i:i,m:toMin(it.time),n:it.name,c:!!it.sun};}).filter(function(p){return p.m!=null&&!p.c;});
     if(pts.length<2||plan.sunset==null)return '';
     var a=Math.min(pts[0].m,plan.sunset)-30, z=Math.max(pts[pts.length-1].m,plan.sunset)+30, pv=function(m){return (m-a)/(z-a)*100;}, pc=function(m){return pv(m).toFixed(2)+'%';};
     var lab=function(m,t){var v=pv(m);return '<span class="'+(v<14?'l0':v>86?'l1':'')+'" style="left:'+pc(m)+'">'+t+'</span>';};
@@ -577,7 +577,7 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
         if(!links)links='<a href="/things-to-do">Browse things to do &rarr;</a><a href="/shore-picks">Shore Picks &rarr;</a>';
         if(item.src&&srcs.indexOf(item.src)<0)srcs.push(item.src);
         if(ph&&credits.every(function(x){return x.by!==ph.by||x.url!==ph.url;}))credits.push(ph);
-        h+='<li class="pl-day pl-reveal" id="stop-'+i+'"><time>'+esc(item.time||'')+'</time><div><h3>'+esc(item.name||'')+'</h3>'+((item.tags||[]).length?'<p class="pl-meta">'+(item.tags||[]).slice(0,3).map(esc).join(' &middot; ')+'</p>':'')+(item.description?'<p>'+esc(item.description)+'</p>':'')+'<div class="pl-dlinks">'+links+'</div>'+(ph?'<figure class="pl-ph"><img src="'+esc(ph.src)+'" alt="" width="480" height="360" loading="lazy" decoding="async"/></figure>':'')+'</div></li>';
+        h+='<li class="pl-day pl-reveal" id="stop-'+i+'"><time>'+esc(item.time||'')+'</time><div><h3>'+esc(item.name||'')+'</h3>'+((item.tags||[]).length?'<p class="pl-meta">'+(item.tags||[]).slice(0,3).map(esc).join(' &middot; ')+'</p>':'')+(item.description?'<p>'+esc(item.description)+'</p>':'')+'<div class="pl-dlinks">'+links+'</div></div>'+(ph?'<figure class="pl-ph"><img src="'+esc(ph.src)+'" alt="" width="480" height="360" loading="lazy" decoding="async"/></figure>':'')+'</li>';
       });
       h+='</ol>';
       if(credits.length)h+='<p class="pl-credits">Photos: '+credits.map(function(x){return esc(x.by)+', <a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.lic)+'<span class="vh"> (opens in a new tab)</span></a>';}).join('; ')+'</p>';
