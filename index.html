@@ -737,7 +737,7 @@ img.lx-in{animation:lx-fade .7s var(--lx-ease) both}
 .lx-rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--lx-ease),transform .8s var(--lx-ease)}
 .lx-rv.lx-on{opacity:1;transform:none}
 /* top progress bar for navigation */
-#lx-bar{position:fixed;left:0;top:0;height:3px;width:100%;z-index:100000;transform:scaleX(0);transform-origin:0 50%;background:#B5362F;pointer-events:none;opacity:0}
+#lx-bar{position:fixed;left:0;top:0;height:3px;width:100%;z-index:100000;transform:scaleX(0);transform-origin:0 50%;background:var(--sl-aqua,#85CED1);pointer-events:none;opacity:0}
 #lx-bar.go{opacity:1;transform:scaleX(.82);transition:transform 6s cubic-bezier(.1,.7,.1,1)}
 #lx-bar.done{opacity:0;transform:scaleX(1);transition:transform .25s,opacity .5s .25s}
 /* branded first-visit splash */
@@ -770,7 +770,7 @@ nav.sl-hdr,.ev-nav{view-transition-name:sl-chrome}
 @keyframes lx-vt-in{from{opacity:0;transform:translateY(8px)}}
 /* scroll-driven reading progress (no JS) */
 @supports(animation-timeline:scroll()){
- html::after{content:"";position:fixed;left:0;top:0;height:2px;width:100%;z-index:99990;background:#B5362F;transform-origin:0 50%;transform:scaleX(0);animation:lx-read linear both;animation-timeline:scroll(root)}
+ html::after{content:none;position:fixed;left:0;top:0;height:2px;width:100%;z-index:99990;background:#B5362F;transform-origin:0 50%;transform:scaleX(0);animation:lx-read linear both;animation-timeline:scroll(root)}
  @keyframes lx-read{to{transform:scaleX(1)}}
 }
 
@@ -857,21 +857,21 @@ body[data-cat] .hero{min-height:420px}
 /* ---- unified site header (built by luxe.js on every page except the home page) ---- */
 nav.sl-hdr{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:18px;min-height:64px;padding:0 clamp(16px,3.2vw,40px)!important;background:#0E1F33!important;border-bottom:1px solid rgba(217,199,163,.12)!important;font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 nav.sl-hdr .sl-logo{font-family:"Libre Caslon Display",Georgia,serif;font-weight:400;font-size:1.42rem;letter-spacing:-.01em;color:#F4F1EA;text-decoration:none;line-height:1;white-space:nowrap}
-nav.sl-hdr .sl-logo span{color:#B5362F}
+nav.sl-hdr .sl-logo span{color:inherit}
 nav.sl-hdr .sl-links{display:flex;align-items:center;gap:clamp(12px,2vw,26px)}
-nav.sl-hdr .sl-links a{color:rgba(217,199,163,.86);text-decoration:none;font-size:.76rem;font-weight:500;letter-spacing:.09em;text-transform:uppercase;white-space:nowrap;padding:8px 0;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
-nav.sl-hdr .sl-links a:hover,nav.sl-hdr .sl-links a:focus-visible{color:#D9C7A3}
-nav.sl-hdr .sl-links a[aria-current="page"]{color:#D9C7A3;border-bottom-color:#D9C7A3}
-nav.sl-hdr .sl-links a.sl-cta{background:#F4F1EA;color:#0E1F33!important;border:1px solid #F4F1EA;border-radius:2px;padding:11px 18px;}
-nav.sl-hdr .sl-links a.sl-cta:hover{background:#D9C7A3;border-color:#D9C7A3}
-nav.sl-hdr .sl-burger{display:none;background:none;border:0;width:44px;height:44px;padding:11px 9px;cursor:pointer}
+nav.sl-hdr .sl-links a{color:rgba(217,199,163,.82);text-decoration:none;font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;display:inline-flex;align-items:center;min-height:48px;padding:0;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+nav.sl-hdr .sl-links a:hover,nav.sl-hdr .sl-links a:focus-visible{color:#F4F1EA;border-bottom-color:var(--sl-aqua,#85CED1)}
+nav.sl-hdr .sl-links a[aria-current="page"]{color:#F4F1EA;border-bottom-color:var(--sl-aqua,#85CED1)}
+nav.sl-hdr .sl-links a.sl-cta{margin-left:8px;background:#F4F1EA;color:#0E1F33!important;border:1px solid #F4F1EA;border-radius:2px;padding:0 24px;font-size:15px;text-transform:none;letter-spacing:.02em}
+nav.sl-hdr .sl-links a.sl-cta:hover,nav.sl-hdr .sl-links a.sl-cta:focus-visible{background:#D9C7A3;border-color:#D9C7A3;color:#0E1F33!important}
+nav.sl-hdr .sl-burger{display:none;background:none;border:0;width:48px;height:48px;padding:13px 11px;margin-right:-11px;cursor:pointer}
 nav.sl-hdr .sl-burger span{display:block;height:2px;background:#D9C7A3;border-radius:2px;margin:5px 0;transition:transform .25s,opacity .2s}
-@media (max-width:920px){
+@media (max-width:1024px){
  nav.sl-hdr .sl-burger{display:block}
  nav.sl-hdr .sl-links{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:8px clamp(16px,3.2vw,40px) 18px;background:#0E1F33;border-bottom:1px solid rgba(217,199,163,.12);display:none;}
  nav.sl-hdr.open .sl-links{display:flex}
- nav.sl-hdr .sl-links a{padding:14px 2px;font-size:.84rem;border-bottom:1px solid rgba(217,199,163,.08)}
- nav.sl-hdr .sl-links a.sl-cta{margin-top:14px;text-align:center;padding:14px 18px}
+ nav.sl-hdr .sl-links a{padding:0 2px;font-size:15px;letter-spacing:.02em;text-transform:none;border-bottom:1px solid rgba(217,199,163,.08)}
+ nav.sl-hdr .sl-links a.sl-cta{margin:16px 0 0;justify-content:center;padding:0 24px}
  nav.sl-hdr.open .sl-burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
  nav.sl-hdr.open .sl-burger span:nth-child(2){opacity:0}
  nav.sl-hdr.open .sl-burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
