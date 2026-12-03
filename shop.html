@@ -887,7 +887,8 @@ body.shop{--tile:#ECE6DB}
  .hero-start-grid .card h3{font-size:1rem}
 }
 /* product and tile photos sit on one warm ground; photos keep their true colors (no blend) */
-body.shop .card .ph,body.shop .hero-start-grid .card .ph,body.shop .cblock .cp,body.shop .town .tp,body.shop .mtile .tp,body.shop .bh-ph{background:var(--tile);isolation:isolate}
+body.shop a.cblock[data-coll] .cp{background:#fff}
+body.shop .card .ph,body.shop .hero-start-grid .card .ph,body.shop .town .tp,body.shop .mtile .tp,body.shop .bh-ph{background:var(--tile);isolation:isolate}
 body.shop .card .ph img{transition:transform .5s ease,opacity .35s}
 @media(hover:hover){body.shop .card:hover .ph img.p1{transform:scale(1.03)}body.shop .cblock:hover img,body.shop .town:hover img{transform:scale(1.03)}}
 body.shop .cblock img,body.shop .town img{transition:transform .5s ease}
