@@ -133,3 +133,12 @@ body.sl-std.ev-page main .fq-wrap>.sl-toc a:hover{color:#0E1F33}
 body.sl-std.ev-page main .fq-wrap>.sl-toc a[aria-current]{color:#0E1F33;font-weight:500}
 body.sl-std .fq-wrap>.sl-toc a[aria-current]::before{content:"";position:absolute;left:-21px;top:10px;bottom:10px;width:2px;background:#0E1F33}
 body.sl-std.ev-page .fq-hero .ev-hero-img,body.sl-std.ev-page .ev-hero-img[src*="wb-golden"]{object-position:50% 34%;filter:contrast(.95) brightness(.9) saturate(.9)}}
+/* v9: sharper Weather and FAQ photos, desktop tabs aligned to the heading */
+body.sl-std.ev-page .wx-hero .ev-hero-img{object-position:50% 50%}
+@media (max-width:899px){body.sl-std.ev-page .wx-hero .ev-hero-img{object-position:50% 45%}
+body.sl-std.ev-page .wx-hero::before{background:linear-gradient(180deg,rgba(14,31,51,.5) 0,rgba(14,31,51,.42) 34%,rgba(14,31,51,.58) 62%,#0E1F33 var(--wxh))}}
+@media (min-width:900px){body.sl-std.ev-page .wx-hero .ev-hero-img{object-position:50% 38%}
+body.sl-std.ev-page .wx-hero::before{background:linear-gradient(90deg,rgba(14,31,51,.8) 0,rgba(14,31,51,.62) 34%,rgba(14,31,51,.18) 56%,rgba(14,31,51,0) 72%)}
+body.sl-std .wx-hero .tabs{display:flex;gap:34px}
+body.sl-std .wx-hero .tabs button{flex:none;padding:8px 0!important;text-align:left}}
+@media (min-width:900px){body.sl-std.ev-page .ev-hero-img[src*="wb-twilight"]{object-position:50% 60%}}
