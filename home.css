@@ -238,8 +238,8 @@ body.home .cc-fab,body.home .cc{display:none!important}
 .hx-faq details[open]{border-color:rgba(14,31,51,.2)}
 .hx-faq summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:14px 22px;cursor:pointer;list-style:none;font-weight:500;font-size:1.02rem;color:var(--hn);border-radius:2px}
 .hx-faq summary::-webkit-details-marker{display:none}
-.hx-faq summary span{flex:none;width:30px;height:30px;border-radius:2px;display:grid;place-items:center;background:rgba(14,31,51,.07);color:var(--hred);font-size:1.25rem;font-weight:400;line-height:1;transition:transform .25s,background .25s}
-.hx-faq details[open] summary span{transform:rotate(45deg);background:rgba(181,54,47,.12)}
+.hx-faq summary span{flex:none;width:30px;height:30px;border-radius:2px;display:grid;place-items:center;background:rgba(14,31,51,.07);color:var(--hn);font-size:1.25rem;font-weight:400;line-height:1;transition:transform .25s,background .25s}
+.hx-faq details[open] summary span{transform:rotate(45deg);background:rgba(133,206,209,.35)}
 .hx-faq .faq-a-inner{padding:0 22px 22px;font-size:.96rem;line-height:1.8;color:var(--hink)}
 .hx-faq-more{margin-top:26px;text-align:center}
 
@@ -509,3 +509,5 @@ html:root{--sl-font-mono:'SL Mono','DM Mono',ui-monospace,'SFMono-Regular',Menlo
 /* Signal red is for errors and safety only: no red scroll bar on the homepage, and the page-change bar is aqua. */
 html::after{content:none!important;animation:none!important}
 #lx-bar{background:var(--sl-aqua,#85CED1)!important}
+/* One motion per page: the experiences strip moves, so the gull layer that flies over text stays off on the homepage. */
+body.home .sl-sky{display:none!important}
