@@ -329,3 +329,47 @@ body.town .aq-status{background:transparent!important;border:1px solid rgba(217,
 body.town .aq-status-dot{background:#D9C7A3!important;animation:none!important}
 body.town .aq-notice{background:rgba(217,199,163,.18)!important;border-color:rgba(217,199,163,.6)!important}
 body.town .aq-notice-ico svg{color:#0E1F33!important}
+/* design standard pass 3: small size 13, phone credit fix, text rows, section rhythm */
+body.town main :is(.hero-bc,.hero-breadcrumb,.hero-bc a,.hero-breadcrumb a,small,.t-src,.t-sr,.fact-l,.aq-h-sub,.aq-block-value,.aq-foot-text,.exp-price span,.exp-price-free,.t-near,figcaption,.ot-sub,.t-on-all small){font-size:13px!important}
+@media(max-width:768px){
+  body.town main :is(.sec-label,.exp-tag,.aa-tag,.hero-tag,.t-eye,.hero-credit,.ot-credit,.aq-status,.aq-block-label){font-size:12px!important}
+  body.town main :is(.hero-bc,.hero-breadcrumb,.hero-bc a,.hero-breadcrumb a,small,.t-src,.fact-l,.aq-h-sub,.aq-block-value,.aq-foot-text,.exp-price span,.exp-price-free,.t-near,figcaption,.ot-sub,.t-on-all small){font-size:13px!important}
+  body.town .hero .hero-credit{left:auto;right:16px;max-width:calc(100% - 32px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
+  body.town .hero{padding-bottom:56px}
+}
+/* text rows instead of photo-less boxes (standard 6) */
+body.town .t-cards,body.town .t-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;border-top:0}
+body.town .t-card,body.town .t-link{display:block;min-height:0;height:auto;padding:0;border:0;border-top:1px solid rgba(14,31,51,.16);border-radius:0;background:transparent;box-shadow:none;transform:none}
+body.town .t-card:hover,body.town .t-link:hover{background:transparent;border-color:rgba(14,31,51,.16)}
+body.town .t-card-b,body.town .t-link{padding:24px 0}
+body.town .t-link b,body.town .t-link span,body.town .t-link i{display:block}
+body.town .t-link b{color:#0E1F33;margin-bottom:8px}
+body.town .t-link span{color:#0E1F33;opacity:.82;margin-bottom:12px}
+body.town .t-link i{color:#1F6E73;font-weight:500;margin-top:0}
+body.town .t-link i::after{content:none}
+body.town .t-link:hover i,body.town .t-link:focus-visible i{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:768px){ body.town .t-cards,body.town .t-links{grid-template-columns:1fr} body.town .t-card-b,body.town .t-link{padding:20px 0} }
+/* section rhythm: mist bands for events and plan */
+body.town main>section.t-on,body.town main>section.t-plan{background:#E4F4F4}
+body.town .t-ev,body.town .t-ev-sk{background:#F4F1EA}
+/* events: one link out, not a second dark bar */
+body.town .t-on-all,body.town .t-on-all:hover{display:inline-flex;align-items:center;min-height:44px;margin-top:16px;padding:0;background:none;border:0;color:#1F6E73;font-weight:500;text-decoration:none}
+body.town .t-on-all span{color:#1F6E73;font-size:15px!important}
+body.town .t-on-all small{display:none}
+body.town .t-on-all:hover span{text-decoration:underline;text-underline-offset:3px}
+body.town .t-on-all::after{content:" \2192";margin-left:6px;color:#1F6E73}
+body.town .t-on-all svg{display:none}
+body.town .t-on-foot{display:none}
+/* faq merch line spacing */
+body.town .t-faq details+p{margin-top:32px}
+/* leftover colors to palette */
+body.town .t-ev-c{background:rgba(133,206,209,.25)}
+/* kure aquarium card: say it once */
+body.town .aq-ico,body.town .aq-status{display:none!important}
+body.town .aq-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:768px){ body.town .aq-grid{grid-template-columns:1fr} }
+body.town .aq-block{background:#F4F1EA}
+body.town .aq-block-value{color:#0E1F33}
+body.town .aq-block-value a{color:#1F6E73}
+/* brighter scrim on the overcast and dawn heroes; text side stays dark */
+body.town:is([data-town="carolina"],[data-town="kure"]) section.hero[data-photo] .scene-scrim{background:linear-gradient(90deg,rgba(14,31,51,.74) 0%,rgba(14,31,51,.44) 48%,rgba(14,31,51,.02) 100%),linear-gradient(180deg,rgba(14,31,51,0) 65%,rgba(14,31,51,.4) 100%)}
