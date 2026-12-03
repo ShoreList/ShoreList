@@ -3,8 +3,8 @@
 // Real, credited photos of Wilmington and its beaches from Wikimedia Commons, one per page,
 // copied to Shopify Files as shorelist-cat2-<slug>.jpg. Sizes use Shopify's _WxH suffix.
 const CDN = 'https://cdn.shopify.com/s/files/1/0686/5213/8580/files/';
-const CAT3 = new Set(['scooter-rentals', 'fat-bike-rentals', 'beach-chairs']);
-export const PHOTO = (slug, size) => CDN + (CAT3.has(slug) ? 'shorelist-cat3-' : 'shorelist-cat2-') + slug + (size ? '_' + size : '') + '.jpg';
+const PREFIX = { 'scooter-rentals': 'shorelist-cat4-', 'beach-chairs': 'shorelist-cat4-', 'fat-bike-rentals': 'shorelist-cat3-' };
+export const PHOTO = (slug, size) => CDN + (PREFIX[slug] || 'shorelist-cat2-') + slug + (size ? '_' + size : '') + '.jpg';
 // slug: [author, licence, Commons file name]
 export const PHOTO_CREDIT = {
   'ghost-tours': ['Geakins', 'CC BY-SA 4.0', 'Downtown_Wilmington_Historic_District.jpg'],
