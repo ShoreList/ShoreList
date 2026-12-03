@@ -20,6 +20,8 @@ for (const [w, h, dpr, mobile] of [[390, 844, 3, true], [320, 640, 2, true], [14
   await send('Emulation.setUserAgentOverride', { userAgent: mobile ? iphone : 'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36' });
   await send('Emulation.setTouchEmulationEnabled', { enabled: mobile });
   await send('Page.navigate', { url: URL_ + '?shot=' + w }); await sleep(6000);
+  const drop = await ev(`(()=>{const out=[];document.querySelectorAll('body > *').forEach(e=>{const cs=getComputedStyle(e);if(cs.position==='fixed'&&(e.tagName==='IFRAME'||e.querySelector('iframe'))){out.push(e.tagName+'#'+e.id+' '+(e.querySelector('iframe')||e).src);e.remove()}});return out})()`);
+  console.log(w, 'removed preview-only fixed iframes:', JSON.stringify(drop));
   // scroll the whole page slowly so reveals and lazy images run, like a visitor would
   await ev(`(async()=>{for(let y=0;y<document.body.scrollHeight;y+=${Math.round(h * 0.6)}){scrollTo(0,y);await new Promise(r=>setTimeout(r,250))}scrollTo(0,0)})()`); await sleep(2500);
   for (const sel of ['#plan-visit', '#tonight-rails']) {
