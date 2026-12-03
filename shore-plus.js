@@ -556,6 +556,7 @@
       '.sl-lead button{border:1px solid #0E1F33;border-radius:2px;background:#0E1F33;color:#F4F1EA;font:500 .9rem "DM Sans",system-ui,sans-serif;letter-spacing:.02em;min-height:48px;padding:13px 26px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}.sl-lead button:hover{background:#85CED1;border-color:#85CED1;color:#0E1F33}' +
       '.sl-lead .msg{flex-basis:100%;min-height:1.4em;margin:6px 0 0;color:#0E1F33;font-weight:500;font-size:.92rem}' +
       '.sl-lead .cr{position:absolute;right:12px;bottom:10px;margin:0;padding:3px 8px;border-radius:2px;background:rgba(14,31,51,.72);font:400 .7rem var(--sl-font-mono,"DM Mono",ui-monospace,"SFMono-Regular",Menlo,monospace);letter-spacing:.04em;color:#F4F1EA}' +
+      '@media(max-width:520px){.sl-lead form{flex-direction:column;align-items:stretch}.sl-lead input{min-width:0}.sl-lead button{width:100%}}' +
       '.sl-lead .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}';
     document.head.appendChild(st);
     var s = document.createElement('section'); s.className = 'sl-lead'; s.setAttribute('aria-label', 'Email signup');
