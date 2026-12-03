@@ -56,26 +56,31 @@
     var set = new Date((jt + Math.acos(cw) / rad / 360 - 2440587.5) * 864e5);
     try { return new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' }).format(set); } catch (x) { return ''; }
   }
-  /* Multi-day listings: read the schedule text. Unknown wording counts as running, so a listing is never hidden by a phrase we cannot parse. */
+  /* Multi-day listings: read the schedule text. Unknown wording counts as running, so a listing is never hidden by a phrase we cannot parse.
+     For tonight (night = true) the answer is the evening start time it found, true when the text gives no time, or false. */
   function runsOn(e, day, night) {
     if (e.start === e.end) return true;
     var s = e.sched || '', d = utc(day), mon = MON[d.getUTCMonth()], dd = String(d.getUTCDate()), x = d.getUTCDay(), m, cur, re;
-    function late(h, ap) { return !ap || (ap === 'pm' && +h % 12 >= 4); }
-    var list = /^[A-Z][a-z]{2} \d{1,2}(?:, (?:[A-Z][a-z]{2} )?\d{1,2})+\b/.exec(s);
-    if (list) { re = /([A-Z][a-z]{2})|(\d{1,2})/g; while ((m = re.exec(list[0]))) { if (m[1]) cur = m[1]; else if (cur === mon && m[2] === dd) return true; } return false; }
+    function eve(txt) {
+      var t, tr = /(\d{1,2})(?::(\d\d))?\s*([ap])\.?m\b/gi, any = false;
+      while ((t = tr.exec(txt || ''))) { any = true; if (/p/i.test(t[3]) && +t[1] % 12 >= 4) return t[1] + ':' + (t[2] || '00') + ' PM'; }
+      return !any;
+    }
+    var list = /^[A-Z][a-z]{2} \d{1,2}(?:(?:,? and|,| &) (?:[A-Z][a-z]{2} )?\d{1,2})+\b/.exec(s);
+    if (list) { re = /([A-Z][a-z]{2})|(\d{1,2})/g; while ((m = re.exec(list[0]))) { if (m[1] && m[1] !== 'and') cur = m[1]; else if (m[2] && cur === mon && m[2] === dd) return true; } return false; }
     var not = /\(not ([^)]*)\)/.exec(s);
     if (not) { re = /([A-Z][a-z]{2})|(\d{1,2})/g; while ((m = re.exec(not[1]))) { if (m[1]) cur = m[1]; else if (cur === mon && m[2] === dd) return false; } }
-    /* "Sat Dec 12 2 pm" style extra shows; for tonight only an evening (or untimed) start counts. */
-    var extra = /\b(?:Sun|Mon|Tue|Wed|Thu|Fri|Sat) ([A-Z][a-z]{2}) (\d{1,2})\b(?: (\d{1,2})(?::\d\d)? ?([ap]m))?/g;
-    while ((m = extra.exec(s))) if (m[1] === mon && m[2] === dd && (!night || late(m[3], m[4]))) return true;
+    /* "Sat Dec 12 2 pm" style extra shows. */
+    var extra = /\b(?:Sun|Mon|Tue|Wed|Thu|Fri|Sat) ([A-Z][a-z]{2}) (\d{1,2})\b((?: (?:at )?\d{1,2}(?::\d\d)? ?[ap]\.?m\b)*)/gi;
+    while ((m = extra.exec(s))) if (m[1] === mon && m[2] === dd) { var ev = night ? eve(m[3]) : true; if (ev) return ev; }
     var body = s.replace(extra, '');
-    /* "Fri and Sat 7:30 pm, Sun 2:00 pm" or "Wed to Sat 7:30 pm": day groups, each with its own time. */
+    /* "Fri and Sat 7:30 pm, Sun 2:00 pm" or "Wed to Sat 7:30 pm": day groups, each with its own times. */
     if (/^(?:Sun|Mon|Tue|Wed|Thu|Fri|Sat)\b/.test(body)) {
-      re = /\b(Sun|Mon|Tue|Wed|Thu|Fri|Sat)(?: to (Sun|Mon|Tue|Wed|Thu|Fri|Sat)|((?:(?:,| and) (?:Sun|Mon|Tue|Wed|Thu|Fri|Sat))*))\b(?: (\d{1,2})(?::\d\d)? ?([ap]m))?/g;
+      re = /\b(Sun|Mon|Tue|Wed|Thu|Fri|Sat)(?: to (Sun|Mon|Tue|Wed|Thu|Fri|Sat)|((?:(?:,| and) (?:Sun|Mon|Tue|Wed|Thu|Fri|Sat))*))\b([^;]*?)(?=(?:,|;)?\s*\b(?:Sun|Mon|Tue|Wed|Thu|Fri|Sat)\b|;|$)/g;
       while ((m = re.exec(body))) {
         var a = DOW.indexOf(m[1]), b = m[2] ? DOW.indexOf(m[2]) : a;
         var on = m[2] ? (a <= b ? x >= a && x <= b : x >= a || x <= b) : [m[1]].concat((m[3] || '').match(/\w{3}/g) || []).indexOf(DOW[x]) >= 0;
-        if (on && (!night || late(m[4], m[5]))) return true;
+        if (on) { var r = night ? eve(m[4]) : true; if (r) return r; }
       }
       return false;
     }
@@ -93,7 +98,14 @@
     if (dow === 6) { fri = plus(today, -1); sun = plus(today, 1); }
     if (dow === 0) { fri = plus(today, -2); sun = today; }
     var src = all.filter(checked);
-    var tonight = src.filter(function (e) { return e.start <= today && e.end >= today && evening(e) && runsOn(e, today, true); });
+    var tonight = [];
+    src.forEach(function (e) {
+      if (e.start > today || e.end < today) return;
+      var r = runsOn(e, today, true), t = typeof r === 'string' ? r : e.time;
+      if (!r || !evening({ time: t })) return;
+      if (t !== e.time) { var c = {}; for (var k in e) c[k] = e[k]; c.time = t; e = c; }
+      tonight.push(e);
+    });
     tonight.sort(function (a, b) { return clockMin(a.time) - clockMin(b.time); });
     var seen = {}, from = today > fri ? today : fri;
     if (today >= fri) tonight.slice(0, 4).forEach(function (e) { seen[e.id] = 1; seen.any = 1; });
