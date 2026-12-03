@@ -307,7 +307,7 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
 <section class="pl-sec" id="builder" aria-labelledby="builder-h">
   <div class="wrap">
     <h2 class="t" id="builder-h">A few quick questions, <em>then your plan</em></h2>
-    <p class="pl-sub">Tap what fits. Your answers become a short brief, shown on the right, and that brief is all the planner sees.</p>
+    <p class="pl-sub">Tap what fits. Your choices show on the right as you go.</p>
     <div class="pl-chips" id="pl-quick" role="group" aria-label="Start from a common question" style="margin-bottom:18px">
       <button type="button" class="pl-chip" data-q="tonight">Tonight</button>
       <button type="button" class="pl-chip" data-q="weekend">This weekend</button>
@@ -369,7 +369,7 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
 
         <fieldset class="pl-step" id="step-shape">
           <legend><span class="pl-num" aria-hidden="true">4</span>Shape the day</legend>
-          <p class="pl-hint">Optional. Tonight, the weekend, and a rain plan are built from ShoreList pages. One day still asks the planner.</p>
+          <p class="pl-hint">Optional. A rain plan keeps to indoor stops. Walking keeps the day to one area.</p>
           <span class="pl-lab" id="lab-mode">Plan</span>
           <div class="pl-chips" data-group="mode" data-mode="one" role="group" aria-labelledby="lab-mode">
             <button type="button" class="pl-chip" aria-pressed="false" data-v="tonight">Tonight</button>
@@ -617,8 +617,8 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
         if(liveCat[c]>0)tags='<span class="ok">Bookable on ShoreList now</span>'+tags;
         links+='<a class="main" href="/things-to-do/'+c+'">'+(liveCat[c]>0?'See times and book':'See options')+' &rarr;</a>';
       }
-      if(item.main){links+='<a class="main" href="'+esc(item.main[0])+'">'+esc(item.main[1])+' &rarr;</a>';if(item.tour)tags='<span class="ok">Book on ShoreList</span>'+tags;}
-      (item.links||[]).forEach(function(l){var x=/^https:/.test(l[0]);links+='<a href="'+esc(l[0])+'"'+(x?' target="_blank" rel="noopener"':'')+'>'+esc(l[1])+(x?' <span class="vh">(opens in a new tab)</span>':'')+' &rarr;</a>';});
+      if(item.main)links+='<a class="main" href="'+esc(item.main[0])+'">'+esc(item.main[1])+' &rarr;</a>';
+      (item.links||[]).forEach(function(l){var x=/^https:/.test(l[0]);links+='<a href="'+esc(l[0])+'"'+(x?' target="_blank" rel="noopener"':'')+'>'+esc(l[1])+' &rarr;'+(x?'<span class="vh"> (opens in a new tab)</span>':'')+'</a>';});
       if(!links)links='<a href="/things-to-do">Browse things to do &rarr;</a><a href="/shore-picks">Shore Picks &rarr;</a>';
       h+='<li class="pl-day"><time>'+esc(item.time||'')+'</time><span class="dot" aria-hidden="true"></span><article class="pl-dcard"><h3>'+esc(item.name||'')+'</h3>'+(item.description?'<p>'+esc(item.description)+'</p>':'')+(tags?'<div class="pl-tags">'+tags+'</div>':'')+'<div class="pl-dlinks">'+links+'</div></article></li>';
     });
