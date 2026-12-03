@@ -59,10 +59,12 @@
     var s = e.sched || '', d = utc(day), mon = MON[d.getUTCMonth()], dd = String(d.getUTCDate()), x = d.getUTCDay();
     var list = /^([A-Z][a-z]{2}) (\d{1,2}(?:, \d{1,2})+)\b/.exec(s);
     if (list) return list[1] === mon && list[2].split(/,\s*/).indexOf(dd) >= 0;
+    var days = /^((?:Sun|Mon|Tue|Wed|Thu|Fri|Sat)(?:(?:,| and) (?:Sun|Mon|Tue|Wed|Thu|Fri|Sat))*)\b/.exec(s);
+    if (days) return days[1].split(/,\s*| and /).indexOf(DOW[x]) >= 0;
     if (/^Daily\b/.test(s)) return true;
     if (!/^Nightly\b/.test(s)) return false;
-    var not = /\(not ([A-Z][a-z]{2}) ([^)]*)\)/.exec(s);
-    if (not && not[1] === mon && not[2].split(/\D+/).indexOf(dd) >= 0) return false;
+    var not = /\(not ([^)]*)\)/.exec(s), m, cur = '';
+    if (not) { var re = /([A-Z][a-z]{2})|(\d{1,2})/g; while ((m = re.exec(not[1]))) { if (m[1]) cur = m[1]; else if (cur === mon && m[2] === dd) return false; } }
     var rg = /\b(Sun|Mon|Tue|Wed|Thu|Fri|Sat) to (Sun|Mon|Tue|Wed|Thu|Fri|Sat)\b/.exec(s);
     if (!rg) return true;
     var a = DOW.indexOf(rg[1]), b = DOW.indexOf(rg[2]);
@@ -78,11 +80,16 @@
     if (dow === 0) { fri = plus(today, -2); sun = today; }
     var src = all.filter(checked);
     var tonight = src.filter(function (e) { return e.start <= today && e.end >= today && evening(e) && runsOn(e, today); });
-    var seen = {};
-    tonight.forEach(function (e) { seen[e.id] = 1; });
-    var weekend = src.filter(function (e) { return e.start <= sun && e.end >= fri && e.end >= today && !seen[e.id]; });
+    tonight.sort(function (a, b) { return clockMin(a.time) - clockMin(b.time); });
+    var seen = {}, from = today > fri ? today : fri;
+    if (today >= fri) tonight.forEach(function (e) { seen[e.id] = 1; seen.any = 1; });
+    var weekend = src.filter(function (e) {
+      if (e.start > sun || e.end < from || seen[e.id]) return false;
+      for (var dd = from; dd <= sun; dd = plus(dd, 1)) if (e.start <= dd && e.end >= dd && runsOn(e, dd)) return true;
+      return false;
+    });
     weekend.sort(function (a, b) {
-      var am = a.end !== a.start ? 1 : 0, bm = b.end !== b.start ? 1 : 0;
+      var am = a.start < fri && a.end !== a.start ? 1 : 0, bm = b.start < fri && b.end !== b.start ? 1 : 0;
       if (am !== bm) return am - bm;
       if (a.start !== b.start) return a.start < b.start ? -1 : 1;
       if (!!a.time !== !!b.time) return a.time ? -1 : 1;
@@ -94,7 +101,7 @@
     var ss = sunset(today);
     if (sl && ss) { sl.lastChild.textContent = 'Sunset ' + ss; sl.title = 'Calculated for Wilmington, NC'; sl.hidden = false; }
     tn.innerHTML = tonight.length ? tonight.slice(0, 4).map(function (e) { return railCard(e, today, true); }).join('') : '<li class="tn-note">Nothing timed is on the calendar for this evening yet.</li>';
-    we.innerHTML = weekend.length ? weekend.slice(0, 6).map(function (e) { return railCard(e, today, false); }).join('') : '<li class="tn-note">No weekend listings are on the calendar yet. <a href="/events">Open the events guide</a>.</li>';
+    we.innerHTML = weekend.length ? weekend.slice(0, 6).map(function (e) { return railCard(e, today, false); }).join('') : '<li class="tn-note">' + (seen.any ? 'The rest of this weekend is in the Tonight list. ' : 'No weekend listings are on the calendar yet. ') + '<a href="/events">Open the events guide</a>.</li>';
     tn.removeAttribute('aria-busy');
     we.removeAttribute('aria-busy');
   }

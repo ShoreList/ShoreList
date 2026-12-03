@@ -134,7 +134,6 @@ body.home .cc-fab,body.home .cc{display:none!important}
 .tn-foot a{color:var(--hn);font-weight:500;text-decoration:underline;text-decoration-color:rgba(14,31,51,.3);text-underline-offset:3px}
 .tn-foot a:hover{text-decoration-color:currentColor}
 .tn-note a{color:inherit;text-decoration:underline;text-underline-offset:3px}
-.pv-g .pv-ph img{object-position:50% 18%}
 @media(max-width:560px){.tn-night{padding:22px 18px 18px}.tn-row{grid-template-columns:70px minmax(0,1fr) 16px;gap:12px;padding:15px 2px}.tn-night .tn-when b{font-size:1.45rem}.tn-what b{font-size:1.06rem}}
 @media(prefers-reduced-motion:reduce){.tn-row,.tn-go,.tn-plan,.tn-plan svg{transition:none}}
 /* ---------- beach report frame (cards are drawn by beachwx.js) ---------- */
@@ -512,6 +511,7 @@ html:root{--sl-font-mono:'SL Mono','DM Mono',ui-monospace,'SFMono-Regular',Menlo
 /* Plan your visit, Dec 3 polish: anchored sections clear the sticky nav; feature photo framed on the island; photo and map treatment for the bottom row */
 #tonight-rails,#this-week{scroll-margin-top:72px}
 .pv-feature .pv-ph img{object-position:34% 50%}
+.pv-g .pv-ph img{object-position:50% 18%}
 .pv-feature.pv-photo::after{background:linear-gradient(180deg,rgba(10,22,38,.18) 0%,rgba(10,22,38,0) 30%,rgba(10,22,38,.5) 62%,rgba(10,22,38,.92) 100%)}
 .pv-map{justify-content:flex-end!important}
 .pv-map-art{position:absolute;z-index:1;top:22px;left:22px;right:22px;bottom:92px;display:flex;justify-content:center;align-items:flex-start;pointer-events:none}
