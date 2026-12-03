@@ -61,22 +61,32 @@
   function runsOn(e, day, night) {
     if (e.start === e.end) return true;
     var s = e.sched || '', d = utc(day), mon = MON[d.getUTCMonth()], dd = String(d.getUTCDate()), x = d.getUTCDay(), m, cur, re;
+    /* First evening start time in a piece of schedule text; the end of a range ("10 am to 5 pm") is never a start. */
     function eve(txt) {
-      var t, tr = /(\d{1,2})(?::(\d\d))?\s*([ap])\.?m\b/gi, any = false;
-      while ((t = tr.exec(txt || ''))) { any = true; if (/p/i.test(t[3]) && +t[1] % 12 >= 4) return t[1] + ':' + (t[2] || '00') + ' PM'; }
+      var t, tr = /(\d{1,2})(?::(\d\d))?\s*(?:([ap])\.?m\b)?(?:\s*(?:to|until|-)\s*\d{1,2}(?::\d\d)?\s*(?:([ap])\.?m\b)?)?/gi, any = false;
+      while ((t = tr.exec(txt || ''))) {
+        var ap = t[3] || t[4] || ((/([ap])\.?m\b/i.exec(txt.slice(t.index)) || [])[1]);
+        if (!ap) continue;
+        any = true;
+        if (/p/i.test(ap) && +t[1] % 12 >= 4) return t[1] + ':' + (t[2] || '00') + ' PM';
+      }
       return !any;
     }
-    var list = /^[A-Z][a-z]{2} \d{1,2}(?:(?:,? and|,| &) (?:[A-Z][a-z]{2} )?\d{1,2})+\b/.exec(s);
-    if (list) { re = /([A-Z][a-z]{2})|(\d{1,2})/g; while ((m = re.exec(list[0]))) { if (m[1] && m[1] !== 'and') cur = m[1]; else if (m[2] && cur === mon && m[2] === dd) return true; } return false; }
+    var list = /^(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{1,2}(?:(?:,? and|,| &) (?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) )?\d{1,2})+\b/.exec(s);
+    if (list) {
+      re = /(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)|(\d{1,2})/g;
+      while ((m = re.exec(list[0]))) { if (m[1]) cur = m[1]; else if (cur === mon && m[2] === dd) return night ? eve(s.slice(list[0].length)) : true; }
+      return false;
+    }
     var not = /\(not ([^)]*)\)/.exec(s);
-    if (not) { re = /([A-Z][a-z]{2})|(\d{1,2})/g; while ((m = re.exec(not[1]))) { if (m[1]) cur = m[1]; else if (cur === mon && m[2] === dd) return false; } }
+    if (not) { re = /(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)|(\d{1,2})/g; while ((m = re.exec(not[1]))) { if (m[1]) cur = m[1]; else if (cur === mon && m[2] === dd) return false; } }
     /* "Sat Dec 12 2 pm" style extra shows. */
-    var extra = /\b(?:Sun|Mon|Tue|Wed|Thu|Fri|Sat) ([A-Z][a-z]{2}) (\d{1,2})\b((?: (?:at )?\d{1,2}(?::\d\d)? ?[ap]\.?m\b)*)/gi;
+    var extra = /\b(?:Sun|Mon|Tue|Wed|Thu|Fri|Sat) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{1,2})\b((?: (?:at )?\d{1,2}(?::\d\d)? ?[ap]\.?m\b)*)/gi;
     while ((m = extra.exec(s))) if (m[1] === mon && m[2] === dd) { var ev = night ? eve(m[3]) : true; if (ev) return ev; }
     var body = s.replace(extra, '');
     /* "Fri and Sat 7:30 pm, Sun 2:00 pm" or "Wed to Sat 7:30 pm": day groups, each with its own times. */
     if (/^(?:Sun|Mon|Tue|Wed|Thu|Fri|Sat)\b/.test(body)) {
-      re = /\b(Sun|Mon|Tue|Wed|Thu|Fri|Sat)(?: to (Sun|Mon|Tue|Wed|Thu|Fri|Sat)|((?:(?:,| and) (?:Sun|Mon|Tue|Wed|Thu|Fri|Sat))*))\b([^;]*?)(?=(?:,|;)?\s*\b(?:Sun|Mon|Tue|Wed|Thu|Fri|Sat)\b|;|$)/g;
+      re = /\b(Sun|Mon|Tue|Wed|Thu|Fri|Sat)(?:(?: to | through |\s*-\s*)(Sun|Mon|Tue|Wed|Thu|Fri|Sat)|((?:(?:,| and) (?:Sun|Mon|Tue|Wed|Thu|Fri|Sat))*))\b([^;]*?)(?=(?:,|;)?\s*\b(?:Sun|Mon|Tue|Wed|Thu|Fri|Sat)\b|;|$)/g;
       while ((m = re.exec(body))) {
         var a = DOW.indexOf(m[1]), b = m[2] ? DOW.indexOf(m[2]) : a;
         var on = m[2] ? (a <= b ? x >= a && x <= b : x >= a || x <= b) : [m[1]].concat((m[3] || '').match(/\w{3}/g) || []).indexOf(DOW[x]) >= 0;
@@ -84,7 +94,7 @@
       }
       return false;
     }
-    var rg = /\b(Sun|Mon|Tue|Wed|Thu|Fri|Sat) to (Sun|Mon|Tue|Wed|Thu|Fri|Sat)\b/.exec(s);
+    var rg = /\b(Sun|Mon|Tue|Wed|Thu|Fri|Sat)(?: to | through |\s*-\s*)(Sun|Mon|Tue|Wed|Thu|Fri|Sat)\b/.exec(s);
     if (!rg) return true;
     var ra = DOW.indexOf(rg[1]), rb = DOW.indexOf(rg[2]);
     return ra <= rb ? x >= ra && x <= rb : x >= ra || x <= rb;
