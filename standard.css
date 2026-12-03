@@ -155,3 +155,17 @@ body.sl-std.ev-page .ev-hero-img[src*="wb-twilight"]{transform:scale(1.22);trans
 @media (max-width:899px){body.sl-std.ev-page .wx-hero{min-height:max(600px,80svh);display:flex;flex-direction:column;justify-content:flex-end;padding-top:170px}
 body.sl-std.ev-page .wx-hero .ev-hero-img{object-position:50% 50%;transform:scale(1.25);transform-origin:50% 100%}
 body.sl-std.ev-page .wx-hero::before{background:linear-gradient(0deg,#0E1F33 0,rgba(14,31,51,.86) 40%,rgba(14,31,51,.5) 62%,rgba(14,31,51,0) 80%)}}
+/* v11: larger headlines, sans eyebrow in Sand, softer scrims, toned sunrise, dunes photo on FAQ, navy contents links on phone */
+body.sl-std.ev-page .ev-eye{font-family:'DM Sans',system-ui,sans-serif!important;font-size:.8125rem!important;font-weight:500;letter-spacing:.16em!important;color:#D9C7A3!important}
+body.sl-std.ev-page .ev-hero-sub h1{font-size:clamp(2.6rem,9.6vw,2.875rem);line-height:1.04;letter-spacing:-.022em}
+@media (min-width:900px){body.sl-std.ev-page .ev-hero-sub h1{font-size:clamp(3.6rem,5.3vw,4.75rem);line-height:1.02;letter-spacing:-.025em}
+body.sl-std.ev-page .ev-hero-sub .ev-wrap>*{max-width:46rem}}
+body.sl-std.ev-page .hero-credit{color:rgba(244,241,234,.7)!important}
+body.sl-std.ev-page .wx-hero .ev-hero-img{filter:saturate(.8) brightness(.94) contrast(.96)}
+body.sl-std .wx-sec .upd{margin-top:28px;font-size:.875rem;color:#5B6573}
+body.sl-std .wx-sec .upd a{color:#0E1F33}
+body.sl-std .wx-sec .upd time{display:inline;min-height:0;margin-right:.35em}
+body.sl-std.ev-page .ev-hero-img[src*="cb-dunes"]{filter:none;object-position:50% 62%;transform:none}
+@media (min-width:900px){body.sl-std.ev-page .fq-hero::before,body.sl-std.ev-page .ev-hero:has(.ev-hero-img[src*="cb-dunes"])::before{background:linear-gradient(90deg,rgba(14,31,51,.72) 0,rgba(14,31,51,.5) 34%,rgba(14,31,51,.08) 58%,rgba(14,31,51,0) 70%),linear-gradient(0deg,rgba(14,31,51,.5) 0,rgba(14,31,51,0) 36%)}}
+@media (max-width:899px){body.sl-std.ev-page .ev-hero-img[src*="cb-dunes"]{object-position:50% 50%}
+body.sl-std.ev-page main .sl-toc a{color:#0E1F33;text-decoration-color:#D9C7A3;text-decoration-thickness:1px;text-underline-offset:6px;font-weight:400}}
