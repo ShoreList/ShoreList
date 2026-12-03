@@ -13,16 +13,16 @@
   /* Every fact below is copied from a ShoreList page (linked). cost 'free' only where that page says so.
      w = windows the stop suits, in: indoors, car: needs a car from downtown, k: likes it matches. */
   var PLACES = [
-    { id: 'riverwalk', a: 'downtown', w: 'am pm sun', ph: 'riverwalk-bridge', cost: 'free', k: 'history relaxed food', n: 'Walk the Riverwalk', d: 'The Riverwalk runs nearly two miles along the Cape Fear River, from Nun Street to the Isabella Holmes Bridge, per the visitors bureau.', l: ['/downtown', 'Downtown guide'] },
+    { id: 'riverwalk', a: 'downtown', w: 'am pm sun', cost: 'free', src: 'Riverwalk length: Wilmington and Beaches visitors bureau', k: 'history relaxed food', n: 'Walk the Riverwalk', d: 'Nearly two miles along the Cape Fear River, from Nun Street to the Isabella Holmes Bridge.', l: ['/downtown', 'Downtown guide'] },
     { id: 'rail', a: 'downtown', w: 'am pm', h: [[780, 1020], [600, 1020], [600, 1020], [600, 1020], [600, 1020], [600, 1020], [600, 1020]], inn: 1, kid: 1, k: 'history', n: 'Wilmington Railroad Museum', d: 'Climb aboard a real 1911 steam locomotive and watch more than 20 model trains run on a 1,600 square foot layout. Indoors in any weather.', l: ['/wilmington-railroad-museum', 'Railroad Museum guide'] },
     { id: 'battleship', a: 'downtown', car: 1, w: 'am pm', h: 'ask', kid: 1, k: 'history', n: 'Battleship North Carolina', d: 'The World War II battleship is moored at 1 Battleship Road, across the river from downtown, and is open for self-guided tours. Check hours and tickets on its own site.', l: ['/things-to-do/museums', 'Museums guide'] },
     { id: 'cam', a: 'city', car: 1, w: 'am pm', h: 'ask', inn: 1, k: 'relaxed', n: 'Cameron Art Museum', d: 'An art museum at 3201 South 17th Street and a calm indoor choice when the weather turns.', l: ['/things-to-do/museums', 'Museums guide'] },
     { id: 'wb', a: 'wrightsville', w: 'am pm', beach: 1, ph: 'wb-golden', kid: 1, k: 'beach water active', n: 'Beach time at Wrightsville Beach', d: 'About 20 minutes from downtown. Check surf, tides and the flag on the live conditions page before you go.', l: ['/wrightsville-beach', 'Wrightsville Beach guide'], l2: ['/wilmington-weather', 'Live conditions'] },
-    { id: 'cb', a: 'carolina', w: 'am pm', beach: 1, ph: 'cb-dunes', cost: 'free', kid: 1, k: 'beach water', n: 'Beach time at Carolina Beach', d: 'The visitors bureau says there is no charge to access the beach. Check the flag and surf before you go.', l: ['/carolina-beach', 'Carolina Beach guide'], l2: ['/wilmington-weather', 'Live conditions'] },
+    { id: 'cb', a: 'carolina', w: 'am pm', beach: 1, ph: 'cb-dunes', cost: 'free', src: 'Carolina Beach access: Wilmington and Beaches visitors bureau', kid: 1, k: 'beach water', n: 'Beach time at Carolina Beach', d: 'Beach access has no charge here; parking is separate. Check the flag and surf before you go.', l: ['/carolina-beach', 'Carolina Beach guide'], l2: ['/wilmington-weather', 'Live conditions'] },
     { id: 'boardwalk', a: 'carolina', w: 'pm sun', kid: 1, k: 'food relaxed', n: 'Carolina Beach Boardwalk', d: 'Walk the historic wooden boardwalk and the Boardwalk Business District behind the beach.', l: ['/carolina-beach-boardwalk', 'Boardwalk guide'] },
     { id: 'flytrap', a: 'carolina', w: 'am', kid: 1, k: 'nature active', n: 'Look for wild Venus flytraps', d: 'Wild Venus flytraps grow in only one place in the world, a narrow band of the North Carolina coastal plain, and Carolina Beach State Park is part of it.', l: ['/things-to-do/nature-walks', 'Nature walks'] },
     { id: 'fisher', a: 'kure', w: 'am pm', h: [null, null, [540, 1020], [540, 1020], [540, 1020], [540, 1020], [540, 1020]], ph: 'ff-oaks', cost: 'free', kid: 1, k: 'history nature', n: 'Fort Fisher State Historic Site', d: 'The Civil War earthwork fort just south of Kure Beach. General admission is free, guided tours cost extra, and it is open Tuesday to Saturday, 9 AM to 5 PM.', l: ['/kure-beach', 'Kure Beach guide'] },
-    { id: 'kpier', a: 'kure', w: 'pm sun', ph: 'kure-dawn2', cost: 'free', kid: 1, k: 'water relaxed', n: 'Kure Beach Pier and Ocean Front Park', d: 'The town calls it the oldest fishing pier on the East Coast. The pier is free to walk on and sits next to Ocean Front Park at 105 Atlantic Avenue.', l: ['/kure-beach', 'Kure Beach guide'] }
+    { id: 'kpier', a: 'kure', w: 'pm sun', ph: 'kure-dawn2', cost: 'free', kid: 1, k: 'water relaxed', n: 'Kure Beach Pier and Ocean Front Park', d: 'Billed by the town as the oldest fishing pier on the East Coast. The pier is free to walk on and sits next to Ocean Front Park at 105 Atlantic Avenue.', l: ['/kure-beach', 'Kure Beach guide'] }
   ];
   /* h: opening hours by weekday (Sunday first) in minutes, copied from the linked ShoreList page
      (Railroad Museum: Mo-Sa 10-5, Su 1-5; Fort Fisher: Tu-Sa 9-5, closed Su and Mo). 'ask': our pages
@@ -32,10 +32,9 @@
     'wb-golden': ['NCSU16', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Wrightsville_Beach_2.JPG'],
     'cb-dunes': ['Mx. Granger', 'CC0 1.0', 'https://commons.wikimedia.org/wiki/File:Carolina_Beach_1.jpg'],
     'ff-oaks': ['Staniulis', 'CC0 1.0', 'https://commons.wikimedia.org/wiki/File:Fort_Fisher_State_Historic_Site_(13_April_2025).jpg'],
-    'kure-dawn2': ['Staniulis', 'CC0 1.0', 'https://commons.wikimedia.org/wiki/File:Kure_Beach_(13_April_2025).jpg'],
-    'riverwalk-bridge': ['Unexpected Snacks', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Wilmington,_NC_Riverwalk_and_Cape_Fear_Memorial_Bridge_at_Sunset.jpg']
+    'kure-dawn2': ['Staniulis', 'CC0 1.0', 'https://commons.wikimedia.org/wiki/File:Kure_Beach_(13_April_2025).jpg']
   };
-  function photoSrc(k) { return k === 'riverwalk-bridge' ? '/img/hero/riverwalk-bridge-720.webp' : 'https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-hero-' + k + '_480x360_crop_center.jpg'; }
+  function photoSrc(k) { return 'https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-hero-' + k + '_480x360_crop_center.jpg'; }
   /* Events a rain plan leaves out: outdoor categories, and titles or venues that say outdoors. */
   var WET = /garden|park\b|riverwalk|cruise|boat|river\b|water|beach|airlie|marathon|\brun\b|race|5k|parade|market|outdoor|pier|boardwalk|trail|festival of lights|lights at/i;
   function nowNY() {
@@ -138,7 +137,7 @@
         var ea = EV[e.area] || 'city'; if (areas.indexOf(ea) < 0 && !(ea === 'city' && !walking && !south && !AREA[o.area])) return;
         if (rain && (/^(Outdoors|Sports|Markets)$/.test(e.cat || '') || WET.test((e.title || '') + ' ' + (e.venue || '')))) return;
         var m = toMin(e.time), href = /^https:\/\//.test(e.url || '') ? e.url : '';
-        var it = { m: m, fixed: 1, k: EVK[e.cat] || '', fam: e.cat === 'Family', time: e.time || '', name: e.title, description: (e.venue ? e.venue + '. ' : '') + 'Listed on the ShoreList events calendar. Check the event page for times, cost and any changes.', tags: [e.cat || 'Event', e.area || ''].filter(Boolean), links: [['/events', 'Events calendar']].concat(href ? [[href, 'Event page']] : []), ext: href };
+        var it = { m: m, fixed: 1, k: EVK[e.cat] || '', fam: e.cat === 'Family', time: e.time || '', name: e.title, description: (e.venue ? e.venue.replace(/\.$/, '') + '.' : '') + (m == null ? (e.venue ? ' ' : '') + 'The listing gives no time, so check the event page.' : ''), tags: [e.cat || 'Event', e.area || ''].filter(Boolean), links: [['/events', 'Events calendar']].concat(href ? [[href, 'Event page']] : []), ext: href };
         if (m == null) { if ((Date.parse(e.end || e.start) - Date.parse(e.start)) / 864e5 <= 3) { it.time = 'Time not listed'; untimed.push(it); } } else if (m >= win[0] && m <= win[1]) items.push(it);
       });
       /* What they said they like comes first: a tour or event that matches a pick is placed before
@@ -168,7 +167,7 @@
         });
         if (!best) return;
         used[best.id] = 1;
-        items.push({ m: s[0], time: clock(s[0]), name: best.n, description: best.d + (best.h === 'ask' ? ' Check its opening hours before you go.' : ''), photo: best.ph ? { src: photoSrc(best.ph), by: PHOTO[best.ph][0], lic: PHOTO[best.ph][1], url: PHOTO[best.ph][2] } : null, tags: [AREA[best.a] || 'Wilmington', best.cost === 'free' ? 'Free' : best.inn ? 'Indoors' : 'Outdoors'], links: [best.l].concat(best.l2 ? [best.l2] : []) });
+        items.push({ m: s[0], time: clock(s[0]), name: best.n, description: best.d + (best.h === 'ask' ? ' Check its opening hours before you go.' : ''), src: best.src || '', photo: best.ph ? { src: photoSrc(best.ph), by: PHOTO[best.ph][0], lic: PHOTO[best.ph][1], url: PHOTO[best.ph][2] } : null, tags: [AREA[best.a] || 'Wilmington', best.cost === 'free' ? 'Free' : best.inn ? 'Indoors' : 'Outdoors'], links: [best.l].concat(best.l2 ? [best.l2] : []) });
       });
       cand.sort(function (a, b) { return a.m - b.m; }).forEach(function (it) {
         if (it.s === 0 && items.filter(function (x) { return x.fixed; }).length < 3 && !clash(it, items) && free(it.m)) items.push(it);
@@ -185,7 +184,7 @@
       return {
         date: iso, rain: rain, count: items.length, sunset: sun, win: win, today: today,
         title: label(iso) + (part === 'the morning only' ? ' morning' : part === 'the afternoon and evening' ? ' afternoon and evening' : '') + ' in ' + where,
-        narrative: 'Built from the live tour schedule on ShoreList, events listed for this date and places described in our guides' + (rain ? '. Because this is a rain plan, guide stops are indoors and outdoor events and walking tours are left out, but check each event page in case it is outside' : '') + '. Tour times come from the operator\'s booking calendar. Confirm hours with each place before you go.',
+        narrative: 'Built from the live tour schedule on ShoreList, events listed for this date and places described in our guides' + (rain ? '. Because this is a rain plan, guide stops are indoors and outdoor events and walking tours are left out, but check each event page in case it is outside' : '') + '.',
         items: items.map(function (it) { delete it.m; delete it.fixed; delete it.k; delete it.s; delete it.fam; delete it.tour; return it; })
       };
     });
