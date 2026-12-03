@@ -516,7 +516,6 @@ html:root{--sl-font-mono:'SL Mono','DM Mono',ui-monospace,'SFMono-Regular',Menlo
 #tonight-rails,#this-week{scroll-margin-top:72px}
 .pv-feature .pv-ph img{object-position:34% 50%}
 .pv-feature.pv-photo::after{background:linear-gradient(180deg,rgba(10,22,38,.18) 0%,rgba(10,22,38,0) 30%,rgba(10,22,38,.5) 62%,rgba(10,22,38,.92) 100%)}
-.pv-wide .pv-ph img{object-position:50% 62%}
 .pv-map{justify-content:flex-end!important}
 .pv-map-art{position:absolute;z-index:1;top:22px;left:22px;right:22px;bottom:92px;display:flex;justify-content:center;align-items:flex-start;pointer-events:none}
 .pv-map-art svg{height:100%;width:auto;max-width:100%;max-height:150px;overflow:visible}
@@ -525,4 +524,9 @@ html:root{--sl-font-mono:'SL Mono','DM Mono',ui-monospace,'SFMono-Regular',Menlo
 .pv-map-art .dt circle{fill:#F4F1EA}
 .pv-map-art text{font:500 12.5px var(--sl-font-mono);letter-spacing:.1em;text-transform:uppercase;fill:rgba(244,241,234,.88)}
 .pv-map-art text.sea{font-size:10px;letter-spacing:.42em;fill:rgba(159,195,184,.55);text-anchor:end}
+.pv-map .pv-ph{background:#0c1c2e}
+.pv-map .pv-ph img{opacity:.34;filter:grayscale(.3) contrast(1.15)}
+.pv-map .pv-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,28,46,.15) 0%,rgba(12,28,46,.55) 55%,rgba(12,28,46,.9) 100%)}
+.pv-map-art text{paint-order:stroke;stroke:rgba(12,28,46,.85);stroke-width:3px;stroke-linejoin:round}
+.pv-wide .pv-ph img{object-position:50% 38%}
 @media(max-width:768px){.hx-plan .pv-f .pv-card{min-height:150px}.pv-map-art{top:16px;left:16px;right:16px;bottom:80px}}
