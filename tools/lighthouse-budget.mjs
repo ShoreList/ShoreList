@@ -13,6 +13,7 @@ const PAGES = [
   ['/shop.html', { performance: 90, accessibility: 98, 'best-practices': 90, seo: 100 }],
   ['/events.html', { performance: 90, accessibility: 98, 'best-practices': 90, seo: 100 }],
   ['/things-to-do/ghost-tours.html', { performance: 90, accessibility: 95, 'best-practices': 90, seo: 100 }],
+  ['/planner.html', { performance: 90, accessibility: 95, 'best-practices': 90, seo: 100 }],
 ];
 const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json', '.txt': 'text/plain' };
 const csp = (fs.readFileSync('_headers', 'utf8').match(/Content-Security-Policy: (.*)/) || [])[1];
