@@ -85,10 +85,14 @@
   function wxWord(c) { return c === 0 ? 'Clear' : c === 1 ? 'Mostly clear' : c === 2 ? 'Partly cloudy' : c === 3 ? 'Overcast' : c < 50 ? 'Fog' : c < 60 ? 'Drizzle' : c < 70 ? 'Rain' : c < 80 ? 'Snow' : c < 95 ? 'Showers' : 'Storms'; }
   function summary(d) { return d.beach.name + ': ' + Math.round(d.temp) + 'F ' + wxWord(d.code) + ', wind ' + Math.round(d.wind) + ' mph gusting ' + Math.round(d.gust || d.wind) + ', surf ' + (d.waveFt != null ? d.waveFt.toFixed(1) + ' ft at ' + Math.round(d.period || 0) + 's' : 'n/a') + ', water ' + (d.waterF != null ? Math.round(d.waterF) + 'F' : 'n/a') + ', tide ' + (d.tide && d.tide.next ? (d.tide.rising ? 'rising to high' : 'falling to low') + ' at ' + t12(d.tide.next.t) : 'n/a') + ', estimated ' + d.flag.label + ' (' + d.flag.why.join('; ') + ')'; }
   function template(d) {
-    var lv = d.flag.level, cold = d.waterF != null && d.waterF < 65;
-    if (lv === 'red') return 'Stay out of the water today and keep to the sand.';
-    if (lv === 'yellow') return 'Swim with care, stay close to shore and near a lifeguard stand.';
-    return cold ? 'Calm surf, but the water is cold at ' + Math.round(d.waterF) + '°F. Wetsuit weather, or a beach walk.' : 'Easy surf for a swim near a lifeguard stand.';
+    var lv = d.flag.level, i = Math.max(0, B.indexOf(d.beach)), ft = d.waveFt != null ? d.waveFt.toFixed(1) + ' ft' : 'low surf';
+    var why = (d.flag.why[0] || '').toLowerCase(), cold = d.waterF != null && d.waterF < 65, w = Math.round(d.wind || 0), wf = d.waterF != null ? Math.round(d.waterF) + '\u00b0F' : '';
+    var mo = +new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', month: 'numeric' }).format(new Date());
+    var g = mo >= 5 && mo <= 9 ? ' Swim near a lifeguard stand.' : ' Most lifeguards are off duty outside summer, so never swim alone.';
+    if (lv === 'red') return ['Stay out of the water today (' + why + '). Keep to the sand.', 'Not a swim day here (' + why + '). A walk along the strand is the better plan.', 'Rough at Kure today (' + why + '). Watch from the pier or the sand.'][i];
+    if (lv === 'yellow') return ['Swim with care today (' + why + ') and stay close to shore.', 'Some caution here (' + why + '). Keep to waist depth.', 'Mixed at Kure (' + why + '). Shallow water only.'][i] + g;
+    if (cold) return ['Surf ' + ft + ' and wind ' + w + ' mph, but the water is ' + wf + '. Wetsuit weather, or a beach walk.', 'Quiet water at ' + ft + ', and a cold ' + wf + '. Good for a long walk on the strand.', 'Calm at ' + ft + ' with ' + wf + ' water. A fine day for the pier and the sand.'][i];
+    return ['Easy surf at ' + ft + ', a good swim day.', 'Gentle conditions at ' + ft + ' and ' + w + ' mph wind.', 'Calm water at ' + ft + ', with the pier close by.'][i] + g;
   }
   var reports = {};
   function aiReport(d) {

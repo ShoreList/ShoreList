@@ -388,3 +388,13 @@ body.sl-std .wx-sec .bw-tide .bwt .tt b{position:absolute;width:1px;height:1px;o
 body.sl-std .wx-sec .bw-tide .tide-svg{max-width:520px}
 body.sl-std .wx-sec .bwc dd small,body.sl-std .wx-sec .day .rg span{color:#3E4A58}
 body.sl-std .wx-more{line-height:1.9}body.sl-std .wx-more a{display:inline;padding:0;color:#1F6E73;text-decoration:underline;text-decoration-color:rgba(31,110,115,.45);text-underline-offset:4px}
+/* v26: phone contents bar stays in view, current hour marked */
+@media (max-width:899px){
+html:has(.fq-wrap>.sl-toc){scroll-padding-top:128px}
+body.sl-std .fq-wrap>.sl-toc{position:sticky;top:var(--ev-hdr,64px);z-index:20;flex-wrap:nowrap;align-items:center;gap:0 22px;overflow-x:auto;scrollbar-width:none;margin-left:calc(-1 * clamp(20px,5vw,40px));margin-right:calc(-1 * clamp(20px,5vw,40px));padding:0 clamp(20px,5vw,40px);background:#F4F1EA;border-top:1px solid rgba(14,31,51,.1);border-bottom:1px solid rgba(14,31,51,.14)}
+body.sl-std .fq-wrap>.sl-toc::-webkit-scrollbar{display:none}
+body.sl-std .fq-wrap>.sl-toc::before{flex:none;flex-basis:auto;margin:0;font-size:.6875rem}
+body.sl-std .fq-wrap>.sl-toc a{flex:none;white-space:nowrap}
+body.sl-std.ev-page main .fq-wrap>.sl-toc a[aria-current]{color:#0E1F33!important;text-decoration-color:#0E1F33!important;text-decoration-thickness:2px}}
+body.sl-std .wx-sec .hr:first-child{background:rgba(217,199,163,.22);box-shadow:inset 0 2px 0 #0E1F33}
+body.sl-std .wx-sec .hr:first-child small{font-weight:500;letter-spacing:.04em}
