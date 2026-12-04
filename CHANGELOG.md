@@ -6,7 +6,7 @@ Format: newest first. Each future entry: date, PR or action, what changed, evide
 
 ## 2026-12-04
 
-- Shop banners: the Women's line and the fit note now describe a relaxed unisex fit and keep the size-guide link. The Women's photograph is the Wilmington Riverwalk, with people, the pier and the bridge in frame. Men's, Unisex and Accessories are cropped onto the pier, the dune walk, and the Kure Beach boardwalk. `sw.js` is `sl-v413-2026-12-04`. Rollback: revert the squash commit and bump `sw.js`.
+- Shop banners: the Women's line and the fit note now describe a relaxed unisex fit and keep the size-guide link. The Women's photograph is the Wrightsville Beach shoreline, with the houses and people on the sand. Men's, Unisex and Accessories are cropped onto the pier, the dune walk, and the Kure Beach boardwalk. `sw.js` is `sl-v413-2026-12-04`. Rollback: revert the squash commit and bump `sw.js`.
 
 - Shop editorial pass: Women's is its own row under the collection links, with Men's, Unisex and Accessories beside it. Each banner uses an existing credited coast photograph and one honest line. Crewnecks and tees stay one unisex cut. Product tiles share a 4:5 frame, show the whole piece, and use a quiet edge on hover. Section labels use small caps. Harbor Goods drops the boxed fit label. `sw.js` is `sl-v412-2026-12-04`. Rollback: revert the squash commit and bump `sw.js`.
 
