@@ -1,0 +1,14 @@
+{
+  "appId": "net.shorelist.app",
+  "appName": "ShoreList",
+  "webDir": "www",
+  "backgroundColor": "#F4F1EA",
+  "server": {
+    "allowNavigation": ["shorelist.net", "www.shorelist.net"]
+  },
+  "plugins": {
+    "CapacitorHttp": { "enabled": true }
+  },
+  "ios": { "contentInset": "never", "scheme": "ShoreList" },
+  "android": { "allowMixedContent": false }
+}

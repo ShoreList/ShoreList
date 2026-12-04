@@ -68,7 +68,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:300;padding:14px 48px;display:fl
 .hero-bc{font-size:0.75rem;color:rgba(217,199,163,0.40);margin-bottom:10px;}
 .hero-bc a{color:#D9C7A3;text-decoration:none;}
 h1.hero-title{font-family:'Libre Caslon Display',Georgia,serif;font-size:clamp(2.2rem,4.5vw,3.8rem);font-weight:400;color:#F4F1EA;line-height:1.05;margin-bottom:12px;}
-h1.hero-title em{color:var(--coral);font-style:normal;}
+h1.hero-title em{color:inherit;font-style:normal;}
 .hero-sub{font-size:0.97rem;color:rgba(217,199,163,0.70);line-height:1.85;max-width:520px;margin-bottom:24px;}
 .hero-badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px;}
 .hb{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.14);border-radius:2px;padding:6px 14px;font-size:0.76rem;font-weight:500;color:rgba(217,199,163,0.80);}
@@ -83,7 +83,7 @@ h1.hero-title em{color:var(--coral);font-style:normal;}
 .wc-loc{font-size:0.78rem;font-weight:500;color:rgba(217,199,163,0.60);margin-top:4px;}
 .wc-cond{font-size:0.82rem;color:rgba(217,199,163,0.70);margin-top:6px;}
 .wc-live{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:8px;font-size:0.70rem;font-weight:500;color:rgba(217,199,163,0.45);}
-.wc-dot{width:5px;height:5px;border-radius:2px;background:#4ade80;animation:pulse 2s infinite;flex-shrink:0;}
+.wc-dot{width:5px;height:5px;border-radius:2px;background:#D9C7A3;flex-shrink:0;}
 @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
 @media(max-width:900px){.hero-inner{grid-template-columns:1fr;}.weather-card{display:none;}}
 @media(max-width:768px){.hero{padding:105px 20px 48px;}}
@@ -125,7 +125,7 @@ h1.hero-title em{color:var(--coral);font-style:normal;}
 .er-name{font-weight:500;color:var(--teal);margin-bottom:2px;font-size:0.92rem;}
 .er-meta{font-size:0.78rem;color:rgba(14,31,51,0.55);}
 .er-badge{font-size:0.68rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;padding:4px 10px;border-radius:2px;flex-shrink:0;white-space:nowrap;}
-.er-free{background:rgba(26,122,74,0.10);color:#1a7a4a;border:1px solid rgba(26,122,74,0.20);}
+.er-free{background:#E4F4F4;color:#1F6E73;border:1px solid rgba(31,110,115,0.20);}
 .er-paid{background:rgba(181,54,47,0.10);color:var(--coral);border:1px solid rgba(181,54,47,0.20);}
 .other-towns{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px;}
 .ot{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.10);border-radius:2px;padding:18px;text-decoration:none;transition:all 0.2s;}
@@ -154,10 +154,10 @@ footer{background:#0E1F33;padding:32px 48px;display:flex;justify-content:space-b
 /* Real-photo hero and gallery (Wikimedia Commons, credited) */
 .hero .hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;z-index:0;}
 .hero.has-photo::before{z-index:0;background:linear-gradient(100deg,rgba(13,26,48,.92) 6%,rgba(13,26,48,.66) 50%,rgba(13,26,48,.28) 100%)}
-.hero-credit{position:absolute;right:18px;bottom:10px;z-index:2;font-size:.75rem;color:rgba(217,199,163,.8);margin:0}.hero-credit a{color:#D9C7A3;text-decoration:underline}
+
 .dt-gal{padding:72px 24px;background:#F4F1EA}.dt-gal .in{max-width:1180px;margin:0 auto}.dt-gal h2{font-family:'Libre Caslon Display',Georgia,serif;font-size:clamp(1.8rem,3.6vw,2.7rem);font-weight:400;color:#0E1F33;margin:0 0 8px;line-height:1.1}.dt-gal h2 em{color:#B5362F}.dt-gal .sub{color:#0E1F33;margin:0 0 26px;max-width:640px;line-height:1.6}
 .dt-grid{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:auto auto;gap:14px}.dt-grid figure{margin:0;position:relative;overflow:hidden;border-radius:2px;background:#0E1F33;}.dt-grid figure:first-child{grid-row:span 2}.dt-grid img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1);min-height:240px}.dt-grid figure:hover img{}
-.dt-grid figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 12px;background:linear-gradient(180deg,transparent,rgba(14,31,51,.88));color:#F4F1EA;font-size:.8rem;line-height:1.45}.dt-grid figcaption b{display:block;font-family:'Playfair Display',serif;font-size:1.05rem;margin-bottom:2px}.dt-grid figcaption a{color:#FFB199;text-decoration:underline}
+.dt-grid figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 12px;background:linear-gradient(180deg,transparent,rgba(14,31,51,.88));color:#F4F1EA;font-size:.8rem;line-height:1.45}.dt-grid figcaption b{display:block;font-family:'Libre Caslon Display',Georgia,serif;font-weight:400;margin-bottom:4px}.dt-grid figcaption a{color:#D9C7A3;text-decoration:underline}
 @media(max-width:760px){.dt-grid{grid-template-columns:1fr}.dt-grid figure:first-child{grid-row:auto}.hero-credit{position:static;padding:10px 0 0}}
 </style>
 <!-- ANALYTICS: GA4 (Google Analytics 4) -->
@@ -330,25 +330,16 @@ window.addEventListener('load',function(){
   <img class="hero-photo" width="1920" height="1371" src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-real-dt-bridge_1920x.webp" srcset="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-real-dt-bridge_1280x.webp 1280w, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-real-dt-bridge_1920x.webp 1920w" sizes="100vw" alt="The Wilmington Riverwalk at sunset with the Cape Fear Memorial Bridge lit in the distance" fetchpriority="high" decoding="async"/>
   <div class="hero-inner">
     <div>
-      <div class="hero-bc"><a href="/">ShoreList</a> &nbsp;&#8250;&nbsp; <a href="/map">Wilmington &amp; the Beaches</a> &nbsp;&#8250;&nbsp; Downtown Wilmington</div>
-      <p class="t-chip is-off" data-t-chip aria-live="polite">Live conditions</p>
-      <div class="hero-tag">Historic Downtown &nbsp;&middot;&nbsp; Cape Fear River</div>
-      <h1 class="hero-title">Downtown Wilmington, NC<br/><em>America&rsquo;s Film City.</em></h1>
-      <p class="hero-sub">300 years of history on the Cape Fear River. Antebellum architecture, a film studio complex and ghost tours. The Battleship North Carolina sitting 400 feet from the Riverwalk. There is no city in the South quite like Wilmington.</p>
-      <div class="hero-badges">
-        <div class="hb"><svg class="ico-xs" aria-hidden="true" focusable="false"><use href="#i-ghost" xlink:href="#i-ghost"/></svg>Ghost Tours</div>
-        <div class="hb"><svg class="ico-xs" aria-hidden="true" focusable="false"><use href="#i-film" xlink:href="#i-film"/></svg>Film &amp; TV Tours</div>
-        <div class="hb"><svg class="ico-xs" aria-hidden="true" focusable="false"><use href="#i-fort" xlink:href="#i-fort"/></svg>River Cruises &amp; Sails</div>
-        <div class="hb"><svg class="ico-xs" aria-hidden="true" focusable="false"><use href="#i-building" xlink:href="#i-building"/></svg>Historic Landmarks</div>
-        <div class="hb"><svg class="ico-xs" aria-hidden="true" focusable="false"><use href="#i-music" xlink:href="#i-music"/></svg>Major Concert Venues</div>
-      </div>
+      <div class="hero-bc"><a href="/">ShoreList</a> &nbsp;&#8250;&nbsp; <span class="bc-mid"><a href="/map">Wilmington &amp; the Beaches</a> &nbsp;&#8250;&nbsp; </span>Downtown Wilmington</div>
+      <div class="hero-tag">Historic Downtown<span class="tag-2"> &nbsp;&middot;&nbsp; Cape Fear River</span></div>
+      <h1 class="hero-title">Downtown Wilmington,&nbsp;NC</h1>
+      <p class="hero-sub">300 years of history on the Cape Fear River, from antebellum streets to the Battleship North Carolina.</p>
       <div class="hero-btns">
-        <a href="#experiences" class="btn-fill">Book a Downtown Experience &#8594;</a>
-        <a href="/map" class="btn-ghost"><svg class="ico-xs" aria-hidden="true" focusable="false"><use href="#i-pin" xlink:href="#i-pin"/></svg>View on Map</a>
+        <a href="#experiences" class="btn-fill">Book an experience</a>
       </div>
     </div>
   </div>
-<p class="hero-credit">Photo: Unexpected Snacks, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener license">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Wilmington,_NC_Riverwalk_and_Cape_Fear_Memorial_Bridge_at_Sunset.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
+<p class="hero-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Wilmington,_NC_Riverwalk_and_Cape_Fear_Memorial_Bridge_at_Sunset.jpg" target="_blank" rel="noopener">Unexpected Snacks</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener license">CC BY-SA 4.0</a></p>
 </section>
 <section class="t-now" id="conditions" aria-labelledby="t-now-h">
   <div class="t-wrap t-now-grid">
@@ -356,7 +347,7 @@ window.addEventListener('load',function(){
       <p class="t-eye">Right now</p>
       <h2 id="t-now-h">Today in Downtown Wilmington</h2>
       <p class="t-now-line">Wilmington air temperature for downtown, plus live surf, water and tide at the nearest beach. Refreshed every ten minutes from NOAA and open-meteo.</p>
-      <p class="t-tip" data-t-tip><b>Suggested for these conditions</b>When live readings load, a suggestion that fits the weather appears here. Until then, start with the top things to do below.</p>
+      <p class="t-tip" data-t-tip><b>A good start any day</b>A <a href="/things-to-do/walking-tours">walking tour of the Historic District</a>.</p>
       <ul class="t-pills">
         <li><a href="/wilmington-weather">Full weather and surf report</a></li>
       </ul>
@@ -373,20 +364,19 @@ window.addEventListener('load',function(){
     <h2 id="t-do-h">Top things to do in <em>Downtown Wilmington</em></h2>
     <p class="t-lede">Start with the activities this guide covers for Downtown Wilmington. Each card opens the full category page.</p>
     <ul class="t-cards">
-      <li><a class="t-card" href="/things-to-do/ghost-tours"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-ghost-tours_800x600_crop_center.webp" width="800" height="600" alt="A downtown Wilmington street, for ghost tours" loading="lazy" decoding="async"/><span class="t-card-b"><b>Ghost Tours</b><span>Haunted history in the historic district.</span><i>See options</i></span></a></li>
-      <li><a class="t-card" href="/things-to-do/film-tours"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-film-tours_800x600_crop_center.webp" width="800" height="600" alt="A downtown Wilmington street used as a film location" loading="lazy" decoding="async"/><span class="t-card-b"><b>Film &amp; TV Tours</b><span>One Tree Hill, Iron Man 3 and Dawson&rsquo;s Creek locations.</span><i>See options</i></span></a></li>
-      <li><a class="t-card" href="/things-to-do/walking-tours"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-walking-tours_800x600_crop_center.webp" width="800" height="600" alt="A walking tour, for history walks on Pleasure Island and downtown" loading="lazy" decoding="async"/><span class="t-card-b"><b>Walking &amp; History Tours</b><span>Guided strolls through the Historic District.</span><i>See options</i></span></a></li>
-      <li><a class="t-card" href="/things-to-do/museums"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-museums_800x600_crop_center.webp" width="800" height="600" alt="A museum gallery in Wilmington" loading="lazy" decoding="async"/><span class="t-card-b"><b>Museums &amp; Attractions</b><span>The Wilmington Railroad Museum, indoors in any weather.</span><i>See options</i></span></a></li>
-      <li><a class="t-card" href="/things-to-do/sailboat-rides"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-sailboat-rides_800x600_crop_center.webp" width="800" height="600" alt="A sailboat on the water near Wilmington" loading="lazy" decoding="async"/><span class="t-card-b"><b>Sailboat Rides</b><span>Sunset over the Cape Fear River from the deck.</span><i>See options</i></span></a></li>
-      <li><a class="t-card" href="/things-to-do/river-cruises"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-river-cruises-2_800x600_crop_center.webp" width="800" height="600" alt="A boat on the Cape Fear River at Wilmington" loading="lazy" decoding="async"/><span class="t-card-b"><b>River Cruises</b><span>Evening cruises departing from downtown.</span><i>See options</i></span></a></li>
+      <li><a class="t-card" href="/things-to-do/ghost-tours"><span class="t-card-b"><b>Ghost Tours</b><span>Haunted history in the historic district.</span><i>See options</i></span></a></li>
+      <li><a class="t-card" href="/things-to-do/film-tours"><span class="t-card-b"><b>Film &amp; TV Tours</b><span>One Tree Hill, Iron Man 3 and Dawson&rsquo;s Creek locations.</span><i>See options</i></span></a></li>
+      <li><a class="t-card" href="/things-to-do/walking-tours"><span class="t-card-b"><b>Walking &amp; History Tours</b><span>Guided strolls through the Historic District.</span><i>See options</i></span></a></li>
+      <li><a class="t-card" href="/things-to-do/museums"><span class="t-card-b"><b>Museums &amp; Attractions</b><span>The Wilmington Railroad Museum, indoors in any weather.</span><i>See options</i></span></a></li>
+      <li><a class="t-card" href="/things-to-do/sailboat-rides"><span class="t-card-b"><b>Sailboat Rides</b><span>Sunset over the Cape Fear River from the deck.</span><i>See options</i></span></a></li>
+      <li><a class="t-card" href="/things-to-do/river-cruises"><span class="t-card-b"><b>River Cruises</b><span>Evening cruises departing from downtown.</span><i>See options</i></span></a></li>
     </ul>
-    <p class="t-note">Activity photos are illustrative and may not show the exact tour or location.</p>
   </div>
 </section>
 <section class="t-on" id="events" aria-labelledby="t-on-h">
   <div class="t-wrap">
     <p class="t-eye">What is on</p>
-    <h2 id="t-on-h">What&rsquo;s Happening in <em>Downtown Wilmington</em></h2>
+    <h2 id="t-on-h">What&rsquo;s happening in <em>Downtown Wilmington</em></h2>
     <p class="t-lede">For the full events calendar with 75+ events across all of Wilmington &amp; the Beaches, visit our <a href="/events">Events Guide</a>.</p>
     <div class="t-on-grid">
       <div class="t-ev-live" data-t-events="Downtown">
@@ -399,32 +389,39 @@ window.addEventListener('load',function(){
         </ol>
         <a class="t-on-all" href="/events/downtown-wilmington"><span>All Downtown Wilmington events<small>Every upcoming date for this area, updated daily</small></span></a>
       </div>
-      <div class="t-on-season">
-        <h3>Seasonal highlights</h3>
-    <p>The old seasonal list was removed because those dates have passed. The 2026 Wilmington Riverfest was canceled, and the organizers say it returns in 2027. The 32nd Cucalorus ran November 19 to 22, 2026. What is coming up is on the <a href="/events/downtown-wilmington">events page</a>, taken from organizer calendars. See <a href="https://wilmingtonriverfest.com/" rel="noopener">Riverfest</a> and <a href="https://www.cucalorus.org/annual/cucalorus-32" rel="noopener">Cucalorus</a>.</p>
-      </div>
     </div>
     <p class="t-on-foot"><a href="/events" class="t-btn">View Full Events Calendar &#8594;</a></p>
   </div>
 </section>
 <section class="dt-gal" aria-labelledby="dt-gal-h">
   <div class="in">
-    <div class="hero-tag" style="color:#B5362F">Real Downtown</div>
-    <h2 id="dt-gal-h">The Riverwalk, <em>as it really looks</em></h2>
-    <p class="sub">Photographs of the real Downtown waterfront from the Wikimedia Commons community, used with credit under their open licenses.</p>
+    <div class="hero-tag">On the Cape Fear</div>
+    <h2 id="dt-gal-h">The Riverwalk, <em>from noon to sunset</em></h2>
     <div class="dt-grid">
-      <figure><img width="1000" height="667" src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-real-dt-riverwalk_1920x.webp" srcset="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-real-dt-riverwalk_1280x.webp 1280w, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-real-dt-riverwalk_1920x.webp 1920w" sizes="(max-width:768px) 100vw, 360px" alt="Shops and restaurants along the Wilmington Riverwalk beside the Cape Fear River" loading="lazy" decoding="async"/><figcaption><b>Along the Riverwalk</b>Photo: Jason W. Smith, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener license">CC BY-SA 3.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Wilmington_Riverwalk.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>
-      <figure><img width="1000" height="704" src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-real-dt-trolley_1920x.webp" srcset="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-real-dt-trolley_1280x.webp 1280w, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-real-dt-trolley_1920x.webp 1920w" sizes="(max-width:768px) 100vw, 360px" alt="A trolley on the Wilmington Riverwalk" loading="lazy" decoding="async"/><figcaption><b>Downtown by trolley</b>Photo: APK, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener license">CC BY 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Trolley_on_the_Wilmington_Riverwalk.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>
-      <figure><img width="1000" height="715" src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-real-dt-bench_1920x.webp" srcset="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-real-dt-bench_1280x.webp 1280w, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-real-dt-bench_1920x.webp 1920w" sizes="(max-width:768px) 100vw, 360px" alt="A bench on the Wilmington Riverwalk at sunset" loading="lazy" decoding="async"/><figcaption><b>Sunset on the river</b>Photo: Unexpected Snacks, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener license">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Wilmington,_NC_Riverwalk_Bench_at_Sunset.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>
+      <figure><img width="1000" height="667" src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-real-dt-riverwalk_1920x.webp" srcset="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-real-dt-riverwalk_1280x.webp 1280w, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-real-dt-riverwalk_1920x.webp 1920w" sizes="(max-width:768px) 100vw, 360px" alt="Shops and restaurants along the Wilmington Riverwalk beside the Cape Fear River" loading="lazy" decoding="async"/><figcaption><b>Along the Riverwalk</b><span class="dt-cr">Photo: <a href="https://commons.wikimedia.org/wiki/File:Wilmington_Riverwalk.jpg" target="_blank" rel="noopener">Jason W. Smith</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener license">CC BY-SA 3.0</a></span></figcaption></figure>
+      <figure><img width="1000" height="704" src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-real-dt-trolley_1920x.webp" srcset="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-real-dt-trolley_1280x.webp 1280w, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-real-dt-trolley_1920x.webp 1920w" sizes="(max-width:768px) 100vw, 360px" alt="A trolley on the Wilmington Riverwalk" loading="lazy" decoding="async"/><figcaption><b>Downtown by trolley</b><span class="dt-cr">Photo: <a href="https://commons.wikimedia.org/wiki/File:Trolley_on_the_Wilmington_Riverwalk.jpg" target="_blank" rel="noopener">APK</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener license">CC BY 4.0</a></span></figcaption></figure>
+      <figure><img width="1000" height="715" src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-real-dt-bench_1920x.webp" srcset="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-real-dt-bench_1280x.webp 1280w, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-real-dt-bench_1920x.webp 1920w" sizes="(max-width:768px) 100vw, 360px" alt="A bench on the Wilmington Riverwalk at sunset" loading="lazy" decoding="async"/><figcaption><b>Sunset on the river</b><span class="dt-cr">Photo: <a href="https://commons.wikimedia.org/wiki/File:Wilmington,_NC_Riverwalk_Bench_at_Sunset.jpg" target="_blank" rel="noopener">Unexpected Snacks</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener license">CC BY-SA 4.0</a></span></figcaption></figure>
     </div>
   </div>
 </section>
 <section class="sec t-guide" id="experiences">
   <div class="sec-inner">
     <div class="sec-label">ShoreList Experiences in Downtown Wilmington</div>
-    <h2 class="sec-title">Book a Local <em>Experience</em></h2>
+    <h2 class="sec-title">Book a local <em>experience</em></h2>
     <p class="sec-sub">These are the experiences available right here in downtown Wilmington through ShoreList. Walking tours can be booked now; other experiences are coming soon.</p>
     <div class="exp-grid">
+      <div class="exp-card">
+        <div class="exp-bar" style="background:#0E1F33;"></div>
+        <div class="exp-body">
+          <h3 class="exp-name">Wilmington Walking Tours</h3>
+          <div class="exp-desc">A ShoreList Founding Partner. Led by <strong>Amanda Leese</strong>, these guided strolls through the Historic District cover 300 years of Wilmington, colonial roots, antebellum architecture, prohibition-era speakeasies, and a candlelit Victorian holiday walk. Four downtown tours, from the original history walk to the Historic Happy Hour.</div>
+          <div class="exp-tags"><span class="exp-tag">Historic District</span><span class="exp-tag">Founding Partner</span><span class="exp-tag">4 Downtown Tours</span><span class="exp-tag">All Ages</span></div>
+        </div>
+        <div class="exp-foot">
+          <div class="exp-price">From $20 <span>per person</span></div>
+          <a href="/things-to-do/walking-tours" class="btn-fill">View Tours &#8594;</a>
+        </div>
+      </div>
       <div class="exp-card">
         <div class="exp-bar" style="background:#B5362F;"></div>
         <div class="exp-body">
@@ -434,7 +431,7 @@ window.addEventListener('load',function(){
           <div class="exp-tags"><span class="exp-tag">All Ages</span><span class="exp-tag">Rain or Shine</span><span class="exp-tag">505 Nutt St</span><span class="exp-tag">Since 1979</span></div>
         </div>
         <div class="exp-foot">
-          <div class="exp-price" style="font-size:.95rem">Local favorite <span>check the museum for hours and admission</span></div>
+          <div class="exp-price">Hours and admission <span>set by the museum</span></div>
         </div>
       </div>
       <div class="exp-card">
@@ -442,12 +439,12 @@ window.addEventListener('load',function(){
         <div class="exp-body">
           <span class="exp-ico"><svg aria-hidden="true" focusable="false"><use href="#i-ghost" xlink:href="#i-ghost"/></svg></span>
           <h3 class="exp-name">Sean Austin's Wilmington Ghost Walk</h3>
-          <div class="exp-desc">90 minutes through the historic district, led by <strong>Sean Austin</strong>. A real paranormal investigator brings Wilmington&rsquo;s ghosts, Civil War spirits, and colonial hauntings to life. Family-friendly.</div>
+          <div class="exp-desc">90 minutes through the historic district, led by <strong>Sean Austin</strong>. Ghost stories, Civil War history and colonial legends of the old port city. Family-friendly.</div>
           <div class="exp-tags"><span class="exp-tag">Founding Partner</span><span class="exp-tag">Downtown Wilmington</span><span class="exp-tag">90 Minutes</span><span class="exp-tag">Thu to Sun Evenings</span><span class="exp-tag">All Ages</span></div>
         </div>
         <div class="exp-foot">
-          <div class="exp-price">From $30 <span>per person</span></div>
-          <a href="/things-to-do/ghost-tours" class="btn-fill" style="padding:10px 20px;font-size:0.84rem;">Join Waitlist &#8594;</a>
+          <div class="exp-price-free">Opening soon</div>
+          <a href="/things-to-do/ghost-tours" class="exp-link">Join Waitlist &#8594;</a>
         </div>
       </div>
       <div class="exp-card">
@@ -455,12 +452,12 @@ window.addEventListener('load',function(){
         <div class="exp-body">
           <span class="exp-ico"><svg aria-hidden="true" focusable="false"><use href="#i-film" xlink:href="#i-film"/></svg></span>
           <h3 class="exp-name">Wilmywood Film Location Tours</h3>
-          <div class="exp-desc">One Tree Hill. Iron Man 3. Dawson&rsquo;s Creek. A Walk to Remember. Many productions have filmed here. Your guide spent over 20 years working inside the Wilmington film and hospitality industry. Every set, every story, every secret, from the inside.</div>
+          <div class="exp-desc">Locations from One Tree Hill, Iron Man 3, Dawson&rsquo;s Creek and A Walk to Remember, all filmed in and around Wilmington.</div>
           <div class="exp-tags"><span class="exp-tag">Downtown Wilmington</span><span class="exp-tag">Industry Insider</span><span class="exp-tag">Daytime &amp; Evening</span><span class="exp-tag">Film History</span></div>
         </div>
         <div class="exp-foot">
-          <div class="exp-price">From $45 <span>per person</span></div>
-          <a href="/things-to-do/film-tours" class="btn-fill" style="padding:10px 20px;font-size:0.84rem;">Join Waitlist &#8594;</a>
+          <div class="exp-price-free">Opening soon</div>
+          <a href="/things-to-do/film-tours" class="exp-link">Join Waitlist &#8594;</a>
         </div>
       </div>
       <div class="exp-card">
@@ -468,24 +465,12 @@ window.addEventListener('load',function(){
         <div class="exp-body">
           <span class="exp-ico"><svg aria-hidden="true" focusable="false"><use href="#i-fort" xlink:href="#i-fort"/></svg></span>
           <h3 class="exp-name">Sunset Sails &amp; River Cruises</h3>
-          <div class="exp-desc">Watch the sun set over the Cape Fear River from the deck of a sailboat or river cruise vessel. The Wilmington waterfront at golden hour is a lovely setting. Evening sails departing from downtown.</div>
+          <div class="exp-desc">Watch the sun set over the Cape Fear River from the deck of a sailboat or river cruise vessel. Evening sails departing from downtown.</div>
           <div class="exp-tags"><span class="exp-tag">Cape Fear River</span><span class="exp-tag">Evening Sails</span><span class="exp-tag">Groups Welcome</span><span class="exp-tag">Sunset Views</span></div>
         </div>
         <div class="exp-foot">
-          <div class="exp-price">From $45 <span>per person</span></div>
-          <a href="/things-to-do/sailboat-rides" class="btn-fill" style="padding:10px 20px;font-size:0.84rem;">Join Waitlist &#8594;</a>
-        </div>
-      </div>
-      <div class="exp-card">
-        <div class="exp-bar" style="background:#0E1F33;"></div>
-        <div class="exp-body">
-          <h3 class="exp-name">Wilmington Walking Tours</h3>
-          <div class="exp-desc">A ShoreList Founding Partner. Led by <strong>Amanda Leese</strong>, these guided strolls through the Historic District cover 300 years of Wilmington, colonial roots, antebellum architecture, prohibition-era speakeasies, and a candlelit Victorian holiday walk. Four downtown tours, from the original history walk to the Historic Happy Hour.</div>
-          <div class="exp-tags"><span class="exp-tag">Historic District</span><span class="exp-tag">Founding Partner</span><span class="exp-tag">4 Downtown Tours</span><span class="exp-tag">All Ages</span><span class="exp-tag">4.9&#9733; on Viator &amp; TripAdvisor</span></div>
-        </div>
-        <div class="exp-foot">
-          <div class="exp-price">From $20 <span>per person</span></div>
-          <a href="/things-to-do/walking-tours" class="btn-fill" style="padding:10px 20px;font-size:0.84rem;">View Tours &#8594;</a>
+          <div class="exp-price-free">Opening soon</div>
+          <a href="/things-to-do/sailboat-rides" class="exp-link">Join Waitlist &#8594;</a>
         </div>
       </div>
     </div>
@@ -494,7 +479,7 @@ window.addEventListener('load',function(){
 <section class="sec sec-teal t-facts" id="glance">
   <div class="sec-inner">
     <div class="sec-label">By the Numbers</div>
-    <h2 class="sec-title sec-title-light">Downtown Wilmington <em>at a Glance</em></h2>
+    <h2 class="sec-title sec-title-light">Downtown Wilmington <em>at a glance</em></h2>
     <div class="facts-grid">
       <div class="fact"><div class="fact-n">Nearly 2 mi</div><div class="fact-l">Riverwalk, Nun Street to the Isabella Holmes Bridge</div></div>
       <div class="fact"><div class="fact-n">5</div><div class="fact-l">city parking decks</div></div>
@@ -533,28 +518,30 @@ window.addEventListener('load',function(){
 <section class="sec sec-dark t-towns" id="towns">
   <div class="sec-inner">
     <div class="sec-label">Explore the Whole Coast</div>
-    <h2 class="sec-title sec-title-light">More <em>Town Guides</em></h2>
+    <h2 class="sec-title sec-title-light">More <em>town guides</em></h2>
     <div class="other-towns">
       <a href="/carolina-beach" class="ot">
-        <img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-hero-carolina_1000x.webp" width="1000" height="558" alt="The beach at Carolina Beach" loading="lazy" decoding="async"/>
+        <img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-hero-cb-dunes_1000x558_crop_center.jpg" width="1000" height="558" alt="A boardwalk over the dunes to the beach at Carolina Beach" loading="lazy" decoding="async"/>
         <span class="ot-ico"><svg aria-hidden="true" focusable="false"><use href="#i-park" xlink:href="#i-park"/></svg></span>
         <div class="ot-name">Carolina Beach</div>
         <div class="ot-sub">Boardwalk, Venus flytraps, surf</div>
+              <span class="ot-credit">Photo: Mx. Granger, CC0 1.0</span>
       </a>
       <a href="/wrightsville-beach" class="ot">
-        <img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-hero-wrightsville_1000x.webp" width="1000" height="558" alt="Wrightsville Beach shoreline" loading="lazy" decoding="async"/>
+        <img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-hero-wb-golden_1000x558_crop_center.jpg" width="1000" height="558" alt="Sunset over the beach and houses at Wrightsville Beach, seen from the pier" loading="lazy" decoding="async"/>
         <span class="ot-ico"><svg aria-hidden="true" focusable="false"><use href="#i-surf" xlink:href="#i-surf"/></svg></span>
         <div class="ot-name">Wrightsville Beach</div>
         <div class="ot-sub">The closest beach to downtown Wilmington</div>
+              <span class="ot-credit">Photo: NCSU16, CC BY-SA 3.0</span>
       </a>
       <a href="/kure-beach" class="ot">
-        <img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-hero-kure_1000x.webp" width="1000" height="558" alt="The beach at Kure Beach" loading="lazy" decoding="async"/>
+        <img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-hero-kure-dawn2_1000x558_crop_bottom.jpg" width="1000" height="558" alt="The sky over Kure Beach at dawn with a pink horizon" loading="lazy" decoding="async"/>
         <span class="ot-ico"><svg aria-hidden="true" focusable="false"><use href="#i-beach" xlink:href="#i-beach"/></svg></span>
         <div class="ot-name">Kure Beach</div>
         <div class="ot-sub">Fort Fisher &amp; wild beaches</div>
+              <span class="ot-credit">Photo: Staniulis, CC0 1.0</span>
       </a>
     </div>
-    <p class="t-note">Beach photos are styled scenes, not pictures of the exact spot.</p>
     <div class="t-map">
       <a href="/map" class="btn-fill">View Full Interactive Map &#8594;</a>
     </div>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E1F33">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://shorelist.net https://www.shorelist.net https://cdn.shopify.com; connect-src 'self' https://shorelist.net https://www.shorelist.net; style-src 'self'; font-src 'self'; script-src 'self'">
+<title>ShoreList</title>
+<link rel="stylesheet" href="app.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header class="top">
+  <button class="place" id="placeBtn" aria-haspopup="dialog" aria-controls="placeSheet">
+    <span class="place-label">ShoreList</span>
+    <span class="place-name" id="placeName">Wilmington, NC</span>
+  </button>
+</header>
+
+<main id="view" tabindex="-1">
+  <section data-tab="today" class="pane" aria-labelledby="todayH">
+    <p class="eyebrow" id="todayDate"></p>
+    <h1 id="todayH">Today on the coast</h1>
+    <div class="sun" id="sun" hidden>
+      <div><span class="k">Sunrise</span><span class="v" id="sunrise"></span></div>
+      <div><span class="k">Sunset</span><span class="v" id="sunset"></span></div>
+    </div>
+    <h2>Happening today</h2>
+    <ul class="cards" id="todayList"></ul>
+    <h2>Later this week</h2>
+    <ul class="cards" id="weekList"></ul>
+    <p class="note" id="feedNote"></p>
+  </section>
+
+  <section data-tab="ask" class="pane" aria-labelledby="askH" hidden>
+    <h1 id="askH">Ask ShoreList</h1>
+    <p class="lede">Type or talk. Answers come from ShoreList's own listings and today's calendar.</p>
+    <form id="askForm" class="ask" autocomplete="off">
+      <label class="sr" for="askInput">Your question</label>
+      <input id="askInput" name="q" type="search" placeholder="Sunset cruise this weekend" enterkeyhint="search">
+      <button type="button" id="micBtn" class="mic" aria-label="Ask by voice" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2Z"/></svg>
+      </button>
+    </form>
+    <div class="chips" id="askChips">
+      <button type="button">What's on tonight</button>
+      <button type="button">When is sunset</button>
+      <button type="button">Ghost tours</button>
+      <button type="button">Boat cruises</button>
+    </div>
+    <div id="answer" class="answer" aria-live="polite"></div>
+  </section>
+
+  <section data-tab="explore" class="pane" aria-labelledby="exploreH" hidden>
+    <h1 id="exploreH">Explore</h1>
+    <ul class="tiles" id="exploreList"></ul>
+  </section>
+
+  <section data-tab="saved" class="pane" aria-labelledby="savedH" hidden>
+    <h1 id="savedH">Saved</h1>
+    <ul class="cards" id="savedList"></ul>
+    <p class="note" id="savedEmpty">Tap the bookmark on anything to keep it here, on this device.</p>
+  </section>
+</main>
+
+<nav class="tabs" aria-label="Sections">
+  <button data-go="today" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0-5 1.5 3h-3L12 2Zm0 20-1.5-3h3L12 22ZM2 12l3-1.5v3L2 12Zm20 0-3 1.5v-3L22 12Z"/></svg>Today</button>
+  <button data-go="ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v11H8l-4 4V4Zm4 5h8V7H8v2Zm0 3h5v-2H8v2Z"/></svg>Ask</button>
+  <button data-go="explore"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm3.5 6.5-2 5-5 2 2-5 5-2Z"/></svg>Explore</button>
+  <button data-go="saved"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4V3Z"/></svg>Saved</button>
+  <button data-link="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7V6a6 6 0 0 1 12 0v1h3l-1 14H4L3 7h3Zm2 0h8V6a4 4 0 0 0-8 0v1Z"/></svg>Shop</button>
+</nav>
+
+<dialog id="placeSheet" class="sheet" aria-labelledby="placeH">
+  <form method="dialog">
+    <h2 id="placeH">Where are you?</h2>
+    <label for="marketSel">ShoreList city</label>
+    <select id="marketSel"></select>
+    <label for="townSel">Town or beach</label>
+    <select id="townSel"><option value="">Anywhere nearby</option></select>
+    <div class="row"><button value="cancel" class="ghost">Cancel</button><button value="ok" class="solid" id="placeSave">Save</button></div>
+  </form>
+</dialog>
+</body>
+</html>

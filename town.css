@@ -1,51 +1,52 @@
 /* ShoreList town guides: shared layout for wrightsville-beach, carolina-beach, kure-beach and downtown.
    Loaded after each page's inline styles and luxe.css. Everything is scoped to body.town. */
-body.town{--navy:#0E1F33;--sail:#F4F1EA;--sand:#D9C7A3;--glass:#9FC3B8;--ink:#0E1F33;--soft:#0E1F33;--red:#B5362F;--btn:#B5362F;background:var(--sail);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
-body.town :focus-visible{outline:3px solid #B5362F;outline-offset:3px;border-radius:6px}
+body.town{--navy:#0E1F33;--sail:#F4F1EA;--sand:#D9C7A3;--glass:#85CED1;--ink:#0E1F33;--soft:#0E1F33;--red:#1F6E73;--btn:#0E1F33;--coral:#1F6E73;background:var(--sail);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+body.town :focus-visible{outline:3px solid #1F6E73;outline-offset:3px;border-radius:6px}
 body.town .t-now :focus-visible,body.town .hero :focus-visible,body.town .t-facts :focus-visible,body.town .t-towns :focus-visible,body.town footer :focus-visible{outline-color:#F4F1EA}
 body.town .t-wrap{max-width:1180px;margin:0 auto}
-body.town main>section:not(.sl-lead){padding:84px 28px}
+body.town main>section:not(.sl-lead):not(.hero){padding:96px 24px}
 body.town main>section:where(:not(.sl-lead)) h2{font-family:'Libre Caslon Display',Georgia,serif;font-weight:400;font-size:clamp(1.85rem,3.6vw,2.7rem);line-height:1.08;letter-spacing:-.4px;color:var(--navy);margin:0 0 12px}
 body.town main>section:where(:not(.sl-lead)) h2 em{font-style:normal;color:var(--red)}
 body.town .t-eye{display:flex;align-items:center;gap:10px;font-size:.76rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:0 0 14px}
 body.town .t-eye::before{content:"";width:26px;height:2px;border-radius:2px;background:currentColor;opacity:.7}
 body.town .t-lede{font-size:1.04rem;color:var(--soft);max-width:660px;margin:0 0 34px}
-body.town .t-lede a,body.town .t-note a{color:var(--red);font-weight:500;text-decoration:underline;text-underline-offset:3px}
+body.town .t-lede a,body.town .t-note a{color:#1F6E73;font-weight:500;text-decoration:underline;text-underline-offset:3px}
 body.town .t-note{font-size:.8rem;color:#0E1F33;margin:18px 2px 0;max-width:820px;line-height:1.55}
 
 /* ---------- hero ---------- */
 body.town .hero{min-height:min(80vh,740px);display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;padding:150px 28px 72px}
 body.town .hero .hero-inner{display:block;width:100%;max-width:1180px;margin:0 auto;position:relative;z-index:2}
-body.town .hero .hero-inner>div{max-width:720px}
+body.town .hero .hero-inner>div{max-width:880px}
+body.town .hero .hero-sub{max-width:600px}
 body.town .hero h1.hero-title{font-size:clamp(2.5rem,5.6vw,4.5rem);letter-spacing:-1px;line-height:1.02;margin-bottom:16px}
-body.town .hero .hero-sub{font-size:1.06rem;line-height:1.7;max-width:620px;color:rgba(255,255,255,.92);margin-bottom:22px}
-body.town .hero .hero-bc,body.town .hero .hero-breadcrumb{font-size:.82rem;color:rgba(255,255,255,.86);margin-bottom:14px}
-body.town .hero .hero-bc a,body.town .hero .hero-breadcrumb a{color:#fff;text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:12px 0}
+body.town .hero .hero-sub{font-size:1.06rem;line-height:1.7;max-width:620px;color:rgba(244,241,234,.92);margin-bottom:22px}
+body.town .hero .hero-bc,body.town .hero .hero-breadcrumb{font-size:.82rem;color:rgba(244,241,234,.86);margin-bottom:14px}
+body.town .hero .hero-bc a,body.town .hero .hero-breadcrumb a{color:#F4F1EA;text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:12px 0}
 body.town .hero .hero-tag{font-size:.76rem;color:#D9C7A3}
 body.town .hero .hero-badges{gap:8px;margin-bottom:26px}
-body.town .hero .hb{font-size:.82rem;padding:8px 14px;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.34);display:inline-flex;align-items:center}
+body.town .hero .hb{font-size:.82rem;padding:8px 14px;color:#F4F1EA;background:rgba(244,241,234,.14);border:1px solid rgba(244,241,234,.34);display:inline-flex;align-items:center}
 body.town .hero .btn-fill,body.town .hero .btn-ghost{min-height:52px;border-radius:2px;padding:0 28px;font-size:.95rem}
-body.town .hero.has-photo::before{z-index:1;background:linear-gradient(90deg,rgba(8,20,36,.88) 0%,rgba(8,20,36,.62) 52%,rgba(8,20,36,.22) 100%)}
-body.town section.hero[data-photo] .scene-scrim{background:linear-gradient(90deg,rgba(4,18,30,.78) 0%,rgba(4,18,30,.5) 52%,rgba(4,18,30,.12) 100%),linear-gradient(180deg,rgba(4,18,30,0) 60%,rgba(4,18,30,.5) 100%)}
-body.town .t-chip{display:inline-flex;align-items:center;gap:9px;min-height:36px;padding:6px 15px 6px 12px;margin:0 0 16px;border-radius:2px;background:rgba(14,31,51,.6);border:1px solid rgba(255,255,255,.26);color:#fff;font-size:.84rem;font-weight:500;transition:opacity .4s}
-body.town .t-chip::before{content:"";width:8px;height:8px;border-radius:2px;background:#5BE3A0;flex:none}
+body.town .hero.has-photo::before{z-index:1;background:linear-gradient(90deg,rgba(14,31,51,.88) 0%,rgba(14,31,51,.62) 52%,rgba(14,31,51,.22) 100%)}
+body.town section.hero[data-photo] .scene-scrim{background:linear-gradient(90deg,rgba(14,31,51,.78) 0%,rgba(14,31,51,.5) 52%,rgba(14,31,51,.12) 100%),linear-gradient(180deg,rgba(14,31,51,0) 60%,rgba(14,31,51,.5) 100%)}
+body.town .t-chip{display:inline-flex;align-items:center;gap:9px;min-height:36px;padding:6px 15px 6px 12px;margin:0 0 16px;border-radius:2px;background:rgba(14,31,51,.6);border:1px solid rgba(244,241,234,.26);color:#F4F1EA;font-size:.84rem;font-weight:500;transition:opacity .4s}
+body.town .t-chip::before{content:"";width:8px;height:8px;border-radius:2px;background:#85CED1;flex:none}
 body.town .t-chip.is-off{visibility:hidden;opacity:0}
-body.town .hero .hero-credit{position:absolute;right:22px;bottom:12px;z-index:2;margin:0;font-size:.76rem;color:rgba(255,255,255,.88);text-shadow:0 1px 6px rgba(0,0,0,.6)}
-body.town .hero .hero-credit a{color:#fff;text-decoration:underline;display:inline;padding:0;min-height:0}
+body.town .hero .hero-credit{position:absolute;right:22px;bottom:12px;z-index:2;margin:0;font-family:'DM Mono',ui-monospace,monospace;font-size:.75rem;letter-spacing:.02em;color:rgba(244,241,234,.88);text-shadow:0 1px 6px rgba(0,0,0,.6)}
+body.town .hero .hero-credit a{color:#F4F1EA;text-decoration:underline;display:inline;padding:0;min-height:0}
 
 /* ---------- right now ---------- */
 body.town .t-now{background:#0E1F33;color:var(--sail)}
 body.town .t-now-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:56px;align-items:center}
 body.town .t-now .t-eye{color:var(--glass)}
-body.town .t-now .t-eye::before{width:9px;height:9px;border-radius:2px;background:#5BE3A0;opacity:1}
-body.town .t-now h2{color:#fff}
+body.town .t-now .t-eye::before{width:9px;height:9px;border-radius:2px;background:#85CED1;opacity:1}
+body.town .t-now h2{color:#F4F1EA}
 body.town .t-now-line{font-size:1.04rem;color:rgba(244,241,234,.86);max-width:520px;margin:0 0 22px}
-body.town .t-tip{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:2px;padding:18px 20px;margin:0 0 22px;max-width:520px;min-height:92px;font-size:1rem;color:#fff}
+body.town .t-tip{background:rgba(244,241,234,.08);border:1px solid rgba(244,241,234,.2);border-radius:2px;padding:18px 20px;margin:0 0 22px;max-width:520px;min-height:92px;font-size:1rem;color:#F4F1EA}
 body.town .t-tip b{display:block;font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--glass);margin-bottom:4px}
 body.town .t-tip a{color:#D9C7A3;font-weight:500;text-decoration:underline;text-underline-offset:3px}
 body.town .t-pills{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
-body.town .t-pills a{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:2px;border:1.5px solid rgba(244,241,234,.4);color:#fff;text-decoration:none;font-weight:500;font-size:.9rem;transition:background .25s,border-color .25s}
-body.town .t-pills a:hover{background:rgba(255,255,255,.12);border-color:#fff}
+body.town .t-pills a{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:2px;border:1.5px solid rgba(244,241,234,.4);color:#F4F1EA;text-decoration:none;font-weight:500;font-size:.9rem;transition:background .25s,border-color .25s}
+body.town .t-pills a:hover{background:rgba(244,241,234,.12);border-color:#F4F1EA}
 body.town .t-pills svg{width:1rem;height:1rem;flex:none}
 body.town .t-pills .t-cam::before{content:"";width:8px;height:8px;border-radius:50%;background:#D9C7A3;flex:none}
 body.town .t-near{font-size:.8rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--glass);margin:0 0 12px}
@@ -54,7 +55,7 @@ body.town .t-now-card .bw:not(.bw-loading):not(:has(.bwc)){min-height:0}
 body.town .t-now-card .bw.bw-loading::after{color:var(--glass)}
 body.town .t-now-card .bwc{border-radius:2px;border:0;}
 body.town .t-now-card .bwn{color:rgba(244,241,234,.86);text-align:left;margin:14px 2px 0;font-size:.8rem;max-width:none}
-body.town .t-now-card .bw>.bwn:only-child{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:2px;padding:18px 20px;font-size:.95rem;margin:0}
+body.town .t-now-card .bw>.bwn:only-child{background:rgba(244,241,234,.08);border:1px solid rgba(244,241,234,.2);border-radius:2px;padding:18px 20px;font-size:.95rem;margin:0}
 
 /* ---------- notice (Kure aquarium) ---------- */
 body.town .aquarium-alert{padding:22px 28px;background:#F4F1EA;border-top:0;border-bottom:1px solid rgba(14,31,51,.1)}
@@ -63,7 +64,7 @@ body.town .aquarium-alert .aa-title{color:var(--navy);font-size:1.05rem}
 body.town .aquarium-alert .aa-text{font-size:.95rem;color:var(--ink);line-height:1.65}
 body.town .aquarium-alert .aa-text a,body.town .aq-notice-text a,body.town .aq-block-value a{color:var(--red);font-weight:500;text-decoration:underline}
 body.town .aa-tag{font-size:.8rem;color:var(--ink)}
-body.town .aa-tag-coral{color:#B5362F}
+body.town .aa-tag-coral{color:#0E1F33}
 
 /* ---------- top things to do ---------- */
 body.town .t-do{background:var(--sail)}
@@ -72,22 +73,22 @@ body.town .t-card{position:relative;isolation:isolate;display:flex;align-items:f
 body.town .t-card:hover{}
 body.town .t-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
 body.town .t-card:hover img{}
-body.town .t-card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(6,18,30,.05) 0%,rgba(6,18,30,.2) 38%,rgba(6,18,30,.9) 100%)}
-body.town .t-card-b{display:block;padding:22px 22px 20px;color:#fff;width:100%}
+body.town .t-card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(14,31,51,.05) 0%,rgba(14,31,51,.2) 38%,rgba(14,31,51,.9) 100%)}
+body.town .t-card-b{display:block;padding:22px 22px 20px;color:#F4F1EA;width:100%}
 body.town .t-card-b b{display:block;font-family:'Libre Caslon Display',Georgia,serif;font-size:1.45rem;font-weight:400;line-height:1.1;margin-bottom:6px;text-shadow:0 2px 12px rgba(0,0,0,.4)}
-body.town .t-card-b span{display:block;font-size:.92rem;line-height:1.45;color:rgba(255,255,255,.92);margin-bottom:14px}
-body.town .t-card-b i{font-style:normal;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:2px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);font-size:.84rem;font-weight:500}
+body.town .t-card-b span{display:block;font-size:.92rem;line-height:1.45;color:rgba(244,241,234,.92);margin-bottom:14px}
+body.town .t-card-b i{font-style:normal;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:2px;background:rgba(244,241,234,.16);border:1px solid rgba(244,241,234,.4);font-size:.84rem;font-weight:500}
 body.town .t-card-b i::after{content:"\2192";transition:transform .3s}
 body.town .t-card:hover .t-card-b i::after{transform:translateX(4px)}
 
 /* ---------- what is on ---------- */
-body.town .t-on{background:#fff}
+body.town .t-on{background:#F4F1EA}
 body.town .t-on-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:44px;align-items:start}
 body.town .t-on h3{font-family:'Libre Caslon Display',Georgia,serif;font-size:1.3rem;font-weight:400;color:var(--navy);margin:0 0 14px}
 body.town .t-evs{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:10px;min-height:382px;align-content:start}
 body.town .t-ev>a,body.town .t-ev>div{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:16px;align-items:center;min-height:87px;padding:12px 16px 12px 12px;border-radius:2px;background:var(--sail);border:1px solid rgba(14,31,51,.08);text-decoration:none;color:var(--ink);transition:transform .3s,box-shadow .3s,background .3s}
-body.town .t-ev>a:hover{background:#fff}
-body.town .t-ev-d{display:grid;place-items:center;align-content:center;width:62px;height:62px;border-radius:2px;background:var(--navy);color:#fff;line-height:1}
+body.town .t-ev>a:hover{background:#F4F1EA}
+body.town .t-ev-d{display:grid;place-items:center;align-content:center;width:62px;height:62px;border-radius:2px;background:var(--navy);color:#F4F1EA;line-height:1}
 body.town .t-ev-d b{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--glass);font-weight:500;margin-bottom:4px}
 body.town .t-ev-d span{font-family:'Libre Caslon Display',Georgia,serif;font-size:1.5rem;font-weight:400}
 body.town .t-ev-d.is-now span{font-family:'DM Sans',sans-serif;font-size:.8rem;letter-spacing:.1em}
@@ -96,7 +97,7 @@ body.town .t-ev-b span{display:block;font-size:.86rem;color:var(--soft);margin-t
 body.town .t-ev-c{font-size:.75rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:#0E1F33;background:rgba(159,195,184,.35);border-radius:2px;padding:5px 11px;white-space:nowrap}
 body.town .t-ev-sk>div{background:#F4F1EA}
 body.town .t-ev-none{padding:20px;border-radius:2px;background:var(--sail);color:var(--soft)}
-body.town .t-on-all{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:64px;padding:14px 20px;border-radius:2px;background:var(--navy);color:#fff;text-decoration:none;font-weight:500;transition:transform .3s,box-shadow .3s}
+body.town .t-on-all{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:64px;padding:14px 20px;border-radius:2px;background:var(--navy);color:#F4F1EA;text-decoration:none;font-weight:500;transition:transform .3s,box-shadow .3s}
 body.town .t-on-all:hover{}
 body.town .t-on-all small{display:block;font-weight:500;font-size:.84rem;color:rgba(244,241,234,.86)}
 body.town .t-on-all::after{content:"\2192";font-size:1.2rem;flex:none}
@@ -108,11 +109,11 @@ body.town .t-on .er-body{flex:1;min-width:0}
 body.town .t-on .er-name{font-size:.98rem;color:var(--navy);font-weight:500}
 body.town .t-on .er-meta{font-size:.86rem;color:var(--soft);line-height:1.5}
 body.town .t-on .er-badge{font-size:.75rem;white-space:normal;text-align:center;max-width:120px}
-body.town .t-on .er-free{color:#14633B;background:rgba(26,122,74,.1)}
+body.town .t-on .er-free{color:#1F6E73;background:#E4F4F4}
 body.town .t-on .er-paid{color:#B5362F;background:rgba(181,54,47,.08);border-color:rgba(181,54,47,.25)}
 body.town .t-on-foot{margin-top:22px}
 body.town .t-btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 24px;border-radius:2px;font-weight:500;font-size:.92rem;text-decoration:none;color:var(--navy);border:1.5px solid rgba(14,31,51,.3);background:transparent;transition:background .25s,color .25s}
-body.town .t-btn:hover{background:var(--navy);color:#fff}
+body.town .t-btn:hover{background:var(--navy);color:#F4F1EA}
 
 /* ---------- guide (experiences) ---------- */
 body.town .t-guide{background:var(--sail)}
@@ -122,10 +123,10 @@ body.town .t-guide .sec-title{color:var(--navy);font-size:clamp(1.85rem,3.6vw,2.
 body.town .t-guide .sec-title em{color:var(--red)}
 body.town .t-guide .sec-sub{font-size:1.04rem;color:var(--soft);max-width:660px;line-height:1.65;margin-bottom:34px}
 body.town .t-guide .exp-grid{gap:20px}
-body.town .t-guide .exp-card{border-radius:2px;border:1px solid rgba(14,31,51,.08);background:#fff}
+body.town .t-guide .exp-card{border-radius:2px;border:1px solid rgba(14,31,51,.08);background:#F4F1EA}
 body.town .t-guide .exp-bar,body.town .t-guide .exp-card-top{height:5px}
 body.town .t-guide .exp-body,body.town .t-guide .exp-card-body{padding:28px 28px 22px}
-body.town .t-guide .exp-ico{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:linear-gradient(145deg,#C9DFD8,#9FC3B8);margin-bottom:16px}
+body.town .t-guide .exp-ico{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:#E4F4F4;margin-bottom:16px}
 body.town .t-guide .exp-ico svg{width:1.6rem;height:1.6rem;color:var(--navy)}
 body.town .t-guide .exp-name{font-family:'Libre Caslon Display',Georgia,serif;font-size:1.35rem;font-weight:400;color:var(--navy);line-height:1.18;margin:0 0 10px}
 body.town .t-guide .exp-desc{font-size:1rem;line-height:1.7;color:var(--ink);margin-bottom:18px;max-width:62ch}
@@ -133,7 +134,7 @@ body.town .t-guide .exp-tag{font-size:.8rem;padding:5px 11px;border-radius:2px;b
 body.town .t-guide .exp-foot{padding:16px 28px 20px;border-top:1px solid rgba(14,31,51,.08)}
 body.town .t-guide .exp-price{color:var(--red);font-size:1.2rem}
 body.town .t-guide .exp-price span{font-size:.82rem;color:var(--soft)}
-body.town .t-guide .exp-price-free{color:#14633B;font-size:.95rem}
+body.town .t-guide .exp-price-free{color:#1F6E73;font-size:.95rem}
 body.town .t-guide .exp-foot .btn-fill{min-height:46px;border-radius:2px;padding:0 22px!important;font-size:.9rem!important}
 body.town .t-guide .aquarium-card{border-radius:2px;overflow:hidden;}
 body.town .t-guide .aq-h-title{font-family:'Libre Caslon Display',Georgia,serif;font-size:1.35rem;margin:0}
@@ -148,19 +149,19 @@ body.town .t-guide .aq-foot-text{font-size:.92rem;color:var(--ink)}
 body.town .t-facts{background:#0E1F33;color:var(--sail)}
 body.town .t-facts .sec-inner{max-width:1180px}
 body.town .t-facts .sec-label{color:var(--glass)!important;font-size:.76rem;letter-spacing:.2em;font-weight:500}
-body.town .t-facts .sec-title{color:#fff;font-size:clamp(1.85rem,3.6vw,2.7rem)}
+body.town .t-facts .sec-title{color:#F4F1EA;font-size:clamp(1.85rem,3.6vw,2.7rem)}
 body.town .t-facts .sec-title em{color:#D9C7A3}
 body.town .t-facts .facts-grid{gap:14px;margin-top:30px!important}
-body.town .t-facts .fact{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:2px;padding:26px 18px}
+body.town .t-facts .fact{background:rgba(244,241,234,.07);border:1px solid rgba(244,241,234,.16);border-radius:2px;padding:26px 18px}
 body.town .t-facts .fact-n{font-size:2.3rem;color:#D9C7A3!important;line-height:1.1}
 body.town .t-facts .fact-l{font-size:.92rem;color:rgba(244,241,234,.9);font-weight:500}
 
 /* ---------- eat, stay, plan ---------- */
-body.town .t-plan{background:#fff}
+body.town .t-plan{background:#F4F1EA}
 body.town .t-links{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 body.town .t-link{display:flex;flex-direction:column;height:100%;min-height:190px;padding:24px;border-radius:2px;background:var(--sail);border:1px solid rgba(14,31,51,.08);text-decoration:none;color:var(--ink);transition:transform .35s,box-shadow .35s,background .35s}
-body.town .t-link:hover{background:#fff}
-body.town .t-link svg{width:46px;height:46px;padding:11px;border-radius:14px;background:linear-gradient(145deg,#C9DFD8,#9FC3B8);fill:none;stroke:var(--navy);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:16px}
+body.town .t-link:hover{background:#F4F1EA}
+body.town .t-link svg{width:46px;height:46px;padding:11px;border-radius:14px;background:#E4F4F4;fill:none;stroke:var(--navy);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:16px}
 body.town .t-link b{font-family:'Libre Caslon Display',Georgia,serif;font-size:1.25rem;font-weight:400;color:var(--navy);line-height:1.15;margin-bottom:6px}
 body.town .t-link span{font-size:.93rem;color:var(--soft);line-height:1.5;margin-bottom:14px}
 body.town .t-link i{font-style:normal;margin-top:auto;font-weight:500;font-size:.88rem;color:var(--red)}
@@ -170,17 +171,17 @@ body.town .t-link i::after{content:" \2192"}
 body.town .t-towns{background:var(--navy);color:var(--sail)}
 body.town .t-towns .sec-inner{max-width:1180px}
 body.town .t-towns .sec-label{color:var(--glass)!important;font-size:.76rem;letter-spacing:.2em;font-weight:500}
-body.town .t-towns .sec-title{color:#fff;font-size:clamp(1.85rem,3.6vw,2.7rem)}
+body.town .t-towns .sec-title{color:#F4F1EA;font-size:clamp(1.85rem,3.6vw,2.7rem)}
 body.town .t-towns .sec-title em{color:#D9C7A3}
 body.town .t-towns .other-towns{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
 body.town .t-towns .ot{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;min-height:300px;padding:22px;border-radius:2px;overflow:hidden;border:0;background:#0E1F33;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
 body.town .t-towns .ot:hover{background:#0E1F33}
 body.town .t-towns .ot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
 body.town .t-towns .ot:hover img{}
-body.town .t-towns .ot::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(6,18,30,.05) 0%,rgba(6,18,30,.25) 40%,rgba(6,18,30,.9) 100%)}
+body.town .t-towns .ot::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(14,31,51,.05) 0%,rgba(14,31,51,.25) 40%,rgba(14,31,51,.9) 100%)}
 body.town .t-towns .ot-ico{display:none}
-body.town .t-towns .ot-name{font-family:'Libre Caslon Display',Georgia,serif;font-size:1.5rem;font-weight:400;color:#fff;line-height:1.1;margin-bottom:6px;text-shadow:0 2px 12px rgba(0,0,0,.4)}
-body.town .t-towns .ot-sub{font-size:.93rem;color:rgba(255,255,255,.92)}
+body.town .t-towns .ot-name{font-family:'Libre Caslon Display',Georgia,serif;font-size:1.5rem;font-weight:400;color:#F4F1EA;line-height:1.1;margin-bottom:6px;text-shadow:0 2px 12px rgba(0,0,0,.4)}
+body.town .t-towns .ot-sub{font-size:.93rem;color:rgba(244,241,234,.92)}
 body.town .t-towns .t-note{color:rgba(244,241,234,.82)}
 body.town .t-towns .t-note a{color:#D9C7A3}
 body.town .t-towns .t-map{text-align:center;margin-top:36px}
@@ -199,7 +200,7 @@ body.town .sc-text{color:rgba(244,241,234,.9)}
   body.town .t-links{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:768px){
-  body.town main>section:not(.sl-lead){padding:60px 18px}
+  body.town main>section:not(.sl-lead):not(.hero){padding:64px 20px}
   body.town .hero{min-height:0;padding:112px 18px 56px}
   body.town .hero .hero-credit{position:static;padding:14px 0 0}
   body.town .hero .hero-sub{font-size:1rem}
@@ -240,26 +241,265 @@ body.town .sc-text{color:rgba(244,241,234,.9)}
 }
 body.town .t-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 body.town .er-ico svg,body.town .exp-ico svg,body.town .aq-ico svg,body.town .aq-notice-ico svg,body.town .aa-icon svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-body.town .hero h1.hero-title{color:#fff;text-shadow:0 2px 22px rgba(0,0,0,.4)}
-body.town .hero h1.hero-title em{color:#D9C7A3!important}
-body.town .hero .btn-ghost{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.5);color:#fff;}
-body.town .hero .hb svg,body.town .hero .btn-ghost svg{color:#fff}
+body.town .hero h1.hero-title{color:#F4F1EA;text-shadow:0 2px 22px rgba(0,0,0,.4)}
+body.town .hero h1.hero-title em{color:inherit!important}
+body.town .hero .btn-ghost{background:rgba(244,241,234,.12);border:1px solid rgba(244,241,234,.5);color:#F4F1EA;}
+body.town .hero .hb svg,body.town .hero .btn-ghost svg{color:#F4F1EA}
 @media(max-width:768px){
   body.town .t-on .er-body{flex:1 1 calc(100% - 60px)}
 }
 body.town .t-now-card .bwc{color:#0E1F33}
 body.town .t-now-card .bwc .upd,body.town .t-now-card .bwg small,body.town .t-now-card .bwg dt,body.town .t-now-card .bwt small{font-size:.75rem}
-body.town .dt-gal .hero-tag{color:#B5362F!important}
+body.town .dt-gal .hero-tag{color:#1F6E73!important}
 body.town .dt-gal .sub{color:#0E1F33}
-body.town .aq-notice-text strong{color:#B5362F}
+body.town .aq-notice-text strong{color:#0E1F33}
 body.town .foot-logo{min-height:44px;align-items:center}
 body.town .foot-links a{min-width:44px;justify-content:center}
 body.town .t-plan h2{margin-bottom:30px}
 @media(min-width:981px){body.town .t-cards:has(li:nth-child(6)){grid-template-columns:repeat(3,minmax(0,1fr))}}
 
-body.town .t-faq{background:#fff}
+body.town .t-faq{background:#F4F1EA}
 body.town .t-faq .t-lede{max-width:760px}
 body.town .t-faq details{border-bottom:1px solid rgba(14,31,51,.14);max-width:860px}
 body.town .t-faq summary{cursor:pointer;font-weight:500;padding:14px 0;min-height:44px;color:var(--navy,#0E1F33)}
 body.town .t-faq details p{margin:0 0 16px;line-height:1.65;max-width:760px}
 body.town .t-faq .t-src{font-size:.88rem;margin-top:18px;max-width:860px}
+
+/* design standard: hero action, credits */
+body.town .hero .btn-fill{min-height:48px;padding:0 24px;border-radius:2px;background:#F4F1EA;color:#0E1F33;font:500 .9375rem/1 'DM Sans',sans-serif;box-shadow:none;opacity:1}
+body.town .hero .btn-fill:hover{background:#F4F1EA;color:#0E1F33;opacity:1}
+body.town .t-towns .ot-credit{display:block;margin-top:12px;font-family:'DM Mono',ui-monospace,monospace;font-size:.75rem;letter-spacing:.02em;color:rgba(244,241,234,.86)}
+body.town .t-cards-note{margin:16px 2px 0;font-family:'DM Mono',ui-monospace,monospace;font-size:.75rem;color:#0E1F33;opacity:.8}
+body.town .hero :focus-visible{outline-color:#F4F1EA}
+body.town h2 em,body.town .sec-title em,body.town .dt-gal h2 em{color:inherit!important}
+body.town .wb-dot{animation:none;background:#85CED1}
+body.town .er-paid,body.town .t-on .er-paid,body.town .aa-tag-coral{color:#0E1F33;background:rgba(217,199,163,.3);border-color:rgba(217,199,163,.7)}
+body.town .exp-card-top{display:none}
+body.town .nav-back{color:#D9C7A3}
+
+/* design standard pass 2: type scale, text cards, links */
+body.town .hero h1.hero-title{font-size:clamp(40px,6vw,72px);text-shadow:none;letter-spacing:-.5px}
+body.town main>section:where(:not(.sl-lead)) h2,body.town .sec-title{font-size:clamp(28px,3.5vw,44px)}
+body.town main h3,body.town .exp-name,body.town .exp-price,body.town .t-link b,body.town .t-card-b b,body.town .t-towns .ot-name,body.town .fact-n{font-size:22px;text-shadow:none}
+body.town main p,body.town main li,body.town .t-lede,body.town .sec-sub,body.town .hero .hero-sub,body.town .exp-desc,body.town .t-faq summary,body.town .t-now-line,body.town .t-tip,body.town .t-link span,body.town .t-card-b span{font-size:17px}
+body.town .hero-breadcrumb,body.town .hero-bc,body.town .t-src,body.town main small,body.town .exp-price span,body.town .fact-l,body.town .t-towns .ot-sub,body.town .t-cam,body.town .t-btn,body.town .t-link i,body.town .t-card-b i,body.town .btn-fill,body.town .t-on-all span,body.town .t-ev a{font-size:15px}
+body.town .hero .hero-tag,body.town .t-eye,body.town .sec-label,body.town .exp-tag,body.town .t-tip b{font-family:'DM Mono',ui-monospace,monospace;font-size:12px;font-weight:400;letter-spacing:.12em}
+body.town .t-guide .exp-ico,body.town .exp-ico,body.town .t-link svg{display:none}
+body.town .t-cards{gap:16px}
+body.town .t-card{display:block;min-height:0;background:transparent;border:1px solid rgba(14,31,51,.16);color:#0E1F33}
+body.town .t-card::after{content:none}
+body.town .t-card-b{padding:24px;color:#0E1F33}
+body.town .t-card-b b{color:#0E1F33;margin-bottom:8px}
+body.town .t-card-b span{color:#0E1F33;opacity:.82;margin-bottom:16px}
+body.town .t-card-b i{min-height:44px;padding:0;border:0;background:none;color:#1F6E73;font-weight:500}
+body.town .t-card:hover .t-card-b i,body.town .t-card:focus-visible .t-card-b i{text-decoration:underline;text-underline-offset:3px}
+body.town .t-card:hover{border-color:#0E1F33}
+@media(max-width:768px){
+  body.town .t-cards{grid-template-columns:1fr;gap:16px}
+  body.town .t-card-b{padding:20px}
+  body.town .t-card-b b{font-size:22px}
+  body.town .t-card-b span{font-size:16px}
+  body.town .t-card-b i{min-height:44px;padding:0;font-size:15px}
+  body.town main p,body.town main li,body.town .hero .hero-sub{font-size:16px}
+  body.town .hero{padding-bottom:48px}
+  body.town .hero .hero-credit{position:absolute;right:16px;bottom:12px;padding:0}
+}
+@media(max-width:430px){ body.town .bc-mid,body.town .hero .tag-2{display:none} }
+body.town .t-guide .exp-foot .btn-fill{min-height:48px;padding:0 24px!important;font-size:15px!important}
+body.town .exp-link{display:inline-flex;align-items:center;min-height:44px;color:#1F6E73;font-size:15px;font-weight:500;text-decoration:none}
+body.town .exp-link:hover,body.town .t-btn:hover{text-decoration:underline;text-underline-offset:3px}
+body.town .t-btn,body.town .t-btn:hover{min-height:44px;padding:0;border:0;background:none;color:#1F6E73;font-size:15px}
+body.town .t-guide .exp-tag,body.town .exp-tag{letter-spacing:.02em;padding:4px 8px}
+body.town main a:not([class]){color:#1F6E73}
+body.town :is(.t-now,.sec-dark,.sec-teal,.t-towns,.hero,.aq-header) a:not([class]),body.town figcaption a{color:#D9C7A3}
+/* type scale lock: five sizes plus the 12px mono credit/eyebrow and the 15px button */
+body.town .exp-bar{display:none}
+body.town main :is(.sec-label,.exp-tag,.aa-tag,.hero-tag,.t-eye,.hero-credit,.ot-credit){font-family:'DM Mono',ui-monospace,monospace!important;font-size:12px!important}
+body.town main :is(.hero-bc,.hero-breadcrumb,.hero-bc a,.hero-breadcrumb a,small,.t-src,.t-cam,.t-sr,.fact-l,.aq-h-sub,.aq-block-value,.aq-foot-text,.exp-price span,.exp-price-free,.t-near,figcaption,.ot-sub,.btn-fill,.t-btn,.exp-link,.t-link i,.t-card-b i){font-size:15px!important}
+body.town main :is(.exp-desc,.aa-text,.aq-notice-text,.aq-desc,.sec-sub,.t-lede,.t-now-line,.t-tip,.hero-sub){font-size:17px!important}
+body.town main :is(h3,.exp-name,.aq-h-title,.aa-title,.exp-price,.fact-n,.ot-name,.t-link b,.t-card-b b,figcaption b){font-size:22px!important}
+body.town main :is(h2,.sec-title){font-size:clamp(28px,3.5vw,44px)!important}
+@media(max-width:768px){ body.town main :is(.exp-desc,.aa-text,.aq-notice-text,.aq-desc,.sec-sub,.t-lede,.t-now-line,.t-tip,.hero-sub,p,li){font-size:16px!important} }
+body.town .t-pills{gap:4px 24px}
+body.town .t-pills a,body.town .t-pills a:hover{min-height:44px;padding:0;border:0;background:none;color:#D9C7A3;font-size:15px!important;text-decoration:underline;text-decoration-color:rgba(217,199,163,.4);text-underline-offset:4px}
+body.town .t-pills a:hover{text-decoration-color:#D9C7A3}
+body.town .t-pills .t-cam::before{content:none}
+body.town main :is(.aq-status,.aq-block-label){font-family:'DM Mono',ui-monospace,monospace!important;font-size:12px!important}
+body.town .aq-status{background:transparent!important;border:1px solid rgba(217,199,163,.6)!important;color:#D9C7A3!important}
+body.town .aq-status-dot{background:#D9C7A3!important;animation:none!important}
+body.town .aq-notice{background:rgba(217,199,163,.18)!important;border-color:rgba(217,199,163,.6)!important}
+body.town .aq-notice-ico svg{color:#0E1F33!important}
+/* design standard pass 3: small size 13, phone credit fix, text rows, section rhythm */
+body.town main :is(.hero-bc,.hero-breadcrumb,.hero-bc a,.hero-breadcrumb a,small,.t-src,.t-sr,.fact-l,.aq-h-sub,.aq-block-value,.aq-foot-text,.exp-price span,.t-near,figcaption,.ot-sub,.t-on-all small){font-size:13px!important}
+@media(max-width:768px){
+  body.town main :is(.sec-label,.exp-tag,.aa-tag,.hero-tag,.t-eye,.hero-credit,.ot-credit,.aq-status,.aq-block-label){font-size:12px!important}
+  body.town main :is(.hero-bc,.hero-breadcrumb,.hero-bc a,.hero-breadcrumb a,small,.t-src,.fact-l,.aq-h-sub,.aq-block-value,.aq-foot-text,.exp-price span,.t-near,figcaption,.ot-sub,.t-on-all small){font-size:13px!important}
+  body.town .hero .hero-credit{left:auto;right:16px;max-width:calc(100% - 32px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
+  body.town .hero{padding-bottom:56px}
+}
+/* text rows instead of photo-less boxes (standard 6) */
+body.town .t-cards,body.town .t-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;border-top:0}
+body.town .t-card,body.town .t-link{display:block;min-height:0;height:auto;padding:0;border:0;border-top:1px solid rgba(14,31,51,.16);border-radius:0;background:transparent;box-shadow:none;transform:none}
+body.town .t-card:hover,body.town .t-link:hover{background:transparent;border-color:rgba(14,31,51,.16)}
+body.town .t-card-b,body.town .t-link{padding:24px 0}
+body.town .t-link b,body.town .t-link span,body.town .t-link i{display:block}
+body.town .t-link b{color:#0E1F33;margin-bottom:8px}
+body.town .t-link span{color:#0E1F33;opacity:.82;margin-bottom:12px}
+body.town .t-link i{color:#1F6E73;font-weight:500;margin-top:0}
+body.town .t-link i::after{content:none}
+body.town .t-link:hover i,body.town .t-link:focus-visible i{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:768px){ body.town .t-cards,body.town .t-links{grid-template-columns:1fr} body.town .t-card-b,body.town .t-link{padding:20px 0} }
+/* section rhythm: mist bands for events and plan */
+body.town main>section.t-on,body.town main>section.t-plan{background:#E4F4F4}
+body.town .t-ev,body.town .t-ev-sk{background:#F4F1EA}
+/* events: one link out, not a second dark bar */
+body.town .t-on-all,body.town .t-on-all:hover{display:inline-flex;align-items:center;min-height:44px;margin-top:16px;padding:0;background:none;border:0;color:#1F6E73;font-weight:500;text-decoration:none}
+body.town .t-on-all span{color:#1F6E73;font-size:15px!important}
+body.town .t-on-all small{display:none}
+body.town .t-on-all:hover span{text-decoration:underline;text-underline-offset:3px}
+body.town .t-on-all::after{content:" \2192";margin-left:6px;color:#1F6E73}
+body.town .t-on-all svg{display:none}
+body.town .t-on-foot{display:none}
+/* faq merch line spacing */
+body.town .t-faq details+p{margin-top:32px}
+/* leftover colors to palette */
+body.town .t-ev-c{background:rgba(133,206,209,.25)}
+/* kure aquarium card: say it once */
+body.town .aq-ico,body.town .aq-status{display:none!important}
+body.town .aq-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:768px){ body.town .aq-grid{grid-template-columns:1fr} }
+body.town .aq-block{background:#F4F1EA}
+body.town .aq-block-value{color:#0E1F33}
+body.town .aq-block-value a{color:#1F6E73}
+/* brighter scrim on the overcast and dawn heroes; text side stays dark */
+body.town:is([data-town="carolina"],[data-town="kure"]) section.hero[data-photo] .scene-scrim{background:linear-gradient(90deg,rgba(14,31,51,.74) 0%,rgba(14,31,51,.44) 48%,rgba(14,31,51,.02) 100%),linear-gradient(180deg,rgba(14,31,51,0) 65%,rgba(14,31,51,.4) 100%)}
+body.town main .exp-price-free{font-family:'Libre Caslon Display',Georgia,serif!important;font-size:22px!important;font-weight:400;color:#1F6E73}
+body.town main figcaption a:not([class]),body.town main .dt-gal figcaption a{color:#D9C7A3}
+
+/* ===== pass 4 (review 3): one rhythm, rows not boxes, a photo band, quieter loading ===== */
+/* eyebrows are labels: 13px; credits stay 12px mono */
+body.town main :is(.sec-label,.hero-tag,.t-eye){font-size:13px!important}
+@media(max-width:768px){body.town main :is(.sec-label,.hero-tag,.t-eye){font-size:13px!important}}
+
+/* rhythm: navy weather, then sailcloth sections split by hairlines, one mist band (events), navy towns */
+body.town main>section.t-plan{background:#F4F1EA}
+body.town main>section:is(.t-guide,.t-facts,.t-faq,.t-plan){border-top:1px solid rgba(14,31,51,.12)}
+body.town main>section.t-guide{border-top:0}
+
+/* At a glance: light, open figures instead of dark boxes */
+body.town .t-facts{background:#F4F1EA;color:#0E1F33}
+body.town .t-facts .sec-label{color:#1F6E73!important}
+body.town .t-facts .sec-title{color:#0E1F33}
+body.town .t-facts .sec-title em{color:#1F6E73}
+body.town .t-facts .facts-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 40px;margin-top:36px!important}
+body.town .t-facts .fact{background:none;border:0;border-top:1px solid rgba(14,31,51,.2);border-radius:0;padding:22px 0 0;text-align:left}
+body.town main .t-facts .fact-n{font-family:'Libre Caslon Display',Georgia,serif;font-size:clamp(28px,3.5vw,44px)!important;line-height:1.08;color:#1F6E73!important;margin:0 0 10px}
+body.town main .t-facts .fact-l{color:#0E1F33!important;font-weight:400}
+body.town .t-facts :focus-visible{outline-color:#0E1F33}
+@media(max-width:1000px){body.town .t-facts .facts-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 32px}}
+@media(max-width:768px){body.town .t-facts .facts-grid{grid-template-columns:1fr;gap:24px}}
+
+/* experiences: hairline rows, no chips, one filled button (the founding partner) */
+body.town .t-guide .exp-grid{display:block;border-bottom:1px solid rgba(14,31,51,.14)}
+body.town .t-guide .exp-card{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:12px 48px;align-items:center;background:none;border:0;border-top:1px solid rgba(14,31,51,.14);border-radius:0;box-shadow:none;padding:30px 0;transform:none}
+body.town .t-guide .exp-card:hover{transform:none;box-shadow:none}
+body.town .t-guide :is(.exp-body,.exp-card-body){padding:0}
+body.town .t-guide .exp-desc{margin:0;max-width:64ch}
+body.town .t-guide .exp-tags{display:none}
+body.town .t-guide .exp-foot{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:0;border:0;background:none}
+body.town .t-guide .aquarium-card{grid-column:auto;display:block;border-radius:0;border:0;border-top:1px solid rgba(14,31,51,.14);padding:30px 0;background:none}
+@media(max-width:768px){
+  body.town .t-guide .exp-card{grid-template-columns:1fr;gap:14px;padding:26px 0}
+  body.town .t-guide .exp-foot{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;width:100%}
+}
+
+/* events: the live list runs full width now that the seasonal note is gone */
+body.town .t-on-grid{grid-template-columns:1fr}
+body.town .t-on .t-ev-live{max-width:none}
+
+/* photo band between things to do and events */
+body.town .t-band{position:relative;margin:0;background:#0E1F33}
+body.town .t-band img{display:block;width:100%;height:clamp(300px,52vw,640px);object-fit:cover;object-position:center 55%}
+body.town .t-band figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;max-width:1180px;margin:0 auto;padding:14px 24px 16px;color:rgba(244,241,234,.86)}
+body.town .t-band figcaption>span:first-child{font-size:13px!important}
+body.town main .t-band .t-band-c{font-family:'DM Mono',ui-monospace,monospace!important;font-size:12px!important}
+body.town .t-band a{color:#D9C7A3}
+body.town .t-band :focus-visible{outline-color:#F4F1EA}
+@media(max-width:768px){body.town .t-band img{height:300px}body.town .t-band figcaption{padding:12px 16px 14px}}
+
+/* weather: a quiet skeleton while readings load, so the reserved space reads as a card, not a void */
+body.town .t-now-card .bw.bw-loading{background:#F4F1EA linear-gradient(#E4F4F4,#E4F4F4) 28px 72px/55% 26px no-repeat;border-radius:2px;overflow:hidden}
+body.town .t-now-card .bw.bw-loading::before{content:"";position:absolute;left:28px;right:28px;top:128px;bottom:28px;background:repeating-linear-gradient(180deg,rgba(14,31,51,.06) 0 1px,transparent 1px 88px)}
+body.town .t-now-card .bw.bw-loading::after{content:"Reading live conditions\2026";inset:auto auto auto 28px;top:28px;display:block;color:#1F6E73;font-family:'DM Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+
+/* FAQ: custom +/− marker in aqua-ink */
+body.town .t-faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:24px}
+body.town .t-faq summary::-webkit-details-marker{display:none}
+body.town .t-faq summary::after{content:"+";flex:none;font-family:'DM Sans',system-ui,sans-serif;font-size:24px;font-weight:300;line-height:1;color:#1F6E73}
+body.town .t-faq details[open]>summary::after{content:"\2212"}
+
+/* Downtown gallery: photo first, then a title and one mono credit line */
+body.town .dt-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto;gap:28px}
+body.town .dt-grid figure{grid-row:auto!important;background:none;overflow:visible;border-radius:0}
+body.town .dt-grid img{aspect-ratio:4/3;height:auto;min-height:0;border-radius:2px;background:#0E1F33}
+body.town .dt-grid figure:hover img{transform:none}
+body.town .dt-grid figcaption{position:static;padding:14px 0 0;background:none;color:#0E1F33}
+@media(max-width:900px){body.town .dt-grid{grid-template-columns:1fr;gap:28px}}
+body.town main .dt-grid figcaption b{display:block;margin:0 0 6px;color:#0E1F33}
+body.town main .dt-grid .dt-cr{font-family:'DM Mono',ui-monospace,monospace!important;font-size:12px!important;color:#3a4a5c}
+body.town main .dt-grid figcaption a{color:#1F6E73!important}
+
+/* Kure: the hero and tile use the bottom crop of the photo, toward the dunes (set in the image URLs) */
+
+/* ===== pass 5 (review 4): fewer sizes, no badges, calmer loading, readable phone heroes ===== */
+/* events: sailcloth with a hairline, category as a quiet mono label, not a chip */
+body.town main>section.t-on{background:#F4F1EA;border-top:1px solid rgba(14,31,51,.12)}
+body.town .t-on .t-ev>a,body.town .t-on .t-ev>div{background:transparent}
+body.town .t-ev-c{background:none!important;padding:0;font-family:'DM Mono',ui-monospace,monospace;font-size:12px;font-weight:400;letter-spacing:.08em;color:#1F6E73}
+body.town .t-ev-d span{font-family:'DM Sans',system-ui,sans-serif;font-size:22px;font-weight:500}
+
+/* experiences: prices in DM Sans, free entry as a mono label, readable measure */
+body.town main .t-guide .exp-price{font-family:'DM Sans',system-ui,sans-serif!important;font-size:17px!important;font-weight:500;color:#0E1F33}
+body.town main .t-guide .exp-price span{font-weight:400;color:#3a4a5c}
+body.town main .exp-price-free{font-family:'DM Mono',ui-monospace,monospace!important;font-size:13px!important;letter-spacing:.06em;text-transform:uppercase;color:#1F6E73}
+body.town .t-guide .exp-desc{max-width:68ch}
+body.town main .exp-soon{display:block;margin-top:8px;font-family:'DM Mono',ui-monospace,monospace;font-size:13px!important;font-style:normal;color:#1F6E73}
+body.town .t-faq .t-lede,body.town .t-faq>.t-wrap>p{max-width:68ch}
+
+/* at a glance: three across, balanced figures */
+body.town .t-facts .facts-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 48px}
+body.town main .t-facts .fact-n{text-wrap:balance}
+@media(max-width:768px){body.town .t-facts .facts-grid{grid-template-columns:1fr;gap:24px}}
+
+/* weather: start-aligned, a compact skeleton instead of a tall empty card */
+body.town .t-now-grid{align-items:start}
+body.town .t-now-card .bw.bw-loading{min-height:320px!important}
+@media(max-width:768px){body.town .t-now-card .bw.bw-loading{min-height:280px!important}}
+
+/* phone: one slim booking button instead of a split strip, and room for it below the content */
+@media(max-width:768px){
+  body.town .sticky-cta{padding:10px 20px calc(10px + env(safe-area-inset-bottom))}
+  body.town .sticky-cta .sc-text{display:none}
+  body.town .sticky-cta .sc-btn{flex:1;justify-content:center;border-radius:2px;background:#F4F1EA;color:#0E1F33;font-size:15px}
+  body.town footer{padding-bottom:88px}
+  body.town section.hero[data-photo] .scene-scrim{background:linear-gradient(to top,rgba(14,31,51,.88) 0%,rgba(14,31,51,.6) 45%,rgba(14,31,51,.15) 80%)!important}
+}
+
+/* photo band framing */
+body.town .t-band-aerial img{object-position:center 40%}
+/* events loading: one quiet line instead of empty boxes */
+body.town .t-evs .t-ev-sk{display:none}
+body.town .t-evs .t-ev-sk:first-child{display:block;background:none!important;border:0!important;box-shadow:none!important;min-height:0;height:auto;padding:8px 0;animation:none}
+body.town .t-evs .t-ev-sk:first-child>div{display:none}
+body.town .t-evs .t-ev-sk:first-child::before{content:"Loading the next dates\2026";font-family:'DM Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#1F6E73}
+body.town .t-evs:has(.t-ev-sk){min-height:0!important}
+/* weather fallback: when live readings are unavailable, the note sits under the intro, not in an empty column */
+body.town .t-now-grid:has(.bw>.bwn:only-child){grid-template-columns:minmax(0,640px);gap:0}
+body.town .t-now-grid:has(.bw>.bwn:only-child) .t-now-card .bw{min-height:0!important}
+/* pass 6: no full-width bar on phone (the hero and each row carry the action); even section gaps */
+@media(max-width:768px){body.town .sticky-cta{display:none!important}body.town footer{padding-bottom:revert}}
+body.town .t-on .t-on-all{margin-bottom:0}
+body.town .t-on .t-ev-live{margin-bottom:0}
+body.town .t-on>.t-wrap>*:last-child{margin-bottom:0}
+body.town .dt-gal{padding-top:96px;padding-bottom:96px}
+@media(max-width:768px){body.town .dt-gal{padding-top:64px;padding-bottom:64px}body.town[data-town="kure"] section.hero[data-photo] .hero-photo{object-position:50% 85%}}

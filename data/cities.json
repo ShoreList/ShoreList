@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "default": "wilmington-nc",
+  "cities": [
+    {
+      "id": "wilmington-nc",
+      "name": "Wilmington, NC",
+      "region": "Cape Fear Coast",
+      "timezone": "America/New_York",
+      "center": { "lat": 34.2257, "lng": -77.9447 },
+      "live": true,
+      "booking": true,
+      "areas": ["Downtown Wilmington", "Wrightsville Beach", "Carolina Beach", "Kure Beach", "Greater Wilmington"]
+    }
+  ]
+}

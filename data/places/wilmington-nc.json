@@ -1,0 +1,1304 @@
+{
+ "schemaVersion": 1,
+ "city": "wilmington-nc",
+ "kinds": [
+  "beach",
+  "landmark",
+  "experience",
+  "restaurant",
+  "store",
+  "service"
+ ],
+ "places": [
+  {
+   "id": "wrightsville-beach",
+   "kind": "beach",
+   "name": "Wrightsville Beach",
+   "area": "Wrightsville Beach",
+   "categories": [
+    "beaches"
+   ],
+   "url": "/wrightsville-beach",
+   "source": "shorelist"
+  },
+  {
+   "id": "carolina-beach",
+   "kind": "beach",
+   "name": "Carolina Beach",
+   "area": "Carolina Beach",
+   "categories": [
+    "beaches"
+   ],
+   "url": "/carolina-beach",
+   "source": "shorelist"
+  },
+  {
+   "id": "kure-beach",
+   "kind": "beach",
+   "name": "Kure Beach",
+   "area": "Kure Beach",
+   "categories": [
+    "beaches"
+   ],
+   "url": "/kure-beach",
+   "source": "shorelist"
+  },
+  {
+   "id": "wilmington-riverwalk",
+   "kind": "landmark",
+   "name": "Wilmington Riverwalk",
+   "area": "Greater Wilmington",
+   "categories": [
+    "landmarks"
+   ],
+   "source": "shorelist"
+  },
+  {
+   "id": "battleship-north-carolina",
+   "kind": "landmark",
+   "name": "Battleship North Carolina",
+   "area": "Greater Wilmington",
+   "categories": [
+    "landmarks"
+   ],
+   "source": "shorelist"
+  },
+  {
+   "id": "airlie-gardens",
+   "kind": "landmark",
+   "name": "Airlie Gardens",
+   "area": "Greater Wilmington",
+   "categories": [
+    "landmarks"
+   ],
+   "source": "shorelist"
+  },
+  {
+   "id": "greenfield-lake",
+   "kind": "landmark",
+   "name": "Greenfield Lake",
+   "area": "Greater Wilmington",
+   "categories": [
+    "landmarks"
+   ],
+   "source": "shorelist"
+  },
+  {
+   "id": "fort-fisher-state-recreation-area",
+   "kind": "landmark",
+   "name": "Fort Fisher State Recreation Area",
+   "area": "Greater Wilmington",
+   "categories": [
+    "landmarks"
+   ],
+   "source": "shorelist"
+  },
+  {
+   "id": "fort-fisher-state-historic-site",
+   "kind": "landmark",
+   "name": "Fort Fisher State Historic Site",
+   "area": "Greater Wilmington",
+   "categories": [
+    "landmarks"
+   ],
+   "source": "shorelist"
+  },
+  {
+   "id": "front-street",
+   "kind": "landmark",
+   "name": "Front Street",
+   "area": "Greater Wilmington",
+   "categories": [
+    "landmarks"
+   ],
+   "source": "shorelist"
+  },
+  {
+   "id": "johnnie-mercer-s-pier",
+   "kind": "landmark",
+   "name": "Johnnie Mercer's Pier",
+   "area": "Greater Wilmington",
+   "categories": [
+    "landmarks"
+   ],
+   "source": "shorelist"
+  },
+  {
+   "id": "masonboro-island",
+   "kind": "landmark",
+   "name": "Masonboro Island",
+   "area": "Greater Wilmington",
+   "categories": [
+    "landmarks"
+   ],
+   "source": "shorelist"
+  },
+  {
+   "id": "cameron-art-museum",
+   "kind": "landmark",
+   "name": "Cameron Art Museum",
+   "area": "Greater Wilmington",
+   "categories": [
+    "landmarks"
+   ],
+   "source": "shorelist"
+  },
+  {
+   "id": "carolina-beach-state-park",
+   "kind": "landmark",
+   "name": "Carolina Beach State Park",
+   "area": "Greater Wilmington",
+   "categories": [
+    "landmarks"
+   ],
+   "source": "shorelist"
+  },
+  {
+   "id": "carolina-beach-lake-park",
+   "kind": "landmark",
+   "name": "Carolina Beach Lake Park",
+   "area": "Greater Wilmington",
+   "categories": [
+    "landmarks"
+   ],
+   "source": "shorelist"
+  },
+  {
+   "id": "carolina-beach-boardwalk",
+   "kind": "landmark",
+   "name": "Carolina Beach Boardwalk",
+   "area": "Greater Wilmington",
+   "categories": [
+    "landmarks"
+   ],
+   "source": "shorelist"
+  },
+  {
+   "id": "carolina-beach-marina",
+   "kind": "landmark",
+   "name": "Carolina Beach Marina",
+   "area": "Greater Wilmington",
+   "categories": [
+    "landmarks"
+   ],
+   "source": "shorelist"
+  },
+  {
+   "id": "snow-s-cut",
+   "kind": "landmark",
+   "name": "Snow's Cut",
+   "area": "Greater Wilmington",
+   "categories": [
+    "landmarks"
+   ],
+   "source": "shorelist"
+  },
+  {
+   "id": "banks-channel",
+   "kind": "landmark",
+   "name": "Banks Channel",
+   "area": "Greater Wilmington",
+   "categories": [
+    "landmarks"
+   ],
+   "source": "shorelist"
+  },
+  {
+   "id": "wrightsville-beach-park",
+   "kind": "landmark",
+   "name": "Wrightsville Beach Park",
+   "area": "Greater Wilmington",
+   "categories": [
+    "landmarks"
+   ],
+   "source": "shorelist"
+  },
+  {
+   "id": "the-loop-at-wrightsville-beach",
+   "kind": "landmark",
+   "name": "The Loop at Wrightsville Beach",
+   "area": "Greater Wilmington",
+   "categories": [
+    "landmarks"
+   ],
+   "source": "shorelist"
+  },
+  {
+   "id": "kure-beach-fishing-pier",
+   "kind": "landmark",
+   "name": "Kure Beach Fishing Pier",
+   "area": "Greater Wilmington",
+   "categories": [
+    "landmarks"
+   ],
+   "source": "shorelist"
+  },
+  {
+   "id": "ocean-front-park",
+   "kind": "landmark",
+   "name": "Ocean Front Park",
+   "area": "Greater Wilmington",
+   "categories": [
+    "landmarks"
+   ],
+   "source": "shorelist"
+  },
+  {
+   "id": "burgwin-wright-house",
+   "kind": "landmark",
+   "name": "Burgwin-Wright House",
+   "area": "Greater Wilmington",
+   "categories": [
+    "landmarks"
+   ],
+   "source": "shorelist"
+  },
+  {
+   "id": "children-s-museum-of-wilmington",
+   "kind": "landmark",
+   "name": "Children's Museum of Wilmington",
+   "area": "Greater Wilmington",
+   "categories": [
+    "landmarks"
+   ],
+   "source": "shorelist"
+  },
+  {
+   "id": "wilmington-railroad-museum",
+   "kind": "landmark",
+   "name": "Wilmington Railroad Museum",
+   "area": "Greater Wilmington",
+   "categories": [
+    "landmarks"
+   ],
+   "source": "shorelist"
+  },
+  {
+   "id": "isabel-holmes-bridge",
+   "kind": "landmark",
+   "name": "Isabel Holmes Bridge",
+   "area": "Greater Wilmington",
+   "categories": [
+    "landmarks"
+   ],
+   "source": "shorelist"
+  },
+  {
+   "id": "wilmington-walking-tours",
+   "kind": "experience",
+   "name": "Wilmington Walking Tours",
+   "area": "Greater Wilmington",
+   "categories": [
+    "walking-tours"
+   ],
+   "blurb": "The Original History & Architecture Tour. Historic Happy Hour Tour. Speakeasy & Prohibition Walking Tour. Christmas Candlelight Victorians Walk",
+   "url": "/things-to-do/walking-tours",
+   "bookable": [
+    {
+     "id": "wwt-original",
+     "name": "The Original History & Architecture Tour",
+     "price": "per person"
+    },
+    {
+     "id": "wwt-happyhour",
+     "name": "Historic Happy Hour Tour",
+     "price": "per person"
+    },
+    {
+     "id": "wwt-speakeasy",
+     "name": "Speakeasy & Prohibition Walking Tour",
+     "price": "per person"
+    },
+    {
+     "id": "wwt-candlelight",
+     "name": "Christmas Candlelight Victorians Walk",
+     "price": "per person"
+    }
+   ],
+   "source": "shorelist"
+  },
+  {
+   "id": "carolina-beach-tours",
+   "kind": "experience",
+   "name": "Carolina Beach Tours",
+   "area": "Carolina Beach",
+   "categories": [
+    "walking-tours"
+   ],
+   "blurb": "Carolina Beach History & Mural Walk. Carolina Beach History & Dive Bar Tour",
+   "url": "/things-to-do/walking-tours",
+   "bookable": [
+    {
+     "id": "cbt-mural",
+     "name": "Carolina Beach History & Mural Walk",
+     "price": "per person"
+    },
+    {
+     "id": "cbt-divebar",
+     "name": "Carolina Beach History & Dive Bar Tour",
+     "price": "per person"
+    }
+   ],
+   "source": "shorelist"
+  },
+  {
+   "id": "ghost-walk-of-old-wilmington",
+   "kind": "experience",
+   "name": "Ghost Walk of Old Wilmington",
+   "area": "Downtown Wilmington",
+   "categories": [
+    "ghost-tours"
+   ],
+   "blurb": "Haunted walking tour of ghost stories and burial grounds.",
+   "website": "https://hauntedwilmington.com/ghost-walk-1",
+   "source": "directory"
+  },
+  {
+   "id": "haunted-pub-crawl",
+   "kind": "experience",
+   "name": "Haunted Pub Crawl",
+   "area": "Downtown Wilmington",
+   "categories": [
+    "ghost-tours"
+   ],
+   "blurb": "A walk through reputedly haunted downtown bars.",
+   "website": "https://hauntedwilmington.com/pub-crawl",
+   "source": "directory"
+  },
+  {
+   "id": "tour-old-wilmington",
+   "kind": "experience",
+   "name": "Tour Old Wilmington",
+   "area": "Downtown Wilmington",
+   "categories": [
+    "walking-tours"
+   ],
+   "blurb": "Historic riverfront and downtown walking tours.",
+   "website": "https://touroldwilmington.com",
+   "source": "directory"
+  },
+  {
+   "id": "wilmington-true-history-tours",
+   "kind": "experience",
+   "name": "Wilmington True History Tours",
+   "area": "Downtown Wilmington",
+   "categories": [
+    "walking-tours"
+   ],
+   "blurb": "Family-owned guided tours of local legends and history.",
+   "website": "https://wilmingtontruehistory.com",
+   "source": "directory"
+  },
+  {
+   "id": "old-books-on-front-street",
+   "kind": "experience",
+   "name": "Old Books on Front Street",
+   "area": "Downtown Wilmington",
+   "categories": [
+    "walking-tours"
+   ],
+   "blurb": "Private literary history walking tours.",
+   "website": "https://oldbooksonfrontstreet.com",
+   "source": "directory"
+  },
+  {
+   "id": "springbrook-farms-carriage-tours",
+   "kind": "experience",
+   "name": "Springbrook Farms Carriage Tours",
+   "area": "Downtown Wilmington",
+   "categories": [
+    "walking-tours"
+   ],
+   "blurb": "Horse-drawn carriage tours with rescued Percheron draft horses.",
+   "website": "https://horsedrawntours.com",
+   "source": "directory"
+  },
+  {
+   "id": "taste-carolina-gourmet-food-tours",
+   "kind": "experience",
+   "name": "Taste Carolina Gourmet Food Tours",
+   "area": "Downtown Wilmington",
+   "categories": [
+    "walking-tours"
+   ],
+   "blurb": "Gourmet food tours, including a Downtown Tasting Tour.",
+   "website": "https://tastecarolina.net/wilmington",
+   "source": "directory"
+  },
+  {
+   "id": "tasting-history-tours",
+   "kind": "experience",
+   "name": "Tasting History Tours",
+   "area": "Carolina Beach",
+   "categories": [
+    "walking-tours"
+   ],
+   "blurb": "Carolina Beach mural tours, food tours and a 21+ drink-focused tour.",
+   "website": "https://tastinghistorytours.com",
+   "source": "directory"
+  },
+  {
+   "id": "wilmingtoncolor-heritage-tours",
+   "kind": "experience",
+   "name": "WilmingtoNColor Heritage Tours",
+   "area": "Greater Wilmington",
+   "categories": [
+    "walking-tours"
+   ],
+   "blurb": "Shuttle tours on African American history and influence in Wilmington.",
+   "website": "https://wilmingtoncolor.com",
+   "source": "directory"
+  },
+  {
+   "id": "wilmywood-movie-and-tv-location-walk",
+   "kind": "experience",
+   "name": "Wilmywood Movie & TV Location Walk",
+   "area": "Downtown Wilmington",
+   "categories": [
+    "film-tours"
+   ],
+   "blurb": "Walking tour of Wilmington film and TV filming locations.",
+   "website": "https://hauntedwilmington.com/wilmywood",
+   "source": "directory"
+  },
+  {
+   "id": "battleship-north-carolina-greater-wilmington",
+   "kind": "experience",
+   "name": "Battleship NORTH CAROLINA",
+   "area": "Greater Wilmington",
+   "categories": [
+    "museums"
+   ],
+   "blurb": "WWII battleship memorial with self-guided and themed tours.",
+   "website": "https://battleshipnc.com",
+   "source": "directory"
+  },
+  {
+   "id": "cape-fear-museum-of-history-and-science",
+   "kind": "experience",
+   "name": "Cape Fear Museum of History and Science",
+   "area": "Downtown Wilmington",
+   "categories": [
+    "museums"
+   ],
+   "blurb": "The area's history and science museum.",
+   "website": "https://nhcgov.com/548/Cape-Fear-Museum",
+   "source": "directory"
+  },
+  {
+   "id": "bellamy-mansion-museum-of-history-and-design-arts",
+   "kind": "experience",
+   "name": "Bellamy Mansion Museum of History & Design Arts",
+   "area": "Downtown Wilmington",
+   "categories": [
+    "museums"
+   ],
+   "blurb": "Historic home tours and the Jazz at the Mansion concert series.",
+   "website": "https://bellamymansion.org",
+   "source": "directory"
+  },
+  {
+   "id": "burgwin-wright-house-and-gardens",
+   "kind": "experience",
+   "name": "Burgwin-Wright House and Gardens",
+   "area": "Downtown Wilmington",
+   "categories": [
+    "museums"
+   ],
+   "blurb": "Colonial-style house tours, including interpreter-led night tours.",
+   "website": "https://burgwinwrighthouse.com",
+   "source": "directory"
+  },
+  {
+   "id": "latimer-house-museum",
+   "kind": "experience",
+   "name": "Latimer House Museum",
+   "area": "Downtown Wilmington",
+   "categories": [
+    "museums"
+   ],
+   "blurb": "Victorian-era house tours focused on gas technology in domestic life.",
+   "website": "https://latimerhouse.org",
+   "source": "directory"
+  },
+  {
+   "id": "cameron-art-museum-greater-wilmington",
+   "kind": "experience",
+   "name": "Cameron Art Museum",
+   "area": "Greater Wilmington",
+   "categories": [
+    "museums"
+   ],
+   "blurb": "Art museum with weekly guided tours.",
+   "website": "https://cameronartmuseum.org",
+   "source": "directory"
+  },
+  {
+   "id": "children-s-museum-of-wilmington-downtown-wilmington",
+   "kind": "experience",
+   "name": "Children's Museum of Wilmington",
+   "area": "Downtown Wilmington",
+   "categories": [
+    "museums"
+   ],
+   "blurb": "Hands-on museum for kids.",
+   "website": "https://playwilmington.org",
+   "source": "directory"
+  },
+  {
+   "id": "museum-of-the-bizarre",
+   "kind": "experience",
+   "name": "Museum of the Bizarre",
+   "area": "Downtown Wilmington",
+   "categories": [
+    "museums"
+   ],
+   "blurb": "Quirky attraction downtown.",
+   "website": "https://museumbizarre.com/attractions",
+   "source": "directory"
+  },
+  {
+   "id": "north-carolina-aquarium-at-fort-fisher",
+   "kind": "experience",
+   "name": "North Carolina Aquarium at Fort Fisher",
+   "area": "Kure Beach",
+   "categories": [
+    "museums",
+    "wildlife-tours"
+   ],
+   "blurb": "Main aquarium closed for a major renovation since May 2026 (about 30 months); check ncaquariums.com for what is open.",
+   "website": "https://ncaquariums.com/fort-fisher",
+   "source": "directory"
+  },
+  {
+   "id": "fort-fisher-state-historic-site-kure-beach",
+   "kind": "experience",
+   "name": "Fort Fisher State Historic Site",
+   "area": "Kure Beach",
+   "categories": [
+    "museums"
+   ],
+   "blurb": "Civil War fort site with a self-guided trail tour, exhibits and a reconstructed gun.",
+   "website": "https://historicsites.nc.gov/all-sites/fort-fisher",
+   "source": "directory"
+  },
+  {
+   "id": "cape-fear-riverboats",
+   "kind": "experience",
+   "name": "Cape Fear Riverboats",
+   "area": "Downtown Wilmington",
+   "categories": [
+    "river-cruises",
+    "wildlife-tours"
+   ],
+   "blurb": "Riverfront sightseeing, sunset and nature cruises aboard the Henrietta.",
+   "website": "https://capefearriverboats.com",
+   "source": "directory"
+  },
+  {
+   "id": "wilmington-water-tours",
+   "kind": "experience",
+   "name": "Wilmington Water Tours",
+   "area": "Downtown Wilmington",
+   "categories": [
+    "river-cruises",
+    "wildlife-tours"
+   ],
+   "blurb": "Narrated river rides, sunset cruises and the Eagles Island Cruise.",
+   "website": "https://wilmingtonwatertours.net",
+   "source": "directory"
+  },
+  {
+   "id": "cruisin-tikis-wilmington",
+   "kind": "experience",
+   "name": "Cruisin' Tikis Wilmington",
+   "area": "Downtown Wilmington",
+   "categories": [
+    "river-cruises"
+   ],
+   "blurb": "Tiki boat cruises from the downtown waterfront.",
+   "website": "https://cruisintikis.com/wilmington",
+   "source": "directory"
+  },
+  {
+   "id": "wrightsville-beach-scenic-tours",
+   "kind": "experience",
+   "name": "Wrightsville Beach Scenic Tours",
+   "area": "Wrightsville Beach",
+   "categories": [
+    "river-cruises",
+    "wildlife-tours"
+   ],
+   "blurb": "Pirate-themed family cruises and eco-tours such as the Airlie Gardens and Bradley Creek boat trip.",
+   "website": "https://wrightsvillebeachscenictours.com",
+   "source": "directory"
+  },
+  {
+   "id": "la-dee-dah-sunset-cruises",
+   "kind": "experience",
+   "name": "La Dee Dah Sunset Cruises",
+   "area": "Wrightsville Beach",
+   "categories": [
+    "river-cruises"
+   ],
+   "blurb": "Relaxed evening cruises for date nights or group outings.",
+   "website": "https://ladeedahcruises.com",
+   "source": "directory"
+  },
+  {
+   "id": "soundside-adventures",
+   "kind": "experience",
+   "name": "Soundside Adventures",
+   "area": "Wrightsville Beach",
+   "categories": [
+    "river-cruises",
+    "sailboat-rides",
+    "wildlife-tours"
+   ],
+   "blurb": "Island cruises, eco-adventures and private charters on a 44-foot catamaran.",
+   "website": "https://soundside-wb.com",
+   "source": "directory"
+  },
+  {
+   "id": "epic-excursions",
+   "kind": "experience",
+   "name": "Epic Excursions",
+   "area": "Wrightsville Beach",
+   "categories": [
+    "river-cruises"
+   ],
+   "blurb": "Oystering excursions and island-hopping charters, with guided paddleboarding add-ons.",
+   "website": "https://epicexcursionsnc.com",
+   "source": "directory"
+  },
+  {
+   "id": "island-cruises",
+   "kind": "experience",
+   "name": "Island Cruises",
+   "area": "Carolina Beach",
+   "categories": [
+    "river-cruises",
+    "sailboat-rides"
+   ],
+   "blurb": "Family-friendly sunset cruises on a double-decker catamaran.",
+   "website": "https://islandcruises.fun",
+   "source": "directory"
+  },
+  {
+   "id": "island-time-water-tours",
+   "kind": "experience",
+   "name": "Island Time Water Tours",
+   "area": "Carolina Beach",
+   "categories": [
+    "river-cruises"
+   ],
+   "blurb": "Half-day private charters for up to six guests.",
+   "website": "https://islandtimewatertours.com",
+   "source": "directory"
+  },
+  {
+   "id": "stargazer-yacht-charters",
+   "kind": "experience",
+   "name": "Stargazer Yacht Charters",
+   "area": "Greater Wilmington",
+   "categories": [
+    "river-cruises"
+   ],
+   "blurb": "Private yacht charters.",
+   "website": "https://stargazeryachtcharters.com",
+   "source": "directory"
+  },
+  {
+   "id": "ravens-nest-sailing",
+   "kind": "experience",
+   "name": "Ravens Nest Sailing",
+   "area": "Downtown Wilmington",
+   "categories": [
+    "sailboat-rides"
+   ],
+   "blurb": "Two-hour private or public sailing adventures on the Cape Fear River.",
+   "website": "https://ravensnestsailing.com",
+   "source": "directory"
+  },
+  {
+   "id": "shamrock-sailing-adventures",
+   "kind": "experience",
+   "name": "Shamrock Sailing Adventures",
+   "area": "Greater Wilmington",
+   "categories": [
+    "sailboat-rides"
+   ],
+   "blurb": "Captained sailing tours with shorebird and dolphin watching.",
+   "website": "https://shamrocksailing.com",
+   "source": "directory"
+  },
+  {
+   "id": "wrightsville-performance-sailing",
+   "kind": "experience",
+   "name": "Wrightsville Performance Sailing",
+   "area": "Wrightsville Beach",
+   "categories": [
+    "sailboat-rides"
+   ],
+   "blurb": "Sailing on a J/80, at the helm or with a captain.",
+   "website": "https://wpsail.com",
+   "source": "directory"
+  },
+  {
+   "id": "blockade-runner-sailing-center",
+   "kind": "experience",
+   "name": "Blockade Runner Sailing Center",
+   "area": "Wrightsville Beach",
+   "categories": [
+    "sailboat-rides"
+   ],
+   "blurb": "ASA-certified sailing school and sailing center.",
+   "website": "https://sailbr.com",
+   "source": "directory"
+  },
+  {
+   "id": "paddle-nc",
+   "kind": "experience",
+   "name": "Paddle NC",
+   "area": "Carolina Beach",
+   "categories": [
+    "kayak-tours",
+    "paddleboard",
+    "wildlife-tours"
+   ],
+   "blurb": "Guided kayak eco-tours and paddleboard, kayak and canoe rentals.",
+   "website": "https://paddlenc.com",
+   "source": "directory"
+  },
+  {
+   "id": "kayak-carolina",
+   "kind": "experience",
+   "name": "Kayak Carolina",
+   "area": "Kure Beach",
+   "categories": [
+    "kayak-tours"
+   ],
+   "blurb": "Kayak and canoe rentals and tours.",
+   "website": "https://kayakcarolina.com",
+   "source": "directory"
+  },
+  {
+   "id": "mahanaim-adventures",
+   "kind": "experience",
+   "name": "Mahanaim Adventures",
+   "area": "Greater Wilmington",
+   "categories": [
+    "kayak-tours"
+   ],
+   "blurb": "Canoe and kayak rentals and tours.",
+   "website": "https://mahanaimadventures.com",
+   "source": "directory"
+  },
+  {
+   "id": "wrightsville-kayak-company",
+   "kind": "experience",
+   "name": "Wrightsville Kayak Company",
+   "area": "Wrightsville Beach",
+   "categories": [
+    "kayak-tours",
+    "paddleboard",
+    "beach-chairs"
+   ],
+   "blurb": "Kayaks, canoes, fishing kayaks, paddleboards, plus beach chairs, umbrellas and tents.",
+   "website": "https://wrightsvillebeachkayak.com",
+   "source": "directory"
+  },
+  {
+   "id": "wrightsville-sup",
+   "kind": "experience",
+   "name": "Wrightsville SUP",
+   "area": "Wrightsville Beach",
+   "categories": [
+    "kayak-tours",
+    "paddleboard"
+   ],
+   "blurb": "Paddleboard, kayak and outrigger rentals and tours.",
+   "website": "https://wrightsvillesup.com",
+   "source": "directory"
+  },
+  {
+   "id": "masonboro-paddle-company",
+   "kind": "experience",
+   "name": "Masonboro Paddle Company",
+   "area": "Wrightsville Beach",
+   "categories": [
+    "kayak-tours"
+   ],
+   "blurb": "Kayak rentals serving Wrightsville Beach, Carolina Beach and Wilmington.",
+   "website": null,
+   "source": "directory"
+  },
+  {
+   "id": "trailborn-surf-and-sound",
+   "kind": "experience",
+   "name": "Trailborn Surf & Sound",
+   "area": "Wrightsville Beach",
+   "categories": [
+    "kayak-tours",
+    "paddleboard"
+   ],
+   "blurb": "Kayaks, canoes, paddleboards, surfboards and beach cruisers.",
+   "website": null,
+   "source": "directory"
+  },
+  {
+   "id": "cape-fear-paddleboarding",
+   "kind": "experience",
+   "name": "Cape Fear Paddleboarding",
+   "area": "Wrightsville Beach",
+   "categories": [
+    "paddleboard"
+   ],
+   "blurb": "Paddleboard rentals and lessons.",
+   "website": "https://lovetosup.com",
+   "source": "directory"
+  },
+  {
+   "id": "pleasure-island-rentals",
+   "kind": "experience",
+   "name": "Pleasure Island Rentals",
+   "area": "Carolina Beach",
+   "categories": [
+    "paddleboard",
+    "beach-chairs",
+    "bike-tours"
+   ],
+   "blurb": "Bikes, surfboards, kayaks, paddleboards, beach chairs and umbrellas.",
+   "website": "https://pleasureislandrentals.com",
+   "source": "directory"
+  },
+  {
+   "id": "tony-silvagni-surf-school",
+   "kind": "experience",
+   "name": "Tony Silvagni Surf School",
+   "area": "Carolina Beach",
+   "categories": [
+    "surf-lessons",
+    "beach-chairs"
+   ],
+   "blurb": "Surf lessons for beginners of all ages, taught by an Olympic gold medalist surfer; also board, chair and umbrella rentals.",
+   "website": "https://surfschoolnc.com",
+   "source": "directory"
+  },
+  {
+   "id": "odysea-surf-school",
+   "kind": "experience",
+   "name": "Odysea Surf School",
+   "area": "Carolina Beach",
+   "categories": [
+    "surf-lessons"
+   ],
+   "blurb": "Group and private surf lessons.",
+   "website": "https://odyseasurf.com",
+   "source": "directory"
+  },
+  {
+   "id": "indo-jax-surf-school",
+   "kind": "experience",
+   "name": "Indo Jax Surf School",
+   "area": "Wrightsville Beach",
+   "categories": [
+    "surf-lessons"
+   ],
+   "blurb": "Surf lessons and camps for all skill levels.",
+   "website": "https://indojaxsurfschool.com",
+   "source": "directory"
+  },
+  {
+   "id": "feel-good-fishing-charters-and-adventures",
+   "kind": "experience",
+   "name": "Feel Good Fishing Charters & Adventures",
+   "area": "Greater Wilmington",
+   "categories": [
+    "fishing-charters"
+   ],
+   "blurb": "Guided fishing charters.",
+   "website": "https://feelgoodfishing.com",
+   "source": "directory"
+  },
+  {
+   "id": "hot-ticket-fishing-charters",
+   "kind": "experience",
+   "name": "Hot Ticket Fishing Charters",
+   "area": "Carolina Beach",
+   "categories": [
+    "fishing-charters"
+   ],
+   "blurb": "Sportfishing charters.",
+   "website": "https://hotticketsportfishing.com",
+   "source": "directory"
+  },
+  {
+   "id": "fillet-and-release-fishing-charters",
+   "kind": "experience",
+   "name": "Fillet & Release Fishing Charters",
+   "area": "Carolina Beach",
+   "categories": [
+    "fishing-charters"
+   ],
+   "blurb": "Guided fishing charters.",
+   "website": "https://filletandreleasefishingcharters.com",
+   "source": "directory"
+  },
+  {
+   "id": "johnnie-mercer-s-fishing-pier",
+   "kind": "experience",
+   "name": "Johnnie Mercer's Fishing Pier",
+   "area": "Wrightsville Beach",
+   "categories": [
+    "fishing-charters"
+   ],
+   "blurb": "Ocean fishing pier at Wrightsville Beach.",
+   "website": "https://johnniemercersfishingpier.com",
+   "source": "directory"
+  },
+  {
+   "id": "kure-beach-fishing-pier-kure-beach",
+   "kind": "experience",
+   "name": "Kure Beach Fishing Pier",
+   "area": "Kure Beach",
+   "categories": [
+    "fishing-charters"
+   ],
+   "blurb": "Ocean fishing pier at Kure Beach.",
+   "website": null,
+   "source": "directory"
+  },
+  {
+   "id": "ez-electric-bike-rentals",
+   "kind": "experience",
+   "name": "EZ Electric Bike Rentals",
+   "area": "Downtown Wilmington",
+   "categories": [
+    "bike-tours",
+    "ebike-rentals"
+   ],
+   "blurb": "Guided e-bike tours of restaurants, shops and landmarks, plus e-bike rentals.",
+   "website": "https://ezelectricbikerentals.com",
+   "source": "directory"
+  },
+  {
+   "id": "wilmington-bike-and-brew-tours",
+   "kind": "experience",
+   "name": "Wilmington Bike & Brew Tours",
+   "area": "Downtown Wilmington",
+   "categories": [
+    "bike-tours"
+   ],
+   "blurb": "E-bike tours around Wilmington.",
+   "website": null,
+   "source": "directory"
+  },
+  {
+   "id": "carolina-ebikes",
+   "kind": "experience",
+   "name": "Carolina Ebikes",
+   "area": "Greater Wilmington",
+   "categories": [
+    "bike-tours",
+    "ebike-rentals",
+    "fat-bike-rentals"
+   ],
+   "blurb": "E-bike rentals, including fat tire e-bikes, with guided and self-guided tours.",
+   "website": null,
+   "source": "directory"
+  },
+  {
+   "id": "jimmy-s-e-bikes",
+   "kind": "experience",
+   "name": "Jimmy's E-Bikes",
+   "area": "Wrightsville Beach",
+   "categories": [
+    "ebike-rentals"
+   ],
+   "blurb": "Electric bike rentals.",
+   "website": null,
+   "source": "directory"
+  },
+  {
+   "id": "wheel-fun-rentals",
+   "kind": "experience",
+   "name": "Wheel Fun Rentals",
+   "area": "Carolina Beach",
+   "categories": [
+    "bike-tours"
+   ],
+   "blurb": "Bikes, tandem bikes and specialty cycles.",
+   "website": null,
+   "source": "directory"
+  },
+  {
+   "id": "shore-break-bikes",
+   "kind": "experience",
+   "name": "Shore Break Bikes",
+   "area": "Carolina Beach",
+   "categories": [
+    "bike-tours"
+   ],
+   "blurb": "Bike rentals.",
+   "website": null,
+   "source": "directory"
+  },
+  {
+   "id": "the-spoke-and-wheel-bike-rentals",
+   "kind": "experience",
+   "name": "The Spoke and Wheel Bike Rentals",
+   "area": "Greater Wilmington",
+   "categories": [
+    "bike-tours"
+   ],
+   "blurb": "Bike rentals.",
+   "website": null,
+   "source": "directory"
+  },
+  {
+   "id": "wrightsville-beach-bikes-and-boards",
+   "kind": "experience",
+   "name": "Wrightsville Beach Bikes and Boards",
+   "area": "Wrightsville Beach",
+   "categories": [
+    "bike-tours"
+   ],
+   "blurb": "Beach cruiser bike rentals.",
+   "website": null,
+   "source": "directory"
+  },
+  {
+   "id": "sunfun-rentals",
+   "kind": "experience",
+   "name": "Sunfun Rentals",
+   "area": "Carolina Beach",
+   "categories": [
+    "golf-cart-rentals",
+    "scooter-rentals"
+   ],
+   "blurb": "Jeeps, golf carts and scooters serving Carolina Beach and Kure Beach.",
+   "website": null,
+   "source": "directory"
+  },
+  {
+   "id": "red-hotz-rentals",
+   "kind": "experience",
+   "name": "Red Hotz Rentals",
+   "area": "Carolina Beach",
+   "categories": [
+    "golf-cart-rentals"
+   ],
+   "blurb": "Golf cart rentals.",
+   "website": null,
+   "source": "directory"
+  },
+  {
+   "id": "wrightsville-beach-jet-ski-rentals",
+   "kind": "experience",
+   "name": "Wrightsville Beach Jet Ski Rentals",
+   "area": "Wrightsville Beach",
+   "categories": [
+    "jet-ski-rentals"
+   ],
+   "blurb": "Jet ski rentals.",
+   "website": null,
+   "source": "directory"
+  },
+  {
+   "id": "wilmington-jet-ski-rentals",
+   "kind": "experience",
+   "name": "Wilmington Jet Ski Rentals",
+   "area": "Carolina Beach",
+   "categories": [
+    "jet-ski-rentals"
+   ],
+   "blurb": "Jet ski rentals.",
+   "website": null,
+   "source": "directory"
+  },
+  {
+   "id": "carolina-beach-jet-ski-rentals",
+   "kind": "experience",
+   "name": "Carolina Beach Jet Ski Rentals",
+   "area": "Carolina Beach",
+   "categories": [
+    "jet-ski-rentals"
+   ],
+   "blurb": "Jet ski rentals.",
+   "website": null,
+   "source": "directory"
+  },
+  {
+   "id": "rentabeachchair",
+   "kind": "experience",
+   "name": "RentABeachChair",
+   "area": "Carolina Beach",
+   "categories": [
+    "beach-chairs"
+   ],
+   "blurb": "Beach chair and umbrella rentals.",
+   "website": null,
+   "source": "directory"
+  },
+  {
+   "id": "pleasure-island-sea-turtle-project",
+   "kind": "experience",
+   "name": "Pleasure Island Sea Turtle Project",
+   "area": "Carolina Beach",
+   "categories": [
+    "wildlife-tours"
+   ],
+   "blurb": "Sea turtle conservation on Pleasure Island.",
+   "website": "https://seaturtleproject.org",
+   "source": "directory"
+  },
+  {
+   "id": "carolina-beach-state-park-carolina-beach",
+   "kind": "experience",
+   "name": "Carolina Beach State Park",
+   "area": "Carolina Beach",
+   "categories": [
+    "nature-walks",
+    "wildlife-tours"
+   ],
+   "blurb": "Ranger-led hikes on coastal plants and wildlife.",
+   "website": "https://ncparks.gov/state-parks/carolina-beach-state-park",
+   "source": "directory"
+  },
+  {
+   "id": "fort-fisher-state-recreation-area-kure-beach",
+   "kind": "experience",
+   "name": "Fort Fisher State Recreation Area",
+   "area": "Kure Beach",
+   "categories": [
+    "nature-walks"
+   ],
+   "blurb": "Oceanfront state recreation area.",
+   "website": "https://ncparks.gov/state-parks/fort-fisher-state-recreation-area",
+   "source": "directory"
+  },
+  {
+   "id": "airlie-gardens-greater-wilmington",
+   "kind": "experience",
+   "name": "Airlie Gardens",
+   "area": "Greater Wilmington",
+   "categories": [
+    "nature-walks"
+   ],
+   "blurb": "Public gardens with trails and old oaks.",
+   "website": "https://airliegardens.org",
+   "source": "directory"
+  },
+  {
+   "id": "new-hanover-county-arboretum",
+   "kind": "experience",
+   "name": "New Hanover County Arboretum",
+   "area": "Greater Wilmington",
+   "categories": [
+    "nature-walks"
+   ],
+   "blurb": "County arboretum and gardens.",
+   "website": "https://arboretum.nhcgov.com",
+   "source": "directory"
+  },
+  {
+   "id": "halyburton-park",
+   "kind": "experience",
+   "name": "Halyburton Park",
+   "area": "Greater Wilmington",
+   "categories": [
+    "nature-walks"
+   ],
+   "blurb": "City park with nature trails.",
+   "website": "https://wilmingtonnc.gov/Parks-Recreation/Parks-Trails/Halyburton-Park",
+   "source": "directory"
+  },
+  {
+   "id": "stanley-rehder-carnivorous-plant-garden",
+   "kind": "experience",
+   "name": "Stanley Rehder Carnivorous Plant Garden",
+   "area": "Greater Wilmington",
+   "categories": [
+    "nature-walks"
+   ],
+   "blurb": "Venus flytrap and carnivorous plant garden at Piney Ridge Nature Preserve.",
+   "website": "https://wilmingtonnc.gov/Parks-Recreation/Parks-Trails/Piney-Ridge-Nature-Preserve-Stanley-Rehder-Carnivorous-Garden",
+   "source": "directory"
+  },
+  {
+   "id": "masonboro-island-reserve",
+   "kind": "experience",
+   "name": "Masonboro Island Reserve",
+   "area": "Wrightsville Beach",
+   "categories": [
+    "nature-walks",
+    "wildlife-tours",
+    "kayak-tours"
+   ],
+   "blurb": "The area's longest undisturbed barrier island, reached by boat or kayak.",
+   "website": "https://deq.nc.gov/about/divisions/coastal-management/nc-coastal-reserve/reserve-sites/masonboro-island-reserve",
+   "source": "directory"
+  },
+  {
+   "id": "greenfield-park",
+   "kind": "experience",
+   "name": "Greenfield Park",
+   "area": "Greater Wilmington",
+   "categories": [
+    "nature-walks"
+   ],
+   "blurb": "250 acres around Greenfield Lake with trails and boat rentals.",
+   "website": "https://wilmingtonnc.gov/Parks-Recreation/Parks-Trails/Greenfield-Park",
+   "source": "directory"
+  },
+  {
+   "id": "ki-spa-and-salon",
+   "kind": "experience",
+   "name": "Ki Spa & Salon",
+   "area": "Greater Wilmington",
+   "categories": [
+    "wellness"
+   ],
+   "blurb": "Spa and salon.",
+   "website": "https://kispasalon.com",
+   "source": "directory"
+  },
+  {
+   "id": "sage-spa-and-salon",
+   "kind": "experience",
+   "name": "Sage Spa and Salon",
+   "area": "Greater Wilmington",
+   "categories": [
+    "wellness"
+   ],
+   "blurb": "Spa and salon.",
+   "website": "https://sagespaandsalon.com",
+   "source": "directory"
+  },
+  {
+   "id": "prana-salt-cave",
+   "kind": "experience",
+   "name": "Prana Salt Cave",
+   "area": "Greater Wilmington",
+   "categories": [
+    "wellness"
+   ],
+   "blurb": "Salt cave for relaxation and wellness.",
+   "website": "https://pranasaltcave.com",
+   "source": "directory"
+  },
+  {
+   "id": "native-salt-cave-and-wellness",
+   "kind": "experience",
+   "name": "Native Salt Cave and Wellness",
+   "area": "Greater Wilmington",
+   "categories": [
+    "wellness"
+   ],
+   "blurb": "Salt cave and wellness studio.",
+   "website": "https://nativesaltcaveandwellness.com",
+   "source": "directory"
+  }
+ ]
+}
