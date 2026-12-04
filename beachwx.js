@@ -57,7 +57,7 @@
     if (d.waveFt == null) return '';
     var offshore = d.windDir != null && (d.windDir >= 250 || d.windDir <= 20), w = d.wind || 0;
     var q = w < 5 ? 'glassy' : (offshore && w < 15) ? 'clean' : (!offshore && w > 12) ? 'choppy' : 'fair';
-    return d.waveFt.toFixed(1) + ' ft at ' + (d.period != null ? Math.round(d.period) + 's ' : '') + compass(d.waveDir) + ', ' + q;
+    return (d.period != null ? Math.round(d.period) + 's ' : '') + compass(d.waveDir) + ', ' + q;
   }
   function tideInfo(n, now) {
     if (!n || !n.hilo.length) return null;
@@ -78,17 +78,21 @@
       var d = { beach: b, temp: c0.temperature_2m, feels: c0.apparent_temperature, code: c0.weather_code, wind: c0.wind_speed_10m, gust: c0.wind_gusts_10m, windDir: c0.wind_direction_10m, uv: c0.uv_index,
         waveFt: m.wave_height != null ? m.wave_height * 3.281 : null, period: m.wave_period, waveDir: m.wave_direction,
         waterF: n && n.waterF != null ? n.waterF : (m.sea_surface_temperature != null ? m.sea_surface_temperature * 9 / 5 + 32 : null), waterSrc: n && n.waterF != null ? (b.id === 'wrightsville' ? 'NOAA station, Wrightsville Beach' : 'nearest NOAA station: Wrightsville Beach') : 'model estimate',
-        sunrise: r[0].daily && r[0].daily.sunrise && r[0].daily.sunrise[0], sunset: r[0].daily && r[0].daily.sunset && r[0].daily.sunset[0], now: now, noaa: n, tide: tideInfo(n, now), at: Date.now() };
+        sunrise: r[0].daily && r[0].daily.sunrise && r[0].daily.sunrise[0], sunset: r[0].daily && r[0].daily.sunset && r[0].daily.sunset[0], now: now, noaa: n, tide: tideInfo(n, now), at: nyNowMs() };
       d.flag = flag(d); d.surf = surfNote(d); cache[i] = { at: Date.now(), d: d }; return d;
     });
   }
-  function wxWord(c) { return c === 0 ? 'Clear' : c < 4 ? 'Partly cloudy' : c < 50 ? 'Foggy' : c < 70 ? 'Rain' : c < 80 ? 'Snow' : c < 95 ? 'Showers' : 'Storms'; }
+  function wxWord(c) { return c === 0 ? 'Clear' : c === 1 ? 'Mostly clear' : c === 2 ? 'Partly cloudy' : c === 3 ? 'Overcast' : c < 50 ? 'Fog' : c < 60 ? 'Drizzle' : c < 70 ? 'Rain' : c < 80 ? 'Snow' : c < 95 ? 'Showers' : 'Storms'; }
   function summary(d) { return d.beach.name + ': ' + Math.round(d.temp) + 'F ' + wxWord(d.code) + ', wind ' + Math.round(d.wind) + ' mph gusting ' + Math.round(d.gust || d.wind) + ', surf ' + (d.waveFt != null ? d.waveFt.toFixed(1) + ' ft at ' + Math.round(d.period || 0) + 's' : 'n/a') + ', water ' + (d.waterF != null ? Math.round(d.waterF) + 'F' : 'n/a') + ', tide ' + (d.tide && d.tide.next ? (d.tide.rising ? 'rising to high' : 'falling to low') + ' at ' + t12(d.tide.next.t) : 'n/a') + ', estimated ' + d.flag.label + ' (' + d.flag.why.join('; ') + ')'; }
   function template(d) {
-    var s = 'Estimated ' + d.flag.label.toLowerCase() + ' at ' + d.beach.name + ': ' + d.flag.why.slice(0, 2).join(', ').toLowerCase() + '.';
-    if (d.tide && d.tide.next) s += ' Tide is ' + (d.tide.rising ? 'rising toward high' : 'falling toward low') + ' at ' + t12(d.tide.next.t) + '.';
-    if (d.waterF != null) s += ' Water is ' + Math.round(d.waterF) + '°F.';
-    return s;
+    var lv = d.flag.level, i = Math.max(0, B.indexOf(d.beach)), ft = d.waveFt != null ? d.waveFt.toFixed(1) + ' ft' : 'low surf';
+    var why = (d.flag.why[0] || '').toLowerCase(), cold = d.waterF != null && d.waterF < 65, w = Math.round(d.wind || 0), wf = d.waterF != null ? Math.round(d.waterF) + '\u00b0F' : '';
+    var mo = +new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', month: 'numeric' }).format(new Date());
+    var g = mo >= 5 && mo <= 9 ? ' Swim near a lifeguard stand.' : ' Most lifeguards are off duty outside summer, so never swim alone.';
+    if (lv === 'red') return ['Stay out of the water today (' + why + '). Keep to the sand.', 'Not a swim day here (' + why + '). A walk along the strand is the better plan.', 'Rough at Kure today (' + why + '). Watch from the pier or the sand.'][i];
+    if (lv === 'yellow') return ['Swim with care today (' + why + ') and stay close to shore.', 'Some caution here (' + why + '). Keep to waist depth.', 'Mixed at Kure (' + why + '). Shallow water only.'][i] + g;
+    if (cold) return ['Surf ' + ft + ' and wind ' + w + ' mph, but the water is ' + wf + '. Wetsuit weather, or a beach walk.', 'Quiet water at ' + ft + ', and a cold ' + wf + '. Good for a long walk on the strand.', 'Calm at ' + ft + ' with ' + wf + ' water. A fine day for the pier and the sand.'][i];
+    return ['Easy surf at ' + ft + ', a good swim day.', 'Gentle conditions at ' + ft + ' and ' + w + ' mph wind.', 'Calm water at ' + ft + ', with the pier close by.'][i] + g;
   }
   var reports = {};
   function aiReport(d) {
@@ -114,8 +118,11 @@
     var w = d.wind || 6, dur = Math.max(0.9, 3.2 - w * 0.09).toFixed(2);
     return '<div class="flagwrap" role="img" aria-label="' + esc(d.flag.label + ' estimate, ' + d.flag.meaning) + '"><div class="pole"></div><div class="flagcloth f-' + d.flag.level + '" style="--dur:' + dur + 's"></div></div>';
   }
-  function card(d) {
+  function tideBlock(d) {
     var t = d.tide, tideTxt = t && t.next ? (t.rising ? 'Rising' : 'Falling') + ', ' + (t.rising ? 'high' : 'low') + ' ' + t12(t.next.t) + ' (' + t.next.v.toFixed(1) + ' ft)' : 'n/a';
+    return '<div class="bwt"><div class="tt"><b>Tide</b> ' + esc(tideTxt) + '</div>' + tideSvg(d) + '<small>' + (d.beach.id === 'wrightsville' ? 'NOAA tide station: Wrightsville Beach' : 'Tide from the nearest NOAA station: Wrightsville Beach') + '</small></div>';
+  }
+  function card(d, noTide) {
     return '<article class="bwc" data-b="' + d.beach.id + '"><header><h3>' + esc(d.beach.name) + '</h3><span class="upd">Updated ' + t12(d.at) + '</span></header>' +
       '<div class="bwf">' + flagHtml(d) + '<div><b class="fl-' + d.flag.level + '">' + esc(d.flag.label) + '</b><span>' + esc(d.flag.meaning) + ' (estimate)</span><ul>' + d.flag.why.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div></div>' +
       '<p class="ai" data-ai>' + esc(template(d)) + '</p>' +
@@ -124,15 +131,16 @@
       '<div><dt>Surf</dt><dd>' + (d.waveFt != null ? d.waveFt.toFixed(1) + ' ft' : 'n/a') + '<small>' + esc(d.surf) + '</small></dd></div>' +
       '<div><dt>Wind</dt><dd>' + Math.round(d.wind) + ' mph<small>' + esc(compass(d.windDir)) + (d.gust ? ', gusts ' + Math.round(d.gust) : '') + '</small></dd></div>' +
       '<div><dt>Rip risk</dt><dd>' + esc(d.flag.rip) + '<small>estimated</small></dd></div>' +
-      '<div><dt>UV</dt><dd>' + (d.uv != null ? Math.round(d.uv) : 'n/a') + '<small>' + (d.sunset ? 'sunset ' + t12(new Date(d.sunset).getTime()) : '') + '</small></dd></div></dl>' +
-      '<div class="bwt"><div class="tt"><b>Tide</b> ' + esc(tideTxt) + '</div>' + tideSvg(d) + '<small>' + (d.beach.id === 'wrightsville' ? 'NOAA tide station: Wrightsville Beach' : 'Tide from the nearest NOAA station: Wrightsville Beach') + '</small></div></article>';
+      '<div><dt>UV now</dt><dd>' + (d.uv != null ? Math.round(d.uv) : 'n/a') + '<small>' + (d.sunset ? 'sunset ' + t12(new Date(d.sunset).getTime()) : '') + '</small></dd></div></dl>' +
+      (noTide ? '' : tideBlock(d)) + '</article>';
   }
   function mount(el) {
     var ids = el.getAttribute('data-beachwx'), list = ids === 'all' || !ids ? [0, 1, 2] : [B.map(function (b) { return b.id; }).indexOf(ids)].filter(function (x) { return x > -1; });
     el.classList.add('bw-loading');
     Promise.all(list.map(get)).then(function (ds) {
       el.classList.remove('bw-loading');
-      el.innerHTML = ds.map(card).join('') + '<p class="bwn">Flags shown are ShoreList estimates from live wave, wind and weather data. They are not official lifeguard flags. Always follow the flags and instructions posted on the beach and never swim alone. Data: NOAA, open-meteo.</p>';
+      var once = ds.length > 1 && el.getAttribute('data-beachwx-tide') === 'once';
+      el.innerHTML = ds.map(function (d) { return card(d, once); }).join('') + (once ? '<section class="bw-tide" aria-label="Tide for all three beaches"><h3>Tide, all three beaches</h3>' + tideBlock(ds[0]) + '</section>' : '') + '<p class="bwn">Flags shown are ShoreList estimates from live wave, wind and weather data. They are not official lifeguard flags. Always follow the flags and instructions posted on the beach and never swim alone. Data: NOAA, Open-Meteo.</p>';
       var live = ds[0];
       if (live) window.__slSea = { wind: live.wind || 0, wave: live.waveFt || 0, tide: live.tide && live.tide.height };
       // The summary line is rule-based (template). No automatic AI calls on page view.
