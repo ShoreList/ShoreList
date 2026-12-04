@@ -15,6 +15,8 @@ cannot do.
 | Apple Watch app and complications | `ios/App/ShoreListWatch/`, `ios/App/ShoreListWatchWidget/` | SwiftUI, watchOS 10. |
 | Siri and Shortcuts | `ios/App/App/ShoreIntents.swift` | "What's on today in ShoreList" answers aloud. "Ask ShoreList" opens Ask. |
 | Widget bridge | `ios/App/App/WidgetBridgePlugin.swift`, `android/.../WidgetBridgePlugin.java` | Shares the chosen city and town with widgets. |
+| Wear OS Tile and watch screen | `android/wear/` | Google's Wear OS Tiles and ProtoLayout libraries. Standalone, same app id as the phone app. |
+| Sign in with Apple | `ios/App/App/ShoreAuthPlugin.swift`, `www/js/auth.js` | Apple's AuthenticationServices. Returns only the ID token for the review API. |
 | Android home screen widget | `android/app/src/main/java/net/shorelist/app/ShoreWidgetProvider.java` | Platform AppWidget, no extra libraries. |
 
 The city switcher reads `markets` from the feed, so a new ShoreList city appears in
@@ -31,7 +33,7 @@ npm test
 npm run sync          # copies fonts and listings into www/, then cap sync
 ```
 
-Android: `cd android && ./gradlew assembleDebug`
+Android phone and Wear OS: `cd android && ./gradlew :app:assembleDebug :wear:assembleDebug`
 
 iOS (macOS with Xcode and XcodeGen):
 
