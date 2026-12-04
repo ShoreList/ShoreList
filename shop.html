@@ -42,7 +42,7 @@ nav.sl-hdr{display:flex;align-items:center;min-height:64px;padding:0 16px;backgr
 @media(max-width:899px){
 .hero-start-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 8px}
 .hero-start-grid .card{min-width:0}
-.hero-start-grid .card .ph{position:relative;aspect-ratio:1/1;min-height:150px;height:auto;overflow:hidden;background:#fff}
+.hero-start-grid .card .ph{position:relative;aspect-ratio:4/5;min-height:0;height:auto;overflow:hidden;background:#fff}
 .hero-start-grid .card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;display:block;background:#fff}
 .hero-img{aspect-ratio:4/5;max-height:none;overflow:hidden;background:#F4F1EA}
 .hero-img img{height:100%;object-fit:contain;object-position:center}
@@ -446,7 +446,7 @@ button{font:inherit;color:inherit}
 a{color:inherit}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .wrap{max-width:1280px;margin:0 auto;padding:0 var(--gut)}
-.kicker{font:500 .72rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.kicker,.store-kick,.cnt,.bh-kick{font:500 .78rem var(--sans);font-variant-caps:all-small-caps;letter-spacing:.16em;text-transform:none;color:var(--ink)}
 h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1;letter-spacing:-.01em}
 
 /* buttons: square, flat, navy on sailcloth */
@@ -483,7 +483,7 @@ nav.sl-hdr.shop-nav .sl-tools{flex:none}nav.sl-hdr.shop-nav .sl-tools button{whi
 .hero{background:var(--sail)}
 .hero-in{display:grid;grid-template-columns:minmax(0,1fr)}
 .hero-txt{padding:48px var(--gut) 36px}
-.hero h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.5rem,9.5vw,3.4rem);margin:16px 0 18px;max-width:14ch}
+.hero h1{font-family:var(--serif);font-size:clamp(2.5rem,9.5vw,3.4rem);margin:16px 0 18px;max-width:14ch}
 .hero p.lead{font-family:system-ui,sans-serif;font-size:1.0625rem;max-width:44ch}
 .hero-cta{margin-top:28px}
 .hero-img{aspect-ratio:4/5;max-height:80vh;overflow:hidden;background:var(--sand)}
@@ -492,7 +492,7 @@ a.hero-img{display:block;color:inherit;text-decoration:none}
 a.hero-img:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .hero-start{margin:20px 0 0}
 .hero-start-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 10px}
-.hero-start-h h2{font-family:var(--sans,"DM Sans",system-ui,sans-serif);font-size:.78rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;margin:0}
+.hero-start-h h2{font-family:var(--serif);font-size:clamp(1.6rem,2.2vw,2rem);font-weight:400;letter-spacing:-.01em;text-transform:none;margin:0}
 .hero-start-grid,.grid.hero-start-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
 .hero-start-grid .card .bd{padding-top:8px}
 .hero-start-grid .card h3{font-size:.92rem}
@@ -578,8 +578,7 @@ a.hero-img:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .chip small{font-size:.72rem;margin-left:2px;opacity:.75}
 .chip:hover{border-color:var(--ink)}
 .chip[aria-pressed=true]{background:var(--navy);color:var(--on-navy);border-color:var(--navy)}
-.chip.type{border-style:dashed}
-.chip.type[aria-pressed=true]{border-style:solid}
+.chip.type,.chip.type[aria-pressed=true]{border-style:solid}
 .chip-sep{flex:none;width:1px;height:24px;background:var(--line);margin:0 4px}
 @media(min-width:900px){.filters{position:static;margin:0;padding:0}.chips{flex-wrap:wrap;overflow:visible;padding:14px 0}}
 details.tools{border-bottom:1px solid var(--line)}
@@ -600,13 +599,14 @@ details.tools[open]>summary::after{content:"\2212"}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 16px}
 @media(min-width:760px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 32px}}
 .card{position:relative;display:flex;flex-direction:column;background:none;border:0;min-width:0}
-.card .ph{position:relative;aspect-ratio:1/1;background:#fff;overflow:hidden;cursor:pointer}
+.card .ph{position:relative;aspect-ratio:4/5;background:#fff;overflow:hidden;cursor:pointer}
 .card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;background:#fff;display:block}
+.card h3{min-height:2.6em}
 .card .ph img.p1{mix-blend-mode:normal}
 .card .ph img.p2{opacity:0;transition:opacity .35s}
 @media(hover:hover){.card:hover .ph img.p2{opacity:1}}
 .card .bd{padding-top:14px;display:flex;flex-direction:column;gap:4px;flex:1}
-.card h3{font-family:var(--text);font-weight:400;font-size:1.02rem;line-height:1.3;letter-spacing:0}
+.card h3{font-family:var(--text);font-weight:400;font-size:1.02rem;line-height:1.3;letter-spacing:0;min-height:2.6em}
 .card a.ph{display:block}
 .card h3 button,.card h3 a[data-qv],.card h3 a.gl{all:unset;cursor:pointer;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .card h3 button:focus-visible,.card h3 a[data-qv]:focus-visible,.card h3 a.gl:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
@@ -702,6 +702,29 @@ body.shop img.lx-in{animation:none}
 }
 /* Wide screens: give products the larger share of the hero and show them 4 across (photo stays pinned). */
 @media(min-width:1200px){.hero-in{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.hero-start-grid,.grid.hero-start-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 14px}}
+/* Fit banners. Real coast photographs, one line each. Women's is its own row. */
+.dept-band{display:grid;gap:12px;padding:16px var(--gut) 8px;background:var(--sail)}
+.dept-card{position:relative;display:flex;align-items:flex-end;aspect-ratio:16/10;min-height:220px;overflow:hidden;color:#F4F1EA;background:#0E1F33}
+.dept-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.dept-veil{position:absolute;inset:0;background:linear-gradient(to top,rgba(14,31,51,.78),rgba(14,31,51,.12) 58%)}
+.dept-tx{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:22px 20px 18px;max-width:40rem}
+.dept-card .lbl{font:500 .78rem var(--sans);font-variant-caps:all-small-caps;letter-spacing:.16em}
+.dept-card h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.8rem,3vw,2.7rem);color:#F4F1EA;margin:0}
+.dept-card p{margin:0;max-width:46ch;font-size:.95rem;line-height:1.45}
+.dept-card .cred{font-size:.72rem;line-height:1.35;opacity:.85}
+.dept-card .sbtn.ghost{margin-top:6px;border-color:#F4F1EA;color:#F4F1EA!important;background:transparent!important}
+.dept-card .sbtn.ghost:hover,.dept-card .sbtn.ghost:focus-visible{background:#F4F1EA!important;color:#0E1F33!important}
+.dept-womens{aspect-ratio:16/9;min-height:260px}
+@media(min-width:900px){
+  .dept-band{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-top:20px}
+  .dept-womens{grid-column:1/-1;aspect-ratio:21/7;min-height:280px}
+  .dept-card:not(.dept-womens){aspect-ratio:4/5;min-height:420px}
+}
+@media(hover:hover){
+  .card:hover .ph{box-shadow:inset 0 0 0 1px #D9C7A3}
+  .card:hover .ph img{transform:none}
+}
+#womens,#mens,#unisex,#accessories{scroll-margin-top:120px}
 /* ShoreList design tokens: the single source of truth for color and type. Linked last on every page.
    Palette: Harbor Navy, Sailcloth, Dune Sand, Sea Glass, Signal Red (one small accent), Weathered Teak (optional).
    Type: Libre Caslon Display (headlines, wordmark), Libre Caslon Text (product names), DM Sans (UI, body), DM Mono (captions). */
@@ -864,7 +887,7 @@ window.addEventListener('load',function(){
 .bh-band-grid a:hover b{text-decoration:underline;text-underline-offset:3px}
 .bh-band-grid a:focus-visible{outline:2px solid #0e1f33;outline-offset:3px}
 @media(min-width:900px){.bh-band{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);align-items:center}.bh-band-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:899px){.hero-txt{padding-top:20px}.hero-txt h1{font-size:clamp(2rem,8vw,2.7rem);line-height:1.04}.hero-txt .lead{font-size:.88rem;line-height:1.45}.hero-start{margin-top:20px}.hero-start-grid .card .ph{aspect-ratio:1/1}}
+@media(max-width:899px){.hero-txt{padding-top:20px}.hero-txt h1{font-size:clamp(2rem,8vw,2.7rem);line-height:1.04}.hero-txt .lead{font-size:.88rem;line-height:1.45}.hero-start{margin-top:20px}.hero-start-grid .card .ph{aspect-ratio:4/5}}
 </style>
 <style id="shop-boutique">
 /* Boutique pass: hero is words and one photo, the edit runs full width under it, warm tiles so studio shots read as one set. */
@@ -886,7 +909,7 @@ body.shop{--tile:#ECE6DB}
 body.shop a.cblock[data-coll] .cp{background:#fff}
 body.shop .card .ph,body.shop .hero-start-grid .card .ph,body.shop .town .tp,body.shop .mtile .tp,body.shop .bh-ph{background:var(--tile);isolation:isolate}
 body.shop .card .ph img{transition:transform .5s ease,opacity .35s}
-@media(hover:hover){body.shop .card:hover .ph img.p1{transform:scale(1.03)}body.shop .cblock:hover img,body.shop .town:hover img{transform:scale(1.03)}}
+@media(hover:hover){body.shop .card:hover .ph{box-shadow:inset 0 0 0 1px #D9C7A3}body.shop .card:hover .ph img.p1{transform:none}body.shop .cblock:hover img,body.shop .town:hover img{transform:none}}
 body.shop .cblock img,body.shop .town img{transition:transform .5s ease}
 body.shop .cblock .cp,body.shop .town .tp{overflow:hidden}
 body.shop .card .price{font-size:.92rem;letter-spacing:.01em;font-variant-numeric:tabular-nums}
@@ -914,7 +937,7 @@ body.shop .hero-img img{object-fit:cover;object-position:50% 60%}
 body.shop .hero-cr{position:absolute;left:0;right:0;bottom:0;margin:0;padding:32px 16px 12px;text-align:right;background:linear-gradient(to top,color-mix(in srgb,var(--sl-navy) 70%,transparent),transparent);color:var(--sl-sailcloth);font:400 12px/1.2 var(--sl-font-mono);letter-spacing:.02em}
 body.shop a.cblock[href="/prints"] img{object-fit:cover;object-position:50% 46%}
 .shop-depts{display:flex;flex-wrap:nowrap;overflow-x:auto;height:52px;align-items:center;gap:4px;padding:0 clamp(16px,3.2vw,40px);background:#172F45;border-bottom:1px solid rgba(216,198,167,.35)}
-.shop-depts a{display:inline-flex;align-items:center;flex:none;height:44px;padding:0 12px;color:#F5F0E6;text-decoration:none;font:500 .78rem/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.shop-depts a{display:inline-flex;align-items:center;flex:none;height:44px;padding:0 12px;color:#F5F0E6;text-decoration:none;font:500 .84rem/1 "Libre Caslon Text",Georgia,serif;font-variant-caps:all-small-caps;letter-spacing:.12em;text-transform:none;white-space:nowrap}
 .shop-depts a:hover,.shop-depts a:focus-visible{color:#D8C6A7}
 .shop-rule{display:flex;width:72px;height:6px;margin:28px 0 0}
 .shop-rule i{flex:1;display:block}
@@ -948,12 +971,58 @@ body.shop .card .ph{box-shadow:inset 0 0 0 1px transparent;transition:box-shadow
   <button type="button" class="sl-burger" aria-label="Open menu" aria-expanded="false" aria-controls="sl-links"><span></span><span></span><span></span></button>
 </nav>
 <nav class="shop-depts" aria-label="Shop collections">
-  <a href="/shop?type=tops#results">Men's</a>
-  <a href="/shop?type=tops#results">Women's</a>
-  <a href="/shop?type=tops#results">Unisex</a>
-  <a href="/shop?type=hats#results">Accessories</a>
+  <a href="#mens">Men's</a>
+  <a href="#womens">Women's</a>
+  <a href="#unisex">Unisex</a>
+  <a href="#accessories">Accessories</a>
 </nav>
 <p class="shop-depts-note">Every tee and crewneck is cut unisex, so Men's and Women's show the same pieces. <a href="/size-guide">Find your size</a></p>
+<section class="dept-band" aria-label="Men's, Women's, Unisex and Accessories">
+  <article class="dept-card dept-womens" id="womens">
+    <img src="/img/hero-mobile/wb-ocean.webp" alt="The ocean at Wrightsville Beach" width="960" height="640" decoding="async">
+    <div class="dept-veil" aria-hidden="true"></div>
+    <div class="dept-tx">
+      <p class="lbl">Apparel</p>
+      <h2>Women's</h2>
+      <p>The same unisex crewnecks and tees. There is no separate women's cut.</p>
+      <a class="sbtn ghost" href="/shop?type=tops#results">Shop the crewnecks</a>
+      <p class="cred">Photo: DiscoA340, CC BY-SA 4.0, via Wikimedia Commons.</p>
+    </div>
+  </article>
+  <article class="dept-card" id="mens">
+    <img src="/img/hero-mobile/wb-banks.webp" alt="Banks Channel at Wrightsville Beach" width="960" height="720" loading="lazy" decoding="async">
+    <div class="dept-veil" aria-hidden="true"></div>
+    <div class="dept-tx">
+      <p class="lbl">Apparel</p>
+      <h2>Men's</h2>
+      <p>Crewnecks and tees with the town on the chest, in that same unisex cut.</p>
+      <a class="sbtn ghost" href="/shop?type=tops#results">Shop the crewnecks</a>
+      <p class="cred">Photo: Gerry Dincher, CC BY-SA 2.0, via Wikimedia Commons.</p>
+    </div>
+  </article>
+  <article class="dept-card" id="unisex">
+    <img src="/img/hero-mobile/cb-dunes.webp" alt="Dunes and beach grass at Carolina Beach" width="960" height="720" loading="lazy" decoding="async">
+    <div class="dept-veil" aria-hidden="true"></div>
+    <div class="dept-tx">
+      <p class="lbl">Apparel</p>
+      <h2>Unisex</h2>
+      <p>Every tee and crewneck in the shop is one cut.</p>
+      <a class="sbtn ghost" href="/shop?type=tops#results">Shop the crewnecks</a>
+      <p class="cred">Photo: Mx. Granger, CC0, via Wikimedia Commons.</p>
+    </div>
+  </article>
+  <article class="dept-card" id="accessories">
+    <img src="/img/hero-mobile/kure-dawn2.webp" alt="The beach at Kure Beach" width="960" height="720" loading="lazy" decoding="async">
+    <div class="dept-veil" aria-hidden="true"></div>
+    <div class="dept-tx">
+      <p class="lbl">Caps and beanies</p>
+      <h2>Accessories</h2>
+      <p>Caps and beanies from the same checked list.</p>
+      <a class="sbtn ghost" href="/shop?type=hats#results">Shop caps and beanies</a>
+      <p class="cred">Photo: Staniulis, CC0, via Wikimedia Commons.</p>
+    </div>
+  </article>
+</section>
 <header class="hero" id="top">
   <div class="hero-in">
     <div class="hero-txt">

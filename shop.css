@@ -18,7 +18,7 @@ button{font:inherit;color:inherit}
 a{color:inherit}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .wrap{max-width:1280px;margin:0 auto;padding:0 var(--gut)}
-.kicker{font:500 .72rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.kicker,.store-kick,.cnt,.bh-kick{font:500 .78rem var(--sans);font-variant-caps:all-small-caps;letter-spacing:.16em;text-transform:none;color:var(--ink)}
 h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1;letter-spacing:-.01em}
 
 /* buttons: square, flat, navy on sailcloth */
@@ -55,7 +55,7 @@ nav.sl-hdr.shop-nav .sl-tools{flex:none}nav.sl-hdr.shop-nav .sl-tools button{whi
 .hero{background:var(--sail)}
 .hero-in{display:grid;grid-template-columns:minmax(0,1fr)}
 .hero-txt{padding:48px var(--gut) 36px}
-.hero h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.5rem,9.5vw,3.4rem);margin:16px 0 18px;max-width:14ch}
+.hero h1{font-family:var(--serif);font-size:clamp(2.5rem,9.5vw,3.4rem);margin:16px 0 18px;max-width:14ch}
 .hero p.lead{font-family:system-ui,sans-serif;font-size:1.0625rem;max-width:44ch}
 .hero-cta{margin-top:28px}
 .hero-img{aspect-ratio:4/5;max-height:80vh;overflow:hidden;background:var(--sand)}
@@ -64,7 +64,7 @@ a.hero-img{display:block;color:inherit;text-decoration:none}
 a.hero-img:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .hero-start{margin:20px 0 0}
 .hero-start-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 10px}
-.hero-start-h h2{font-family:var(--sans,"DM Sans",system-ui,sans-serif);font-size:.78rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;margin:0}
+.hero-start-h h2{font-family:var(--serif);font-size:clamp(1.6rem,2.2vw,2rem);font-weight:400;letter-spacing:-.01em;text-transform:none;margin:0}
 .hero-start-grid,.grid.hero-start-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
 .hero-start-grid .card .bd{padding-top:8px}
 .hero-start-grid .card h3{font-size:.92rem}
@@ -150,8 +150,7 @@ a.hero-img:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .chip small{font-size:.72rem;margin-left:2px;opacity:.75}
 .chip:hover{border-color:var(--ink)}
 .chip[aria-pressed=true]{background:var(--navy);color:var(--on-navy);border-color:var(--navy)}
-.chip.type{border-style:dashed}
-.chip.type[aria-pressed=true]{border-style:solid}
+.chip.type,.chip.type[aria-pressed=true]{border-style:solid}
 .chip-sep{flex:none;width:1px;height:24px;background:var(--line);margin:0 4px}
 @media(min-width:900px){.filters{position:static;margin:0;padding:0}.chips{flex-wrap:wrap;overflow:visible;padding:14px 0}}
 details.tools{border-bottom:1px solid var(--line)}
@@ -172,13 +171,14 @@ details.tools[open]>summary::after{content:"\2212"}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 16px}
 @media(min-width:760px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 32px}}
 .card{position:relative;display:flex;flex-direction:column;background:none;border:0;min-width:0}
-.card .ph{position:relative;aspect-ratio:1/1;background:#fff;overflow:hidden;cursor:pointer}
+.card .ph{position:relative;aspect-ratio:4/5;background:#fff;overflow:hidden;cursor:pointer}
 .card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;background:#fff;display:block}
+.card h3{min-height:2.6em}
 .card .ph img.p1{mix-blend-mode:normal}
 .card .ph img.p2{opacity:0;transition:opacity .35s}
 @media(hover:hover){.card:hover .ph img.p2{opacity:1}}
 .card .bd{padding-top:14px;display:flex;flex-direction:column;gap:4px;flex:1}
-.card h3{font-family:var(--text);font-weight:400;font-size:1.02rem;line-height:1.3;letter-spacing:0}
+.card h3{font-family:var(--text);font-weight:400;font-size:1.02rem;line-height:1.3;letter-spacing:0;min-height:2.6em}
 .card a.ph{display:block}
 .card h3 button,.card h3 a[data-qv],.card h3 a.gl{all:unset;cursor:pointer;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .card h3 button:focus-visible,.card h3 a[data-qv]:focus-visible,.card h3 a.gl:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
@@ -274,3 +274,26 @@ body.shop img.lx-in{animation:none}
 }
 /* Wide screens: give products the larger share of the hero and show them 4 across (photo stays pinned). */
 @media(min-width:1200px){.hero-in{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.hero-start-grid,.grid.hero-start-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 14px}}
+/* Fit banners. Real coast photographs, one line each. Women's is its own row. */
+.dept-band{display:grid;gap:12px;padding:16px var(--gut) 8px;background:var(--sail)}
+.dept-card{position:relative;display:flex;align-items:flex-end;aspect-ratio:16/10;min-height:220px;overflow:hidden;color:#F4F1EA;background:#0E1F33}
+.dept-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.dept-veil{position:absolute;inset:0;background:linear-gradient(to top,rgba(14,31,51,.78),rgba(14,31,51,.12) 58%)}
+.dept-tx{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:22px 20px 18px;max-width:40rem}
+.dept-card .lbl{font:500 .78rem var(--sans);font-variant-caps:all-small-caps;letter-spacing:.16em}
+.dept-card h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.8rem,3vw,2.7rem);color:#F4F1EA;margin:0}
+.dept-card p{margin:0;max-width:46ch;font-size:.95rem;line-height:1.45}
+.dept-card .cred{font-size:.72rem;line-height:1.35;opacity:.85}
+.dept-card .sbtn.ghost{margin-top:6px;border-color:#F4F1EA;color:#F4F1EA!important;background:transparent!important}
+.dept-card .sbtn.ghost:hover,.dept-card .sbtn.ghost:focus-visible{background:#F4F1EA!important;color:#0E1F33!important}
+.dept-womens{aspect-ratio:16/9;min-height:260px}
+@media(min-width:900px){
+  .dept-band{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-top:20px}
+  .dept-womens{grid-column:1/-1;aspect-ratio:21/7;min-height:280px}
+  .dept-card:not(.dept-womens){aspect-ratio:4/5;min-height:420px}
+}
+@media(hover:hover){
+  .card:hover .ph{box-shadow:inset 0 0 0 1px #D9C7A3}
+  .card:hover .ph img{transform:none}
+}
+#womens,#mens,#unisex,#accessories{scroll-margin-top:120px}
