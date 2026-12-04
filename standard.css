@@ -328,3 +328,5 @@ body.sl-std .wx-sec .hours{scrollbar-width:none}
 body.sl-std .wx-sec .hours::-webkit-scrollbar{display:none}
 body.sl-std .wx-sec .hours+.stats{margin-top:28px}
 body.sl-std.ev-page main .wx-sec .sug a{text-decoration:none}
+body.sl-std .wx-sec .bwf b{display:flex}
+body.sl-std .wx-sec .tide-svg text{font-size:6.5px;paint-order:stroke;stroke:#F4F1EA;stroke-width:3px;stroke-linejoin:round}
