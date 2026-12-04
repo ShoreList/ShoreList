@@ -171,8 +171,8 @@ details.tools[open]>summary::after{content:"\2212"}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 16px}
 @media(min-width:760px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 32px}}
 .card{position:relative;display:flex;flex-direction:column;background:none;border:0;min-width:0}
-.card .ph{position:relative;aspect-ratio:4/5;background:#F4F1EA;overflow:hidden;cursor:pointer}
-.card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;background:#F4F1EA;display:block}
+.card .ph{position:relative;aspect-ratio:4/5;background:#fff;overflow:hidden;cursor:pointer}
+.card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;background:#fff;display:block}
 .card h3{min-height:2.6em}
 .card .ph img.p1{mix-blend-mode:normal}
 .card .ph img.p2{opacity:0;transition:opacity .35s}

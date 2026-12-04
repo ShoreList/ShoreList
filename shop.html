@@ -42,8 +42,8 @@ nav.sl-hdr{display:flex;align-items:center;min-height:64px;padding:0 16px;backgr
 @media(max-width:899px){
 .hero-start-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 8px}
 .hero-start-grid .card{min-width:0}
-.hero-start-grid .card .ph{position:relative;aspect-ratio:4/5;min-height:0;height:auto;overflow:hidden;background:#F4F1EA}
-.hero-start-grid .card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;background:#F4F1EA}
+.hero-start-grid .card .ph{position:relative;aspect-ratio:4/5;min-height:0;height:auto;overflow:hidden;background:#fff}
+.hero-start-grid .card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;display:block;background:#fff}
 .hero-img{aspect-ratio:4/5;max-height:none;overflow:hidden;background:#F4F1EA}
 .hero-img img{height:100%;object-fit:contain;object-position:center}
 .sl-sale{flex-direction:column;gap:2px;padding:6px 12px;min-height:0;font-size:13px;line-height:1.25}
@@ -599,8 +599,8 @@ details.tools[open]>summary::after{content:"\2212"}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 16px}
 @media(min-width:760px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 32px}}
 .card{position:relative;display:flex;flex-direction:column;background:none;border:0;min-width:0}
-.card .ph{position:relative;aspect-ratio:4/5;background:#F4F1EA;overflow:hidden;cursor:pointer}
-.card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;background:#F4F1EA;display:block}
+.card .ph{position:relative;aspect-ratio:4/5;background:#fff;overflow:hidden;cursor:pointer}
+.card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;background:#fff;display:block}
 .card h3{min-height:2.6em}
 .card .ph img.p1{mix-blend-mode:normal}
 .card .ph img.p2{opacity:0;transition:opacity .35s}
