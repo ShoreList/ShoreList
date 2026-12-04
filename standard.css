@@ -219,3 +219,17 @@ body.sl-std.ev-page .ev-hero h1{font-family:'Libre Caslon Display','SL Caslon Ge
 body.sl-std.ev-page .ev-hero-img[src*="wb-golden"]{transform:rotate(1deg) scale(1.045)!important;filter:saturate(.92) contrast(.96) brightness(.95)!important}
 @media (min-width:900px){body.sl-std #events-feed h2.fq-h{margin-top:112px}
 body.sl-std #events-feed .fq>h2.fq-h:first-child,body.sl-std #events-feed .sl-toc+h2.fq-h{margin-top:0}}
+/* v17: sharper hero photos (FOCIIS 4.8K aerials, the same photographer as Where to stay), one brass accent instead of teal, sans stat labels on one unbroken rule, full beach names on phone */
+body.sl-std.ev-page .ev-hero-img[src*="wb-southend"],body.sl-std.ev-page .ev-hero-img[src*="wb-banks"]{filter:saturate(.88) contrast(.97)!important;transform:none!important;top:0!important;bottom:0!important;height:100%!important}
+@media (min-width:900px){body.sl-std.ev-page .ev-hero-img[src*="wb-southend"]{object-position:50% 58%!important}
+body.sl-std.ev-page .ev-hero-img[src*="wb-banks"]{object-position:50% 62%!important}}
+@media (max-width:899px){body.sl-std.ev-page .ev-hero-img[src*="wb-southend"]{object-position:42% 50%!important}
+body.sl-std.ev-page .ev-hero-img[src*="wb-banks"]{object-position:66% 50%!important}}
+body.sl-std.ev-page main a:not([class]),body.sl-std.ev-page .lk{color:#8A5A3B}
+body.sl-std .wx-hero .tabs button[aria-pressed=true]{border-bottom-color:#D9C7A3!important}
+body.sl-std.ev-page .ev-jump a:hover{text-decoration-color:#D9C7A3}
+body.sl-std .wx-hero .stats{column-gap:0!important}
+body.sl-std .wx-hero .stat{padding:12px 24px 12px 0!important}
+body.sl-std .wx-hero .stat small{font-family:'DM Sans',system-ui,sans-serif!important;font-size:.6875rem;font-weight:500;letter-spacing:.14em;color:#D9C7A3}
+@media (max-width:899px){body.sl-std .wx-hero .tabs .sl-wide{display:inline!important}}
+body.sl-std.ev-page .ev-jump a:first-child:hover{background:#D9C7A3!important}
