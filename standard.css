@@ -293,3 +293,4 @@ body.sl-std .wx-sec .sug a i{color:#D9C7A3}
 @media (max-width:640px){body.sl-std .wx-sec .day{grid-template-columns:100px 28px minmax(0,1fr) auto;gap:10px}}
 body.sl-std .wx-sec .days+.upd,body.sl-std .wx-sec .upd{color:#4A5563}
 body.sl-std .wx-sec p.upd a{color:#1F6E73;display:inline;padding:0;text-underline-offset:3px}
+body.sl-std.ev-page main .wx-sec .sug a{color:#F4F1EA}
