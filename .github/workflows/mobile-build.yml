@@ -86,6 +86,11 @@ jobs:
           xcrun simctl openurl "$DEVICE" "shorelist://list"
           sleep 3
           xcrun simctl io "$DEVICE" screenshot shots/list-dark.png
+          # Small JPEG copies in the log, for reviewers who can't fetch artifacts.
+          for f in shots/*.png; do
+            sips -s format jpeg -s formatOptions 70 --resampleWidth 540 "$f" --out "${f%.png}.jpg" >/dev/null
+            echo "SHOT ${f%.png}.jpg $(base64 -i "${f%.png}.jpg" | tr -d '\n')"
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
