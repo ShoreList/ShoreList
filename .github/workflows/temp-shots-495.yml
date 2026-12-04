@@ -11,7 +11,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - run: node .github/shots/shots.mjs
+      - run: node .github/shots/audit.mjs
       - run: |
           git config user.name shots-bot && git config user.email shots-bot@users.noreply.github.com
           mkdir -p shots-out && mv out/*.png shots-out/ && git add shots-out && git commit -qm "Temporary screenshots [skip ci]" && git push
