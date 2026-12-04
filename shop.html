@@ -917,6 +917,10 @@ body.shop figure.hero-img{position:relative;margin:0}
 body.shop .hero-img img{object-fit:cover;object-position:50% 60%}
 body.shop .hero-cr{position:absolute;left:0;right:0;bottom:0;margin:0;padding:32px 16px 12px;text-align:right;background:linear-gradient(to top,color-mix(in srgb,var(--sl-navy) 70%,transparent),transparent);color:var(--sl-sailcloth);font:400 12px/1.2 var(--sl-font-mono);letter-spacing:.02em}
 body.shop a.cblock[href="/prints"] img{object-fit:cover;object-position:50% 46%}
+.shop-depts{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;padding:8px clamp(16px,3.2vw,40px);background:#172F45;border-bottom:1px solid rgba(216,198,167,.35)}
+.shop-depts a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:#F5F0E6;text-decoration:none;font:500 .78rem/1 "DM Sans",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.shop-depts a:hover,.shop-depts a:focus-visible{color:#D8C6A7}
+.shop-depts-note{margin:0;padding:10px clamp(16px,3.2vw,40px) 0;background:#F4F1EA;color:#0E1F33;font:400 .9rem/1.45 "DM Sans",system-ui,sans-serif}
 </style>
 </head>
 <body class="shop">
@@ -932,6 +936,13 @@ body.shop a.cblock[href="/prints"] img{object-fit:cover;object-position:50% 46%}
   <div class="sl-tools"><button type="button" class="sl-srch" aria-label="Search ShoreList"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>Search</span></button><button type="button" class="sl-bag" aria-label="Open your bag">Bag</button></div>
   <button type="button" class="sl-burger" aria-label="Open menu" aria-expanded="false" aria-controls="sl-links"><span></span><span></span><span></span></button>
 </nav>
+<nav class="shop-depts" aria-label="Shop collections">
+  <a href="https://shorelist.myshopify.com/collections/mens">Men's</a>
+  <a href="https://shorelist.myshopify.com/collections/womens">Women's</a>
+  <a href="https://shorelist.myshopify.com/collections/unisex">Unisex</a>
+  <a href="https://shorelist.myshopify.com/collections/accessories">Accessories</a>
+</nav>
+<p class="shop-depts-note">Men's and Women's open the same unisex apparel on Shopify. The shop does not sell a separate women's cut today.</p>
 <header class="hero" id="top">
   <div class="hero-in">
     <div class="hero-txt">
