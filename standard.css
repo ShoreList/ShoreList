@@ -391,7 +391,7 @@ body.sl-std .wx-more{line-height:1.9}body.sl-std .wx-more a{display:inline;paddi
 /* v26: phone contents bar stays in view, current hour marked */
 @media (max-width:899px){
 html:has(.fq-wrap>.sl-toc){scroll-padding-top:128px}
-body.sl-std .fq-wrap>.sl-toc{position:sticky;top:var(--ev-hdr,64px);z-index:20;flex-wrap:nowrap;align-items:center;gap:0 22px;overflow-x:auto;scrollbar-width:none;margin-left:calc(-1 * clamp(20px,5vw,40px));margin-right:calc(-1 * clamp(20px,5vw,40px));padding:0 clamp(20px,5vw,40px);background:#F4F1EA;border-top:1px solid rgba(14,31,51,.1);border-bottom:1px solid rgba(14,31,51,.14)}
+body.sl-std .fq-wrap>.sl-toc{position:sticky;top:var(--ev-hdr,64px);z-index:20;flex-wrap:nowrap;align-items:center;gap:0 22px;overflow-x:auto;scrollbar-width:none;margin-left:calc(-1 * clamp(16px,4vw,40px));margin-right:calc(-1 * clamp(16px,4vw,40px));padding:0 clamp(16px,4vw,40px);background:#F4F1EA;border-top:1px solid rgba(14,31,51,.1);border-bottom:1px solid rgba(14,31,51,.14)}
 body.sl-std .fq-wrap>.sl-toc::-webkit-scrollbar{display:none}
 body.sl-std .fq-wrap>.sl-toc::before{flex:none;flex-basis:auto;margin:0;font-size:.6875rem}
 body.sl-std .fq-wrap>.sl-toc a{flex:none;white-space:nowrap}
