@@ -109,6 +109,8 @@ nav.pl-nav .r{display:flex;gap:24px;align-items:center}nav.pl-nav .r a{color:rgb
 .pl-sky a{position:absolute;top:4px;width:24px;height:24px;margin-left:-12px;z-index:1}
 .pl-sky a::after{content:"";position:absolute;left:5px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--sail);border:2px solid var(--navy);box-sizing:border-box;transition:background .2s}
 .pl-sky a:hover::after,.pl-sky a:focus-visible::after,.pl-sky a.on::after{background:var(--sl-aqua)}
+.pl-sky a::before{content:attr(data-t);position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);white-space:nowrap;font-family:var(--f-m);font-size:var(--s-s);line-height:1;padding:6px 8px;background:var(--navy);color:var(--sail);opacity:0;pointer-events:none;transition:opacity .2s}
+.pl-sky a:hover::before,.pl-sky a:focus-visible::before,.pl-sky a.on::before{opacity:1}
 .pl-sky .sun{position:absolute;top:0;width:2px;height:32px;margin-left:-1px;background:var(--sl-aqua-ink)}
 .pl-days{list-style:none;border-top:1px solid var(--line)}
 .pl-day{display:grid;grid-template-columns:120px minmax(0,1fr);gap:32px;padding:32px 0;border-bottom:1px solid var(--line);scroll-margin-top:96px;transition:background .3s}
@@ -565,7 +567,7 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
     var a=Math.min(pts[0].m,plan.sunset)-30, z=Math.max(pts[pts.length-1].m,plan.sunset)+30, pv=function(m){return (m-a)/(z-a)*100;}, pc=function(m){return pv(m).toFixed(2)+'%';};
     var lab=function(m,t){var v=pv(m);return '<span class="'+(v<14?'l0':v>86?'l1':'')+'" style="left:'+pc(m)+'">'+t+'</span>';};
     var h='<div class="pl-sky" role="group" aria-label="The day at a glance, sunset at '+clk(plan.sunset)+'"><div class="pl-sky-top" aria-hidden="true">'+lab(plan.sunset,'Sunset '+clk(plan.sunset))+'</div><div class="pl-sky-bar" style="--sun:'+pc(plan.sunset)+'"><span class="sun" style="left:'+pc(plan.sunset)+'" aria-hidden="true"></span>';
-    pts.forEach(function(p){h+='<a href="#stop-'+p.i+'" data-i="'+p.i+'" style="left:'+pc(p.m)+'" aria-label="'+esc(clk(p.m)+', '+p.n)+'"></a>';});
+    pts.forEach(function(p){h+='<a href="#stop-'+p.i+'" data-i="'+p.i+'" data-t="'+esc(clk(p.m)+' '+p.n)+'" style="left:'+pc(p.m)+'" aria-label="'+esc(clk(p.m)+', '+p.n)+'"></a>';});
     return h+'</div><div class="pl-sky-k" aria-hidden="true">'+lab(pts[0].m,clk(pts[0].m))+lab(pts[pts.length-1].m,clk(pts[pts.length-1].m))+'</div></div>';
   }
   var evTile='', thinShown=false;
