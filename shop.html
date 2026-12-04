@@ -706,6 +706,8 @@ body.shop img.lx-in{animation:none}
 .dept-band{display:grid;gap:12px;padding:16px var(--gut) 8px;background:var(--sail)}
 .dept-card{position:relative;display:flex;align-items:flex-end;aspect-ratio:16/10;min-height:220px;overflow:hidden;color:#F4F1EA;background:#0E1F33}
 .dept-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.dept-womens img{object-position:42% 64%}
+.dept-ground img{width:165%;height:165%;max-width:none;left:50%;right:auto;top:auto;bottom:-6%;transform:translateX(-50%);object-position:center 72%}
 .dept-veil{position:absolute;inset:0;background:linear-gradient(to top,rgba(14,31,51,.78),rgba(14,31,51,.12) 58%)}
 .dept-tx{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:22px 20px 18px;max-width:40rem}
 .dept-card .lbl{font:500 .78rem var(--sans);font-variant-caps:all-small-caps;letter-spacing:.16em}
@@ -976,20 +978,20 @@ body.shop .card .ph{box-shadow:inset 0 0 0 1px transparent;transition:box-shadow
   <a href="#unisex">Unisex</a>
   <a href="#accessories">Accessories</a>
 </nav>
-<p class="shop-depts-note">Every tee and crewneck is cut unisex, so Men's and Women's show the same pieces. <a href="/size-guide">Find your size</a></p>
+<p class="shop-depts-note">Every tee and crewneck comes in a relaxed unisex fit. <a href="/size-guide">Find your size</a></p>
 <section class="dept-band" aria-label="Men's, Women's, Unisex and Accessories">
   <article class="dept-card dept-womens" id="womens">
-    <img src="/img/hero-mobile/wb-ocean.webp" alt="The ocean at Wrightsville Beach" width="960" height="640" decoding="async">
+    <img src="/img/hero/riverwalk-bridge-1080.webp" alt="People on the Wilmington Riverwalk, with the bridge and a boat beyond" width="1080" height="771" decoding="async">
     <div class="dept-veil" aria-hidden="true"></div>
     <div class="dept-tx">
       <p class="lbl">Apparel</p>
       <h2>Women's</h2>
-      <p>The same unisex crewnecks and tees. There is no separate women's cut.</p>
+      <p>Crewnecks and tees in a relaxed unisex fit, sized for every body on the beach.</p>
       <a class="sbtn ghost" href="/shop?type=tops#results">Shop the crewnecks</a>
-      <p class="cred">Photo: DiscoA340, CC BY-SA 4.0, via Wikimedia Commons.</p>
+      <p class="cred">Photo: Unexpected Snacks, CC BY-SA 4.0, via Wikimedia Commons.</p>
     </div>
   </article>
-  <article class="dept-card" id="mens">
+  <article class="dept-card dept-ground" id="mens">
     <img src="/img/hero-mobile/wb-banks.webp" alt="Banks Channel at Wrightsville Beach" width="960" height="720" loading="lazy" decoding="async">
     <div class="dept-veil" aria-hidden="true"></div>
     <div class="dept-tx">
@@ -1000,7 +1002,7 @@ body.shop .card .ph{box-shadow:inset 0 0 0 1px transparent;transition:box-shadow
       <p class="cred">Photo: Gerry Dincher, CC BY-SA 2.0, via Wikimedia Commons.</p>
     </div>
   </article>
-  <article class="dept-card" id="unisex">
+  <article class="dept-card dept-ground" id="unisex">
     <img src="/img/hero-mobile/cb-dunes.webp" alt="Dunes and beach grass at Carolina Beach" width="960" height="720" loading="lazy" decoding="async">
     <div class="dept-veil" aria-hidden="true"></div>
     <div class="dept-tx">
@@ -1011,8 +1013,8 @@ body.shop .card .ph{box-shadow:inset 0 0 0 1px transparent;transition:box-shadow
       <p class="cred">Photo: Mx. Granger, CC0, via Wikimedia Commons.</p>
     </div>
   </article>
-  <article class="dept-card" id="accessories">
-    <img src="/img/hero-mobile/kure-dawn2.webp" alt="The beach at Kure Beach" width="960" height="720" loading="lazy" decoding="async">
+  <article class="dept-card dept-ground" id="accessories">
+    <img src="/img/hero-mobile/kure-dawn2.webp" alt="Boardwalks through the dunes at Kure Beach" width="960" height="720" loading="lazy" decoding="async">
     <div class="dept-veil" aria-hidden="true"></div>
     <div class="dept-tx">
       <p class="lbl">Caps and beanies</p>
