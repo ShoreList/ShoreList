@@ -1,0 +1,104 @@
+# XcodeGen spec for the full iOS project: the Capacitor app, its home and lock
+# screen widgets, the Apple Watch app and its complications.
+# Generate with:  xcodegen generate --spec ios/App/project.yml   (from mobile/)
+name: App
+options:
+  bundleIdPrefix: net.shorelist
+  deploymentTarget:
+    iOS: "17.0"
+    watchOS: "10.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+    DEVELOPMENT_TEAM: ""
+packages:
+  CapApp-SPM:
+    path: CapApp-SPM
+targets:
+  App:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+        excludes: ["public/**", "config.xml", "capacitor.config.json"]
+      - path: App/public
+        type: folder
+        buildPhase: resources
+      - path: App/config.xml
+        buildPhase: resources
+      - path: App/capacitor.config.json
+        buildPhase: resources
+      - path: Shared
+    dependencies:
+      - package: CapApp-SPM
+      - target: ShoreListWidget
+        embed: true
+      - target: ShoreListWatch
+        embed: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: net.shorelist.app
+        INFOPLIST_FILE: App/Info.plist
+        CODE_SIGN_ENTITLEMENTS: App/App.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1,2"
+  ShoreListWidget:
+    type: app-extension
+    platform: iOS
+    sources: [ShoreListWidget, Shared]
+    info:
+      path: ShoreListWidget/Info.plist
+      properties:
+        CFBundleDisplayName: ShoreList
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: net.shorelist.app.widget
+        CODE_SIGN_ENTITLEMENTS: ShoreListWidget/ShoreListWidget.entitlements
+        TARGETED_DEVICE_FAMILY: "1,2"
+  ShoreListWatch:
+    type: application
+    platform: watchOS
+    sources: [ShoreListWatch, Shared]
+    dependencies:
+      - target: ShoreListWatchWidget
+        embed: true
+    info:
+      path: ShoreListWatch/Info.plist
+      properties:
+        CFBundleDisplayName: ShoreList
+        WKApplication: true
+        WKCompanionAppBundleIdentifier: net.shorelist.app
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: net.shorelist.app.watchkitapp
+        GENERATE_INFOPLIST_FILE: false
+  ShoreListWatchWidget:
+    type: app-extension
+    platform: watchOS
+    sources:
+      - path: ShoreListWatchWidget
+      - path: ShoreListWidget/ShoreListWidget.swift
+      - path: Shared
+    info:
+      path: ShoreListWatchWidget/Info.plist
+      properties:
+        CFBundleDisplayName: ShoreList
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: net.shorelist.app.watchkitapp.widget
+schemes:
+  App:
+    build:
+      targets:
+        App: all
+  ShoreListWatch:
+    build:
+      targets:
+        ShoreListWatch: all
