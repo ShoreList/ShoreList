@@ -325,6 +325,8 @@ button.cal-d:focus-visible{outline:3px solid #B5362F;outline-offset:2px;z-index:
 .pg-sub{color:var(--ink2);font-size:1.02rem;line-height:1.65;max-width:640px;margin:0;}
 .ph-credit{position:absolute;right:max(16px,calc((100% - 1100px) / 2));bottom:10px;z-index:1;font-family:var(--sl-font-mono,'DM Mono',ui-monospace,monospace);font-size:12px;line-height:24px;padding:0 8px;border-radius:2px;background:rgba(14,31,51,.48);color:rgba(244,241,234,.86);text-decoration:none;}
 body[data-cat] .ph-credit{bottom:66px;}/* clear of the facts card that overlaps the hero's last 48px */
+.ph-credit::after{content:'';position:absolute;inset:-10px 0;}/* 44px tap target without bigger text */
+.credit-list span a{display:inline-block;padding:10px 0;margin:-10px 0;}
 .ph-credit:hover,.ph-credit:focus-visible{color:#F4F1EA;text-decoration:underline;}
 .ph-credits{margin:22px 0 0;font-family:var(--sl-font-mono,'DM Mono',ui-monospace,monospace);font-size:12px;line-height:24px;}
 .ph-credits a{color:#1F6E73;}
@@ -502,7 +504,7 @@ body[data-cat] .ph-credit{bottom:66px;}/* clear of the facts card that overlaps 
 @media(max-width:680px){
   .hero.ph,body[data-cat] .hero.ph{min-height:580px;padding:236px 20px 76px;}
   .hero.ph.tall{min-height:620px;}
-  .hero.ph::before{background:linear-gradient(180deg,rgba(14,31,51,.06) 0,rgba(14,31,51,.16) 120px,rgba(14,31,51,.84) 224px,rgba(14,31,51,.84) 100%);}
+  .hero.ph::before{background:linear-gradient(180deg,rgba(14,31,51,.3) 0,rgba(14,31,51,.4) 120px,rgba(14,31,51,.84) 224px,rgba(14,31,51,.84) 100%);}
   body[data-cat="beach-photography"] .hero-photo{object-position:66% 50%!important;}
   .hero.ph .hero-sub{font-size:1rem;}
   .hero.ph .hero-top{display:block;}
