@@ -6,6 +6,8 @@ Format: newest first. Each future entry: date, PR or action, what changed, evide
 
 ## 2026-12-04
 
+- Editorial pass: kids, running and biking guide heroes use existing credited coast photographs instead of a flat gradient. The guide index no longer describes itself as a JSON file. On a phone, the shop coast photo sits under the headline and above the product row. The product page option button stays navy instead of fading out. The homepage keyboard hint is gone. `sw.js` is `sl-v411-2026-12-04`. Rollback: revert the squash commit and bump `sw.js`.
+
 - Homepage and Explore menu lead with boat rentals, this weekend, beaches, kids and families, and things to do. Running and biking stay at their URLs and are linked only from a More outdoors row on /guide. Shop Originals opens with a short story line, a navy sand and sea glass rule, and a quiet sand frame on card hover. `sw.js` is `sl-v410-2026-12-04`. Rollback: revert the squash commit and bump `sw.js`.
 
 - Shop collection note: the unisex-fit sentence is shorter and no longer clipped on a phone. `sw.js` is `sl-v409-2026-12-04`. Rollback: revert the squash commit and bump `sw.js`.

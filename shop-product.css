@@ -20,6 +20,7 @@
 .pp-pick .tp-opts p{font-size:.92rem;margin:0 0 6px}
 .pp-pick .nav-book{display:flex;align-items:center;justify-content:center;min-height:50px;padding:0 20px;background:#0E1F33;color:#F4F1EA;text-decoration:none;font:700 .78rem 'DM Sans',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;border-radius:2px}
 .pp-pick .slbag-go{width:100%}
+.pp-pick .slbag-go:disabled{opacity:1;background:#0E1F33;color:#F4F1EA;cursor:default}
 .pp-ship{margin:0;font-size:.86rem;border-top:1px solid rgba(14,31,51,.14)}
 .pp-ship div{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid rgba(14,31,51,.1)}
 .pp-ship dt{flex:none;width:32%;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;opacity:.7;padding-top:2px}

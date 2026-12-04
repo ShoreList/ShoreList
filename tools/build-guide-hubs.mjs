@@ -32,6 +32,9 @@ const PHOTOS = {
   'things-to-do': { src: '/img/hero/riverwalk-bridge-1080.webp', w: 1080, h: 771, alt: 'The Wilmington Riverwalk and the Cape Fear Memorial Bridge at dusk', credit: 'Photo: Unexpected Snacks, CC BY-SA 4.0, via Wikimedia Commons.' },
   businesses: { src: '/img/hero/riverwalk-bridge-1080.webp', w: 1080, h: 771, alt: 'The Wilmington Riverwalk and the Cape Fear Memorial Bridge at dusk', credit: 'Photo: Unexpected Snacks, CC BY-SA 4.0, via Wikimedia Commons.' },
   beaches: { src: '/img/hero/wb-banks-1280.webp', w: 1280, h: 960, alt: 'Banks Channel and the pier at Wrightsville Beach under a blue sky', credit: 'Photo: Gerry Dincher, CC BY-SA 2.0, via Wikimedia Commons.' },
+  'kids-families': { src: '/img/hero-mobile/wb-ocean.webp', w: 960, h: 640, alt: 'The ocean at Wrightsville Beach', credit: 'Photo: DiscoA340, CC BY-SA 4.0, via Wikimedia Commons.' },
+  running: { src: '/img/hero-mobile/cb-dunes.webp', w: 960, h: 720, alt: 'Dunes and beach grass at Carolina Beach', credit: 'Photo: Mx. Granger, CC0, via Wikimedia Commons.' },
+  biking: { src: '/img/hero-mobile/ff-oaks.webp', w: 960, h: 720, alt: 'Live oaks at Fort Fisher State Historic Site', credit: 'Photo: Staniulis, CC0, via Wikimedia Commons.' },
   'boat-rentals-rides': { src: '/img/hero/wb-banks-1280.webp', w: 1280, h: 960, alt: 'Banks Channel and the pier at Wrightsville Beach under a blue sky', credit: 'Photo: Gerry Dincher, CC BY-SA 2.0, via Wikimedia Commons.' },
 };
 
@@ -238,10 +241,10 @@ function indexPage(counts) {
   const cards = FEATURED.map(([id, label]) => chapterCard(id, label, counts)).join('');
   const more = MORE.map(([id, label]) => '<li><a href="/guide/' + id + '">' + label + '</a></li>').join('');
   const prose = [
-    'Explore leads with boat rentals and rides, events, beaches, kids and families, and things to do. Each chapter is a filterable list built from one JSON file checked on Dec. 3, 2026. A card shows the name, category, area, address, hours, website, source link, and last verified date. When the source did not publish hours, the card says they are not listed.',
+    'Explore leads with boat rentals and rides, events, beaches, kids and families, and things to do. Each chapter was checked on Dec. 3, 2026. A card shows the name, the area, the address, the hours when they were published, and a link to the source. When hours were not published, the card says they are not listed.',
     'Running and biking stay available under More outdoors. They are not on the homepage. Events cover published dates from December 2026 through March 2027. The North Carolina Aquarium at Fort Fisher is closed for renovation. Freeman Park\'s north end is closed to vehicles. Winter hours for boat rentals are thin because unpublished schedules were left out.',
     'The booking flow is unchanged. Live experiences are still reserved on the things to do pages, and the shop is still at Shop. The Wilmington Riverwalk, the Battleship North Carolina, Airlie Gardens, and Carolina Beach State Park already have their own pages. This index points at the checked chapters.',
-    'Stay and play covers where to stay, bookable experiences, and the trip planner. Dates and hours on a card are only as current as the Dec. 3 reading. Use the source link when you need the organizer\'s own page. Filters on each chapter narrow the same checked list.',
+    'Stay and play covers where to stay, bookable experiences, and the trip planner. Dates and hours on a card are only as current as the Dec. 3 reading. Use the source link when you need the organizer\'s own page. The Wilmington Riverwalk, Airlie Gardens, and Carolina Beach State Park already have their own guides beside these chapters. Filters on a chapter narrow that same checked list by category and by town.',
   ];
   const ld = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Explore Wilmington', url: SITE + '/guide', isPartOf: { '@type': 'WebSite', name: 'ShoreList', url: SITE + '/' } };
   return '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
