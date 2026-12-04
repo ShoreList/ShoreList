@@ -186,7 +186,11 @@
       /* A tour runs about 90 minutes, so nothing starts until it ends. */
       function busy(m, gap) { return items.some(function (it) { return it.dur ? m > it.m - gap && m < it.m + it.dur : Math.abs(it.m - m) < gap; }); }
       /* A stop of length d fits at m when it ends before the next thing starts and starts after the last one ends. */
-      function noon(m, d) { return win[0] > 720 || win[1] < 780 || m + d <= 720 || m >= 780; } /* a full day keeps noon to 1 PM for lunch */
+      /* A full day keeps an hour for lunch: noon if it is free, else the first open hour after a picked tour. */
+      var lunchM = fullDay ? [720, 705, 735, 750, 765, 780, 795, 810, 690, 675].filter(function (m) { return !busy(m, 60); })[0] : null;
+      function noon(m, d) { return !lunchM || m + d <= lunchM || m >= lunchM + 60; }
+      /* The day moves from one area to the next and never doubles back. */
+      function zig(m, a) { var seq = items.filter(function (x) { return x.a && !x.meal; }).concat([{ m: m, a: a }]).sort(function (x, y) { return x.m - y.m; }), seen = [], last = null; return seq.some(function (x) { var z = x.a === 'city' ? 'downtown' : x.a; if (z === last) return false; last = z; if (seen.indexOf(z) > -1) return true; seen.push(z); return false; }); }
       function free(m, d) { d = d || 90; return !items.some(function (it) { return m < it.m + (it.dur || 90) && it.m < m + d; }) && (win[1] < 1140 || dinner >= m + d || dinner + 60 <= m || near(dinner, 75)); }
       var filled = 0, away = 0, bdur = part === 'a full day' && !cold ? 180 : 120;
       /* A slot can slide up to an hour later or half an hour earlier to fit around tours and events. */
@@ -200,7 +204,7 @@
         var best = null, score = -9, bfar = false;
         PLACES.forEach(function (p) {
           if (p.beach && cold && (s[0] < 720 || s[0] > sun - 75)) return;
-          if (!free(s[0], p.beach ? bdur : 90) || !noon(s[0], p.beach ? bdur : 90)) return;
+          if (!free(s[0], p.beach ? bdur : 90) || !noon(s[0], p.beach ? bdur : 90) || zig(s[0], p.a)) return;
           if (p.h === 'ask' && (s[0] < 630 || s[0] > 930)) return;
           if (Array.isArray(p.h)) { var oh = (!hot && p.hw ? p.hw : p.h)[wd]; if (!oh || s[0] < oh[0] || s[0] + 60 > oh[1]) return; }
           if (used[p.id] || (p.ex && used[p.ex]) || (p.beach && used.beach) || (p.only === 'kids' && !kids) || (s[0] < sun && s[0] + (p.beach ? bdur : 90) > sun) || p.w.indexOf(s[1]) < 0 || (walking && p.car) || (rain && !p.inn) || (budget === 'free' && p.cost !== 'free' && !p.pub) || (p.pc && p.pc >= maxCents)) return;
@@ -233,7 +237,7 @@
         if (budget === 'free') return ' Meals cost extra and are not part of a free plan.';
         return ' One Shore Pick in ' + TITLE[EAT[a] ? a : 'downtown'] + ': ' + e[m > 900 && e[1] ? 1 : 0] + '.' + (budget !== 'any' ? ' Meals are not counted in your budget.' : '');
       }
-      var lunch = [720, 705, 735, 690, 750, 765, 780, 795, 810, 675, 660].filter(function (m) { return m >= win[0] && m <= win[1] && !busy(m, 60); })[0];
+      var lunch = (lunchM ? [lunchM] : []).concat([720, 705, 735, 690, 750, 765, 780, 795, 810, 675, 660]).filter(function (m) { return m >= win[0] && m <= win[1] && !busy(m, 60); })[0];
       if (win[0] <= 720 && win[1] >= 750 && lunch) items.push({ m: lunch, time: clock(lunch), name: 'Lunch', description: 'Shore Picks lists local places to eat.' + eatAt(lunch, area), meal: 1, a: '', k: 'food', tags: ['Meal'], links: [['/shore-picks#eat', 'Shore Picks: eat']] });
       dinner = [0, 15, 30, 45, 60, 75, 90].map(function (x) { return dinner + x; }).filter(function (m) { return m <= win[1] && !busy(m, 75); })[0] || 0;
       if (win[1] >= 1140 && dinner) items.push({ m: dinner, meal: 1, time: clock(dinner), name: 'Dinner', description: 'Shore Picks lists local places to eat and drink.' + eatAt(dinner, later), k: 'food', tags: ['Meal'], links: [['/shore-picks#eat', 'Shore Picks: eat']].concat(kids ? [] : [['/shore-picks#drinks', 'Drinks']]) });
