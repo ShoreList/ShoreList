@@ -215,3 +215,7 @@ html:has(body.sl-std)::after{background:#9FC3B8!important;height:2px!important}
 @font-face{font-family:'SL Caslon DejaVu';src:local('DejaVu Serif'),local('DejaVuSerif');size-adjust:74.3%}
 @font-face{font-family:'SL Caslon Times';src:local('Times New Roman'),local('TimesNewRomanPSMT'),local('Liberation Serif'),local('LiberationSerif');size-adjust:92.3%}
 body.sl-std.ev-page .ev-hero h1{font-family:'Libre Caslon Display','SL Caslon Georgia','SL Caslon DejaVu','SL Caslon Times',Georgia,serif}
+/* v16: level the FAQ sunset (horizon sat about 1 degree high on the right), hold back the sun, chapter spacing between FAQ sections on desktop */
+body.sl-std.ev-page .ev-hero-img[src*="wb-golden"]{transform:rotate(1deg) scale(1.045)!important;filter:saturate(.92) contrast(.96) brightness(.95)!important}
+@media (min-width:900px){body.sl-std #events-feed h2.fq-h{margin-top:112px}
+body.sl-std #events-feed .fq>h2.fq-h:first-child,body.sl-std #events-feed .sl-toc+h2.fq-h{margin-top:0}}
