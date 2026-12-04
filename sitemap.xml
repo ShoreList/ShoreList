@@ -224,4 +224,15 @@
   <url><loc>https://shorelist.net/shop/products/camp-coast</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://shorelist.net/shop/products/ahlat-cotton-linen-towel</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <!-- product-pages:end -->
+<!-- guide-hubs:start -->
+  <url><loc>https://shorelist.net/guide</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://shorelist.net/guide/events</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://shorelist.net/guide/things-to-do</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://shorelist.net/guide/kids-families</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://shorelist.net/guide/running</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://shorelist.net/guide/biking</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://shorelist.net/guide/boat-rentals-rides</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://shorelist.net/guide/beaches</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://shorelist.net/guide/businesses</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <!-- guide-hubs:end -->
 </urlset>

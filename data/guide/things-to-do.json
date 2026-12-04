@@ -1,0 +1,212 @@
+[
+  {
+    "name": "Wilmington Riverwalk",
+    "category": "Riverfront walk",
+    "area": "Downtown Wilmington",
+    "address": "Cape Fear riverfront from the foot of Nun Street south to the Isabel Holmes Bridge north, Wilmington, NC 28401",
+    "hours": null,
+    "website": "https://www.wilmingtonnc.gov/Departments-Divisions/Parks-Recreation/Riverwalk",
+    "source_url": "https://www.wilmingtonnc.gov/Departments-Divisions/Parks-Recreation/Riverwalk",
+    "last_verified": "2026-12-03"
+  },
+  {
+    "name": "Battleship North Carolina",
+    "category": "Historic ship museum",
+    "area": "Downtown Wilmington",
+    "address": "1 Battleship Road, Wilmington, NC 28401",
+    "hours": "Open daily 8:00 a.m.-5:00 p.m., including federal holidays. Opens at noon on Christmas Day.",
+    "website": "https://battleshipnc.com/visit/",
+    "source_url": "https://battleshipnc.com/visit/",
+    "last_verified": "2026-12-03"
+  },
+  {
+    "name": "Airlie Gardens",
+    "category": "Botanical garden",
+    "area": "East Wilmington",
+    "address": "300 Airlie Road, Wilmington, NC 28403",
+    "hours": "Open Monday-Sunday 9:00 a.m.-5:00 p.m.; last admission 4:30 p.m.; gates close at 5:00 p.m. Closed Mondays in January and February. Also closed New Year's Day, Thanksgiving Day, and Dec. 24-27. Early closure at 4:00 p.m. (last entry 3:30 p.m.) Dec. 1-21 for Enchanted Airlie.",
+    "website": "https://airliegardens.org/plan-your-visit/",
+    "source_url": "https://airliegardens.org/plan-your-visit/",
+    "last_verified": "2026-12-03"
+  },
+  {
+    "name": "Cape Fear Museum of History and Science",
+    "category": "Museum",
+    "area": "Downtown Wilmington",
+    "address": "230 Grace Street, Wilmington, NC 28401",
+    "hours": "Monday-Saturday 9:00 a.m.-5:00 p.m.; Sunday 1:00-5:00 p.m. Closed New Year's Day, Easter Sunday, Thanksgiving Day, Christmas Eve, and Christmas Day.",
+    "website": "https://www.capefearmuseum.com/763/Hours-Location",
+    "source_url": "https://www.capefearmuseum.com/763/Hours-Location",
+    "last_verified": "2026-12-03"
+  },
+  {
+    "name": "Cameron Art Museum",
+    "category": "Art museum",
+    "area": "South Wilmington",
+    "address": "3201 South 17th Street, Wilmington, NC 28412",
+    "hours": "Tuesday-Sunday 10:00 a.m.-5:00 p.m.; Wednesdays and Thursdays open late until 9:00 p.m. Closed Mondays, Independence Day, Thanksgiving, Christmas Eve, Christmas, and New Year's Day.",
+    "website": "https://cameronartmuseum.org/plan-your-visit/",
+    "source_url": "https://cameronartmuseum.org/plan-your-visit/",
+    "last_verified": "2026-12-03"
+  },
+  {
+    "name": "Bellamy Mansion Museum",
+    "category": "Historic house museum",
+    "area": "Downtown Wilmington",
+    "address": "503 Market Street, Wilmington, NC 28401",
+    "hours": "Ticket sales and tours 10:00 a.m.-4:00 p.m. daily. Self-guided tours must begin by 4:00 p.m. and be completed by 5:00 p.m. Premium guided tours at 10:00 a.m., 12:00 p.m., and 2:00 p.m. when available.",
+    "website": "https://www.bellamymansion.org/plan-your-visit.html",
+    "source_url": "https://www.bellamymansion.org/plan-your-visit.html",
+    "last_verified": "2026-12-03"
+  },
+  {
+    "name": "Burgwin-Wright House and Gardens",
+    "category": "Historic house museum",
+    "area": "Downtown Wilmington",
+    "address": "224 Market Street, Wilmington, NC 28401",
+    "hours": "Monday-Saturday 10:00 a.m.-4:00 p.m. Guided house tours on the hour; last tour 3:00 p.m. Gift shop open during museum hours. Closed New Year's Day, Martin Luther King Jr. Day, Memorial Day, Independence Day, Labor Day, Thanksgiving, Christmas Eve, Christmas, and Boxing Day.",
+    "website": "https://www.burgwinwrighthouse.org/tour-hours",
+    "source_url": "https://www.burgwinwrighthouse.org/tour-hours",
+    "last_verified": "2026-12-03"
+  },
+  {
+    "name": "Fort Fisher State Historic Site",
+    "category": "Historic site",
+    "area": "Kure Beach",
+    "address": "1610 Fort Fisher Boulevard South, Kure Beach, NC 28449",
+    "hours": "Tuesday-Saturday 9:00 a.m.-5:00 p.m. Closed Sunday, Monday, and designated state holidays. Admission is free. The 2026 Sunday hours pilot program has ended.",
+    "website": "https://historicsites.nc.gov/all-sites/fort-fisher/plan-your-visit",
+    "source_url": "https://historicsites.nc.gov/all-sites/fort-fisher/plan-your-visit",
+    "last_verified": "2026-12-03"
+  },
+  {
+    "name": "Carolina Beach State Park",
+    "category": "State park",
+    "area": "Carolina Beach",
+    "address": "1010 State Park Road, Carolina Beach, NC 28428",
+    "hours": "Park: January 7:00 a.m.-6:00 p.m.; February 7:00 a.m.-7:00 p.m.; March 7:00 a.m.-9:00 p.m.; December 7:00 a.m.-6:00 p.m. Visitor center open daily 8:00 a.m.-5:00 p.m. Closed Christmas Day. No day-use entrance fee except for boat launches.",
+    "website": "https://www.ncparks.gov/state-parks/carolina-beach-state-park",
+    "source_url": "https://www.ncparks.gov/state-parks/carolina-beach-state-park",
+    "last_verified": "2026-12-03"
+  },
+  {
+    "name": "Fort Fisher State Recreation Area",
+    "category": "State recreation area",
+    "area": "Kure Beach",
+    "address": "1000 Loggerhead Road, Kure Beach, NC 28449",
+    "hours": "Park gate: January-February 8:00 a.m.-6:00 p.m.; March 8:00 a.m.-7:00 p.m.; December 8:00 a.m.-6:00 p.m. Park office daily 8:00 a.m.-5:00 p.m. Pedestrian beach open year-round, 24 hours. Closed Christmas Day.",
+    "website": "https://www.ncparks.gov/state-parks/fort-fisher-state-recreation-area",
+    "source_url": "https://www.ncparks.gov/state-parks/fort-fisher-state-recreation-area",
+    "last_verified": "2026-12-03"
+  },
+  {
+    "name": "New Hanover County Arboretum",
+    "category": "Arboretum and gardens",
+    "area": "Midtown",
+    "address": "6206 Oleander Drive, Wilmington, NC 28403",
+    "hours": "Gardens free and open daily 8:00 a.m.-5:00 p.m.; may close for private events (call 910-798-7660). Extension office 9:00 a.m.-5:00 p.m. weekdays, closed noon-1:00 p.m. Plant clinic and gift shop 10:00 a.m.-4:00 p.m. weekdays.",
+    "website": "https://www.nhcgov.com/1194/Visitor-Etiquette",
+    "source_url": "https://www.nhcgov.com/1194/Visitor-Etiquette",
+    "last_verified": "2026-12-03"
+  },
+  {
+    "name": "Halyburton Park",
+    "category": "City park and nature preserve",
+    "area": "South Wilmington",
+    "address": "4099 South 17th Street, Wilmington, NC 28412",
+    "hours": "Nature Center: December-February, Monday-Saturday 11:00 a.m.-4:00 p.m.; March-November, Monday-Saturday 9:00 a.m.-5:00 p.m. Park grounds hours were not separately posted on the park page. Shelter 1 is closed until further notice due to a fire.",
+    "website": "https://www.wilmingtonnc.gov/Departments-Divisions/Parks-Recreation/Parks-Trails/Halyburton-Park",
+    "source_url": "https://www.wilmingtonnc.gov/Departments-Divisions/Parks-Recreation/Parks-Trails/Halyburton-Park/Halyburton-Nature-Center",
+    "last_verified": "2026-12-03"
+  },
+  {
+    "name": "Greenfield Lake Park and Gardens",
+    "category": "City park and lake",
+    "area": "South Wilmington",
+    "address": "1701 and 1739 Burnett Boulevard, Wilmington, NC 28401",
+    "hours": "The city historic-landmarks listing does not publish general park hours. Greenfield Grind Skate Park at the lake is open seven days a week, sunrise to sunset.",
+    "website": "https://www.wilmingtonnc.gov/Development-Business/Historic-Preservation/Local-Historic-Landmarks",
+    "source_url": "https://www.wilmingtonnc.gov/Departments-Divisions/Parks-Recreation/Facilities/Greenfield-Grind-Skate-Park",
+    "last_verified": "2026-12-03"
+  },
+  {
+    "name": "Johnnie Mercers Fishing Pier",
+    "category": "Fishing pier",
+    "area": "Wrightsville Beach",
+    "address": "23 East Salisbury Street, Wrightsville Beach, NC 28480",
+    "hours": "Pier, tackle, and gift shop: 6:00 a.m.-11:00 p.m. Monday-Thursday and Sunday; 6:00 a.m.-midnight Friday and Saturday. Restaurant open on a limited basis on weekends only.",
+    "website": "https://johnniemercersfishingpier.com/contact/",
+    "source_url": "https://johnniemercersfishingpier.com/contact/",
+    "last_verified": "2026-12-03"
+  },
+  {
+    "name": "Carolina Beach Lake Park",
+    "category": "Town park and lake",
+    "area": "Carolina Beach",
+    "address": "400 Lake Park Boulevard South, Carolina Beach, NC 28428",
+    "hours": null,
+    "website": "https://www.carolinabeach.gov/215/Holiday-Market",
+    "source_url": "https://www.carolinabeach.gov/215/Holiday-Market",
+    "last_verified": "2026-12-03"
+  },
+  {
+    "name": "Carolina Beach Boardwalk",
+    "category": "Boardwalk",
+    "area": "Carolina Beach",
+    "address": "Carolina Beach Avenue, Carolina Beach, NC 28428",
+    "hours": null,
+    "website": "https://www.carolinabeach.gov/299/Beach-Strand",
+    "source_url": "https://www.visitnc.com/events/boardwalk-ice-carolina-beach",
+    "last_verified": "2026-12-03"
+  },
+  {
+    "name": "Kure Beach Ocean Front Park and Pavilion",
+    "category": "Oceanfront park",
+    "area": "Kure Beach",
+    "address": "105 Atlantic Avenue, Kure Beach, NC 28449",
+    "hours": null,
+    "website": "https://www.townofkurebeach.org/recreation/ocean-front-park-and-pavilion/activities-events",
+    "source_url": "https://www.townofkurebeach.org/recreation/ocean-front-park-and-pavilion/activities-events",
+    "last_verified": "2026-12-03"
+  },
+  {
+    "name": "Wrightsville Beach Park",
+    "category": "Town park",
+    "area": "Wrightsville Beach",
+    "address": "9 Bob Sawyer Drive, Wrightsville Beach, NC 28480",
+    "hours": "Public restrooms open year-round, seven days a week, 7:00 a.m.-9:00 p.m.",
+    "website": "https://townofwrightsvillebeach.com/208/Beach-Accesses-Public-Restrooms",
+    "source_url": "https://townofwrightsvillebeach.com/208/Beach-Accesses-Public-Restrooms",
+    "last_verified": "2026-12-03"
+  },
+  {
+    "name": "Children's Museum of Wilmington",
+    "category": "Children's museum",
+    "area": "Downtown Wilmington",
+    "address": "116 Orange Street, Wilmington, NC 28401",
+    "hours": "Labor Day-Memorial Day: Monday closed; Tuesday-Saturday 9:00 a.m.-5:00 p.m.; Sunday 1:00-5:00 p.m. Memorial Day-Labor Day: Mondays also 9:00 a.m.-5:00 p.m. Closed Easter, Thanksgiving, Christmas Eve, and Christmas Day.",
+    "website": "https://www.playwilmington.org/cmow-event-calendar",
+    "source_url": "https://www.playwilmington.org/cmow-event-calendar",
+    "last_verified": "2026-12-03"
+  },
+  {
+    "name": "North Carolina Aquarium at Fort Fisher",
+    "category": "Aquarium",
+    "area": "Kure Beach",
+    "address": "900 Loggerhead Road, Kure Beach, NC 28449",
+    "hours": "Closed for a multi-year renovation and expansion. The aquarium closed May 26, 2026. Standard hours when open have been 9:00 a.m.-5:00 p.m., but the attraction is not currently visit-able.",
+    "website": "https://www.ncaquariums.com/fort-fisher",
+    "source_url": "https://www.ncaquariums.com/faqs-ncaff-renovation-expansion",
+    "last_verified": "2026-12-03"
+  },
+  {
+    "name": "Masonboro Island Reserve",
+    "category": "Coastal reserve",
+    "area": "Between Wrightsville Beach and Carolina Beach",
+    "address": "Masonboro Island, New Hanover County, NC (boat access only; public and private ramps near Wrightsville Beach and Carolina Beach, and at New Hanover County Trails End Park)",
+    "hours": "Accessible by boat only. Primitive camping allowed for no more than two consecutive nights. A 2.5-mile paddle trail was installed in summer 2026. No developed facilities. Follow reserve rules and pack out all trash.",
+    "website": "https://www.deq.nc.gov/about/divisions/nc-coastal-reserve/reserve-sites/masonboro-island-reserve",
+    "source_url": "https://www.deq.nc.gov/about/divisions/nc-coastal-reserve/reserve-sites/masonboro-island-reserve",
+    "last_verified": "2026-12-03"
+  }
+]
