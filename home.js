@@ -238,16 +238,12 @@
     if (!note && !hud && !card) return;
     function set(root, attr, key, txt) { if (!root) return; var el = root.querySelector('[' + attr + '="' + key + '"]'); if (el) el.textContent = txt; }
     function tm(ms) { try { return new Date(ms).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' }); } catch (e) { return ''; } }
-    /* The HUD stays hidden until it has numbers. The last reading (under 3 hours old) paints at once, so a slow feed never shows empty boxes. */
+    /* The HUD stays hidden until it has numbers. An inline script in index.html paints the last saved reading (under an hour old) at once, so a slow feed never shows empty boxes. */
     function paint(v) {
       if (!hud) return;
       ['air', 'water', 'surf', 'tide'].forEach(function (k) { var b = hud.querySelector('[data-hud="' + k + '"]'); if (!b) return; b.textContent = v[k] || ''; b.parentNode.hidden = !v[k]; });
       hud.classList.add('is-live');
     }
-    try {
-      var last = JSON.parse(w.localStorage.getItem('sl-hud') || 'null');
-      if (last && last.air && Date.now() - last.at < 108e5) { if (!(last.tideAt > Date.now())) last.tide = ''; paint(last); }
-    } catch (e) {}
     function go() {
       w.ShoreWX.get(0).then(function (x) {
         if (!x || x.temp == null) return;

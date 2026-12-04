@@ -448,6 +448,7 @@ window.addEventListener('load',function(){
       <span class="hud-cell"><small>Surf</small><b data-hud="surf"></b></span>
       <span class="hud-cell hud-tide"><small>Tide</small><b data-hud="tide"></b></span>
     </a>
+    <script>try{var v=JSON.parse(localStorage.getItem('sl-hud')||'null'),h=document.querySelector('.hero-hud');if(h&&v&&v.air&&Date.now()-v.at<36e5){if(!(v.tideAt>Date.now()))v.tide='';['air','water','surf','tide'].forEach(function(k){var b=h.querySelector('[data-hud="'+k+'"]');if(b){b.textContent=v[k]||'';b.parentNode.hidden=!v[k];}});h.classList.add('is-live');}}catch(e){}</script>
     <p class="hero-credit">Photo supplied by RJ Brideau / ShoreList</p>
   </div>
 </section>
