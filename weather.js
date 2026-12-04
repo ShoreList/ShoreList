@@ -75,7 +75,7 @@
     var stats = [
       ['Wind', Math.round(c.wind_speed_10m) + ' mph ' + compass(c.wind_direction_10m)],
       ['Humidity', Math.round(c.relative_humidity_2m) + '%'],
-      ['Rain chance', (dly.precipitation_probability_max[0] == null ? '--' : dly.precipitation_probability_max[0]) + '%'],
+      ['Rain today', (dly.precipitation_probability_max[0] == null ? '--' : dly.precipitation_probability_max[0]) + '%'],
       ['UV peak today', dly.uv_index_max[0] == null ? '--' : Math.round(dly.uv_index_max[0])],
       ['Sunrise', clock(dly.sunrise[0])],
       ['Sunset', clock(dly.sunset[0])]

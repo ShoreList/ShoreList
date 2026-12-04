@@ -374,3 +374,14 @@ body.sl-std.ev-page .wx-hero .ev-wrap>.stats{max-width:none!important;grid-templ
 .wx-sec .bw-tide small{grid-column:1;grid-row:3;align-self:start}
 .wx-sec .bw-tide .tide-svg{grid-column:2;grid-row:1/4}
 }
+/* v25: round 21 review. One divider colour, readable answers, finished forecast bars and tide panel */
+body.sl-std .fq details{border-top:1px solid rgba(14,31,51,.14)!important;border-bottom:0}
+body.sl-std .fq details:last-of-type{border-bottom:1px solid rgba(14,31,51,.14)!important}
+body.sl-std .fq details p{font-size:1.0625rem;line-height:1.65;color:#2E3A48;max-width:68ch}
+body.sl-std .wx-sec .day .bar{height:6px;border-radius:3px}
+body.sl-std .wx-sec .day .bar i{border-radius:3px}
+@media (min-width:900px){body.sl-std.ev-page main .wx-sec .day{grid-template-columns:150px 34px 220px minmax(0,1fr)}}
+body.sl-std .wx-sec .bw-tide .bwt .tt b{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+body.sl-std .wx-sec .bw-tide .tide-svg{max-width:520px}
+body.sl-std .wx-sec .bwc dd small,body.sl-std .wx-sec .day .rg span{color:#3E4A58}
+body.sl-std .wx-more{line-height:1.9}body.sl-std .wx-more a{display:inline;padding:0;color:#1F6E73;text-decoration:underline;text-decoration-color:rgba(31,110,115,.45);text-underline-offset:4px}
