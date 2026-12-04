@@ -8,5 +8,9 @@ mkdirSync(`${www}fonts`, { recursive: true });
 mkdirSync(`${www}data`, { recursive: true });
 for (const f of ['libre-caslon-display-400-latin.woff2', 'dm-sans-400-latin.woff2', 'dm-sans-500-latin.woff2', 'dm-mono-500-latin.woff2']) cpSync(`${root}fonts/${f}`, `${www}fonts/${f}`);
 cpSync(`${root}search-index.json`, `${www}data/search-index.json`);
+// Capacitor's own JS: it adds registerPlugin to the native bridge, so the page
+// can reach Preferences, Haptics, speech, widgets and the system tab bar.
+mkdirSync(`${www}vendor`, { recursive: true });
+cpSync(fileURLToPath(new URL('../node_modules/@capacitor/core/dist/capacitor.js', import.meta.url)), `${www}vendor/capacitor.js`);
 cpSync(`${root}icons/icon-512.png`, `${www}icon.png`);
 console.log('assets copied');
