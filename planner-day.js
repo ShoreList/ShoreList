@@ -19,7 +19,7 @@
     { id: 'rail', a: 'downtown', w: 'am pm', h: [[780, 1020], [600, 1020], [600, 1020], [600, 1020], [600, 1020], [600, 1020], [600, 1020]], hw: [null, [600, 960], [600, 960], [600, 960], [600, 960], [600, 960], [600, 960]], inn: 1, kid: 1, pc: 1200, k: 'history', n: 'Wilmington Railroad Museum', d: 'Climb aboard a real 1911 steam locomotive and watch 20+ model trains run on a 1,600 square foot layout. Indoors in any weather. Adult admission is $12, children 2 to 12 are $8.', l: ['/wilmington-railroad-museum', 'Railroad Museum guide'] },
     { id: 'battleship', a: 'downtown', car: 1, w: 'am pm', h: 'ask', fee: 1, kid: 1, k: 'history', n: 'Battleship North Carolina', d: 'The World War II battleship is moored at 1 Battleship Road, across the river from downtown, and is open for self-guided tours. Check hours and tickets on its own site.', l: ['/things-to-do/museums', 'Museums guide'] },
     { id: 'cam', a: 'city', car: 1, w: 'am pm', h: 'ask', fee: 1, inn: 1, k: 'relaxed', n: 'Cameron Art Museum', d: 'An art museum at 3201 South 17th Street.', dr: ' A calm indoor choice on a wet day.', l: ['/things-to-do/museums', 'Museums guide'] },
-    { id: 'wb', a: 'wrightsville', w: 'am pm', beach: 1, ph: 'wb-golden', kid: 1, k: 'beach water active', n: 'Beach time at Wrightsville Beach', d: 'About 20 minutes from downtown. Check surf, tides and the flag on the live conditions page before you go.', l: ['/wrightsville-beach', 'Wrightsville Beach guide'], l2: ['/wilmington-weather', 'Live conditions'] },
+    { id: 'wb', a: 'wrightsville', w: 'am pm', beach: 1, ph: 'wb-golden', cost: 'free', src: 'Wrightsville Beach access: Wilmington and Beaches visitors bureau', kid: 1, k: 'beach water active', n: 'Beach time at Wrightsville Beach', d: 'About 20 minutes from downtown, and beach access has no charge. Check surf, tides and the flag on the live conditions page before you go.', l: ['/wrightsville-beach', 'Wrightsville Beach guide'], l2: ['/wilmington-weather', 'Live conditions'] },
     { id: 'jmp', a: 'wrightsville', w: 'am pm', h: 'ask', fee: 1, kid: 1, k: 'water relaxed history', n: 'Johnnie Mercer\u2019s Pier', d: 'The fishing pier on the ocean side of Wrightsville Beach, at 23 E Salisbury St. The pier calls itself the first concrete fishing pier in North Carolina, reaching more than 1,200 feet into the Atlantic. Hours and fees are on its own site.', l: ['/johnnie-mercers-pier', 'Pier guide'] },
     { id: 'loop', a: 'wrightsville', w: 'am pm sun', pub: 1, kid: 1, k: 'active relaxed water', n: 'Walk The Loop', d: 'The Loop crosses Banks Channel and passes Wrightsville Beach Park. It is the flat way around the middle of the island on foot.', l: ['/johnnie-mercers-pier', 'Pier guide'] },
     { id: 'greenfield', a: 'city', car: 1, w: 'am pm', pub: 1, kid: 1, k: 'nature active relaxed', n: 'Walk around Greenfield Lake', d: 'A paved loop circles Greenfield Lake in Wilmington, past cypress trees. It is an easy walk with shade and water.', l: ['/things-to-do/nature-walks', 'Nature walks'] },
@@ -27,6 +27,7 @@
     { id: 'cb', a: 'carolina', w: 'am pm', beach: 1, ph: 'cb-dunes', cost: 'free', src: 'Carolina Beach access: Wilmington and Beaches visitors bureau', kid: 1, k: 'beach water', n: 'Beach time at Carolina Beach', d: 'Beach access has no charge here; parking is separate. Check the flag and surf before you go.', l: ['/carolina-beach', 'Carolina Beach guide'], l2: ['/wilmington-weather', 'Live conditions'] },
     { id: 'boardwalk', a: 'carolina', w: 'pm sun', kid: 1, k: 'food relaxed', n: 'Carolina Beach Boardwalk', d: 'Walk the historic wooden boardwalk and the Boardwalk Business District behind the beach.', l: ['/carolina-beach-boardwalk', 'Boardwalk guide'] },
     { id: 'flytrap', a: 'carolina', w: 'am', kid: 1, k: 'nature active', n: 'Look for wild Venus flytraps', d: 'The Wilmington area is one of the few places where Venus flytraps grow wild, and Carolina Beach State Park has a trail where you can see them.', l: ['/things-to-do/nature-walks', 'Nature walks'] },
+    { id: 'kb', a: 'kure', w: 'am pm', beach: 1, cost: 'free', kid: 1, k: 'beach water', n: 'Beach time at Kure Beach', d: 'Beach access has no charge here, but parking meters run daily from March 1 to October 31. Check the flag and surf before you go.', l: ['/kure-beach', 'Kure Beach guide'], l2: ['/wilmington-weather', 'Live conditions'] },
     { id: 'fisher', a: 'kure', w: 'am pm', h: [null, null, [540, 1020], [540, 1020], [540, 1020], [540, 1020], [540, 1020]], ph: 'ff-oaks', cost: 'free', kid: 1, k: 'history nature', n: 'Fort Fisher State Historic Site', d: 'The Civil War earthwork fort just south of Kure Beach. General admission is free, guided tours cost extra, and it is open Tuesday to Saturday, 9 AM to 5 PM.', l: ['/kure-beach', 'Kure Beach guide'] },
     { id: 'kpier', a: 'kure', w: 'pm sun', cost: 'free', kid: 1, k: 'water relaxed', n: 'Kure Beach Pier and Ocean Front Park', d: 'Billed by the town as the oldest fishing pier on the East Coast. The pier is free to walk on and sits next to Ocean Front Park at 105 Atlantic Avenue.', l: ['/things-to-do/fishing-charters', 'Fishing guide'], l2: ['/kure-beach', 'Kure Beach guide'] }
   ];
@@ -184,7 +185,7 @@
       function busy(m, gap) { return items.some(function (it) { return it.dur ? m > it.m - gap && m < it.m + it.dur : Math.abs(it.m - m) < gap; }); }
       /* A stop of length d fits at m when it ends before the next thing starts and starts after the last one ends. */
       function free(m, d) { d = d || 90; return !items.some(function (it) { return m < it.m + (it.dur || 90) && it.m < m + d; }) && (win[1] < 1140 || dinner >= m + d || dinner + 60 <= m || near(dinner, 75)); }
-      var filled = 0, away = 0, bdur = part === 'the morning only' ? 120 : 180;
+      var filled = 0, away = 0, bdur = part === 'a full day' && !cold ? 180 : 120;
       /* A slot can slide up to an hour later or half an hour earlier to fit around tours and events. */
       function place(s0, i, loose) {
         var ok = [0, 15, 30, 45, 60, -15, -30].some(function (off) { var s = [s0[0] + off, s0[1]]; return try1(s, i, loose); });
@@ -199,7 +200,7 @@
           if (!free(s[0], p.beach ? bdur : 90)) return;
           if (p.h === 'ask' && (s[0] < 630 || s[0] > 930)) return;
           if (Array.isArray(p.h)) { var oh = (!hot && p.hw ? p.hw : p.h)[wd]; if (!oh || s[0] < oh[0] || s[0] + 60 > oh[1]) return; }
-          if (used[p.id] || (p.ex && used[p.ex]) || (p.only === 'kids' && !kids) || (s[1] === 'sun' && s[0] + 90 > sun) || p.w.indexOf(s[1]) < 0 || (walking && p.car) || (rain && !p.inn) || (budget === 'free' && p.cost !== 'free' && !p.pub) || (p.pc && p.pc >= maxCents)) return;
+          if (used[p.id] || (p.ex && used[p.ex]) || (p.beach && used.beach) || (p.only === 'kids' && !kids) || (s[0] < sun && s[0] + (p.beach ? bdur : 90) > sun) || p.w.indexOf(s[1]) < 0 || (walking && p.car) || (rain && !p.inn) || (budget === 'free' && p.cost !== 'free' && !p.pub) || (p.pc && p.pc >= maxCents)) return;
           var far = p.a !== a && p.a !== area && !(!walking && NEXT[a] === p.a) && !(p.a === 'city' && !walking && !AREA[o.area]) && !(rain && !walking && !AREA[o.area]);
           if (far && !(loose && !walking && (rain || p.a === later || NEXT[area] === p.a || (p.a === 'city' && area === 'downtown')))) return;
           var fit = 0;
@@ -209,7 +210,7 @@
           if (sc > score) { best = p; score = sc; bfar = far; }
         });
         if (!best) return false;
-        used[best.id] = 1; if (bfar) away++;
+        used[best.id] = 1; if (best.beach) used.beach = 1; if (bfar) away++;
         var bf = likes.length && !likes.some(function (l) { return best.k.indexOf(l) > -1 || (NEAR[l] && best.k.indexOf(NEAR[l]) > -1); });
         if (bf) filled++;
         items.push({ m: s[0], a: best.a, dur: best.beach ? bdur : 90, k: best.k, time: clock(s[0]), name: best.n,
@@ -241,10 +242,10 @@
       var stops = items.filter(function (it) { return !it.meal && !it.sun; });
 
       /* A plan needs at least two real stops. Fewer than that is not a day, so say so plainly. */
-      if (stops.length + extra.length < 2) return { date: iso, rain: rain, count: 0, thin: true, sunset: sun, win: win, today: today,
-        title: label(iso) + ' in Wilmington',
+      if (stops.length + (rain ? 0 : extra.length) < 2) return { date: iso, rain: rain, count: 0, thin: true, sunset: sun, win: win, today: today,
+        title: label(iso) + ' in ' + (AREA[o.area] ? TITLE[area] : 'Wilmington'),
         reason: rain && budget === 'free' ? 'free-rain' : rain && walking ? 'walk-rain' : 'date',
-        narrative: rain && budget === 'free' ? 'None of the indoor stops on our lists are free, so there is no free rain plan to build. Try a wider budget, or plan a dry day.' : rain && walking ? 'On foot in the rain, our downtown lists have too few indoor stops for a real day. Try it by car, or plan a dry day.' : (today ? 'There is not enough left on today' : 'There is not enough on for this date') + ' to fit everything you picked. Try ' + (today ? 'tomorrow, ' : '') + 'another date, a different area or fewer limits.',
+        narrative: rain && budget === 'free' ? 'None of the indoor stops on our lists are free, so there is no free rain plan to build. Try a wider budget, or plan a dry day.' : rain && walking ? 'On foot in the rain, our downtown lists have too few indoor stops for a real day. Try it by car, or plan a dry day.' : (today ? 'There is not enough left on today' : 'There is not enough on for this date') + (AREA[o.area] ? ' in ' + TITLE[area] : '') + ' to fit everything you picked. Try ' + [budget !== 'any' ? 'a wider budget' : '', AREA[o.area] ? 'another area' : '', walking ? 'a car' : '', likes.length > 1 ? 'fewer picks' : '', today ? 'tomorrow' : 'another date'].filter(Boolean).join(', ').replace(/, ([^,]*)$/, ' or $1') + '.',
         items: [] };
 
       /* Where the plan actually goes, from the stops it kept. */
@@ -260,7 +261,7 @@
       var timed = items.slice(), open = [];
       for (var i = 0; i + 1 < timed.length; i++) {
         var p0 = timed[i], p1 = timed[i + 1], start = Math.ceil((p0.m + (p0.meal ? 60 : p0.dur || 90)) / 15) * 15;
-        if (p1.m - p0.m <= 150 || p1.m - start < 90) continue;
+        if (p1.m - p0.m <= 150 || p1.m - start < 120) continue;
         var ga = GUIDE[p1.a] || GUIDE[p0.a] || GUIDE[went[0]] || GUIDE.downtown;
         open.push({ m: start, time: clock(start), name: 'Open until ' + clock(p1.m), open: 1,
           description: 'Nothing on our lists fits here until ' + clock(p1.m) + (rain ? '.' : ', so this is time to wander.') + ' The ' + ga[1].replace(/ guide$/, '') + ' guide has more nearby.',
