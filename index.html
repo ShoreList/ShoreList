@@ -378,13 +378,11 @@ window.addEventListener('load',function(){
     <div class="nav-drop">
       <a href="/guide">Explore</a>
       <div class="nav-panel">
-        <a href="/guide/events">Events</a>
-        <a href="/guide/things-to-do">Things to Do</a>
-        <a href="/guide/kids-families">Kids and Families</a>
-        <a href="/guide/running">Running</a>
-        <a href="/guide/biking">Biking</a>
         <a href="/guide/boat-rentals-rides">Boat Rentals and Rides</a>
+        <a href="/events/this-weekend">This weekend</a>
         <a href="/guide/beaches">Beaches</a>
+        <a href="/guide/kids-families">Kids and Families</a>
+        <a href="/guide/things-to-do">Things to Do</a>
         <a href="/guide/businesses">Local Businesses</a>
       </div>
     </div>
@@ -407,13 +405,11 @@ window.addEventListener('load',function(){
 <div class="mob-drawer" id="mob-drawer">
   <button type="button" class="mob-search" onclick="menuSearch()"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Search tours, events and the shop</button>
   <a href="/guide" onclick="closeNav()">Explore</a>
-  <a href="/guide/events" onclick="closeNav()">Events directory</a>
-  <a href="/guide/things-to-do" onclick="closeNav()">Things to Do</a>
-  <a href="/guide/kids-families" onclick="closeNav()">Kids and Families</a>
-  <a href="/guide/running" onclick="closeNav()">Running</a>
-  <a href="/guide/biking" onclick="closeNav()">Biking</a>
   <a href="/guide/boat-rentals-rides" onclick="closeNav()">Boat Rentals and Rides</a>
+  <a href="/events/this-weekend" onclick="closeNav()">This weekend</a>
   <a href="/guide/beaches" onclick="closeNav()">Beaches</a>
+  <a href="/guide/kids-families" onclick="closeNav()">Kids and Families</a>
+  <a href="/guide/things-to-do" onclick="closeNav()">Things to Do</a>
   <a href="/guide/businesses" onclick="closeNav()">Local Businesses</a>
   <a href="/where-to-stay" onclick="closeNav()">Stay &amp; Play</a>
   <a href="/shop" onclick="closeNav()">Shop</a>
@@ -484,18 +480,16 @@ window.addEventListener('load',function(){
 
 <section class="cine-chapters sl-reveal" aria-labelledby="chapters-h">
   <div class="cine-inner">
+    <div class="cine-rule" aria-hidden="true"><i></i><i></i><i></i></div>
     <p class="cine-kicker">Explore</p>
     <h2 id="chapters-h">Wilmington, by chapter</h2>
-    <p>Eight guides checked against official pages on Dec. 3, 2026. A card leaves hours blank when the source did not publish them.</p>
+    <p>The water, the weekend, and the beaches. Hours stay blank when a source did not publish them.</p>
     <ul class="cine-grid">
-      <li><a href="/guide/events"><b>Events</b><span>December through March, checked Dec. 3</span></a></li>
-      <li><a href="/guide/things-to-do"><b>Things to Do</b><span>Official listings, checked Dec. 3</span></a></li>
-      <li><a href="/guide/kids-families"><b>Kids and Families</b><span>Includes the closed aquarium</span></a></li>
-      <li><a href="/guide/running"><b>Running</b><span>Routes and parks already checked</span></a></li>
-      <li><a href="/guide/biking"><b>Biking</b><span>Trails and routes already checked</span></a></li>
-      <li><a href="/guide/boat-rentals-rides"><b>Boat Rentals and Rides</b><span>Winter hours are thin on purpose</span></a></li>
-      <li><a href="/guide/beaches"><b>Beaches</b><span>Accesses, parks and Freeman Park</span></a></li>
-      <li><a href="/guide/businesses"><b>Local Businesses</b><span>Places with a published source</span></a></li>
+      <li><a href="/guide/boat-rentals-rides"><b>Boat rentals and rides</b><span>Published winter schedules</span></a></li>
+      <li><a href="/events/this-weekend"><b>This weekend</b><span>Dated events, Friday through Sunday</span></a></li>
+      <li><a href="/guide/beaches"><b>Beaches</b><span>Wrightsville, Carolina and Kure</span></a></li>
+      <li><a href="/guide/kids-families"><b>Kids and families</b><span>Museums and programs. Aquarium closed.</span></a></li>
+      <li><a href="/guide/things-to-do"><b>Things to do</b><span>Official listings, checked Dec. 3</span></a></li>
     </ul>
   </div>
 </section>
@@ -1591,15 +1585,20 @@ body:not(.home):not(.pg-home) .dock{display:none!important}
 .hx-ticker{background:#172F45}
 .hx-ticker::before{background:linear-gradient(90deg,#172F45,rgba(23,47,69,0))}
 .hx-ticker::after{background:linear-gradient(270deg,#172F45,rgba(23,47,69,0))}
-.cine-chapters{background:#F5F0E6;color:#172F45;padding:56px 22px}
+.cine-chapters{background:#F4F1EA;color:#0E1F33;padding:72px 22px 80px}
 .cine-inner{max-width:1100px;margin:0 auto}
-.cine-kicker{margin:0 0 8px;font:500 .72rem/1 "DM Sans",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#172F45}
-.cine-chapters h2{margin:0 0 8px;font-family:"Libre Caslon Display",Georgia,serif;font-weight:400;font-size:clamp(2rem,4vw,3rem);line-height:1.05;color:#172F45}
-.cine-chapters .cine-inner>p{margin:0 0 22px;max-width:38rem;color:#172F45}
-.cine-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
-.cine-grid a{display:flex;flex-direction:column;justify-content:flex-end;gap:6px;min-height:112px;padding:16px;text-decoration:none;background:#172F45;color:#F5F0E6}
-.cine-grid a b{font-family:"Libre Caslon Display",Georgia,serif;font-weight:400;font-size:1.35rem}
-.cine-grid a span{color:#D8C6A7;font-size:.85rem}
+.cine-rule{display:flex;width:72px;height:6px;margin:0 0 18px}
+.cine-rule i{flex:1;display:block}
+.cine-rule i:nth-child(1){background:#0E1F33}
+.cine-rule i:nth-child(2){background:#D9C7A3}
+.cine-rule i:nth-child(3){background:#9FC3B8}
+.cine-kicker{margin:0 0 10px;font:500 .72rem/1 "DM Sans",system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#0E1F33}
+.cine-chapters h2{margin:0 0 12px;font-family:"Libre Caslon Display",Georgia,serif;font-weight:400;font-size:clamp(2.2rem,4vw,3.2rem);line-height:1.05;color:#0E1F33}
+.cine-chapters .cine-inner>p{margin:0 0 28px;max-width:36rem;color:#0E1F33}
+.cine-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.cine-grid a{display:flex;flex-direction:column;justify-content:flex-end;gap:8px;min-height:148px;padding:22px;text-decoration:none;background:#0E1F33;color:#F4F1EA}
+.cine-grid a b{font-family:"Libre Caslon Display",Georgia,serif;font-weight:400;font-size:1.45rem}
+.cine-grid a span{color:#D9C7A3;font-size:.85rem;letter-spacing:.04em}
 .cine-grid a:hover,.cine-grid a:focus-visible{outline:2px solid #537A91;outline-offset:2px}
 @media (prefers-reduced-motion:no-preference){
   .sl-reveal{animation:slReveal .85s ease both;animation-timeline:view();animation-range:entry 0% cover 24%}
