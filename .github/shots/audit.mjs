@@ -17,7 +17,7 @@ const send = (method, params = {}) => new Promise(r => { const i = ++id; pend.se
 const ev = async (expr) => (await send('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true })).result?.result?.value;
 await send('Page.enable'); await send('Runtime.enable');
 
-const shot = async (n, full) => { const s = await send('Page.captureScreenshot', full ? { format: 'png', captureBeyondViewport: true, clip: full } : { format: 'png' }); writeFileSync(`out/audit-${n}.png`, Buffer.from(s.result.data, 'base64')); };
+const shot = async (n, full) => { await ev(`document.querySelectorAll('body > *').forEach(e=>{if(getComputedStyle(e).position==='fixed'&&(e.tagName==='IFRAME'||e.querySelector('iframe')))e.remove()})`); const s = await send('Page.captureScreenshot', full ? { format: 'png', captureBeyondViewport: true, clip: full } : { format: 'png' }); writeFileSync(`out/audit-${n}.png`, Buffer.from(s.result.data, 'base64')); };
 const iphone = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1';
 const hudTxt = `(()=>{const h=document.querySelector('.hero-hud');if(!h)return 'no hud';return (h.classList.contains('is-live')?'shown ':'hidden ')+[...h.querySelectorAll('.hud-cell')].map(c=>c.hidden?'':c.textContent.trim()).filter(Boolean).join(' | ')})()`;
 for (const [w, hh, dpr, mobile] of [[390, 844, 3, true], [1440, 900, 1, false]]) {
