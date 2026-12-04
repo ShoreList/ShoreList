@@ -242,3 +242,14 @@ body.sl-std .wx-hero .tabs,body.sl-std .wx-hero .now,body.sl-std .wx-hero .stats
 body.sl-std.ev-page .ev-hero>.hero-credit{color:rgba(244,241,234,.86)!important;text-shadow:0 1px 3px rgba(14,31,51,.85),0 0 14px rgba(14,31,51,.6)}}
 @media (max-width:899px){body.sl-std.ev-page .wx-hero::before{background:linear-gradient(180deg,rgba(14,31,51,.22) 0,rgba(14,31,51,.42) 30%,rgba(14,31,51,.52) 60%,rgba(14,31,51,.8) 100%)!important}}
 @media (max-width:899px){body.sl-std.ev-page .ev-hero:has(img[src*="wb-southend"])::before{background:linear-gradient(0deg,rgba(14,31,51,.86) 0,rgba(14,31,51,.72) 44%,rgba(14,31,51,.42) 62%,rgba(14,31,51,.12) 86%)!important}}
+/* v19 after r17 review: palette-true page index, numeral in DM Sans at H1 size, phone conditions moved out of the weather hero into the first light section, lighter FAQ phone shade */
+body.sl-std.ev-page main .sl-toc::before{color:#4A5563!important}
+@media (max-width:899px){body.sl-std.ev-page main .sl-toc a{color:#1F6E73!important;text-decoration-color:rgba(31,110,115,.4)!important}}
+@media (min-width:900px){body.sl-std.ev-page main .fq-wrap>.sl-toc a[aria-current]{color:#1F6E73!important}}
+body.sl-std .wx-hero .now .t{font-family:'DM Sans',system-ui,sans-serif!important;font-weight:300!important;font-size:clamp(40px,6vw,72px)!important;letter-spacing:-.03em;line-height:1}
+body.sl-std .wx-sec .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;margin:0 0 30px;max-width:620px}
+body.sl-std .wx-sec .stat{background:none!important;border:0!important;border-top:1px solid rgba(14,31,51,.14)!important;border-radius:0!important;padding:12px 0!important;min-height:66px;color:#0E1F33}
+body.sl-std .wx-sec .stat small{display:block;font-family:'DM Mono',ui-monospace,monospace;font-size:.6875rem;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:#4A5563;margin-bottom:2px}
+body.sl-std .wx-sec .stat b{font-size:1.125rem;font-weight:500}
+body.sl-std .wx-sec .stat.sk{background:rgba(14,31,51,.06)!important}
+@media (max-width:899px){body.sl-std.ev-page .ev-hero:has(img[src*="wb-southend"])::before{background:linear-gradient(0deg,rgba(14,31,51,.84) 0,rgba(14,31,51,.62) 40%,rgba(14,31,51,.28) 62%,rgba(14,31,51,.06) 86%)!important}}
