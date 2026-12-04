@@ -301,6 +301,7 @@ body[data-cat] .ph-credit{bottom:66px;}/* clear of the facts card that overlaps 
 .ph-credit:hover,.ph-credit:focus-visible{color:#F4F1EA;text-decoration:underline;}
 .ph-credits{margin:22px 0 0;font-family:var(--sl-font-mono,'DM Mono',ui-monospace,monospace);font-size:12px;line-height:24px;}
 .ph-credits a{color:#1F6E73;}
+.credits-in{max-width:1156px;}
 .credit-list{list-style:none;margin:20px 0 0;padding:0;max-width:760px;border-top:1px solid rgba(14,31,51,.14);}
 .credit-list a{color:#1F6E73;font-weight:500;text-decoration:underline;text-decoration-color:rgba(31,110,115,.35);text-underline-offset:3px;}
 .credit-list li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding:14px 0;border-bottom:1px solid rgba(14,31,51,.14);}

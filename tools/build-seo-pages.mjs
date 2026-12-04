@@ -623,7 +623,7 @@ const creditsHtml = shell({
   h1: 'Photo credits',
   sub: 'The photographers behind our Things to Do pages. Each one is shared by its photographer under the license shown.',
   main: `
-<div class="pg-in">
+<div class="pg-in credits-in">
   <section class="trip-sec" aria-labelledby="h-credits">
     <p class="pg-eye">${slugs.length} photographs</p>
     <h2 id="h-credits">Who took them</h2>
