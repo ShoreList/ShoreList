@@ -176,7 +176,7 @@ ${liveHtml}
 }
 
 // ---------- shell for hub + guide (template without the booking app) ----------
-function shell({ url, title, desc, image, lds, photo, heroExtra, breadcrumb, tag, h1, sub, main, scripts }) {
+function shell({ url, title, desc, image, lds, photo, short, heroExtra, breadcrumb, tag, h1, sub, main, scripts }) {
   let h = head(tpl, { url, title, desc, image, extraLd: lds });
   const s1 = h.indexOf('<script data-idle="/category-app.js">', h.indexOf('</footer>')), s2 = h.indexOf('<script data-idle="/sound.js"');
   if (s1 < 0 || s2 < 0) throw new Error('template scripts missing');
@@ -184,7 +184,7 @@ function shell({ url, title, desc, image, lds, photo, heroExtra, breadcrumb, tag
   h = h.replace(/<script (?:src|data-idle)="\/directory\.js"><\/script>\n/, (scripts || ''));   // local directory is for category pages only
   for (const [a, b] of [
     ['<body>', '<body class="pg">'],
-    [HERO_OPEN, heroOpen(photo, ' tall')],
+    [HERO_OPEN, heroOpen(photo, short ? '' : ' tall')],
     ['<span id="hbc">Experiences</span>', breadcrumb],
     ['Wilmington, NC &amp; the Beaches</div>\n        <h1', `${tag}</div>\n        <h1`],
     ['<h1 class="hero-title" id="htitle">Loading...</h1>', `<h1 class="hero-title">${h1}</h1>`],
@@ -611,13 +611,16 @@ fs.writeFileSync('pleasure-island.html', shell({
 }));
 
 // ---------- photo credits (linked from every Things to Do page) ----------
-const creditRows = slugs.map((s) => { const [by, lic] = PHOTO_CREDIT[s]; return `<li><a href="/things-to-do/${s}">${esc(title(s))}</a><span>Photo: <a href="${esc(creditUrl(s))}" rel="noopener">${esc(by)}</a>, ${lic}, via Wikimedia Commons</span></li>`; }).join('\n      ');
+// Link each license to its Creative Commons deed, as the BY and BY-SA licenses ask.
+const LIC_URL = { 'CC0': 'https://creativecommons.org/publicdomain/zero/1.0/' };
+const licLink = (lic) => { const m = /^CC (BY(?:-SA)?) (\d\.\d)$/.exec(lic); const u = m ? `https://creativecommons.org/licenses/${m[1].toLowerCase()}/${m[2]}/` : LIC_URL[lic]; return u ? `<a href="${u}" rel="noopener license">${lic}</a>` : lic; };
+const creditRows = slugs.map((s) => { const [by, lic] = PHOTO_CREDIT[s]; return `<li><a href="/things-to-do/${s}">${esc(title(s))}</a><span>Photo: <a href="${esc(creditUrl(s))}" rel="noopener">${esc(by)}</a>, ${licLink(lic)}, via Wikimedia Commons</span></li>`; }).join('\n      ');
 const creditsHtml = shell({
   url: '/things-to-do/photo-credits', title: 'Photo Credits | ShoreList Things to Do in Wilmington, NC',
   desc: 'Credits and licenses for the photographs of Wilmington, NC and its beaches used on ShoreList things to do pages.',
   image: og('photo-credits'),
   lds: [crumbs([['ShoreList', '/'], ['Things to Do in Wilmington, NC', '/things-to-do'], ['Photo credits', '/things-to-do/photo-credits']])],
-  photo: 'photo-credits',
+  photo: 'photo-credits', short: true,
   scripts: '',
   breadcrumb: '<a href="/things-to-do">Things to Do</a> &nbsp;&#8250;&nbsp; <span>Photo credits</span>', tag: 'Photography',
   h1: 'Photo credits',
