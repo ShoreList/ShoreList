@@ -177,13 +177,15 @@
       var cand = items.slice().sort(function (a, b) { return b.s - a.s || a.m - b.m; });
       function clash(it, list) { return list.some(function (p) { return p.name === it.name || Math.abs(p.m - it.m) < 75; }); }
       items = [];
-      cand.forEach(function (it) { if (it.s > 0 && items.length < 3 && !clash(it, items)) items.push(it); });
+      var fullDay = win[0] <= 720 && win[1] >= 780;
+      cand.forEach(function (it) { if (it.s > 0 && items.length < 3 && !clash(it, items) && !(fullDay && it.s < 2 && it.m < 780 && it.m + (it.dur || 90) > 720)) items.push(it); }); /* only a pick may take the lunch hour */
 
       var dinner = sun > 1170 ? 1095 : Math.ceil(Math.max(sun + 60, 1080) / 15) * 15, used = {}, slots = [[540, 'am'], [630, 'am'], [780, 'pm'], [870, 'pm'], [990, 'pm'], [sun - 90, 'sun']];
       function near(m, gap) { return items.some(function (it) { return Math.abs(it.m - m) < gap; }); }
       /* A tour runs about 90 minutes, so nothing starts until it ends. */
       function busy(m, gap) { return items.some(function (it) { return it.dur ? m > it.m - gap && m < it.m + it.dur : Math.abs(it.m - m) < gap; }); }
       /* A stop of length d fits at m when it ends before the next thing starts and starts after the last one ends. */
+      function noon(m, d) { return win[0] > 720 || win[1] < 780 || m + d <= 720 || m >= 780; } /* a full day keeps noon to 1 PM for lunch */
       function free(m, d) { d = d || 90; return !items.some(function (it) { return m < it.m + (it.dur || 90) && it.m < m + d; }) && (win[1] < 1140 || dinner >= m + d || dinner + 60 <= m || near(dinner, 75)); }
       var filled = 0, away = 0, bdur = part === 'a full day' && !cold ? 180 : 120;
       /* A slot can slide up to an hour later or half an hour earlier to fit around tours and events. */
@@ -192,16 +194,16 @@
         return ok;
       }
       function try1(s, i, loose) {
-        if (s[0] < win[0] || s[0] > win[1] - 30 || !free(s[0])) return false;
+        if (s[0] < win[0] || s[0] > win[1] - 30 || !free(s[0]) || !noon(s[0], 90)) return false;
         var a = i < 2 ? area : later;
         var best = null, score = -9, bfar = false;
         PLACES.forEach(function (p) {
           if (p.beach && cold && (s[0] < 720 || s[0] > sun - 75)) return;
-          if (!free(s[0], p.beach ? bdur : 90)) return;
+          if (!free(s[0], p.beach ? bdur : 90) || !noon(s[0], p.beach ? bdur : 90)) return;
           if (p.h === 'ask' && (s[0] < 630 || s[0] > 930)) return;
           if (Array.isArray(p.h)) { var oh = (!hot && p.hw ? p.hw : p.h)[wd]; if (!oh || s[0] < oh[0] || s[0] + 60 > oh[1]) return; }
           if (used[p.id] || (p.ex && used[p.ex]) || (p.beach && used.beach) || (p.only === 'kids' && !kids) || (s[0] < sun && s[0] + (p.beach ? bdur : 90) > sun) || p.w.indexOf(s[1]) < 0 || (walking && p.car) || (rain && !p.inn) || (budget === 'free' && p.cost !== 'free' && !p.pub) || (p.pc && p.pc >= maxCents)) return;
-          var far = p.a !== a && p.a !== area && !(!walking && NEXT[a] === p.a) && !(p.a === 'city' && !walking && !AREA[o.area]) && !(rain && !walking && !AREA[o.area]);
+          var far = p.a !== a && p.a !== area && !(!walking && !AREA[o.area] && NEXT[a] === p.a) && !(p.a === 'city' && !walking && !AREA[o.area]) && !(rain && !walking && !AREA[o.area]);
           if (far && !(loose && !walking && (rain || p.a === later || NEXT[area] === p.a || (p.a === 'city' && area === 'downtown')))) return;
           var fit = 0;
           likes.forEach(function (l) { if (p.k.indexOf(l) > -1) fit += 2; else if (NEAR[l] && p.k.indexOf(NEAR[l]) > -1) fit += 1; });
@@ -222,7 +224,7 @@
       /* Too little matches the picks: fill open slots with the best stops nearby, and say so. */
       if (items.filter(function (it) { return !it.meal; }).length < 3) slots.forEach(function (s, i) { place(s, i, true); });
       cand.sort(function (a, b) { return a.m - b.m; }).forEach(function (it) {
-        if (!likes.length && items.filter(function (x) { return x.fixed; }).length < 3 && !clash(it, items) && free(it.m)) items.push(it);
+        if (!likes.length && items.filter(function (x) { return x.fixed; }).length < 3 && !clash(it, items) && free(it.m) && noon(it.m, it.dur || 90)) items.push(it);
       });
       function eatAt(m, fb) {
         var prev = items.filter(function (x) { return x.m < m && x.a && !x.meal; }).sort(function (a, b) { return b.m - a.m; })[0];
@@ -230,7 +232,7 @@
         if (budget === 'free') return ' Meals cost extra and are not part of a free plan.';
         return ' One Shore Pick in ' + TITLE[EAT[a] ? a : 'downtown'] + ': ' + e[m > 900 && e[1] ? 1 : 0] + '.' + (budget !== 'any' ? ' Meals are not counted in your budget.' : '');
       }
-      var lunch = [720, 705, 735, 690, 750, 765, 780].filter(function (m) { return m >= win[0] && m <= win[1] && !busy(m, 60); })[0];
+      var lunch = [720, 705, 735, 690, 750, 765, 780, 795, 810, 675, 660].filter(function (m) { return m >= win[0] && m <= win[1] && !busy(m, 60); })[0];
       if (win[0] <= 720 && win[1] >= 750 && lunch) items.push({ m: lunch, time: clock(lunch), name: 'Lunch', description: 'Shore Picks lists local places to eat.' + eatAt(lunch, area), meal: 1, a: '', k: 'food', tags: ['Meal'], links: [['/shore-picks#eat', 'Shore Picks: eat']] });
       dinner = [0, 15, 30, 45, 60, 75, 90].map(function (x) { return dinner + x; }).filter(function (m) { return m <= win[1] && !busy(m, 75); })[0] || 0;
       if (win[1] >= 1140 && dinner) items.push({ m: dinner, meal: 1, time: clock(dinner), name: 'Dinner', description: 'Shore Picks lists local places to eat and drink.' + eatAt(dinner, later), k: 'food', tags: ['Meal'], links: [['/shore-picks#eat', 'Shore Picks: eat']].concat(kids ? [] : [['/shore-picks#drinks', 'Drinks']]) });
@@ -242,11 +244,12 @@
       var stops = items.filter(function (it) { return !it.meal && !it.sun; });
 
       /* A plan needs at least two real stops. Fewer than that is not a day, so say so plainly. */
+      var noInn = rain && AREA[o.area] && !PLACES.some(function (p) { return p.a === area && p.inn; });
       var wintam = !rain && cold && part === 'the morning only' && area !== 'downtown';
       if (stops.length + (rain ? 0 : extra.length) < 2) return { date: iso, rain: rain, count: 0, thin: true, sunset: sun, win: win, today: today,
         title: label(iso) + ' in ' + (AREA[o.area] ? TITLE[area] : 'Wilmington'),
-        reason: rain && budget === 'free' ? 'free-rain' : rain && walking ? 'walk-rain' : wintam ? 'winter-morning' : 'date',
-        narrative: rain && budget === 'free' ? 'None of the indoor stops on our lists are free, so there is no free rain plan to build. Try a wider budget, or plan a dry day.' : rain && walking ? 'On foot in the rain, our downtown lists have too few indoor stops for a real day. Try it by car, or plan a dry day.' : wintam ? 'From November to March beach time starts at noon, so a winter morning around ' + TITLE[area] + ' has too few open stops on our lists. Try the afternoon or a full day' + (budget !== 'any' ? ', or a wider budget.' : '.') : rain ? 'Few indoor stops on our lists are open ' + (today ? 'for the rest of today' : 'on this date') + ', so there is not enough for a rain plan' + (AREA[o.area] ? ' around ' + TITLE[area] : '') + '. Try ' + (AREA[o.area] ? 'another area or ' : '') + (today ? 'tomorrow.' : 'another date.') : (area === 'kure' && (wd === 0 || wd === 1) ? 'Fort Fisher is closed on Sundays and Mondays. ' : '') + (today ? 'There is not enough left on today' : 'There is not enough on for this date') + (AREA[o.area] ? ' in ' + TITLE[area] : '') + (likes.length || budget !== 'any' || AREA[o.area] || walking ? ' to fit everything you picked' : ' for a full plan') + '. Try ' + [budget !== 'any' ? 'a wider budget' : '', AREA[o.area] ? 'another area' : '', walking ? 'a car' : '', likes.length > 1 ? 'fewer picks' : '', today ? 'tomorrow' : 'another date'].filter(Boolean).join(', ').replace(/, ([^,]*)$/, ' or $1') + '.',
+        reason: noInn ? 'area-rain' : rain && budget === 'free' ? 'free-rain' : rain && walking ? 'walk-rain' : wintam ? 'winter-morning' : 'date',
+        narrative: noInn ? TITLE[area].charAt(0).toUpperCase() + TITLE[area].slice(1) + ' has no indoor stops on our lists, so there is no rain plan to build there. Try ' + (area === 'downtown' ? 'a dry day.' : 'downtown Wilmington, or plan a dry day.') : rain && budget === 'free' ? 'None of the indoor stops on our lists are free, so there is no free rain plan to build. Try a wider budget, or plan a dry day.' : rain && walking ? 'On foot in the rain, our downtown lists have too few indoor stops for a real day. Try it by car, or plan a dry day.' : wintam ? 'From November to March beach time starts at noon, so a winter morning around ' + TITLE[area] + ' has too few open stops on our lists. Try the afternoon or a full day' + (budget !== 'any' ? ', or a wider budget.' : '.') : rain ? 'Few indoor stops on our lists are open ' + (today ? 'for the rest of today' : 'on this date') + ', so there is not enough for a rain plan' + (AREA[o.area] ? ' around ' + TITLE[area] : '') + '. Try ' + (AREA[o.area] ? 'another area or ' : '') + (today ? 'tomorrow.' : 'another date.') : (area === 'kure' && (wd === 0 || wd === 1) ? 'Fort Fisher is closed on Sundays and Mondays. ' : '') + (today ? 'There is not enough left on today' : 'There is not enough on for this date') + (AREA[o.area] ? ' in ' + TITLE[area] : '') + (likes.length || budget !== 'any' || AREA[o.area] || walking ? ' to fit everything you picked' : ' for a full plan') + '. Try ' + [budget !== 'any' ? 'a wider budget' : '', AREA[o.area] ? 'another area' : '', walking ? 'a car' : '', likes.length > 1 ? 'fewer picks' : '', today ? 'tomorrow' : 'another date'].filter(Boolean).join(', ').replace(/, ([^,]*)$/, ' or $1') + '.',
         items: [] };
 
       /* Where the plan actually goes, from the stops it kept. */
