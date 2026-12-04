@@ -50,8 +50,8 @@
     });
   }
 
-  function suggest(c) {
-    var t = c.temperature_2m, wind = c.wind_speed_10m, code = c.weather_code, wet = code >= 51, day = c.is_day, out = [];
+  function suggest(c, rp) {
+    var t = c.temperature_2m, wind = c.wind_speed_10m, code = c.weather_code, wet = code >= 51 || (rp != null && rp >= 35), day = c.is_day, out = [];
     function add(href, title, why) { out.push({ href: href, title: title, why: why }); }
     if (code >= 95) add('/things-to-do/museums', 'Head indoors', 'Thunderstorms nearby. Museums are the smart call.');
     if (wet) { add('/things-to-do/museums', 'Museums and history', 'A wet day is a good day for the Battleship, the railroad museum and galleries.'); add('/shore-picks', 'A long lunch', 'Rain passes faster over good food. See our Shore Picks.'); }
@@ -76,7 +76,7 @@
       ['Wind', Math.round(c.wind_speed_10m) + ' mph ' + compass(c.wind_direction_10m)],
       ['Humidity', Math.round(c.relative_humidity_2m) + '%'],
       ['Rain chance', (dly.precipitation_probability_max[0] == null ? '--' : dly.precipitation_probability_max[0]) + '%'],
-      ['UV index', dly.uv_index_max[0] == null ? '--' : Math.round(dly.uv_index_max[0])],
+      ['UV peak today', dly.uv_index_max[0] == null ? '--' : Math.round(dly.uv_index_max[0])],
       ['Sunrise', clock(dly.sunrise[0])],
       ['Sunset', clock(dly.sunset[0])]
     ];
@@ -94,7 +94,7 @@
       var dt = new Date(day + 'T12:00:00');
       return '<div class="day"><span class="n">' + (n === 0 ? 'Today' : DOW[dt.getDay()]) + '</span>' + icon(dry(dly.weather_code[n], dly.precipitation_probability_max[n])) + '<span class="d">' + label(dry(dly.weather_code[n], dly.precipitation_probability_max[n])) + ' \u00b7 ' + (dly.precipitation_probability_max[n] == null ? 0 : dly.precipitation_probability_max[n]) + '%</span><span class="hl">' + Math.round(dly.temperature_2m_max[n]) + '&deg; <span>' + Math.round(dly.temperature_2m_min[n]) + '&deg;</span></span></div>';
     }).join('');
-    $('wxSug').innerHTML = suggest(c).map(function (s) { return '<a href="' + s.href + '" data-sug="' + esc(s.title) + '"><b>' + esc(s.title) + '</b><span>' + esc(s.why) + '</span><i>See options</i></a>'; }).join('');
+    $('wxSug').innerHTML = suggest(c, dly.precipitation_probability_max[0]).map(function (s) { return '<a href="' + s.href + '" data-sug="' + esc(s.title) + '"><b>' + esc(s.title) + '</b><span>' + esc(s.why) + '</span><i>See options</i></a>'; }).join('');
     var u = $('wxUpd'); if (u && !u.querySelector('time')) u.insertAdjacentHTML('afterbegin', '<time></time>');
     if (u) u.querySelector('time').textContent = 'Updated ' + clock(c.time) + '.';
   }

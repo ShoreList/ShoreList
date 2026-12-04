@@ -346,3 +346,6 @@ body.sl-std .ws-area>.ws-body{grid-column:2;grid-row:2}}
 
 /* v22: no ambient gulls over reading pages, they read as stray marks */
 body.sl-std .sl-gull{display:none!important}
+
+/* v23: readable fine print */
+body.sl-std .ef-note{max-width:70ch}
