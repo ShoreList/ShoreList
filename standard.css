@@ -287,3 +287,9 @@ body.sl-std .wx-sec .stat.sk{background:rgba(14,31,51,.06)!important}
 .wx-sec .bwt small{font-size:.75rem;color:#4A5563}
 .wx-sec .bwn{grid-column:1/-1;font-size:.8125rem;color:#4A5563;max-width:720px;margin:4px 0 0}
 @media (max-width:399px){.wx-sec .bwg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* v19c: weather suggestion titles were navy on navy, Wednesday ran into its icon on phone, and the forecast note used a hero link colour on a light section */
+body.sl-std .wx-sec .sug a b{font-family:'DM Sans',system-ui,sans-serif!important;font-size:1.125rem;font-weight:500;color:#F4F1EA!important}
+body.sl-std .wx-sec .sug a i{color:#D9C7A3}
+@media (max-width:640px){body.sl-std .wx-sec .day{grid-template-columns:100px 28px minmax(0,1fr) auto;gap:10px}}
+body.sl-std .wx-sec .days+.upd,body.sl-std .wx-sec .upd{color:#4A5563}
+body.sl-std .wx-sec p.upd a{color:#1F6E73;display:inline;padding:0;text-underline-offset:3px}
