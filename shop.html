@@ -31,10 +31,8 @@ body.shop{margin:0;background:#F4F1EA;color:#0E1F33;font:400 1rem/1.6 "DM Sans",
 .sl-sale span{display:none}
 html[data-sale="SHOREFRIDAY15"] .sl-sale,html[data-sale="SHORECYBER15"] .sl-sale,html[data-sale="xmas"] .sl-sale{display:flex}
 html[data-sale="SHOREFRIDAY15"] .sl-sale [data-code="SHOREFRIDAY15"],html[data-sale="SHORECYBER15"] .sl-sale [data-code="SHORECYBER15"],html[data-sale="xmas"] .sl-sale [data-code="xmas"]{display:block}
-.order-by{display:none;margin:0;padding:8px 16px;background:#F4F1EA;color:#0E1F33;text-align:center;font:500 14px/1.4 "DM Sans",system-ui,sans-serif}
-html[data-orderby="on"] .order-by{display:block}
-html[data-sale="xmas"] .order-by{display:none}
-.sl-sale .order-in{display:none}
+html[data-sale="off"][data-orderby="on"] .sl-sale{display:flex}
+html[data-sale="off"][data-orderby="on"] .sl-sale [data-code="xmas"]{display:block}
 nav.sl-hdr{display:flex;align-items:center;min-height:64px;padding:0 16px;background:#0E1F33;color:#F4F1EA}
 .hero{background:#F4F1EA}
 .hero-txt{padding:18px 20px 28px}
@@ -49,8 +47,6 @@ nav.sl-hdr{display:flex;align-items:center;min-height:64px;padding:0 16px;backgr
 .hero-img{aspect-ratio:4/5;max-height:none;overflow:hidden;background:#F4F1EA}
 .hero-img img{height:100%;object-fit:contain;object-position:center}
 .sl-sale{flex-direction:column;gap:2px;padding:6px 12px;min-height:0;font-size:13px;line-height:1.25}
-html[data-orderby="on"][data-sale="SHOREFRIDAY15"] .sl-sale .order-in,html[data-orderby="on"][data-sale="SHORECYBER15"] .sl-sale .order-in{display:block;font-weight:400;font-size:12px}
-html[data-sale="SHOREFRIDAY15"] .order-solo,html[data-sale="SHORECYBER15"] .order-solo{display:none}
 }
 .made-note{margin:4px 0 0;font:400 12px/1.35 system-ui,sans-serif}
 </style>
@@ -928,6 +924,7 @@ body.shop a.cblock[href="/prints"] img{object-fit:cover;object-position:50% 46%}
 body.shop .kicker,body.shop .store-kick{letter-spacing:.2em}
 body.shop .card .ph{box-shadow:inset 0 0 0 1px transparent;transition:box-shadow .35s ease}
 @media(hover:hover){body.shop .card:hover .ph{box-shadow:inset 0 0 0 1px #D9C7A3}}
+.shop-depts-note a{color:inherit;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .shop-depts-note{margin:0;min-height:2.9rem;padding:8px clamp(16px,3.2vw,40px) 10px;background:#F4F1EA;color:#0E1F33;font:400 .9rem/1.45 system-ui,sans-serif}
 @media(min-width:700px){.shop-depts-note{min-height:0}}
 @media(max-width:899px){
@@ -939,8 +936,7 @@ body.shop .card .ph{box-shadow:inset 0 0 0 1px transparent;transition:box-shadow
 </style>
 </head>
 <body class="shop">
-<aside class="sl-sale" aria-label="Shop offer"><span data-code="xmas">For Christmas delivery, we recommend ordering by December 8 (US standard shipping). Arrival is not guaranteed.</span><span class="order-in">For Christmas delivery, we recommend ordering by December 8 (US standard shipping). Arrival is not guaranteed.</span></aside>
-<p class="order-by order-solo">Free US shipping on orders of $75 or more. For Christmas delivery, we recommend ordering by December 8 (US standard shipping). Arrival is not guaranteed.</p>
+<aside class="sl-sale" aria-label="Shop offer"><span data-code="xmas">For Christmas delivery, we recommend ordering by December 8 (US standard shipping). Arrival is not guaranteed.</span></aside>
 <a class="skip" href="#main">Skip to content</a>
 <nav class="sl-hdr shop-nav" aria-label="Primary">
   <a href="/" class="sl-logo" aria-label="ShoreList home">ShoreList</a>
@@ -952,12 +948,12 @@ body.shop .card .ph{box-shadow:inset 0 0 0 1px transparent;transition:box-shadow
   <button type="button" class="sl-burger" aria-label="Open menu" aria-expanded="false" aria-controls="sl-links"><span></span><span></span><span></span></button>
 </nav>
 <nav class="shop-depts" aria-label="Shop collections">
-  <a href="https://shorelist.myshopify.com/collections/mens">Men's</a>
-  <a href="https://shorelist.myshopify.com/collections/womens">Women's</a>
-  <a href="https://shorelist.myshopify.com/collections/unisex">Unisex</a>
-  <a href="https://shorelist.myshopify.com/collections/accessories">Accessories</a>
+  <a href="/shop?type=tops#results">Men's</a>
+  <a href="/shop?type=tops#results">Women's</a>
+  <a href="/shop?type=tops#results">Unisex</a>
+  <a href="/shop?type=hats#results">Accessories</a>
 </nav>
-<p class="shop-depts-note">Men's and Women's list the same unisex apparel. There is no separate women's cut.</p>
+<p class="shop-depts-note">Every tee and crewneck is cut unisex, so Men's and Women's show the same pieces. <a href="/size-guide">Find your size</a></p>
 <header class="hero" id="top">
   <div class="hero-in">
     <div class="hero-txt">
@@ -1052,7 +1048,7 @@ body.shop .card .ph{box-shadow:inset 0 0 0 1px transparent;transition:box-shadow
 <!--/SHOP-STATIC:faq-->
   </div></section>
 </main>
-<dialog id="qv" aria-labelledby="qvn"><button class="qvx" type="button" id="qvx" aria-label="Close product details">Close</button><div class="qvg"><div class="qvm"><img id="qvi" alt="" width="600" height="750" decoding="async"/><div class="qvth" id="qvth" hidden></div></div><div class="qvt"><p class="k" id="qvk"></p><h3 id="qvn"></h3><div class="price" id="qvp"></div><p id="qvm"></p><p class="order-by">Free US shipping on orders of $75 or more. For Christmas delivery, we recommend ordering by December 8 (US standard shipping). Arrival is not guaranteed.</p><div class="qvcta" id="qvcta"></div><dl class="pre" id="qvpre"></dl></div></div></dialog>
+<dialog id="qv" aria-labelledby="qvn"><button class="qvx" type="button" id="qvx" aria-label="Close product details">Close</button><div class="qvg"><div class="qvm"><img id="qvi" alt="" width="600" height="750" decoding="async"/><div class="qvth" id="qvth" hidden></div></div><div class="qvt"><p class="k" id="qvk"></p><h3 id="qvn"></h3><div class="price" id="qvp"></div><p id="qvm"></p><div class="qvcta" id="qvcta"></div><dl class="pre" id="qvpre"></dl></div></div></dialog>
 <footer class="sf">
   <div class="fl"><a href="/">Experiences</a><a href="/events">Events</a><a href="/prints">Art prints</a><a href="/shop/harbor-goods">Harbor Goods</a><a href="/shop/home-decor">Gear and Home</a><a href="/gift-guide">Gift guide</a><a href="/size-guide">Size guide</a><a href="/shipping-returns">Shipping</a><a href="/shipping-returns#returns">Returns</a><a href="mailto:rj@shorelist.net">Contact</a><a href="/waitlist?src=shop">Waitlist</a><a href="/legal">Privacy &amp; Terms</a><a href="https://www.instagram.com/shorelist" target="_blank" rel="noopener noreferrer" aria-label="ShoreList on Instagram">Instagram</a><a href="https://www.tiktok.com/@shorelist" target="_blank" rel="noopener noreferrer" aria-label="ShoreList on TikTok">TikTok</a><a href="https://shop.tiktok.com/us/store/shorelist/7494237132591040191" target="_blank" rel="noopener noreferrer" aria-label="ShoreList on TikTok Shop">TikTok Shop</a></div>
   <div class="fine">&copy; 2026 ShoreList LLC</div>
