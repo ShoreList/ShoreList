@@ -20,8 +20,8 @@ import java.util.concurrent.Executors;
 public class ShoreTileService extends TileService {
     private static final String RESOURCES_VERSION = "1";
     private static final int SAIL = 0xFFF4F1EA;
-    private static final int SAND = 0xFFD9C7A3;
-    private static final int GLASS = 0xFF9FC3B8;
+    private static final int MUTED = 0xFFB9BCC0; // muted text on navy
+    private static final int AQUA = 0xFF85CED1;
     private final ExecutorService io = Executors.newSingleThreadExecutor();
 
     @NonNull
@@ -64,12 +64,12 @@ public class ShoreTileService extends TileService {
                 .setHorizontalAlignment(LayoutElementBuilders.HORIZONTAL_ALIGN_CENTER);
         if (f == null) {
             col.addContent(text("ShoreList", 16, SAIL, 1));
-            col.addContent(text("Open on Wi-Fi to load today", 12, SAND, 2));
+            col.addContent(text("Open on Wi-Fi to load today", 12, MUTED, 2));
         } else {
-            col.addContent(text("TODAY", 11, SAND, 1));
+            col.addContent(text("TODAY", 11, MUTED, 1));
             if (f.today.isEmpty()) col.addContent(text("Nothing listed yet", 14, SAIL, 2));
             for (int i = 0; i < Math.min(2, f.today.size()); i++) col.addContent(text(f.today.get(i), 14, SAIL, 2));
-            if (!f.sunset.isEmpty()) col.addContent(text("Sunset " + f.sunset, 12, GLASS, 1));
+            if (!f.sunset.isEmpty()) col.addContent(text("Sunset " + f.sunset, 12, AQUA, 1));
         }
         ModifiersBuilders.Clickable open = new ModifiersBuilders.Clickable.Builder()
                 .setId("open")

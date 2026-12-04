@@ -18,6 +18,7 @@
 
     <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
         <item name="android:background">@drawable/splash</item>
+        <item name="windowSplashScreenBackground">@color/shore_navy</item>
     </style>
     <style name="ShoreWidgetRow">
         <item name="android:layout_width">match_parent</item>

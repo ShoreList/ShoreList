@@ -53,6 +53,7 @@ targets:
       path: ShoreListWidget/Info.plist
       properties:
         CFBundleDisplayName: ShoreList
+        UIAppFonts: [LibreCaslonDisplay-Regular.ttf, DMSans-Regular.ttf, DMSans-Medium.ttf, DMMono-Medium.ttf]
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
     settings:
@@ -73,10 +74,12 @@ targets:
         CFBundleDisplayName: ShoreList
         WKApplication: true
         WKCompanionAppBundleIdentifier: net.shorelist.app
+        UIAppFonts: [LibreCaslonDisplay-Regular.ttf, DMSans-Regular.ttf, DMSans-Medium.ttf, DMMono-Medium.ttf]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: net.shorelist.app.watchkitapp
         GENERATE_INFOPLIST_FILE: false
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
   ShoreListWatchWidget:
     type: app-extension
     platform: watchOS
@@ -88,6 +91,7 @@ targets:
       path: ShoreListWatchWidget/Info.plist
       properties:
         CFBundleDisplayName: ShoreList
+        UIAppFonts: [LibreCaslonDisplay-Regular.ttf, DMSans-Regular.ttf, DMSans-Medium.ttf, DMMono-Medium.ttf]
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
     settings:
