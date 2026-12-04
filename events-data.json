@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03",
+ "updated": "2026-12-04",
  "events": [
   {
    "id": "rooted-in-memory-the-gullah-geechee-visi-2026-06-19",
@@ -29,33 +29,6 @@
    "tickets": "Advance tickets required, $35 per carload; page currently marked SOLD OUT",
    "verified": "https://airliegardens.org/events/enchanted-airlie/",
    "sched": "Nightly Nov 27 to 28 and Dec 1 to 21 (not Nov 29 or 30); timed entry 5:30, 6:30, 7:30, 8:30 pm"
-  },
-  {
-   "id": "jazz-at-cam-yolanda-rabun-2026-12-03",
-   "title": "Jazz at CAM: Yolanda Rabun",
-   "start": "2026-12-03",
-   "end": "2026-12-03",
-   "venue": "Cameron Art Museum",
-   "area": "Greater Wilmington",
-   "cat": "Music",
-   "url": "https://cameronartmuseum.org/event/jazz-at-cam-yolanda-rabun/",
-   "source": "curated",
-   "tickets": "Tickets required per prior Jazz at CAM concerts; price not on listing",
-   "verified": "https://cameronartmuseum.org/events/"
-  },
-  {
-   "id": "cameron-10002084-1796292000-17962956-dd2bb0ad-2026-12-03",
-   "title": "Mary's Art Explorers: It’s Christmas, Chloe Zoe! with Author and Illustrator Jane Smith",
-   "start": "2026-12-03",
-   "end": "2026-12-03",
-   "venue": "Cameron Art Museum",
-   "area": "Wilmington",
-   "cat": "Arts",
-   "url": "https://cameronartmuseum.org/event/its-christmas-chloe-zoe/",
-   "source": "cameron",
-   "sourceUrl": "https://cameronartmuseum.org/event/its-christmas-chloe-zoe/",
-   "via": "Cameron Art Museum events calendar",
-   "time": "10:00 AM"
   },
   {
    "id": "a-charlie-brown-christmas-2026-12-04",
