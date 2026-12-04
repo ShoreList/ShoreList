@@ -324,3 +324,7 @@ body.sl-std .ws-body .lk a{color:#1F6E73;text-decoration:underline;text-decorati
 body.sl-std .ws-ph{margin:18px 0 0}
 body.sl-std .ws-ph img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:2px;background:#D9C7A3}
 body.sl-std .ws-ph figcaption{font-family:'DM Mono',ui-monospace,monospace;font-size:.6875rem;letter-spacing:.04em;color:#4A5563;margin-top:8px}
+body.sl-std .wx-sec .hours{scrollbar-width:none}
+body.sl-std .wx-sec .hours::-webkit-scrollbar{display:none}
+body.sl-std .wx-sec .hours+.stats{margin-top:28px}
+body.sl-std.ev-page main .wx-sec .sug a{text-decoration:none}
