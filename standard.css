@@ -233,3 +233,5 @@ body.sl-std .wx-hero .stat{padding:12px 24px 12px 0!important}
 body.sl-std .wx-hero .stat small{font-family:'DM Sans',system-ui,sans-serif!important;font-size:.6875rem;font-weight:500;letter-spacing:.14em;color:#D9C7A3}
 @media (max-width:899px){body.sl-std .wx-hero .tabs .sl-wide{display:inline!important}}
 body.sl-std.ev-page .ev-jump a:first-child:hover{background:#D9C7A3!important}
+@media (min-width:900px){body.sl-std.ev-page .fq-hero::before{background:linear-gradient(90deg,rgba(14,31,51,.66) 0,rgba(14,31,51,.42) 34%,rgba(14,31,51,0) 56%),linear-gradient(0deg,rgba(14,31,51,.5) 0,rgba(14,31,51,0) 32%)!important}
+body.sl-std.ev-page .ev-hero-img[src*="wb-banks"]{object-position:50% 70%!important}}
