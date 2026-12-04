@@ -253,3 +253,37 @@ body.sl-std .wx-sec .stat small{display:block;font-family:'DM Mono',ui-monospace
 body.sl-std .wx-sec .stat b{font-size:1.125rem;font-weight:500}
 body.sl-std .wx-sec .stat.sk{background:rgba(14,31,51,.06)!important}
 @media (max-width:899px){body.sl-std.ev-page .ev-hero:has(img[src*="wb-southend"])::before{background:linear-gradient(0deg,rgba(14,31,51,.84) 0,rgba(14,31,51,.62) 40%,rgba(14,31,51,.28) 62%,rgba(14,31,51,.06) 86%)!important}}
+/* v19b: the beach, surf and tide report had no styles on the weather page (live too), so its tide charts drew as solid black. Scoped to the weather page only */
+.wx-sec .bw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px;margin:0}
+.wx-sec .bw.bw-loading{min-height:260px}
+.wx-sec .bwc{background:#F4F1EA;border:1px solid rgba(14,31,51,.12);border-radius:2px;padding:24px;display:flex;flex-direction:column;gap:16px;color:#0E1F33}
+.wx-sec .bwc header{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.wx-sec .bwc h3{font-family:'DM Sans',system-ui,sans-serif;font-size:1.375rem;font-weight:500;color:#0E1F33;margin:0}
+.wx-sec .bwc .upd{font-family:'DM Mono',ui-monospace,monospace;font-size:.6875rem;letter-spacing:.06em;color:#4A5563;margin:0!important;padding:0}
+.wx-sec .bwf{display:flex;gap:16px;align-items:center}
+.wx-sec .bwf b{display:block;font-size:1.0625rem;font-weight:500}
+.wx-sec .bwf span{font-size:.8125rem;color:#4A5563}
+.wx-sec .bwf ul{margin:4px 0 0;padding:0;list-style:none;font-size:.875rem}
+.wx-sec .fl-green{color:#2E7D4F}.wx-sec .fl-yellow{color:#8A6A12}.wx-sec .fl-red{color:#B5362F}
+.wx-sec .flagwrap{position:relative;width:56px;height:52px;flex:none}
+.wx-sec .pole{position:absolute;left:4px;top:0;width:2px;height:52px;background:#8A5A3B}
+.wx-sec .flagcloth{position:absolute;left:6px;top:3px;width:44px;height:28px;transform-origin:left center;border-radius:0 3px 3px 0;animation:wxflap var(--dur,2s) ease-in-out infinite}
+.wx-sec .f-green{background-color:#2E7D4F}.wx-sec .f-yellow{background-color:#E3B23C}.wx-sec .f-red{background-color:#B5362F}
+@keyframes wxflap{0%,100%{transform:skewY(-3deg)}50%{transform:skewY(4deg) scaleX(.94)}}
+@media (prefers-reduced-motion:reduce){.wx-sec .flagcloth{animation:none}}
+.wx-sec .bwc .ai{font-size:.9375rem;line-height:1.55;margin:0}
+.wx-sec .bwg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 16px;margin:0}
+.wx-sec .bwg div{border-top:1px solid rgba(14,31,51,.14);padding:10px 0}
+.wx-sec .bwg dt{font-family:'DM Mono',ui-monospace,monospace;font-size:.6875rem;letter-spacing:.12em;text-transform:uppercase;color:#4A5563}
+.wx-sec .bwg dd{margin:2px 0 0;font-size:1.0625rem;font-weight:500;color:#0E1F33}
+.wx-sec .bwg small{display:block;font-size:.75rem;font-weight:400;color:#4A5563;line-height:1.35}
+.wx-sec .bwt .tt{font-size:.875rem;margin-bottom:6px}
+.wx-sec .tide-svg{width:100%;height:auto;display:block}
+.wx-sec .tide-svg .ta{fill:rgba(31,110,115,.14)}
+.wx-sec .tide-svg .tl{fill:none;stroke:#1F6E73;stroke-width:2}
+.wx-sec .tide-svg .tn{stroke:#0E1F33;stroke-width:1;stroke-dasharray:3 3}
+.wx-sec .tide-svg .td{fill:#0E1F33;stroke:#F4F1EA;stroke-width:2}
+.wx-sec .tide-svg text{font:500 8px 'DM Sans',system-ui,sans-serif;fill:#0E1F33}
+.wx-sec .bwt small{font-size:.75rem;color:#4A5563}
+.wx-sec .bwn{grid-column:1/-1;font-size:.8125rem;color:#4A5563;max-width:720px;margin:4px 0 0}
+@media (max-width:399px){.wx-sec .bwg{grid-template-columns:repeat(2,minmax(0,1fr))}}
