@@ -7,7 +7,7 @@ const native = !!(cap && cap.isNativePlatform && cap.isNativePlatform());
 // Native plugins on device; every call site has a web fallback.
 const P = {};
 if (native && cap.registerPlugin) {
-  for (const n of ['Preferences', 'Browser', 'Haptics', 'App', 'SpeechRecognition', 'WidgetBridge']) P[n] = cap.registerPlugin(n);
+  for (const n of ['Preferences', 'Browser', 'Haptics', 'App', 'SpeechRecognition', 'WidgetBridge', 'ShoreNav']) P[n] = cap.registerPlugin(n);
 }
 const $ = (s) => document.querySelector(s);
 
@@ -90,7 +90,8 @@ function renderToday() {
   $('#weekList').innerHTML = f.thisWeek.events.map((e) => card(eventItem(e))).join('') || '<li class="note">Nothing else listed this week yet.</li>';
   $('#feedNote').textContent = f.eventsUpdated ? `Calendar updated ${new Date(f.eventsUpdated).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}.` : '';
   $('#exploreList').innerHTML = (f.experiences || []).map((x) => `<li><a href="${esc(x.url)}" data-open>${esc(x.title)}</a></li>`).join('')
-    + `<li><a href="${esc(f.links.beaches)}" data-open>Beaches</a></li><li><a href="${esc(f.links.planner)}" data-open>Trip planner</a></li>`;
+    + `<li><a href="${esc(f.links.beaches)}" data-open>Beaches</a></li><li><a href="${esc(f.links.planner)}" data-open>Trip planner</a></li>`
+    + `<li><a href="${esc(f.links.shop || `${SITE}/shop`)}" data-open>Shop</a></li>`;
   const m = f.markets?.find((x) => x.id === state.market);
   const town = f.towns?.find((x) => x.id === state.town);
   $('#placeName').textContent = town ? `${town.name}, ${m?.name?.split(',').pop()?.trim() || ''}`.replace(/, $/, '') : m?.name || 'Wilmington, NC';
@@ -102,16 +103,26 @@ function renderSaved() {
 }
 
 // ---------- tabs ----------
-function go(tab) {
+// Today, Explore, The List, Trips, and Search or ask. On iOS the system tab bar
+// (ShoreNav) owns selection and tells the page; elsewhere the Material bar does.
+const TABS = ['today', 'explore', 'list', 'trips', 'search'];
+let nativeTabs = false;
+function go(tab, fromNative = false) {
+  if (!TABS.includes(tab)) tab = 'today';
   document.querySelectorAll('.pane').forEach((p) => { p.hidden = p.dataset.tab !== tab; });
   document.querySelectorAll('.tabs [data-go]').forEach((b) => {
     if (b.dataset.go === tab) b.setAttribute('aria-current', 'page');
     else b.removeAttribute('aria-current');
   });
-  if (tab === 'saved') renderSaved();
+  if (nativeTabs && !fromNative) P.ShoreNav.select({ tab }).catch(() => {});
+  if (tab === 'trips') renderSaved();
   $('#view').focus({ preventScroll: true });
   window.scrollTo(0, 0);
 }
+window.addEventListener('shoreTab', (e) => {
+  go(e.tab, true);
+  if (e.tab === 'search' && !$('#askInput').value) $('#askInput').focus();
+});
 
 // ---------- ask ----------
 let lastText = '';
@@ -127,7 +138,7 @@ function ask(q) {
   $('#answer').innerHTML = `<p>${esc(a.text)}<button type="button" class="speak" id="speakBtn">Read aloud</button></p>
     <ul class="cards">${a.items.map(card).join('')}</ul>
     ${a.link ? `<p><a href="${esc(a.link)}" data-open>See all on ShoreList</a></p>` : ''}
-    <p class="src">${esc(a.source)}. Not an AI model.</p>`;
+    <p class="src">Matched from ShoreList listings. Not AI.</p>`;
 }
 
 let listening = false;
@@ -178,11 +189,16 @@ document.addEventListener('click', async (e) => {
     state.saved = isSaved(it.url) ? state.saved.filter((x) => x.url !== it.url) : [it, ...state.saved].slice(0, 200);
     await store.set('saved', JSON.stringify(state.saved));
     document.querySelectorAll('[data-save]').forEach((b) => { const u = JSON.parse(b.dataset.save).url; b.setAttribute('aria-pressed', String(isSaved(u))); });
-    if (!$('[data-tab=saved]').hidden) renderSaved();
+    if (!$('[data-tab=trips]').hidden) renderSaved();
     return;
   }
-  const t = e.target.closest('.tabs button');
-  if (t) { tap(); return t.dataset.link ? open(state.feed?.links?.[t.dataset.link] || `${SITE}/shop`) : go(t.dataset.go); }
+  const t = e.target.closest('[data-go]');
+  if (t) {
+    tap();
+    go(t.dataset.go);
+    if (t.dataset.go === 'search') $('#askInput').focus();
+    return;
+  }
   if (e.target.closest('#askChips button')) return ask(e.target.textContent);
   if (e.target.id === 'speakBtn') return speak(lastText);
   if (e.target.closest('#micBtn')) return startVoice();
@@ -204,8 +220,10 @@ function route(url) {
   try {
     const u = new URL(url);
     const where = u.host || u.pathname.replace(/^\/+/, '');
-    if (where === 'ask') { go('ask'); if (u.searchParams.get('q')) ask(u.searchParams.get('q')); }
-    else if (['today', 'explore', 'saved'].includes(where)) go(where);
+    const alias = { ask: 'search', saved: 'trips' };
+    const tab = alias[where] || where;
+    if (tab === 'search') { go('search'); if (u.searchParams.get('q')) ask(u.searchParams.get('q')); }
+    else if (TABS.includes(tab)) go(tab);
   } catch { /* ignore malformed links */ }
 }
 if (P.App) {
@@ -218,12 +236,15 @@ async function pendingAsk() {
   if (!P.WidgetBridge) return;
   try {
     const { question } = await P.WidgetBridge.takePendingAsk();
-    if (question) { go('ask'); ask(question); }
+    if (question) { go('search'); ask(question); }
   } catch { /* Android and older builds have no pending ask */ }
 }
 
 // ---------- start ----------
 (async () => {
+  if (P.ShoreNav) {
+    try { await P.ShoreNav.ready(); nativeTabs = true; document.documentElement.dataset.tabs = 'native'; } catch { /* older build: Material bar */ }
+  }
   state.market = (await store.get('market')) || state.market;
   state.town = (await store.get('town')) || '';
   try { state.saved = JSON.parse((await store.get('saved')) || '[]'); } catch { state.saved = []; }

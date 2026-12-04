@@ -50,3 +50,10 @@ app with its widget and Watch app for the simulator, unsigned.
 
 Store builds need signing identities from the Apple Developer and Google Play
 accounts, which are not in this repository.
+
+## Design assets
+
+- App icons and splash screens are generated from the masters in `design/icon/`: run `python3 scripts/make-icons.py` (needs Pillow) after the masters change.
+- Fonts: Libre Caslon Display, DM Sans and DM Mono, under the SIL Open Font License 1.1 (`ios/App/Shared/Fonts/OFL-*.txt`). The web layer uses the site's woff2 copies.
+- Android tab icons are Material Symbols Rounded paths, under the Apache License 2.0. iOS uses SF Symbols through the system tab bar.
+- On iOS the tab bar is the system's own (`ShoreTabController.swift`); the page hides its Material bar when the `ShoreNav` plugin answers.

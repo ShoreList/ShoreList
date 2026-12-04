@@ -3,13 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0E1F33">
+<meta name="theme-color" content="#F4F1EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1F33" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://shorelist.net https://www.shorelist.net https://cdn.shopify.com; connect-src 'self' https://shorelist.net https://www.shorelist.net; style-src 'self'; font-src 'self'; script-src 'self'">
 <title>ShoreList</title>
 <link rel="stylesheet" href="app.css">
 <script type="module" src="js/app.js"></script>
 </head>
 <body>
+<!-- Material Symbols Rounded (Apache 2.0), drawn on Android and the web. iOS uses the system tab bar and SF Symbols. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="m-today" viewBox="0 -960 960 960"><path d="M792-670q11 11 11 28t-11 28l-29 29q-12 12-28.5 12T706-585q-12-12-11.5-28.5T707-642l29-29q12-11 28.5-10.5T792-670ZM120-160q-17 0-28.5-11.5T80-200q0-17 11.5-28.5T120-240h720q17 0 28.5 11.5T880-200q0 17-11.5 28.5T840-160H120Zm360-640q17 0 28.5 11.5T520-760v40q0 17-11.5 28.5T480-680q-17 0-28.5-11.5T440-720v-40q0-17 11.5-28.5T480-800ZM170-672q11-11 28-11t28 11l29 29q12 12 12 28.5T255-586q-12 11-29 11t-28-12l-29-29q-11-12-10.5-28.5T170-672Zm127 272h366q-23-54-72-87t-111-33q-62 0-111 33t-72 87Zm-97 80q0-117 81.5-198.5T480-600q117 0 198.5 81.5T760-320H200Zm280-80Z"/></symbol>
+  <symbol id="m-explore" viewBox="0 -960 960 960"><path d="M480-440q-17 0-28.5-11.5T440-480q0-17 11.5-28.5T480-520q17 0 28.5 11.5T520-480q0 17-11.5 28.5T480-440Zm0 360q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320ZM297-277l250-117q6-3 11-8t8-11l117-250q5-10-2.5-17.5T663-683L413-566q-6 3-11 8t-8 11L277-297q-5 10 2.5 17.5T297-277Z"/></symbol>
+  <symbol id="m-list" viewBox="0 -960 960 960"><path d="M150-80q-13 0-21.5-8.5T120-110q0-13 8.5-21.5T150-140h70v-30h-30q-13 0-21.5-8.5T160-200q0-13 8.5-21.5T190-230h30v-30h-70q-13 0-21.5-8.5T120-290q0-13 8.5-21.5T150-320h90q17 0 28.5 11.5T280-280v40q0 17-11.5 28.5T240-200q17 0 28.5 11.5T280-160v40q0 17-11.5 28.5T240-80h-90Zm0-280q-13 0-21.5-8.5T120-390v-80q0-17 11.5-28.5T160-510h60v-30h-70q-13 0-21.5-8.5T120-570q0-13 8.5-21.5T150-600h90q17 0 28.5 11.5T280-560v70q0 17-11.5 28.5T240-450h-60v30h70q13 0 21.5 8.5T280-390q0 13-8.5 21.5T250-360H150Zm60-280q-13 0-21.5-8.5T180-670v-150h-30q-13 0-21.5-8.5T120-850q0-13 8.5-21.5T150-880h60q13 0 21.5 8.5T240-850v180q0 13-8.5 21.5T210-640Zm190 440q-17 0-28.5-11.5T360-240q0-17 11.5-28.5T400-280h400q17 0 28.5 11.5T840-240q0 17-11.5 28.5T800-200H400Zm0-240q-17 0-28.5-11.5T360-480q0-17 11.5-28.5T400-520h400q17 0 28.5 11.5T840-480q0 17-11.5 28.5T800-440H400Zm0-240q-17 0-28.5-11.5T360-720q0-17 11.5-28.5T400-760h400q17 0 28.5 11.5T840-720q0 17-11.5 28.5T800-680H400Z"/></symbol>
+  <symbol id="m-trips" viewBox="0 -960 960 960"><path d="M280-120q-33 0-56.5-23.5T200-200v-440q0-33 23.5-56.5T280-720h80v-80q0-33 23.5-56.5T440-880h80q33 0 56.5 23.5T600-800v80h80q33 0 56.5 23.5T760-640v440q0 33-23.5 56.5T680-120q0 17-11.5 28.5T640-80q-17 0-28.5-11.5T600-120H360q0 17-11.5 28.5T320-80q-17 0-28.5-11.5T280-120Zm0-80h400v-440H280v440Zm120-400q-17 0-28.5 11.5T360-560v280q0 17 11.5 28.5T400-240q17 0 28.5-11.5T440-280v-280q0-17-11.5-28.5T400-600Zm160 0q-17 0-28.5 11.5T520-560v280q0 17 11.5 28.5T560-240q17 0 28.5-11.5T600-280v-280q0-17-11.5-28.5T560-600ZM440-720h80v-80h-80v80Zm40 300Z"/></symbol>
+  <symbol id="m-search" viewBox="0 -960 960 960"><path d="M380-320q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l224 224q11 11 11 28t-11 28q-11 11-28 11t-28-11L532-372q-30 24-69 38t-83 14Zm0-80q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/></symbol>
+  <symbol id="m-mic" viewBox="0 -960 960 960"><path d="M480-400q-50 0-85-35t-35-85v-240q0-50 35-85t85-35q50 0 85 35t35 85v240q0 50-35 85t-85 35Zm0-240Zm-40 480v-83q-92-13-157.5-78T203-479q-2-17 9-29t28-12q17 0 28.5 11.5T284-480q14 70 69.5 115T480-320q72 0 127-45.5T676-480q4-17 15.5-28.5T720-520q17 0 28 12t9 29q-14 91-79 157t-158 79v83q0 17-11.5 28.5T480-120q-17 0-28.5-11.5T440-160Zm40-320q17 0 28.5-11.5T520-520v-240q0-17-11.5-28.5T480-800q-17 0-28.5 11.5T440-760v240q0 17 11.5 28.5T480-480Z"/></symbol>
+</svg>
+
 <header class="top">
   <button class="place" id="placeBtn" aria-haspopup="dialog" aria-controls="placeSheet">
     <span class="place-label">ShoreList</span>
@@ -19,6 +31,9 @@
 
 <main id="view" tabindex="-1">
   <section data-tab="today" class="pane" aria-labelledby="todayH">
+    <button type="button" class="searchbar" data-go="search">
+      <svg aria-hidden="true"><use href="#m-search"/></svg><span>Search or ask</span>
+    </button>
     <p class="eyebrow" id="todayDate"></p>
     <h1 id="todayH">Today on the coast</h1>
     <div class="sun" id="sun" hidden>
@@ -32,16 +47,39 @@
     <p class="note" id="feedNote"></p>
   </section>
 
-  <section data-tab="ask" class="pane" aria-labelledby="askH" hidden>
-    <h1 id="askH">Ask ShoreList</h1>
-    <p class="lede">Type or talk. Answers come from ShoreList's own listings and today's calendar.</p>
-    <form id="askForm" class="ask" autocomplete="off">
-      <label class="sr" for="askInput">Your question</label>
-      <input id="askInput" name="q" type="search" placeholder="Sunset cruise this weekend" enterkeyhint="search">
-      <button type="button" id="micBtn" class="mic" aria-label="Ask by voice" aria-pressed="false">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2Z"/></svg>
-      </button>
+  <section data-tab="explore" class="pane" aria-labelledby="exploreH" hidden>
+    <h1 id="exploreH">Explore</h1>
+    <button type="button" class="searchbar always" data-go="search">
+      <svg aria-hidden="true"><use href="#m-search"/></svg><span>Search or ask</span>
+    </button>
+    <ul class="tiles" id="exploreList"></ul>
+  </section>
+
+  <section data-tab="list" class="pane" aria-labelledby="listH" hidden>
+    <p class="eyebrow">The ShoreList</p>
+    <h1 id="listH">The List</h1>
+    <p class="lede">Restaurants, beaches, stores and services, ranked by the people who know them.</p>
+    <p class="note">No reviews yet. Rankings appear here as reviews come in.</p>
+  </section>
+
+  <section data-tab="trips" class="pane" aria-labelledby="tripsH" hidden>
+    <h1 id="tripsH">Trips</h1>
+    <h2>Upcoming</h2>
+    <p class="note">No bookings yet. Tours you book show up here.</p>
+    <h2>Saved</h2>
+    <ul class="cards" id="savedList"></ul>
+    <p class="note" id="savedEmpty">Tap the bookmark on anything to keep it here, on this device.</p>
+  </section>
+
+  <section data-tab="search" class="pane" aria-labelledby="searchH" hidden>
+    <h1 id="searchH" class="sr">Search or ask</h1>
+    <form id="askForm" class="ask" role="search" autocomplete="off">
+      <label class="sr" for="askInput">Search or ask</label>
+      <svg class="lead" aria-hidden="true"><use href="#m-search"/></svg>
+      <input id="askInput" name="q" type="search" placeholder="Search or ask" enterkeyhint="search">
+      <button type="button" id="micBtn" class="mic" aria-label="Ask by voice" aria-pressed="false"><svg aria-hidden="true"><use href="#m-mic"/></svg></button>
     </form>
+    <p class="note">Ask one thing at a time.</p>
     <div class="chips" id="askChips">
       <button type="button">What's on tonight</button>
       <button type="button">When is sunset</button>
@@ -50,25 +88,13 @@
     </div>
     <div id="answer" class="answer" aria-live="polite"></div>
   </section>
-
-  <section data-tab="explore" class="pane" aria-labelledby="exploreH" hidden>
-    <h1 id="exploreH">Explore</h1>
-    <ul class="tiles" id="exploreList"></ul>
-  </section>
-
-  <section data-tab="saved" class="pane" aria-labelledby="savedH" hidden>
-    <h1 id="savedH">Saved</h1>
-    <ul class="cards" id="savedList"></ul>
-    <p class="note" id="savedEmpty">Tap the bookmark on anything to keep it here, on this device.</p>
-  </section>
 </main>
 
 <nav class="tabs" aria-label="Sections">
-  <button data-go="today" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0-5 1.5 3h-3L12 2Zm0 20-1.5-3h3L12 22ZM2 12l3-1.5v3L2 12Zm20 0-3 1.5v-3L22 12Z"/></svg>Today</button>
-  <button data-go="ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v11H8l-4 4V4Zm4 5h8V7H8v2Zm0 3h5v-2H8v2Z"/></svg>Ask</button>
-  <button data-go="explore"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm3.5 6.5-2 5-5 2 2-5 5-2Z"/></svg>Explore</button>
-  <button data-go="saved"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4V3Z"/></svg>Saved</button>
-  <button data-link="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7V6a6 6 0 0 1 12 0v1h3l-1 14H4L3 7h3Zm2 0h8V6a4 4 0 0 0-8 0v1Z"/></svg>Shop</button>
+  <button data-go="today" aria-current="page"><span class="ind"><svg aria-hidden="true"><use href="#m-today"/></svg></span>Today</button>
+  <button data-go="explore"><span class="ind"><svg aria-hidden="true"><use href="#m-explore"/></svg></span>Explore</button>
+  <button data-go="list"><span class="ind"><svg aria-hidden="true"><use href="#m-list"/></svg></span>The List</button>
+  <button data-go="trips"><span class="ind"><svg aria-hidden="true"><use href="#m-trips"/></svg></span>Trips</button>
 </nav>
 
 <dialog id="placeSheet" class="sheet" aria-labelledby="placeH">
