@@ -248,7 +248,9 @@ async function pendingAsk() {
       nativeTabs = true;
       document.documentElement.dataset.tabs = 'native';
       if (r?.tab && r.tab !== 'today') go(r.tab, true);
-    } catch { /* no system tab bar here: the Material bar stays */ }
+    } catch (e) { console.info('ShoreNav unavailable:', e?.message || e); /* the Material bar stays */ }
+  } else {
+    console.info('ShoreNav not registered; native =', native);
   }
   state.market = (await store.get('market')) || state.market;
   state.town = (await store.get('town')) || '';
