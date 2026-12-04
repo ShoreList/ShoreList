@@ -294,3 +294,6 @@ body.sl-std .wx-sec .sug a i{color:#D9C7A3}
 body.sl-std .wx-sec .days+.upd,body.sl-std .wx-sec .upd{color:#4A5563}
 body.sl-std .wx-sec p.upd a{color:#1F6E73;display:inline;padding:0;text-underline-offset:3px}
 body.sl-std.ev-page main .wx-sec .sug a{color:#F4F1EA}
+body.sl-std .wx-sec .bwc header{display:flex!important;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px}
+body.sl-std .wx-sec .bwc header h3{white-space:nowrap;margin:0}
+body.sl-std .wx-sec .bwc header .upd{letter-spacing:.02em;white-space:nowrap}
