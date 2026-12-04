@@ -80,12 +80,11 @@ jobs:
           xcrun simctl ui "$DEVICE" appearance dark
           sleep 3
           xcrun simctl io "$DEVICE" screenshot shots/today-dark.png
-          xcrun simctl openurl "$DEVICE" "shorelist://search?q=When%20is%20sunset"
-          sleep 4
-          xcrun simctl io "$DEVICE" screenshot shots/search-dark.png
-          xcrun simctl openurl "$DEVICE" "shorelist://list"
-          sleep 3
-          xcrun simctl io "$DEVICE" screenshot shots/list-dark.png
+          for tab in search list explore trips; do
+            xcrun simctl launch --terminate-running-process "$DEVICE" net.shorelist.app -ShoreTab "$tab"
+            sleep 8
+            xcrun simctl io "$DEVICE" screenshot "shots/$tab-dark.png"
+          done
           # Small JPEG copies in the log, for reviewers who can't fetch artifacts.
           for f in shots/*.png; do
             sips -s format jpeg -s formatOptions 70 --resampleWidth 540 "$f" --out "${f%.png}.jpg" >/dev/null

@@ -21,12 +21,16 @@ final class ShoreTabController: UITabBarController, UITabBarControllerDelegate {
     static let searchID = "search"
     static let ids = items.map(\.id) + [searchID]
 
+    /// The one tab controller the app has, for the ShoreNav plugin.
+    static weak var shared: ShoreTabController?
+
     let web = ShoreBridgeViewController()
     private var panes: [String: TabPane] = [:]
     private(set) var current = "today"
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        Self.shared = self
         delegate = self
         // Monochrome bar over colorful content, as the HIG prefers.
         tabBar.tintColor = .label
@@ -57,6 +61,8 @@ final class ShoreTabController: UITabBarController, UITabBarControllerDelegate {
         #if compiler(>=6.2)
         if #available(iOS 26.0, *) { tabBarMinimizeBehavior = .onScrollDown }
         #endif
+        // Screenshots and UI tests open a tab directly: launch with -ShoreTab list.
+        if let start = UserDefaults.standard.string(forKey: "ShoreTab") { show(tab: start) }
     }
 
     /// Called by the page (ShoreNav.select) when it moves to a tab itself,
@@ -140,9 +146,7 @@ public class ShoreNavPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "select", returnType: CAPPluginReturnPromise),
     ]
 
-    private var tabs: ShoreTabController? {
-        bridge?.viewController?.parent?.parent as? ShoreTabController
-    }
+    private var tabs: ShoreTabController? { ShoreTabController.shared }
 
     @objc func ready(_ call: CAPPluginCall) {
         DispatchQueue.main.async {
