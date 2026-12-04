@@ -30,6 +30,11 @@
   }
 
   function weather() {
+    // If live readings are slow or rate-limited, show the short note instead of an empty card. A late answer still replaces it.
+    setTimeout(function () {
+      var bw = document.querySelector('.t-now-card .bw.bw-loading');
+      if (bw) { bw.classList.remove('bw-loading'); bw.innerHTML = '<p class="bwn">Live conditions are taking longer than usual. Check the posted beach flags, or open the full weather and surf report.</p>'; }
+    }, 5000);
     var chip = document.querySelector('[data-t-chip]'), tip = document.querySelector('[data-t-tip]');
     var idx = +(body.getAttribute('data-wx') || 0), city = body.getAttribute('data-wx-city');
     function showChip(t) { if (chip) { chip.textContent = t; chip.classList.remove('is-off'); } }
@@ -76,7 +81,7 @@
         var s = parts(e.start), en = parts(e.end) || s, end = e.end && parts(e.end) ? e.end : e.start, on = e.start < today, multi = end !== e.start;
         var when = on ? 'Now through ' + md(en) : multi ? md(s) + ' to ' + md(en) : DOW[s.w] + ', ' + md(s);
         if (e.time && !on) when += ' · ' + e.time;
-        if (e.venue) when += ' · ' + e.venue;
+        var venue = String(e.venue || '').replace(/\s*\([^)]*\bsource\b[^)]*\)/gi, '').trim(); if (venue) when += ' · ' + venue;
         var date = on ? '<span class="t-ev-d is-now"><b>On</b><span>NOW</span></span>' : '<time class="t-ev-d" datetime="' + esc(e.start) + '"><b>' + MON[s.m] + '</b><span>' + s.d + '</span></time>';
         var inner = date + '<span class="t-ev-b"><strong>' + esc(e.title) + '</strong><span>' + esc(when) + '</span></span>' + (e.cat ? '<span class="t-ev-c">' + esc(e.cat) + '</span>' : '');
         var ok = /^https?:\/\//.test(e.url || '');
