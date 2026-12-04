@@ -92,7 +92,7 @@
     $('wxHours').innerHTML = hh;
     $('wxDays').innerHTML = dly.time.map(function (day, n) {
       var dt = new Date(day + 'T12:00:00');
-      return '<div class="day"><span class="n">' + (n === 0 ? 'Today' : DOW[dt.getDay()]) + '</span>' + icon(dry(dly.weather_code[n], dly.precipitation_probability_max[n])) + '<span class="d">' + label(dry(dly.weather_code[n], dly.precipitation_probability_max[n])) + ', ' + (dly.precipitation_probability_max[n] == null ? 0 : dly.precipitation_probability_max[n]) + '% rain</span><span class="hl">' + Math.round(dly.temperature_2m_max[n]) + '&deg; <span>' + Math.round(dly.temperature_2m_min[n]) + '&deg;</span></span></div>';
+      return '<div class="day"><span class="n">' + (n === 0 ? 'Today' : DOW[dt.getDay()]) + '</span>' + icon(dry(dly.weather_code[n], dly.precipitation_probability_max[n])) + '<span class="d">' + label(dry(dly.weather_code[n], dly.precipitation_probability_max[n])) + ' \u00b7 ' + (dly.precipitation_probability_max[n] == null ? 0 : dly.precipitation_probability_max[n]) + '%</span><span class="hl">' + Math.round(dly.temperature_2m_max[n]) + '&deg; <span>' + Math.round(dly.temperature_2m_min[n]) + '&deg;</span></span></div>';
     }).join('');
     $('wxSug').innerHTML = suggest(c).map(function (s) { return '<a href="' + s.href + '" data-sug="' + esc(s.title) + '"><b>' + esc(s.title) + '</b><span>' + esc(s.why) + '</span><i>See options</i></a>'; }).join('');
     var u = $('wxUpd'); if (u && !u.querySelector('time')) u.insertAdjacentHTML('afterbegin', '<time></time>');
@@ -121,5 +121,21 @@
     // warm the other locations when idle so tab switches feel instant
     (w.requestIdleCallback || function (f) { setTimeout(f, 2500); })(function () { [1, 2, 3].forEach(function (i) { load(i).catch(function () {}); }); });
   }
-  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', init); else init();
+
+  /* Tide charts come from the shared beach widget; give their high and low labels their own bands above and below the curve, with a spaced time */
+  function tideTidy(root) {
+    [].forEach.call(root.querySelectorAll('svg.tide-svg:not([data-tidy])'), function (s) {
+      s.setAttribute('data-tidy', '1'); s.setAttribute('viewBox', '0 -14 300 98');
+      [].forEach.call(s.querySelectorAll('text'), function (t) {
+        var v = t.textContent, hi = v.charAt(0) === 'H';
+        t.textContent = v.replace(/(\d)(AM|PM)$/, '$1 $2');
+        t.setAttribute('y', hi ? '-4' : '82');
+      });
+    });
+  }
+  function watchTides() {
+    var b = d.querySelector('[data-beachwx]'); if (!b || !w.MutationObserver) return;
+    tideTidy(b); new MutationObserver(function () { tideTidy(b); }).observe(b, { childList: true, subtree: true });
+  }
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', function () { init(); watchTides(); }); else { init(); watchTides(); }
 })();
