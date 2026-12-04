@@ -243,7 +243,12 @@ async function pendingAsk() {
 // ---------- start ----------
 (async () => {
   if (P.ShoreNav) {
-    try { await P.ShoreNav.ready(); nativeTabs = true; document.documentElement.dataset.tabs = 'native'; } catch { /* older build: Material bar */ }
+    try {
+      const r = await P.ShoreNav.ready();
+      nativeTabs = true;
+      document.documentElement.dataset.tabs = 'native';
+      if (r?.tab && r.tab !== 'today') go(r.tab, true);
+    } catch { /* no system tab bar here: the Material bar stays */ }
   }
   state.market = (await store.get('market')) || state.market;
   state.town = (await store.get('town')) || '';
