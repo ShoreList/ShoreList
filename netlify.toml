@@ -92,6 +92,19 @@
   status = 301
   force = true
 
+# Urchin Sage pillow is sold out at the maker (Dec 4); send old links to the pillows room until it returns.
+[[redirects]]
+  from = "/shop/products/urchin-sage-tufted-pillow"
+  to = "/shop/home-decor#throws-pillows"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/shop/products/urchin-sage-tufted-pillow.html"
+  to = "/shop/home-decor#throws-pillows"
+  status = 302
+  force = true
+
 # Keep links to the products retired in #402 going to their town collections.
 [[redirects]]
   from = "/shop/products/the-live-oak-corduroy-cap-wilmington"

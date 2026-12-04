@@ -35,7 +35,7 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Fishing Charters: Half and full-day offshore charters from Carolina Beach and Wrightsville Beach. https://shorelist.net/things-to-do/fishing-charters
 - Kayak Tours: Guided paddle adventures through tidal creeks, salt marshes, and barrier islands of coastal NC. https://shorelist.net/things-to-do/kayak-tours
 - River Cruises: Sunset and sightseeing cruises along the Wilmington waterfront and Cape Fear River. https://shorelist.net/things-to-do/river-cruises
-- Surf Lessons: Learn to surf at Wrightsville Beach with local instructors. All gear included. https://shorelist.net/things-to-do/surf-lessons
+- Surf Lessons: Learn to surf at Wrightsville Beach with local instructors. https://shorelist.net/things-to-do/surf-lessons
 - Paddleboard & SUP: Stand-up paddleboard rentals and guided lessons on the calm coastal waterways. https://shorelist.net/things-to-do/paddleboard
 - Bike Tours: Guided rides through Wilmington's historic districts, riverfront, and beachfront communities. https://shorelist.net/things-to-do/bike-tours
 - Wildlife Tours: Dolphin watches, birding excursions, and guided nature tours along the NC coast. https://shorelist.net/things-to-do/wildlife-tours
@@ -96,13 +96,11 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Shop Azalea Festival: 9 pieces: Azalea Festival apparel and spring gifts for Wilmington NC: the Azalea and Camellia tees, and Airlie Oak tees, totes, mugs and prints from ShoreList https://shorelist.net/shop/azalea-festival
 - Shop Summer: 49 pieces: Summer beach apparel and gear for Wrightsville Beach, Carolina Beach and Kure Beach: garment-dyed tees, caps, totes, can coolers, Turkish towels and tumblers https://shorelist.net/shop/summer
 - Shop Gear and Gifts: 22 pieces: Beach gear and coastal gifts from Wilmington NC: snorkel sets, a floating dry backpack, can coolers, tumblers, mugs, zip pouches, stickers and a fish bottle opener https://shorelist.net/shop/gear-and-gifts
-- Shop Home Decor: 29 pieces: Coastal home decor for a Wilmington or Wrightsville Beach house: handwoven throws, pillows, a rattan lamp, rope baskets, framed prints, mugs and tea towels https://shorelist.net/shop/coastal-home-decor
+- Shop Home Decor: 28 pieces: Coastal home decor for a Wilmington or Wrightsville Beach house: handwoven throws, pillows, a rattan lamp, rope baskets, framed prints, mugs and tea towels https://shorelist.net/shop/coastal-home-decor
 - Shop Winter Gear: 34 pieces: Winter coastal apparel from Wilmington NC: embroidered crewnecks, varsity hoodies, cuffed beanies, corduroy caps, alpaca throws and a surf poncho for cold water https://shorelist.net/shop/winter-gear
 - Shop Surf: 6 pieces: Surf and water gear for Wrightsville Beach and the Cape Fear coast: a surf poncho changing robe, a floating dry backpack, Cressi snorkel sets and a Turkish towel https://shorelist.net/shop/surf
 - Rooted in Memory: The Gullah Geechee Vision of Jonathan Green: Greater Wilmington · Cameron Art Museum https://shorelist.net/events/rooted-in-memory-the-gullah-geechee-visi-2026-06-19.html
 - Enchanted Airlie: 5:30 PM · Greater Wilmington · Airlie Gardens https://shorelist.net/events/enchanted-airlie-2026-11-27.html
-- Public Tour: 1:00 PM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10002075-1796216400-17962182-514a2a56-2026-12-02.html
-- Sing We Now of Christmas: A Joyful Celebration of the Season: Downtown · Wilson Center at Cape Fear Community College https://shorelist.net/events/sing-we-now-of-christmas-a-joyful-celebr-2026-12-02.html
 - Jazz at CAM: Yolanda Rabun: Greater Wilmington · Cameron Art Museum https://shorelist.net/events/jazz-at-cam-yolanda-rabun-2026-12-03.html
 - Mary's Art Explorers: It’s Christmas, Chloe Zoe! with Author and Illustrator Jane Smith: 10:00 AM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10002084-1796292000-17962956-dd2bb0ad-2026-12-03.html
 - A Charlie Brown Christmas: Downtown · Wilson Center at Cape Fear Community College https://shorelist.net/events/a-charlie-brown-christmas-2026-12-04.html
@@ -261,7 +259,6 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Handwoven Alpaca Throw, Copper and Navy: Gear and Home · $280 https://shorelist.net/shop/products/handwoven-alpaca-throw-blanket-copper-navy-camilo-kallpa-collection.html
 - Coastal Blue Silk Velvet Ikat Pillow Cover, 16 x 24: Gear and Home · $85 https://shorelist.net/shop/products/coastal-blue-silk-velvet-ikat-throw-pillow-cover-16-x-24.html
 - Chios Blue Pillow Cover, 16 x 24: Gear and Home · $120 https://shorelist.net/shop/products/chios-throw-pillow-cover-16-x-24.html
-- Urchin Sage Tufted Wool Pillow: Gear and Home · $200 https://shorelist.net/shop/products/urchin-sage-tufted-pillow.html
 - Addy Delft Floral Cotton Throw: Gear and Home · $148 https://shorelist.net/shop/products/blue-floral-jacquard-woven-throw-blanket-reversible-cotton-throw-made-in-usa-addy-delft.html
 - Henry Stone Herringbone Cotton Throw: Gear and Home · $148 https://shorelist.net/shop/products/neutral-herringbone-jacquard-woven-throw-blanket-reversible-cotton-throw-made-in-usa-henry-stone.html
 - Rattan Table Lamp with Linen Shade: Gear and Home · $177.95 https://shorelist.net/shop/products/contemporary-rattan-table-lamp-with-linen-shade-natural-matte-black-white.html

@@ -265,50 +265,6 @@
     "reason": "Image _1 left out: a near copy of the lead photo."
    },
    {
-    "handle": "urchin-sage-tufted-pillow",
-    "room": "throws-pillows",
-    "name": "Urchin Sage Tufted Wool Pillow",
-    "alt": "Square tufted wool pillow with a deep sage sea urchin on a light sage field",
-    "meta": "A tufted pillow with a sea urchin motif in dense New Zealand wool pile. Square or round.",
-    "facts": [
-     [
-      "Front",
-      "100% New Zealand wool pile"
-     ],
-     [
-      "Sizes",
-      "18 inch round or 20 x 20 inch square"
-     ],
-     [
-      "Insert",
-      "Cotton insert included"
-     ]
-    ],
-    "lead": "UrchinSagePillowHero.png",
-    "gallery": [
-     {
-      "file": "UrchinSageBack.png",
-      "alt": "Back of the square pillow: natural cotton canvas with a zip and a small suede label"
-     },
-     {
-      "file": "ANGELA_ADAMS-07.24.26-2533-4x5.jpg",
-      "alt": "Corner close up of the dense sage wool pile beside the cotton canvas back"
-     },
-     {
-      "file": "UrchinSageRound.png",
-      "alt": "The 18 inch round size, with the same sage urchin tufted in wool"
-     },
-     {
-      "file": "ANGELA_ADAMS-07.24.26-2535-4x5.jpg",
-      "alt": "The metal zip on the canvas back, open to show the white cotton insert"
-     },
-     {
-      "file": "ANGELA_ADAMS-07.24.26-2519-4x5.jpg",
-      "alt": "The maker's suede label, stitched in orange thread on the canvas back"
-     }
-    ]
-   },
-   {
     "handle": "blue-floral-jacquard-woven-throw-blanket-reversible-cotton-throw-made-in-usa-addy-delft",
     "room": "throws-pillows",
     "name": "Addy Delft Floral Cotton Throw",
@@ -929,5 +885,52 @@
     "blurb": "Small pieces for the bar cart and the kitchen."
    }
   ]
- }
+ },
+ "beachHouse_parked": [
+  {
+   "handle": "urchin-sage-tufted-pillow",
+   "room": "throws-pillows",
+   "name": "Urchin Sage Tufted Wool Pillow",
+   "alt": "Square tufted wool pillow with a deep sage sea urchin on a light sage field",
+   "meta": "A tufted pillow with a sea urchin motif in dense New Zealand wool pile. Square or round.",
+   "facts": [
+    [
+     "Front",
+     "100% New Zealand wool pile"
+    ],
+    [
+     "Sizes",
+     "18 inch round or 20 x 20 inch square"
+    ],
+    [
+     "Insert",
+     "Cotton insert included"
+    ]
+   ],
+   "lead": "UrchinSagePillowHero.png",
+   "gallery": [
+    {
+     "file": "UrchinSageBack.png",
+     "alt": "Back of the square pillow: natural cotton canvas with a zip and a small suede label"
+    },
+    {
+     "file": "ANGELA_ADAMS-07.24.26-2533-4x5.jpg",
+     "alt": "Corner close up of the dense sage wool pile beside the cotton canvas back"
+    },
+    {
+     "file": "UrchinSageRound.png",
+     "alt": "The 18 inch round size, with the same sage urchin tufted in wool"
+    },
+    {
+     "file": "ANGELA_ADAMS-07.24.26-2535-4x5.jpg",
+     "alt": "The metal zip on the canvas back, open to show the white cotton insert"
+    },
+    {
+     "file": "ANGELA_ADAMS-07.24.26-2519-4x5.jpg",
+     "alt": "The maker's suede label, stitched in orange thread on the canvas back"
+    }
+   ],
+   "parked": "2026-12-04: both sizes sold out at the maker (Shopify availableForSale false), so it is off the site rather than offered with an Add button. Passed the Dec 2 review; put this entry back in beachHouse.items when the maker restocks."
+  }
+ ]
 }

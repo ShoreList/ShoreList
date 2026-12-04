@@ -287,62 +287,6 @@
    "added": "2026-12-02"
   },
   {
-   "id": "urchin-sage-tufted-pillow",
-   "room": "throws-pillows",
-   "name": "Urchin Sage Tufted Wool Pillow",
-   "vendor": "angela adams",
-   "url": "https://shorelist.myshopify.com/products/urchin-sage-tufted-pillow",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/UrchinSagePillowHero_1000x.png",
-   "alt": "Square tufted wool pillow with a deep sage sea urchin on a light sage field",
-   "meta": "A tufted pillow with a sea urchin motif in dense New Zealand wool pile. Square or round.",
-   "price": 200,
-   "from": true,
-   "variantCount": 2,
-   "gallery": [
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/UrchinSageBack.png",
-     "alt": "Back of the square pillow: natural cotton canvas with a zip and a small suede label",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/ANGELA_ADAMS-07.24.26-2533-4x5.jpg",
-     "alt": "Corner close up of the dense sage wool pile beside the cotton canvas back",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/UrchinSageRound.png",
-     "alt": "The 18 inch round size, with the same sage urchin tufted in wool",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/ANGELA_ADAMS-07.24.26-2535-4x5.jpg",
-     "alt": "The metal zip on the canvas back, open to show the white cotton insert",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/ANGELA_ADAMS-07.24.26-2519-4x5.jpg",
-     "alt": "The maker's suede label, stitched in orange thread on the canvas back",
-     "styled": false
-    }
-   ],
-   "facts": [
-    [
-     "Front",
-     "100% New Zealand wool pile"
-    ],
-    [
-     "Sizes",
-     "18 inch round or 20 x 20 inch square"
-    ],
-    [
-     "Insert",
-     "Cotton insert included"
-    ]
-   ],
-   "store": "shopify",
-   "added": "2026-12-02"
-  },
-  {
    "id": "blue-floral-jacquard-woven-throw-blanket-reversible-cotton-throw-made-in-usa-addy-delft",
    "room": "throws-pillows",
    "name": "Addy Delft Floral Cotton Throw",
