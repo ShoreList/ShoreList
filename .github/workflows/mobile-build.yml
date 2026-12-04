@@ -60,7 +60,7 @@ jobs:
       - name: Build iPhone app with widget and embedded Watch app (simulator, unsigned)
         run: |
           xcodebuild -project ios/App/App.xcodeproj -scheme App \
-            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -n 60
           test ${PIPESTATUS[0]} -eq 0
         shell: bash
