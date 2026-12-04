@@ -167,9 +167,9 @@
         if (/sold out/i.test(tk) || (!kids && e.cat === 'Family')) return;
         if (budget !== 'any' && !isFree && (budget === 'free' || (price ? +price[1] * 100 >= maxCents : 0))) return;
         if (rain && (/^(Outdoors|Sports|Markets)$/.test(e.cat || '') || WET.test((e.title || '') + ' ' + (e.venue || '')))) return;
-        var m = toMin(e.time), href = /^https:\/\//.test(e.url || '') ? e.url : '';
-        var desc = [e.venue ? 'At ' + e.venue.replace(/\s*\([^)]*\)/g, '').replace(/\.$/, '').replace(/'/g, '\u2019') + '.' : '', e.via ? 'Listed on the ' + e.via.replace(/\.$/, '') + ' for this date.' : '', isFree ? 'Free, per the listing.' : budget !== 'any' && !price ? 'The listing gives no price, so check it against your budget.' : '', m == null ? 'The listing gives no time, so check the event page.' : ''].filter(Boolean).join(' ');
-        var it = { m: m, a: ea, fixed: 1, k: (EVK[e.cat] || '') + (/cruise|boat|kayak|paddle|sail/i.test(e.title || '') ? ' water' : ''), fam: e.cat === 'Family', time: e.time || '', name: String(e.title || '').replace(MONTH_RE, '').replace(/'/g, '\u2019'), description: desc, tags: [e.cat || 'Event', e.area || '', isFree ? 'Free' : price ? '$' + price[1] : ''].filter(Boolean), links: [['/events', 'Events calendar']].concat(href ? [[href, 'Event page']] : []), ext: href };
+        var m = toMin(e.time), href = /^https:\/\//.test(e.url || '') ? e.url : '', home = !!href && /^https:\/\/[^/]+\/?$/.test(href); /* a bare home page is the organizer's site, not the event's page */
+        var desc = [e.venue ? 'At ' + e.venue.replace(/\s*\([^)]*\)/g, '').replace(/\.$/, '').replace(/'/g, '\u2019') + '.' : '', e.via ? 'Listed on the ' + e.via.replace(/\.$/, '') + ' for this date.' : '', isFree ? 'Free, per the listing.' : budget !== 'any' && !price ? 'The listing gives no price, so check it against your budget.' : '', m == null ? 'The listing gives no time, so check ' + (href && !home ? 'the event page.' : 'with the organizer.') : ''].filter(Boolean).join(' ');
+        var it = { m: m, a: ea, fixed: 1, k: (EVK[e.cat] || '') + (/cruise|boat|kayak|paddle|sail/i.test(e.title || '') ? ' water' : ''), fam: e.cat === 'Family', time: e.time || '', name: String(e.title || '').replace(MONTH_RE, '').replace(/'/g, '\u2019'), description: desc, tags: [e.cat || 'Event', e.area || '', isFree ? 'Free' : price ? '$' + price[1] : ''].filter(Boolean), links: [['/events', 'Events calendar']].concat(href ? [[href, home ? 'Organizer site' : 'Event page']] : []), ext: href };
         if (m == null) { if ((Date.parse(e.end || e.start) - Date.parse(e.start)) / 864e5 <= 3) { it.time = 'Time not listed'; untimed.push(it); } } else if (m >= win[0] && m <= win[1]) items.push(it);
       });
       /* What they said they like comes first: a tour or event that matches a pick is placed before
@@ -190,7 +190,7 @@
       var lunchM = fullDay ? [720, 705, 735, 750, 765, 780, 795, 810, 690, 675].filter(function (m) { return !busy(m, 60); })[0] : null;
       function noon(m, d) { return !lunchM || m + d <= lunchM || m >= lunchM + 60; }
       /* The day moves from one area to the next and never doubles back. */
-      function zig(m, a) { var seq = items.filter(function (x) { return x.a && !x.meal; }).concat([{ m: m, a: a }]).sort(function (x, y) { return x.m - y.m; }), seen = [], last = null; return seq.some(function (x) { var z = x.a === 'city' ? 'downtown' : x.a; if (z === last) return false; last = z; if (seen.indexOf(z) > -1) return true; seen.push(z); return false; }); }
+      function zig(m, a, pid) { var seq = items.filter(function (x) { return x.a && !x.meal; }).concat([{ m: m, a: a, pid: pid }]).sort(function (x, y) { return x.m - y.m; }), run = []; seq.forEach(function (x) { var z = x.pid === 'battleship' ? 'across' : x.a === 'city' ? 'downtown' : x.a; if (run[run.length - 1] !== z) run.push(z); }); return run.some(function (z, k) { return run.indexOf(z) < k || (z === 'across' && ((k > 0 && run[k - 1] !== 'downtown') || (k < run.length - 1 && run[k + 1] !== 'downtown'))); }); } /* the Battleship sits across the river from downtown, so it goes next to the downtown part of a day */
       function free(m, d) { d = d || 90; return !items.some(function (it) { return m < it.m + (it.dur || 90) && it.m < m + d; }) && (win[1] < 1140 || dinner >= m + d || dinner + 60 <= m || near(dinner, 75)); }
       var filled = 0, away = 0, bdur = part === 'a full day' && !cold ? 180 : 120;
       /* A slot can slide up to an hour later or half an hour earlier to fit around tours and events. */
@@ -204,7 +204,7 @@
         var best = null, score = -9, bfar = false;
         PLACES.forEach(function (p) {
           if (p.beach && cold && (s[0] < 720 || s[0] > sun - 75)) return;
-          if (!free(s[0], p.beach ? bdur : 90) || !noon(s[0], p.beach ? bdur : 90) || zig(s[0], p.a)) return;
+          if (!free(s[0], p.beach ? bdur : 90) || !noon(s[0], p.beach ? bdur : 90) || zig(s[0], p.a, p.id)) return;
           if (p.h === 'ask' && (s[0] < 630 || s[0] > 930)) return;
           if (Array.isArray(p.h)) { var oh = (!hot && p.hw ? p.hw : p.h)[wd]; if (!oh || s[0] < oh[0] || s[0] + 60 > oh[1]) return; }
           if (used[p.id] || (p.ex && used[p.ex]) || (p.beach && used.beach) || (p.only === 'kids' && !kids) || (s[0] < sun && s[0] + (p.beach ? bdur : 90) > sun) || p.w.indexOf(s[1]) < 0 || (walking && p.car) || (rain && !p.inn) || (budget === 'free' && p.cost !== 'free' && !p.pub) || (p.pc && p.pc >= maxCents)) return;
@@ -220,7 +220,7 @@
         used[best.id] = 1; if (best.beach) used.beach = 1; if (bfar) away++;
         var bf = likes.length && !likes.some(function (l) { return best.k.indexOf(l) > -1 || (NEAR[l] && best.k.indexOf(NEAR[l]) > -1); });
         if (bf) filled++;
-        items.push({ m: s[0], a: best.a, dur: best.beach ? bdur : 90, k: best.k, time: clock(s[0]), name: best.n,
+        items.push({ m: s[0], a: best.a, pid: best.id, dur: best.beach ? bdur : 90, k: best.k, time: clock(s[0]), name: best.n,
           description: best.d + (rain && best.dr ? best.dr : '') + (best.h === 'ask' && !/hours/i.test(best.d) ? ' Check its opening hours before you go.' : '') + (budget !== 'any' && best.fee && !/ticket|fee/i.test(best.d) ? ' Admission is not on our guide, so check it against your budget.' : ''),
           src: best.src || '', tags: [best.id === 'battleship' ? 'Across the river' : AREA[best.a] || 'Wilmington', best.cost === 'free' ? 'Free' : best.inn ? 'Indoors' : 'Outdoors'], links: [best.l].concat(best.l2 ? [best.l2] : []) });
         return true;
@@ -288,8 +288,8 @@
         date: iso, rain: rain, count: items.length, sunset: sun, win: win, today: today,
         photo: photo ? { src: photoSrc(BANNER[photo]).replace('_480x360_', '_1200x600_'), by: PHOTO[BANNER[photo]][0], lic: PHOTO[BANNER[photo]][1], url: PHOTO[BANNER[photo]][2] } : null,
         title: label(iso) + (part === 'the morning only' ? ' morning' : part === 'the afternoon and evening' ? ' afternoon and evening' : '') + ' in ' + where,
-        narrative: lead + basis + (area === 'kure' && (wd === 0 || wd === 1) ? ' Fort Fisher is closed on Sundays and Mondays.' : '') + (stops.length < 4 && evLast && iso > evLast.slice(0, 10) ? ' Events for this date are not listed yet, so check the events calendar closer to the day.' : '') + (stops.length < 4 && budget === 'free' ? ' A free plan keeps to free stops, so it is shorter.' : '') + (away ? ' Little in ' + TITLE[area] + ' fits this date, so the plan adds ' + (away === 1 ? 'a stop' : 'stops') + ' a short drive away.' : '') + (filled ? ' ' + (filled === 1 ? 'One stop is a general pick' : 'Some stops are general picks') + ', since few on our lists match yours for this date.' : '') + (rain ? ' Because this is a rain plan, guide stops are indoors and outdoor events and walking tours are left out, but check each event page in case it is outside.' : '') + miss,
-        items: items.map(function (it) { delete it.m; delete it.a; delete it.fixed; delete it.k; delete it.s; delete it.fam; delete it.tour; delete it.meal; delete it.open; delete it.dur; return it; })
+        narrative: (basis + (area === 'kure' && (wd === 0 || wd === 1) ? ' Fort Fisher is closed on Sundays and Mondays.' : '') + (stops.length < 4 && evLast && iso > evLast.slice(0, 10) ? ' Events for this date are not listed yet, so check the events calendar closer to the day.' : '') + (stops.length < 4 && budget === 'free' ? ' A free plan keeps to free stops, so it is shorter.' : '') + (away ? ' Little in ' + TITLE[area] + ' fits this date, so the plan adds ' + (away === 1 ? 'a stop' : 'stops') + ' a short drive away.' : '') + (filled ? ' ' + (filled === 1 ? 'One stop is a general pick' : 'Some stops are general picks') + ', since few on our lists match yours for this date.' : '') + (rain ? ' Because this is a rain plan, guide stops are indoors and outdoor events and walking tours are left out, but check each event page in case it is outside.' : '') + miss).trim(),
+        items: items.map(function (it) { delete it.m; delete it.a; delete it.fixed; delete it.k; delete it.s; delete it.fam; delete it.tour; delete it.meal; delete it.open; delete it.dur; delete it.pid; return it; })
       };
     });
   }
