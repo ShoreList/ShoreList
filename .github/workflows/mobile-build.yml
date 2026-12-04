@@ -74,8 +74,11 @@ jobs:
           xcrun simctl install "$DEVICE" build/Build/Products/Debug-iphonesimulator/App.app
           mkdir -p shots
           xcrun simctl ui "$DEVICE" appearance light
+          # First launch on a fresh simulator is slow; warm it up before the shots.
           xcrun simctl launch "$DEVICE" net.shorelist.app
-          sleep 12
+          sleep 20
+          xcrun simctl launch --terminate-running-process "$DEVICE" net.shorelist.app
+          sleep 8
           xcrun simctl io "$DEVICE" screenshot shots/today-light.png
           xcrun simctl ui "$DEVICE" appearance dark
           sleep 3

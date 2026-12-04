@@ -122,12 +122,7 @@ final class TabPane: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        // Sailcloth by day, navy at night, so a tab switch never flashes white.
-        view.backgroundColor = UIColor { traits in
-            traits.userInterfaceStyle == .dark
-                ? UIColor(red: 14 / 255, green: 31 / 255, blue: 51 / 255, alpha: 1)
-                : UIColor(red: 244 / 255, green: 241 / 255, blue: 234 / 255, alpha: 1)
-        }
+        view.backgroundColor = .shoreGround
     }
 
     override func viewWillAppear(_ animated: Bool) {
@@ -162,5 +157,15 @@ public class ShoreNavPlugin: CAPPlugin, CAPBridgedPlugin {
             self.tabs?.show(tab: tab)
             call.resolve()
         }
+    }
+}
+
+extension UIColor {
+    /// Sailcloth by day, navy at night: behind the page, so nothing flashes
+    /// the wrong color and the bar's edge effect samples the right ground.
+    static let shoreGround = UIColor { traits in
+        traits.userInterfaceStyle == .dark
+            ? UIColor(red: 14 / 255, green: 31 / 255, blue: 51 / 255, alpha: 1)
+            : UIColor(red: 244 / 255, green: 241 / 255, blue: 234 / 255, alpha: 1)
     }
 }
