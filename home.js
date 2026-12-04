@@ -238,20 +238,25 @@
     if (!note && !hud && !card) return;
     function set(root, attr, key, txt) { if (!root) return; var el = root.querySelector('[' + attr + '="' + key + '"]'); if (el) el.textContent = txt; }
     function tm(ms) { try { return new Date(ms).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' }); } catch (e) { return ''; } }
+    /* The HUD stays hidden until it has numbers. The last reading (under 3 hours old) paints at once, so a slow feed never shows empty boxes. */
+    function paint(v) {
+      if (!hud) return;
+      ['air', 'water', 'surf', 'tide'].forEach(function (k) { var b = hud.querySelector('[data-hud="' + k + '"]'); if (!b) return; b.textContent = v[k] || ''; b.parentNode.hidden = !v[k]; });
+      hud.classList.add('is-live');
+    }
+    try {
+      var last = JSON.parse(w.localStorage.getItem('sl-hud') || 'null');
+      if (last && last.air && Date.now() - last.at < 108e5) { if (!(last.tideAt > Date.now())) last.tide = ''; paint(last); }
+    } catch (e) {}
     function go() {
       w.ShoreWX.get(0).then(function (x) {
         if (!x || x.temp == null) return;
         var est = x.waterSrc === 'model estimate', air = Math.round(x.temp) + '\u00b0', water = x.waterF != null ? (est ? '~' : '') + Math.round(x.waterF) + '\u00b0' : null,
           surf = x.waveFt != null ? x.waveFt.toFixed(1) + ' ft' : null, t = x.tide && x.tide.next,
           tide = t ? (x.tide.rising ? 'High ' : 'Low ') + tm(t.t) : null;
-        set(hud, 'data-hud', 'air', air);
-        if (water) set(hud, 'data-hud', 'water', water);
-        if (surf) set(hud, 'data-hud', 'surf', surf);
-        if (tide) set(hud, 'data-hud', 'tide', tide);
-        if (hud) {
-          ['water', 'surf', 'tide'].forEach(function (k) { var b = hud.querySelector('[data-hud="' + k + '"]'); if (b && /^--/.test(b.textContent)) b.parentNode.hidden = true; });
-          hud.classList.add('is-live');
-        }
+        var v = { air: air, water: water, surf: surf, tide: tide, tideAt: t ? t.t : 0, at: Date.now() };
+        paint(v);
+        try { w.localStorage.setItem('sl-hud', JSON.stringify(v)); } catch (e) {}
         if (hud) hud.setAttribute('aria-label', 'Live at Wrightsville Beach: air ' + Math.round(x.temp) + ' degrees' + (water ? ', water ' + (est ? 'about ' : '') + Math.round(x.waterF) + ' degrees' : '') + (tide ? ', next tide ' + tide : '') + (surf ? ', surf ' + surf : '') + '. See the full beach report');
         set(card, 'data-pv', 'air', air);
         if (note) {
