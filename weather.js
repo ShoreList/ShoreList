@@ -90,9 +90,11 @@
       hh += '<div class="hr"><small>' + (a === start ? 'Now' : hr12(h.time[a])) + '</small>' + icon(dry(h.weather_code[a], h.precipitation_probability[a])) + '<b>' + Math.round(h.temperature_2m[a]) + '&deg;</b><i>' + (h.precipitation_probability[a] == null ? '' : h.precipitation_probability[a] + '%') + '</i></div>';
     }
     $('wxHours').innerHTML = hh;
+    var wLo = Math.min.apply(null, dly.temperature_2m_min), wHi = Math.max.apply(null, dly.temperature_2m_max), wSpan = (wHi - wLo) || 1;
     $('wxDays').innerHTML = dly.time.map(function (day, n) {
-      var dt = new Date(day + 'T12:00:00');
-      return '<div class="day"><span class="n">' + (n === 0 ? 'Today' : DOW[dt.getDay()]) + '</span>' + icon(dry(dly.weather_code[n], dly.precipitation_probability_max[n])) + '<span class="d">' + label(dry(dly.weather_code[n], dly.precipitation_probability_max[n])) + ' \u00b7 ' + (dly.precipitation_probability_max[n] == null ? 0 : dly.precipitation_probability_max[n]) + '%</span><span class="hl">' + Math.round(dly.temperature_2m_max[n]) + '&deg; <span>' + Math.round(dly.temperature_2m_min[n]) + '&deg;</span></span></div>';
+      var dt = new Date(day + 'T12:00:00'), lo = dly.temperature_2m_min[n], hi = dly.temperature_2m_max[n];
+      var bar = '<span class="bar" aria-hidden="true"><i style="left:' + ((lo - wLo) / wSpan * 100).toFixed(1) + '%;width:' + Math.max(4, (hi - lo) / wSpan * 100).toFixed(1) + '%"></i></span>';
+      return '<div class="day"><span class="n">' + (n === 0 ? 'Today' : DOW[dt.getDay()]) + '</span>' + icon(dry(dly.weather_code[n], dly.precipitation_probability_max[n])) + '<span class="d">' + label(dry(dly.weather_code[n], dly.precipitation_probability_max[n])) + ' \u00b7 ' + (dly.precipitation_probability_max[n] == null ? 0 : dly.precipitation_probability_max[n]) + '%</span><span class="rg"><span class="lo"><span class="sl-sr">Low </span>' + Math.round(lo) + '&deg;</span>' + bar + '<span class="hi"><span class="sl-sr">High </span>' + Math.round(hi) + '&deg;</span></span></div>';
     }).join('');
     $('wxSug').innerHTML = suggest(c, dly.precipitation_probability_max[0]).map(function (s) { return '<a href="' + s.href + '" data-sug="' + esc(s.title) + '"><b>' + esc(s.title) + '</b><span>' + esc(s.why) + '</span><i>See options</i></a>'; }).join('');
     var u = $('wxUpd'); if (u && !u.querySelector('time')) u.insertAdjacentHTML('afterbegin', '<time></time>');

@@ -349,3 +349,28 @@ body.sl-std .sl-gull{display:none!important}
 
 /* v23: readable fine print */
 body.sl-std .ef-note{max-width:70ch}
+/* v24: bigger round. Weather at full width: 7-day range bars, six-across current conditions on desktop, one shared tide panel */
+body.sl-std .sl-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+body.sl-std .wx-sec .day .rg{display:grid;grid-template-columns:3ch minmax(48px,1fr) 3ch;align-items:center;gap:12px;font-variant-numeric:tabular-nums;font-weight:500;color:#0E1F33;white-space:nowrap}
+body.sl-std .wx-sec .day .lo{color:#4A5563;text-align:right}
+body.sl-std .wx-sec .day .bar{position:relative;height:4px;border-radius:2px;background:rgba(14,31,51,.1)}
+body.sl-std .wx-sec .day .bar i{position:absolute;top:0;bottom:0;border-radius:2px;background:linear-gradient(90deg,#9FC3B8,#D9C7A3 60%,#8A5A3B)}
+@media (min-width:900px){
+body.sl-std.ev-page main .wx-sec .days{max-width:none}
+body.sl-std .wx-sec .day{grid-template-columns:160px 34px minmax(0,1fr) minmax(300px,38%);padding:14px 4px}
+body.sl-std .wx-sec .day .rg{grid-template-columns:3.5ch 1fr 3.5ch;gap:16px}
+body.sl-std .wx-sec .hr{width:auto;flex:0 0 calc(100% / 12)}
+body.sl-std.ev-page .wx-hero .ev-wrap>.stats{max-width:none!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;column-gap:28px!important}
+}
+@media (max-width:640px){body.sl-std .wx-sec .day{grid-template-columns:88px 26px minmax(0,1fr) 120px;gap:8px}body.sl-std .wx-sec .day .rg{gap:6px}}
+@media (max-width:420px){body.sl-std .wx-sec .day{grid-template-columns:74px 24px minmax(0,1fr) auto}body.sl-std .wx-sec .day .bar{display:none}body.sl-std .wx-sec .day .rg{grid-template-columns:auto auto}}
+.wx-sec .bw-tide{grid-column:1/-1;background:#F4F1EA;border:1px solid rgba(14,31,51,.12);border-radius:2px;padding:24px;color:#0E1F33}
+.wx-sec .bw-tide h3{font-family:'DM Sans',system-ui,sans-serif;font-size:1.375rem;font-weight:500;color:#0E1F33;margin:0 0 12px}
+@media (min-width:900px){
+.wx-sec .bw-tide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);column-gap:48px;align-items:center}
+.wx-sec .bw-tide h3{grid-column:1;grid-row:1;align-self:end}
+.wx-sec .bw-tide .bwt{display:contents}
+.wx-sec .bw-tide .tt{grid-column:1;grid-row:2;align-self:start}
+.wx-sec .bw-tide small{grid-column:1;grid-row:3;align-self:start}
+.wx-sec .bw-tide .tide-svg{grid-column:2;grid-row:1/4}
+}
