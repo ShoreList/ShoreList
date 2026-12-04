@@ -225,7 +225,7 @@ body.sl-std.ev-page .ev-hero-img[src*="wb-southend"],body.sl-std.ev-page .ev-her
 body.sl-std.ev-page .ev-hero-img[src*="wb-banks"]{object-position:50% 62%!important}}
 @media (max-width:899px){body.sl-std.ev-page .ev-hero-img[src*="wb-southend"]{object-position:42% 50%!important}
 body.sl-std.ev-page .ev-hero-img[src*="wb-banks"]{object-position:66% 50%!important}}
-body.sl-std.ev-page main a:not([class]),body.sl-std.ev-page .lk{color:#8A5A3B}
+body.sl-std.ev-page main a:not([class]),body.sl-std.ev-page .lk{color:#1F6E73;text-decoration-color:rgba(31,110,115,.4)}
 body.sl-std .wx-hero .tabs button[aria-pressed=true]{border-bottom-color:#D9C7A3!important}
 body.sl-std.ev-page .ev-jump a:hover{text-decoration-color:#D9C7A3}
 body.sl-std .wx-hero .stats{column-gap:0!important}
