@@ -35,5 +35,6 @@ class ShoreBridgeViewController: CAPBridgeViewController {
     override open func capacitorDidLoad() {
         bridge?.registerPluginInstance(WidgetBridgePlugin())
         bridge?.registerPluginInstance(ShoreAuthPlugin())
+        bridge?.registerPluginInstance(ShoreNavPlugin())
     }
 }

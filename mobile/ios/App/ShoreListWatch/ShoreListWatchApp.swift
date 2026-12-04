@@ -33,7 +33,7 @@ struct TodayView: View {
                                 Label(ShoreAPI.time(sun.sunset, in: f.timeZone), systemImage: "sunset.fill")
                             }
                             .font(.footnote)
-                            .foregroundStyle(Color.shoreSand)
+                            .foregroundStyle(Color.shoreMutedOnNavy)
                         }
                     }
                     Section("Today") {
@@ -52,7 +52,7 @@ struct TodayView: View {
             .navigationTitle(model.feed?.townName ?? "ShoreList")
             .refreshable { await model.refresh() }
         }
-        .tint(Color.shoreGlass)
+        .tint(Color.shoreAqua)
         .task { await model.refresh() }
     }
 }
@@ -62,7 +62,7 @@ struct EventRow: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(event.title).font(.shoreDisplay(16)).lineLimit(3)
-            if let p = event.place { Text(p).font(.caption2).foregroundStyle(Color.shoreSand) }
+            if let p = event.place { Text(p).font(.caption2).foregroundStyle(Color.shoreMutedOnNavy) }
             if let s = event.schedule { Text(s).font(.caption2).foregroundStyle(.secondary) }
         }
     }
