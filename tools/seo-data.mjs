@@ -1,9 +1,39 @@
 // Search copy for the static "things to do" pages. Keep every claim plain and checkable:
 // no prices, no schedules, no operator promises that are not in category.html.
-export const PHOTO = (slug) => {
-  const f = { 'beach-chairs': 'beach-chairs-2', wellness: 'wellness-2', 'river-cruises': 'river-cruises-2' }[slug] || slug;
-  return 'https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-' + f;
+// Real, credited photos of Wilmington and its beaches from Wikimedia Commons, one per page,
+// copied to Shopify Files as shorelist-cat2-<slug>.jpg. Sizes use Shopify's _WxH suffix.
+const CDN = 'https://cdn.shopify.com/s/files/1/0686/5213/8580/files/';
+const PREFIX = { 'scooter-rentals': 'shorelist-cat4-', 'beach-chairs': 'shorelist-cat4-', 'fat-bike-rentals': 'shorelist-cat3-' };
+// A few pages reuse a Commons photo already on the CDN under the home page's hero name.
+const FILE = { 'beach-photography': 'shorelist-hero-wb-golden', 'photo-credits': 'shorelist-hero-kure-dawn2' };
+export const PHOTO = (slug, size) => CDN + (FILE[slug] || (PREFIX[slug] || 'shorelist-cat2-') + slug) + (size ? '_' + size : '') + '.jpg';
+// slug: [author, licence, Commons file name]
+export const PHOTO_CREDIT = {
+  'ghost-tours': ['Geakins', 'CC BY-SA 4.0', 'Downtown_Wilmington_Historic_District.jpg'],
+  'walking-tours': ['Jason W. Smith', 'CC BY-SA 3.0', 'Wilmington_Riverwalk_and_downtown.jpg'],
+  'museums': ['Jameslwoodward', 'CC BY-SA 3.0', 'Bellamy_Mansion_Wilmington_NC_front_01.jpg'],
+  'film-tours': ['Isaac Jacobs', 'CC BY-SA 4.0', 'City_Hall,_Wilmington_NC.jpg'],
+  'fishing-charters': ['DiscoA340', 'CC0', 'Carolina_Beach_State_Park_Marina_(6_May_2023)_53.jpg'],
+  'kayak-tours': ['Edward Orde', 'CC BY-SA 4.0', 'Masonboro_Inlet_Facing_Ocean.jpg'],
+  'river-cruises': ['DiscoA340', 'CC BY-SA 4.0', 'Downtown_Wilmington_seen_from_the_Cape_Fear_Memorial_Bridge.jpg'],
+  'surf-lessons': ['Michael A. Richardson', 'CC BY 2.0', 'Surfer_Dude_-_Flickr_-_Michael_A._Richardson.jpg'],
+  'paddleboard': ['DiscoA340', 'CC BY-SA 4.0', 'Banks_Channel_in_Wrightsville_Beach_2.jpg'],
+  'bike-tours': ['APK', 'CC BY 4.0', 'Wilmington_Riverwalk_flags.jpg'],
+  'wildlife-tours': ['Gerry Dincher', 'CC BY-SA 2.0', 'Piping_Plover_(24707378456).jpg'],
+  'ebike-rentals': ['FOCIIS Photography', 'CC BY-SA 4.0', 'Wrightsville_Beach_Neighborhood.jpg'],
+  'scooter-rentals': ['Sergiy Galyonkin', 'CC BY-SA 2.0', 'Carolina_Beach_(52969910828).jpg'],
+  'fat-bike-rentals': ['DiscoA340', 'CC BY-SA 4.0', 'Wrightsville_Beach_in_August_2022.jpg'],
+  'sailboat-rides': ['J Guth', 'CC BY-SA 3.0', 'Sunset_On_The_Sound_(55013284).jpeg'],
+  'nature-walks': ['DiscoA340', 'CC BY-SA 4.0', 'Carolina_Beach_State_Park_(6_May_2023)_24.jpg'],
+  'beach-photography': ['NCSU16', 'CC BY-SA 3.0', 'Wrightsville_Beach_2.JPG'],
+  'photo-credits': ['Staniulis', 'CC0', 'Kure_Beach_(13_April_2025).jpg'],
+  'beach-picnics': ['Lucasmj', 'CC BY-SA 3.0', 'Masonboro_Island.JPG'],
+  'beach-chairs': ['Sergiy Galyonkin', 'CC BY-SA 4.0', 'Carolina_Beach_-_Flickr_-_Sergiy_Galyonkin_(1).jpg'],
+  'jet-ski-rentals': ['DiscoA340', 'CC BY-SA 4.0', 'Intracoastal_Waterway_at_Wrightsville_Beach.jpg'],
+  'golf-cart-rentals': ['FOCIIS Photography', 'CC BY-SA 4.0', 'Wrightsville_Beach_South_End.jpg'],
+  'wellness': ['NCSU16', 'CC BY-SA 3.0', 'Willow_Tree_at_Airlie_Gardens.JPG'],
 };
+export const creditUrl = (slug) => 'https://commons.wikimedia.org/wiki/File:' + PHOTO_CREDIT[slug][2];
 
 export const TOWNS = [
   { url: '/downtown', name: 'Downtown Wilmington' },

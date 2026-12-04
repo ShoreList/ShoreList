@@ -6,7 +6,7 @@
 import fs from 'node:fs';
 import vm from 'node:vm';
 import { loadOperators, toPublic } from './operators-lib.mjs';
-import { CATS, TOWNS, PHOTO } from './seo-data.mjs';
+import { CATS, TOWNS, PHOTO, PHOTO_CREDIT, creditUrl } from './seo-data.mjs';
 import { PLACES } from './seo-places.mjs';
 import { inlinePageCss } from './inline-home-css.mjs';
 
@@ -27,7 +27,7 @@ const CANCEL_H = toPublic(loadOperators()).cancellationHours ?? 24;
 const slugs = Object.keys(ctx.CAT_DATA);
 for (const s of slugs) if (!CATS[s]) throw new Error('missing copy for ' + s);
 
-const og = (slug) => PHOTO(slug) + '_1200x630_crop_center.webp';
+const og = (slug) => PHOTO(slug, '1200x630_crop_center');
 const ld = (o) => '<script type="application/ld+json">' + JSON.stringify(o).replace(/</g, '\\u003c') + '</script>';
 const ORG = { '@type': 'Organization', '@id': SITE + '/#org', name: 'ShoreList', url: SITE + '/' };
 
@@ -48,13 +48,21 @@ function head(html, { url, title, desc, image, extraLd }) {
 const HERO_OPEN = '<section class="hero" aria-label="Page header">';
 if (!tpl.includes(HERO_OPEN)) throw new Error('template hero missing');
 // photo hero: a real <img> (so it can be prioritised and sized) under a navy overlay
+const heroSet = (slug) => [800, 1280, 1920].map((w) => `${PHOTO(slug, w + 'x')} ${w}w`).join(', ');
+// one small DM Mono credit line in the photo's corner (design standard section 9)
+const credit = (slug) => { const [by, lic] = PHOTO_CREDIT[slug]; return `<a class="ph-credit" href="${esc(creditUrl(slug))}" rel="noopener">Photo: ${esc(by)}, ${lic}</a>`; };
+// per-photo crop where the default centre misses the subject
+const HERO_POS = { 'scooter-rentals': 'center 22%', 'beach-photography': 'center 28%' };
 const heroOpen = (slug, extra = '') => `<section class="hero ph${extra}" aria-label="Page header">
-  <img class="hero-photo" src="${PHOTO(slug)}_1920x.webp" srcset="${PHOTO(slug)}_1280x.webp 1280w, ${PHOTO(slug)}_1920x.webp 1920w" sizes="100vw" width="1920" height="1072" alt="" fetchpriority="high" decoding="async"/>`;
+  <img class="hero-photo"${HERO_POS[slug] ? ` style="object-position:${HERO_POS[slug]}"` : ''} src="${PHOTO(slug, '1920x')}" srcset="${heroSet(slug)}" sizes="100vw" width="1920" height="1072" alt="" fetchpriority="high" decoding="async"/>`;
+// the credit goes last inside the hero, so it follows the heading in reading and tab order
+const withCredit = (h, slug) => { const a = h.indexOf('<section class="hero ph'), b = h.indexOf('</section>', a); if (a < 0 || b < 0) throw new Error('hero for credit missing'); return h.slice(0, b) + '  ' + credit(slug) + '\n' + h.slice(b); };
 const title = (slug) => strip(ctx.CAT_DATA[slug].title);
-const thumb = (slug, w, h, alt, sizes) => `<img src="${PHOTO(slug)}_${w}x${h}_crop_center.webp"${sizes ? ` srcset="${w >= 480 ? `${PHOTO(slug)}_${w / 2}x${h / 2}_crop_center.webp ${w / 2}w, ` : ''}${PHOTO(slug)}_${w}x${h}_crop_center.webp ${w}w, ${PHOTO(slug)}_${w * 2}x${h * 2}_crop_center.webp ${w * 2}w" sizes="${sizes}"` : ''} width="${w}" height="${h}" alt="${esc(alt)}" loading="lazy" decoding="async"/>`;
+const crop = (slug, w, h) => PHOTO(slug, `${w}x${h}_crop_center`);
+const thumb = (slug, w, h, alt, sizes) => `<img src="${crop(slug, w, h)}"${sizes ? ` srcset="${w >= 480 ? `${crop(slug, w / 2, h / 2)} ${w / 2}w, ` : ''}${crop(slug, w, h)} ${w}w, ${crop(slug, w * 2, h * 2)} ${w * 2}w" sizes="${sizes}"` : ''} width="${w}" height="${h}" alt="${esc(alt)}" loading="lazy" decoding="async"/>`;
 const ico = (id) => `<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-${id}"/></svg>`;
 const tile = ([u, name, small, icon, cls]) => `<li><a class="tile${cls ? ' ' + cls : ''}" href="${u}">${ico(icon)}<span><b>${esc(name)}</b><small>${esc(small)}</small></span></a></li>`;
-const PHOTO_NOTE = '<p class="ph-note">Photos set the scene and may not show the exact tour, operator or location.</p>';
+const PHOTO_NOTE = '<p class="ph-credits"><a href="/things-to-do/photo-credits">Photo credits</a></p>';
 // live weather chip: static link text first, replaced by a live reading when beachwx.js answers
 const WX_CHIP = '<a class="wx-chip" id="wxchip" href="/wilmington-weather"><i aria-hidden="true"></i><span>Live weather and beach report</span><b aria-hidden="true">&rarr;</b></a>';
 const WX_SCRIPT = `<script>
@@ -85,7 +93,7 @@ for (const slug of slugs) {
   const live = (ctx.OPS[slug] || []).filter((x) => x.live);
   const sub = strip(d.sub);
   const lds = [
-    { '@context': 'https://schema.org', '@type': 'CollectionPage', name: c.h1, url: SITE + url, description: c.desc, inLanguage: 'en-US', dateModified: today, primaryImageOfPage: PHOTO(slug) + '_1920x.webp', isPartOf: { '@type': 'WebSite', name: 'ShoreList', url: SITE }, about: { '@type': 'Place', name: 'Wilmington, North Carolina' }, publisher: ORG },
+    { '@context': 'https://schema.org', '@type': 'CollectionPage', name: c.h1, url: SITE + url, description: c.desc, inLanguage: 'en-US', dateModified: today, primaryImageOfPage: PHOTO(slug, '1920x'), isPartOf: { '@type': 'WebSite', name: 'ShoreList', url: SITE }, about: { '@type': 'Place', name: 'Wilmington, North Carolina' }, publisher: ORG },
     crumbs([['ShoreList', '/'], ['Things to Do in Wilmington, NC', '/things-to-do'], [strip(d.title), url]]),
     faqLd(c.faq),
   ];
@@ -157,23 +165,18 @@ ${liveHtml}
   if (!h.includes('<div class="main" id="mc"></div>')) throw new Error('template main missing');
   h = h.replace('<div class="main" id="mc"></div>', facts + '\n<div class="main" id="mc"></div>\n' + guide);
   if (slug === 'ghost-tours') {
-    const gImg = heroOpen(slug).split('\n')[1].trim();
-    if (!h.includes(gImg)) throw new Error('ghost hero img missing');
-    // phone hero: a tall local 1080w crop, preloaded below (kept from #401)
-    h = h.replace(gImg, `<picture><img class="hero-photo" src="${PHOTO(slug)}_1920x.webp" srcset="/img/hero/ghost-tours-1080.webp 1080w, ${PHOTO(slug)}_1920x.webp 1920w" sizes="100vw" width="1920" height="2383" alt="" fetchpriority="high" decoding="async"/></picture>`);
+    // the speed-gated page: inline its CSS and preload the phone-sized hero
     h = inlinePageCss('things-to-do/ghost-tours.html', h
       .replace('<link rel="preconnect" href="https://fonts.googleapis.com"/>',
         '<link rel="preconnect" href="https://cdn.shopify.com"/>\n<link rel="preconnect" href="https://fonts.googleapis.com"/>')
       .replaceAll('&display=swap', '&display=optional')
-      .replace('</head>', '<link rel="preload" as="image" href="/img/hero/ghost-tours-1080.webp" media="(max-width: 820px)" fetchpriority="high"/>\n</head>')
-      .replace('<script data-idle="/attrib.js"></script>', '<script data-idle="/attrib.js"></script>')
-      .replace('<script data-idle="/category-app.js"></script>', '<script data-idle="/category-app.js"></script>'));
+      .replace('</head>', `<link rel="preload" as="image" imagesrcset="${heroSet(slug)}" imagesizes="100vw" fetchpriority="high"/>\n</head>`));
   }
-  fs.writeFileSync(`things-to-do/${slug}.html`, h);
+  fs.writeFileSync(`things-to-do/${slug}.html`, withCredit(h, slug));
 }
 
 // ---------- shell for hub + guide (template without the booking app) ----------
-function shell({ url, title, desc, image, lds, photo, heroExtra, breadcrumb, tag, h1, sub, main, scripts }) {
+function shell({ url, title, desc, image, lds, photo, short, heroExtra, breadcrumb, tag, h1, sub, main, scripts }) {
   let h = head(tpl, { url, title, desc, image, extraLd: lds });
   const s1 = h.indexOf('<script data-idle="/category-app.js">', h.indexOf('</footer>')), s2 = h.indexOf('<script data-idle="/sound.js"');
   if (s1 < 0 || s2 < 0) throw new Error('template scripts missing');
@@ -181,7 +184,7 @@ function shell({ url, title, desc, image, lds, photo, heroExtra, breadcrumb, tag
   h = h.replace(/<script (?:src|data-idle)="\/directory\.js"><\/script>\n/, (scripts || ''));   // local directory is for category pages only
   for (const [a, b] of [
     ['<body>', '<body class="pg">'],
-    [HERO_OPEN, heroOpen(photo, ' tall')],
+    [HERO_OPEN, heroOpen(photo, short ? '' : ' tall')],
     ['<span id="hbc">Experiences</span>', breadcrumb],
     ['Wilmington, NC &amp; the Beaches</div>\n        <h1', `${tag}</div>\n        <h1`],
     ['<h1 class="hero-title" id="htitle">Loading...</h1>', `<h1 class="hero-title">${h1}</h1>`],
@@ -191,7 +194,7 @@ function shell({ url, title, desc, image, lds, photo, heroExtra, breadcrumb, tag
   ]) { if (!h.includes(a)) throw new Error('template marker missing: ' + a.slice(0, 40)); h = h.replace(a, b); }
   h = h.replace(/<div class="hero-icon" id="hico">[\s\S]*?<\/div>\n/, '');
   if (/category-app\.js|directory\.js/.test(h)) throw new Error('shell must not load the booking app');
-  return h;
+  return withCredit(h, photo);
 }
 
 // ---------- hub ----------
@@ -301,7 +304,7 @@ else fs.writeFileSync('things-to-do/index.html', shell({
     { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Things to do in Wilmington, NC', itemListElement: slugs.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: CATS[s].h1, url: SITE + '/things-to-do/' + s })) },
     faqLd(hubFaq),
   ],
-  photo: 'wildlife-tours',
+  photo: 'ebike-rentals',
   heroExtra: WX_CHIP + '\n    <div class="hero-jump" role="navigation" aria-label="Jump to a section">' + GROUPS.map(([id, name]) => `<a href="#${id}">${name}</a>`).join('') + '</div>',
   scripts: '<script data-idle="/today.js"></script>\n' + WX_SCRIPT + '\n',
   breadcrumb: '<span>Things to Do</span>', tag: 'Wilmington &middot; Wrightsville &middot; Carolina &middot; Kure',
@@ -593,7 +596,7 @@ const piMain = `
 fs.writeFileSync('pleasure-island.html', shell({
   url: '/pleasure-island', title: 'Pleasure Island, NC: Carolina Beach & Kure Beach Guide',
   desc: 'Plan a Pleasure Island, NC visit: Carolina Beach, Kure Beach and Fort Fisher. Beach and dog rules, state parks, the ferry and what is open, with official sources.',
-  image: 'https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-fishing-charters_1200x630_crop_center.webp',
+  image: og('fishing-charters'),
   lds: [
     { '@context': 'https://schema.org', '@type': 'Article', headline: 'Pleasure Island, NC: Carolina Beach, Kure Beach and Fort Fisher', url: SITE + '/pleasure-island', inLanguage: 'en-US', datePublished: PI_CHECKED, dateModified: PI_CHECKED, author: ORG, publisher: ORG, about: { '@type': 'TouristDestination', name: 'Pleasure Island, North Carolina' } },
     crumbs([['ShoreList', '/'], ['Things to Do in Wilmington, NC', '/things-to-do'], ['Pleasure Island, NC', '/pleasure-island']]),
@@ -607,4 +610,33 @@ fs.writeFileSync('pleasure-island.html', shell({
   main: piMain,
 }));
 
-console.log('built', slugs.length, 'category pages + hub + trip guide + parking guide + Pleasure Island guide');
+// ---------- photo credits (linked from every Things to Do page) ----------
+// Link each license to its Creative Commons deed, as the BY and BY-SA licenses ask.
+const LIC_URL = { 'CC0': 'https://creativecommons.org/publicdomain/zero/1.0/' };
+const licLink = (lic) => { const m = /^CC (BY(?:-SA)?) (\d\.\d)$/.exec(lic); const u = m ? `https://creativecommons.org/licenses/${m[1].toLowerCase()}/${m[2]}/` : LIC_URL[lic]; return u ? `<a href="${u}" rel="noopener license">${lic}</a>` : lic; };
+const creditRows = slugs.map((s) => { const [by, lic] = PHOTO_CREDIT[s]; return `<li><a href="/things-to-do/${s}">${esc(title(s))}</a><span>Photo: <a href="${esc(creditUrl(s))}" rel="noopener">${esc(by)}</a>, ${licLink(lic)}, via Wikimedia Commons</span></li>`; }).join('\n      ');
+const creditsHtml = shell({
+  url: '/things-to-do/photo-credits', title: 'Photo Credits | ShoreList Things to Do in Wilmington, NC',
+  desc: 'Credits and licenses for the photographs of Wilmington, NC and its beaches used on ShoreList things to do pages.',
+  image: og('photo-credits'),
+  lds: [crumbs([['ShoreList', '/'], ['Things to Do in Wilmington, NC', '/things-to-do'], ['Photo credits', '/things-to-do/photo-credits']])],
+  photo: 'photo-credits', short: true,
+  scripts: '',
+  breadcrumb: '<a href="/things-to-do">Things to Do</a> &nbsp;&#8250;&nbsp; <span>Photo credits</span>', tag: 'Photography',
+  h1: 'Photo credits',
+  sub: 'The photographers behind our Things to Do pages. Each one is shared by its photographer under the license shown.',
+  main: `
+<div class="pg-in credits-in">
+  <section class="trip-sec" aria-labelledby="h-credits">
+    <p class="pg-eye">${slugs.length} photographs</p>
+    <h2 id="h-credits">Who took them</h2>
+    <ul class="credit-list">
+      ${creditRows}
+    </ul>
+  </section>
+</div>`,
+}).replace('<meta name="robots" content="index,follow"/>', '<meta name="robots" content="noindex,follow"/>');
+if (!creditsHtml.includes('noindex,follow')) throw new Error('credits page must be noindex');
+fs.writeFileSync('things-to-do/photo-credits.html', creditsHtml);
+
+console.log('built', slugs.length, 'category pages + hub + trip guide + parking guide + Pleasure Island guide + photo credits');

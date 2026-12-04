@@ -136,7 +136,7 @@ for (const f of pages) { // every page that starts a checkout must load the attr
 }
 // stated facts must match the site: category count, home FAQ markup vs visible text, no blanket claims
 try {
-  const nCat = fs.readdirSync('things-to-do').filter((f) => f.endsWith('.html') && f !== 'index.html').length;
+  const nCat = fs.readdirSync('things-to-do').filter((f) => f.endsWith('.html') && f !== 'index.html' && f !== 'photo-credits.html').length;
   for (const f of ['index.html', 'llms.txt', 'things-to-do/index.html', 'wilmington-nc-faq.html']) {
     const t = fs.readFileSync(f, 'utf8').replace(/<style[\s\S]*?<\/style>/g, '');
     for (const m of t.matchAll(/\b(\d+)\+?\s+(?:[a-z]+ ){0,3}categories\b/gi)) {
