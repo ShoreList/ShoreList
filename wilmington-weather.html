@@ -104,7 +104,7 @@ window.addEventListener('load',function(){
   <h2 id="hh">Next <em>24 hours</em></h2><p class="sub2">Temperature and chance of rain, hour by hour.</p>
   <div class="hours" id="wxHours" tabindex="0" role="region" aria-label="Hourly forecast"></div>
 </div></section>
-<script>if(matchMedia('(max-width:899px)').matches){var w=document.getElementById('wxStats'),h=document.getElementById('wxHours');if(w&&h){w.setAttribute('role','group');w.setAttribute('aria-label','Current conditions');h.parentNode.insertBefore(w,h)}}</script>
+<script>if(matchMedia('(max-width:899px)').matches){var w=document.getElementById('wxStats'),h=document.getElementById('wxHours');if(w&&h){w.setAttribute('role','group');w.setAttribute('aria-label','Current conditions');h.parentNode.insertBefore(w,h.nextSibling)}}</script>
 <section class="wx-sec alt" aria-labelledby="sh"><div class="ev-wrap">
   <h2 id="sh">What to do <em>in this weather</em></h2><p class="sub2">Picks matched to the conditions right now. Simple rules, updated live.</p>
   <div class="sug" id="wxSug"></div>

@@ -298,3 +298,29 @@ body.sl-std .wx-sec .bwc header{display:flex!important;flex-wrap:wrap;align-item
 body.sl-std .wx-sec .bwc header h3{white-space:nowrap;margin:0}
 body.sl-std .wx-sec .bwc header .upd{letter-spacing:.02em;white-space:nowrap}
 body.sl-std .wx-sec .bwc header{flex-direction:column;align-items:flex-start;gap:4px}
+/* v20: round 18 review. Flag reads as a quiet swatch beside its label, water source note moves to the footer, tide labels stop clipping, hourly strip and suggestion cards sit on Sailcloth */
+body.sl-std .wx-sec .flagwrap{display:none}
+body.sl-std .wx-sec .bwf b{display:inline-flex;align-items:center;gap:10px;color:#0E1F33}
+body.sl-std .wx-sec .bwf b::before{content:"";width:12px;height:12px;border-radius:1px;flex:none;background:#2E7D4F}
+body.sl-std .wx-sec .bwf b.fl-yellow::before{background:#E3B23C}
+body.sl-std .wx-sec .bwf b.fl-red::before{background:#B5362F}
+body.sl-std .wx-sec .bwg>div:nth-child(2) small{display:none}
+body.sl-std .wx-sec .tide-svg{overflow:visible;padding:0 6px}
+body.sl-std .wx-sec .hours{gap:0;background:#F4F1EA;border:1px solid rgba(14,31,51,.12);border-radius:2px;padding:0;scroll-snap-type:x mandatory;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+body.sl-std .wx-sec .hr{background:none;border:0;border-right:1px solid rgba(14,31,51,.1);border-radius:0;padding:14px 6px;width:78px}
+body.sl-std .wx-sec .hr:first-child small{color:#0E1F33}
+body.sl-std .wx-sec .hr i{color:#1F6E73}
+body.sl-std.ev-page main .wx-sec .sug a{background:#F4F1EA;color:#0E1F33;border:1px solid rgba(14,31,51,.12);border-top:2px solid #8A5A3B;padding:22px 22px 20px}
+body.sl-std .wx-sec .sug a b{color:#0E1F33!important}
+body.sl-std .wx-sec .sug a span{color:#4A5563}
+body.sl-std .wx-sec .sug a i{color:#1F6E73;text-decoration:underline;text-decoration-color:rgba(31,110,115,.4);text-underline-offset:4px}
+body.sl-std .wx-sec .sug a:hover b{text-decoration:underline;text-underline-offset:4px}
+body.sl-std #wxTabs button{min-height:44px}
+/* v20: Where to stay. Teak "best for" line, one hairline under the contents, 44px targets, a credited photo per area */
+body.sl-std .ws-best{color:#8A5A3B}
+body.sl-std .sl-toc+.ws-area{border-top:0}
+body.sl-std .sl-toc a,body.sl-std .ws-body .lk a{min-height:44px}
+body.sl-std .ws-body .lk a{color:#1F6E73;text-decoration:underline;text-decoration-color:rgba(31,110,115,.4);text-underline-offset:4px}
+body.sl-std .ws-ph{margin:18px 0 0}
+body.sl-std .ws-ph img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:2px;background:#D9C7A3}
+body.sl-std .ws-ph figcaption{font-family:'DM Mono',ui-monospace,monospace;font-size:.6875rem;letter-spacing:.04em;color:#4A5563;margin-top:8px}

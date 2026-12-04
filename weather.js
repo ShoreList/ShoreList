@@ -28,6 +28,8 @@
     rain: '<path d="M7 15h10a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.5 1.8A3.7 3.7 0 0 0 7 15zM9 18l-1 3M13 18l-1 3M17 18l-1 3"/>',
     storm: '<path d="M7 14h10a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.5 1.8A3.7 3.7 0 0 0 7 14zM13 15l-3 4h3l-2 3"/>'
   };
+  /* A drizzle or shower code with under a 20% rain chance reads as overcast, so the label never says rain when the odds say dry */
+  function dry(c, p) { return p != null && p < 20 && ((c >= 51 && c <= 67) || (c >= 80 && c <= 82)) ? 3 : c; }
   function icon(c) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICON[kind(c)] + '</svg>'; }
   function hr12(iso) { var h = +iso.slice(11, 13); return (h % 12 || 12) + (h < 12 ? ' AM' : ' PM'); }
   function clock(iso) { var h = +iso.slice(11, 13), m = iso.slice(14, 16); return (h % 12 || 12) + ':' + m + (h < 12 ? ' AM' : ' PM'); }
@@ -85,12 +87,12 @@
     for (var k = 0; k < h.time.length; k++) { if (h.time[k].slice(0, 13) >= nowKey) { start = k; break; } }
     var hh = '';
     for (var a = start; a < Math.min(start + 24, h.time.length); a++) {
-      hh += '<div class="hr"><small>' + (a === start ? 'Now' : hr12(h.time[a])) + '</small>' + icon(h.weather_code[a]) + '<b>' + Math.round(h.temperature_2m[a]) + '&deg;</b><i>' + (h.precipitation_probability[a] == null ? '' : h.precipitation_probability[a] + '%') + '</i></div>';
+      hh += '<div class="hr"><small>' + (a === start ? 'Now' : hr12(h.time[a])) + '</small>' + icon(dry(h.weather_code[a], h.precipitation_probability[a])) + '<b>' + Math.round(h.temperature_2m[a]) + '&deg;</b><i>' + (h.precipitation_probability[a] == null ? '' : h.precipitation_probability[a] + '%') + '</i></div>';
     }
     $('wxHours').innerHTML = hh;
     $('wxDays').innerHTML = dly.time.map(function (day, n) {
       var dt = new Date(day + 'T12:00:00');
-      return '<div class="day"><span class="n">' + (n === 0 ? 'Today' : DOW[dt.getDay()]) + '</span>' + icon(dly.weather_code[n]) + '<span class="d">' + label(dly.weather_code[n]) + ', ' + (dly.precipitation_probability_max[n] == null ? 0 : dly.precipitation_probability_max[n]) + '% rain</span><span class="hl">' + Math.round(dly.temperature_2m_max[n]) + '&deg; <span>' + Math.round(dly.temperature_2m_min[n]) + '&deg;</span></span></div>';
+      return '<div class="day"><span class="n">' + (n === 0 ? 'Today' : DOW[dt.getDay()]) + '</span>' + icon(dry(dly.weather_code[n], dly.precipitation_probability_max[n])) + '<span class="d">' + label(dry(dly.weather_code[n], dly.precipitation_probability_max[n])) + ', ' + (dly.precipitation_probability_max[n] == null ? 0 : dly.precipitation_probability_max[n]) + '% rain</span><span class="hl">' + Math.round(dly.temperature_2m_max[n]) + '&deg; <span>' + Math.round(dly.temperature_2m_min[n]) + '&deg;</span></span></div>';
     }).join('');
     $('wxSug').innerHTML = suggest(c).map(function (s) { return '<a href="' + s.href + '" data-sug="' + esc(s.title) + '"><b>' + esc(s.title) + '</b><span>' + esc(s.why) + '</span><i>See options</i></a>'; }).join('');
     var u = $('wxUpd'); if (u && !u.querySelector('time')) u.insertAdjacentHTML('afterbegin', '<time></time>');
