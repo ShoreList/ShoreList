@@ -575,12 +575,12 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
     $('result-kicker').textContent=mode==='ok'?'Your day':mode==='index'?'From ShoreList pages':'Sample day';
     $('result-title').textContent=plan.title||'Your Wilmington day';
     if(mode==='down'){
-      h+='<div class="pl-alert" role="alert"><b>We could not load today\'s schedules</b><p>Nothing you picked was lost. Here is a ready-made sample day in the meantime. You can <button type="button" class="pl-link" id="btn-retry">try again</button>, or browse <a href="/things-to-do">things to do</a> and <a href="/events/this-weekend">this weekend\'s events</a> directly.</p></div>';
+      h+='<div class="pl-alert" role="alert"><b>We could not load today\u2019s schedules</b><p>Nothing you picked was lost. Here is a ready-made sample day in the meantime. You can <button type="button" class="pl-link" id="btn-retry">try again</button>, or browse <a href="/things-to-do">things to do</a> and <a href="/events/this-weekend">this weekend\u2019s events</a> directly.</p></div>';
     }
     if(plan.narrative)h+='<p class="pl-narr">'+esc(plan.narrative)+'</p>';
     if(mode==='ok'&&plan.photo){credits.push(plan.photo);h+='<figure class="pl-ph"><img src="'+esc(plan.photo.src)+'" alt="" width="1200" height="600" decoding="async"/></figure>';}
     if(mode==='ok')h+=sky(plan);
-    if(thin&&plan.date&&plan.reason!=='free-rain')h+='<button class="pl-btn pl-next" type="button" id="btn-next">Find the next day that works</button>';
+    if(thin&&plan.date&&(!plan.reason||plan.reason==='date'))h+='<button class="pl-btn pl-next" type="button" id="btn-next">Find the next day that works</button>';
     if((plan.items||[]).length){
       h+='<ol class="pl-days">';
       (plan.items||[]).slice(0,9).forEach(function(item,i){
