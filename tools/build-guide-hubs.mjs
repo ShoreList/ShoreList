@@ -13,16 +13,19 @@ const esc = (s) => String(s == null ? '' : s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const slug = (s) => String(s).toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 80);
 
-const HUBS = [
-  ['events', 'Events'],
-  ['things-to-do', 'Things to Do'],
-  ['kids-families', 'Kids and Families'],
-  ['running', 'Running'],
-  ['biking', 'Biking'],
+const FEATURED = [
   ['boat-rentals-rides', 'Boat Rentals and Rides'],
+  ['events', 'Events'],
   ['beaches', 'Beaches'],
+  ['kids-families', 'Kids and Families'],
+  ['things-to-do', 'Things to Do'],
   ['businesses', 'Local Businesses'],
 ];
+const MORE = [
+  ['running', 'Running'],
+  ['biking', 'Biking'],
+];
+const HUBS = FEATURED.concat(MORE);
 
 const PHOTOS = {
   events: { src: '/img/hero/riverwalk-bridge-1080.webp', w: 1080, h: 771, alt: 'The Wilmington Riverwalk and the Cape Fear Memorial Bridge at dusk', credit: 'Photo: Unexpected Snacks, CC BY-SA 4.0, via Wikimedia Commons.' },
@@ -175,7 +178,7 @@ function nav(current) {
     + '<button class="gnav-toggle" id="gnav-toggle" type="button" aria-expanded="false" aria-controls="gnav-links">Menu</button>'
     + '<nav class="gnav-links" id="gnav-links" aria-label="Primary">'
     + '<div class="gnav-drop">' + item('/guide', 'Explore')
-    + '<div class="gnav-panel">' + HUBS.map(([id, label]) => item('/guide/' + id, label)).join('') + '</div></div>'
+    + '<div class="gnav-panel">' + FEATURED.map(([id, label]) => item('/guide/' + id, label)).join('') + '</div></div>'
     + '<div class="gnav-drop">' + item('/where-to-stay', 'Stay &amp; Play')
     + '<div class="gnav-panel">' + item('/where-to-stay', 'Where to stay') + item('/things-to-do', 'Book experiences') + item('/planner', 'Plan a trip') + '</div></div>'
     + item('/shop', 'Shop')
@@ -211,7 +214,7 @@ function page(hub, entries) {
     + '<meta property="og:image" content="' + SITE + og + '">\n'
     + '<meta property="og:site_name" content="ShoreList">\n'
     + '<meta name="twitter:card" content="summary_large_image">\n'
-    + '<meta name="theme-color" content="#172F45">\n'
+    + '<meta name="theme-color" content="#0E1F33">\n'
     + '<link rel="icon" href="/apple-touch-icon.png">\n'
     + '<link rel="stylesheet" href="/guide/guide.css">\n'
     + '<script type="application/ld+json">' + JSON.stringify(ld) + '</script>\n'
@@ -225,15 +228,18 @@ function page(hub, entries) {
     + '<script src="/guide/guide.js" defer></script>\n</body>\n</html>\n';
 }
 
+function chapterCard(id, label, counts) {
+  const n = counts[id] || 0;
+  const meta = n >= MIN_INDEX ? n + ' listings' : 'Coming soon';
+  return '<li><a href="/guide/' + id + '"><span>' + meta + '</span><strong>' + label + '</strong></a></li>';
+}
+
 function indexPage(counts) {
-  const cards = HUBS.map(([id, label]) => {
-    const n = counts[id] || 0;
-    const meta = n >= MIN_INDEX ? n + ' listings' : 'Coming soon';
-    return '<li><a href="/guide/' + id + '"><span>' + meta + '</span><strong>' + label + '</strong></a></li>';
-  }).join('');
+  const cards = FEATURED.map(([id, label]) => chapterCard(id, label, counts)).join('');
+  const more = MORE.map(([id, label]) => '<li><a href="/guide/' + id + '">' + label + '</a></li>').join('');
   const prose = [
-    'Explore is eight chapters for Wilmington and the beaches. Each chapter is a filterable list built from one JSON file checked on Dec. 3, 2026. A card shows the name, category, area, address, hours, website, source link, and last verified date. When the source did not publish hours, the card says they are not listed.',
-    'Events cover published dates from December 2026 through March 2027. Things to do, kids and families, running, biking, boat rentals and rides, beaches, and local businesses are the other seven files. The North Carolina Aquarium at Fort Fisher is closed for renovation. Freeman Park\'s north end is closed to vehicles. Winter hours for boat rentals are thin because unpublished schedules were left out.',
+    'Explore leads with boat rentals and rides, events, beaches, kids and families, and things to do. Each chapter is a filterable list built from one JSON file checked on Dec. 3, 2026. A card shows the name, category, area, address, hours, website, source link, and last verified date. When the source did not publish hours, the card says they are not listed.',
+    'Running and biking stay available under More outdoors. They are not on the homepage. Events cover published dates from December 2026 through March 2027. The North Carolina Aquarium at Fort Fisher is closed for renovation. Freeman Park\'s north end is closed to vehicles. Winter hours for boat rentals are thin because unpublished schedules were left out.',
     'The booking flow is unchanged. Live experiences are still reserved on the things to do pages, and the shop is still at Shop. The Wilmington Riverwalk, the Battleship North Carolina, Airlie Gardens, and Carolina Beach State Park already have their own pages. This index points at the checked chapters.',
     'Stay and play covers where to stay, bookable experiences, and the trip planner. Dates and hours on a card are only as current as the Dec. 3 reading. Use the source link when you need the organizer\'s own page. Filters on each chapter narrow the same checked list.',
   ];
@@ -241,25 +247,26 @@ function indexPage(counts) {
   return '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
     + '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
     + '<title>Explore Wilmington | ShoreList Guides</title>\n'
-    + '<meta name="description" content="Eight ShoreList guides for Wilmington, NC, checked on official pages on Dec. 3, 2026: events, beaches, bikes, boats, and local businesses.">\n'
+    + '<meta name="description" content="ShoreList guides for Wilmington, NC: boat rentals, events, beaches, kids and families, and things to do, checked Dec. 3, 2026.">\n'
     + '<meta name="robots" content="index,follow">\n'
     + '<link rel="canonical" href="' + SITE + '/guide">\n'
     + '<meta property="og:title" content="Explore Wilmington | ShoreList Guides">\n'
-    + '<meta property="og:description" content="Eight ShoreList guides for Wilmington, NC, checked on official pages on Dec. 3, 2026.">\n'
+    + '<meta property="og:description" content="Boat rentals, events, beaches, kids and families, and things to do in Wilmington, NC.">\n'
     + '<meta property="og:type" content="website">\n'
     + '<meta property="og:url" content="' + SITE + '/guide">\n'
     + '<meta property="og:image" content="' + SITE + '/img/hero/riverwalk-bridge-1080.webp">\n'
     + '<meta property="og:site_name" content="ShoreList">\n'
     + '<meta name="twitter:card" content="summary_large_image">\n'
-    + '<meta name="theme-color" content="#172F45">\n'
+    + '<meta name="theme-color" content="#0E1F33">\n'
     + '<link rel="icon" href="/apple-touch-icon.png">\n'
     + '<link rel="stylesheet" href="/guide/guide.css">\n'
     + '<script type="application/ld+json">' + JSON.stringify(ld) + '</script>\n'
     + '</head>\n<body>\n<a class="skip" href="#main">Skip to content</a>\n'
     + nav('/guide') + '\n<main id="main">\n'
-    + hero('events') + '<p class="gh-kicker">Wilmington, NC</p><h1>Explore the coast</h1><p class="gh-lede">Eight chapters, checked on official pages on Dec. 3, 2026.</p><p class="gh-credit">Photo: Unexpected Snacks, CC BY-SA 4.0, via Wikimedia Commons.</p></div></div>\n'
+    + hero('events') + '<p class="gh-kicker">Wilmington, NC</p><h1>Explore the coast</h1><p class="gh-lede">Boats, the weekend, the beaches, and the family list. Checked Dec. 3, 2026.</p><p class="gh-credit">Photo: Unexpected Snacks, CC BY-SA 4.0, via Wikimedia Commons.</p></div></div>\n'
     + '<div class="gh-main"><div class="gh-prose">' + prose.map((p) => '<p>' + p + '</p>').join('') + '</div>\n'
-    + '<ul class="gh-chapters">' + cards + '</ul></div></main>\n'
+    + '<ul class="gh-chapters">' + cards + '</ul>\n'
+    + '<h2 class="gh-more-h">More outdoors</h2><ul class="gh-more">' + more + '</ul></div></main>\n'
     + '<footer class="gh-foot"><div class="gh-foot-inner"><a href="/where-to-stay">Stay &amp; Play</a><a href="/shop">Shop</a><a href="/events">Events</a><a href="/legal">Privacy &amp; Terms</a></div></footer>\n'
     + '<script src="/guide/guide.js" defer></script>\n</body>\n</html>\n';
 }

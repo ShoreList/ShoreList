@@ -6,6 +6,8 @@ Format: newest first. Each future entry: date, PR or action, what changed, evide
 
 ## 2026-12-04
 
+- Homepage and Explore menu lead with boat rentals, this weekend, beaches, kids and families, and things to do. Running and biking stay at their URLs and are linked only from a More outdoors row on /guide. Shop Originals opens with a short story line, a navy sand and sea glass rule, and a quiet sand frame on card hover. `sw.js` is `sl-v410-2026-12-04`. Rollback: revert the squash commit and bump `sw.js`.
+
 - Shop collection note: the unisex-fit sentence is shorter and no longer clipped on a phone. `sw.js` is `sl-v409-2026-12-04`. Rollback: revert the squash commit and bump `sw.js`.
 
 - Cinematic homepage, Explore guide hubs, and shop collection nav. The homepage hero is full bleed, keeps the owner coast photograph and the existing Ken Burns move, and respects reduced motion. Nav on the homepage and the guide pages is Explore, Stay and Play, Shop, and Events. Eight chapters under /guide are generated from the Dec. 3 verified JSON in data/guide/ (134 entries). Hubs note the Fort Fisher aquarium closure, the Freeman Park vehicle closure, and thin winter boat hours. /shop links Men's, Women's, Unisex, and Accessories to the Shopify collections and says Men's and Women's are the same unisex apparel. `sw.js` is `sl-v408-2026-12-04`. Rollback: revert the squash commit and bump `sw.js`.
