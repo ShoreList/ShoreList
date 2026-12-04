@@ -250,7 +250,7 @@
         var est = x.waterSrc === 'model estimate', air = Math.round(x.temp) + '\u00b0', water = x.waterF != null ? (est ? '~' : '') + Math.round(x.waterF) + '\u00b0' : null,
           surf = x.waveFt != null ? x.waveFt.toFixed(1) + ' ft' : null, t = x.tide && x.tide.next,
           tide = t ? (x.tide.rising ? 'High ' : 'Low ') + tm(t.t) : null;
-        var v = { air: air, water: water, surf: surf, tide: tide, tideAt: t ? t.t : 0, at: Date.now() };
+        var v = { air: air, water: water, surf: surf, tide: tide, tideAt: t ? +new Date(t.t) : 0, at: Date.now() };
         paint(v);
         try { w.localStorage.setItem('sl-hud', JSON.stringify(v)); } catch (e) {}
         if (hud) hud.setAttribute('aria-label', 'Live at Wrightsville Beach: air ' + Math.round(x.temp) + ' degrees' + (water ? ', water ' + (est ? 'about ' : '') + Math.round(x.waterF) + ' degrees' : '') + (tide ? ', next tide ' + tide : '') + (surf ? ', surf ' + surf : '') + '. See the full beach report');
