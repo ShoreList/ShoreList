@@ -503,3 +503,28 @@ body.town .t-on .t-ev-live{margin-bottom:0}
 body.town .t-on>.t-wrap>*:last-child{margin-bottom:0}
 body.town .dt-gal{padding-top:96px;padding-bottom:96px}
 @media(max-width:768px){body.town .dt-gal{padding-top:64px;padding-bottom:64px}body.town[data-town="kure"] section.hero[data-photo] .hero-photo{object-position:50% 85%}}
+
+/* Pass 7: house type scale (display face for H1 and H2 only) and photo cards for Top things to do */
+body.town main :is(h3,.exp-name,.t-card-b b,.ot-name,.t-link b,figcaption b){font-family:'DM Sans',system-ui,sans-serif!important;font-weight:500!important;letter-spacing:-.005em;line-height:1.25}
+body.town main .t-facts .fact-n{font-family:'DM Sans',system-ui,sans-serif!important;font-size:22px!important;font-weight:500!important;line-height:1.25;color:#0E1F33!important;margin:0 0 6px}
+body.town main .t-facts .fact{padding-top:20px}
+body.town .t-cards.t-cards-ph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 32px;margin-top:48px}
+body.town .t-cards.t-cards-ph:has(>li:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr));gap:48px 24px}
+body.town .t-cards-ph>li{display:flex;flex-direction:column;min-width:0}
+body.town .t-cards-ph .t-card{display:block;border:0;background:none;padding:0;min-height:0;color:#0E1F33;text-decoration:none}
+body.town .t-cards-ph .t-card img{position:static;display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:2px;background:#E4F4F4;transition:opacity .3s}
+body.town .t-cards-ph .t-card:hover img{opacity:.92}
+body.town .t-cards-ph .t-card-b{padding:20px 0 0}
+body.town .t-cards-ph .t-card-b b{display:block;margin:0 0 8px}
+body.town .t-cards-ph .t-card-b span{margin:0 0 12px;max-width:40ch}
+body.town .t-cards-ph .t-card-b i{min-height:44px}
+body.town .t-pc-cr{margin:auto 0 0;font-family:'DM Mono',ui-monospace,monospace;font-size:12px!important;line-height:1.5;color:#0E1F33;opacity:.75}
+body.town .t-pc-cr a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+@media(max-width:980px){body.town .t-cards.t-cards-ph,body.town .t-cards.t-cards-ph:has(>li:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 24px}
+  body.town .t-cards.t-cards-ph:has(>li:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){
+  body.town .t-cards.t-cards-ph,body.town .t-cards.t-cards-ph:has(>li:nth-child(3):last-child),body.town .t-cards.t-cards-ph:has(>li:nth-child(4):last-child){display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:32px -24px 0;padding:0 24px 8px;scroll-padding:0 24px;scrollbar-width:none}
+  body.town .t-cards.t-cards-ph::-webkit-scrollbar{display:none}
+  body.town .t-cards-ph>li{flex:0 0 max(280px,82%);max-width:340px;scroll-snap-align:start}
+  body.town main .t-facts .fact-n{font-size:22px!important}
+}
