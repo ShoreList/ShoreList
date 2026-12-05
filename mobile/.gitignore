@@ -8,6 +8,7 @@ ios/App/build/
 *.keystore
 www/fonts/
 www/data/
+www/vendor/
 www/icon.png
 ios/App/App/capacitor.config.json
 ios/App/App/config.xml

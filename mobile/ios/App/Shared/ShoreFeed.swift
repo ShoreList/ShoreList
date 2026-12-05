@@ -96,9 +96,14 @@ public enum ShoreAPI {
 }
 
 public enum ShoreStyle {
-    // Harbor Navy, Sailcloth, Dune Sand, Sea Glass
-    public static let navy = (r: 14.0 / 255, g: 31.0 / 255, b: 51.0 / 255)
-    public static let sail = (r: 244.0 / 255, g: 241.0 / 255, b: 234.0 / 255)
-    public static let sand = (r: 217.0 / 255, g: 199.0 / 255, b: 163.0 / 255)
-    public static let glass = (r: 159.0 / 255, g: 195.0 / 255, b: 184.0 / 255)
+    // Design spec section 1. Keep in step with www/app.css and Android colors.xml.
+    public static let navy = (r: 14.0 / 255, g: 31.0 / 255, b: 51.0 / 255)        // #0E1F33
+    public static let sail = (r: 244.0 / 255, g: 241.0 / 255, b: 234.0 / 255)      // #F4F1EA
+    public static let sand = (r: 217.0 / 255, g: 199.0 / 255, b: 163.0 / 255)      // #D9C7A3
+    public static let aqua = (r: 133.0 / 255, g: 206.0 / 255, b: 209.0 / 255)      // #85CED1
+    public static let aquaInk = (r: 31.0 / 255, g: 110.0 / 255, b: 115.0 / 255)    // #1F6E73
+    public static let signal = (r: 181.0 / 255, g: 54.0 / 255, b: 47.0 / 255)      // #B5362F
+    public static let mutedOnLight = (r: 90.0 / 255, g: 101.0 / 255, b: 115.0 / 255)   // #5A6573
+    public static let mutedOnNavy = (r: 185.0 / 255, g: 188.0 / 255, b: 192.0 / 255)   // #B9BCC0
+    public static let raisedDark = (r: 22.0 / 255, g: 41.0 / 255, b: 63.0 / 255)   // #16293F
 }

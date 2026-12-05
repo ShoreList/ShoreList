@@ -85,14 +85,14 @@ struct DayWidgetView: View {
 
     private var small: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("Today").font(.caption.weight(.medium)).textCase(.uppercase).tracking(1.2).foregroundStyle(Color.shoreSand)
+            Text("Today").font(.shoreEyebrow(11)).textCase(.uppercase).tracking(0.7).foregroundStyle(Color.shoreMutedOnNavy)
             if let first = events.first {
                 Text(first.title).font(.shoreDisplay(17)).lineLimit(3).foregroundStyle(Color.shoreSail)
             } else {
                 Text("The coast is quiet today").font(.shoreDisplay(17)).foregroundStyle(Color.shoreSail)
             }
             Spacer(minLength: 0)
-            if let f = entry.feed { SunsetLabel(feed: f).font(.caption).foregroundStyle(Color.shoreGlass) }
+            if let f = entry.feed { SunsetLabel(feed: f).font(.caption).foregroundStyle(Color.shoreAqua) }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
         .containerBackground(Color.shoreNavy, for: .widget)
@@ -103,16 +103,16 @@ struct DayWidgetView: View {
             HStack {
                 Text(entry.feed?.townName ?? entry.feed?.market.name ?? "ShoreList").font(.shoreDisplay(18)).foregroundStyle(Color.shoreSail)
                 Spacer()
-                if let f = entry.feed { SunsetLabel(feed: f).font(.caption).foregroundStyle(Color.shoreGlass) }
+                if let f = entry.feed { SunsetLabel(feed: f).font(.caption).foregroundStyle(Color.shoreAqua) }
             }
             if events.isEmpty {
-                Text("Nothing listed for today yet.").font(.subheadline).foregroundStyle(Color.shoreSail.opacity(0.8))
+                Text("Nothing listed for today yet.").font(.shoreText(15, relativeTo: .subheadline)).foregroundStyle(Color.shoreMutedOnNavy)
             }
             ForEach(events.prefix(isLarge ? 6 : 3)) { e in
                 Link(destination: URL(string: e.url) ?? URL(string: "shorelist://today")!) {
                     VStack(alignment: .leading, spacing: 0) {
-                        Text(e.title).font(.subheadline.weight(.medium)).lineLimit(1).foregroundStyle(Color.shoreSail)
-                        if let p = e.place { Text(p).font(.caption).lineLimit(1).foregroundStyle(Color.shoreSand) }
+                        Text(e.title).font(.shoreText(15, medium: true, relativeTo: .subheadline)).lineLimit(1).foregroundStyle(Color.shoreSail)
+                        if let p = e.place { Text(p).font(.shoreText(13, relativeTo: .caption)).lineLimit(1).foregroundStyle(Color.shoreMutedOnNavy) }
                     }
                 }
             }
