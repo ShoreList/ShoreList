@@ -136,11 +136,11 @@
    },
    {
     "id": "wwt-candlelight",
-    "business": "Christmas Candlelight Victorians Walk",
+    "business": "Holiday Victorians by Candlelight",
     "operator": "Wilmington Walking Tours",
     "live": true,
     "title": "Led by Amanda Leese",
-    "desc": "A Wilmington holiday tradition. By the glow of provided candles, this gentle one-mile walk takes in the Historic District's decorated Victorian homes and the holiday customs of the era. About 90 minutes of seasonal magic downtown.",
+    "desc": "A festive candlelit stroll through downtown Wilmington's historic district. Carry a glowing LED candle and see Victorian homes and grand architecture dressed for the holidays. Learn how Victorians decorated their homes and celebrated Christmas. The loop goes down S. 3rd Street, South Front and Nun Streets. About 1.5 hours, all outdoors. Groups welcome. Caroling is definitely an option.",
     "price": "$20",
     "priceLabel": "per person",
     "priceCents": 2000,
@@ -151,22 +151,113 @@
      "Family Friendly",
      "ShoreList Founding Partner"
     ],
-    "note": "Starts at Front Street Inn. December only: 4:30 PM or 6:15 PM.",
+    "note": "December evenings, times vary by night. LED candles provided. Up to 20 tickets per tour. Pick your start time at checkout.",
     "schedule": {
      "days": [
+      0,
       1,
+      2,
       3,
+      4,
       5,
       6
      ],
-     "slots": [
-      "4:30 PM",
-      "6:15 PM"
+     "slots": [],
+     "rules": [
+      {
+       "from": "2026-12-05",
+       "until": "2026-12-05",
+       "slots": [
+        "5:00 PM"
+       ]
+      },
+      {
+       "from": "2026-12-08",
+       "until": "2026-12-08",
+       "slots": [
+        "4:30 PM"
+       ]
+      },
+      {
+       "from": "2026-12-09",
+       "until": "2026-12-09",
+       "slots": [
+        "4:30 PM"
+       ]
+      },
+      {
+       "from": "2026-12-10",
+       "until": "2026-12-10",
+       "slots": [
+        "4:30 PM",
+        "6:00 PM"
+       ]
+      },
+      {
+       "from": "2026-12-11",
+       "until": "2026-12-11",
+       "slots": [
+        "4:30 PM"
+       ]
+      },
+      {
+       "from": "2026-12-12",
+       "until": "2026-12-12",
+       "slots": [
+        "4:30 PM",
+        "6:00 PM"
+       ]
+      },
+      {
+       "from": "2026-12-16",
+       "until": "2026-12-16",
+       "slots": [
+        "6:30 PM"
+       ]
+      },
+      {
+       "from": "2026-12-17",
+       "until": "2026-12-17",
+       "slots": [
+        "4:30 PM"
+       ]
+      },
+      {
+       "from": "2026-12-18",
+       "until": "2026-12-18",
+       "slots": [
+        "4:30 PM",
+        "6:00 PM"
+       ]
+      },
+      {
+       "from": "2026-12-20",
+       "until": "2026-12-20",
+       "slots": [
+        "4:30 PM"
+       ]
+      },
+      {
+       "from": "2026-12-21",
+       "until": "2026-12-21",
+       "slots": [
+        "4:30 PM",
+        "6:00 PM"
+       ]
+      },
+      {
+       "from": "2026-12-22",
+       "until": "2026-12-22",
+       "slots": [
+        "4:30 PM",
+        "6:00 PM"
+       ]
+      }
      ],
      "months": [
       11
      ],
-     "cap": 24
+     "cap": 20
     }
    },
    {

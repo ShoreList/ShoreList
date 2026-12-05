@@ -217,10 +217,13 @@ function buildCity(data) {
     if (typeof t.category !== 'string' || typeof t.name !== 'string' || typeof t.live !== 'boolean') fail(t.id + ': bad fields');
     if (!isInt(t.priceCents, 1, 10000000)) fail(t.id + ': bad price');
     if (t.capacity != null && !isInt(t.capacity, 1, 1000)) fail(t.id + ': bad capacity');
-    const slotsOk = (a) => Array.isArray(a) && a.length > 0 && a.every((x) => typeof x === 'string' && x);
-    if (!sch || !Array.isArray(sch.days) || !sch.days.every((x) => isInt(x, 0, 6)) || !slotsOk(sch.slots)) fail(t.id + ': bad schedule');
+    const slotList = (a) => Array.isArray(a) && a.every((x) => typeof x === 'string' && x);
+    const slotsOk = (a) => slotList(a) && a.length > 0;
+    // Default slots may be empty when dated rules supply every time. A date that matches no rule then has no times.
+    if (!sch || !Array.isArray(sch.days) || !sch.days.every((x) => isInt(x, 0, 6)) || !slotList(sch.slots)) fail(t.id + ': bad schedule');
     if (sch.months && !(Array.isArray(sch.months) && sch.months.every((x) => isInt(x, 0, 11)))) fail(t.id + ': bad months');
     if (sch.rules && !(Array.isArray(sch.rules) && sch.rules.every((r) => r && slotsOk(r.slots)))) fail(t.id + ': bad rules');
+    if (!sch.slots.length && !(Array.isArray(sch.rules) && sch.rules.length)) fail(t.id + ': bad schedule');
     const tour = { category: t.category, label: t.name, operator: op.name, live: t.live, days: sch.days, slots: sch.slots, priceCents: t.priceCents, capacity: t.capacity || d.capacity };
     if (sch.rules) tour.rules = sch.rules;
     if (sch.months) tour.months = sch.months;

@@ -39,7 +39,8 @@ function nextRun(sched){
   if(!sched||!sched.days) return null;
   var d=new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate()+1);
   for(var i=0;i<370;i++){
-    if(sched.days.indexOf(d.getDay())!==-1&&(!sched.months||sched.months.indexOf(d.getMonth())!==-1)) return new Date(d);
+    var ds=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+    if(sched.days.indexOf(d.getDay())!==-1&&(!sched.months||sched.months.indexOf(d.getMonth())!==-1)&&getSlots(sched,ds).length) return new Date(d);
     d.setDate(d.getDate()+1);
   }
   return null;
@@ -83,7 +84,8 @@ function calDraw(id){
     var ds=pad(s.y)+'-'+pad(s.m+1)+'-'+pad(day);
     var dow=dt.getDay();
     var past=dt<tmrw;
-    var avail=!past&&s.sched.days.indexOf(dow)!==-1&&(!s.sched.months||s.sched.months.indexOf(s.m)!==-1);
+    var daySlots=getSlots(s.sched,ds);
+    var avail=!past&&s.sched.days.indexOf(dow)!==-1&&(!s.sched.months||s.sched.months.indexOf(s.m)!==-1)&&daySlots.length>0;
     var sel=s.date===ds;
     var tod=dt.getTime()===today.getTime();
     var cls='cal-d'+(past?' past':avail?' yes':' no')+(sel?' picked':'')+(tod&&!sel?' today-ring':'');

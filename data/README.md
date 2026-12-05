@@ -36,7 +36,7 @@ and `category-app.js` (operator cards, schedules) now lives here.
 ```
 
 Rules for the schedule are the same ones `getSlots()` in `category-app.js` and `slotsFor()` in `_shared.js`
-have always used: `mdFrom`/`mdUntil` (month-day, may wrap the year), `from`/`until` (YYYY-MM-DD), and a last rule with only `slots`.
+have always used: `mdFrom`/`mdUntil` (month-day, may wrap the year), `from`/`until` (YYYY-MM-DD, both inclusive), and a last rule with only `slots`. The first matching rule wins. An empty default `slots` list is allowed when `rules` is non-empty: a date that matches no rule then has no times.
 
 ### Who reads it
 

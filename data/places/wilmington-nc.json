@@ -291,7 +291,7 @@
    "categories": [
     "walking-tours"
    ],
-   "blurb": "The Original History & Architecture Tour. Historic Happy Hour Tour. Speakeasy & Prohibition Walking Tour. Christmas Candlelight Victorians Walk",
+   "blurb": "The Original History & Architecture Tour. Historic Happy Hour Tour. Speakeasy & Prohibition Walking Tour. Holiday Victorians by Candlelight",
    "url": "/things-to-do/walking-tours",
    "bookable": [
     {
@@ -311,7 +311,7 @@
     },
     {
      "id": "wwt-candlelight",
-     "name": "Christmas Candlelight Victorians Walk",
+     "name": "Holiday Victorians by Candlelight",
      "price": "per person"
     }
    ],

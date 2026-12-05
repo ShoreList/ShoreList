@@ -190,7 +190,7 @@ Also named by the CVB as annual events but with no month verified here: Beer, Bo
 | The Original History & Architecture Tour | Wilmington Walking Tours (Amanda Leese) | $25 | 1.5-mile loop through the Historic District, 1730s to today |
 | Historic Happy Hour Tour | Wilmington Walking Tours | $30 | three 25-minute bar stops (Gazebo Bar, The Vine, Wine Knot Sky Bar); drinks extra |
 | Speakeasy & Prohibition Walking Tour | Wilmington Walking Tours | $30 | 1880s to 1930s; The Ivey in the Alley, Underfront Co., Blind Elephant |
-| Christmas Candlelight Victorians Walk | Wilmington Walking Tours | $20 | about 90 minutes, one mile, candles provided |
+| Holiday Victorians by Candlelight | Wilmington Walking Tours | $20 | about 1.5 hours, all outdoors, LED candles provided |
 | Carolina Beach History & Mural Walk | Carolina Beach Tours | $30 | 1.5 miles from Carolina Beach Lake Park; includes $5 to Mural Project |
 | Carolina Beach History & Dive Bar Tour | Carolina Beach Tours | $30 | about two hours, one mile, starts at The Sea Witch |
 
