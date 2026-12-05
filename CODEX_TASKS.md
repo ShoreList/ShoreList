@@ -4,6 +4,9 @@ Rules: `AGENTS.md`. Each task is independently testable. "Files" lists the only 
 
 Legend: P0 launch-critical (do before 5 PM Thu), P1 this week, P2 soon, P3 hygiene. Approval column: **none** (engineering, merge per AGENTS rule 1), **owner** (needs RJ), **authorized** (reversible Shopify copy/SEO/merchandising).
 
+### T-hosted-by Candlelight subtitle
+- Owner: Grok/cursor/hosted-by-operator-4b3e. The candlelight card subtitle changes from "Led by Amanda Leese" to "Hosted by Wilmington Walking Tours". Not checkout or Stripe.
+
 ### T-wwt-winter Align Wilmington Walking Tours with the operator calendar
 - Owner: Grok/cursor/wwt-winter-listings-4b3e. Owner-approved Dec 5 2026.
 - Files: `data/operators.json`, generated public files, `category-app.js`, `index.html`, `sw.js`, walking-tour copy, Shore Picks. Not checkout, Stripe, or `cancellationHours`. Museum House combo stays unpublished.
