@@ -23,6 +23,10 @@ const setPct = setsFile.percent || 10;
 }
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const plain = (s) => String(s ?? '').replace(/[\u2013\u2014]/g, ',');
+const seoPath = path.join(root, 'tools', 'shop-seo.json');
+const seoProducts = fs.existsSync(seoPath) ? (JSON.parse(fs.readFileSync(seoPath, 'utf8')).products || {}) : {};
+// A price written into a sentence goes stale. The price element is the only place a number belongs.
+const stripPrice = (s) => String(s || '').replace(/,?\s*(?:from\s+)?\$\d+(?:\.\d{2})?(?=\s*[.,)]|$)/gi, '').replace(/\s{2,}/g, ' ').replace(/\s+([.,])/g, '$1').replace(/\.{2,}/g, '.').trim();
 const handleOf = (url) => {
   const m = /\/products\/([a-z0-9-]+)/i.exec(String(url || ''));
   return m ? m[1].toLowerCase() : '';
@@ -55,6 +59,9 @@ const keep = new Set();
 
 function page(i) {
   const handle = handleOf(i.url);
+  const seo = seoProducts[handle] || {};
+  const docTitle = plain(seo.seoTitle || `${i.name} | ShoreList Shop`);
+  const metaText = plain(stripPrice(seo.seoDescription || i.meta || i.name));
   const canon = `${SITE}/shop/products/${handle}`;
   const price = Number(i.price);
   const from = !!i.from;
@@ -70,7 +77,7 @@ function page(i) {
     '@type': 'Product',
     name: plain(i.name),
     image: i.img,
-    description: plain(i.meta || i.name),
+    description: metaText,
     brand: { '@type': 'Brand', name: i.house && makerOf(i) ? makerOf(i) : 'ShoreList' },
     url: canon,
     offers: offer,
@@ -179,9 +186,9 @@ function page(i) {
 <meta name="theme-color" content="#0E1F33"/>
 <meta name="robots" content="index,follow"/>
 <link rel="canonical" href="${canon}"/>
-<title>${esc(plain(i.name))} | ShoreList Shop</title>
-<meta name="description" content="${esc(plain(i.meta || i.name).slice(0, 180))}"/>
-<meta property="og:title" content="${esc(plain(i.name))}"/><meta property="og:description" content="${esc(plain(i.meta || i.name).slice(0, 180))}"/><meta property="og:type" content="product"/><meta property="og:url" content="${canon}"/>
+<title>${esc(docTitle)}</title>
+<meta name="description" content="${esc(metaText)}"/>
+<meta property="og:title" content="${esc(docTitle)}"/><meta property="og:description" content="${esc(metaText)}"/><meta property="og:type" content="product"/><meta property="og:url" content="${canon}"/>
 <meta property="og:image" content="${esc(i.img)}"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:image" content="${esc(i.img)}"/>
 <link rel="icon" href="/favicon.ico"/><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"/>
 <script>

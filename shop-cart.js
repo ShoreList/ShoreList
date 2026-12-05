@@ -24,6 +24,13 @@
 
   var STORE = 'https://shorelist.myshopify.com';
   var KEY = 'slBag';
+  /* Old catalog ids that now live under a different Shopify handle. Looking the old id up
+     returns 404 from the product function, so the bag and the picker use the current handle. */
+  var ALIAS = {
+    'wrightsville-can-cooler': 'wrightsville-beach-can-cooler',
+    'wrightsville-ornament-2026': 'wrightsville-beach-christmas-ornament-2026'
+  };
+  function canonHandle(h) { h = String(h || '').toLowerCase(); return ALIAS[h] || h; }
   /* Gift note: kept beside the bag, sent with the Shopify cart permalink as the order note (Shopify shows it in the
      order's Notes) plus a gift attribute. Makers print their own packing slips, so the copy never promises it is printed. */
   var GIFT_KEY = 'slBagGift', GIFT_MAX = 200, gift = { on: false, note: '' };
@@ -51,6 +58,16 @@
     var raw;
     try { raw = localStorage.getItem(KEY); } catch (e) { storageAvailable = false; return; }
     try { bag = clean(JSON.parse(raw || '[]')); } catch (e) { bag = []; }
+    /* A restored line the store already marked unavailable, or an old handle, should not
+       reappear as "No longer available" on the next visit. */
+    var cleaned = false;
+    bag = bag.filter(function (l) { if (l && l.gone) { cleaned = true; return false; } return true; });
+    bag.forEach(function (l) {
+      if (!l.handle) return;
+      var next = canonHandle(l.handle);
+      if (next !== l.handle) { l.handle = next; cleaned = true; }
+    });
+    if (cleaned) save();
   }
   function save() {
     if (!storageAvailable) return;
@@ -59,6 +76,13 @@
   /* Re-read the stored bag before changing it to include edits made in another tab. */
   function mutate(fn) { load(); var r = fn(); save(); paintBtn(); return r; }
   load();
+  try {
+    var pre = document.createElement('link');
+    pre.rel = 'preconnect';
+    pre.href = STORE;
+    pre.crossOrigin = 'anonymous';
+    document.head.appendChild(pre);
+  } catch (e) { /* checkout still works without the early connection */ }
 
   function track(n, p) { try { if (typeof window.gtag === 'function') window.gtag('event', n, p || {}); } catch (e) {} }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
@@ -113,7 +137,9 @@
       if (gn) extra.push('note=' + encodeURIComponent('Gift note: ' + gn));
     }
     var params = Object.keys(utm).map(function (key) { return key + '=' + encodeURIComponent(utm[key]); }).concat(extra);
-    path += '?' + params.join('&');
+    /* Do not set checkout[shipping_address][city]. A town name written into that field
+       was sticking onto the shopper's own city, for example SaralandWrightsville Beach. */
+    path += '?' + params.filter(function (p) { return !/^(checkout(?:%5B|\[)shipping_address(?:%5D|\])(?:%5B|\[)city(?:%5D|\])=)/i.test(p); }).join('&');
     return CLEAR_FIRST ? STORE + '/cart/clear?return_to=' + encodeURIComponent(path) : STORE + path;
   }
   function wearable(name) { return /\b(crewneck|tee|hoodie|cap|beanie|hat)\b/i.test(name || ''); }
@@ -332,6 +358,7 @@
     var a = pick.querySelector('#slbagOut'); if (a && pick.open) a.focus();
   }
   function start(handle, url, name, img, seen) {
+    handle = canonHandle(handle);
     var request = ++pickRequest;
     cur = null;
     openD(pick);
@@ -360,8 +387,10 @@
     return r.json();
   }).then(function (j) { variantBook = j && typeof j === 'object' ? j : {}; return variantBook; }).catch(function () { variantBook = {}; return variantBook; });
   function firstSel(p) {
-    var sel = p.options.map(function (o) { return o.values.length === 1 ? o.values[0] : null; });
-    return p.variants.length === 1 ? p.variants[0].options.slice() : sel;
+    var ready = (p.variants || []).filter(function (v) { return v.available && v.options && v.options.length; })[0];
+    if (ready) return ready.options.slice();
+    if (p.variants && p.variants[0] && p.variants[0].options) return p.variants[0].options.slice();
+    return (p.options || []).map(function (o) { return o.values && o.values[0] ? o.values[0] : null; });
   }
   function useProduct(p, handle, url, name, img, seen) {
     if (!p.handle) p.handle = handle;
@@ -373,7 +402,7 @@
      fallback (a link to the product page) until the colors and sizes have loaded, so a tap always works. */
   function mount(el) {
     if (!el || el.__slbag || !el.getAttribute) return;
-    var handle = String(el.getAttribute('data-handle') || '').toLowerCase();
+    var handle = canonHandle(el.getAttribute('data-handle'));
     if (!/^[a-z0-9-]+$/.test(handle)) return;
     el.__slbag = true;
     var s = { inline: true, uid: 'slbagI' + (++inlineSeq), root: el, url: '/shop/products/' + handle, name: el.getAttribute('data-name') || '', img: el.getAttribute('data-img') || '', p: null, sel: [] };
@@ -406,18 +435,34 @@
       .catch(function () { if (request === pickRequest && pick.hasAttribute('open')) fail(url, name); });
   }
   var checked = {};
+  /* Drop a stored line the variant book already knows is gone, without calling the product function. */
+  function dropFromBook(book) {
+    if (!book) return;
+    var changed = false;
+    mutate(function () {
+      bag = bag.filter(function (l) {
+        if (l.out || l.goods || !l.handle || !book[l.handle] || !Array.isArray(book[l.handle].variants)) return true;
+        var v = book[l.handle].variants.filter(function (x) { return String(x.id) === String(l.id); })[0];
+        if (!v || !v.available) { changed = true; return false; }
+        return true;
+      });
+    });
+    if (changed && drawer.open) paintDrawer();
+  }
   function refresh() {
-    var seenH = {};
-    shopLines().forEach(function (l) { if (l.handle && !seenH[l.handle] && !(checked[l.handle] && Date.now() - checked[l.handle] < 60000)) seenH[l.handle] = 1; });
-    Object.keys(seenH).forEach(function (h) {
+    variantWait.then(function (book) {
+      dropFromBook(book);
+      var seenH = {};
+      shopLines().forEach(function (l) {
+        if (!l.handle || seenH[l.handle]) return;
+        if (book && book[l.handle] && Array.isArray(book[l.handle].variants)) return;
+        if (checked[l.handle] && Date.now() - checked[l.handle] < 60000) return;
+        seenH[l.handle] = 1;
+      });
+      Object.keys(seenH).forEach(function (h) {
       fetch('/.netlify/functions/shop-product?handle=' + encodeURIComponent(h))
         .then(function (r) {
-          if (r.status === 404) {
-            return r.json().then(function (body) {
-              if (body && body.error === 'Product not found') return { variants: [] };
-              throw new Error('lookup');
-            });
-          }
+          if (r.status === 404) return { missing: true, variants: [] };
           if (!r.ok) throw new Error('lookup');
           return r.json();
         })
@@ -426,19 +471,23 @@
           checked[h] = Date.now();
           var changed = false;
           mutate(function () {
-            bag.forEach(function (l) {
-              if (l.out || l.goods || l.handle !== h) return;
+            bag = bag.filter(function (l) {
+              if (l.out || l.goods || l.handle !== h) return true;
+              if (p.missing) { changed = true; return false; }
               var v = p.variants.filter(function (x) { return String(x.id) === String(l.id); })[0];
-              var gone = !v || !v.available;
-              if (gone !== !!l.gone) { if (gone) l.gone = true; else delete l.gone; changed = true; }
-              if (v && typeof v.price === 'number' && v.price !== l.price) { l.price = v.price; l.moved = true; changed = true; }
+              if (!v || !v.available) { changed = true; return false; }
+              if (typeof v.price === 'number' && v.price !== l.price) { l.price = v.price; l.moved = true; changed = true; }
+              if (l.gone) { delete l.gone; changed = true; }
+              return true;
             });
           });
           if (changed && drawer.open) { paintDrawer(); }
         })
         .catch(function () { /* offline or function down: keep the bag as it is */ });
+      });
     });
   }
+  variantWait.then(function () { refresh(); });
 
   /* ---------- add a Fourthwall link-out line ---------- */
   function addOut(o) {

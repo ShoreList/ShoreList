@@ -398,12 +398,14 @@ test('shop-cart: blocks confirmed retired items and keeps saved items on a tempo
   const drawer = made.filter((element) => element.tag === 'dialog')[1];
   const html = drawer.querySelector('.slbag-in').innerHTML;
   const saved = JSON.parse(store.slBag);
-  assert.match(html, /No longer available/);
+  assert.doesNotMatch(html, /No longer available/);
+  assert.doesNotMatch(html, /Retired Tee/);
   assert.match(html, /cart\/222:2\?/);
   assert.doesNotMatch(html, /cart\/111/);
   assert.strictEqual(win.ShoreBag.count(), 2);
-  assert.strictEqual(saved[0].gone, true);
-  assert.strictEqual(saved[1].gone, undefined);
+  assert.strictEqual(saved.length, 1);
+  assert.strictEqual(saved[0].handle, 'unconfirmed-cap');
+  assert.strictEqual(saved[0].gone, undefined);
 });
 test('shop-cart: Shopify checkout retains first-touch campaign slugs and excludes unrelated data', () => {
   const { win, store, made } = runCart();

@@ -108,6 +108,7 @@
     { "url": "/shop/azalea-festival", "cluster": "shop", "tier": "T2", "primary": "azalea festival", "also": ["apparel"], "geo": ["Wilmington"] },
     { "url": "/shop/summer", "cluster": "shop", "tier": "T2", "primary": "summer beach apparel", "geo": ["Wrightsville Beach"] },
     { "url": "/shop/gear-and-gifts", "cluster": "shop", "tier": "T2", "primary": "beach gear", "also": ["coastal gifts"], "geo": ["Wilmington"] },
+    { "url": "/shop/collections/gifts-under-40", "cluster": "shop", "tier": "T2", "primary": "gifts", "geo": ["Wilmington", "Wrightsville Beach"] },
     { "url": "/shop/coastal-home-decor", "cluster": "shop", "tier": "T2", "primary": "coastal home decor", "also": ["beach house"], "geo": ["Wilmington", "Wrightsville Beach"] },
     { "url": "/shop/winter-gear", "cluster": "shop", "tier": "T2", "primary": "winter coastal apparel", "also": ["crewnecks"], "geo": ["Wilmington"] },
     { "url": "/shop/surf", "cluster": "shop", "tier": "T2", "primary": "surf and water gear", "geo": ["Wrightsville Beach"] },
