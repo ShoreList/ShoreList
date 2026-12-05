@@ -424,6 +424,15 @@
 
 [[redirects]]
   # force: same reason as /things-to-do above. The canonical hub URL has no trailing slash.
+  # Without this, Netlify 301s /guide and /guide?utm_* to /guide/, which Search Console
+  # reports as "Page with redirect". The rewrite keeps the query string and returns 200.
+  from = "/guide"
+  to = "/guide/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  # force: same reason as /things-to-do above. The canonical hub URL has no trailing slash.
   from = "/shore-picks-2026"
   to = "/shore-picks-2026/index.html"
   status = 200

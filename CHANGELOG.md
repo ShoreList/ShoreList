@@ -6,6 +6,7 @@ Format: newest first. Each future entry: date, PR or action, what changed, evide
 
 ## 2026-12-05
 
+- Sitemap: `/guide` is rewritten to the index with status 200 so the canonical URL no longer 301s to `/guide/`, including when a `utm_` query is present. `lastmod` now follows the last git change for 184 URLs instead of a shared older date. A live crawl of all 233 sitemap URLs found no 5xx. `sw.js` is `sl-v417-2026-12-05`. Rollback: revert the squash commit and bump `sw.js`.
 - Dec 5 release: corrected guide PDFs, Wilmington Christmas Events 2026, Wilmington New Year's Eve 2026, and Shore Picks 2026 (hub plus breakfast and coffee, family activities, and Wrightsville Beach restaurants). `sw.js` was `sl-v415-2026-12-05`.
 - Follow-up: `/shore-picks` links to the 2026 hub. The llms digest now says Picks are editorial and never paid, and that paid Featured cards elsewhere are labeled Featured. Christmas 2026 screen-reader text was checked: each external link has one "(opens in a new tab)" note, with no placeholder or duplicate. `sw.js` is `sl-v416-2026-12-05`. Rollback: revert the squash commit and bump `sw.js`.
 
