@@ -213,6 +213,10 @@ main a:focus-visible,main button:focus-visible,main summary:focus-visible{outlin
 .pick-links a{padding:13px 0!important}
 .ph-credit{padding:12px 8px!important}
 .pick-do a{padding:12px 0}
+/* hero height must not depend on which font is active, so the page below never shifts */
+.hero.ph.tall{min-height:620px!important}
+@media(max-width:900px){.hero.ph.tall{min-height:660px!important;align-items:flex-start!important;padding-top:104px!important}}
+@media(max-width:640px){.hero.ph.tall{min-height:700px!important}}
 .qp+.hub-note{margin-top:22px}
 .legend-note{font-size:.84rem;color:#4A5563;margin:12px 0 0;max-width:900px;line-height:1.55}
 @media(min-width:980px){.picks{grid-template-columns:repeat(2,minmax(0,1fr))}}
