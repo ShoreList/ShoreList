@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04",
+ "updated": "2026-12-05",
  "events": [
   {
    "id": "rooted-in-memory-the-gullah-geechee-visi-2026-06-19",
@@ -29,59 +29,6 @@
    "tickets": "Advance tickets required, $35 per carload; page currently marked SOLD OUT",
    "verified": "https://airliegardens.org/events/enchanted-airlie/",
    "sched": "Nightly Nov 27 to 28 and Dec 1 to 21 (not Nov 29 or 30); timed entry 5:30, 6:30, 7:30, 8:30 pm"
-  },
-  {
-   "id": "a-charlie-brown-christmas-2026-12-04",
-   "title": "A Charlie Brown Christmas",
-   "start": "2026-12-04",
-   "end": "2026-12-04",
-   "venue": "Wilson Center at Cape Fear Community College",
-   "area": "Downtown",
-   "cat": "Family",
-   "url": "https://www.wilsoncentertickets.com/events/detail/a-charlie-brown-christmas-1694955",
-   "source": "curated",
-   "tickets": "Tickets required",
-   "verified": "https://www.wilsoncentertickets.com/"
-  },
-  {
-   "id": "carolina-beach-christmas-parade-2026-12-04",
-   "title": "Carolina Beach Christmas Parade",
-   "start": "2026-12-04",
-   "end": "2026-12-04",
-   "venue": "Lake Park Blvd.",
-   "area": "Carolina Beach",
-   "cat": "Holiday",
-   "url": "https://www.carolinabeach.gov/196/Recreation-Programs",
-   "source": "curated",
-   "time": "7:00 PM",
-   "tickets": "Free to watch (cost not listed)",
-   "verified": "https://www.carolinabeach.gov/196/Recreation-Programs"
-  },
-  {
-   "id": "movies-in-the-park-the-santa-clause-2026-12-04",
-   "title": "Movies in the Park: The Santa Clause",
-   "start": "2026-12-04",
-   "end": "2026-12-04",
-   "venue": "Town of Wrightsville Beach park (exact location not stated on source)",
-   "area": "Wrightsville Beach",
-   "cat": "Family",
-   "url": "https://townofwrightsvillebeach.com/465/Annual-Events",
-   "source": "curated",
-   "time": "6:00 PM",
-   "verified": "https://townofwrightsvillebeach.com/465/Annual-Events"
-  },
-  {
-   "id": "night-tour-at-the-burgwin-wright-house-2026-12-04",
-   "title": "Night Tour at the Burgwin-Wright House",
-   "start": "2026-12-04",
-   "end": "2026-12-04",
-   "venue": "Burgwin-Wright House and Gardens",
-   "area": "Downtown",
-   "cat": "History",
-   "url": "https://www.burgwinwrighthouse.com/",
-   "source": "curated",
-   "tickets": "Tickets required (price not stated)",
-   "verified": "https://www.burgwinwrighthouse.com/holiday-open-house"
   },
   {
    "id": "a-colonial-apparition-river-cruise-2026-12-05",
