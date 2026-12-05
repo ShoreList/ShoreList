@@ -109,12 +109,22 @@ for (const slug of slugs) {
     .replace('</head>', `<script>window.__CAT=${JSON.stringify(slug)};window.__H1=${JSON.stringify(c.h1)};</script>\n</head>`);
 
   const ops = ctx.OPS[slug] || [];
-  const liveHtml = live.length ? `<noscript><h2>Book now on ShoreList</h2><ul>${live.map((x) => `<li><strong>${esc(strip(x.business))}</strong>${x.operator ? ' with ' + esc(strip(x.operator)) : ''}${x.price ? ' (' + esc(x.price) + ' ' + esc(x.priceLabel || '') + ')' : ''}: ${esc(strip(x.desc))}</li>`).join('')}</ul></noscript>` : '';
-  const status = live.length
+  const firstRule = (x) => ((x.schedule && x.schedule.rules) || []).reduce((a, r) => (!a || r.from < a ? r.from : a), '');
+  const thisSeason = (x) => { const f = firstRule(x); return !!(f && f <= '2027-01-15'); };
+  const monthName = (iso) => ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][+iso.slice(5, 7) - 1];
+  const li = (x, extra) => `<li><strong>${esc(strip(x.business))}</strong>${x.operator ? ' with ' + esc(strip(x.operator)) : ''}${x.price ? ' (' + esc(x.price) + ' ' + esc(x.priceLabel || '') + ')' : ''}: ${esc(strip(x.desc))}${extra || ''}</li>`;
+  const liveHtml = slug === 'walking-tours' && live.length
+    ? `<noscript><h2>Dates this winter</h2><ul>${live.filter(thisSeason).map((x) => li(x)).join('')}</ul>${live.some((x) => !thisSeason(x)) ? `<h2>Returns later</h2><ul>${live.filter((x) => !thisSeason(x)).map((x) => li(x, ' Returns in ' + monthName(firstRule(x)) + '.')).join('')}</ul>` : ''}</noscript>`
+    : live.length ? `<noscript><h2>Book now on ShoreList</h2><ul>${live.map((x) => li(x)).join('')}</ul></noscript>` : '';
+  const status = slug === 'walking-tours'
+    ? `<p>Winter dates are listed above for the tours that are running now. The dive bar tour returns in April. Most tours cancel free up to ${CANCEL_H} hours before.</p>`
+    : live.length
     ? `<p>${live.length === 1 ? 'One experience is' : live.length + ' experiences are'} bookable in this category on ShoreList right now, listed above with dates, times and secure checkout.</p>`
     : `<p>ShoreList is signing local operators in this category now. Add your email above and we will tell you when booking opens. In the meantime, the guide below will help you plan.</p>`;
   // facts row: status comes from the same live data the booking app renders
-  const fact = live.length
+  const fact = slug === 'walking-tours'
+    ? ['on', 'Winter dates open', 'History, candlelight, mural and the bar walks list their next dates above. Most tours cancel free up to ' + CANCEL_H + ' hours before. The candlelight walk offers a reschedule or credit instead, and the Historic Happy Hour has its own 72 hour window. The dive bar tour returns in April', 'See dates']
+    : live.length
     ? ['on', 'Bookable now', (live.length === 1 ? '1 experience' : live.length + ' experiences') + ' with dates, times and secure checkout. Free cancellation up to ' + CANCEL_H + ' hours before your start time', 'Book']
     : slug === 'museums'
       ? ['', 'Visitor guide', 'Tickets, hours and events on the partner page', 'See listing']

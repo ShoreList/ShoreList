@@ -102,7 +102,7 @@ For parking, Freeman Park, lifeguard hours, beach strand rules and town events, 
 - Carolina Beach State Park, 1010 State Park Rd: wild Venus flytraps (protected, never pick), trails, camping, marina. A local guide lists admission as free. (Source: [shorelist.net/wilmington-nc-faq](https://shorelist.net/wilmington-nc-faq); [Go Wilmington NC](https://gowilmingtonnc.com/things-to-do-wilmington-nc/)) [SL]
 - Britt's Donuts: cash only, seasonal (April to October per ShoreList Shore Picks); a local guide says bring cash and eat them hot. Wake N Bake is the gourmet counterpart that sells out early. (Source: [shorelist.net/shore-picks](https://shorelist.net/shore-picks); [Go Wilmington NC](https://gowilmingtonnc.com/things-to-do-wilmington-nc/)) [SL]
 - Dining and bars on ShoreList's list (15 Carolina Beach places in the digest): SeaWitch Cafe & Tiki Bar, Salt Fish, Seaworthy, Michael's Seafood, The Last Resort (14-seat locals' bar), and more. (Source: [shorelist.net/shore-picks](https://shorelist.net/shore-picks)) [SL]
-- ShoreList bookable here: Carolina Beach History & Mural Walk ($30, 1.5 miles from Carolina Beach Lake Park, includes a $5 donation to the Mural Project) and Carolina Beach History & Dive Bar Tour ($30, about two hours, starts at The Sea Witch). Both by Carolina Beach Tours; seasonal. (Source: [shorelist.net/things-to-do/walking-tours](https://shorelist.net/things-to-do/walking-tours)) [SL]
+- ShoreList bookable here: Carolina Beach History & Mural Tour ($30, dates this winter) and Carolina Beach History & Dive Bar Tour ($30, ages 21 and over, returns in April). Both by Carolina Beach Tours. (Source: [shorelist.net/things-to-do/walking-tours](https://shorelist.net/things-to-do/walking-tours)) [SL]
 - Winter on the boardwalk: Boardwalk on Ice, Nov 27 2026 to Jan 3 2027, Wed to Sun, skate rental $15 for 45 minutes (see LF); Island of Lights runs Dec events (LF). (Source: LF > Carolina Beach > Annual events) [V]
 - Blog read on crowds and tips (attributed): the boardwalk block is the busiest, a few blocks north or south thins out fast; Carolina Beach parking is easier than Wrightsville; Pop Pop's Pizza is a late-night option. All UNVERIFIED as measured facts. (Source: [Port City Lowdown](https://portcitylowdown.com/articles/wrightsville-vs-carolina-vs-kure-beach/)) [3P]
 - Lodging examples (not endorsements): Courtyard by Marriott Carolina Beach Oceanfront, Golden Sands, motels, condos and rentals. (Source: [shorelist.net/where-to-stay](https://shorelist.net/where-to-stay)) [SL]
@@ -187,12 +187,12 @@ Also named by the CVB as annual events but with no month verified here: Beer, Bo
 
 | Tour | Provider | Price | Detail |
 | --- | --- | --- | --- |
-| The Original History & Architecture Tour | Wilmington Walking Tours (Amanda Leese) | $25 | 1.5-mile loop through the Historic District, 1730s to today |
+| History & Architecture Walking Tour | Wilmington Walking Tours (Amanda Leese) | $25 | about 1 hr 40 min, 1.5-mile loop, meet outside the Front Street Inn |
 | Historic Happy Hour Tour | Wilmington Walking Tours | $30 | three 25-minute bar stops (Gazebo Bar, The Vine, Wine Knot Sky Bar); drinks extra |
-| Speakeasy & Prohibition Walking Tour | Wilmington Walking Tours | $30 | 1880s to 1930s; The Ivey in the Alley, Underfront Co., Blind Elephant |
+| Speakeasy & Historic Happy Hour Walking Tour | Wilmington Walking Tours | $30 | ages 21 and over, selected evenings, drinks not included |
 | Holiday Victorians by Candlelight | Wilmington Walking Tours | $20 | about 1.5 hours, all outdoors, LED candles provided |
-| Carolina Beach History & Mural Walk | Carolina Beach Tours | $30 | 1.5 miles from Carolina Beach Lake Park; includes $5 to Mural Project |
-| Carolina Beach History & Dive Bar Tour | Carolina Beach Tours | $30 | about two hours, one mile, starts at The Sea Witch |
+| Carolina Beach History & Mural Tour | Carolina Beach Tours | $30 | winter dates on the calendar, ages 10 and over |
+| Carolina Beach History & Dive Bar Tour | Carolina Beach Tours | $30 | ages 21 and over, returns in April, meeting point confirmed with the booking |
 
 (Source for all six: [shorelist.net/things-to-do/walking-tours](https://shorelist.net/things-to-do/walking-tours), schema data) [SL]. Carolina Beach tours are seasonal; the listing shows "4.9 on Viator & TripAdvisor" for the operator (operator claim, not verified). (Source: [shorelist.net/carolina-beach](https://shorelist.net/carolina-beach)) [SL]
 

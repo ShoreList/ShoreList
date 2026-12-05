@@ -46,6 +46,16 @@ function nextRun(sched){
   return null;
 }
 function bookLbl(op){return 'Check Dates &amp; Book <span class="ob-price">'+esc(op.price)+' '+esc(op.priceLabel)+'</span>';}
+/* A tour whose next real date is more than a month away is not running this season. */
+function seasonLater(sched){
+  var nd=nextRun(sched); if(!nd) return null;
+  var soon=new Date(); soon.setHours(0,0,0,0); soon.setDate(soon.getDate()+31);
+  return nd>soon?nd:null;
+}
+function openLbl(op){
+  var nd=seasonLater(op.schedule);
+  return nd?'See '+MN[nd.getMonth()]+' dates':bookLbl(op);
+}
 /* Map link for a meeting point named in the note ("Starts at Front Street Inn."). Search only: no coordinates are invented. */
 /* The note with the map link placed right after the meeting-point sentence. */
 function noteHtml(op){
@@ -274,7 +284,7 @@ function renderPage(){
       if(op.live) h+='<li>'+ico('check')+'<span>Free cancellation up to '+CANCEL_H+' hours before</span></li>';
       h+='</ul>';
       if(op.live){
-        h+='<div class="op-book-row"><button type="button" class="btn-sub" style="width:100%;font-size:1rem;" id="ob-'+oid+'" aria-expanded="false" aria-controls="bf-'+oid+'" onclick="toggleBook(\''+oid+'\')">'+bookLbl(op)+'</button></div>';
+        h+='<div class="op-book-row"><button type="button" class="btn-sub" style="width:100%;font-size:1rem;" id="ob-'+oid+'" aria-expanded="false" aria-controls="bf-'+oid+'" onclick="toggleBook(\''+oid+'\')">'+openLbl(op)+'</button></div>';
       } else {
         h+='<div class="op-book-row"><div class="op-book-note-pre">Bookings open <strong>soon</strong>. Join the early list to lock your spot before we open to the public.</div></div>';
       }
@@ -349,7 +359,7 @@ function toggleBook(id){
   var b=document.getElementById('ob-'+id);
   if(b)b.setAttribute('aria-expanded',open?'true':'false');
   var op=getOp(id);
-  if(b&&op)b.innerHTML=open?'Hide Booking Form &#8593;':bookLbl(op);
+  if(b&&op)b.innerHTML=open?'Hide dates &#8593;':openLbl(op);
   if(open){
     if(!CS[id]&&op)calInit(id,op.schedule);
     updTotal(id);
@@ -527,7 +537,7 @@ if(document.readyState!=='loading')startPage();else document.addEventListener('D
       +'<div style="flex:1;min-width:250px;">'
       +'<div style="font-size:0.66rem;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:#B5362F;margin-bottom:7px;">&#9733; ShoreList Founding Partner</div>'
       +'<div style="font-family:\'Libre Caslon Display\',serif;font-size:1.4rem;font-weight:500;color:#0E1F33;line-height:1.15;margin-bottom:8px;">Wilmington Walking Tours &amp; Carolina Beach Tours</div>'
-      +'<div style="font-size:0.9rem;color:#0E1F33;line-height:1.6;">Led by historian Amanda Leese, these guided strolls bring the history, architecture, art, and local flavor of Wilmington &amp; the Beaches to life. Six tours across downtown and Carolina Beach, now on ShoreList.</div>'+'<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;">'+'</div>'+'<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;">'+'<span style="font-size:0.7rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#0E1F33;">Follow along</span>'+'<a href="https://www.instagram.com/wilmingtonwalkingtours" target="_blank" rel="noopener noreferrer" aria-label="Wilmington Walking Tours on Instagram" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:rgba(14,31,51,0.08);color:#0E1F33;text-decoration:none;"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a>'+'<a href="https://www.facebook.com/wilmingtonwalkingtours" target="_blank" rel="noopener noreferrer" aria-label="Wilmington Walking Tours on Facebook" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:rgba(14,31,51,0.08);color:#0E1F33;text-decoration:none;"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M13.5 21v-7h2.3l.4-2.9h-2.7V9.3c0-.8.3-1.4 1.5-1.4h1.3V5.3c-.6-.1-1.4-.2-2.3-.2-2.3 0-3.8 1.4-3.8 3.9v1.9H7.7V14h2.2v7h3.6z"/></svg></a>'+'<a href="https://www.tiktok.com/@wilmingtonwalkingtours" target="_blank" rel="noopener noreferrer" aria-label="Wilmington Walking Tours on TikTok" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:rgba(14,31,51,0.08);color:#0E1F33;text-decoration:none;"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M16.5 3c.3 2 1.6 3.6 3.5 3.9v2.4c-1.3 0-2.5-.4-3.5-1.1v5.9a5.3 5.3 0 1 1-5.3-5.3c.3 0 .6 0 .9.1v2.5a2.8 2.8 0 1 0 2 2.7V3h2.4z"/></svg></a>'+'</div>'
+      +'<div style="font-size:0.9rem;color:#0E1F33;line-height:1.6;">Hosted by historian Amanda Leese. History, candlelight, mural, and selected bar walks have dates this winter. The dive bar tour returns in April.</div>'+'<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;">'+'</div>'+'<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;">'+'<span style="font-size:0.7rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#0E1F33;">Follow along</span>'+'<a href="https://www.instagram.com/wilmingtonwalkingtours" target="_blank" rel="noopener noreferrer" aria-label="Wilmington Walking Tours on Instagram" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:rgba(14,31,51,0.08);color:#0E1F33;text-decoration:none;"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a>'+'<a href="https://www.facebook.com/wilmingtonwalkingtours" target="_blank" rel="noopener noreferrer" aria-label="Wilmington Walking Tours on Facebook" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:rgba(14,31,51,0.08);color:#0E1F33;text-decoration:none;"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M13.5 21v-7h2.3l.4-2.9h-2.7V9.3c0-.8.3-1.4 1.5-1.4h1.3V5.3c-.6-.1-1.4-.2-2.3-.2-2.3 0-3.8 1.4-3.8 3.9v1.9H7.7V14h2.2v7h3.6z"/></svg></a>'+'<a href="https://www.tiktok.com/@wilmingtonwalkingtours" target="_blank" rel="noopener noreferrer" aria-label="Wilmington Walking Tours on TikTok" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:rgba(14,31,51,0.08);color:#0E1F33;text-decoration:none;"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M16.5 3c.3 2 1.6 3.6 3.5 3.9v2.4c-1.3 0-2.5-.4-3.5-1.1v5.9a5.3 5.3 0 1 1-5.3-5.3c.3 0 .6 0 .9.1v2.5a2.8 2.8 0 1 0 2 2.7V3h2.4z"/></svg></a>'+'</div>'
       +'</div>'
       +'</div>';
     container.insertBefore(b,container.firstChild);

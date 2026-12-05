@@ -50,12 +50,12 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Jet Ski Rentals: Hit the open water on a jet ski. Rentals available at Carolina Beach and Wrightsville Beach. https://shorelist.net/things-to-do/jet-ski-rentals
 - Golf Cart Rentals: Cruise the beach communities in a golf cart. The most fun way to explore the island. https://shorelist.net/things-to-do/golf-cart-rentals
 - Wellness & Spa: Yoga on the beach, reiki, massage, spas, and mindful coastal retreats on the NC coast. https://shorelist.net/things-to-do/wellness
-- The Original History & Architecture Tour: Wilmington Walking Tours · Led by Amanda Leese https://shorelist.net/things-to-do/walking-tours
-- Historic Happy Hour Tour: Wilmington Walking Tours · Led by Amanda Leese https://shorelist.net/things-to-do/walking-tours
-- Speakeasy & Prohibition Walking Tour: Wilmington Walking Tours · Led by Amanda Leese https://shorelist.net/things-to-do/walking-tours
+- History & Architecture Walking Tour: Wilmington Walking Tours · Hosted by Amanda Leese https://shorelist.net/things-to-do/walking-tours
+- Historic Happy Hour Tour: Wilmington Walking Tours · Hosted by Amanda Leese https://shorelist.net/things-to-do/walking-tours
+- Speakeasy & Historic Happy Hour Walking Tour: Wilmington Walking Tours · Hosted by Amanda Leese https://shorelist.net/things-to-do/walking-tours
 - Holiday Victorians by Candlelight: Wilmington Walking Tours · Led by Amanda Leese https://shorelist.net/things-to-do/walking-tours
-- Carolina Beach History & Mural Walk: Carolina Beach Tours · Led by Amanda Leese https://shorelist.net/things-to-do/walking-tours
-- Carolina Beach History & Dive Bar Tour: Carolina Beach Tours · Led by Amanda Leese https://shorelist.net/things-to-do/walking-tours
+- Carolina Beach History & Mural Tour: Carolina Beach Tours · Hosted by Amanda Leese https://shorelist.net/things-to-do/walking-tours
+- Carolina Beach History & Dive Bar Tour: Carolina Beach Tours · Hosted by Amanda Leese https://shorelist.net/things-to-do/walking-tours
 - Things to do in Wilmington, NC: Every tour, activity and rental category for Wilmington and the beaches https://shorelist.net/things-to-do
 - Where to stay in Wilmington, NC: Choosing between downtown, Wrightsville Beach, Carolina Beach, Kure Beach and midtown https://shorelist.net/where-to-stay
 - Wilmington events this weekend: What is on this Friday to Sunday https://shorelist.net/events/this-weekend
@@ -297,9 +297,9 @@ A: Comfortable shoes, water in the warm months and sun protection. Summer aftern
 Q: Is there a Christmas walking tour in Wilmington?
 A: Yes. Holiday Victorians by Candlelight runs on selected December evenings through the downtown historic district. It is about 1.5 hours, all outdoors, and LED candles are provided. [See dates and book](#mc) at the top of this page.
 Q: Are there evening walking tours for adults?
-A: Yes. The Historic Happy Hour Tour and the Speakeasy and Prohibition Walking Tour are 21 and over, run every other Friday evening downtown, and stop at local bars. Drinks are not included. [See dates and book](#mc).
+A: Yes. The Historic Happy Hour and the Speakeasy & Historic Happy Hour Walking Tour are for ages 21 and over and stop at local bars. They run on selected evenings and weekends, with dates and times listed on each tour. Drinks are not included. [See dates and book](#mc).
 Q: Are there walking tours in Carolina Beach?
-A: Yes, from May to September: the Carolina Beach History and Mural Walk starts at Carolina Beach Lake Park, and the History and Dive Bar Tour, for ages 21 and over, starts at The Sea Witch. [See dates and book](#mc).
+A: Yes. Carolina Beach Tours runs a History & Mural Tour with winter dates, and a History & Dive Bar Tour for ages 21 and over that returns in April. Dates are listed on each tour. [See dates and book](#mc).
 
 ### Museums & Attractions in Wilmington, NC (https://shorelist.net/things-to-do/museums)
 Wilmington packs a lot of museums into a small downtown: railroad history, a World War II battleship moored across the river, historic house museums and gardens. They make a good plan for a rainy day or a break from the beach, and most are within a short walk or drive of the Riverwalk.
@@ -686,7 +686,7 @@ Handpicked restaurants, coffee shops and bars. Picks are editorial and never pai
 - Brasserie du Soleil (Wrightsville Beach; French): An airy French brasserie: oysters, frites, and weekend brunch on a sunny, dog-welcoming patio, minutes from the drawbridge.
 - Britt's Donut Shop (Carolina Beach; Donuts): A Boardwalk donut shop since 1939. One item, one secret recipe, hot from the fryer. Cash only, seasonal (Apr to Oct), line's part of the ritual.
 - Wake N Bake Donuts (Carolina Beach; Gourmet Donuts): The gourmet counterweight to Britt's: wild creations like Wake N Bacon and Carolina Sand that routinely sell out before 10am. Go early, go weird.
-- SeaWitch Cafe & Tiki Bar (Carolina Beach; Seafood & Tiki): The classic beach-casual tiki stop: fresh local seafood, and festive energy. Insider move: Carolina Beach Tours meets right here: grab a bite, then walk the island's history with a guide.
+- SeaWitch Cafe & Tiki Bar (Carolina Beach; Seafood & Tiki): The classic beach-casual tiki stop: fresh local seafood, and festive energy. Insider move: The Carolina Beach History & Dive Bar Tour makes a stop here: grab a bite, then walk the island's history with a guide. The tour returns in April.
 - Salt Fish Restaurant & Bar (Carolina Beach; Coastal Seafood): A polished-but-barefoot dinner pick after a beach day.
 - Seaworthy Kitchen + Bar (Carolina Beach; Coastal Kitchen): The newer, polished side of the island's food scene: with a cocktail list to match.
 - Michael's Seafood (Carolina Beach; Seafood): The chowder people cross the bridge for: a Pleasure Island staple for fresh, sustainable seafood done the long way.
@@ -699,7 +699,7 @@ Handpicked restaurants, coffee shops and bars. Picks are editorial and never pai
 - Bespoke Coffee (Downtown Wilmington; Coffee & More): The downtown standard-bearer: Counter Culture beans, plus tea, kombucha, wine and beer. The room everyone ends up meeting in.
 - abrew at Aloft Wilmington (Downtown Wilmington; Coffee Bar): The Riverwalk coffee move: order at the bar, then settle onto a beautiful outdoor patio, or walk your cup straight onto the Riverwalk. The hotel coffee spot that doesn't feel like one.
 - Bitty & Beau's Coffee (Downtown Wilmington; Coffee): More than a coffee shop: a movement that started right here in Wilmington, employing people with intellectual and developmental disabilities and pouring the warmest service on the coast.
-- Concorde Espresso Bar (Downtown Wilmington; Espresso by day, fire pits by night): Espresso and pastries in the morning; an outdoor cocktail garden with fire pits and blankets after dark. Insider move: the 9am Architecture & History tour with Wilmington Walking Tours meets right here: grab a coffee, then walk the historic district with a guide.
+- Concorde Espresso Bar (Downtown Wilmington; Espresso by day, fire pits by night): Espresso and pastries in the morning; an outdoor cocktail garden with fire pits and blankets after dark. Insider move: the morning History & Architecture tour with Wilmington Walking Tours meets right outside at the Front Street Inn: grab a coffee, then walk the historic district with a guide.
 - 24 South Coffee House (Downtown Wilmington; Coffee): The Front Street classic: rustic charm, cozy nooks to tuck into, and a location that makes it the natural first stop of a downtown morning.
 - Maroon Monkey Coffee (Downtown Wilmington; Coffee & Roaster): Family-owned, roasting in-house weekly, and home of the adorable latte flight, the most fun way to try three flavors at once. Bottomless drip for the frugal.
 - Drift Caf (Wrightsville Beach; Coffee & Kitchen): Good coffee and ocean air: the island's morning ritual, with a breakfast menu strong enough to derail your beach schedule.
