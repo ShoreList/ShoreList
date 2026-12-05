@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 480 480" role="img" aria-labelledby="t d">
+  <title id="t">ShoreList Pick 2026</title>
+  <desc id="d">A round navy badge reading ShoreList Pick 2026, rated 4.5 or higher on Google.</desc>
+  <circle cx="240" cy="240" r="228" fill="#0E1F33"/>
+  <circle cx="240" cy="240" r="212" fill="none" stroke="#D9C7A3" stroke-width="3"/>
+  <circle cx="240" cy="240" r="198" fill="none" stroke="#D9C7A3" stroke-width="1" stroke-opacity="0.6"/>
+  <path d="M96 292 C 140 268, 176 316, 220 292 S 300 268, 340 292 S 392 316, 384 296" fill="none" stroke="#D9C7A3" stroke-width="4" stroke-linecap="round"/>
+  <path d="M112 318 C 150 298, 184 336, 224 316 S 296 296, 332 316 S 372 336, 368 322" fill="none" stroke="#D9C7A3" stroke-width="2.5" stroke-linecap="round" stroke-opacity="0.7"/>
+  <text x="240" y="132" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22" letter-spacing="6" fill="#D9C7A3">SHORELIST</text>
+  <text x="240" y="210" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="64" fill="#FFFFFF">Pick</text>
+  <text x="240" y="262" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="44" fill="#D9C7A3">2026</text>
+  <text x="240" y="378" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" letter-spacing="2" fill="#D9C7A3">4.5+ ON GOOGLE &#183; 100+ REVIEWS</text>
+  <text x="240" y="402" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" letter-spacing="1.5" fill="#FFFFFF" fill-opacity="0.8">NOT FOR SALE</text>
+</svg>

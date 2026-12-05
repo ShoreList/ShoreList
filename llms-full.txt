@@ -4,7 +4,7 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 
 ## Topic index: where each kind of question is answered
 - Home: https://shorelist.net/
-- Things to do in Wilmington, NC: https://shorelist.net/things-to-do
+- Things to do in Wilmington, NC: https://shorelist.net/things-to-do https://shorelist.net/shore-picks-2026/family-activities-wilmington
 - Ghost tours: https://shorelist.net/things-to-do/ghost-tours
 - Walking tours: https://shorelist.net/things-to-do/walking-tours
 - Museums: https://shorelist.net/things-to-do/museums
@@ -19,12 +19,12 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Scooter, golf cart and jet ski rentals: https://shorelist.net/things-to-do/scooter-rentals https://shorelist.net/things-to-do/jet-ski-rentals https://shorelist.net/things-to-do/golf-cart-rentals
 - Beach day services: https://shorelist.net/things-to-do/beach-photography https://shorelist.net/things-to-do/beach-picnics https://shorelist.net/things-to-do/beach-chairs https://shorelist.net/things-to-do/wellness
 - Town and beach guides (downtown Wilmington, Wrightsville Beach, Carolina Beach, Kure Beach): https://shorelist.net/downtown https://shorelist.net/wrightsville-beach https://shorelist.net/carolina-beach https://shorelist.net/kure-beach https://shorelist.net/beaches https://shorelist.net/pleasure-island https://shorelist.net/johnnie-mercers-pier
-- Events, including this weekend: https://shorelist.net/events https://shorelist.net/events/this-weekend
+- Events, including this weekend: https://shorelist.net/events https://shorelist.net/events/this-weekend https://shorelist.net/wilmington-christmas-events-2026 https://shorelist.net/wilmington-new-years-eve-2026
 - Where to stay: https://shorelist.net/where-to-stay
 - Trip planning and visitor questions: https://shorelist.net/plan-your-trip https://shorelist.net/wilmington-nc-faq
 - Parking: https://shorelist.net/wilmington-nc-parking
 - Weather, tides and surf conditions: https://shorelist.net/wilmington-weather https://shorelist.net/cams
-- Where to eat: https://shorelist.net/shore-picks
+- Where to eat: https://shorelist.net/shore-picks https://shorelist.net/shore-picks-2026 https://shorelist.net/shore-picks-2026/breakfast-coffee-wilmington https://shorelist.net/shore-picks-2026/wrightsville-beach-restaurants
 - Souvenirs, apparel, gifts and art prints: https://shorelist.net/shop https://shorelist.net/gift-guide https://shorelist.net/shop/wrightsville-beach https://shorelist.net/shop/carolina-beach https://shorelist.net/shop/kure-beach https://shorelist.net/shop/wilmington https://shorelist.net/shop/harbor-goods https://shorelist.net/shop/home-decor https://shorelist.net/shop/christmas https://shorelist.net/shop/azalea-festival https://shorelist.net/shop/summer https://shorelist.net/shop/gear-and-gifts https://shorelist.net/shop/coastal-home-decor https://shorelist.net/shop/winter-gear https://shorelist.net/shop/surf https://shorelist.net/prints https://shorelist.net/wilmington-nc-gifts https://shorelist.net/wrightsville-beach-souvenirs https://shorelist.net/wrightsville-beach-christmas-ornament
 
 ## Experiences and pages
@@ -35,7 +35,7 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Fishing Charters: Half and full-day offshore charters from Carolina Beach and Wrightsville Beach. https://shorelist.net/things-to-do/fishing-charters
 - Kayak Tours: Guided paddle adventures through tidal creeks, salt marshes, and barrier islands of coastal NC. https://shorelist.net/things-to-do/kayak-tours
 - River Cruises: Sunset and sightseeing cruises along the Wilmington waterfront and Cape Fear River. https://shorelist.net/things-to-do/river-cruises
-- Surf Lessons: Learn to surf at Wrightsville Beach with local instructors. All gear included. https://shorelist.net/things-to-do/surf-lessons
+- Surf Lessons: Learn to surf at Wrightsville Beach with local instructors. https://shorelist.net/things-to-do/surf-lessons
 - Paddleboard & SUP: Stand-up paddleboard rentals and guided lessons on the calm coastal waterways. https://shorelist.net/things-to-do/paddleboard
 - Bike Tours: Guided rides through Wilmington's historic districts, riverfront, and beachfront communities. https://shorelist.net/things-to-do/bike-tours
 - Wildlife Tours: Dolphin watches, birding excursions, and guided nature tours along the NC coast. https://shorelist.net/things-to-do/wildlife-tours
@@ -77,7 +77,13 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - The Shore Report newsletter: Free weekly events, itinerary and beach conditions https://shorelist.net/weekly
 - Plan your trip to Wilmington, NC: When to go, where to stay, how far the beaches are and a three-day itinerary https://shorelist.net/plan-your-trip
 - Events: Concerts, festivals, holiday events and things to do https://shorelist.net/events
+- Wilmington Christmas Events 2026: Dated Christmas events in Wilmington and the beaches, Dec 5 to Dec 31, with official sources https://shorelist.net/wilmington-christmas-events-2026
+- New Year's Eve in Wilmington, NC 2026: Countdowns, the Wrightsville Plunge and what is open Dec 31 through Jan 3 https://shorelist.net/wilmington-new-years-eve-2026
 - How we verify events: Where event listings come from, how often they refresh and how to report a correction https://shorelist.net/how-we-verify
+- Shore Picks 2026: Places rated 4.5 or higher on Google with 100+ reviews, dated Dec 4, 2026, with a public method https://shorelist.net/shore-picks-2026
+- Breakfast and coffee in Wilmington, Shore Picks 2026: Nine breakfast and coffee spots with hours and a checked detail https://shorelist.net/shore-picks-2026/breakfast-coffee-wilmington
+- Wrightsville Beach restaurants and cafes, Shore Picks 2026: Nine island spots with hours and a checked detail https://shorelist.net/shore-picks-2026/wrightsville-beach-restaurants
+- Family activities in Wilmington, Shore Picks 2026: Nine family activities with hours, prices and a checked detail https://shorelist.net/shore-picks-2026/family-activities-wilmington
 - Shore Picks: Restaurants, coffee and drinks that locals pick https://shorelist.net/shore-picks
 - Plan my day: Build a coastal itinerary https://shorelist.net/planner
 - Map: Explore Wilmington and the beaches on a map https://shorelist.net/map
@@ -101,10 +107,6 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Shop Surf: 6 pieces: Surf and water gear for Wrightsville Beach and the Cape Fear coast: a surf poncho changing robe, a floating dry backpack, Cressi snorkel sets and a Turkish towel https://shorelist.net/shop/surf
 - Rooted in Memory: The Gullah Geechee Vision of Jonathan Green: Greater Wilmington · Cameron Art Museum https://shorelist.net/events/rooted-in-memory-the-gullah-geechee-visi-2026-06-19.html
 - Enchanted Airlie: 5:30 PM · Greater Wilmington · Airlie Gardens https://shorelist.net/events/enchanted-airlie-2026-11-27.html
-- Public Tour: 1:00 PM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10002075-1796216400-17962182-514a2a56-2026-12-02.html
-- Sing We Now of Christmas: A Joyful Celebration of the Season: Downtown · Wilson Center at Cape Fear Community College https://shorelist.net/events/sing-we-now-of-christmas-a-joyful-celebr-2026-12-02.html
-- Jazz at CAM: Yolanda Rabun: Greater Wilmington · Cameron Art Museum https://shorelist.net/events/jazz-at-cam-yolanda-rabun-2026-12-03.html
-- Mary's Art Explorers: It’s Christmas, Chloe Zoe! with Author and Illustrator Jane Smith: 10:00 AM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10002084-1796292000-17962956-dd2bb0ad-2026-12-03.html
 - A Charlie Brown Christmas: Downtown · Wilson Center at Cape Fear Community College https://shorelist.net/events/a-charlie-brown-christmas-2026-12-04.html
 - Carolina Beach Christmas Parade: 7:00 PM · Carolina Beach · Lake Park Blvd. https://shorelist.net/events/carolina-beach-christmas-parade-2026-12-04.html
 - Movies in the Park: The Santa Clause: 6:00 PM · Wrightsville Beach · Town of Wrightsville Beach park (exact location not stated on source) https://shorelist.net/events/movies-in-the-park-the-santa-clause-2026-12-04.html

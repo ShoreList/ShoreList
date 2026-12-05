@@ -278,7 +278,7 @@ ${NAV}
     <h1>${h1}</h1>
     <p class="ev-lede">${esc(lede)}</p>
     <ul class="hero-facts"><li><b>${list.length}</b> ${list.length === 1 ? 'event listed' : 'events listed'}</li><li>Updated <b>${esc(shortAbbr(data.updated || today))}</b></li></ul>
-    <div class="ev-jump"><a href="/events">All events</a>${AREAS.filter((a) => '/events/' + a.slug !== path).slice(0, 4).map((a) => `<a href="/events/${a.slug}">${esc(a.name)}</a>`).join('')}${path === '/events/this-weekend' ? '' : '<a href="/events/this-weekend">This weekend</a>'}</div>
+    <div class="ev-jump"><a href="/events">All events</a>${AREAS.filter((a) => '/events/' + a.slug !== path).slice(0, 4).map((a) => `<a href="/events/${a.slug}">${esc(a.name)}</a>`).join('')}${path === '/events/this-weekend' ? '' : '<a href="/events/this-weekend">This weekend</a>'}<a href="/wilmington-christmas-events-2026">Christmas events</a><a href="/wilmington-new-years-eve-2026">New Year&#39;s Eve</a></div>
   </div>
   <p class="hero-credit">${photo.credit}</p>
 </header>
@@ -364,7 +364,7 @@ ${NAV}
     <p class="ev-eye"><i></i>Events</p>
     <h1>Wilmington, NC events <em>by month</em></h1>
     <p class="ev-lede">${all.length} upcoming events in Wilmington, Wrightsville Beach, Carolina Beach and Kure Beach${first ? ', from ' + first.name + (last !== first ? ' through ' + last.name : '') : ''}. Pick a month to plan around.</p>
-    <div class="ev-jump"><a href="/events">All events</a><a href="/events/this-weekend">This weekend</a>${AREAS.slice(0, 3).map((a) => `<a href="/events/${a.slug}">${esc(a.name)}</a>`).join('')}</div>
+    <div class="ev-jump"><a href="/events">All events</a><a href="/events/this-weekend">This weekend</a>${AREAS.slice(0, 3).map((a) => `<a href="/events/${a.slug}">${esc(a.name)}</a>`).join('')}<a href="/wilmington-christmas-events-2026">Christmas events</a><a href="/wilmington-new-years-eve-2026">New Year&#39;s Eve</a></div>
   </div>
   <p class="hero-credit">${photo.credit}</p>
 </header>
@@ -499,7 +499,7 @@ ${NAV}
     <p class="ev-eye"><i></i>${esc(e.cat)} event</p>
     <h1>${esc(h1Of(e))}</h1>
     <ul class="hero-facts"><li><time datetime="${esc(e.start)}">${esc(whenFull(e))}</time></li><li>${esc(e.venue)}, ${esc(city)}</li></ul>
-    <div class="ev-jump"><a href="/events/${a.slug}">${esc(a.name)} events</a><a href="/events">All events</a><a href="/events/this-weekend">This weekend</a></div>
+    <div class="ev-jump"><a href="/events/${a.slug}">${esc(a.name)} events</a><a href="/events">All events</a><a href="/events/this-weekend">This weekend</a><a href="/wilmington-christmas-events-2026">Christmas events</a><a href="/wilmington-new-years-eve-2026">New Year&#39;s Eve</a></div>
   </div>
   <p class="hero-credit">${photo.credit}</p>
 </header>
@@ -559,7 +559,7 @@ ${NAV}
     <p class="ev-eye"><i></i>Events</p>
     <h1>How ShoreList <em>verifies</em> events</h1>
     <p class="ev-lede">Where our event listings come from, how often they refresh, and what to do if something is wrong.</p>
-    <div class="ev-jump"><a href="/events">All events</a><a href="/events/this-weekend">This weekend</a></div>
+    <div class="ev-jump"><a href="/events">All events</a><a href="/events/this-weekend">This weekend</a><a href="/wilmington-christmas-events-2026">Christmas events</a><a href="/wilmington-new-years-eve-2026">New Year&#39;s Eve</a></div>
   </div>
   <p class="hero-credit">${photo.credit}</p>
 </header>

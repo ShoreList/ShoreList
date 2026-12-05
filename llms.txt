@@ -13,6 +13,8 @@
 - Shop products: each Shopify product has a page at https://shorelist.net/shop/products/<handle> with a canonical on shorelist.net. `/products/<handle>` redirects there. Checkout stays on shorelist.myshopify.com.
 - [Kure Beach](https://shorelist.net/kure-beach)
 - [Events](https://shorelist.net/events): dated local events, updated regularly
+- [Wilmington Christmas Events 2026](https://shorelist.net/wilmington-christmas-events-2026): dated Christmas events from Dec 5 to Dec 31, 2026, with times, posted prices and official source links, last verified Dec 4, 2026
+- [New Year's Eve and Day in Wilmington, 2026 to 2027](https://shorelist.net/wilmington-new-years-eve-2026): countdowns, the Wrightsville Plunge at the Oceanic Pier on Jan 1, and what is open through Jan 3, last verified Dec 4, 2026
 - [Wilmington weather](https://shorelist.net/wilmington-weather): live current conditions, hourly and 7-day forecast, beach, surf and tide report
 - [Live beach cams](https://shorelist.net/cams): official Johnnie Mercer's Pier YouTube cams, a Southport Marina slot, and links out to other local cameras
 - [ShoreList Surf](https://shorelist.net/surf): live surf check for Wrightsville, Carolina and Kure Beach, surf lessons and paddling, and plain guides to a [first surfboard](https://shorelist.net/surf/first-surfboard), [paddleboards and kayaks](https://shorelist.net/surf/paddleboard-and-kayak) and [water safety and rules](https://shorelist.net/surf/know-before-you-go)
@@ -29,6 +31,7 @@
 - [Pleasure Island, NC](https://shorelist.net/pleasure-island): Carolina Beach, Kure Beach and Fort Fisher, with beach and dog rules, state parks, the ferry and what is open, sourced to official pages
 - [Visitor FAQ](https://shorelist.net/wilmington-nc-faq): short answers to common questions about visiting Wilmington, NC and the beaches
 - [Shore Picks](https://shorelist.net/shore-picks): handpicked restaurants, coffee shops and bars by area
+- [Shore Picks 2026](https://shorelist.net/shore-picks-2026): places rated 4.5 or higher on Google with at least 100 reviews, dated Dec 4, 2026, with a public method; lists for [breakfast and coffee in Wilmington](https://shorelist.net/shore-picks-2026/breakfast-coffee-wilmington), [Wrightsville Beach restaurants](https://shorelist.net/shore-picks-2026/wrightsville-beach-restaurants) and [family activities](https://shorelist.net/shore-picks-2026/family-activities-wilmington). No payment buys a Pick.
 - [The Shore Report](https://shorelist.net/weekly): free weekly newsletter with events, an itinerary and beach conditions
 - [AI trip planner](https://shorelist.net/planner)
 - [Map](https://shorelist.net/map)
