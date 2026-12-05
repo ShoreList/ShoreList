@@ -64,7 +64,7 @@ export const CATS = {
     faq: [
       ['How long is a walking tour of downtown Wilmington?', 'Most guided tours run between one and two hours and cover about a mile to a mile and a half at a relaxed pace.'],
       ['What should I bring on a walking tour?', 'Comfortable shoes, water in the warm months and sun protection. Summer afternoons are hot and humid, so morning and evening tours are the most comfortable.'],
-      ['Is there a Christmas walking tour in Wilmington?', 'Yes. The Christmas Candlelight Victorians Walk runs in December only, through the decorated Victorian homes of the downtown historic district, with candles provided. [See dates and book](#mc) at the top of this page.'],
+      ['Is there a Christmas walking tour in Wilmington?', 'Yes. Holiday Victorians by Candlelight runs on selected December evenings through the downtown historic district. It is about 1.5 hours, all outdoors, and LED candles are provided. [See dates and book](#mc) at the top of this page.'],
       ['Are there evening walking tours for adults?', 'Yes. The Historic Happy Hour Tour and the Speakeasy and Prohibition Walking Tour are 21 and over, run every other Friday evening downtown, and stop at local bars. Drinks are not included. [See dates and book](#mc).'],
       ['Are there walking tours in Carolina Beach?', 'Yes, from May to September: the Carolina Beach History and Mural Walk starts at Carolina Beach Lake Park, and the History and Dive Bar Tour, for ages 21 and over, starts at The Sea Witch. [See dates and book](#mc).'],
     ],

@@ -53,7 +53,7 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - The Original History & Architecture Tour: Wilmington Walking Tours · Led by Amanda Leese https://shorelist.net/things-to-do/walking-tours
 - Historic Happy Hour Tour: Wilmington Walking Tours · Led by Amanda Leese https://shorelist.net/things-to-do/walking-tours
 - Speakeasy & Prohibition Walking Tour: Wilmington Walking Tours · Led by Amanda Leese https://shorelist.net/things-to-do/walking-tours
-- Christmas Candlelight Victorians Walk: Wilmington Walking Tours · Led by Amanda Leese https://shorelist.net/things-to-do/walking-tours
+- Holiday Victorians by Candlelight: Wilmington Walking Tours · Led by Amanda Leese https://shorelist.net/things-to-do/walking-tours
 - Carolina Beach History & Mural Walk: Carolina Beach Tours · Led by Amanda Leese https://shorelist.net/things-to-do/walking-tours
 - Carolina Beach History & Dive Bar Tour: Carolina Beach Tours · Led by Amanda Leese https://shorelist.net/things-to-do/walking-tours
 - Things to do in Wilmington, NC: Every tour, activity and rental category for Wilmington and the beaches https://shorelist.net/things-to-do
@@ -108,10 +108,6 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Gifts under $40: Totes, drinkware, pouches, tea towels, a Christmas ornament and stickers from Wilmington and the beaches https://shorelist.net/shop/collections/gifts-under-40
 - Rooted in Memory: The Gullah Geechee Vision of Jonathan Green: Greater Wilmington · Cameron Art Museum https://shorelist.net/events/rooted-in-memory-the-gullah-geechee-visi-2026-06-19.html
 - Enchanted Airlie: 5:30 PM · Greater Wilmington · Airlie Gardens https://shorelist.net/events/enchanted-airlie-2026-11-27.html
-- A Charlie Brown Christmas: Downtown · Wilson Center at Cape Fear Community College https://shorelist.net/events/a-charlie-brown-christmas-2026-12-04.html
-- Carolina Beach Christmas Parade: 7:00 PM · Carolina Beach · Lake Park Blvd. https://shorelist.net/events/carolina-beach-christmas-parade-2026-12-04.html
-- Movies in the Park: The Santa Clause: 6:00 PM · Wrightsville Beach · Town of Wrightsville Beach park (exact location not stated on source) https://shorelist.net/events/movies-in-the-park-the-santa-clause-2026-12-04.html
-- Night Tour at the Burgwin-Wright House: Downtown · Burgwin-Wright House and Gardens https://shorelist.net/events/night-tour-at-the-burgwin-wright-house-2026-12-04.html
 - A Colonial Apparition River Cruise: Downtown · Wilmington Water Tours https://shorelist.net/events/a-colonial-apparition-river-cruise-2026-12-05.html
 - Cape Fear Museum Holiday Gift Workshop: Downtown · Cape Fear Museum https://shorelist.net/events/cape-fear-museum-holiday-gift-workshop-2026-12-05.html
 - Carolina Beach Holiday Market: 9:00 AM · Carolina Beach · Carolina Beach Lake Park https://shorelist.net/events/carolina-beach-holiday-market-2026-12-05.html
@@ -299,7 +295,7 @@ A: Most guided tours run between one and two hours and cover about a mile to a m
 Q: What should I bring on a walking tour?
 A: Comfortable shoes, water in the warm months and sun protection. Summer afternoons are hot and humid, so morning and evening tours are the most comfortable.
 Q: Is there a Christmas walking tour in Wilmington?
-A: Yes. The Christmas Candlelight Victorians Walk runs in December only, through the decorated Victorian homes of the downtown historic district, with candles provided. [See dates and book](#mc) at the top of this page.
+A: Yes. Holiday Victorians by Candlelight runs on selected December evenings through the downtown historic district. It is about 1.5 hours, all outdoors, and LED candles are provided. [See dates and book](#mc) at the top of this page.
 Q: Are there evening walking tours for adults?
 A: Yes. The Historic Happy Hour Tour and the Speakeasy and Prohibition Walking Tour are 21 and over, run every other Friday evening downtown, and stop at local bars. Drinks are not included. [See dates and book](#mc).
 Q: Are there walking tours in Carolina Beach?

@@ -56,6 +56,26 @@ t('category-app.js and create-checkout.js hold no prices, slot tables or capacit
   assert(!/PRICES|CAPS\b/.test(cc) && !/'wwt-original'/.test(cc));
   assert(!/'wwt-original'/.test(fs.readFileSync(new URL('../netlify/functions/_shared.js', import.meta.url), 'utf8')));
 });
+t('wwt-candlelight per-date rules are inclusive, first match wins, and an unmatched date has no times', () => {
+  const tour = shared.getTour('wwt-candlelight');
+  assert.strictEqual(tour.label, 'Holiday Victorians by Candlelight');
+  assert.strictEqual(tour.capacity, 20);
+  assert.deepStrictEqual(shared.slotsFor(tour, '2026-12-05'), ['5:00 PM']);
+  assert.deepStrictEqual(shared.slotsFor(tour, '2026-12-07'), []);
+  assert.deepStrictEqual(shared.slotsFor(tour, '2026-12-08'), ['4:30 PM']);
+  assert.deepStrictEqual(shared.slotsFor(tour, '2026-12-10'), ['4:30 PM', '6:00 PM']);
+  assert.deepStrictEqual(shared.slotsFor(tour, '2026-12-16'), ['6:30 PM']);
+  assert.deepStrictEqual(shared.slotsFor(tour, '2026-12-22'), ['4:30 PM', '6:00 PM']);
+  assert.deepStrictEqual(shared.slotsFor(tour, '2026-12-23'), []);
+  const src = fs.readFileSync(new URL('../category-app.js', import.meta.url), 'utf8');
+  const start = src.indexOf('function getSlots');
+  const end = src.indexOf('function slotDraw');
+  const getSlots = new Function(src.slice(start, end) + '\nreturn getSlots;')();
+  const sched = toPublic(data).categories['walking-tours'].find((t) => t.id === 'wwt-candlelight').schedule;
+  for (const day of ['2026-12-05', '2026-12-07', '2026-12-10', '2026-12-22', '2026-12-23']) {
+    assert.deepStrictEqual(getSlots(sched, day), shared.slotsFor(tour, day), day);
+  }
+});
 t('loader refuses malformed data (bad price, unknown operator, duplicate tour, missing schedule)', () => {
   const src = fs.readFileSync(new URL('../netlify/functions/_shared.js', import.meta.url), 'utf8');
   const m = src.slice(src.indexOf('const isInt'), src.indexOf('// Loaded on first use'));
