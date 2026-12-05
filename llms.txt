@@ -31,6 +31,7 @@
 - [Pleasure Island, NC](https://shorelist.net/pleasure-island): Carolina Beach, Kure Beach and Fort Fisher, with beach and dog rules, state parks, the ferry and what is open, sourced to official pages
 - [Visitor FAQ](https://shorelist.net/wilmington-nc-faq): short answers to common questions about visiting Wilmington, NC and the beaches
 - [Shore Picks](https://shorelist.net/shore-picks): handpicked restaurants, coffee shops and bars by area
+- [Shore Picks 2026](https://shorelist.net/shore-picks-2026): places rated 4.5 or higher on Google with at least 100 reviews, dated Dec 4, 2026, with a public method; lists for [breakfast and coffee in Wilmington](https://shorelist.net/shore-picks-2026/breakfast-coffee-wilmington), [Wrightsville Beach restaurants](https://shorelist.net/shore-picks-2026/wrightsville-beach-restaurants) and [family activities](https://shorelist.net/shore-picks-2026/family-activities-wilmington). No payment buys a Pick.
 - [The Shore Report](https://shorelist.net/weekly): free weekly newsletter with events, an itinerary and beach conditions
 - [AI trip planner](https://shorelist.net/planner)
 - [Map](https://shorelist.net/map)

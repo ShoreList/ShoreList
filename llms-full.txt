@@ -4,7 +4,7 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 
 ## Topic index: where each kind of question is answered
 - Home: https://shorelist.net/
-- Things to do in Wilmington, NC: https://shorelist.net/things-to-do
+- Things to do in Wilmington, NC: https://shorelist.net/things-to-do https://shorelist.net/shore-picks-2026/family-activities-wilmington
 - Ghost tours: https://shorelist.net/things-to-do/ghost-tours
 - Walking tours: https://shorelist.net/things-to-do/walking-tours
 - Museums: https://shorelist.net/things-to-do/museums
@@ -24,7 +24,7 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Trip planning and visitor questions: https://shorelist.net/plan-your-trip https://shorelist.net/wilmington-nc-faq
 - Parking: https://shorelist.net/wilmington-nc-parking
 - Weather, tides and surf conditions: https://shorelist.net/wilmington-weather https://shorelist.net/cams
-- Where to eat: https://shorelist.net/shore-picks
+- Where to eat: https://shorelist.net/shore-picks https://shorelist.net/shore-picks-2026 https://shorelist.net/shore-picks-2026/breakfast-coffee-wilmington https://shorelist.net/shore-picks-2026/wrightsville-beach-restaurants
 - Souvenirs, apparel, gifts and art prints: https://shorelist.net/shop https://shorelist.net/gift-guide https://shorelist.net/shop/wrightsville-beach https://shorelist.net/shop/carolina-beach https://shorelist.net/shop/kure-beach https://shorelist.net/shop/wilmington https://shorelist.net/shop/harbor-goods https://shorelist.net/shop/home-decor https://shorelist.net/shop/christmas https://shorelist.net/shop/azalea-festival https://shorelist.net/shop/summer https://shorelist.net/shop/gear-and-gifts https://shorelist.net/shop/coastal-home-decor https://shorelist.net/shop/winter-gear https://shorelist.net/shop/surf https://shorelist.net/prints https://shorelist.net/wilmington-nc-gifts https://shorelist.net/wrightsville-beach-souvenirs https://shorelist.net/wrightsville-beach-christmas-ornament
 
 ## Experiences and pages
@@ -80,6 +80,10 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Wilmington Christmas Events 2026: Dated Christmas events in Wilmington and the beaches, Dec 5 to Dec 31, with official sources https://shorelist.net/wilmington-christmas-events-2026
 - New Year's Eve in Wilmington, NC 2026: Countdowns, the Wrightsville Plunge and what is open Dec 31 through Jan 3 https://shorelist.net/wilmington-new-years-eve-2026
 - How we verify events: Where event listings come from, how often they refresh and how to report a correction https://shorelist.net/how-we-verify
+- Shore Picks 2026: Places rated 4.5 or higher on Google with 100+ reviews, dated Dec 4, 2026, with a public method https://shorelist.net/shore-picks-2026
+- Breakfast and coffee in Wilmington, Shore Picks 2026: Nine breakfast and coffee spots with hours and a checked detail https://shorelist.net/shore-picks-2026/breakfast-coffee-wilmington
+- Wrightsville Beach restaurants and cafes, Shore Picks 2026: Nine island spots with hours and a checked detail https://shorelist.net/shore-picks-2026/wrightsville-beach-restaurants
+- Family activities in Wilmington, Shore Picks 2026: Nine family activities with hours, prices and a checked detail https://shorelist.net/shore-picks-2026/family-activities-wilmington
 - Shore Picks: Restaurants, coffee and drinks that locals pick https://shorelist.net/shore-picks
 - Plan my day: Build a coastal itinerary https://shorelist.net/planner
 - Map: Explore Wilmington and the beaches on a map https://shorelist.net/map

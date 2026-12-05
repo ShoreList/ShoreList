@@ -5,7 +5,7 @@ import vm from 'node:vm';
 import { loadOperators, publicJson } from './operators-lib.mjs';
 const fails = [];
 const bad = (m) => fails.push(m);
-const pages = fs.readdirSync('.').filter((f) => f.endsWith('.html')).concat(['things-to-do', 'events', 'surf', 'guide'].flatMap((d) => (fs.existsSync(d) ? fs.readdirSync(d).filter((f) => f.endsWith('.html')).map((f) => d + '/' + f) : [])));
+const pages = fs.readdirSync('.').filter((f) => f.endsWith('.html')).concat(['things-to-do', 'events', 'surf', 'guide', 'shore-picks-2026'].flatMap((d) => (fs.existsSync(d) ? fs.readdirSync(d).filter((f) => f.endsWith('.html')).map((f) => d + '/' + f) : [])));
 const noindex = new Set(['404.html', 'offline.html', 'dashboard.html', 'success.html', 'guide-success.html', 'goods-success.html']);
 
 for (const f of pages) {

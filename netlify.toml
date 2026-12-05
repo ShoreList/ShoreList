@@ -423,6 +423,18 @@
   status = 200
 
 [[redirects]]
+  # force: same reason as /things-to-do above. The canonical hub URL has no trailing slash.
+  from = "/shore-picks-2026"
+  to = "/shore-picks-2026/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/shore-picks-2026/:slug"
+  to = "/shore-picks-2026/:slug.html"
+  status = 200
+
+[[redirects]]
   from = "/plan-your-trip"
   to = "/plan-your-trip.html"
   status = 200

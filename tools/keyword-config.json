@@ -117,6 +117,10 @@
     { "url": "/wrightsville-beach-christmas-ornament", "cluster": "shop", "tier": "T1", "primary": "wrightsville beach christmas ornament", "geo": ["Wrightsville Beach"] },
     { "url": "/johnnie-mercers-pier", "cluster": "town", "tier": "T2", "primary": "johnnie mercer's pier", "geo": ["Wrightsville Beach"] },
     { "url": "/wilmington-christmas-events-2026", "cluster": "events", "tier": "T1", "primary": "wilmington christmas events 2026", "geo": ["Wilmington"], "also": ["drone shows"] },
-    { "url": "/wilmington-new-years-eve-2026", "cluster": "events", "tier": "T1", "primary": "new year's eve in wilmington", "geo": ["Wilmington", "NC"], "also": ["wrightsville plunge"] }
+    { "url": "/wilmington-new-years-eve-2026", "cluster": "events", "tier": "T1", "primary": "new year's eve in wilmington", "geo": ["Wilmington", "NC"], "also": ["wrightsville plunge"] },
+    { "url": "/shore-picks-2026", "cluster": "eat", "tier": "T1", "primary": "shore picks 2026", "geo": ["Wilmington"] },
+    { "url": "/shore-picks-2026/breakfast-coffee-wilmington", "cluster": "eat", "tier": "T1", "primary": "breakfast and coffee in wilmington", "geo": ["Wilmington"] },
+    { "url": "/shore-picks-2026/wrightsville-beach-restaurants", "cluster": "eat", "tier": "T1", "primary": "wrightsville beach restaurants", "geo": ["Wrightsville Beach"] },
+    { "url": "/shore-picks-2026/family-activities-wilmington", "cluster": "hub", "tier": "T1", "primary": "family activities in wilmington", "geo": ["Wilmington"] }
   ]
 }
