@@ -59,7 +59,7 @@ try {
   const strip = (s) => String(s || '').replace(/<span class="lbl">[^<]*<\/span>/g, '').replace(/<[^>]*>/g, '').replace(/&mdash;/g, ', ').replace(/&middot;/g, '|').replace(/&amp;/g, '&').replace(/&rsquo;|&#39;/g, "'").replace(/&[a-z#0-9]+;/g, ' ').replace(/\s+/g, ' ').trim();
   const AREA = { downtown: 'Downtown Wilmington', wrightsville: 'Wrightsville Beach', 'carolina-beach': 'Carolina Beach', kure: 'Kure Beach' };
   const cards = sp.split('<article ').slice(1);
-  L.push('', '## Where to eat and drink: Shore Picks (https://shorelist.net/shore-picks)', 'Handpicked restaurants, coffee shops and bars. Editorial picks, not paid placements.');
+  L.push('', '## Where to eat and drink: Shore Picks (https://shorelist.net/shore-picks)', 'Handpicked restaurants, coffee shops and bars. Picks are editorial and never paid. Any paid Featured cards elsewhere on the site are labeled Featured.');
   for (const c of cards) {
     const loc = (c.match(/data-loc="([^"]*)"/) || [])[1], name = strip((c.match(/class="c-name">([\s\S]*?)<\/h3>/) || [])[1]);
     const meta = strip((c.match(/class="c-meta">([\s\S]*?)<\/div>/) || [])[1]).split('|')[0].trim(), why = strip((c.match(/class="c-why">([\s\S]*?)<\/p>/) || [])[1]);
