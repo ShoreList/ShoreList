@@ -4,6 +4,10 @@ Source: `git log origin/main` (308 non-automated commits as of 2026-11-25; the r
 
 Format: newest first. Each future entry: date, PR or action, what changed, evidence (command/exit code), rollback.
 
+## 2026-12-05
+
+- Dec 5 ship: corrected guide PDFs, Wilmington Christmas Events 2026 and New Year's Eve hubs, and Shore Picks 2026 (hub plus three lists). `sw.js` is `sl-v415-2026-12-05`, one step above `sl-v414-2026-12-04`. Rollback: revert the squash commit and bump `sw.js`.
+
 ## 2026-12-04
 
 - Shop banners: the Women's line and the fit note now describe a relaxed unisex fit and keep the size-guide link. The Women's photograph is the Wrightsville Beach shoreline, with the houses and people on the sand. Men's, Unisex and Accessories are cropped onto the pier, the dune walk, and the Kure Beach boardwalk. `sw.js` is `sl-v414-2026-12-04`. Rollback: revert the squash commit and bump `sw.js`.
