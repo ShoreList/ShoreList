@@ -60,48 +60,1759 @@
    "id": "wwt-original",
    "operatorId": "wilmington-walking-tours",
    "category": "walking-tours",
-   "name": "The Original History & Architecture Tour",
+   "name": "History & Architecture Walking Tour",
    "live": true,
-   "headline": "Led by Amanda Leese",
-   "description": "Wilmington 101, from the 1730s to today. Over a relaxed 1.5-mile loop through the Historic District, you'll trace the city's colonial roots, its industry and its complicated past, and the architecture still lining these streets: Colonial, Greek Revival, Queen Anne, and Italianate. A good first tour of the Historic District.",
+   "headline": "Hosted by Amanda Leese",
+   "description": "A local's walk through Wilmington's story from settlement to today. Stroll about 1.5 miles through the National Register Historic District, seeing the town's most notable homes and churches. Topics include Colonial times and the Revolutionary War, the Antebellum period, Victorian architecture, the Civil War, the 1898 Coup, the WWI and WWII boom times, the exodus to the suburbs, and how Wilmington makes its comeback.",
    "priceCents": 2500,
    "priceLabel": "per person",
    "tags": [
     "Wilmington Historic District",
-    "1.75 Hours",
+    "1 Hr 40 Min",
     "1.5-Mile Loop",
-    "All Ages",
     "ShoreList Founding Partner"
    ],
-   "note": "Starts at Front Street Inn. Offered daily except Tuesdays. Secure your spot online.",
+   "note": "Meet outside the Front Street Inn. Offered daily, with times that vary by date. Free cancellation up to 24 hours before. A tour may be cancelled if fewer than 3 guests have booked. Weather call about 2 hours before start: light drizzle is fine, storms are not.",
    "schedule": {
     "days": [
      0,
      1,
+     2,
      3,
      4,
      5,
      6
     ],
-    "slots": [
-     "9:00 AM"
-    ],
+    "slots": [],
     "rules": [
      {
-      "mdFrom": "03-15",
-      "mdUntil": "11-14",
+      "from": "2026-12-05",
+      "until": "2026-12-05",
       "slots": [
-       "9:00 AM"
+       "5:00 PM"
       ]
      },
      {
+      "from": "2026-12-07",
+      "until": "2026-12-07",
       "slots": [
-       "11:30 AM"
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2026-12-08",
+      "until": "2026-12-08",
+      "slots": [
+       "4:30 PM"
+      ]
+     },
+     {
+      "from": "2026-12-09",
+      "until": "2026-12-09",
+      "slots": [
+       "10:00 AM",
+       "4:30 PM"
+      ]
+     },
+     {
+      "from": "2026-12-11",
+      "until": "2026-12-11",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM",
+       "4:30 PM"
+      ]
+     },
+     {
+      "from": "2026-12-12",
+      "until": "2026-12-12",
+      "slots": [
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2026-12-16",
+      "until": "2026-12-16",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2026-12-17",
+      "until": "2026-12-17",
+      "slots": [
+       "4:30 PM"
+      ]
+     },
+     {
+      "from": "2026-12-18",
+      "until": "2026-12-18",
+      "slots": [
+       "12:00 PM",
+       "4:30 PM"
+      ]
+     },
+     {
+      "from": "2026-12-19",
+      "until": "2026-12-19",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM",
+       "4:30 PM"
+      ]
+     },
+     {
+      "from": "2026-12-20",
+      "until": "2026-12-20",
+      "slots": [
+       "4:30 PM"
+      ]
+     },
+     {
+      "from": "2026-12-21",
+      "until": "2026-12-21",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM",
+       "6:00 PM"
+      ]
+     },
+     {
+      "from": "2026-12-22",
+      "until": "2026-12-22",
+      "slots": [
+       "4:30 PM"
+      ]
+     },
+     {
+      "from": "2026-12-23",
+      "until": "2026-12-23",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2026-12-24",
+      "until": "2026-12-24",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2026-12-25",
+      "until": "2026-12-25",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2026-12-26",
+      "until": "2026-12-26",
+      "slots": [
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2026-12-28",
+      "until": "2026-12-28",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2026-12-29",
+      "until": "2026-12-29",
+      "slots": [
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2026-12-30",
+      "until": "2026-12-30",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2026-12-31",
+      "until": "2026-12-31",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-01-02",
+      "until": "2027-01-02",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-01-03",
+      "until": "2027-01-03",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-01-04",
+      "until": "2027-01-04",
+      "slots": [
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-01-05",
+      "until": "2027-01-05",
+      "slots": [
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-01-06",
+      "until": "2027-01-06",
+      "slots": [
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-01-07",
+      "until": "2027-01-07",
+      "slots": [
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-01-08",
+      "until": "2027-01-08",
+      "slots": [
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-01-09",
+      "until": "2027-01-09",
+      "slots": [
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-01-10",
+      "until": "2027-01-10",
+      "slots": [
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-01-11",
+      "until": "2027-01-11",
+      "slots": [
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-01-12",
+      "until": "2027-01-12",
+      "slots": [
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-01-13",
+      "until": "2027-01-13",
+      "slots": [
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-01-14",
+      "until": "2027-01-14",
+      "slots": [
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-01-15",
+      "until": "2027-01-15",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-01-16",
+      "until": "2027-01-16",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-01-17",
+      "until": "2027-01-17",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-01-18",
+      "until": "2027-01-18",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-01-19",
+      "until": "2027-01-19",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-01-20",
+      "until": "2027-01-20",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-01-21",
+      "until": "2027-01-21",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-01-22",
+      "until": "2027-01-22",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-01-23",
+      "until": "2027-01-23",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-01-24",
+      "until": "2027-01-24",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-01-25",
+      "until": "2027-01-25",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-01-26",
+      "until": "2027-01-26",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-01-27",
+      "until": "2027-01-27",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-01-28",
+      "until": "2027-01-28",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-01-29",
+      "until": "2027-01-29",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-01-30",
+      "until": "2027-01-30",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-01-31",
+      "until": "2027-01-31",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-02-01",
+      "until": "2027-02-01",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-02-02",
+      "until": "2027-02-02",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-02-03",
+      "until": "2027-02-03",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-02-04",
+      "until": "2027-02-04",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-02-05",
+      "until": "2027-02-05",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-02-06",
+      "until": "2027-02-06",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-02-07",
+      "until": "2027-02-07",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-02-08",
+      "until": "2027-02-08",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-02-09",
+      "until": "2027-02-09",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-02-10",
+      "until": "2027-02-10",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-02-11",
+      "until": "2027-02-11",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-02-12",
+      "until": "2027-02-12",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-02-13",
+      "until": "2027-02-13",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-02-14",
+      "until": "2027-02-14",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-02-15",
+      "until": "2027-02-15",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-02-16",
+      "until": "2027-02-16",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-02-17",
+      "until": "2027-02-17",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-02-18",
+      "until": "2027-02-18",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-02-19",
+      "until": "2027-02-19",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-02-20",
+      "until": "2027-02-20",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-02-21",
+      "until": "2027-02-21",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-02-22",
+      "until": "2027-02-22",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-02-23",
+      "until": "2027-02-23",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-02-24",
+      "until": "2027-02-24",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-02-25",
+      "until": "2027-02-25",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-02-26",
+      "until": "2027-02-26",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-02-27",
+      "until": "2027-02-27",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-02-28",
+      "until": "2027-02-28",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-03-01",
+      "until": "2027-03-01",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-03-02",
+      "until": "2027-03-02",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-03-03",
+      "until": "2027-03-03",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-03-04",
+      "until": "2027-03-04",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-03-05",
+      "until": "2027-03-05",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-03-06",
+      "until": "2027-03-06",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-03-07",
+      "until": "2027-03-07",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-03-08",
+      "until": "2027-03-08",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-03-09",
+      "until": "2027-03-09",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-03-10",
+      "until": "2027-03-10",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-03-11",
+      "until": "2027-03-11",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-03-12",
+      "until": "2027-03-12",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-03-13",
+      "until": "2027-03-13",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-03-14",
+      "until": "2027-03-14",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-03-15",
+      "until": "2027-03-15",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-03-16",
+      "until": "2027-03-16",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-03-17",
+      "until": "2027-03-17",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-03-18",
+      "until": "2027-03-18",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-03-19",
+      "until": "2027-03-19",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-03-20",
+      "until": "2027-03-20",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-03-21",
+      "until": "2027-03-21",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-03-22",
+      "until": "2027-03-22",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-03-23",
+      "until": "2027-03-23",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-03-24",
+      "until": "2027-03-24",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-03-25",
+      "until": "2027-03-25",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-03-26",
+      "until": "2027-03-26",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-03-27",
+      "until": "2027-03-27",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-03-28",
+      "until": "2027-03-28",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-03-29",
+      "until": "2027-03-29",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-03-30",
+      "until": "2027-03-30",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-03-31",
+      "until": "2027-03-31",
+      "slots": [
+       "10:00 AM",
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-04-01",
+      "until": "2027-04-01",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-04-02",
+      "until": "2027-04-02",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-04-03",
+      "until": "2027-04-03",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-04-04",
+      "until": "2027-04-04",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-04-05",
+      "until": "2027-04-05",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-04-06",
+      "until": "2027-04-06",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-04-07",
+      "until": "2027-04-07",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-04-08",
+      "until": "2027-04-08",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-04-09",
+      "until": "2027-04-09",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-04-10",
+      "until": "2027-04-10",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-04-11",
+      "until": "2027-04-11",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-04-12",
+      "until": "2027-04-12",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-04-13",
+      "until": "2027-04-13",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-04-14",
+      "until": "2027-04-14",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-04-15",
+      "until": "2027-04-15",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-04-16",
+      "until": "2027-04-16",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-04-17",
+      "until": "2027-04-17",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-04-18",
+      "until": "2027-04-18",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-04-19",
+      "until": "2027-04-19",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-04-20",
+      "until": "2027-04-20",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-04-21",
+      "until": "2027-04-21",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-04-22",
+      "until": "2027-04-22",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-04-23",
+      "until": "2027-04-23",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-04-24",
+      "until": "2027-04-24",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-04-25",
+      "until": "2027-04-25",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-04-26",
+      "until": "2027-04-26",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-04-27",
+      "until": "2027-04-27",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-04-28",
+      "until": "2027-04-28",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-04-29",
+      "until": "2027-04-29",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-04-30",
+      "until": "2027-04-30",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-05-01",
+      "until": "2027-05-01",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-05-02",
+      "until": "2027-05-02",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-05-03",
+      "until": "2027-05-03",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-05-04",
+      "until": "2027-05-04",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-05-05",
+      "until": "2027-05-05",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-05-06",
+      "until": "2027-05-06",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-05-07",
+      "until": "2027-05-07",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-05-08",
+      "until": "2027-05-08",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-05-09",
+      "until": "2027-05-09",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-05-10",
+      "until": "2027-05-10",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-05-11",
+      "until": "2027-05-11",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-05-12",
+      "until": "2027-05-12",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-05-13",
+      "until": "2027-05-13",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-05-14",
+      "until": "2027-05-14",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-05-15",
+      "until": "2027-05-15",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-05-16",
+      "until": "2027-05-16",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-05-17",
+      "until": "2027-05-17",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-05-18",
+      "until": "2027-05-18",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-05-19",
+      "until": "2027-05-19",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-05-20",
+      "until": "2027-05-20",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-05-21",
+      "until": "2027-05-21",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-05-22",
+      "until": "2027-05-22",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-05-23",
+      "until": "2027-05-23",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-05-24",
+      "until": "2027-05-24",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-05-25",
+      "until": "2027-05-25",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-05-26",
+      "until": "2027-05-26",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-05-27",
+      "until": "2027-05-27",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-05-28",
+      "until": "2027-05-28",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-05-29",
+      "until": "2027-05-29",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-05-30",
+      "until": "2027-05-30",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-05-31",
+      "until": "2027-05-31",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-06-01",
+      "until": "2027-06-01",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-06-02",
+      "until": "2027-06-02",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-06-03",
+      "until": "2027-06-03",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-06-04",
+      "until": "2027-06-04",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-06-05",
+      "until": "2027-06-05",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-06-06",
+      "until": "2027-06-06",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-06-07",
+      "until": "2027-06-07",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-06-08",
+      "until": "2027-06-08",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-06-09",
+      "until": "2027-06-09",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-06-10",
+      "until": "2027-06-10",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-06-11",
+      "until": "2027-06-11",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-06-12",
+      "until": "2027-06-12",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-06-13",
+      "until": "2027-06-13",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-06-14",
+      "until": "2027-06-14",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-06-15",
+      "until": "2027-06-15",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-06-16",
+      "until": "2027-06-16",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-06-17",
+      "until": "2027-06-17",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-06-18",
+      "until": "2027-06-18",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-06-19",
+      "until": "2027-06-19",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-06-20",
+      "until": "2027-06-20",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-06-21",
+      "until": "2027-06-21",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-06-22",
+      "until": "2027-06-22",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-06-23",
+      "until": "2027-06-23",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-06-24",
+      "until": "2027-06-24",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-06-25",
+      "until": "2027-06-25",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-06-26",
+      "until": "2027-06-26",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-06-27",
+      "until": "2027-06-27",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-06-28",
+      "until": "2027-06-28",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-06-29",
+      "until": "2027-06-29",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-06-30",
+      "until": "2027-06-30",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-07-01",
+      "until": "2027-07-01",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-07-02",
+      "until": "2027-07-02",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-07-03",
+      "until": "2027-07-03",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-07-04",
+      "until": "2027-07-04",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-07-05",
+      "until": "2027-07-05",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-07-06",
+      "until": "2027-07-06",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-07-07",
+      "until": "2027-07-07",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-07-08",
+      "until": "2027-07-08",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-07-09",
+      "until": "2027-07-09",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-07-10",
+      "until": "2027-07-10",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-07-11",
+      "until": "2027-07-11",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-07-12",
+      "until": "2027-07-12",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-07-13",
+      "until": "2027-07-13",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-07-14",
+      "until": "2027-07-14",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-07-15",
+      "until": "2027-07-15",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-07-16",
+      "until": "2027-07-16",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-07-17",
+      "until": "2027-07-17",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-07-18",
+      "until": "2027-07-18",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-07-19",
+      "until": "2027-07-19",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-07-20",
+      "until": "2027-07-20",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-07-21",
+      "until": "2027-07-21",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-07-22",
+      "until": "2027-07-22",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-07-23",
+      "until": "2027-07-23",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-07-24",
+      "until": "2027-07-24",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-07-25",
+      "until": "2027-07-25",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-07-26",
+      "until": "2027-07-26",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-07-27",
+      "until": "2027-07-27",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-07-28",
+      "until": "2027-07-28",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-07-29",
+      "until": "2027-07-29",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-07-30",
+      "until": "2027-07-30",
+      "slots": [
+       "10:00 AM"
+      ]
+     },
+     {
+      "from": "2027-07-31",
+      "until": "2027-07-31",
+      "slots": [
+       "10:00 AM"
       ]
      }
+    ],
+    "months": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     11
     ]
    },
-   "capacity": 24
+   "capacity": 10
   },
   {
    "id": "wwt-happyhour",
@@ -109,37 +1820,51 @@
    "category": "walking-tours",
    "name": "Historic Happy Hour Tour",
    "live": true,
-   "headline": "Led by Amanda Leese",
-   "description": "A little history, a little libation. This stroll pairs a mini history lesson, from Wilmington's founding through the 20th century, with three 25-minute stops at downtown bars. Begin at the Gazebo Bar, wind through The Vine, and finish at the Wine Knot Sky Bar. Drinks are on you.",
+   "headline": "Hosted by Amanda Leese",
+   "description": "A history tour for the adults. It is the same 1.5-mile stroll through the National Register Historic District as the History & Architecture Tour, with a start, a mid-point and a finishing stop at local watering holes. Ages 21 and over. Drinks are not included.",
    "priceCents": 3000,
    "priceLabel": "per person",
    "tags": [
     "Wilmington Historic District",
     "21+",
-    "Every Other Friday",
+    "About 2 Hr 15 Min",
     "Three Bar Stops",
     "ShoreList Founding Partner"
    ],
-   "note": "Drinks not included. Every other Friday. Times vary seasonally.",
+   "note": "Drinks not included. Minimum 4 people per tour. Cancellations outside of 72 hours are refundable. Dates and times vary.",
    "schedule": {
     "days": [
-     5
+     0,
+     3,
+     6
     ],
-    "slots": [
-     "6:00 PM"
-    ],
+    "slots": [],
     "rules": [
      {
-      "until": "2026-09-04",
+      "from": "2026-12-27",
+      "until": "2026-12-27",
       "slots": [
-       "6:00 PM"
+       "4:00 PM"
       ]
      },
      {
+      "from": "2026-12-30",
+      "until": "2026-12-30",
       "slots": [
-       "5:00 PM"
+       "4:00 PM"
+      ]
+     },
+     {
+      "from": "2027-01-02",
+      "until": "2027-01-02",
+      "slots": [
+       "4:00 PM"
       ]
      }
+    ],
+    "months": [
+     0,
+     11
     ]
    },
    "capacity": 16
@@ -148,42 +1873,150 @@
    "id": "wwt-speakeasy",
    "operatorId": "wilmington-walking-tours",
    "category": "walking-tours",
-   "name": "Speakeasy & Prohibition Walking Tour",
+   "name": "Speakeasy & Historic Happy Hour Walking Tour",
    "live": true,
-   "headline": "Led by Amanda Leese",
-   "description": "Step into Wilmington from the 1880s to the 1930s, the days of Barbary Row and the secret watering holes hidden inside today's restored downtown buildings. The route starts at The Ivey in the Alley, with stops at Underfront Co. and the Blind Elephant. Prohibition never looked so good.",
+   "headline": "Hosted by Amanda Leese",
+   "description": "A fun night out learning about historic Wilmington and stopping for drinks along the way. This guided history tour makes stops at hidden gem speakeasy establishments. Stops change, and may include Docs at The Ivey, Blind Elephant, The Vine, Under Front Company, Wine Knot Sky Bar, C Suite Lounge and Banter. Ages 21 and over.",
    "priceCents": 3000,
    "priceLabel": "per person",
    "tags": [
     "Wilmington Historic District",
     "21+",
-    "Every Other Friday",
-    "Prohibition Era",
+    "About 2.5 Hours",
+    "Speakeasy Stops",
     "ShoreList Founding Partner"
    ],
-   "note": "Drinks not included. Every other Friday. Times vary seasonally.",
+   "note": "Drinks not included, and you can join without drinking. Meeting place changes seasonally and is sent by text or email after booking. Refund up to 24 hours before; inside 24 hours you get credit toward a future tour. Dates and times vary.",
    "schedule": {
     "days": [
-     5
+     0,
+     3,
+     5,
+     6
     ],
-    "slots": [
-     "6:00 PM"
-    ],
+    "slots": [],
     "rules": [
      {
-      "until": "2026-09-04",
+      "from": "2026-12-27",
+      "until": "2026-12-27",
+      "slots": [
+       "4:00 PM"
+      ]
+     },
+     {
+      "from": "2026-12-30",
+      "until": "2026-12-30",
+      "slots": [
+       "4:00 PM"
+      ]
+     },
+     {
+      "from": "2027-01-02",
+      "until": "2027-01-02",
+      "slots": [
+       "4:00 PM"
+      ]
+     },
+     {
+      "from": "2027-02-12",
+      "until": "2027-02-12",
       "slots": [
        "6:00 PM"
       ]
      },
      {
+      "from": "2027-02-13",
+      "until": "2027-02-13",
       "slots": [
-       "5:00 PM"
+       "4:30 PM"
+      ]
+     },
+     {
+      "from": "2027-02-20",
+      "until": "2027-02-20",
+      "slots": [
+       "4:30 PM"
+      ]
+     },
+     {
+      "from": "2027-02-26",
+      "until": "2027-02-26",
+      "slots": [
+       "6:00 PM"
+      ]
+     },
+     {
+      "from": "2027-02-27",
+      "until": "2027-02-27",
+      "slots": [
+       "4:30 PM"
+      ]
+     },
+     {
+      "from": "2027-03-05",
+      "until": "2027-03-05",
+      "slots": [
+       "6:00 PM"
+      ]
+     },
+     {
+      "from": "2027-03-06",
+      "until": "2027-03-06",
+      "slots": [
+       "4:30 PM"
+      ]
+     },
+     {
+      "from": "2027-03-12",
+      "until": "2027-03-12",
+      "slots": [
+       "6:00 PM"
+      ]
+     },
+     {
+      "from": "2027-03-13",
+      "until": "2027-03-13",
+      "slots": [
+       "4:30 PM"
+      ]
+     },
+     {
+      "from": "2027-03-19",
+      "until": "2027-03-19",
+      "slots": [
+       "6:00 PM"
+      ]
+     },
+     {
+      "from": "2027-03-20",
+      "until": "2027-03-20",
+      "slots": [
+       "4:30 PM"
+      ]
+     },
+     {
+      "from": "2027-03-26",
+      "until": "2027-03-26",
+      "slots": [
+       "6:00 PM"
+      ]
+     },
+     {
+      "from": "2027-03-27",
+      "until": "2027-03-27",
+      "slots": [
+       "4:30 PM"
       ]
      }
+    ],
+    "months": [
+     0,
+     1,
+     2,
+     11
     ]
    },
-   "capacity": 16
+   "capacity": 20
   },
   {
    "id": "wwt-candlelight",
@@ -202,7 +2035,7 @@
     "Family Friendly",
     "ShoreList Founding Partner"
    ],
-   "note": "December evenings, times vary by night. LED candles provided. Up to 20 tickets per tour. Pick your start time at checkout.",
+   "note": "December evenings, times vary by night. LED candles provided. Up to 20 tickets per tour. Reschedule or get credit toward a future tour if you cancel up to 24 hours before; this tour is not refundable. Runs in all temperatures, but not in a storm. Pick your start time at checkout.",
    "schedule": {
     "days": [
      0,
@@ -214,22 +2047,12 @@
      6
     ],
     "slots": [],
-    "months": [
-     11
-    ],
     "rules": [
      {
       "from": "2026-12-05",
       "until": "2026-12-05",
       "slots": [
        "5:00 PM"
-      ]
-     },
-     {
-      "from": "2026-12-08",
-      "until": "2026-12-08",
-      "slots": [
-       "4:30 PM"
       ]
      },
      {
@@ -307,6 +2130,9 @@
        "6:00 PM"
       ]
      }
+    ],
+    "months": [
+     11
     ]
    },
    "capacity": 20
@@ -315,36 +2141,474 @@
    "id": "cbt-mural",
    "operatorId": "carolina-beach-tours",
    "category": "walking-tours",
-   "name": "Carolina Beach History & Mural Walk",
+   "name": "Carolina Beach History & Mural Tour",
    "live": true,
-   "headline": "Led by Amanda Leese",
-   "description": "Pleasure Island's story, told through its art. This easygoing 1.5-mile stroll from Carolina Beach Lake Park weaves coastal history together with the Carolina Beach Mural Project, the surf and shag-culture murals that color the town. Your ticket includes a $5 donation to the Mural Project.",
+   "headline": "Hosted by Amanda Leese",
+   "description": "Discover the story of Carolina Beach and its surrounding communities through a walk that blends coastal history with public art. Along the way, the tour highlights a curated collection of murals that reflect the area's heritage, surf and shag culture, and diverse community voices. $5 per person of your ticket is a donation to the non-profit Carolina Beach Mural Project.",
    "priceCents": 3000,
    "priceLabel": "per person",
    "tags": [
     "Carolina Beach",
-    "Seasonal · May to Sep",
-    "1.5 Hours",
-    "Family Friendly",
+    "About 1.5 Hours",
+    "Ages 10+",
     "ShoreList Founding Partner"
    ],
-   "note": "Starts at CB Lake Park. Includes a $5 Mural Project donation.",
+   "note": "Meeting point is confirmed with your booking. Includes a $5 Mural Project donation. Minimum 4 guests to operate; you are contacted the evening before if it is not met. Fully refundable up to 24 hours before. Light drizzle is fine, storms are not.",
    "schedule": {
     "days": [
-     2
+     0,
+     2,
+     4
     ],
-    "slots": [
-     "9:30 AM"
+    "slots": [],
+    "rules": [
+     {
+      "from": "2026-12-13",
+      "until": "2026-12-13",
+      "slots": [
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2026-12-20",
+      "until": "2026-12-20",
+      "slots": [
+       "12:00 PM"
+      ]
+     },
+     {
+      "from": "2027-01-05",
+      "until": "2027-01-05",
+      "slots": [
+       "4:00 PM"
+      ]
+     },
+     {
+      "from": "2027-01-07",
+      "until": "2027-01-07",
+      "slots": [
+       "4:00 PM"
+      ]
+     },
+     {
+      "from": "2027-01-12",
+      "until": "2027-01-12",
+      "slots": [
+       "4:00 PM"
+      ]
+     },
+     {
+      "from": "2027-01-14",
+      "until": "2027-01-14",
+      "slots": [
+       "4:00 PM"
+      ]
+     },
+     {
+      "from": "2027-01-19",
+      "until": "2027-01-19",
+      "slots": [
+       "4:00 PM"
+      ]
+     },
+     {
+      "from": "2027-01-21",
+      "until": "2027-01-21",
+      "slots": [
+       "4:00 PM"
+      ]
+     },
+     {
+      "from": "2027-01-26",
+      "until": "2027-01-26",
+      "slots": [
+       "4:00 PM"
+      ]
+     },
+     {
+      "from": "2027-01-28",
+      "until": "2027-01-28",
+      "slots": [
+       "4:00 PM"
+      ]
+     },
+     {
+      "from": "2027-02-02",
+      "until": "2027-02-02",
+      "slots": [
+       "4:00 PM"
+      ]
+     },
+     {
+      "from": "2027-02-04",
+      "until": "2027-02-04",
+      "slots": [
+       "4:00 PM"
+      ]
+     },
+     {
+      "from": "2027-02-09",
+      "until": "2027-02-09",
+      "slots": [
+       "4:00 PM"
+      ]
+     },
+     {
+      "from": "2027-02-11",
+      "until": "2027-02-11",
+      "slots": [
+       "4:00 PM"
+      ]
+     },
+     {
+      "from": "2027-02-16",
+      "until": "2027-02-16",
+      "slots": [
+       "4:00 PM"
+      ]
+     },
+     {
+      "from": "2027-02-18",
+      "until": "2027-02-18",
+      "slots": [
+       "4:00 PM"
+      ]
+     },
+     {
+      "from": "2027-02-23",
+      "until": "2027-02-23",
+      "slots": [
+       "4:00 PM"
+      ]
+     },
+     {
+      "from": "2027-02-25",
+      "until": "2027-02-25",
+      "slots": [
+       "4:00 PM"
+      ]
+     },
+     {
+      "from": "2027-03-02",
+      "until": "2027-03-02",
+      "slots": [
+       "4:00 PM"
+      ]
+     },
+     {
+      "from": "2027-03-04",
+      "until": "2027-03-04",
+      "slots": [
+       "4:00 PM"
+      ]
+     },
+     {
+      "from": "2027-03-09",
+      "until": "2027-03-09",
+      "slots": [
+       "4:00 PM"
+      ]
+     },
+     {
+      "from": "2027-03-11",
+      "until": "2027-03-11",
+      "slots": [
+       "4:00 PM"
+      ]
+     },
+     {
+      "from": "2027-03-16",
+      "until": "2027-03-16",
+      "slots": [
+       "4:00 PM"
+      ]
+     },
+     {
+      "from": "2027-03-18",
+      "until": "2027-03-18",
+      "slots": [
+       "4:00 PM"
+      ]
+     },
+     {
+      "from": "2027-03-23",
+      "until": "2027-03-23",
+      "slots": [
+       "4:00 PM"
+      ]
+     },
+     {
+      "from": "2027-03-25",
+      "until": "2027-03-25",
+      "slots": [
+       "4:00 PM"
+      ]
+     },
+     {
+      "from": "2027-03-30",
+      "until": "2027-03-30",
+      "slots": [
+       "4:00 PM"
+      ]
+     },
+     {
+      "from": "2027-04-01",
+      "until": "2027-04-01",
+      "slots": [
+       "4:00 PM"
+      ]
+     },
+     {
+      "from": "2027-04-06",
+      "until": "2027-04-06",
+      "slots": [
+       "4:00 PM"
+      ]
+     },
+     {
+      "from": "2027-04-08",
+      "until": "2027-04-08",
+      "slots": [
+       "4:00 PM"
+      ]
+     },
+     {
+      "from": "2027-04-13",
+      "until": "2027-04-13",
+      "slots": [
+       "4:00 PM"
+      ]
+     },
+     {
+      "from": "2027-04-15",
+      "until": "2027-04-15",
+      "slots": [
+       "4:00 PM"
+      ]
+     },
+     {
+      "from": "2027-04-20",
+      "until": "2027-04-20",
+      "slots": [
+       "4:00 PM"
+      ]
+     },
+     {
+      "from": "2027-04-22",
+      "until": "2027-04-22",
+      "slots": [
+       "4:00 PM"
+      ]
+     },
+     {
+      "from": "2027-04-27",
+      "until": "2027-04-27",
+      "slots": [
+       "4:00 PM"
+      ]
+     },
+     {
+      "from": "2027-04-29",
+      "until": "2027-04-29",
+      "slots": [
+       "4:00 PM"
+      ]
+     },
+     {
+      "from": "2027-05-04",
+      "until": "2027-05-04",
+      "slots": [
+       "4:00 PM"
+      ]
+     },
+     {
+      "from": "2027-05-06",
+      "until": "2027-05-06",
+      "slots": [
+       "4:00 PM"
+      ]
+     },
+     {
+      "from": "2027-05-11",
+      "until": "2027-05-11",
+      "slots": [
+       "4:00 PM"
+      ]
+     },
+     {
+      "from": "2027-05-13",
+      "until": "2027-05-13",
+      "slots": [
+       "4:00 PM"
+      ]
+     },
+     {
+      "from": "2027-05-18",
+      "until": "2027-05-18",
+      "slots": [
+       "4:00 PM"
+      ]
+     },
+     {
+      "from": "2027-05-20",
+      "until": "2027-05-20",
+      "slots": [
+       "4:00 PM"
+      ]
+     },
+     {
+      "from": "2027-05-25",
+      "until": "2027-05-25",
+      "slots": [
+       "4:00 PM"
+      ]
+     },
+     {
+      "from": "2027-05-27",
+      "until": "2027-05-27",
+      "slots": [
+       "4:00 PM"
+      ]
+     },
+     {
+      "from": "2027-06-01",
+      "until": "2027-06-01",
+      "slots": [
+       "4:00 PM"
+      ]
+     },
+     {
+      "from": "2027-06-03",
+      "until": "2027-06-03",
+      "slots": [
+       "4:00 PM"
+      ]
+     },
+     {
+      "from": "2027-06-08",
+      "until": "2027-06-08",
+      "slots": [
+       "4:00 PM"
+      ]
+     },
+     {
+      "from": "2027-06-10",
+      "until": "2027-06-10",
+      "slots": [
+       "4:00 PM"
+      ]
+     },
+     {
+      "from": "2027-06-15",
+      "until": "2027-06-15",
+      "slots": [
+       "4:00 PM"
+      ]
+     },
+     {
+      "from": "2027-06-17",
+      "until": "2027-06-17",
+      "slots": [
+       "4:00 PM"
+      ]
+     },
+     {
+      "from": "2027-06-22",
+      "until": "2027-06-22",
+      "slots": [
+       "4:00 PM"
+      ]
+     },
+     {
+      "from": "2027-06-24",
+      "until": "2027-06-24",
+      "slots": [
+       "4:00 PM"
+      ]
+     },
+     {
+      "from": "2027-06-29",
+      "until": "2027-06-29",
+      "slots": [
+       "4:00 PM"
+      ]
+     },
+     {
+      "from": "2027-07-01",
+      "until": "2027-07-01",
+      "slots": [
+       "4:00 PM"
+      ]
+     },
+     {
+      "from": "2027-07-06",
+      "until": "2027-07-06",
+      "slots": [
+       "4:00 PM"
+      ]
+     },
+     {
+      "from": "2027-07-08",
+      "until": "2027-07-08",
+      "slots": [
+       "4:00 PM"
+      ]
+     },
+     {
+      "from": "2027-07-13",
+      "until": "2027-07-13",
+      "slots": [
+       "4:00 PM"
+      ]
+     },
+     {
+      "from": "2027-07-15",
+      "until": "2027-07-15",
+      "slots": [
+       "4:00 PM"
+      ]
+     },
+     {
+      "from": "2027-07-20",
+      "until": "2027-07-20",
+      "slots": [
+       "4:00 PM"
+      ]
+     },
+     {
+      "from": "2027-07-22",
+      "until": "2027-07-22",
+      "slots": [
+       "4:00 PM"
+      ]
+     },
+     {
+      "from": "2027-07-27",
+      "until": "2027-07-27",
+      "slots": [
+       "4:00 PM"
+      ]
+     },
+     {
+      "from": "2027-07-29",
+      "until": "2027-07-29",
+      "slots": [
+       "4:00 PM"
+      ]
+     }
     ],
     "months": [
+     0,
+     1,
+     2,
+     3,
      4,
      5,
      6,
-     7,
-     8
+     11
     ]
    },
-   "capacity": 24
+   "capacity": 20
   },
   {
    "id": "cbt-divebar",
@@ -352,34 +2616,64 @@
    "category": "walking-tours",
    "name": "Carolina Beach History & Dive Bar Tour",
    "live": true,
-   "headline": "Led by Amanda Leese",
-   "description": "The gritty, colorful side of Pleasure Island. Over about two hours and a mile, you'll hit the local spots that built Carolina Beach, starting at The Sea Witch, with stops at the Silver Dollar and the Fat Pelican. History with a little salt.",
+   "headline": "Hosted by Amanda Leese",
+   "description": "Discover the story of Carolina Beach, Pleasure Island and Federal Point, with stops for cold drinks. The tour explores the gritty, colorful side of Carolina Beach through the places where vacationers and longtime locals have gathered for decades, including the Sea Witch, the Silver Dollar and The Fat Pelican. Ages 21 and over.",
    "priceCents": 3000,
    "priceLabel": "per person",
    "tags": [
     "Carolina Beach",
     "21+",
-    "Seasonal · May to Sep",
-    "2 Hours",
+    "About 2 Hr 15 Min",
     "ShoreList Founding Partner"
    ],
-   "note": "Drinks not included. Starts at The Sea Witch.",
+   "note": "Drinks not included. Seasonal, with dates listed as released. Meeting point is confirmed with your booking. Minimum 4 guests to operate. Refundable up to 24 hours before.",
    "schedule": {
     "days": [
-     3
+     5
     ],
-    "slots": [
-     "5:30 PM"
+    "slots": [],
+    "rules": [
+     {
+      "from": "2027-04-02",
+      "until": "2027-04-02",
+      "slots": [
+       "6:00 PM"
+      ]
+     },
+     {
+      "from": "2027-04-09",
+      "until": "2027-04-09",
+      "slots": [
+       "6:00 PM"
+      ]
+     },
+     {
+      "from": "2027-04-16",
+      "until": "2027-04-16",
+      "slots": [
+       "6:00 PM"
+      ]
+     },
+     {
+      "from": "2027-04-23",
+      "until": "2027-04-23",
+      "slots": [
+       "6:00 PM"
+      ]
+     },
+     {
+      "from": "2027-04-30",
+      "until": "2027-04-30",
+      "slots": [
+       "6:00 PM"
+      ]
+     }
     ],
     "months": [
-     4,
-     5,
-     6,
-     7,
-     8
+     3
     ]
    },
-   "capacity": 20
+   "capacity": 16
   },
   {
    "id": "ron-film",

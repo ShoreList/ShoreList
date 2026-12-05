@@ -62,7 +62,8 @@ t('wwt-candlelight per-date rules are inclusive, first match wins, and an unmatc
   assert.strictEqual(tour.capacity, 20);
   assert.deepStrictEqual(shared.slotsFor(tour, '2026-12-05'), ['5:00 PM']);
   assert.deepStrictEqual(shared.slotsFor(tour, '2026-12-07'), []);
-  assert.deepStrictEqual(shared.slotsFor(tour, '2026-12-08'), ['4:30 PM']);
+  assert.deepStrictEqual(shared.slotsFor(tour, '2026-12-08'), []);
+  assert.deepStrictEqual(shared.slotsFor(tour, '2026-12-09'), ['4:30 PM']);
   assert.deepStrictEqual(shared.slotsFor(tour, '2026-12-10'), ['4:30 PM', '6:00 PM']);
   assert.deepStrictEqual(shared.slotsFor(tour, '2026-12-16'), ['6:30 PM']);
   assert.deepStrictEqual(shared.slotsFor(tour, '2026-12-22'), ['4:30 PM', '6:00 PM']);
@@ -72,9 +73,16 @@ t('wwt-candlelight per-date rules are inclusive, first match wins, and an unmatc
   const end = src.indexOf('function slotDraw');
   const getSlots = new Function(src.slice(start, end) + '\nreturn getSlots;')();
   const sched = toPublic(data).categories['walking-tours'].find((t) => t.id === 'wwt-candlelight').schedule;
-  for (const day of ['2026-12-05', '2026-12-07', '2026-12-10', '2026-12-22', '2026-12-23']) {
+  for (const day of ['2026-12-05', '2026-12-08', '2026-12-10', '2026-12-22', '2026-12-23']) {
     assert.deepStrictEqual(getSlots(sched, day), shared.slotsFor(tour, day), day);
   }
+  const dive = shared.getTour('cbt-divebar');
+  assert.deepStrictEqual(shared.slotsFor(dive, '2026-12-16'), []);
+  assert.deepStrictEqual(shared.slotsFor(dive, '2027-01-06'), []);
+  assert.deepStrictEqual(shared.slotsFor(dive, '2027-04-02'), ['6:00 PM']);
+  const history = shared.getTour('wwt-original');
+  assert.deepStrictEqual(shared.slotsFor(history, '2026-12-07'), ['10:00 AM', '12:00 PM']);
+  assert.ok(!shared.slotsFor(history, '2026-12-06').length);
 });
 t('loader refuses malformed data (bad price, unknown operator, duplicate tour, missing schedule)', () => {
   const src = fs.readFileSync(new URL('../netlify/functions/_shared.js', import.meta.url), 'utf8');

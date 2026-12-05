@@ -4,6 +4,10 @@ Rules: `AGENTS.md`. Each task is independently testable. "Files" lists the only 
 
 Legend: P0 launch-critical (do before 5 PM Thu), P1 this week, P2 soon, P3 hygiene. Approval column: **none** (engineering, merge per AGENTS rule 1), **owner** (needs RJ), **authorized** (reversible Shopify copy/SEO/merchandising).
 
+### T-wwt-winter Align Wilmington Walking Tours with the operator calendar
+- Owner: Grok/cursor/wwt-winter-listings-4b3e. Owner-approved Dec 5 2026.
+- Files: `data/operators.json`, generated public files, `category-app.js`, `index.html`, `sw.js`, walking-tour copy, Shore Picks. Not checkout, Stripe, or `cancellationHours`. Museum House combo stays unpublished.
+
 ### T-candlelight Correct Holiday Victorians by Candlelight
 - Owner: Grok/cursor/candlelight-schedule-4b3e. Owner-approved Dec 5 2026.
 - Files: `data/operators.json`, `operators-public.json`, `category-app.js`, `netlify/functions/_shared.js` (empty default slots only), `index.html`, `sw.js`, walking-tour FAQ sources and their generated pages. Not checkout, Stripe, or `cancellationHours`.

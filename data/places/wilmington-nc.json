@@ -291,12 +291,12 @@
    "categories": [
     "walking-tours"
    ],
-   "blurb": "The Original History & Architecture Tour. Historic Happy Hour Tour. Speakeasy & Prohibition Walking Tour. Holiday Victorians by Candlelight",
+   "blurb": "History & Architecture Walking Tour. Historic Happy Hour Tour. Speakeasy & Historic Happy Hour Walking Tour. Holiday Victorians by Candlelight",
    "url": "/things-to-do/walking-tours",
    "bookable": [
     {
      "id": "wwt-original",
-     "name": "The Original History & Architecture Tour",
+     "name": "History & Architecture Walking Tour",
      "price": "per person"
     },
     {
@@ -306,7 +306,7 @@
     },
     {
      "id": "wwt-speakeasy",
-     "name": "Speakeasy & Prohibition Walking Tour",
+     "name": "Speakeasy & Historic Happy Hour Walking Tour",
      "price": "per person"
     },
     {
@@ -325,12 +325,12 @@
    "categories": [
     "walking-tours"
    ],
-   "blurb": "Carolina Beach History & Mural Walk. Carolina Beach History & Dive Bar Tour",
+   "blurb": "Carolina Beach History & Mural Tour. Carolina Beach History & Dive Bar Tour",
    "url": "/things-to-do/walking-tours",
    "bookable": [
     {
      "id": "cbt-mural",
-     "name": "Carolina Beach History & Mural Walk",
+     "name": "Carolina Beach History & Mural Tour",
      "price": "per person"
     },
     {
