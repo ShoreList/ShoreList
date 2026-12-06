@@ -214,6 +214,7 @@ function pad(n){return String(n).padStart(2,'0');}
 /* FORM */
   // Calendar init - bookings coming soon
 function getCat(){return window.__CAT||new URLSearchParams(window.location.search).get('cat')||'';}
+var TOUR_PAGE={'wwt-candlelight':'/tours/holiday-victorians-by-candlelight','wwt-original':'/tours/history-architecture-walking-tour','wwt-happyhour':'/tours/historic-happy-hour-tour','wwt-speakeasy':'/tours/speakeasy-walking-tour','cbt-mural':'/tours/carolina-beach-mural-tour','cbt-divebar':'/tours/carolina-beach-dive-bar-tour'};
 function rich(s){return esc(s).replace(/&lt;(\/?)(em|strong)&gt;/g,'<$1$2>');}
 function esc(s){return String(s).replace(/&(?!#?\w+;)/g,'&amp;').replace(/"/g,'&quot;').replace(/'/g,'&#39;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 
@@ -285,6 +286,7 @@ function renderPage(){
       h+='</ul>';
       if(op.live){
         h+='<div class="op-book-row"><button type="button" class="btn-sub" style="width:100%;font-size:1rem;" id="ob-'+oid+'" aria-expanded="false" aria-controls="bf-'+oid+'" onclick="toggleBook(\''+oid+'\')">'+openLbl(op)+'</button></div>';
+        if(TOUR_PAGE[op.id]) h+='<p class="op-desc"><a href="'+TOUR_PAGE[op.id]+'">Read the tour page</a></p>';
       } else {
         h+='<div class="op-book-row"><div class="op-book-note-pre">Bookings open <strong>soon</strong>. Join the early list to lock your spot before we open to the public.</div></div>';
       }
@@ -464,6 +466,8 @@ var OPS_READY=fetch('/operators-public.json',{credentials:'omit'}).then(function
 function startPage(){
   OPS_READY.then(function(){
     renderPage();
+    var want=new URLSearchParams(window.location.search).get('tour')||'';
+    if(/^[a-z0-9-]+$/.test(want)&&document.getElementById('bf-'+want))toggleBook(want);
     if(OPS_FAILED){var mc=document.getElementById('mc');if(mc)mc.insertAdjacentHTML('afterbegin','<p class="section-sub" role="alert">We could not load the experiences just now. Please refresh the page to try again.</p>');}
   });
 }

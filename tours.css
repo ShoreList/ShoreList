@@ -1,0 +1,11 @@
+.tour-body{max-width:760px;margin:0 auto;padding:28px 20px 64px}
+.tour-crumb{font-size:.82rem;letter-spacing:.04em;margin:0 0 18px}
+.tour-crumb a{color:#0E1F33}
+.tour-sum,.tour-body p{font-size:1.05rem;line-height:1.55}
+.tour-facts,.tour-dates{list-style:none;padding:0;margin:0 0 22px}
+.tour-facts li,.tour-dates li{padding:10px 0;border-bottom:1px solid rgba(14,31,51,.12)}
+.tour-book{display:inline-block;min-height:44px;line-height:44px;padding:0 16px;margin-left:8px;background:#0E1F33;color:#F4F1EA;text-decoration:none}
+.tour-april{padding:12px 14px;background:#F4F1EA;border:1px solid #D9C7A3}
+.tour-body h2{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;font-size:1.6rem;margin:32px 0 10px}
+.tour-body h3{font-size:1.05rem;margin:18px 0 6px}
+.tour-check{font-size:.9rem;color:#5c5348}

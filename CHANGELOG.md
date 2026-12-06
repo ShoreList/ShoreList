@@ -6,6 +6,8 @@ Format: newest first. Each future entry: date, PR or action, what changed, evide
 
 ## 2026-12-06
 
+- Six Founding Partner tour pages at /tours, booked through the existing walking-tours checkout. /this-weekend lists Friday to Sunday from the events file, and it is rebuilt with the events pages. `sw.js` is `sl-v425-2026-12-06`. Rollback: revert the squash commit and bump `sw.js`.
+
 - Duplicate pages now 301 once: /guide/things-to-do, /guide/events, /guide/beaches, /guide/boat-rentals-rides, /holiday-gift-guide, /gift-finder, and /wrightsville-beach-souvenirs. /category?cat= drops the query. The Dec. 3 boat, place, beach, and event lists moved onto the pages they now point at. Wrighty sits on /gift-guide. /guide is the local guides hub. An event page stays up after it ends, says so, and leaves the sitemap 14 days later. `sw.js` is `sl-v424-2026-12-06`. Rollback: revert the squash commit and bump `sw.js`.
 - Homepage: one TravelAgency record for ShoreList, with the four beach towns it covers and only the Instagram and TikTok profiles linked on the site. No street address. The title and H1 say it is the Wilmington NC local guide for tours, events and the shop. The homepage FAQ now answers this weekend, the nearby beaches, beach parking and shop shipping. `sw.js` is `sl-v423-2026-12-06`. Rollback: revert the squash commit and bump `sw.js`.
 
