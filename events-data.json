@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05",
+ "updated": "2026-12-06",
  "events": [
   {
    "id": "rooted-in-memory-the-gullah-geechee-visi-2026-06-19",
@@ -31,44 +31,6 @@
    "sched": "Nightly Nov 27 to 28 and Dec 1 to 21 (not Nov 29 or 30); timed entry 5:30, 6:30, 7:30, 8:30 pm"
   },
   {
-   "id": "a-colonial-apparition-river-cruise-2026-12-05",
-   "title": "A Colonial Apparition River Cruise",
-   "start": "2026-12-05",
-   "end": "2026-12-05",
-   "venue": "Wilmington Water Tours",
-   "area": "Downtown",
-   "cat": "History",
-   "url": "https://www.burgwinwrighthouse.com/",
-   "source": "curated",
-   "tickets": "Tickets required",
-   "verified": "https://www.burgwinwrighthouse.com/holiday-open-house"
-  },
-  {
-   "id": "cape-fear-museum-holiday-gift-workshop-2026-12-05",
-   "title": "Cape Fear Museum Holiday Gift Workshop",
-   "start": "2026-12-05",
-   "end": "2026-12-05",
-   "venue": "Cape Fear Museum",
-   "area": "Downtown",
-   "cat": "Family",
-   "url": "https://capefearmuseum.com/Calendar.aspx",
-   "source": "curated",
-   "verified": "https://capefearmuseum.com/Calendar.aspx"
-  },
-  {
-   "id": "carolina-beach-holiday-market-2026-12-05",
-   "title": "Carolina Beach Holiday Market",
-   "start": "2026-12-05",
-   "end": "2026-12-05",
-   "venue": "Carolina Beach Lake Park",
-   "area": "Carolina Beach",
-   "cat": "Markets",
-   "url": "https://www.carolinabeach.gov/196/Recreation-Programs",
-   "source": "curated",
-   "time": "9:00 AM",
-   "verified": "https://www.carolinabeach.gov/196/Recreation-Programs"
-  },
-  {
    "id": "city-ballet-s-the-nutcracker-2026-12-05",
    "title": "City Ballet's The Nutcracker",
    "start": "2026-12-05",
@@ -80,94 +42,6 @@
    "source": "curated",
    "tickets": "Tickets required",
    "verified": "https://www.wilsoncentertickets.com/"
-  },
-  {
-   "id": "riverwatch-10000325-1796461200-17964612-0ce38b76-2026-12-05",
-   "title": "December 2026 First Saturday Seminar",
-   "start": "2026-12-05",
-   "end": "2026-12-05",
-   "venue": "Cape Fear River Watch Headquarters",
-   "area": "Greater Wilmington",
-   "cat": "Outdoors",
-   "url": "https://capefearriverwatch.org/event/december-2026-first-saturday-seminar/",
-   "source": "riverwatch",
-   "sourceUrl": "https://capefearriverwatch.org/event/december-2026-first-saturday-seminar/",
-   "via": "Cape Fear River Watch events calendar",
-   "time": "9:00 AM"
-  },
-  {
-   "id": "uso-85-2026-12-05",
-   "title": "Hannah Block Historic USO 85th Anniversary Celebration",
-   "start": "2026-12-05",
-   "end": "2026-12-05",
-   "venue": "Hannah Block Historic USO / Community Arts Center",
-   "area": "Downtown",
-   "cat": "History",
-   "url": "https://www.wilmingtondowntown.com/events/",
-   "source": "curated"
-  },
-  {
-   "id": "drones-2026-12-05",
-   "title": "Holidays on Water Drone Shows",
-   "start": "2026-12-05",
-   "end": "2026-12-05",
-   "venue": "Wilmington Riverwalk",
-   "area": "Downtown",
-   "cat": "Holiday",
-   "url": "https://www.wilmingtondowntown.com/events/",
-   "source": "curated"
-  },
-  {
-   "id": "cameron-10002085-1796475600-17964864-678ca0b9-2026-12-05",
-   "title": "Museum School Open House at Ponysaurus",
-   "start": "2026-12-05",
-   "end": "2026-12-05",
-   "venue": "Cameron Art Museum",
-   "area": "Wilmington",
-   "cat": "Arts",
-   "url": "https://cameronartmuseum.org/event/museum-school-open-house-at-ponysaurus/",
-   "source": "cameron",
-   "sourceUrl": "https://cameronartmuseum.org/event/museum-school-open-house-at-ponysaurus/",
-   "via": "Cameron Art Museum events calendar",
-   "time": "1:00 PM"
-  },
-  {
-   "id": "cameron-10002063-1796464800-17964792-15ec5345-2026-12-05",
-   "title": "Music & Mimosas at CAM Café with Roger Davis",
-   "start": "2026-12-05",
-   "end": "2026-12-05",
-   "venue": "Cameron Art Museum",
-   "area": "Wilmington",
-   "cat": "Arts",
-   "url": "https://cameronartmuseum.org/event/music-mimosas-at-cam-cafe2/",
-   "source": "cameron",
-   "sourceUrl": "https://cameronartmuseum.org/event/music-mimosas-at-cam-cafe2/",
-   "via": "Cameron Art Museum events calendar",
-   "time": "10:00 AM"
-  },
-  {
-   "id": "candlelight-2026-12-05",
-   "title": "Old Wilmington Candlelight Tours",
-   "start": "2026-12-05",
-   "end": "2026-12-05",
-   "venue": "Latimer House",
-   "area": "Downtown",
-   "cat": "History",
-   "url": "https://www.wilmingtondowntown.com/events/",
-   "source": "curated"
-  },
-  {
-   "id": "wilmington-historic-half-marathon-10k-an-2026-12-05",
-   "title": "Wilmington Historic Half Marathon, 10K and 5K",
-   "start": "2026-12-05",
-   "end": "2026-12-05",
-   "venue": "Downtown Wilmington",
-   "area": "Downtown",
-   "cat": "Sports",
-   "url": "https://runsignup.com/Race/NC/Wilmington/RunHistoricWilmington",
-   "source": "curated",
-   "tickets": "Registration required",
-   "verified": "https://runsignup.com/Race/RunHistoricWilmington/Page-14"
   },
   {
    "id": "cameron-10002086-1796562000-17965692-5643128b-2026-12-06",
