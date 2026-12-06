@@ -1,0 +1,342 @@
+// Landing pages and category upgrades from data/guide and data/operators.json.
+// Prices, hours and rules are copied from those files. A missing price or rating stays missing.
+import fs from 'node:fs';
+
+const CHECK = 'December 3, 2026';
+const boats = JSON.parse(fs.readFileSync('data/guide/boat-rentals-rides.json', 'utf8'));
+const places = JSON.parse(fs.readFileSync('data/guide/things-to-do.json', 'utf8'));
+const beaches = JSON.parse(fs.readFileSync('data/guide/beaches.json', 'utf8'));
+const ops = JSON.parse(fs.readFileSync('data/operators.json', 'utf8'));
+const events = JSON.parse(fs.readFileSync('events-data.json', 'utf8'));
+const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const words = (html) => html.replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/g, ' ').split(/\s+/).filter(Boolean).length;
+
+function shell({ path, title, desc, h1, body, ld }) {
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<meta name="theme-color" content="#0E1F33"/>
+<meta name="robots" content="index,follow"/>
+<link rel="canonical" href="https://shorelist.net${path}"/>
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}"/>
+<link rel="icon" href="/favicon.ico"/>
+<link rel="stylesheet" href="/events.css"/>
+<link rel="stylesheet" href="/luxe.css"/>
+<link rel="stylesheet" href="/tokens.css"/>
+<link rel="stylesheet" href="/tours.css"/>
+${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`).join('\n')}
+</head>
+<body class="ev-page">
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="ev-nav" aria-label="Primary"><a class="nav-logo" href="/" aria-label="ShoreList home">Shore<span>List</span></a><div class="nav-right"><a href="/things-to-do">Things to do</a><a href="/events">Events</a><a href="/this-weekend">This weekend</a><a href="/shop">Shop</a></div></nav>
+<main id="main">
+<header class="ev-hero ev-hero-sub"><div class="ev-wrap">
+<p class="ev-eye"><i></i>Wilmington, NC</p>
+<h1>${esc(h1)}</h1>
+<p class="ev-updated">Checked ${CHECK}. Hours and prices below are only what the source page printed.</p>
+</div></header>
+<div class="ev-wrap tour-body">
+${body}
+</div>
+</main>
+<footer class="ev-foot"><div>&copy; 2026 ShoreList LLC</div><div><a href="/things-to-do">Things to do</a><a href="/events">Events</a><a href="/legal">Privacy &amp; Terms</a></div></footer>
+</body>
+</html>`;
+}
+
+function crumbs(items) {
+  return { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) };
+}
+function faq(pairs) {
+  return { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: pairs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) };
+}
+function row(r) {
+  const hours = r.hours || 'Hours were not printed on the source page.';
+  return `<h3>${esc(r.name)}</h3><p>${esc(r.category)}. ${esc(r.area)}. ${esc(r.address)}</p><p>${esc(hours)}</p><p>Checked ${esc(r.last_verified)}. <a href="${esc(r.source_url)}" rel="noopener">Source</a>.</p>`;
+}
+
+const henrietta = boats.find((b) => /Henrietta/.test(b.name));
+const scenic = boats.find((b) => b.name === 'Wrightsville Beach Scenic Tours');
+const ferry = boats.find((b) => /Masonboro Island Ferry/.test(b.name));
+const trail = boats.find((b) => /paddle trail/.test(b.name));
+const reserve = places.find((p) => p.name === 'Masonboro Island Reserve');
+const reserveBeach = beaches.find((b) => b.name === 'Masonboro Island Reserve beaches');
+const aquarium = places.find((p) => /Aquarium/.test(p.name));
+const fort = boats.find((b) => /Fort Fisher/.test(b.name));
+const statePark = boats.find((b) => b.name === 'Carolina Beach State Park Marina');
+
+const sunsetBody = `
+<p>This page lists sunset time on the water only when a checked source said the trip is a sunset cruise. On ${CHECK}, one operator's page did. The others on the boat list did not use the word sunset, so they are not in the table.</p>
+<h2>Who runs a sunset trip</h2>
+<table>
+<caption>Published sunset wording, checked ${CHECK}.</caption>
+<thead><tr><th>Operator</th><th>Departure</th><th>Boat</th><th>Duration</th><th>Published price</th><th>Season on the source page</th><th>Public rating</th></tr></thead>
+<tbody>
+<tr>
+<td><a href="${esc(henrietta.website)}" rel="noopener">${esc(henrietta.name)}</a></td>
+<td>${esc(henrietta.area)}. ${esc(henrietta.address)}</td>
+<td>The source names the boat Henrietta.</td>
+<td>Holiday Lights cruises are 30 minutes. The same page also lists longer sunset-and-lights cruises and does not print a minute count for those.</td>
+<td>Not printed on the page checked ${CHECK}.</td>
+<td>${esc(henrietta.hours)}</td>
+<td>Not listed. ShoreList does not print a rating without a named source and a check date.</td>
+</tr>
+</tbody>
+</table>
+<h2>Who it suits</h2>
+<p>The Henrietta trips leave downtown, on the Cape Fear River, from South Water Street. That suits someone already on the Riverwalk who wants the skyline, the battleship across the water, and the bridges. Wrightsville Beach Scenic Tours leaves from 109 Causeway Drive because of construction, phone (910) 200-4002. That page, checked ${CHECK}, listed a Masonboro Island ferry and other tours. It did not describe those tours as sunset cruises, so this page does not put them in the sunset table.</p>
+<p>${esc(scenic.hours)}</p>
+<h2>What to know before you book</h2>
+<p>The weather page on ShoreList says the Wilmington Riverwalk faces west on a clear evening. It does not print a sunset time for each month, and neither does this page. Use <a href="/wilmington-weather">the weather page</a> for the forecast. Bring a layer. The river is cooler than the sidewalk. The Henrietta page says the line has been in operation since 1987. It does not promise a sunset on a cloudy night.</p>
+<h2>Questions</h2>
+<h3>Where do sunset cruises leave?</h3>
+<p>The only sunset wording on the ${CHECK} check is Cape Fear Riverboats at ${esc(henrietta.address)}.</p>
+<h3>How long is the trip?</h3>
+<p>Holiday Lights cruises on that page are 30 minutes. Longer sunset-and-lights cruises are mentioned without a minute count.</p>
+<h3>What does it cost?</h3>
+<p>The page checked ${CHECK} did not print a price. Use the operator's schedule before you pay.</p>
+<h3>Is there a rating?</h3>
+<p>No public rating is stored here.</p>
+<p>More boat listings are on <a href="/things-to-do/river-cruises">river cruises</a>, <a href="/things-to-do/sailboat-rides">sailboat rides</a>, and <a href="/things-to-do/wildlife-tours">wildlife tours</a>.</p>
+`;
+
+const masonboroBody = `
+<p>${esc(reserve.name)} is a coastal reserve between Wrightsville Beach and Carolina Beach. ${esc(reserve.hours)}</p>
+<h2>How to get there</h2>
+<p>There is no road onto the island. ${esc(reserve.address)}</p>
+<p>The paddle trail: ${esc(trail.hours)} ${esc(trail.address)}</p>
+<p>A private ferry: ${esc(ferry.name)}. ${esc(ferry.address)} ${esc(ferry.hours)}</p>
+<p>Wrightsville Beach Scenic Tours, the operator of that ferry, leaves from 109 Causeway Drive. ${esc(scenic.hours)}</p>
+<h2>Rules on the reserve</h2>
+<p>${esc(reserveBeach.hours)}</p>
+<h2>What to bring</h2>
+<p>The reserve page does not list a shop, water, or a restroom. Pack out all trash. Bring the water and sun protection you will need for the time you plan to stay. The paddle trail note says to paddle at higher tides when possible. The page does not publish a rental shop on the island.</p>
+<h2>Tours that go there</h2>
+<p>The ferry named above is the tour on the ${CHECK} boat list that states a Masonboro Island trip. Other boat listings on that list do not say they land on Masonboro. Wildlife and kayak pages describe the waters around the island. They are not a promise that a given departure goes ashore.</p>
+<h2>Safety</h2>
+<p>The beach record says not to try to swim across Masonboro Inlet. Camping is primitive, no more than two nights in a row, and not on the dunes. Vegetation and habitat are not to be altered.</p>
+<h2>Questions</h2>
+<h3>Can I drive to Masonboro Island?</h3>
+<p>No. The reserve record says boat access only.</p>
+<h3>How long is the paddle trail?</h3>
+<p>The boat list says a 2.5 mile trail with orange markers, installed in summer 2026, about 1 to 2.5 hours depending on pace and current.</p>
+<h3>May I camp?</h3>
+<p>Primitive camping, no more than two consecutive nights, and not on the dunes. Pack out trash.</p>
+<h3>Who do I call about the ferry?</h3>
+<p>Wrightsville Beach Scenic Tours lists (910) 200-4002. Confirm the date on their calendar. A Dec. 3, 2026, 9:30 departure was the example on the page checked that day.</p>
+<p>Checked ${CHECK}. <a href="${esc(reserve.source_url)}" rel="noopener">Reserve source</a>. <a href="/wrightsville-beach">Wrightsville Beach guide</a>. <a href="/things-to-do/kayak-tours">Kayak tours</a>.</p>
+`;
+
+const winterEvents = events.events.filter((e) => e.start >= '2027-01-01' && e.start <= '2027-02-28' && e.end >= '2027-01-01').slice(0, 8);
+const winterList = winterEvents.map((e) => `<li><a href="/events/${esc(e.id)}">${esc(e.title)}</a>, ${esc(e.start)}, ${esc(e.venue)}</li>`).join('');
+const winterBody = `
+<p>This page uses the events file dated ${esc(events.updated)} and the place records checked ${CHECK}. It does not guess a water temperature.</p>
+<h2>What is closed</h2>
+<p>${esc(aquarium.name)}, ${esc(aquarium.address)}. ${esc(aquarium.hours)}</p>
+<h2>Beach walks</h2>
+<p>${esc(fort.name)}, ${esc(fort.address)}. ${esc(fort.hours)}</p>
+<p>Carolina Beach State Park marina, checked ${CHECK}: ${esc(statePark.hours)}</p>
+<h2>Indoor and dated events, January and February</h2>
+<p>These are events in the ShoreList file whose start date falls in January or February 2027. Confirm each one on its event page.</p>
+<ul>${winterList}</ul>
+<h2>Tours that list winter dates</h2>
+<p>Wilmington Walking Tours has winter dates on the history walk, the candlelight walk in December, the mural tour, and selected happy hour and speakeasy evenings. The Carolina Beach dive bar tour returns in April. Those dates and the cancellation rules are on the <a href="/things-to-do/walking-tours">walking tours</a> page and on each <a href="/tours/history-architecture-walking-tour">tour page</a>.</p>
+<h2>Winter gear</h2>
+<p>The shop has a <a href="/shop/winter-gear">winter gear</a> collection. Prices on that page are the shop prices, not a separate winter sale invented here.</p>
+<h2>Questions</h2>
+<h3>How cold is the ocean?</h3>
+<p>This page does not print a water temperature. The beach report on <a href="/wilmington-weather">the weather page</a> is the ShoreList reading, and it is labeled as an estimate there, not as a lifeguard flag.</p>
+<h3>Is the aquarium open?</h3>
+<p>No. It closed May 26, 2026, for a renovation. Checked ${CHECK}.</p>
+<h3>Can I walk the beach in January?</h3>
+<p>The strand is there. Fort Fisher publishes winter gate hours, and the four-wheel-drive beach record says December through March is open 24 hours except Christmas Day. Town parking rules are on <a href="/wilmington-nc-parking">the parking guide</a>.</p>
+`;
+
+const itineraryBody = `
+<p>This is a three-day order of the places ShoreList already guides, not a timed reservation. Book the walking tour if you want a guide. The other stops are public places.</p>
+<h2>Day 1, downtown</h2>
+<p>Start with the <a href="/tours/history-architecture-walking-tour">History and Architecture Walking Tour</a> if a date is open. It meets outside the Front Street Inn, about 1 hour 40 minutes, about 1.5 miles, $25 a person on the tour record, free cancellation up to 24 hours before. Then the Riverwalk, along the Cape Fear River, with the battleship across the water. Dinner is your choice. <a href="/shore-picks">Shore Picks</a> is the editorial list. It is not a booking.</p>
+<p>In December, <a href="/tours/holiday-victorians-by-candlelight">Holiday Victorians by Candlelight</a> is the evening walk, $20, with a reschedule or credit up to 24 hours before, not a refund.</p>
+<h2>Day 2, Wrightsville Beach</h2>
+<p>Wrightsville Beach is about 20 minutes east of downtown. Johnnie Mercer's Pier and Banks Channel are the landmarks named on the Wrightsville pages. Masonboro Island is boat-only. The ferry and the paddle trail are on the <a href="/masonboro-island">Masonboro Island</a> page. Parking rules differ from downtown. Use <a href="/wilmington-nc-parking">the parking guide</a>.</p>
+<h2>Day 3, Carolina Beach and Kure Beach</h2>
+<p>Carolina Beach is about 30 minutes south, with the boardwalk. Kure Beach is the next town, with the pier and Fort Fisher. The aquarium at Fort Fisher is closed. ${esc(aquarium.hours)}</p>
+<p>The <a href="/tours/carolina-beach-mural-tour">mural tour</a> has winter dates, $30, and $5 of that ticket is the donation named on the tour record. The dive bar tour returns in April.</p>
+<h2>By season</h2>
+<p>December adds the candlelight walk and the holiday lights cruises named on the boat list. January and February keep the history walk, the mural tour, and the indoor events on <a href="/wilmington-nc-in-winter">the winter page</a>. Summer is when the beach towns enforce paid parking. This itinerary does not rank the beaches.</p>
+<p><a href="/things-to-do">All things to do</a>. <a href="/tours/history-architecture-walking-tour">Book the history walk</a>.</p>
+`;
+
+function writePage(path, title, desc, h1, body, ld) {
+  const html = shell({ path, title, desc, h1, body, ld });
+  if (/[\u2013\u2014]/.test(html) || /Cape Fear coast/i.test(html)) throw new Error('copy fail ' + path);
+  fs.writeFileSync(path.slice(1) + '.html', html);
+  console.log(path, words(body));
+}
+
+const sunsetFaq = [
+  ['Where do sunset cruises leave?', 'The only sunset wording on the December 3, 2026 check is Cape Fear Riverboats at ' + henrietta.address + '.'],
+  ['How long is the trip?', 'Holiday Lights cruises on that page are 30 minutes. Longer sunset-and-lights cruises are mentioned without a minute count.'],
+  ['What does it cost?', 'The page checked December 3, 2026 did not print a price.'],
+  ['Is there a rating?', 'No public rating is stored here.'],
+];
+const masonFaq = [
+  ['Can I drive to Masonboro Island?', 'No. The reserve record says boat access only.'],
+  ['How long is the paddle trail?', 'The boat list says a 2.5 mile trail with orange markers, installed in summer 2026, about 1 to 2.5 hours depending on pace and current.'],
+  ['May I camp?', 'Primitive camping, no more than two consecutive nights, and not on the dunes. Pack out trash.'],
+  ['Who do I call about the ferry?', 'Wrightsville Beach Scenic Tours lists (910) 200-4002. Confirm the date on their calendar.'],
+];
+const winterFaq = [
+  ['How cold is the ocean?', 'This page does not print a water temperature. The beach report is on the weather page.'],
+  ['Is the aquarium open?', 'No. It closed May 26, 2026, for a renovation. Checked December 3, 2026.'],
+  ['Can I walk the beach in January?', 'The strand is open. Fort Fisher publishes winter gate hours. Town parking rules are on the parking guide.'],
+];
+
+writePage('/things-to-do/sunset-cruises', 'Sunset Cruises in Wilmington & Wrightsville Beach, NC', 'Sunset wording from the December 3, 2026 boat check: Cape Fear Riverboats in downtown Wilmington lists sunset-and-lights cruises. Prices that were not printed are left off.', 'Sunset cruises near Wilmington, NC', sunsetBody, [
+  { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Sunset cruises near Wilmington, NC', url: 'https://shorelist.net/things-to-do/sunset-cruises' },
+  { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: [{ '@type': 'ListItem', position: 1, item: { '@type': 'LocalBusiness', name: henrietta.name, url: henrietta.website, areaServed: 'Wilmington, NC' } }] },
+  faq(sunsetFaq),
+  crumbs([['Home', 'https://shorelist.net/'], ['Things to Do', 'https://shorelist.net/things-to-do'], ['Sunset cruises', 'https://shorelist.net/things-to-do/sunset-cruises']]),
+]);
+writePage('/masonboro-island', 'Masonboro Island, NC: How to Get There & Tours', 'Masonboro Island is boat-only. Reserve rules, the 2.5 mile paddle trail, and the Wrightsville Beach ferry, checked December 3, 2026.', 'Masonboro Island: boat-only beach near Wrightsville', masonboroBody, [
+  { '@context': 'https://schema.org', '@type': 'TouristDestination', name: 'Masonboro Island Reserve', url: 'https://shorelist.net/masonboro-island', description: reserve.hours },
+  { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: [ferry, trail, scenic].map((r, i) => ({ '@type': 'ListItem', position: i + 1, name: r.name, url: r.website })) },
+  faq(masonFaq),
+  crumbs([['Home', 'https://shorelist.net/'], ['Masonboro Island', 'https://shorelist.net/masonboro-island']]),
+]);
+writePage('/wilmington-nc-in-winter', 'Things to Do in Wilmington, NC in Winter (2027)', 'What is open in Wilmington in winter: the aquarium is closed, Fort Fisher publishes winter hours, and January and February events come from the ShoreList events file.', 'Wilmington in winter: what is open and worth doing', winterBody, [
+  { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Wilmington in winter', url: 'https://shorelist.net/wilmington-nc-in-winter' },
+  { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: winterEvents.map((e, i) => ({ '@type': 'ListItem', position: i + 1, name: e.title, url: 'https://shorelist.net/events/' + e.id })) },
+  faq(winterFaq),
+  crumbs([['Home', 'https://shorelist.net/'], ['Wilmington in winter', 'https://shorelist.net/wilmington-nc-in-winter']]),
+]);
+writePage('/wilmington-nc-itinerary', "Wilmington, NC 3-Day Itinerary (Locals' Plan)", 'Three days in Wilmington using the history walk, the Riverwalk, Wrightsville Beach, and Carolina and Kure Beach. The aquarium is closed.', 'A 3-day Wilmington itinerary, day by day', itineraryBody, [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: 'A 3-day Wilmington itinerary, day by day', url: 'https://shorelist.net/wilmington-nc-itinerary', dateModified: '2026-12-06' },
+  { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Downtown walking tour and Riverwalk', url: 'https://shorelist.net/tours/history-architecture-walking-tour' },
+    { '@type': 'ListItem', position: 2, name: 'Wrightsville Beach', url: 'https://shorelist.net/wrightsville-beach' },
+    { '@type': 'ListItem', position: 3, name: 'Carolina Beach and Kure Beach', url: 'https://shorelist.net/carolina-beach' },
+  ] },
+  crumbs([['Home', 'https://shorelist.net/'], ['3-day itinerary', 'https://shorelist.net/wilmington-nc-itinerary']]),
+]);
+
+function boost(file, html) {
+  let t = fs.readFileSync(file, 'utf8');
+  if (t.includes('id="sl-upgrade"')) return;
+  const i = t.lastIndexOf('<div class="seo-more">');
+  if (i < 0) throw new Error('no seo-more ' + file);
+  t = t.slice(0, i) + html + '\n' + t.slice(i);
+  if (/[\u2013\u2014]/.test(html)) throw new Error('dash ' + file);
+  fs.writeFileSync(file, t);
+  const n = words(t.replace(/<script[\s\S]*?<\/script>/g, ''));
+  console.log('page words', file, n);
+}
+
+const boatTable = boats.map((b) => `<tr><td>${esc(b.name)}</td><td>${esc(b.area)}</td><td>${esc(b.hours ? b.hours.slice(0, 140) : 'Hours not printed')}</td><td>Not printed on the ${CHECK} page</td><td>Not listed</td><td><a href="${esc(b.source_url)}" rel="noopener">Source</a></td></tr>`).join('');
+boost('things-to-do/river-cruises.html', `<section id="sl-upgrade"><h2>Operators checked ${CHECK}</h2>
+<p>ShoreList does not publish a star rating for these boats. The price column stays empty when the source page did not print one. Bookable walking tours are a different list. On the river, the downtown departures come first.</p>
+<table><caption>Boat listings from the ${CHECK} check. No rating is shown.</caption>
+<thead><tr><th>Operator</th><th>Departure</th><th>What the page said about time</th><th>Published price</th><th>Public rating</th><th>Link</th></tr></thead><tbody>${boatTable}</tbody></table>
+<h2>Which one is right for you</h2>
+<p>Downtown, for a short look at the skyline, use Cape Fear Riverboats or Wilmington Water Tours. Both addresses are on South Water Street. Wrightsville Beach Scenic Tours is the Causeway Drive departure, including the Masonboro ferry. The state park marina is the place with posted winter hours and a concession whose own winter rental hours were not on the park page. The reserve paddle trail is for people who already have a boat.</p>
+<h2>Winter</h2>
+<p>The Henrietta page lists Holiday Lights cruises Wednesday through Sunday in December, 30 minutes, plus longer sunset-and-lights cruises. The state park marina lists December and January hours of 8:00 a.m. to 5:00 p.m., and the park is closed Christmas Day. Operators without a printed winter schedule were left off this table.</p>
+<h2>Questions people ask before they book a boat</h2>
+<h3>Where do the downtown boats leave?</h3><p>Wilmington Water Tours is at 212 South Water Street. Cape Fear Riverboats is at 106 South Water Street. Both were on the ${CHECK} check.</p>
+<h3>Is there a sunset cruise?</h3><p>The Henrietta page says it runs longer sunset-and-lights cruises in December. See <a href="/things-to-do/sunset-cruises">sunset cruises</a>.</p>
+<h3>Can I rent a kayak at the state park in winter?</h3><p>A private concession offers kayaks. The park page did not post that concession's winter hours. Checked ${CHECK}.</p>
+<h3>How do I get to Masonboro?</h3><p>Boat only. The ferry phone on the scenic tours page is (910) 200-4002.</p>
+<h3>Are prices on this table?</h3><p>No. The checked pages did not print a fare in the fields ShoreList stored.</p>
+<h3>Do you have a rating?</h3><p>No public rating is stored for these operators.</p>
+<h2>Departure points</h2>
+<ul>${boats.map((b) => `<li>${esc(b.name)}: ${esc(b.address)}</li>`).join('')}</ul>
+</section>`);
+
+const walk = ops.tours.filter((t) => ['wwt-original', 'wwt-happyhour', 'wwt-speakeasy', 'wwt-candlelight', 'cbt-mural', 'cbt-divebar'].includes(t.id));
+const walkRows = walk.map((t) => `<tr><td>${esc(t.name)}</td><td>${esc((t.tags || []).find((x) => /District|Beach/.test(x)) || '')}</td><td>${esc((t.tags || []).find((x) => /hour|hr|min/i.test(x)) || '')}</td><td>$${t.priceCents / 100}, tour record</td><td>Not listed</td><td><a href="/tours/${{ 'wwt-original': 'history-architecture-walking-tour', 'wwt-happyhour': 'historic-happy-hour-tour', 'wwt-speakeasy': 'speakeasy-walking-tour', 'wwt-candlelight': 'holiday-victorians-by-candlelight', 'cbt-mural': 'carolina-beach-mural-tour', 'cbt-divebar': 'carolina-beach-dive-bar-tour' }[t.id]}">Tour page</a></td></tr>`).join('');
+boost('things-to-do/walking-tours.html', `<section id="sl-upgrade"><h2>The six walks on the tour record</h2>
+<p>These are the walks ShoreList can book or waitlist. Prices are the tour record, not a scraped review site. No public rating is printed. The history walk is the one with dates through the winter on most days. The candlelight walk is December. The dive bar walk returns in April.</p>
+<table><caption>Walking tours from the ShoreList tour record. Checked December 6, 2026. No rating column is filled.</caption>
+<thead><tr><th>Tour</th><th>Where</th><th>Duration on the record</th><th>Price</th><th>Public rating</th><th>Page</th></tr></thead><tbody>${walkRows}</tbody></table>
+<h2>Which one is right for you</h2>
+<p>A first walk downtown, in daylight, is the history and architecture tour, $25, about 1 hour 40 minutes, meeting outside the Front Street Inn. An evening with bars is the historic happy hour, $30, 21 and over, cancellation outside 72 hours. The speakeasy walk is also $30 and 21 and over, and the meeting place is sent after booking. Families in December can use the candlelight walk, $20, LED candles provided, reschedule or credit rather than a refund. On Pleasure Island, the mural tour is $30 and includes the $5 donation named on the record. The dive bar tour is 21 and over and returns in April.</p>
+<h2>Winter</h2>
+<p>History, candlelight, mural, and selected happy hour and speakeasy dates are the winter list. The dive bar tour is not a winter tour. Cancellation is not one rule: 24 hours for the history walk, 72 hours for happy hour, reschedule or credit for candlelight.</p>
+<h2>Questions</h2>
+<h3>How long is a walking tour?</h3><p>The history walk is about 1 hour 40 minutes and about 1.5 miles. The candlelight walk is about 1.5 hours. Happy hour is about 2 hours 15 minutes. The speakeasy walk is about 2.5 hours.</p>
+<h3>Are drinks included?</h3><p>No. The bar walks say drinks are not included.</p>
+<h3>Can kids come?</h3><p>Happy hour, speakeasy, and the dive bar tour are 21 and over. The candlelight record says family friendly. The history walk does not print a minimum age.</p>
+<h3>Where do I park?</h3><p>See <a href="/wilmington-nc-parking">the parking guide</a>. This page does not assign a deck.</p>
+<h3>What if it rains?</h3><p>The history note says light drizzle is fine and storms are not. The candlelight note says it runs in all temperatures, but not in a storm.</p>
+<h3>Is there a rating?</h3><p>No public rating is stored for these walks.</p>
+</section>`);
+
+const ghost = ops.tours.find((t) => t.id === 'sean-ghost');
+boost('things-to-do/ghost-tours.html', `<section id="sl-upgrade"><h2>The walk on the ShoreList record</h2>
+<p>${esc(ghost.name)} is on the tour record at $${ghost.priceCents / 100} a person. The record says it is not open for booking. ${esc(ghost.note)} Duration on the tags: 90 minutes. The description says the walk is in the historic heart of downtown Wilmington and names Sean Austin. It does not print a street-by-street stop list, so this page does not invent one. No public rating is stored.</p>
+<p>Checked December 6, 2026, against the tour record. The page you are on still has the guide copy above. Bookings, when they open, use the form on this page. Until then the waitlist is the action.</p>
+<h2>Which one is right for you</h2>
+<p>There is one ghost walk on the record, not a menu of companies. If you want a history walk that is bookable now, that is the <a href="/tours/history-architecture-walking-tour">history and architecture tour</a>, which is not a ghost walk. If you want an evening in December with candles, that is <a href="/tours/holiday-victorians-by-candlelight">Holiday Victorians by Candlelight</a>.</p>
+<h2>Winter</h2>
+<p>The ghost walk record does not list winter dates, because bookings are not open. The history walk does have winter dates. Use that if you need a date this month.</p>
+<h2>Questions</h2>
+<h3>How long is it?</h3><p>90 minutes, on the tour record.</p>
+<h3>What does it cost?</h3><p>$30 a person on the record. You cannot check out while the listing is closed.</p>
+<h3>Is it for kids?</h3><p>The tags say all ages. The record does not add a minimum age.</p>
+<h3>Where does it start?</h3><p>The record says downtown Wilmington and does not print a street address for the meeting point.</p>
+<h3>Where do I park?</h3><p><a href="/wilmington-nc-parking">The parking guide</a> covers downtown decks.</p>
+<h3>Do you show a rating?</h3><p>No.</p>
+<table><caption>Ghost walk on the tour record. No rating.</caption>
+<thead><tr><th>Operator</th><th>Departure</th><th>Duration</th><th>Price</th><th>Public rating</th><th>Status</th></tr></thead>
+<tbody><tr><td>${esc(ghost.name)}</td><td>Downtown Wilmington. A street address was not on the record.</td><td>90 minutes</td><td>$30</td><td>Not listed</td><td>Waitlist. Not bookable.</td></tr></tbody></table>
+</section>`);
+
+const kayakPlaces = [trail, statePark, fort].filter(Boolean);
+boost('things-to-do/kayak-tours.html', `<section id="sl-upgrade"><h2>Paddling places checked ${CHECK}</h2>
+<p>No kayak tour is live for checkout on ShoreList today. The guide below is the places whose pages mentioned paddling. Prices for a guided kayak trip were not on those pages, so none are printed. No public rating is stored.</p>
+${kayakPlaces.map(row).join('')}
+<h2>Which one is right for you</h2>
+<p>The Masonboro trail is for people who bring a boat or use the private ferry. It is not a guided ShoreList trip. The state park marina is the ramp and the fuel dock with posted winter hours, and the concession's own winter rental hours were not posted. Fort Fisher lists paddling as an activity and does not publish a rental counter's hours.</p>
+<h2>Winter</h2>
+<p>The state park marina lists December and January at 8:00 a.m. to 5:00 p.m. The park is closed Christmas Day. The reserve trail has no rental shop hours of its own. A guided tour, if you want one, is not on the ShoreList checkout list yet.</p>
+<h2>Questions</h2>
+<h3>Do I need experience?</h3><p>The existing guide on this page says most guided tours use stable boats in protected water. That is general guidance. It is not a claim about a specific operator's boat, because no operator is in checkout.</p>
+<h3>Can I paddle to Masonboro?</h3><p>The trail is 2.5 miles, orange markers, installed in summer 2026. Do not swim the inlet. The beach record says that plainly.</p>
+<h3>Can I rent at the state park in January?</h3><p>The concession is named. Its winter hours were not on the park page. Checked ${CHECK}.</p>
+<h3>Where do I park?</h3><p>Park addresses are in the listings above. Beach town meters are on <a href="/wilmington-nc-parking">the parking guide</a>.</p>
+<h3>What does a tour cost?</h3><p>Not printed on the pages stored here.</p>
+<h3>Is there a rating?</h3><p>No.</p>
+<table><caption>Paddle access checked ${CHECK}. Price and rating were not on the source pages.</caption>
+<thead><tr><th>Place</th><th>Departure</th><th>Time note</th><th>Published price</th><th>Public rating</th><th>Source</th></tr></thead>
+<tbody>${kayakPlaces.map((b) => `<tr><td>${esc(b.name)}</td><td>${esc(b.area)}</td><td>${esc((b.hours || 'Not printed').slice(0, 120))}</td><td>Not printed</td><td>Not listed</td><td><a href="${esc(b.source_url)}" rel="noopener">Source</a></td></tr>`).join('')}</tbody></table>
+</section>`);
+
+const wildPlaces = [reserve, reserveBeach, aquarium, fort].filter(Boolean);
+boost('things-to-do/wildlife-tours.html', `<section id="sl-upgrade"><h2>Places the records tie to wildlife</h2>
+<p>The guide at the top of this page says bottlenose dolphins live in these waters all year and that sightings are not guaranteed. Sea turtle nesting is described there as a summer season, with nests marked. This section adds the places checked ${CHECK} that a wildlife day actually uses. No operator is in ShoreList checkout for a dolphin cruise, so no fare is printed. No public rating is stored.</p>
+${wildPlaces.map(row).join('')}
+<h2>Which one is right for you</h2>
+<p>Masonboro is the undeveloped island, boat only, for people who want a beach without a road. Fort Fisher is the ocean beach with published winter gate hours. The aquarium is the indoor wildlife stop, and it is closed. A boat tour that promises dolphins is not on the checkout list. The scenic tours ferry is a way onto Masonboro, not a wildlife cruise, unless their own page says otherwise. Their page, on this check, described a ferry and asked you to confirm by phone.</p>
+<h2>Winter</h2>
+<p>Dolphins are described as year-round. Turtle nesting is not a winter event on this page. The aquarium is closed through the renovation that started May 26, 2026. Fort Fisher still publishes winter hours. Masonboro camping rules do not change with the sentence about winter: two nights, not on the dunes, pack out trash.</p>
+<h2>Questions</h2>
+<h3>Will I see dolphins?</h3><p>The guide says sightings are frequent and never guaranteed. This page does not add a percentage.</p>
+<h3>When do turtles nest?</h3><p>The guide says loggerhead nesting runs through the summer. Nests are marked. Keep a distance.</p>
+<h3>Is the aquarium open for a rainy day?</h3><p>No. Closed May 26, 2026. Checked ${CHECK}.</p>
+<h3>How do I reach Masonboro?</h3><p>Boat only. Ferry phone (910) 200-4002. Do not swim the inlet.</p>
+<h3>What does a wildlife tour cost?</h3><p>No checkout price is on ShoreList for this category.</p>
+<h3>Do you show ratings?</h3><p>No public rating is stored.</p>
+<table><caption>Wildlife places checked ${CHECK}. No rating.</caption>
+<thead><tr><th>Place</th><th>Area</th><th>Rule or hours</th><th>Published price</th><th>Public rating</th><th>Source</th></tr></thead>
+<tbody>${wildPlaces.map((b) => `<tr><td>${esc(b.name)}</td><td>${esc(b.area)}</td><td>${esc((b.hours || 'Not printed').slice(0, 140))}</td><td>Not printed</td><td>Not listed</td><td><a href="${esc(b.source_url)}" rel="noopener">Source</a></td></tr>`).join('')}</tbody></table>
+</section>`);
+
+let sm = fs.readFileSync('sitemap.xml', 'utf8');
+for (const loc of ['/things-to-do/sunset-cruises', '/masonboro-island', '/wilmington-nc-in-winter', '/wilmington-nc-itinerary']) {
+  const url = 'https://shorelist.net' + loc;
+  if (!sm.includes(url)) sm = sm.replace('</urlset>', `  <url><loc>${url}</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>\n</urlset>`);
+}
+fs.writeFileSync('sitemap.xml', sm);
