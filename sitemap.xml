@@ -92,6 +92,7 @@
   <url><loc>https://shorelist.net/surf/paddleboard-and-kayak</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://shorelist.net/surf/know-before-you-go</loc><lastmod>2026-11-27</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <!-- event-pages:start (written by tools/build-events-pages.mjs) -->
+  <url><loc>https://shorelist.net/this-weekend</loc><lastmod>2026-12-06</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://shorelist.net/events/by-month</loc><lastmod>2026-12-05</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
   <url><loc>https://shorelist.net/events/january-2027</loc><lastmod>2026-12-05</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
   <url><loc>https://shorelist.net/events/february-2027</loc><lastmod>2026-12-05</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
@@ -241,4 +242,10 @@
   <url><loc>https://shorelist.net/guide/running</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://shorelist.net/guide/biking</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <!-- guide-hubs:end -->
+  <url><loc>https://shorelist.net/tours/holiday-victorians-by-candlelight</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://shorelist.net/tours/history-architecture-walking-tour</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://shorelist.net/tours/historic-happy-hour-tour</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://shorelist.net/tours/speakeasy-walking-tour</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://shorelist.net/tours/carolina-beach-mural-tour</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://shorelist.net/tours/carolina-beach-dive-bar-tour</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 </urlset>

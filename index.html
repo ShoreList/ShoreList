@@ -395,7 +395,7 @@ window.addEventListener('load',function(){
       </div>
     </div>
     <a href="/shop">Shop</a>
-    <a href="/events">Events</a>
+    <a href="/events">Events</a><a href="/this-weekend">This weekend</a>
   </div>
   <button class="nav-mob" id="nav-mob" type="button" onclick="toggleNav()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mob-drawer">
     <span></span><span></span><span></span>
@@ -414,6 +414,7 @@ window.addEventListener('load',function(){
   <a href="/where-to-stay" onclick="closeNav()">Stay &amp; Play</a>
   <a href="/shop" onclick="closeNav()">Shop</a>
   <a href="/events" onclick="closeNav()">Events</a>
+  <a href="/this-weekend" onclick="closeNav()">This weekend</a>
   <a href="/things-to-do" class="mob-cta" onclick="closeNav()">Book Experiences</a>
   <a href="/shore-picks" onclick="closeNav()">Shore Picks</a>
   <a href="/cams" onclick="closeNav()">Live cams</a>
@@ -519,7 +520,7 @@ window.addEventListener('load',function(){
       </div>
       <ul class="hx-plan-grid pv-grid">
         <li class="pv-a"><a class="hx-tile pv-card pv-photo pv-feature" href="/things-to-do"><span class="pv-ph"><picture><source type="image/avif" srcset="/img/hero-mobile/wb-aerial2.avif"><img src="/img/hero-mobile/wb-aerial2.webp" alt="Aerial view of Wrightsville Beach, Banks Channel and the marsh at sunset" width="960" height="539" loading="lazy" decoding="async"></picture></span><span class="pv-tag">Explore</span><span class="pv-txt"><b>Things to do</b><span class="d">Tours, rentals and time outdoors</span></span><span class="pv-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
-        <li class="pv-b"><a class="hx-tile pv-card pv-photo" href="/events/this-weekend"><span class="pv-ph"><img src="/img/hero/riverwalk-bridge-1080.webp" alt="The Wilmington Riverwalk and the Cape Fear Memorial Bridge at dusk" width="1080" height="771" loading="lazy" decoding="async"></span><span class="pv-tag">This weekend</span><span class="pv-txt"><b>Events this weekend</b><span class="d" data-plan="weekend">Dated listings, Saturday and Sunday</span></span><span class="pv-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+        <li class="pv-b"><a class="hx-tile pv-card pv-photo" href="/this-weekend"><span class="pv-ph"><img src="/img/hero/riverwalk-bridge-1080.webp" alt="The Wilmington Riverwalk and the Cape Fear Memorial Bridge at dusk" width="1080" height="771" loading="lazy" decoding="async"></span><span class="pv-tag">This weekend</span><span class="pv-txt"><b>Events this weekend</b><span class="d" data-plan="weekend">Dated listings, Saturday and Sunday</span></span><span class="pv-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
         <li class="pv-c"><a class="hx-tile pv-card pv-photo pv-wx" href="/wilmington-weather"><span class="pv-ph"><picture><source type="image/avif" srcset="/img/hero-mobile/wb-twilight.avif"><img src="/img/hero-mobile/wb-twilight.webp" alt="Waves rolling onto Wrightsville Beach seen from the pier" width="960" height="638" loading="lazy" decoding="async"></picture></span><span class="pv-tag"><span class="pv-live" aria-hidden="true"></span>Live</span><span class="pv-read" aria-hidden="true"><span data-pv="air"></span></span><span class="pv-txt"><b>Live weather and surf</b><span class="d" data-plan="weather">Forecast, tides and water temperature</span></span><span class="pv-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
         <li class="pv-d"><a class="hx-tile pv-card pv-photo" href="/where-to-stay"><span class="pv-ph"><picture><source type="image/avif" srcset="/img/hero-mobile/wb-golden.avif"><img src="/img/hero-mobile/wb-golden.webp" alt="Sunset over the beach houses and surf at Wrightsville Beach" width="960" height="638" loading="lazy" decoding="async"></picture></span><span class="pv-tag">Stay</span><span class="pv-txt"><b>Where to stay</b><span class="d">Downtown, the beaches and midtown</span></span><span class="pv-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
         <li class="pv-e"><a class="hx-tile pv-card pv-glass" href="/shore-picks"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v8a2 2 0 0 0 2 2v8M11 3v8a2 2 0 0 1-2 2M9 3v6M17 21V3c-2.2 1.2-3 4-3 7v3h3"/><path class="f" d="M17 3c-2.2 1.2-3 4-3 7v3h3z"/></svg></span><span class="pv-chips" aria-hidden="true"><i>Eat &amp; drink</i><i>Coffee</i><i>Nightlife</i></span><span class="pv-txt"><b>Where to eat</b><span class="d">Shore Picks: restaurants and caf&eacute;s</span></span><span class="pv-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
@@ -1710,10 +1711,10 @@ body:not(.home):not(.pg-home) .dock{display:none!important}
       <p class="hx-copy">Wilmington Walking Tours and Carolina Beach Tours</p>
       <div class="hx-social"><span>Follow along</span><a href="https://www.instagram.com/wilmingtonwalkingtours" target="_blank" rel="noopener noreferrer" aria-label="Wilmington Walking Tours on Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.facebook.com/wilmingtonwalkingtours" target="_blank" rel="noopener noreferrer" aria-label="Wilmington Walking Tours on Facebook"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.3l.4-2.9h-2.7V9.3c0-.8.3-1.4 1.5-1.4h1.3V5.3c-.6-.1-1.4-.2-2.3-.2-2.3 0-3.8 1.4-3.8 3.9v1.9H7.7V14h2.2v7h3.6z"/></svg></a><a href="https://www.tiktok.com/@wilmingtonwalkingtours" target="_blank" rel="noopener noreferrer" aria-label="Wilmington Walking Tours on TikTok"><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M16.5 3c.3 2 1.6 3.6 3.5 3.9v2.4c-1.3 0-2.5-.4-3.5-1.1v5.9a5.3 5.3 0 1 1-5.3-5.3c.3 0 .6 0 .9.1v2.5a2.8 2.8 0 1 0 2 2.7V3h2.4z"/></svg></a></div>
       <ul class="hx-rows">
-        <li><a class="hx-row" href="/things-to-do/walking-tours"><span>History &amp; Architecture Walking Tour</span><span>$25</span></a></li>
-        <li><a class="hx-row" href="/things-to-do/walking-tours"><span>Speakeasy &amp; Historic Happy Hour Walking Tour</span><span>$30</span></a></li>
-        <li><a class="hx-row" href="/things-to-do/walking-tours"><span>Carolina Beach History &amp; Mural Tour</span><span>$30</span></a></li>
-        <li><a class="hx-row" href="/things-to-do/walking-tours"><span>Holiday Victorians by Candlelight</span><span>$20</span></a></li>
+        <li><a class="hx-row" href="/tours/history-architecture-walking-tour"><span>History &amp; Architecture Walking Tour</span><span>$25</span></a></li>
+        <li><a class="hx-row" href="/tours/speakeasy-walking-tour"><span>Speakeasy &amp; Historic Happy Hour Walking Tour</span><span>$30</span></a></li>
+        <li><a class="hx-row" href="/tours/carolina-beach-mural-tour"><span>Carolina Beach History &amp; Mural Tour</span><span>$30</span></a></li>
+        <li><a class="hx-row" href="/tours/holiday-victorians-by-candlelight"><span>Holiday Victorians by Candlelight</span><span>$20</span></a></li>
       </ul>
       <a href="/things-to-do/walking-tours" class="btn-fill">See All Six Tours &rarr;</a>
     </div>
@@ -1990,7 +1991,7 @@ body:not(.home):not(.pg-home) .dock{display:none!important}
     <div>
       <p class="hx-eye">✦ AI-Powered &nbsp;&middot;&nbsp; Free</p>
       <h2 class="hx-h" id="pc-h">Your Wilmington day, <em>built in seconds.</em></h2>
-      <p class="hx-copy">Tell our AI what you're into, who's coming, what you love, how you like to spend your time, and get a custom itinerary with direct booking links for every stop. Or browse what's <a href="/events">happening this weekend in Wilmington</a>.</p>
+      <p class="hx-copy">Tell our AI what you're into, who's coming, what you love, how you like to spend your time, and get a custom itinerary with direct booking links for every stop. Or browse what's <a href="/this-weekend">happening this weekend in Wilmington</a>.</p>
     </div>
     <div class="hx-ask">
       <p class="hx-ask-l">Try asking...</p>

@@ -14,7 +14,7 @@ const nice = (s) => { const x = d(s); return DOW[x.getUTCDay()] + ', ' + MON[x.g
 const short = (s) => { const x = d(s); return MON[x.getUTCMonth()] + ' ' + x.getUTCDate(); };
 const eff = (e) => (e.start < today ? today : e.start);
 const addDays = (s, n) => { const x = d(s); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
-const endedBanner = '<p class="ev-ended" role="status">This event has ended. <a href="/events/this-weekend">See what\'s on this weekend</a>.</p>';
+const endedBanner = '<p class="ev-ended" role="status">This event has ended. <a href="/this-weekend">See what\'s on this weekend</a>.</p>';
 const all = (data.events || []).filter((e) => e.end >= today)
   .sort((a, b) => eff(a).localeCompare(eff(b)) || (a.end !== a.start) - (b.end !== b.start) || a.title.localeCompare(b.title));
 
@@ -198,7 +198,7 @@ const tile = (e) => '<li data-end="' + esc(e.end) + '"><a href="#ev-' + esc(e.id
 const WK_MAX = 6, freeCount = all.filter(isFree).length;
 const lead = wk.length ? wk : all.slice(0, 4);
 const heroBlock = '<ul class="hero-facts"><li><b>' + all.length + '</b> upcoming events</li><li><b>' + wk.length + '</b> this weekend</li><li><b>' + freeCount + '</b> listed as free</li><li>Updated <b>' + esc(shortAbbr(data.updated || today)) + '</b></li></ul>' +
-  '<section class="wk" aria-labelledby="wk-h"><div class="wk-hd"><h2 id="wk-h">' + (wk.length ? 'This weekend <span>' + shortAbbr(f) + ' to ' + shortAbbr(s) + '</span>' : 'Coming up next') + '</h2><a href="/events/this-weekend">Weekend guide' + ico('arrow') + '</a></div>' +
+  '<section class="wk" aria-labelledby="wk-h"><div class="wk-hd"><h2 id="wk-h">' + (wk.length ? 'This weekend <span>' + shortAbbr(f) + ' to ' + shortAbbr(s) + '</span>' : 'Coming up next') + '</h2><a href="/this-weekend">This weekend' + ico('arrow') + '</a></div>' +
   '<ul class="wk-row">' + lead.slice(0, WK_MAX).map(tile).join('') + (lead.length > WK_MAX ? '<li class="wk-more"><a href="/events/this-weekend"><strong>' + (lead.length - WK_MAX) + ' more this weekend</strong><span class="wk-w">See the full weekend guide</span></a></li>' : '') + '</ul></section>';
 
 let ev = fs.readFileSync('events.html', 'utf8');
@@ -280,7 +280,7 @@ ${NAV}
     <h1>${h1}</h1>
     <p class="ev-lede">${esc(lede)}</p>
     <ul class="hero-facts"><li><b>${list.length}</b> ${list.length === 1 ? 'event listed' : 'events listed'}</li><li>Updated <b>${esc(shortAbbr(data.updated || today))}</b></li></ul>
-    <div class="ev-jump"><a href="/events">All events</a>${AREAS.filter((a) => '/events/' + a.slug !== path).slice(0, 4).map((a) => `<a href="/events/${a.slug}">${esc(a.name)}</a>`).join('')}${path === '/events/this-weekend' ? '' : '<a href="/events/this-weekend">This weekend</a>'}<a href="/wilmington-christmas-events-2026">Christmas events</a><a href="/wilmington-new-years-eve-2026">New Year&#39;s Eve</a></div>
+    <div class="ev-jump"><a href="/events">All events</a>${AREAS.filter((a) => '/events/' + a.slug !== path).slice(0, 4).map((a) => `<a href="/events/${a.slug}">${esc(a.name)}</a>`).join('')}${path === '/events/this-weekend' ? '' : '<a href="/this-weekend">This weekend</a>'}<a href="/wilmington-christmas-events-2026">Christmas events</a><a href="/wilmington-new-years-eve-2026">New Year&#39;s Eve</a></div>
   </div>
   <p class="hero-credit">${photo.credit}</p>
 </header>
@@ -502,7 +502,7 @@ ${NAV}
     <p class="ev-eye"><i></i>${esc(e.cat)} event</p>
     <h1>${esc(h1Of(e))}</h1>${e.end < today ? '\n    ' + endedBanner : ''}
     <ul class="hero-facts"><li><time datetime="${esc(e.start)}">${esc(whenFull(e))}</time></li><li>${esc(e.venue)}, ${esc(city)}</li></ul>
-    <div class="ev-jump"><a href="/events/${a.slug}">${esc(a.name)} events</a><a href="/events">All events</a><a href="/events/this-weekend">This weekend</a><a href="/wilmington-christmas-events-2026">Christmas events</a><a href="/wilmington-new-years-eve-2026">New Year&#39;s Eve</a></div>
+    <div class="ev-jump"><a href="/events/${a.slug}">${esc(a.name)} events</a><a href="/events">All events</a><a href="/this-weekend">This weekend</a><a href="/wilmington-christmas-events-2026">Christmas events</a><a href="/wilmington-new-years-eve-2026">New Year&#39;s Eve</a></div>
   </div>
   <p class="hero-credit">${photo.credit}</p>
 </header>
@@ -591,13 +591,105 @@ ${FOOT}
   fs.writeFileSync('how-we-verify.html', html);
 }
 
+// ---------- /this-weekend : Friday to Sunday, rebuilt with the events pages ----------
+{
+  const monD = (iso) => MON[d(iso).getUTCMonth()].slice(0, 3) + ' ' + d(iso).getUTCDate();
+  const longD = (iso) => MON[d(iso).getUTCMonth()] + ' ' + d(iso).getUTCDate();
+  let wtitle = 'Things to Do in Wilmington, NC This Weekend (' + monD(f) + ' to ' + monD(s) + ')';
+  if (wtitle.length > 65) wtitle = 'Things to Do in Wilmington This Weekend | ShoreList';
+  const stamp = new Date().toLocaleString('en-US', { timeZone: 'America/New_York', month: 'long', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+  const pageIds = new Set(evPages.map((e) => e.id));
+  const ops = JSON.parse(fs.readFileSync('data/operators.json', 'utf8'));
+  const tourLink = {
+    'wwt-candlelight': '/tours/holiday-victorians-by-candlelight',
+    'wwt-original': '/tours/history-architecture-walking-tour',
+    'wwt-happyhour': '/tours/historic-happy-hour-tour',
+    'wwt-speakeasy': '/tours/speakeasy-walking-tour',
+    'cbt-mural': '/tours/carolina-beach-mural-tour',
+    'cbt-divebar': '/tours/carolina-beach-dive-bar-tour',
+  };
+  const tours = [];
+  for (const tour of ops.tours || []) {
+    if (!tourLink[tour.id]) continue;
+    const hits = [];
+    for (const rule of (tour.schedule && tour.schedule.rules) || []) {
+      if (rule.from > s || rule.from < f) continue;
+      if (rule.from < today) continue;
+      for (const slot of rule.slots || []) hits.push(nice(rule.from) + ', ' + slot);
+    }
+    if (hits.length) tours.push({ name: tour.name, href: tourLink[tour.id], when: hits.slice(0, 3).join('; '), price: '$' + Math.round(tour.priceCents / 100) });
+  }
+  const beachAreas = { 'Carolina Beach': 1, 'Kure Beach': 1, 'Wrightsville Beach': 1 };
+  const bucket = (e) => beachAreas[e.area] ? 'Beach towns' : e.cat === 'Holiday' ? 'Holiday' : e.cat === 'Music' ? 'Music' : e.cat === 'Family' ? 'Family' : isFree(e) ? 'Free' : 'Also this weekend';
+  const order = ['Free', 'Family', 'Music', 'Holiday', 'Beach towns', 'Also this weekend'];
+  const groups = {};
+  for (const e of wk) (groups[bucket(e)] = groups[bucket(e)] || []).push(e);
+  const item = (e) => {
+    const href = pageIds.has(e.id) ? pageUrl(e) : e.url;
+    const when = e.start === e.end ? nice(e.start) : nice(e.start) + ' to ' + nice(e.end);
+    return '<li><a href="' + esc(href) + '">' + esc(e.title) + '</a><span>' + esc(when) + ' · ' + esc(e.venue) + (e.area ? ', ' + esc(e.area) : '') + '</span></li>';
+  };
+  const groupHtml = order.filter((name) => groups[name] && groups[name].length).map((name) => '<section><h2>' + esc(name) + '</h2><ul class="tour-dates">' + groups[name].map(item).join('') + '</ul></section>').join('');
+  const tourHtml = tours.length
+    ? '<ul class="tour-dates">' + tours.map((t) => '<li><a href="' + t.href + '">' + esc(t.name) + '</a><span>' + esc(t.price) + ' · ' + esc(t.when) + '</span></li>').join('') + '</ul>'
+    : '<p>No ShoreList walking tour is scheduled between ' + esc(longD(f)) + ' and ' + esc(longD(s)) + '. <a href="/things-to-do/walking-tours">See the walking tours</a>.</p>';
+  const listed = wk.filter((e) => pageIds.has(e.id));
+  const ldWeekend = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: wtitle, url: SITE + '/this-weekend',
+    mainEntity: { '@type': 'ItemList', numberOfItems: listed.length, itemListElement: listed.map((e, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Event', name: e.title, url: SITE + pageUrl(e), startDate: iso(e.start, e.time),
+        location: { '@type': 'Place', name: e.venue, address: { '@type': 'PostalAddress', addressLocality: CITY[e.area] || 'Wilmington', addressRegion: 'NC', addressCountry: 'US' } } } })) } };
+  const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' },
+    { '@type': 'ListItem', position: 2, name: 'Events', item: SITE + '/events' },
+    { '@type': 'ListItem', position: 3, name: 'This weekend', item: SITE + '/this-weekend' },
+  ] };
+  const weekendHtml = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<meta name="theme-color" content="#0E1F33"/>
+<link rel="canonical" href="${SITE}/this-weekend"/>
+<title>${esc(wtitle)}</title>
+<meta name="description" content="Friday to Sunday in Wilmington, NC and the beaches, ${esc(longD(f))} to ${esc(longD(s))}. Events from organizer pages, plus ShoreList tours with a date this weekend."/>
+<link rel="icon" href="/favicon.ico"/>
+<link rel="stylesheet" href="/events.css"/>
+<link rel="stylesheet" href="/luxe.css"/>
+<link rel="stylesheet" href="/tokens.css"/>
+<link rel="stylesheet" href="/tours.css"/>
+<script type="application/ld+json">${JSON.stringify(ldWeekend).replace(/</g, '\\u003c')}</script>
+<script type="application/ld+json">${JSON.stringify(crumbs).replace(/</g, '\\u003c')}</script>
+</head>
+<body class="ev-page">
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="ev-nav" aria-label="Primary"><a class="nav-logo" href="/" aria-label="ShoreList home">Shore<span>List</span></a><div class="nav-right"><a href="/events">Events</a><a href="/events/by-month">By month</a><a href="/weekly">Weekly</a><a href="/things-to-do">Things to do</a></div></nav>
+<main id="main">
+<header class="ev-hero ev-hero-sub"><div class="ev-wrap">
+<p class="ev-eye"><i></i>Events</p>
+<h1>This weekend in Wilmington and the beaches, ${esc(longD(f))} to ${esc(longD(s))}</h1>
+<p class="ev-lede">Updated ${esc(stamp)} ET. Every listing checked against the organizer's page.</p>
+</div></header>
+<div class="ev-wrap tour-body">
+<h2>Book with a local guide</h2>
+${tourHtml}
+${groupHtml || '<p>No Friday to Sunday listing is still ahead in the events file.</p>'}
+<p><a href="/events">All events</a> · <a href="/events/by-month">Events by month</a> · <a href="/weekly">The weekly Shore Report</a></p>
+</div>
+</main>
+</body>
+</html>`;
+  if (/[\u2013\u2014]/.test(weekendHtml)) throw new Error('dash in this-weekend');
+  if (wtitle.length > 65) throw new Error('weekend title ' + wtitle.length);
+  fs.writeFileSync('this-weekend.html', weekendHtml);
+  console.log('this-weekend', wtitle.length, 'events', wk.length, 'tours', tours.length);
+}
+
 // ---------- sitemap.xml: the block between the markers lists the event pages (everything else in the file is hand-kept) ----------
 {
   const smp = 'sitemap.xml'; let x = fs.readFileSync(smp, 'utf8');
   const A = '  <!-- event-pages:start (written by tools/build-events-pages.mjs) -->', B = '  <!-- event-pages:end -->';
   const prev = {}; const i0 = x.indexOf(A), j0 = x.indexOf(B);
   if (i0 >= 0 && j0 >= 0) for (const m of x.slice(i0, j0).matchAll(/<loc>https:\/\/shorelist\.net\/events\/([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>/g)) prev[m[1]] = m[2];
-  const lines = [{ u: '/events/by-month', f: 'daily', p: '0.7' }].concat(monthPages.map((m) => ({ u: '/events/' + m.slug, f: 'daily', p: '0.7' }))).map((o) => '  <url><loc>' + SITE + o.u + '</loc><lastmod>' + (data.updated || today) + '</lastmod><changefreq>' + o.f + '</changefreq><priority>' + o.p + '</priority></url>').concat(evPages.filter((e) => indexable(e) && addDays(e.end, 14) >= today).map((e) => '  <url><loc>' + SITE + pageUrl(e) + '</loc><lastmod>' + (sm[e.id] || !prev[e.id] ? (data.updated || today) : prev[e.id]) + '</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>'));
+  const lines = [{ u: '/this-weekend', f: 'daily', p: '0.8' }, { u: '/events/by-month', f: 'daily', p: '0.7' }].concat(monthPages.map((m) => ({ u: '/events/' + m.slug, f: 'daily', p: '0.7' }))).map((o) => '  <url><loc>' + SITE + o.u + '</loc><lastmod>' + (o.u === '/this-weekend' ? today : (data.updated || today)) + '</lastmod><changefreq>' + o.f + '</changefreq><priority>' + o.p + '</priority></url>').concat(evPages.filter((e) => indexable(e) && addDays(e.end, 14) >= today).map((e) => '  <url><loc>' + SITE + pageUrl(e) + '</loc><lastmod>' + (sm[e.id] || !prev[e.id] ? (data.updated || today) : prev[e.id]) + '</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>'));
   const block = A + '\n' + lines.join('\n') + '\n' + B;
   if (i0 >= 0 && j0 >= 0) x = x.slice(0, i0) + block + x.slice(j0 + B.length);
   else x = x.replace('</urlset>', block + '\n</urlset>');
