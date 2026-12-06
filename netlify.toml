@@ -398,12 +398,11 @@
   status = 200
 
 [[redirects]]
-  # Drop the cat query so /category?cat=river-cruises is one hop to /things-to-do/river-cruises.
+  # A redirect rule kept ?cat= on the target. The function returns one 301 and drops the query.
   from = "/category"
-  to = "/things-to-do/:cat?"
-  status = 301
+  to = "/.netlify/functions/category-redirect"
+  status = 200
   force = true
-  query = {cat = ":cat"}
 
 [[redirects]]
   from = "/guide/things-to-do"
@@ -438,12 +437,6 @@
 [[redirects]]
   from = "/gift-finder"
   to = "/gift-guide"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/category"
-  to = "/things-to-do"
   status = 301
   force = true
 
