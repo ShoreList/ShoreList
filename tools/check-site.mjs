@@ -33,8 +33,13 @@ for (const f of pages) {
       const t = [].concat(o['@type'] || []).join(',');
       if (top && !o['@context'] && !o['@graph']) bad(`${f}: JSON-LD block without @context`);
       if (/AggregateRating|^Review$/.test(t)) bad(`${f}: ${t} markup needs real review data`);
-      if (t === 'LocalBusiness' && /^ShoreList/.test(o.name || '')) bad(`${f}: ShoreList is not a storefront; use Organization, not LocalBusiness`);
-      if (t === 'Organization' && o.sameAs) bad(`${f}: Organization sameAs only for verified profiles`);
+      if (t === 'LocalBusiness' && /^ShoreList/.test(o.name || '')) bad(`${f}: ShoreList is not a storefront; use Organization or TravelAgency, not LocalBusiness`);
+      if (/^ShoreList/.test(o.name || '') && (t === 'LocalBusiness' || t === 'TravelAgency') && o.address && o.address.streetAddress) bad(`${f}: do not publish a street address ShoreList does not serve`);
+      if (o.sameAs && /^(Organization|TravelAgency|LocalBusiness)$/.test(t)) {
+        const ok = new Set(['https://www.instagram.com/shorelist', 'https://www.tiktok.com/@shorelist']);
+        const urls = [].concat(o.sameAs).map((u) => String(u).replace(/\/$/, ''));
+        if (!urls.length || urls.some((u) => !ok.has(u))) bad(`${f}: sameAs may list only the ShoreList Instagram and TikTok profiles linked on the site`);
+      }
       if (t === 'Offer' && o.price === undefined) bad(`${f}: Offer without price`);
       if (t === 'Event') for (const k of ['name', 'startDate', 'location']) if (!o[k]) bad(`${f}: Event missing ${k}`);
       for (const k in o) walk(o[k]);

@@ -4,6 +4,10 @@ Source: `git log origin/main` (308 non-automated commits as of 2026-11-25; the r
 
 Format: newest first. Each future entry: date, PR or action, what changed, evidence (command/exit code), rollback.
 
+## 2026-12-06
+
+- Homepage: one TravelAgency record for ShoreList, with the four beach towns it covers and only the Instagram and TikTok profiles linked on the site. No street address. The title and H1 say it is the Wilmington NC local guide for tours, events and the shop. The homepage FAQ now answers this weekend, the nearby beaches, beach parking and shop shipping. `sw.js` is `sl-v423-2026-12-06`. Rollback: revert the squash commit and bump `sw.js`.
+
 ## 2026-12-05
 
 - Shop bag: restored lines the store no longer sells are dropped instead of showing "No longer available". Old can-cooler and ornament handles use their current Shopify ids, so the product lookup is not a 404. The first available color and size is selected, so Add to bag is on. The bag script loads with the page instead of five seconds later, the catalog fetch starts immediately, and checkout connects to Shopify early. Checkout does not prefill city.
