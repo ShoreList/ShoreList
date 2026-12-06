@@ -108,7 +108,7 @@ export const CATS = {
   },
   'kayak-tours': {
     h1: 'Kayak Tours near Wilmington, NC',
-    title: 'Kayak Tours in Wilmington & Wrightsville Beach, NC',
+    title: 'Kayak tours in Wilmington, NC',
     desc: 'Guided kayak tours near Wilmington, NC: salt marshes, tidal creeks, cypress swamps and barrier islands. Find paddling trips on ShoreList.',
     intro: 'Kayaking is a quiet way to see the coast. Behind the barrier islands, protected tidal creeks and salt marshes wind for miles, and you can paddle to undeveloped islands such as Masonboro that no road reaches. Inland, blackwater creeks and cypress swamps offer shaded, flat-water paddling.',
     where: 'Wrightsville Beach and Masonboro Island, Carolina Beach, and the creeks and lakes around Wilmington.',
@@ -194,7 +194,7 @@ export const CATS = {
   },
   'scooter-rentals': {
     h1: 'Scooter Rentals near Wilmington, NC',
-    title: 'Scooter Rentals in Carolina Beach & Wilmington, NC',
+    title: 'Scooter rentals in Wilmington, NC',
     desc: 'Scooter rentals near Wilmington, NC for getting around the beach towns at your own pace. Find rentals on ShoreList.',
     intro: 'Scooters are a simple way to get around a beach town: easy to park, quick for short hops between the beach, the boardwalk and dinner.',
     where: 'Carolina Beach, Kure Beach, Wrightsville Beach and downtown Wilmington.',
@@ -270,7 +270,7 @@ export const CATS = {
   },
   'beach-chairs': {
     h1: 'Beach Chair & Umbrella Rentals near Wilmington, NC',
-    title: 'Beach Chair & Umbrella Rentals near Wilmington, NC',
+    title: 'Beach chair rentals near Wilmington, NC',
     desc: 'Beach chair and umbrella rentals near Wilmington, NC, delivered and set up before you arrive. Plus beach gear to buy from the ShoreList Shop.',
     intro: 'Skip hauling gear from the car. Beach rental services deliver chairs and umbrellas and set them up on the sand before you get there, then collect them at the end of the day. If you would rather own your setup, the ShoreList Shop carries chairs, umbrellas, towels and coolers.',
     where: 'Wrightsville Beach, Carolina Beach and Kure Beach.',

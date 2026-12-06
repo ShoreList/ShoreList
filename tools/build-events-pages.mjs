@@ -38,6 +38,13 @@ function when(e) {
 const MON3 = MON.map((m) => m.slice(0, 3)), DOW3 = DOW.map((x) => x.slice(0, 3));
 const shortAbbr = (s) => { const x = d(s); return MON3[x.getUTCMonth()] + ' ' + x.getUTCDate(); };
 const isFree = (e) => /^free/i.test(e.tickets || '');
+function organizerFrom(e) {
+  if (!e || !e.via) return '';
+  const via = String(e.via);
+  const named = via.match(/:\s*(.+)$/);
+  if (named) return named[1].trim();
+  return via.replace(/\s+events calendar$/i, '').trim();
+}
 // An event gets its own page only when its source was checked: curated entries need a verified URL, feed entries come straight from an organizer calendar.
 const hasPage = (e) => !!e.verified || e.source !== 'curated';
 const pageUrl = (e) => '/events/' + e.id;
@@ -179,7 +186,7 @@ function ld(list, name, url) {
       e.time && e.start === e.end ? {} : { endDate: e.end }, {
       eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
       location: { '@type': 'Place', name: e.venue, address: { '@type': 'PostalAddress', addressLocality: CITY[e.area] || 'Wilmington', addressRegion: 'NC', addressCountry: 'US' } },
-      url: e.url }, /^free/i.test(e.tickets || '') ? { isAccessibleForFree: true } : {}) })) };
+      url: e.url }, organizerFrom(e) ? { organizer: { '@type': 'Organization', name: organizerFrom(e) } } : {}, /^free/i.test(e.tickets || '') ? { isAccessibleForFree: true } : {}) })) };
 }
 const script = (o) => '<script type="application/ld+json">' + JSON.stringify(o).replace(/</g, '\\u003c') + '</script>';
 function between(html, tag, inner) {
@@ -205,7 +212,7 @@ let ev = fs.readFileSync('events.html', 'utf8');
 ev = between(ev, 'EV-HERO', heroBlock);
 ev = between(ev, 'EV-STATIC', SPRITE + '<div class="ef-in"><p class="ef-eye"><i></i>Checked against organizer pages, refreshed daily</p><h2>Upcoming events in Wilmington, NC and the beaches</h2><p class="ef-sub">Every date below comes from an official or organizer page. Past events drop off on their own. Confirm details with the venue before you go.</p>' +
   feed(all, { areas: true, weekend: true, path: '/events' }) + '<p class="ef-note">Updated ' + esc(nice(data.updated || today)) + '. Confirm details with the venue before you go.</p></div>');
-ev = between(ev, 'EV-LD', script(ld(all.slice(0, 60), 'Upcoming events in Wilmington, NC', '/events')));
+ev = between(ev, 'EV-LD', script({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Events in Wilmington, NC', url: SITE + '/events', dateModified: data.updated || today }) + '\n' + script(ld(all.slice(0, 60), 'Upcoming events in Wilmington, NC', '/events')));
 fs.writeFileSync('events.html', ev);
 
 // ---------- area and weekend pages ----------
@@ -263,7 +270,11 @@ const NAV = `<a class="skip-link" href="#main">Skip to content</a>
 <nav class="ev-nav" aria-label="Primary"><a class="nav-logo" href="/" aria-label="ShoreList home">Shore<span>List</span></a><div class="nav-right"><a href="/events">Events</a><a href="/things-to-do">Things to Do</a><a href="/shore-picks">Shore Picks</a><a class="nav-book" href="/things-to-do">Book Experiences</a></div></nav>`;
 const FOOT = `<footer class="ev-foot"><div>&copy; 2026 ShoreList LLC &middot; Wilmington, NC &amp; the Beaches</div><div><a href="/events">Events Guide</a><a href="/things-to-do">Things to Do</a><a href="/shore-picks">Shore Picks</a><a href="/where-to-stay">Where to Stay</a><a href="/wilmington-weather">Weather</a><a href="/guides">PDF Guides</a><a href="/prints">Art Prints</a><a href="/shipping-returns">Shipping &amp; Returns</a><a href="/size-guide">Size Guide</a><a href="/gift-guide">Gift Guide</a><a href="/how-we-verify">How we verify</a><a href="/legal">Privacy &amp; Terms</a></div></footer>`;
 function page({ path, title, desc, h1, lede, list, crumb, h2, intro, photo, links, extra }) {
-  const lds = [ld(list, title, path), { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['ShoreList', '/'], ['Events', '/events'], [crumb, path]].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + u })) }];
+  const lds = [
+    { '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, url: SITE + path, dateModified: data.updated || today },
+    ld(list, title, path),
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['ShoreList', '/'], ['Events', '/events'], [crumb, path]].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + u })) },
+  ];
   return `${headHtml(path, title, desc, lds)}
 <link rel="stylesheet" href="/events.css"/>
 <link rel="stylesheet" href="/luxe.css"/>
@@ -278,6 +289,7 @@ ${NAV}
   <div class="ev-wrap">
     <p class="ev-eye"><i></i>Events</p>
     <h1>${h1}</h1>
+    <p class="ev-updated">Updated ${esc(nice(data.updated || today))} ET.</p>
     <p class="ev-lede">${esc(lede)}</p>
     <ul class="hero-facts"><li><b>${list.length}</b> ${list.length === 1 ? 'event listed' : 'events listed'}</li><li>Updated <b>${esc(shortAbbr(data.updated || today))}</b></li></ul>
     <div class="ev-jump"><a href="/events">All events</a>${AREAS.filter((a) => '/events/' + a.slug !== path).slice(0, 4).map((a) => `<a href="/events/${a.slug}">${esc(a.name)}</a>`).join('')}${path === '/events/this-weekend' ? '' : '<a href="/this-weekend">This weekend</a>'}<a href="/wilmington-christmas-events-2026">Christmas events</a><a href="/wilmington-new-years-eve-2026">New Year&#39;s Eve</a></div>
@@ -441,7 +453,8 @@ function eventLd(e) {
   const va = venueOf(e) && /^(.+?),\s*[^,]+,\s*NC\s+(\d{5})\s*$/.exec(venueOf(e).address || '');
   if (va) { addr.streetAddress = va[1]; addr.postalCode = va[2]; } // only from the sourced venue-facts address
   o.location = { '@type': 'Place', name: e.venue, address: addr };
-  if (e.organizer) o.organizer = { '@type': 'Organization', name: e.organizer, url: e.url };
+  const orgName = e.organizer || organizerFrom(e);
+  if (orgName) o.organizer = { '@type': 'Organization', name: orgName };
   const off = offersOf(e); if (off) o.offers = off;
   if (e.image) o.image = e.image;
   o.url = SITE + pageUrl(e);

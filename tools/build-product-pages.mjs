@@ -5,8 +5,15 @@
 // Canonical is this site, not the Shopify product URL. Run: node tools/build-product-pages.mjs
 import fs from 'node:fs';
 import path from 'node:path';
+import { designEssay, designWordCount } from './product-design-copy.mjs';
 
 const SITE = 'https://shorelist.net';
+const todayNY = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
+function addDays(iso, n) {
+  const x = new Date(iso + 'T00:00:00Z');
+  x.setUTCDate(x.getUTCDate() + n);
+  return x.toISOString().slice(0, 10);
+}
 const root = path.join(import.meta.dirname, '..');
 const cat = JSON.parse(fs.readFileSync(path.join(root, 'shop-catalog.json'), 'utf8'));
 const houseBook = JSON.parse(fs.readFileSync(path.join(root, 'shop-beach-house.json'), 'utf8'));
@@ -60,7 +67,15 @@ const keep = new Set();
 function page(i) {
   const handle = handleOf(i.url);
   const seo = seoProducts[handle] || {};
-  const docTitle = plain(seo.seoTitle || `${i.name} | ShoreList Shop`);
+  const SHORT_TITLE = {
+    'wrightsville-beach-blue-crab-embroidered-crewneck': 'Blue Crab Crewneck, Wrightsville Beach NC | ShoreList',
+    'blue-crab-carolina-coast-insulated-stainless-water-bottle-20-oz': 'Blue Crab Bottle, Carolina Coast NC | ShoreList',
+    'sea-oats-carolina-coast-insulated-stainless-tumbler-20-oz': 'Sea Oats Tumbler, Carolina Coast NC | ShoreList',
+    'coastal-blue-silk-velvet-ikat-throw-pillow-cover-16-x-24': 'Ikat Pillow Cover, Wilmington NC | ShoreList',
+    'ahlat-cotton-linen-towel': 'Ahlat Cotton Linen Towel, Wilmington NC | ShoreList',
+  };
+  const docTitle = SHORT_TITLE[handle] || plain(seo.seoTitle || `${i.name} | ShoreList Shop`);
+  if (SHORT_TITLE[handle] && docTitle.length > 60) throw new Error(handle + ' title ' + docTitle.length);
   const metaText = plain(stripPrice(seo.seoDescription || i.meta || i.name));
   const canon = `${SITE}/shop/products/${handle}`;
   const price = Number(i.price);
@@ -72,6 +87,30 @@ function page(i) {
     : from
       ? { '@type': 'AggregateOffer', priceCurrency: 'USD', lowPrice: price, offerCount: 1, availability: 'https://schema.org/InStock', url: canon }
       : { '@type': 'Offer', priceCurrency: 'USD', price, availability: 'https://schema.org/InStock', url: canon };
+  const rowsForSku = Array.isArray(variants[handle]?.variants) ? variants[handle].variants : [];
+  const skuRow = rowsForSku.find((v) => v && v.available && v.id) || rowsForSku.find((v) => v && v.id);
+  const shipPolicy = {
+    '@type': 'OfferShippingDetails',
+    shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'US' },
+    shippingSettingsLink: `${SITE}/shipping-returns`,
+    shippingRate: { '@type': 'MonetaryAmount', currency: 'USD', value: '0', description: 'Free US shipping on orders of $75 or more, Gear and Home included, applied to any shipping rate up to $25. Below $75 the cost for the address is shown at checkout.' },
+    freeShippingThreshold: { '@type': 'MonetaryAmount', currency: 'USD', value: '75' },
+  };
+  const returnPolicy = {
+    '@type': 'MerchantReturnPolicy',
+    applicableCountry: 'US',
+    returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+    merchantReturnDays: 30,
+    returnMethod: 'https://schema.org/ReturnByMail',
+    returnFees: 'https://schema.org/FreeReturn',
+    merchantReturnLink: `${SITE}/shipping-returns${i.house ? '#beach-house' : '#returns'}`,
+  };
+  Object.assign(offer, {
+    priceValidUntil: addDays(todayNY, 30),
+    shippingDetails: shipPolicy,
+    hasMerchantReturnPolicy: returnPolicy,
+  });
+  if (skuRow) offer.sku = String(skuRow.id);
   const ld = {
     '@context': 'https://schema.org',
     '@type': 'Product',
@@ -104,10 +143,10 @@ function page(i) {
   // ST8 / MN4: 2 to 4 same-town pairings, different product types first.
   const pool = i.house ? house.filter((x) => x.id !== i.id) : items.filter((x) => x !== i && handleOf(x.url) && townOf(x) === town);
   const related = i.house
-    ? [...pool.filter((x) => x.room === i.room), ...pool.filter((x) => x.room !== i.room)].slice(0, 4)
-    : [...pool.filter((x) => x.type !== i.type), ...pool.filter((x) => x.type === i.type)].slice(0, 4);
+    ? [...pool.filter((x) => x.room === i.room), ...pool.filter((x) => x.room !== i.room)].slice(0, 3)
+    : [...pool.filter((x) => x.type !== i.type), ...pool.filter((x) => x.type === i.type)].slice(0, 3);
   const relatedHtml = related.length >= 2
-    ? `<h2 class="pp-h">More from ${i.house ? esc(townName) : `the ${esc(townName)} shop`}</h2><ul class="pp-rel">${related.map((x) => `<li><a href="/shop/products/${handleOf(x.url)}"><img src="${esc(i.house ? sized(x.img, 320) : x.img)}" alt="${esc(plain(x.alt || x.name))}"${i.house ? lookAttr(x) : ''} width="160" height="200" loading="lazy" decoding="async"/><span>${esc(plain(x.name))}</span><b>${x.from ? 'From $' : '$'}${money(Number(x.price))}</b></a></li>`).join('')}</ul>`
+    ? `<h2 class="pp-h">Pairs with</h2><ul class="pp-rel">${related.map((x) => `<li><a href="/shop/products/${handleOf(x.url)}"><img src="${esc(i.house ? sized(x.img, 320) : x.img)}" alt="${esc(plain(x.alt || x.name))}"${i.house ? lookAttr(x) : ''} width="160" height="200" loading="lazy" decoding="async"/><span>${esc(plain(x.name))}</span><b>${x.from ? 'From $' : '$'}${money(Number(x.price))}</b></a></li>`).join('')}</ul>`
     : '';
   // MN4: gift sets at a set discount (Shopify automatic discounts, see shop-sets.json).
   const set = sets.find((x) => x.handles.includes(handle));
@@ -178,6 +217,9 @@ function page(i) {
     ? `<div class="pp-th" role="group" aria-label="Photos">${pics.slice(0, 8).map((p, k) => `<button type="button" aria-pressed="${k === 0}" data-src="${esc(sized(p.src, 1200))}" data-alt="${esc(plain(p.alt))}"${i.house ? ` data-fit="${p.fit === 'cover' ? 'cover' : 'contain'}" data-pos="${esc(p.pos || '50% 50%')}"` : ''} aria-label="Photo ${k + 1} of ${Math.min(pics.length, 8)}"><img src="${esc(sized(p.src, 160))}" alt=""${i.house ? lookAttr(p) : ''} width="64" height="80" loading="lazy" decoding="async"/></button>`).join('')}</div>`
     : '';
   const aiNote = pics.some((p) => p.styled) ? '<p class="pp-ai">Lookbook image created with AI from the real product photo. The other photos show the actual product.</p>' : '';
+  const designText = designEssay({ name: i.name, townName, townBlurb: TOWN[0], facts, house: !!i.house, maker: makerOf(i) });
+  const designWords = designWordCount(designText);
+  if (designWords < 150 || designWords > 250) throw new Error(handle + ' design words ' + designWords);
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -243,6 +285,8 @@ ${factHtml}
 </div>
 </div>
 <section class="pp-more">
+<h2 class="pp-h">About the design</h2>
+<p>${esc(designText)}</p>
 <h2 class="pp-h">About ${i.house ? 'Gear and Home' : esc(townName)}</h2>
 <p>${esc(TOWN[0])} <a href="${TOWN[1]}">${esc(TOWN[2])}</a>.</p>
 ${setHtml ? setHtml + '\n' : ''}${relatedHtml}
