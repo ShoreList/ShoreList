@@ -85,6 +85,8 @@ html:not(.js) .ef-js{display:none!important}
 #events-feed h2{font-family:'Libre Caslon Display',Georgia,serif;font-size:clamp(1.8rem,3.8vw,2.7rem);font-weight:400;color:var(--ev-navy);line-height:1.08;letter-spacing:-.01em;text-wrap:balance}
 .ef-sub{color:var(--ev-mute);max-width:680px;margin-top:10px!important}
 .ef-note{font-size:.86rem;color:#0E1F33;margin-top:28px!important}
+.ev-hero .ev-ended{display:block;margin:16px 0 0;padding:12px 14px;background:#F4F1EA;color:#0E1F33;font-size:.95rem;line-height:1.45;max-width:40rem}
+.ev-hero .ev-ended a{color:#B5362F;font-weight:500;text-decoration:underline;text-underline-offset:2px}
 .ef-none{margin-top:24px!important;padding:26px;border-radius:2px;background:#fff;border:1px solid var(--ev-line)}
 .ef-none a,.ef-note a{color:var(--ev-red);font-weight:500}
 

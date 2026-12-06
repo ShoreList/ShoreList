@@ -25,7 +25,7 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Parking: https://shorelist.net/wilmington-nc-parking
 - Weather, tides and surf conditions: https://shorelist.net/wilmington-weather https://shorelist.net/cams
 - Where to eat: https://shorelist.net/shore-picks https://shorelist.net/shore-picks-2026 https://shorelist.net/shore-picks-2026/breakfast-coffee-wilmington https://shorelist.net/shore-picks-2026/wrightsville-beach-restaurants
-- Souvenirs, apparel, gifts and art prints: https://shorelist.net/shop https://shorelist.net/gift-guide https://shorelist.net/shop/wrightsville-beach https://shorelist.net/shop/carolina-beach https://shorelist.net/shop/kure-beach https://shorelist.net/shop/wilmington https://shorelist.net/shop/harbor-goods https://shorelist.net/shop/home-decor https://shorelist.net/shop/christmas https://shorelist.net/shop/azalea-festival https://shorelist.net/shop/summer https://shorelist.net/shop/gear-and-gifts https://shorelist.net/shop/collections/gifts-under-40 https://shorelist.net/shop/coastal-home-decor https://shorelist.net/shop/winter-gear https://shorelist.net/shop/surf https://shorelist.net/prints https://shorelist.net/wilmington-nc-gifts https://shorelist.net/wrightsville-beach-souvenirs https://shorelist.net/wrightsville-beach-christmas-ornament
+- Souvenirs, apparel, gifts and art prints: https://shorelist.net/shop https://shorelist.net/gift-guide https://shorelist.net/shop/wrightsville-beach https://shorelist.net/shop/carolina-beach https://shorelist.net/shop/kure-beach https://shorelist.net/shop/wilmington https://shorelist.net/shop/harbor-goods https://shorelist.net/shop/home-decor https://shorelist.net/shop/christmas https://shorelist.net/shop/azalea-festival https://shorelist.net/shop/summer https://shorelist.net/shop/gear-and-gifts https://shorelist.net/shop/collections/gifts-under-40 https://shorelist.net/shop/coastal-home-decor https://shorelist.net/shop/winter-gear https://shorelist.net/shop/surf https://shorelist.net/prints https://shorelist.net/wilmington-nc-gifts https://shorelist.net/shop/wrightsville-beach https://shorelist.net/wrightsville-beach-christmas-ornament
 
 ## Experiences and pages
 - Ghost Tours: Guided walks through Wilmington's historic streets with local guides. https://shorelist.net/things-to-do/ghost-tours
@@ -95,8 +95,8 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - List your business: Join ShoreList as a local operator https://shorelist.net/join
 - Join the waitlist: Get updates when new experiences go live https://shorelist.net/waitlist
 - Legal and policies: Terms, privacy and refund policy https://shorelist.net/legal
-- Gift finder: Ask Wrighty for ShoreList gifts under $25, $35 or $50 https://shorelist.net/gift-finder
-- Holiday gift guide: Wrightsville Beach holiday gifts under $25, $35 and $50 https://shorelist.net/holiday-gift-guide
+- Gift finder: Ask Wrighty for ShoreList gifts under $25, $35 or $50 https://shorelist.net/gift-guide
+- Holiday gift guide: Wrightsville Beach holiday gifts under $25, $35 and $50 https://shorelist.net/gift-guide
 - Gear and Home: beach house decor picked by ShoreList: The second ShoreList store: unbranded throws, pillows, a rattan lamp, baskets, Turkish towels and beach totes from independent makers https://shorelist.net/shop/home-decor
 - Shop Christmas: 15 pieces: Coastal Christmas gifts from Wilmington NC and Wrightsville Beach: ornaments, embroidered crewnecks, beanies, framed prints and beach house throws https://shorelist.net/shop/christmas
 - Shop Azalea Festival: 9 pieces: Azalea Festival apparel and spring gifts for Wilmington NC: the Azalea and Camellia tees, and Airlie Oak tees, totes, mugs and prints from ShoreList https://shorelist.net/shop/azalea-festival

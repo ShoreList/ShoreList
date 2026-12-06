@@ -18,7 +18,7 @@ const NAV = `<nav class="ev-nav" aria-label="Primary"><a class="nav-logo" href="
 
 // The Gear and Home page is a shop page: it gets the shop header (Shop, Gift finder, Search, and the Bag that shop-cart.js
 // adds), with the link back to /shop kept on a phone, where the site header hides its text links.
-const SHOP_NAV = `<nav class="ev-nav shop-mini" aria-label="Primary"><a class="nav-logo" href="/" aria-label="ShoreList home">Shore<span>List</span></a><div class="nav-right"><a class="sm-shop" href="/shop">Shop</a><a href="/gift-finder">Gift finder</a><button type="button" class="sl-srch" aria-label="Search ShoreList"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>Search</span></button></div></nav>`;
+const SHOP_NAV = `<nav class="ev-nav shop-mini" aria-label="Primary"><a class="nav-logo" href="/" aria-label="ShoreList home">Shore<span>List</span></a><div class="nav-right"><a class="sm-shop" href="/shop">Shop</a><a href="/gift-guide">Gift finder</a><button type="button" class="sl-srch" aria-label="Search ShoreList"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>Search</span></button></div></nav>`;
 const SHOP_TAIL = `<script src="/attrib.js" defer></script>
 <script src="/shop-cart.js" defer></script>
 <script>

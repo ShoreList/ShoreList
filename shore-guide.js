@@ -7,7 +7,7 @@
   var SOUND = 'sl-guide-sound';
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var RULES = [
-    { id: 'wrighty', name: 'Wrighty', ask: 'Ask Wrighty', accent: '#0E1F33', greeting: "Hi, I'm Wrighty. I can help you find a gift or a souvenir from the ShoreList shop. Who are you shopping for?", paths: ['/shop', '/gift-guide', '/gift-finder', '/holiday-gift-guide', '/wilmington-nc-gifts', '/wrightsville-beach-souvenirs', '/wrightsville-beach-christmas-ornament', '/prints', '/guides', '/shipping-returns', '/size-guide'] },
+    { id: 'wrighty', name: 'Wrighty', ask: 'Ask Wrighty', accent: '#0E1F33', greeting: "Hi, I'm Wrighty. I can help you find a gift or a souvenir from the ShoreList shop. Who are you shopping for?", paths: ['/shop', '/gift-guide', '/gift-guide', '/gift-guide', '/wilmington-nc-gifts', '/shop/wrightsville-beach', '/wrightsville-beach-christmas-ornament', '/prints', '/guides', '/shipping-returns', '/size-guide'] },
     { id: 'cape', name: 'Captain Cape', ask: 'Ask Captain Cape', accent: '#B5362F', greeting: "Cap here. I can help you pick a tour or an outing. What are you in the mood for: a walk through history, something on the water, or something after dark?", paths: ['/things-to-do', '/events', '/planner', '/join', '/waitlist'] },
     { id: 'shelby', name: 'Shelby', ask: 'Ask Shelby', accent: '#8A7348', greeting: "Hi, I'm Shelby. I know Wilmington and the three beaches well. What brings you here: planning a trip, or figuring out today?", paths: ['/', '/downtown', '/wrightsville-beach', '/carolina-beach', '/kure-beach', '/pleasure-island', '/shore-picks', '/where-to-stay', '/plan-your-trip', '/wilmington-weather', '/wilmington-christmas-events-2026', '/wilmington-new-years-eve-2026', '/surf'] }
   ];
@@ -25,7 +25,7 @@
     return best;
   }
   function shopPath(path) {
-    return path === '/shop' || path.indexOf('/shop/') === 0 || path.indexOf('/gift') === 0 || path.indexOf('/holiday-gift-guide') === 0 || path.indexOf('/prints') === 0 || path.indexOf('/guides') === 0 || path.indexOf('/shipping-returns') === 0 || path.indexOf('/size-guide') === 0 || path.indexOf('/wilmington-nc-gifts') === 0 || path.indexOf('/wrightsville-beach-souvenirs') === 0 || path.indexOf('/wrightsville-beach-christmas-ornament') === 0;
+    return path === '/shop' || path.indexOf('/shop/') === 0 || path.indexOf('/gift') === 0 || path.indexOf('/gift-guide') === 0 || path.indexOf('/prints') === 0 || path.indexOf('/guides') === 0 || path.indexOf('/shipping-returns') === 0 || path.indexOf('/size-guide') === 0 || path.indexOf('/wilmington-nc-gifts') === 0 || path.indexOf('/shop/wrightsville-beach') === 0 || path.indexOf('/wrightsville-beach-christmas-ornament') === 0;
   }
   function teaseFor(path) {
     if (shopPath(path)) return 'Need a gift idea?';

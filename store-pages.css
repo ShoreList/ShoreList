@@ -92,7 +92,7 @@
 .ev-nav.shop-mini .nav-right .sl-srch:focus-visible{outline:2px solid #D9C7A3;outline-offset:2px}
 @media(max-width:760px){.ev-nav.shop-mini .nav-right a.sm-shop{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}}
 @media(max-width:560px){.ev-nav.shop-mini .nav-right .sl-srch span{display:none}.ev-nav.shop-mini .nav-right{gap:10px}}
-@media(max-width:480px){.ev-nav.shop-mini .nav-right a[href="/gift-finder"]{display:none}}
+@media(max-width:480px){.ev-nav.shop-mini .nav-right a[href="/gift-guide"]{display:none}}
 .ev-nav.shop-mini .nav-right .sl-srch[aria-busy="true"]{opacity:.55;cursor:progress}
 /* the header Search button is the way in on shop pages, so the floating copy would be a duplicate */
 body:has(.ev-nav.shop-mini .sl-srch) .sp-fab{display:none!important}

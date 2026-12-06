@@ -39,7 +39,7 @@ html[data-sale]:not([data-sale="xmas"]) .pp-ship .pp-xmas{display:none}
   .pp-main img{max-height:58svh;width:auto;max-width:100%}
   .pp-buy{position:static}
 }
-@media(max-width:480px){.ev-nav .nav-right a[href="/gift-finder"]{display:none}}
+@media(max-width:480px){.ev-nav .nav-right a[href="/gift-guide"]{display:none}}
 .pp-more{max-width:1180px;margin:0 auto;padding:8px 20px 40px}
 .pp-h{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;font-size:1.25rem;margin:28px 0 10px}
 .pp-rel,.pp-rel li{list-style:none!important;padding:0!important;margin-left:0!important}

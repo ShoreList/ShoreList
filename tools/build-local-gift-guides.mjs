@@ -232,7 +232,7 @@ ${body.html}
 ${faqHtml}
 </div></div></section>
 </main>
-<footer class="ev-foot"><div>&copy; 2026 ShoreList LLC &middot; Wilmington, NC &amp; the Beaches</div><div><a href="/events">Events Guide</a><a href="/things-to-do">Things to Do</a><a href="/shore-picks">Shore Picks</a><a href="/where-to-stay">Where to Stay</a><a href="/wilmington-weather">Weather</a><a href="/guides">PDF Guides</a><a href="/prints">Art Prints</a><a href="/shipping-returns">Shipping &amp; Returns</a><a href="/size-guide">Size Guide</a><a href="/gift-guide">Gift Guide</a><a href="/wilmington-nc-gifts">Wilmington NC gifts</a><a href="/wrightsville-beach-souvenirs">Wrightsville Beach souvenirs</a><a href="/wrightsville-beach-christmas-ornament">Wrightsville Beach Christmas ornament</a><a href="/how-we-verify">How we verify</a><a href="/legal">Privacy &amp; Terms</a></div></footer>
+<footer class="ev-foot"><div>&copy; 2026 ShoreList LLC &middot; Wilmington, NC &amp; the Beaches</div><div><a href="/events">Events Guide</a><a href="/things-to-do">Things to Do</a><a href="/shore-picks">Shore Picks</a><a href="/where-to-stay">Where to Stay</a><a href="/wilmington-weather">Weather</a><a href="/guides">PDF Guides</a><a href="/prints">Art Prints</a><a href="/shipping-returns">Shipping &amp; Returns</a><a href="/size-guide">Size Guide</a><a href="/gift-guide">Gift Guide</a><a href="/wilmington-nc-gifts">Wilmington NC gifts</a><a href="/shop/wrightsville-beach">Wrightsville Beach souvenirs</a><a href="/wrightsville-beach-christmas-ornament">Wrightsville Beach Christmas ornament</a><a href="/how-we-verify">How we verify</a><a href="/legal">Privacy &amp; Terms</a></div></footer>
 <script data-idle="/shore-plus.js"></script>
 </body>
 </html>
@@ -242,7 +242,7 @@ ${faqHtml}
 function guides(current) {
   const all = [
     ['/wilmington-nc-gifts', 'Wilmington NC gifts'],
-    ['/wrightsville-beach-souvenirs', 'Wrightsville Beach souvenirs'],
+    ['/shop/wrightsville-beach', 'Wrightsville Beach souvenirs'],
     ['/wrightsville-beach-christmas-ornament', 'Wrightsville Beach Christmas ornament'],
   ];
   const links = all.filter(([href]) => href !== '/' + current).map(([href, name]) => `<a href="${href}">${name}</a>`).join(' and ');
