@@ -1,5 +1,6 @@
 [build]
   functions = "netlify/functions"
+  edge_functions = "netlify/edge-functions"
 
 # Every function loads the server-only tour table (prices, capacities, operators) through _shared.js.
 # (guide-download never touches it: the table loads lazily, on first use.)
@@ -397,12 +398,9 @@
   to = "/guide-success.html"
   status = 200
 
-[[redirects]]
-  # A redirect rule kept ?cat= on the target. The function returns one 301 and drops the query.
-  from = "/category"
-  to = "/.netlify/functions/category-redirect"
-  status = 200
-  force = true
+[[edge_functions]]
+  function = "category-redirect"
+  path = "/category"
 
 [[redirects]]
   from = "/guide/things-to-do"
