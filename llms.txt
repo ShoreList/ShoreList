@@ -3,7 +3,7 @@
 > ShoreList is a hyperlocal booking marketplace for tours and experiences in Wilmington, North Carolina and the nearby beaches (Wrightsville Beach, Carolina Beach, Kure Beach). It also runs a coastal Carolina apparel and beach goods shop.
 
 ## Key pages
-- [Things to do in Wilmington, NC and the beaches](https://shorelist.net/things-to-do): hub for all 22 activity categories, each with its own guide page at /things-to-do/<category>
+- [Things to do in Wilmington, NC and the beaches](https://shorelist.net/things-to-do): hub for all 23 activity categories, each with its own guide page at /things-to-do/<category>
 - [Trip planning guide](https://shorelist.net/plan-your-trip): when to visit, where to stay, distances between downtown and the beaches, a three-day itinerary and FAQs
 - [Downtown Wilmington](https://shorelist.net/downtown)
 - [Wrightsville Beach](https://shorelist.net/wrightsville-beach)
