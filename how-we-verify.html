@@ -46,7 +46,7 @@ window.addEventListener('load',function(){
     <p class="ev-eye"><i></i>Events</p>
     <h1>How ShoreList <em>verifies</em> events</h1>
     <p class="ev-lede">Where our event listings come from, how often they refresh, and what to do if something is wrong.</p>
-    <div class="ev-jump"><a href="/events">All events</a><a href="/events/this-weekend">This weekend</a></div>
+    <div class="ev-jump"><a href="/events">All events</a><a href="/events/this-weekend">This weekend</a><a href="/wilmington-christmas-events-2026">Christmas events</a><a href="/wilmington-new-years-eve-2026">New Year&#39;s Eve</a></div>
   </div>
   <p class="hero-credit">Photo: Unexpected Snacks, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener license">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Wilmington,_NC_Riverwalk_and_Cape_Fear_Memorial_Bridge_at_Sunset.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
 </header>
@@ -55,7 +55,7 @@ window.addEventListener('load',function(){
 <h2>Where listings come from</h2>
 <p>Event listings come from two places. Some are entered by ShoreList from organizer, venue and town pages. Others are read automatically from public calendar feeds (iCal) that organizers publish themselves.</p>
 <h2>How often they refresh</h2>
-<p>A refresh runs once a day. It re-reads the calendar feeds, keeps the listings ShoreList entered by hand, and drops any event whose end date has passed. Calendar-feed events are kept only for the next 120 days. If a feed cannot be reached on a given day, its last known listings stay in place instead of disappearing. After each refresh, the events pages are rebuilt and published automatically.</p>
+<p>A refresh runs once a day. It re-reads the calendar feeds and keeps the listings ShoreList entered by hand. An event page stays up after the end date, with a note that it has ended. It leaves the sitemap 14 days after that end date. Calendar-feed events are kept only for the next 120 days. If a feed cannot be reached on a given day, its last known listings stay in place instead of disappearing. After each refresh, the events pages are rebuilt and published automatically.</p>
 <h2>What verified means here</h2>
 <p>An event gets its own page only when it points to a source we checked (the &ldquo;Source we checked&rdquo; link on that page) or comes straight from the organizer&rsquo;s own calendar feed. Listings without either stay in the date lists and link to the organizer&rsquo;s page, but have no page of their own. Verified is not a guarantee: organizers change dates, times and prices, so confirm with the organizer before you go.</p>
 <p>Event pages show only details held in our listing data. If a price, address, organizer or photo is not in the data, the page leaves it out rather than guessing.</p>
@@ -68,8 +68,6 @@ window.addEventListener('load',function(){
 </main>
 <footer class="ev-foot"><div>&copy; 2026 ShoreList LLC &middot; Wilmington, NC &amp; the Beaches</div><div><a href="/events">Events Guide</a><a href="/things-to-do">Things to Do</a><a href="/shore-picks">Shore Picks</a><a href="/where-to-stay">Where to Stay</a><a href="/wilmington-weather">Weather</a><a href="/guides">PDF Guides</a><a href="/prints">Art Prints</a><a href="/shipping-returns">Shipping &amp; Returns</a><a href="/size-guide">Size Guide</a><a href="/gift-guide">Gift Guide</a><a href="/how-we-verify">How we verify</a><a href="/legal">Privacy &amp; Terms</a></div></footer>
 <script data-idle="/shore-plus.js"></script>
-
-<script src="/guide-boot.js" defer></script>
 <script src="/idle-boot.js" defer></script>
 </body>
 </html>

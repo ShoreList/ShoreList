@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
 <meta name="theme-color" content="#0E1F33"/>
 <meta name="robots" content="index,follow"/>
-<link rel="canonical" href="https://shorelist.net/gift-finder"/>
+<link rel="canonical" href="https://shorelist.net/gift-guide"/>
 <title>Gift Finder | ShoreList Shop</title>
 <meta name="description" content="Ask Wrighty for ShoreList gifts under $25, $35 or $50, for him, for her or for the home. Wrightsville Beach first. Prices come from the live shop."/>
-<meta property="og:title" content="Gift Finder | ShoreList Shop"/><meta property="og:description" content="Ask Wrighty for ShoreList gifts under $25, $35 or $50, for him, for her or for the home. Wrightsville Beach first. Prices come from the live shop."/><meta property="og:type" content="website"/><meta property="og:url" content="https://shorelist.net/gift-finder"/>
+<meta property="og:title" content="Gift Finder | ShoreList Shop"/><meta property="og:description" content="Ask Wrighty for ShoreList gifts under $25, $35 or $50, for him, for her or for the home. Wrightsville Beach first. Prices come from the live shop."/><meta property="og:type" content="website"/><meta property="og:url" content="https://shorelist.net/gift-guide"/>
 <meta property="og:image" content="https://shorelist.net/img/hero/wb-banks-1920.webp"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:image" content="https://shorelist.net/img/hero/wb-banks-1920.webp"/>
 <link rel="icon" href="/favicon.ico"/><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"/>
 <script>document.documentElement.className+=' js'</script>
@@ -30,7 +30,7 @@ window.addEventListener('load',function(){
 <link rel="manifest" href="/manifest.webmanifest"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500&family=Libre+Caslon+Display&family=Libre+Caslon+Text:wght@400&display=swap" onload="this.onload=null;this.rel='stylesheet'"/><noscript><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500&family=Libre+Caslon+Display&family=Libre+Caslon+Text:wght@400&display=swap" rel="stylesheet"/></noscript>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ShoreList","item":"https://shorelist.net/"},{"@type":"ListItem","position":2,"name":"Shop","item":"https://shorelist.net/shop"},{"@type":"ListItem","position":3,"name":"Gift finder","item":"https://shorelist.net/gift-finder"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ShoreList","item":"https://shorelist.net/"},{"@type":"ListItem","position":2,"name":"Shop","item":"https://shorelist.net/shop"},{"@type":"ListItem","position":3,"name":"Gift finder","item":"https://shorelist.net/gift-guide"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where do Gift Finder prices come from?","acceptedAnswer":{"@type":"Answer","text":"Each price is read from the live ShoreList shop when that shop answers. If it does not answer, the page keeps the last catalog price and says so. Shipping and tax are added at checkout."}},{"@type":"Question","name":"Can Wrighty suggest a product that is not in the shop?","acceptedAnswer":{"@type":"Answer","text":"No. Wrighty can only return handles that are in the ShoreList shop catalog. A handle that is not in that list is dropped."}},{"@type":"Question","name":"Are these gifts for men or women only?","acceptedAnswer":{"@type":"Answer","text":"No. The for him, for her and for the home choices are gift lists, not clothing departments. The pieces are unisex unless a product page says otherwise."}},{"@type":"Question","name":"Do you promise a holiday arrival date?","acceptedAnswer":{"@type":"Answer","text":"No. Pieces are made after you order. The shipping and returns page explains production time, and the estimate for your address is shown at checkout."}}]}</script>
 <link rel="stylesheet" href="/events.css"/>
 <link rel="stylesheet" href="/luxe.css"/>
@@ -128,7 +128,7 @@ window.addEventListener('load',function(){
 </section>
 </div></div></section>
 </main>
-<footer class="ev-foot"><div>&copy; 2026 ShoreList LLC &middot; Wilmington, NC &amp; the Beaches</div><div><a href="/events">Events Guide</a><a href="/things-to-do">Things to Do</a><a href="/shore-picks">Shore Picks</a><a href="/where-to-stay">Where to Stay</a><a href="/wilmington-weather">Weather</a><a href="/guides">PDF Guides</a><a href="/prints">Art Prints</a><a href="/shipping-returns">Shipping &amp; Returns</a><a href="/size-guide">Size Guide</a><a href="/gift-guide">Gift Guide</a><a href="/gift-finder">Gift finder</a><a href="/how-we-verify">How we verify</a><a href="/legal">Privacy &amp; Terms</a></div></footer>
+<footer class="ev-foot"><div>&copy; 2026 ShoreList LLC &middot; Wilmington, NC &amp; the Beaches</div><div><a href="/events">Events Guide</a><a href="/things-to-do">Things to Do</a><a href="/shore-picks">Shore Picks</a><a href="/where-to-stay">Where to Stay</a><a href="/wilmington-weather">Weather</a><a href="/guides">PDF Guides</a><a href="/prints">Art Prints</a><a href="/shipping-returns">Shipping &amp; Returns</a><a href="/size-guide">Size Guide</a><a href="/gift-guide">Gift Guide</a><a href="/gift-guide">Gift finder</a><a href="/how-we-verify">How we verify</a><a href="/legal">Privacy &amp; Terms</a></div></footer>
 <script data-idle="/shore-plus.js"></script>
 <script>
 (function () {
@@ -177,7 +177,7 @@ window.addEventListener('load',function(){
     if (e) e.preventDefault();
     status.textContent = 'Wrighty is checking the shop.';
     var go = form.querySelector('.gf-go'); go.disabled = true;
-    fetch('/.netlify/functions/gift-finder', {
+    fetch('/.netlify/functions/gift-guide', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ q: document.getElementById('gfQ').value, budget: budget, who: who })

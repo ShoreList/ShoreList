@@ -69,8 +69,8 @@ const pages = [
   ['List your business', 'Join ShoreList as a local operator', '/join', 'operator join list business partner vendor sell'],
   ['Join the waitlist', 'Get updates when new experiences go live', '/waitlist', 'waitlist signup notify email updates'],
   ['Legal and policies', 'Terms, privacy and refund policy', '/legal', 'terms privacy refund cancellation policy legal'],
-  ['Gift finder', 'Ask Wrighty for ShoreList gifts under $25, $35 or $50', '/gift-finder', 'gift finder wrighty presents under 25 35 50 for him for her for the home'],
-  ['Holiday gift guide', 'Wrightsville Beach holiday gifts under $25, $35 and $50', '/holiday-gift-guide', 'holiday christmas gift guide ornament wrightsville'],
+  ['Gift finder', 'Ask Wrighty for ShoreList gifts under $25, $35 or $50', '/gift-guide', 'gift finder wrighty presents under 25 35 50 for him for her for the home'],
+  ['Holiday gift guide', 'Wrightsville Beach holiday gifts under $25, $35 and $50', '/gift-guide', 'holiday christmas gift guide ornament wrightsville'],
   ['Gear and Home: beach house decor picked by ShoreList', 'The second ShoreList store: unbranded throws, pillows, a rattan lamp, baskets, Turkish towels and beach totes from independent makers', '/shop/home-decor', 'gear and home beach house home decor coastal decor alpaca throw blanket pillow lamp rope basket seagrass basket turkish towel beach towel beach tote surf poncho bottle opener'],
 ];
 // Shop category pages: one entry per live category (tools/shop-categories.mjs), so search never points at an empty one.

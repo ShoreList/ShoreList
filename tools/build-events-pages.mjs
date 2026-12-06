@@ -13,6 +13,8 @@ const d = (s) => new Date(s + 'T12:00:00Z');
 const nice = (s) => { const x = d(s); return DOW[x.getUTCDay()] + ', ' + MON[x.getUTCMonth()] + ' ' + x.getUTCDate() + ', ' + x.getUTCFullYear(); };
 const short = (s) => { const x = d(s); return MON[x.getUTCMonth()] + ' ' + x.getUTCDate(); };
 const eff = (e) => (e.start < today ? today : e.start);
+const addDays = (s, n) => { const x = d(s); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
+const endedBanner = '<p class="ev-ended" role="status">This event has ended. <a href="/events/this-weekend">See what\'s on this weekend</a>.</p>';
 const all = (data.events || []).filter((e) => e.end >= today)
   .sort((a, b) => eff(a).localeCompare(eff(b)) || (a.end !== a.start) - (b.end !== b.start) || a.title.localeCompare(b.title));
 
@@ -395,7 +397,8 @@ console.log('events static:', all.length, 'events;', AREAS.map((a) => a.slug + '
 // Past events are not in `all`, so their files are deleted here on every run (the daily workflow commits the deletions).
 const RESERVED = new Set(AREAS.map((a) => a.slug).concat(['this-weekend', 'by-month'], MONTHS.map((m) => m.slug)));
 const AREA_OF = Object.fromEntries(AREAS.map((a) => [a.area, a]));
-const evPages = all.filter(hasPage);
+const pastPages = (data.events || []).filter((e) => e.end < today && hasPage(e));
+const evPages = all.filter(hasPage).concat(pastPages);
 // Venue facts (address, parking) come only from tools/venue-facts.json, each entry sourced from the venue's own page.
 // An event page is indexable only when its venue has facts there; otherwise the page is noindex and stays out of the sitemap.
 const VENUES = JSON.parse(fs.readFileSync('tools/venue-facts.json', 'utf8'));
@@ -497,7 +500,7 @@ ${NAV}
   ${heroImg(photo)}
   <div class="ev-wrap">
     <p class="ev-eye"><i></i>${esc(e.cat)} event</p>
-    <h1>${esc(h1Of(e))}</h1>
+    <h1>${esc(h1Of(e))}</h1>${e.end < today ? '\n    ' + endedBanner : ''}
     <ul class="hero-facts"><li><time datetime="${esc(e.start)}">${esc(whenFull(e))}</time></li><li>${esc(e.venue)}, ${esc(city)}</li></ul>
     <div class="ev-jump"><a href="/events/${a.slug}">${esc(a.name)} events</a><a href="/events">All events</a><a href="/events/this-weekend">This weekend</a><a href="/wilmington-christmas-events-2026">Christmas events</a><a href="/wilmington-new-years-eve-2026">New Year&#39;s Eve</a></div>
   </div>
@@ -568,7 +571,7 @@ ${NAV}
 <h2>Where listings come from</h2>
 <p>Event listings come from two places. Some are entered by ShoreList from organizer, venue and town pages. Others are read automatically from public calendar feeds (iCal) that organizers publish themselves.</p>
 <h2>How often they refresh</h2>
-<p>A refresh runs once a day. It re-reads the calendar feeds, keeps the listings ShoreList entered by hand, and drops any event whose end date has passed. Calendar-feed events are kept only for the next 120 days. If a feed cannot be reached on a given day, its last known listings stay in place instead of disappearing. After each refresh, the events pages are rebuilt and published automatically.</p>
+<p>A refresh runs once a day. It re-reads the calendar feeds and keeps the listings ShoreList entered by hand. An event page stays up after the end date, with a note that it has ended. It leaves the sitemap 14 days after that end date. Calendar-feed events are kept only for the next 120 days. If a feed cannot be reached on a given day, its last known listings stay in place instead of disappearing. After each refresh, the events pages are rebuilt and published automatically.</p>
 <h2>What verified means here</h2>
 <p>An event gets its own page only when it points to a source we checked (the &ldquo;Source we checked&rdquo; link on that page) or comes straight from the organizer&rsquo;s own calendar feed. Listings without either stay in the date lists and link to the organizer&rsquo;s page, but have no page of their own. Verified is not a guarantee: organizers change dates, times and prices, so confirm with the organizer before you go.</p>
 <p>Event pages show only details held in our listing data. If a price, address, organizer or photo is not in the data, the page leaves it out rather than guessing.</p>
@@ -594,7 +597,7 @@ ${FOOT}
   const A = '  <!-- event-pages:start (written by tools/build-events-pages.mjs) -->', B = '  <!-- event-pages:end -->';
   const prev = {}; const i0 = x.indexOf(A), j0 = x.indexOf(B);
   if (i0 >= 0 && j0 >= 0) for (const m of x.slice(i0, j0).matchAll(/<loc>https:\/\/shorelist\.net\/events\/([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>/g)) prev[m[1]] = m[2];
-  const lines = [{ u: '/events/by-month', f: 'daily', p: '0.7' }].concat(monthPages.map((m) => ({ u: '/events/' + m.slug, f: 'daily', p: '0.7' }))).map((o) => '  <url><loc>' + SITE + o.u + '</loc><lastmod>' + (data.updated || today) + '</lastmod><changefreq>' + o.f + '</changefreq><priority>' + o.p + '</priority></url>').concat(evPages.filter(indexable).map((e) => '  <url><loc>' + SITE + pageUrl(e) + '</loc><lastmod>' + (sm[e.id] || !prev[e.id] ? (data.updated || today) : prev[e.id]) + '</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>'));
+  const lines = [{ u: '/events/by-month', f: 'daily', p: '0.7' }].concat(monthPages.map((m) => ({ u: '/events/' + m.slug, f: 'daily', p: '0.7' }))).map((o) => '  <url><loc>' + SITE + o.u + '</loc><lastmod>' + (data.updated || today) + '</lastmod><changefreq>' + o.f + '</changefreq><priority>' + o.p + '</priority></url>').concat(evPages.filter((e) => indexable(e) && addDays(e.end, 14) >= today).map((e) => '  <url><loc>' + SITE + pageUrl(e) + '</loc><lastmod>' + (sm[e.id] || !prev[e.id] ? (data.updated || today) : prev[e.id]) + '</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>'));
   const block = A + '\n' + lines.join('\n') + '\n' + B;
   if (i0 >= 0 && j0 >= 0) x = x.slice(0, i0) + block + x.slice(j0 + B.length);
   else x = x.replace('</urlset>', block + '\n</urlset>');

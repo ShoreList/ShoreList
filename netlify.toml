@@ -1,5 +1,6 @@
 [build]
   functions = "netlify/functions"
+  edge_functions = "netlify/edge-functions"
 
 # Every function loads the server-only tour table (prices, capacities, operators) through _shared.js.
 # (guide-download never touches it: the table loads lazily, on first use.)
@@ -373,8 +374,9 @@
 
 [[redirects]]
   from = "/wrightsville-beach-souvenirs"
-  to = "/wrightsville-beach-souvenirs.html"
-  status = 200
+  to = "/shop/wrightsville-beach"
+  status = 301
+  force = true
 
 [[redirects]]
   from = "/wrightsville-beach-christmas-ornament"
@@ -396,16 +398,43 @@
   to = "/guide-success.html"
   status = 200
 
-[[redirects]]
-  from = "/category"
-  to = "/things-to-do/:cat"
-  status = 301
-  force = true
-  query = {cat = ":cat"}
+[[edge_functions]]
+  function = "category-redirect"
+  path = "/category"
 
 [[redirects]]
-  from = "/category"
+  from = "/guide/things-to-do"
   to = "/things-to-do"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/guide/events"
+  to = "/events"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/guide/beaches"
+  to = "/beaches"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/guide/boat-rentals-rides"
+  to = "/things-to-do/river-cruises"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/holiday-gift-guide"
+  to = "/gift-guide"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/gift-finder"
+  to = "/gift-guide"
   status = 301
   force = true
 

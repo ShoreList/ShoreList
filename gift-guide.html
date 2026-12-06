@@ -39,6 +39,19 @@ window.addEventListener('load',function(){
 <link rel="stylesheet" href="/luxe.css"/>
 <link rel="stylesheet" href="/tokens.css"/>
 <link rel="stylesheet" href="/store-pages.css"/>
+<style>
+.gf-wrighty{display:flex;align-items:center;gap:14px;margin:0 0 18px}
+.gf-wrighty svg{width:64px;height:64px;flex:0 0 auto}
+.gf-wrighty p{margin:0;max-width:42ch}
+.gf-form{display:grid;gap:14px;margin:8px 0 22px}
+.gf-row{display:flex;flex-wrap:wrap;gap:8px}
+.gf-row button,.gf-go{min-height:44px;padding:0 14px;border:1px solid #0E1F33;border-radius:2px;background:#F4F1EA;color:#0E1F33;font:500 .82rem 'DM Sans',sans-serif;cursor:pointer}
+.gf-row button[aria-pressed="true"],.gf-go{background:#0E1F33;color:#F4F1EA}
+.gf-go{padding:0 18px}
+.gf-form label.gf-q{display:grid;gap:6px;font-size:.92rem}
+.gf-form textarea{width:100%;min-height:88px;padding:12px;border:1px solid rgba(14,31,51,.25);border-radius:2px;background:#fff;color:#0E1F33;font:400 1rem 'DM Sans',sans-serif}
+.gf-status{min-height:1.4em;font-size:.92rem}
+</style>
 <script data-idle="/luxe.js"></script>
 </head>
 <body class="ev-page">
@@ -72,10 +85,99 @@ window.addEventListener('load',function(){
 <section class="gg-sec" id="no-shipping" aria-labelledby="ns-h"><h2 id="ns-h">Nothing to ship</h2>
 <p>For a visitor coming to town, the <a href="/guides">PDF guides</a> are $14 each and download right after checkout, including Wilmington Holidays 2026. The <a href="/prints">art prints</a> are $12 each as print-ready files. Seven percent North Carolina sales tax is added at checkout on both.</p></section>
 <section class="tp-faq" id="faq"><h2>Gift questions</h2><h3>What is a good gift from Wilmington NC?</h3><p>Something that carries the town: an embroidered crewneck or cap with a Wrightsville Beach, Kure Beach or Wilmington mark, or one of the Wrightsville varsity pieces. The gift guide leads with those eight, then beanies and caps. To pair a gift with an outing, Airlie Gardens and the Wilmington Riverwalk are easy local favorites.</p><h3>Are there Wilmington NC gifts under $25?</h3><p>Yes. The gifts under $25 section lists the current ones, from 3 inch vinyl stickers and can coolers to the gold fish bottle opener, each at its live shop price. The PDF guides at $14 and art print files at $12 also need no shipping.</p><h3>Will a gift arrive in time for the holidays?</h3><p>For Christmas delivery, we recommend ordering by December 8 (US standard shipping). Arrival is not guaranteed. Shipping and the estimated delivery for your address are shown at checkout, before you pay.</p><h3>Is there a gift that does not need shipping?</h3><p>Yes. The PDF guides are $14 each and the art prints are $12 each as print-ready files. Both download after checkout, and 7 percent North Carolina sales tax is added.</p><h3>Can I return a gift if it does not fit?</h3><p>Because each ShoreList Original is made after you order, we cannot take returns of Originals for a change of mind or size preference. Gear and Home pieces ship from their makers, and returns depend on the maker, so write to us first. Damaged, defective, misprinted or wrong-size pieces are replaced at no cost when reported within 30 days of delivery. See <a href="/shipping-returns">shipping and returns</a>.</p></section>
+<section class="gg-sec" id="wrighty" aria-labelledby="wrighty-h">
+<h2 id="wrighty-h">Ask Wrighty</h2>
+<p>Wrighty is the shop guide on this page. Set a budget and who the gift is for. He only suggests pieces that are in the shop, with Wrightsville Beach first. He does not invent a product, a sale, a review, or a ship date.</p>
+<div class="gf-wrighty">
+  <svg viewBox="0 0 64 64" role="img" aria-label="Wrighty, a simple pelican drawn in navy and sand">
+    <circle cx="32" cy="32" r="30" fill="#F4F1EA"/>
+    <ellipse cx="27" cy="40" rx="14" ry="12" fill="#0E1F33"/>
+    <circle cx="30" cy="24" r="11" fill="#0E1F33"/>
+    <circle cx="34" cy="22" r="2" fill="#F4F1EA"/>
+    <path d="M38 24h16l-4 4H38z" fill="#D9C7A3"/>
+    <path d="M40 28c8 1 12 6 10 9-6 1-14-2-16-5z" fill="#D9C7A3"/>
+    <path d="M16 36c-6 2-8 8-4 10 6 0 12-4 12-8z" fill="#0E1F33"/>
+  </svg>
+  <p>Carriers publish their own holiday cutoff calendars: <a href="https://www.usps.com/holiday/" rel="noopener">USPS</a>, <a href="https://www.ups.com/us/en/support/shipping-support.page" rel="noopener">UPS</a>, and <a href="https://www.fedex.com/en-us/shipping.html" rel="noopener">FedEx</a>. This page does not promise an arrival date.</p>
+</div>
+<form class="gf-form" id="gfForm">
+  <fieldset><legend>Budget</legend><div class="gf-row" id="gfBudget">
+    <button type="button" data-budget="u25" aria-pressed="false">Under $25</button>
+    <button type="button" data-budget="u35" aria-pressed="true">Under $35</button>
+    <button type="button" data-budget="u50" aria-pressed="false">Under $50</button>
+  </div></fieldset>
+  <fieldset><legend>Who it is for</legend><div class="gf-row" id="gfWho">
+    <button type="button" data-who="" aria-pressed="true">Anyone</button>
+    <button type="button" data-who="him" aria-pressed="false">For him</button>
+    <button type="button" data-who="her" aria-pressed="false">For her</button>
+    <button type="button" data-who="home" aria-pressed="false">For the home</button>
+  </div></fieldset>
+  <label class="gf-q">What should Wrighty look for?
+    <textarea id="gfQ" name="q" maxlength="240" placeholder="A small Wrightsville gift for a dad who likes the boat"></textarea>
+  </label>
+  <div><button class="gf-go" type="submit">Ask Wrighty for gift ideas</button></div>
+</form>
+<p class="gf-status" id="gfStatus" role="status">Wrighty reads prices from the live shop.</p>
+<ul class="gg-grid" id="gfGrid"></ul>
+</section>
 <p class="tp-src">Everything above is listed in the <a href="/shop">full shop</a>.</p>
 </div></div></section>
 </main>
 <footer class="ev-foot"><div>&copy; 2026 ShoreList LLC &middot; Wilmington, NC &amp; the Beaches</div><div><a href="/events">Events Guide</a><a href="/things-to-do">Things to Do</a><a href="/shore-picks">Shore Picks</a><a href="/where-to-stay">Where to Stay</a><a href="/wilmington-weather">Weather</a><a href="/guides">PDF Guides</a><a href="/prints">Art Prints</a><a href="/shipping-returns">Shipping &amp; Returns</a><a href="/size-guide">Size Guide</a><a href="/gift-guide">Gift Guide</a><a href="/how-we-verify">How we verify</a><a href="/legal">Privacy &amp; Terms</a></div></footer>
 <script data-idle="/shore-plus.js"></script>
+<script>
+(function () {
+  var budget = 'u35', who = '', form = document.getElementById('gfForm'), grid = document.getElementById('gfGrid'), status = document.getElementById('gfStatus');
+  if (!form || !grid) return;
+  function esc(s) { return String(s == null ? '' : s); }
+  function press(box, attr, val) {
+    box.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute(attr) === val)); });
+  }
+  document.getElementById('gfBudget').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return; budget = b.getAttribute('data-budget'); press(document.getElementById('gfBudget'), 'data-budget', budget);
+  });
+  document.getElementById('gfWho').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return; who = b.getAttribute('data-who') || ''; press(document.getElementById('gfWho'), 'data-who', who);
+  });
+  function money(p) { var n = Math.round(Number(p.price)); return (p.from ? 'From $' : '$') + n; }
+  function paint(data) {
+    if (!data || !data.ok || !data.picks || !data.picks.length) {
+      status.textContent = (data && data.say) || 'Wrighty could not find a shop piece for that.';
+      return;
+    }
+    grid.textContent = '';
+    data.picks.forEach(function (p) {
+      if (!p || !/^https:\/\/shorelist\.myshopify\.com\/products\/[a-z0-9-]+/.test(p.url || '')) return;
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      a.href = p.url; a.rel = 'noopener';
+      if (/^https:\/\/cdn\.shopify\.com\//.test(p.image || '')) {
+        var img = document.createElement('img');
+        img.src = p.image; img.alt = esc(p.alt || p.title); img.width = 800; img.height = 1000; img.loading = 'lazy'; img.decoding = 'async';
+        a.appendChild(img);
+      }
+      var name = document.createElement('span'); name.className = 'gg-name'; name.textContent = esc(p.title);
+      var price = document.createElement('span'); price.className = 'gg-price'; price.textContent = money(p);
+      var line = document.createElement('span'); line.className = 'gg-line'; line.textContent = esc(p.why || '');
+      a.appendChild(name); a.appendChild(price); a.appendChild(line); li.appendChild(a); grid.appendChild(li);
+    });
+    status.textContent = data.prices === 'shopify' ? 'Prices were just read from the shop.' : 'The live shop did not answer, so these are the last catalog prices.';
+  }
+  function ask(e) {
+    if (e) e.preventDefault();
+    status.textContent = 'Wrighty is checking the shop.';
+    var go = form.querySelector('.gf-go'); go.disabled = true;
+    fetch('/.netlify/functions/gift-finder', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ q: document.getElementById('gfQ').value, budget: budget, who: who })
+    }).then(function (r) { return r.json(); }).then(paint).catch(function () {
+      status.textContent = 'Wrighty could not reach the shop just now.';
+    }).then(function () { go.disabled = false; });
+  }
+  form.addEventListener('submit', ask);
+  ask();
+})();
+</script>
 </body>
 </html>

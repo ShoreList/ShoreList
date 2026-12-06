@@ -43,7 +43,7 @@
       "name": "Wrighty",
       "creature": "pelican",
       "accent": "#0E1F33",
-      "paths": ["/shop", "/gift-guide", "/gift-finder", "/holiday-gift-guide", "/wilmington-nc-gifts", "/wrightsville-beach-souvenirs", "/wrightsville-beach-christmas-ornament", "/prints", "/guides", "/shipping-returns", "/size-guide"],
+      "paths": ["/shop", "/gift-guide", "/wilmington-nc-gifts", "/shop/wrightsville-beach", "/wrightsville-beach-christmas-ornament", "/prints", "/guides", "/shipping-returns", "/size-guide"],
       "greeting": "Hi, I'm Wrighty. I can help you find a gift or a souvenir from the ShoreList shop. Who are you shopping for?",
       "questions": ["Who is the gift for?", "What do you want to spend?"],
       "sayOk": "Wrighty here. These pieces are in the shop right now.",
