@@ -331,7 +331,7 @@ function renderPage(){
     });
     h+='</div>'; // end operator-grid
   } else {
-    h+='<div class="coming-soon"><span class="cs-ico">'+d.icon+'</span><h2 class="cs-title">'+esc(d.title)+': Coming Soon</h2><p class="cs-sub">We\'re signing local '+esc(d.title.toLowerCase())+' operators right now. Sign up for email updates about this category.</p><div class="notify-form"><input class="notify-inp" type="email" id="ni-'+esc(cat)+'" aria-label="Email address" placeholder="your@email.com" autocomplete="email"/><button class="btn-notify" onclick="doNotify(\''+esc(cat)+'\',\''+esc(d.title)+'\')">Notify Me</button></div><div class="notify-done" id="nd-'+esc(cat)+'" role="status" aria-live="polite" tabindex="-1"></div></div>';
+    h+='<div class="coming-soon"><span class="cs-ico">'+d.icon+'</span><h2 class="cs-title">'+esc(d.title)+': Coming Soon</h2><p class="cs-sub">We\'re signing local operators right now. Sign up for email updates about this category.</p><div class="notify-form"><input class="notify-inp" type="email" id="ni-'+esc(cat)+'" aria-label="Email address" placeholder="your@email.com" autocomplete="email"/><button class="btn-notify" onclick="doNotify(\''+esc(cat)+'\',\''+esc(d.title)+'\')">Notify Me</button></div><div class="notify-done" id="nd-'+esc(cat)+'" role="status" aria-live="polite" tabindex="-1"></div></div>';
   }
 
   h+='<div class="list-cta"><div class="lc-text"><div class="lc-tag">For Local Operators</div><div class="lc-title">Run a '+esc(d.title)+' business in Wilmington?</div><div class="lc-sub">Get listed on ShoreList free. No upfront cost, no monthly fees. Commission only on completed bookings. We put your listing directly in front of visitors who are already looking for something to do.</div></div><a href="/join" class="lc-btn">List Your Business Free &rarr;</a></div>';
@@ -349,7 +349,13 @@ function renderPage(){
   h+='</div></div>';
   }
 
-  document.getElementById('mc').innerHTML=h;
+  var ni=document.getElementById('ni-'+cat),nv=ni&&ni.value,nf=ni&&document.activeElement===ni; // keep an email typed into the prerendered card
+  var nq=document.querySelector('#mc .btn-notify[data-q]'); // Notify pressed before this script loaded
+  var mcEl=document.getElementById('mc'),ld=mcEl.querySelector('section.ld'); // the local directory may have landed in the prerendered card first
+  mcEl.innerHTML=h;
+  if(ld){var lc=mcEl.querySelector('.list-cta');if(lc)mcEl.insertBefore(ld,lc);else mcEl.appendChild(ld);}
+  if(nv||nf){ni=document.getElementById('ni-'+cat);if(ni){ni.value=nv||'';if(nf)ni.focus();}}
+  if(nq&&nv)doNotify(cat,d.title);
 }
 
 function getOp(id){
