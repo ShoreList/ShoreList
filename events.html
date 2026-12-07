@@ -710,6 +710,12 @@ nav.sl-hdr .sl-burger span{display:block;height:2px;background:#D9C7A3;border-ra
  nav.sl-hdr.open .sl-burger span:nth-child(2){opacity:0}
  nav.sl-hdr.open .sl-burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 }
+/* Before luxe.js builds the header (it loads when the browser is idle), keep the page's own fallback nav
+   on one row on phones and tablets: logo only, so it never wraps onto two or three lines. */
+@media (max-width:1024px){
+ html:has(script[data-idle="/luxe.js"]) nav[aria-label="Primary"]:not(.sl-hdr):not(.shop-mini):has(> a[href="/"]:first-child){flex-wrap:nowrap!important;align-items:center!important;min-height:64px}
+ html:has(script[data-idle="/luxe.js"]) nav[aria-label="Primary"]:not(.sl-hdr):not(.shop-mini):has(> a[href="/"]:first-child) > :not(:first-child){display:none!important}
+}
 @media (prefers-reduced-motion:reduce){nav.sl-hdr *{transition:none!important}}
 
 /* ===== Audit polish: contrast, tap targets, readable small text ===== */
