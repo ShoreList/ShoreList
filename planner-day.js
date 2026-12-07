@@ -10,6 +10,12 @@
   var EV = { 'Downtown': 'downtown', 'Wrightsville Beach': 'wrightsville', 'Carolina Beach': 'carolina', 'Kure Beach': 'kure', 'Wilmington': 'city', 'Greater Wilmington': 'city' };
   var NEXT = { carolina: 'kure', kure: 'carolina' };
   var TOUR_AREA = { wwt: 'downtown', cbt: 'carolina' };
+  /* Map points, latitude and longitude to four places, for the day's route sketch. Area points stand in
+     for tours and events that list only a town; an event that lists only Wilmington gets no point. */
+  var LL = { riverwalk: [34.2357, -77.9496], riverfront: [34.2411, -77.95], kidsmuseum: [34.2335, -77.947], rail: [34.2405, -77.9482], battleship: [34.2364, -77.9541],
+    cam: [34.1965, -77.923], greenfield: [34.2155, -77.935], airlie: [34.2158, -77.8293], wb: [34.2085, -77.7964], jmp: [34.2134, -77.7865], loop: [34.213, -77.7995],
+    cb: [34.035, -77.8936], boardwalk: [34.0352, -77.8927], flytrap: [34.048, -77.919], kb: [33.959, -77.918], fisher: [33.9714, -77.9178], kpier: [33.9985, -77.907] };
+  var AT = { downtown: [34.2357, -77.9478], wrightsville: [34.2085, -77.7964], carolina: [34.0352, -77.8927], kure: [33.9985, -77.907] };
   /* Every fact below is copied from a ShoreList page (linked). cost 'free' only where that page says so.
      w = windows the stop suits, in: indoors, car: needs a car from downtown, k: likes it matches. */
   var PLACES = [
@@ -289,7 +295,7 @@
         photo: photo ? { src: photoSrc(BANNER[photo]).replace('_480x360_', '_1200x600_'), by: PHOTO[BANNER[photo]][0], lic: PHOTO[BANNER[photo]][1], url: PHOTO[BANNER[photo]][2] } : null,
         title: label(iso) + (part === 'the morning only' ? ' morning' : part === 'the afternoon and evening' ? ' afternoon and evening' : '') + ' in ' + where,
         narrative: (basis + (area === 'kure' && (wd === 0 || wd === 1) ? ' Fort Fisher is closed on Sundays and Mondays.' : '') + (stops.length < 4 && evLast && iso > evLast.slice(0, 10) ? ' Events for this date are not listed yet, so check the events calendar closer to the day.' : '') + (stops.length < 4 && budget === 'free' ? ' A free plan keeps to free stops, so it is shorter.' : '') + (away ? ' Little in ' + TITLE[area] + ' fits this date, so the plan adds ' + (away === 1 ? 'a stop' : 'stops') + ' a short drive away.' : '') + (filled ? ' ' + (filled === 1 ? 'One stop is a general pick' : 'Some stops are general picks') + ', since few on our lists match yours for this date.' : '') + (rain ? ' Because this is a rain plan, guide stops are indoors and outdoor events and walking tours are left out, but check each event page in case it is outside.' : '') + miss).trim(),
-        items: items.map(function (it) { delete it.m; delete it.a; delete it.fixed; delete it.k; delete it.s; delete it.fam; delete it.tour; delete it.meal; delete it.open; delete it.dur; delete it.pid; return it; })
+        items: items.map(function (it) { var at = it.meal || it.sun ? null : LL[it.pid] || AT[it.a]; if (at) it.at = at; if (it.dur && !it.meal) it.len = it.dur; delete it.m; delete it.a; delete it.fixed; delete it.k; delete it.s; delete it.fam; delete it.tour; delete it.meal; delete it.open; delete it.dur; delete it.pid; return it; })
       };
     });
   }
