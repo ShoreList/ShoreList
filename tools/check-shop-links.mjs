@@ -68,8 +68,11 @@ async function inspectProductPage(value, allowedHosts, fetchPage, wait) {
     const product = metadata.find((tag) => attr(tag, 'property') === 'og:type');
     const href = canonical && attr(canonical, 'href');
     const canonicalUrl = href && new URL(href, resolved);
+    // Shopify product pages canonicalize to the on-site page https://shorelist.net/shop/products/<handle>.
+    const onSite = expected.host === 'shorelist.myshopify.com' ? 'https://shorelist.net/shop' + expected.pathname.replace(/\/+$/, '') : '';
+    const sameRoute = canonicalUrl && (productRoute(canonicalUrl) === productRoute(expected) || (onSite && productRoute(canonicalUrl) === onSite));
     if (!canonicalUrl || canonicalUrl.username || canonicalUrl.password ||
-        productRoute(canonicalUrl) !== productRoute(expected) || !product || attr(product, 'content') !== 'product') {
+        !sameRoute || !product || attr(product, 'content') !== 'product') {
       return { issue: 'Missing or mismatched product metadata' };
     }
     const title = metadata.find((tag) => attr(tag, 'property') === 'og:title');

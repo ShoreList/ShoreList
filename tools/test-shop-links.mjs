@@ -26,6 +26,13 @@ test('generic pages and different merchant products cannot pass with an HTTP 200
   }
 });
 
+test('a Shopify product may canonicalize to its on-site shorelist.net/shop page, and only its own', async () => {
+  assert.equal(await checkProductPage(url, [host], reply({ html: productHtml('https://shorelist.net/shop/products/example') })), null);
+  for (const canonical of ['https://shorelist.net/shop/products/example-another', 'https://elsewhere.example/shop/products/example']) {
+    assert.equal(await checkProductPage(url, [host], reply({ html: productHtml(canonical) })), 'Missing or mismatched product metadata');
+  }
+});
+
 test('missing merchant products and non-HTML pages fail verification', async () => {
   assert.equal(await checkProductPage(url, [host], reply({ status: 404 })), 'Merchant returned 404');
   assert.equal(await checkProductPage(url, [host], reply({ contentType: 'application/json' })), 'Merchant did not return the requested product page');
