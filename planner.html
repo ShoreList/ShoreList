@@ -624,7 +624,7 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
     if(pts.length<2)return '';
     var la=pts.map(function(p){return p.la;}), lo=pts.map(function(p){return p.lo;}), cs=Math.cos(34.1*Math.PI/180);
     var la0=Math.min.apply(0,la), la1=Math.max.apply(0,la), lo0=Math.min.apply(0,lo), lo1=Math.max.apply(0,lo);
-    var dla=Math.max(la1-la0,.013), dlo=Math.max(lo1-lo0,.013/cs), k=Math.min(W*.66/(dlo*cs),H*.62/dla), cla=(la0+la1)/2, clo=(lo0+lo1)/2;
+    var dla=Math.max(la1-la0,.013), dlo=Math.max(lo1-lo0,.013/cs), k=Math.min(W*.52/(dlo*cs),H*.5/dla), cla=(la0+la1)/2, clo=(lo0+lo1)/2;
     var X=function(v){return W/2+(v-clo)*k*cs;}, Y=function(v){return H/2-(v-cla)*k;}, f=function(n){return Math.round(n*10)/10;};
     var line=function(a,dx){return a.map(function(p,j){return (j?'L':'M')+f(X(p[1])+(dx||0))+' '+f(Y(p[0]));}).join('');};
     var sea=line(SEA)+'L'+f(X(-78.06))+' '+f(Y(33.7))+'L'+f(X(-77.4))+' '+f(Y(33.7))+'L'+f(X(-77.4))+' '+f(Y(34.34))+'Z';
