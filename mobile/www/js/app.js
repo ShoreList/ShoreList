@@ -1,7 +1,9 @@
 import { answer } from './ask.js';
+import { LIST_SEGMENTS, EXPLORE_SEGMENTS, ranked, groupedForDo, bookable, matchPlaces, ratingText, categoryLabel, count } from './places.js';
 
 const SITE = 'https://shorelist.net';
 const FEED = `${SITE}/.netlify/functions/app-today`;
+const API = `${SITE}/api/app/v1`;
 const cap = window.Capacitor;
 const native = !!(cap && cap.isNativePlatform && cap.isNativePlatform());
 // Native plugins on device; every call site has a web fallback.
@@ -23,7 +25,7 @@ const store = {
   },
 };
 
-const state = { market: 'wilmington-nc', town: '', feed: null, index: null, saved: [] };
+const state = { market: 'wilmington-nc', town: '', feed: null, index: null, places: [], saved: [], exploreSeg: 'do', listSeg: 'beaches', tripsSeg: 'upcoming' };
 
 function open(url) {
   const abs = url.startsWith('http') ? url : SITE + url;
@@ -60,6 +62,13 @@ async function loadFeed() {
   if (P.WidgetBridge) P.WidgetBridge.setPlace({ market: state.market, town: state.town }).catch(() => {});
 }
 
+async function loadPlaces() {
+  // Ratings come from the review service; the bundled copy covers first launch offline.
+  const q = new URLSearchParams({ city: state.market, sort: 'name', limit: '200' });
+  const j = await getJSON(`${API}/places?${q}`, state.market === 'wilmington-nc' ? 'data/places-wilmington-nc.json' : null);
+  state.places = j?.places || [];
+}
+
 async function loadIndex() {
   // Fresh listings from the site, with a copy bundled in the app for first launch offline.
   state.index = await getJSON(`${SITE}/search-index.json`, 'data/search-index.json');
@@ -89,12 +98,72 @@ function renderToday() {
   $('#todayList').innerHTML = f.today.events.map((e) => card(eventItem(e))).join('') || '<li class="note">Nothing listed for today yet.</li>';
   $('#weekList').innerHTML = f.thisWeek.events.map((e) => card(eventItem(e))).join('') || '<li class="note">Nothing else listed this week yet.</li>';
   $('#feedNote').textContent = f.eventsUpdated ? `Calendar updated ${new Date(f.eventsUpdated).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}.` : '';
-  $('#exploreList').innerHTML = (f.experiences || []).map((x) => `<li><a href="${esc(x.url)}" data-open>${esc(x.title)}</a></li>`).join('')
-    + `<li><a href="${esc(f.links.beaches)}" data-open>Beaches</a></li><li><a href="${esc(f.links.planner)}" data-open>Trip planner</a></li>`
-    + `<li><a href="${esc(f.links.shop || `${SITE}/shop`)}" data-open>Shop</a></li>`;
   const m = f.markets?.find((x) => x.id === state.market);
   const town = f.towns?.find((x) => x.id === state.town);
   $('#placeName').textContent = town ? `${town.name}, ${m?.name?.split(',').pop()?.trim() || ''}`.replace(/, $/, '') : m?.name || 'Wilmington, NC';
+}
+
+// Today's two place sections, once places have loaded.
+function renderTodayPlaces() {
+  const top = ranked(state.places, 'beaches');
+  $('#todayRanks').innerHTML = top.rows.slice(0, 3).map((p, i) => rankRow(p, top.reviewed ? i + 1 : 0)).join('');
+  $('#todayList3').hidden = !top.rows.length;
+  const b = bookable(state.places, 3);
+  $('#bookList').innerHTML = b.map((p) => card({ title: p.name, sub: [p.area, p.bookable.length > 1 ? `${p.bookable.length} tours` : p.bookable[0].name].join(' · '), url: p.url || SITE })).join('');
+  $('#todayBook').hidden = !b.length;
+}
+
+function placeRow(p) {
+  const eyebrow = [p.area, categoryLabel(p.categories?.[0])].filter(Boolean).join(' · ');
+  return `<li class="prow"><a href="${esc(p.url || p.website || SITE)}" data-open>
+    <span class="e">${esc(eyebrow)}</span><span class="t">${esc(p.name)}</span><span class="s">${esc(p.bookable?.length ? 'Book on ShoreList' : ratingText(p))}</span></a></li>`;
+}
+function rankRow(p, n) {
+  return `<li class="rrow"><a href="${esc(p.url || p.website || SITE)}" data-open>
+    ${n ? `<span class="n" aria-label="Number ${n}">${n}</span>` : ''}<span class="b"><span class="e">${esc(p.area || '')}</span><span class="t">${esc(p.name)}</span></span>
+    <span class="r">${esc(ratingText(p))}</span></a></li>`;
+}
+
+function segButtons(el, segs, current, attr) {
+  el.innerHTML = segs.map((x) => `<button type="button" role="tab" data-${attr}="${esc(x.id)}" aria-selected="${x.id === current}">${esc(x.label)}</button>`).join('');
+}
+
+function renderExplore() {
+  segButtons($('#exploreSeg'), EXPLORE_SEGMENTS, state.exploreSeg, 'explore');
+  const f = state.feed;
+  const body = $('#exploreBody');
+  const seg = state.exploreSeg;
+  if (seg === 'do') {
+    const groups = groupedForDo(state.places);
+    body.innerHTML = groups.length
+      ? groups.map((g) => `<h2>${esc(g.label)}</h2><ul class="prows">${g.places.map(placeRow).join('')}</ul>`).join('')
+      : `<p class="note">${navigator.onLine === false ? "You're offline. Places load when you're back online." : 'Loading places.'}</p>`;
+  } else if (seg === 'beaches') {
+    const list = state.places.filter((p) => p.kind === 'beach');
+    body.innerHTML = `<ul class="prows">${list.map(placeRow).join('')}</ul>`
+      + (f?.links?.beaches ? `<button type="button" class="more" data-href="${esc(f.links.beaches)}">Beach guide on ShoreList</button>` : '');
+  } else if (seg === 'events') {
+    const ev = [...(f?.today?.events || []), ...(f?.thisWeek?.events || [])];
+    body.innerHTML = ev.length ? `<ul class="cards">${ev.map((e) => card(eventItem(e))).join('')}</ul>` : '<p class="note">No events listed this week yet.</p>';
+    body.innerHTML += `<button type="button" class="more" data-href="${esc(`${SITE}/events`)}">All events on ShoreList</button>`;
+  } else {
+    body.innerHTML = `<p class="lede">ShoreList Originals and beach house gear, from the shop on shorelist.net.</p>
+      <button type="button" class="more" data-href="${esc(f?.links?.shop || `${SITE}/shop`)}">Open the shop</button>`;
+  }
+}
+
+function renderList() {
+  segButtons($('#listSeg'), LIST_SEGMENTS, state.listSeg, 'listseg');
+  const r = ranked(state.places, state.listSeg);
+  $('#listRows').innerHTML = r.rows.map((p, i) => rankRow(p, r.reviewed && count(p) ? i + 1 : 0)).join('');
+  $('#listNote').textContent = !state.places.length ? 'Loading places.' : r.reviewed ? '' : 'No reviews yet in this category. Rankings appear as reviews come in.';
+}
+
+function renderTrips() {
+  document.querySelectorAll('[data-trips]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.trips === state.tripsSeg)));
+  $('#tripsUpcoming').hidden = state.tripsSeg !== 'upcoming';
+  $('#tripsSaved').hidden = state.tripsSeg !== 'saved';
+  renderSaved();
 }
 
 function renderSaved() {
@@ -115,7 +184,9 @@ function go(tab, fromNative = false) {
     else b.removeAttribute('aria-current');
   });
   if (nativeTabs && !fromNative) P.ShoreNav.select({ tab }).catch(() => {});
-  if (tab === 'trips') renderSaved();
+  if (tab === 'trips') renderTrips();
+  if (tab === 'explore') renderExplore();
+  if (tab === 'list') renderList();
   $('#view').focus({ preventScroll: true });
   window.scrollTo(0, 0);
 }
@@ -134,11 +205,15 @@ function ask(q) {
   if (!q) return;
   $('#askInput').value = q;
   const a = answer(q, { feed: state.feed, index: state.index });
+  const hits = matchPlaces(state.places, q);
   lastText = [a.text, ...a.items.map((i) => i.title)].join('. ');
-  $('#answer').innerHTML = `<p>${esc(a.text)}<button type="button" class="speak" id="speakBtn">Read aloud</button></p>
+  const at = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+  $('#askStart').hidden = true;
+  $('#answer').innerHTML = (hits.length ? `<h2>Places</h2><ul class="prows">${hits.map(placeRow).join('')}</ul><h2>Answer</h2>` : '')
+    + `<p>${esc(a.text)}<button type="button" class="speak" id="speakBtn">Read aloud</button></p>
     <ul class="cards">${a.items.map(card).join('')}</ul>
     ${a.link ? `<p><a href="${esc(a.link)}" data-open>See all on ShoreList</a></p>` : ''}
-    <p class="src">Matched from ShoreList listings. Not AI.</p>`;
+    <p class="src">Matched from ShoreList listings. Not AI. <span class="at">${esc(at)}</span></p>`;
 }
 
 let listening = false;
@@ -192,6 +267,16 @@ document.addEventListener('click', async (e) => {
     if (!$('[data-tab=trips]').hidden) renderSaved();
     return;
   }
+  const h = e.target.closest('[data-href]');
+  if (h) { tap(); return open(h.dataset.href); }
+  const xs = e.target.closest('[data-explore]');
+  if (xs) { tap(); state.exploreSeg = xs.dataset.explore; return renderExplore(); }
+  const ls = e.target.closest('[data-listseg]');
+  if (ls) { tap(); state.listSeg = ls.dataset.listseg; return renderList(); }
+  const ts = e.target.closest('[data-trips]');
+  if (ts) { tap(); state.tripsSeg = ts.dataset.trips; return renderTrips(); }
+  const bl = e.target.closest('[data-list]');
+  if (bl) { tap(); state.listSeg = bl.dataset.list; return go('list'); }
   const t = e.target.closest('[data-go]');
   if (t) {
     tap();
@@ -199,20 +284,22 @@ document.addEventListener('click', async (e) => {
     if (t.dataset.go === 'search') $('#askInput').focus();
     return;
   }
-  if (e.target.closest('#askChips button')) return ask(e.target.textContent);
+  if (e.target.closest('#askChips button')) return ask(e.target.closest('button').textContent);
   if (e.target.id === 'speakBtn') return speak(lastText);
   if (e.target.closest('#micBtn')) return startVoice();
   if (e.target.closest('#placeBtn')) { fillPlaces(); return $('#placeSheet').showModal(); }
 });
 $('#askForm').addEventListener('submit', (e) => { e.preventDefault(); ask($('#askInput').value); });
+$('#askInput').addEventListener('input', () => { if (!$('#askInput').value) { $('#askStart').hidden = false; $('#answer').innerHTML = ''; } });
 $('#placeSheet').addEventListener('close', async () => {
   if ($('#placeSheet').returnValue !== 'ok') return;
   state.market = $('#marketSel').value || state.market;
   state.town = $('#townSel').value;
   await store.set('market', state.market);
   await store.set('town', state.town);
-  await loadFeed();
+  await Promise.all([loadFeed(), loadPlaces()]);
   renderToday();
+  renderTodayPlaces();
 });
 
 // Deep links from widgets, the watch and Siri: shorelist://ask?q=..., shorelist://today
@@ -257,8 +344,12 @@ async function pendingAsk() {
   try { state.saved = JSON.parse((await store.get('saved')) || '[]'); } catch { state.saved = []; }
   const cached = await store.get('feedCache');
   if (cached) { try { state.feed = JSON.parse(cached); renderToday(); } catch { /* stale cache */ } }
-  await Promise.all([loadFeed(), loadIndex()]);
+  await Promise.all([loadFeed(), loadIndex(), loadPlaces()]);
   renderToday();
+  renderTodayPlaces();
+  const cur = TABS.find((t) => !$(`[data-tab=${t}]`).hidden);
+  if (cur === 'explore') renderExplore();
+  if (cur === 'list') renderList();
   if (P.App) { const l = await P.App.getLaunchUrl(); if (l && l.url) route(l.url); }
   pendingAsk();
   document.documentElement.dataset.native = String(native);

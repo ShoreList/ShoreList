@@ -25,7 +25,7 @@
 
 <header class="top">
   <button class="place" id="placeBtn" aria-haspopup="dialog" aria-controls="placeSheet">
-    <span class="place-label">ShoreList</span>
+    <span class="sr">Change place: </span>
     <span class="place-name" id="placeName">Wilmington, NC</span>
   </button>
 </header>
@@ -45,6 +45,15 @@
     <ul class="cards" id="todayList"></ul>
     <h2>Later this week</h2>
     <ul class="cards" id="weekList"></ul>
+    <div id="todayList3" hidden>
+      <h2>The List this week</h2>
+      <ul class="cards" id="todayRanks"></ul>
+      <button type="button" class="more" data-go="list">See The List</button>
+    </div>
+    <div id="todayBook" hidden>
+      <h2>Book this week</h2>
+      <ul class="cards" id="bookList"></ul>
+    </div>
     <p class="note" id="feedNote"></p>
   </section>
 
@@ -53,23 +62,33 @@
     <button type="button" class="searchbar always" data-go="search">
       <svg aria-hidden="true"><use href="#m-search"/></svg><span>Search or ask</span>
     </button>
-    <ul class="tiles" id="exploreList"></ul>
+    <div class="seg" role="tablist" aria-label="Explore by" id="exploreSeg"></div>
+    <div id="exploreBody"></div>
   </section>
 
   <section data-tab="list" class="pane" aria-labelledby="listH" hidden>
     <p class="eyebrow">The ShoreList</p>
     <h1 id="listH">The List</h1>
-    <p class="lede">Restaurants, beaches, stores and services, ranked by the people who know them.</p>
-    <p class="note">No reviews yet. Rankings appear here as reviews come in.</p>
+    <p class="lede">Ranked by the people who know them.</p>
+    <div class="seg" role="tablist" aria-label="Category" id="listSeg"></div>
+    <p class="note" id="listNote"></p>
+    <ol class="ranks" id="listRows"></ol>
   </section>
 
   <section data-tab="trips" class="pane" aria-labelledby="tripsH" hidden>
     <h1 id="tripsH">Trips</h1>
-    <h2>Upcoming</h2>
-    <p class="note">No bookings yet. Tours you book show up here.</p>
-    <h2>Saved</h2>
-    <ul class="cards" id="savedList"></ul>
-    <p class="note" id="savedEmpty">Tap the bookmark on anything to keep it here, on this device.</p>
+    <div class="seg" role="tablist" aria-label="Trips">
+      <button type="button" role="tab" data-trips="upcoming" aria-selected="true">Upcoming</button>
+      <button type="button" role="tab" data-trips="saved" aria-selected="false">Saved</button>
+    </div>
+    <div id="tripsUpcoming">
+      <p class="note">No bookings yet. Tours you book on ShoreList show up here with the meet time and place.</p>
+      <button type="button" class="more" data-list="tours">Browse tours</button>
+    </div>
+    <div id="tripsSaved" hidden>
+      <ul class="cards" id="savedList"></ul>
+      <p class="note" id="savedEmpty">Tap the bookmark on anything to keep it here. Saved items stay on this device.</p>
+    </div>
   </section>
 
   <section data-tab="search" class="pane" aria-labelledby="searchH" hidden>
@@ -80,12 +99,14 @@
       <input id="askInput" name="q" type="search" placeholder="Search or ask" enterkeyhint="search">
       <button type="button" id="micBtn" class="mic" aria-label="Ask by voice" aria-pressed="false"><svg aria-hidden="true"><use href="#m-mic"/></svg></button>
     </form>
-    <p class="note">Ask one thing at a time.</p>
-    <div class="chips" id="askChips">
-      <button type="button">What's on tonight</button>
-      <button type="button">When is sunset</button>
-      <button type="button">Ghost tours</button>
-      <button type="button">Boat cruises</button>
+    <div id="askStart">
+      <p class="note">Search a name, or ask one thing at a time.</p>
+      <ul class="rows" id="askChips">
+        <li><button type="button">What's on tonight</button></li>
+        <li><button type="button">When is sunset</button></li>
+        <li><button type="button">Walking tours</button></li>
+        <li><button type="button">Boat cruises</button></li>
+      </ul>
     </div>
     <div id="answer" class="answer" aria-live="polite"></div>
   </section>
