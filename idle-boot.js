@@ -3,6 +3,13 @@
    The wait keeps events-app.js and the other idle scripts out of the
    largest-paint window. */
 (function () {
+  /* The shared header is small and shapes the first view, so it loads now rather than with the idle scripts. */
+  if (document.querySelector('script[data-idle="/luxe.js"]') && !document.querySelector('script[data-sl-src="/site-header.js"]')) {
+    var h = document.createElement('script');
+    h.src = '/site-header.js';
+    h.setAttribute('data-sl-src', '/site-header.js');
+    document.head.appendChild(h);
+  }
   var started = false;
   function add(node) {
     var src = node.getAttribute('data-idle');

@@ -84,7 +84,9 @@ body.town .t-now .btn-fill,body.town .t-facts .btn-fill,body.town .hero .btn-boo
 
 /* floaters: one fab bottom right, no bottom-center pill, dock only on wide home, gulls behind text */
 .sp-fab,.snd{display:none!important}
-.cc-fab{bottom:calc(16px + env(safe-area-inset-bottom))!important;right:16px!important}
+.cc-fab{bottom:calc(16px + env(safe-area-inset-bottom))!important;right:16px!important;left:auto!important}
+/* scene.css moves the concierge left on wide pages; keep the button and its panel together on the right so neither stretches. */
+.cc{right:16px!important;left:auto!important}
 @media(max-width:820px){
   body.home .tod{display:none}
   body.home .tod button{padding:8px 7px;font-size:.72rem}
