@@ -392,13 +392,20 @@ nav.sl-hdr .sl-burger span{display:block;height:2px;background:#D9C7A3;border-ra
  nav.sl-hdr.open .sl-burger span:nth-child(2){opacity:0}
  nav.sl-hdr.open .sl-burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 }
-/* Before site-header.js builds the header (idle-boot.js loads it right away), keep the page's own
-   fallback nav on one 64px row on phones and tablets: the logo, plus a menu icon drawn where the real menu button
-   appears, so nothing wraps or jumps. With scripting off, or on a page without idle-boot.js, the page keeps its own links. */
+/* Before site-header.js builds the header (idle-boot.js loads it right away), hold the page's own fallback nav
+   to one 64px row on phones and tablets: the logo, plus a menu icon where the real menu button appears, so nothing
+   wraps or jumps. The hold is a 4 second animation, so if a script never arrives the page's own links come back by
+   themselves. Browsers that can't animate display, scripting off, and pages without idle-boot.js keep their own links. */
+@keyframes sl-hold-nav{from,to{flex-wrap:nowrap;align-items:center;justify-content:space-between;height:64px;min-height:64px;padding-top:0;padding-bottom:0}}
+@keyframes sl-hold-kid{from,to{display:none}}
+@keyframes sl-hold-icon{from,to{width:26px;height:16px;flex:0 0 26px;margin-left:auto;background:linear-gradient(#D9C7A3 0 0) 0 0/100% 2px no-repeat,linear-gradient(#D9C7A3 0 0) 0 7px/100% 2px no-repeat,linear-gradient(#D9C7A3 0 0) 0 14px/100% 2px no-repeat}}
+@supports (transition-behavior:allow-discrete){
 @media (max-width:1024px) and (scripting:enabled){
- html:not(.sl-nohdr):has(script[data-idle="/luxe.js"]):has(script[src="/idle-boot.js"]) nav[aria-label="Primary"]:not(.sl-hdr):not(.shop-mini):has(> a[href="/"]:first-child){flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important;box-sizing:border-box;height:64px;min-height:64px;padding-top:0!important;padding-bottom:0!important;padding-left:clamp(16px,3.2vw,40px)!important;padding-right:clamp(16px,3.2vw,40px)!important;background:#0E1F33!important}
- html:not(.sl-nohdr):has(script[data-idle="/luxe.js"]):has(script[src="/idle-boot.js"]) nav[aria-label="Primary"]:not(.sl-hdr):not(.shop-mini):has(> a[href="/"]:first-child) > :not(:first-child){display:none!important}
- html:not(.sl-nohdr):has(script[data-idle="/luxe.js"]):has(script[src="/idle-boot.js"]) nav[aria-label="Primary"]:not(.sl-hdr):not(.shop-mini):has(> a[href="/"]:first-child)::after{content:"";display:block;flex:0 0 26px;width:26px;height:16px;margin-left:auto;background:linear-gradient(#D9C7A3 0 0) 0 0/100% 2px no-repeat,linear-gradient(#D9C7A3 0 0) 0 7px/100% 2px no-repeat,linear-gradient(#D9C7A3 0 0) 0 14px/100% 2px no-repeat}
+ html:not(.sl-nohdr):has(script[data-idle="/luxe.js"]):has(script[src="/idle-boot.js"]) nav[aria-label="Primary"]:not(.sl-hdr):not(.shop-mini):has(> a[href="/"]:first-child){box-sizing:border-box;animation:sl-hold-nav 4s}
+ html:not(.sl-nohdr):has(script[data-idle="/luxe.js"]):has(script[src="/idle-boot.js"]) nav[aria-label="Primary"]:not(.sl-hdr):not(.shop-mini):has(> a[href="/"]:first-child) > :not(:first-child){animation:sl-hold-kid 4s}
+ html:not(.sl-nohdr):has(script[data-idle="/luxe.js"]):has(script[src="/idle-boot.js"]) nav[aria-label="Primary"]:not(.sl-hdr):not(.shop-mini):has(> a[href="/"]:first-child)::after{content:"";display:block;width:0;height:0;animation:sl-hold-icon 4s}
+ @media (prefers-reduced-motion:reduce){html:not(.sl-nohdr):has(script[data-idle="/luxe.js"]):has(script[src="/idle-boot.js"]) nav[aria-label="Primary"]:not(.sl-hdr):not(.shop-mini):has(> a[href="/"]:first-child),html:not(.sl-nohdr):has(script[data-idle="/luxe.js"]):has(script[src="/idle-boot.js"]) nav[aria-label="Primary"]:not(.sl-hdr):not(.shop-mini):has(> a[href="/"]:first-child) > :not(:first-child),html:not(.sl-nohdr):has(script[data-idle="/luxe.js"]):has(script[src="/idle-boot.js"]) nav[aria-label="Primary"]:not(.sl-hdr):not(.shop-mini):has(> a[href="/"]:first-child)::after{animation-duration:4s!important}}
+}
 }
 @media (prefers-reduced-motion:reduce){nav.sl-hdr *{transition:none!important}}
 
