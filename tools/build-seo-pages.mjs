@@ -27,6 +27,16 @@ const CANCEL_H = toPublic(loadOperators()).cancellationHours ?? 24;
 const slugs = Object.keys(ctx.CAT_DATA);
 for (const s of slugs) if (!CATS[s]) throw new Error('missing copy for ' + s);
 
+// Categories with no operators yet get the same Coming Soon card category-app.js draws, in the HTML itself,
+// so the page has no blank band before the script runs. The script swaps it for an identical one.
+function mcFallback(slug) {
+  const d = ctx.CAT_DATA[slug];
+  if (!d || slug === 'museums' || (ctx.OPS[slug] || []).length) return '';
+  const t = esc(d.title), c = esc(slug);
+  return '<div class="coming-soon"><span class="cs-ico">' + d.icon + '</span><h2 class="cs-title">' + t + ': Coming Soon</h2><p class="cs-sub">We\'re signing local ' + esc(d.title.toLowerCase()) + ' operators right now. Sign up for email updates about this category.</p><div class="notify-form"><input class="notify-inp" type="email" id="ni-' + c + '" aria-label="Email address" placeholder="your@email.com" autocomplete="email"/><button class="btn-notify" onclick="doNotify(\'' + c + '\',\'' + t + '\')">Notify Me</button></div><div class="notify-done" id="nd-' + c + '" role="status" aria-live="polite" tabindex="-1"></div></div>'
+    + '<div class="list-cta"><div class="lc-text"><div class="lc-tag">For Local Operators</div><div class="lc-title">Run a ' + t + ' business in Wilmington?</div><div class="lc-sub">Get listed on ShoreList free. No upfront cost, no monthly fees. Commission only on completed bookings. We put your listing directly in front of visitors who are already looking for something to do.</div></div><a href="/join" class="lc-btn">List Your Business Free &rarr;</a></div>';
+}
+
 const og = (slug) => PHOTO(slug, '1200x630_crop_center');
 const ld = (o) => '<script type="application/ld+json">' + JSON.stringify(o).replace(/</g, '\\u003c') + '</script>';
 const ORG = { '@type': 'Organization', '@id': SITE + '/#org', name: 'ShoreList', url: SITE + '/' };
@@ -173,7 +183,7 @@ ${liveHtml}
 </div>
 </section>`;
   if (!h.includes('<div class="main" id="mc"></div>')) throw new Error('template main missing');
-  h = h.replace('<div class="main" id="mc"></div>', facts + '\n<div class="main" id="mc"></div>\n' + guide);
+  h = h.replace('<div class="main" id="mc"></div>', facts + '\n<div class="main" id="mc">' + mcFallback(slug) + '</div>\n' + guide);
   if (slug === 'ghost-tours') {
     // the speed-gated page: inline its CSS and preload the phone-sized hero
     h = inlinePageCss('things-to-do/ghost-tours.html', h

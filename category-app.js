@@ -349,7 +349,9 @@ function renderPage(){
   h+='</div></div>';
   }
 
+  var ni=document.getElementById('ni-'+cat),nv=ni&&ni.value,nf=ni&&document.activeElement===ni; // keep an email typed into the prerendered card
   document.getElementById('mc').innerHTML=h;
+  if(nv||nf){ni=document.getElementById('ni-'+cat);if(ni){ni.value=nv||'';if(nf)ni.focus();}}
 }
 
 function getOp(id){
