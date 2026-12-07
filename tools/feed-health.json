@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-06T17:52:23.036Z",
+ "updated": "2026-12-07T22:51:47.095Z",
  "sources": {
   "cameron": {
    "name": "Cameron Art Museum events calendar",
    "url": "https://cameronartmuseum.org/events-calendar/list/?ical=1",
-   "lastAttempt": "2026-12-06T17:52:23.036Z",
-   "lastSuccess": "2026-12-06T17:52:23.036Z",
-   "count": 18,
+   "lastAttempt": "2026-12-07T22:51:47.095Z",
+   "lastSuccess": "2026-12-07T22:51:47.095Z",
+   "count": 17,
    "ok": true,
    "error": null,
-   "added": 14,
+   "added": 13,
    "duplicatesSkipped": 4
   },
   "wrightsville-town": {
    "name": "Town of Wrightsville Beach calendar",
    "url": "https://townofwrightsvillebeach.com/iCalendar.aspx",
-   "lastAttempt": "2026-12-06T17:52:23.036Z",
+   "lastAttempt": "2026-12-07T22:51:47.095Z",
    "lastSuccess": null,
    "count": 0,
    "ok": false,
@@ -24,8 +24,8 @@
   "fort-fisher": {
    "name": "NC DNCR events calendar: Fort Fisher State Historic Site",
    "url": "https://events.dncr.nc.gov/fort-fisher-historic-site/calendar/ics",
-   "lastAttempt": "2026-12-06T17:52:23.036Z",
-   "lastSuccess": "2026-12-06T17:52:23.036Z",
+   "lastAttempt": "2026-12-07T22:51:47.095Z",
+   "lastSuccess": "2026-12-07T22:51:47.095Z",
    "count": 0,
    "ok": true,
    "error": null,
@@ -35,8 +35,8 @@
   "battleship": {
    "name": "NC DNCR events calendar: Battleship North Carolina",
    "url": "https://events.dncr.nc.gov/battleship-north-carolina/calendar/ics",
-   "lastAttempt": "2026-12-06T17:52:23.036Z",
-   "lastSuccess": "2026-12-06T17:52:23.036Z",
+   "lastAttempt": "2026-12-07T22:51:47.095Z",
+   "lastSuccess": "2026-12-07T22:51:47.095Z",
    "count": 3,
    "ok": true,
    "error": null,
@@ -46,7 +46,7 @@
   "riverwatch": {
    "name": "Cape Fear River Watch events calendar",
    "url": "https://capefearriverwatch.org/?post_type=tribe_events&ical=1&eventDisplay=list",
-   "lastAttempt": "2026-12-06T17:52:23.036Z",
+   "lastAttempt": "2026-12-07T22:51:47.095Z",
    "lastSuccess": "2026-12-04T17:58:03.607Z",
    "count": 1,
    "ok": false,

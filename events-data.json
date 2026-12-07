@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06",
+ "updated": "2026-12-07",
  "events": [
   {
    "id": "rooted-in-memory-the-gullah-geechee-visi-2026-06-19",
@@ -29,33 +29,6 @@
    "tickets": "Advance tickets required, $35 per carload; page currently marked SOLD OUT",
    "verified": "https://airliegardens.org/events/enchanted-airlie/",
    "sched": "Nightly Nov 27 to 28 and Dec 1 to 21 (not Nov 29 or 30); timed entry 5:30, 6:30, 7:30, 8:30 pm"
-  },
-  {
-   "id": "city-ballet-s-the-nutcracker-2026-12-05",
-   "title": "City Ballet's The Nutcracker",
-   "start": "2026-12-05",
-   "end": "2026-12-06",
-   "venue": "Wilson Center at Cape Fear Community College",
-   "area": "Downtown",
-   "cat": "Arts",
-   "url": "https://www.wilsoncentertickets.com/events/detail/the-nutcracker-1613796",
-   "source": "curated",
-   "tickets": "Tickets required",
-   "verified": "https://www.wilsoncentertickets.com/"
-  },
-  {
-   "id": "cameron-10002086-1796562000-17965692-5643128b-2026-12-06",
-   "title": "The Gift of Poetry: Words from the Heart",
-   "start": "2026-12-06",
-   "end": "2026-12-06",
-   "venue": "Cameron Art Museum",
-   "area": "Wilmington",
-   "cat": "Arts",
-   "url": "https://cameronartmuseum.org/event/the-gift-of-poetry-words-from-the-heart/",
-   "source": "cameron",
-   "sourceUrl": "https://cameronartmuseum.org/event/the-gift-of-poetry-words-from-the-heart/",
-   "via": "Cameron Art Museum events calendar",
-   "time": "1:00 PM"
   },
   {
    "id": "pearl-harbor-day-remembrance-at-battlesh-2026-12-07",
