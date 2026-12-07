@@ -518,8 +518,8 @@ if(document.readyState!=='loading')startPage();else document.addEventListener('D
       banner.innerHTML='<div class="cgb-inner">'
         +'<span class="cgb-ico" aria-hidden="true"><svg class="cgb-svg" focusable="false"><use href="#i-ghost" xlink:href="#i-ghost"/></svg></span>'
         +'<div class="cgb-body">'
-        +'<div class="cgb-title">A Ghost Walk Through Wilmington&rsquo;s Haunted Heart</div>'
-        +'<div class="cgb-sub">Old cemeteries, antebellum homes and brick alleys, walked after dark with a paranormal investigator as your guide. <a href="https://www.seandaustin.com" target="_blank" rel="noopener noreferrer">About Sean Austin<span class="op-sr"> (opens in a new tab)</span></a></div>'
+        +'<div class="cgb-title">A Ghost Walk Through Wilmington&rsquo;s Haunted&nbsp;Heart</div>'
+        +'<div class="cgb-sub">The city&rsquo;s most haunted streets, antebellum mansions and burial grounds, walked after dark. <a href="https://www.seandaustin.com" target="_blank" rel="noopener noreferrer">About Sean Austin<span class="op-sr"> (opens in a new tab)</span></a></div>'
         +'</div>'
         +'</div>'
         +'</div>';
