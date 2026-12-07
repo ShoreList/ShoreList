@@ -113,14 +113,19 @@ function renderTodayPlaces() {
   $('#todayBook').hidden = !b.length;
 }
 
-function placeRow(p) {
-  const eyebrow = [p.area, categoryLabel(p.categories?.[0])].filter(Boolean).join(' · ');
+// Explore and search rows: area eyebrow (the group heading already names the
+// kind), the name, and one line only when there is something to say.
+function placeRow(p, withKind = false) {
+  const area = p.area && p.area !== p.name ? p.area : '';
+  const eyebrow = [area, withKind ? categoryLabel(p.categories?.[0]) : ''].filter(Boolean).join(' · ');
+  const line = p.bookable?.length ? 'Book on ShoreList' : '';
   return `<li class="prow"><a href="${esc(p.url || p.website || SITE)}" data-open>
-    <span class="e">${esc(eyebrow)}</span><span class="t">${esc(p.name)}</span><span class="s">${esc(p.bookable?.length ? 'Book on ShoreList' : ratingText(p))}</span></a></li>`;
+    ${eyebrow ? `<span class="e">${esc(eyebrow)}</span>` : ''}<span class="t">${esc(p.name)}</span>${line ? `<span class="s">${esc(line)}</span>` : ''}</a></li>`;
 }
 function rankRow(p, n) {
+  const area = p.area && p.area !== p.name ? p.area : '';
   return `<li class="rrow"><a href="${esc(p.url || p.website || SITE)}" data-open>
-    ${n ? `<span class="n" aria-label="Number ${n}">${n}</span>` : ''}<span class="b"><span class="e">${esc(p.area || '')}</span><span class="t">${esc(p.name)}</span></span>
+    ${n ? `<span class="n" aria-label="Number ${n}">${n}</span>` : ''}<span class="b">${area ? `<span class="e">${esc(area)}</span>` : ''}<span class="t">${esc(p.name)}</span></span>
     <span class="r">${esc(ratingText(p))}</span></a></li>`;
 }
 
@@ -136,11 +141,11 @@ function renderExplore() {
   if (seg === 'do') {
     const groups = groupedForDo(state.places);
     body.innerHTML = groups.length
-      ? groups.map((g) => `<h2>${esc(g.label)}</h2><ul class="prows">${g.places.map(placeRow).join('')}</ul>`).join('')
+      ? groups.map((g) => `<h2>${esc(g.label)}</h2><ul class="prows">${g.places.map((p) => placeRow(p)).join('')}</ul>`).join('')
       : `<p class="note">${navigator.onLine === false ? "You're offline. Places load when you're back online." : 'Loading places.'}</p>`;
   } else if (seg === 'beaches') {
     const list = state.places.filter((p) => p.kind === 'beach');
-    body.innerHTML = `<ul class="prows">${list.map(placeRow).join('')}</ul>`
+    body.innerHTML = `<ul class="prows">${list.map((p) => placeRow(p)).join('')}</ul>`
       + (f?.links?.beaches ? `<button type="button" class="more" data-href="${esc(f.links.beaches)}">Beach guide on ShoreList</button>` : '');
   } else if (seg === 'events') {
     const ev = [...(f?.today?.events || []), ...(f?.thisWeek?.events || [])];
@@ -209,7 +214,7 @@ function ask(q) {
   lastText = [a.text, ...a.items.map((i) => i.title)].join('. ');
   const at = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
   $('#askStart').hidden = true;
-  $('#answer').innerHTML = (hits.length ? `<h2>Places</h2><ul class="prows">${hits.map(placeRow).join('')}</ul><h2>Answer</h2>` : '')
+  $('#answer').innerHTML = (hits.length ? `<h2>Places</h2><ul class="prows">${hits.map((p) => placeRow(p, true)).join('')}</ul><h2>Answer</h2>` : '')
     + `<p>${esc(a.text)}<button type="button" class="speak" id="speakBtn">Read aloud</button></p>
     <ul class="cards">${a.items.map(card).join('')}</ul>
     ${a.link ? `<p><a href="${esc(a.link)}" data-open>See all on ShoreList</a></p>` : ''}
