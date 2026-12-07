@@ -8,6 +8,10 @@
     var h = document.createElement('script');
     h.src = '/site-header.js';
     h.setAttribute('data-sl-src', '/site-header.js');
+    /* If the header file can't load, or is still missing after 4 seconds, give the page its own links back. */
+    var back = function () { if (!document.querySelector('nav.sl-hdr')) document.documentElement.classList.add('sl-nohdr'); };
+    h.onerror = back;
+    setTimeout(back, 4000);
     document.head.appendChild(h);
   }
   var started = false;

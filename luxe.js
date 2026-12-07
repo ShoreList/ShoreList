@@ -152,4 +152,4 @@
 })();
 
 /* Unified site header lives in /site-header.js. Load it here when nothing has yet. */
-(function(){var d=document;if(d.querySelector('script[data-sl-src="/site-header.js"]'))return;var s=d.createElement('script');s.src='/site-header.js';s.setAttribute('data-sl-src','/site-header.js');(d.head||d.body).appendChild(s);})();
+(function(){var d=document,p=location.pathname;if(p==='/'||p==='/index.html'||d.querySelector('script[data-sl-src="/site-header.js"]'))return;var s=d.createElement('script');s.src='/site-header.js';s.setAttribute('data-sl-src','/site-header.js');(d.head||d.body).appendChild(s);})();

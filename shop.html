@@ -365,9 +365,9 @@ body[data-cat] .hero-breadcrumb{color:#F4F1EA!important}body[data-cat] .hero-bre
 body[data-cat] .hm-badge{color:#fff!important;background:rgba(14,31,51,.5)!important;border:1px solid rgba(255,255,255,.28)!important;}
 body[data-cat] .hero{min-height:420px}
 
-/* ---- unified site header (built by luxe.js on every page except the home page) ---- */
-nav.sl-hdr{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:18px;min-height:64px;padding:0 clamp(16px,3.2vw,40px)!important;background:#172F45!important;border-bottom:1px solid rgba(217,199,163,.12)!important;font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
-nav.sl-hdr .sl-logo{font-family:"Libre Caslon Display",Georgia,serif;font-weight:400;font-size:1.42rem;letter-spacing:-.01em;color:#F4F1EA;text-decoration:none;line-height:1;white-space:nowrap}
+/* ---- unified site header (built by site-header.js on every page except the home page) ---- */
+nav.sl-hdr{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:18px;min-height:64px;padding:0 clamp(16px,3.2vw,40px)!important;background:#0E1F33!important;border-bottom:1px solid rgba(217,199,163,.12)!important;font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+nav.sl-hdr .sl-logo{font-family:"Libre Caslon Display",Georgia,serif;font-weight:400;font-size:1.65rem;letter-spacing:-.01em;color:#F4F1EA;text-decoration:none;line-height:1;white-space:nowrap}
 nav.sl-hdr .sl-logo span{color:inherit}
 nav.sl-hdr .sl-links{display:flex;align-items:center;gap:clamp(12px,2vw,26px)}
 nav.sl-hdr .sl-links a{color:rgba(217,199,163,.82);text-decoration:none;font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;display:inline-flex;align-items:center;min-height:48px;padding:0;position:relative;transition:color .2s,border-color .2s}
@@ -382,7 +382,7 @@ nav.sl-hdr .sl-burger{display:none;background:none;border:0;width:48px;height:48
 nav.sl-hdr .sl-burger span{display:block;height:2px;background:#D9C7A3;border-radius:2px;margin:5px 0;transition:transform .25s,opacity .2s}
 @media (max-width:1024px){
  nav.sl-hdr .sl-burger{display:block}
- nav.sl-hdr .sl-links{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:8px clamp(16px,3.2vw,40px) 18px;background:#172F45;border-bottom:1px solid rgba(217,199,163,.12);display:none;}
+ nav.sl-hdr .sl-links{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:8px clamp(16px,3.2vw,40px) 18px;background:#0E1F33;border-bottom:1px solid rgba(217,199,163,.12);display:none;}
  nav.sl-hdr.open .sl-links{display:flex}
  nav.sl-hdr .sl-links a{padding:0 2px;font-size:15px;letter-spacing:.02em;text-transform:none;border-bottom:1px solid rgba(217,199,163,.08)}
  nav.sl-hdr .sl-links a::after{display:none}
@@ -392,13 +392,13 @@ nav.sl-hdr .sl-burger span{display:block;height:2px;background:#D9C7A3;border-ra
  nav.sl-hdr.open .sl-burger span:nth-child(2){opacity:0}
  nav.sl-hdr.open .sl-burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 }
-/* Before luxe.js builds the header (it loads when the browser is idle or on the first tap), keep the page's own
+/* Before site-header.js builds the header (idle-boot.js loads it right away), keep the page's own
    fallback nav on one 64px row on phones and tablets: the logo, plus a menu icon drawn where the real menu button
    appears, so nothing wraps or jumps. With scripting off, or on a page without idle-boot.js, the page keeps its own links. */
 @media (max-width:1024px) and (scripting:enabled){
- html:has(script[data-idle="/luxe.js"]):has(script[src="/idle-boot.js"]) nav[aria-label="Primary"]:not(.sl-hdr):not(.shop-mini):has(> a[href="/"]:first-child){flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important;box-sizing:border-box;height:64px;min-height:64px;padding-top:0!important;padding-bottom:0!important;padding-left:clamp(16px,3.2vw,40px)!important;padding-right:clamp(16px,3.2vw,40px)!important;background:#172F45!important}
- html:has(script[data-idle="/luxe.js"]):has(script[src="/idle-boot.js"]) nav[aria-label="Primary"]:not(.sl-hdr):not(.shop-mini):has(> a[href="/"]:first-child) > :not(:first-child){display:none!important}
- html:has(script[data-idle="/luxe.js"]):has(script[src="/idle-boot.js"]) nav[aria-label="Primary"]:not(.sl-hdr):not(.shop-mini):has(> a[href="/"]:first-child)::after{content:"";display:block;flex:0 0 26px;width:26px;height:16px;margin-left:auto;background:linear-gradient(#D9C7A3 0 0) 0 0/100% 2px no-repeat,linear-gradient(#D9C7A3 0 0) 0 7px/100% 2px no-repeat,linear-gradient(#D9C7A3 0 0) 0 14px/100% 2px no-repeat}
+ html:not(.sl-nohdr):has(script[data-idle="/luxe.js"]):has(script[src="/idle-boot.js"]) nav[aria-label="Primary"]:not(.sl-hdr):not(.shop-mini):has(> a[href="/"]:first-child){flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important;box-sizing:border-box;height:64px;min-height:64px;padding-top:0!important;padding-bottom:0!important;padding-left:clamp(16px,3.2vw,40px)!important;padding-right:clamp(16px,3.2vw,40px)!important;background:#0E1F33!important}
+ html:not(.sl-nohdr):has(script[data-idle="/luxe.js"]):has(script[src="/idle-boot.js"]) nav[aria-label="Primary"]:not(.sl-hdr):not(.shop-mini):has(> a[href="/"]:first-child) > :not(:first-child){display:none!important}
+ html:not(.sl-nohdr):has(script[data-idle="/luxe.js"]):has(script[src="/idle-boot.js"]) nav[aria-label="Primary"]:not(.sl-hdr):not(.shop-mini):has(> a[href="/"]:first-child)::after{content:"";display:block;flex:0 0 26px;width:26px;height:16px;margin-left:auto;background:linear-gradient(#D9C7A3 0 0) 0 0/100% 2px no-repeat,linear-gradient(#D9C7A3 0 0) 0 7px/100% 2px no-repeat,linear-gradient(#D9C7A3 0 0) 0 14px/100% 2px no-repeat}
 }
 @media (prefers-reduced-motion:reduce){nav.sl-hdr *{transition:none!important}}
 
