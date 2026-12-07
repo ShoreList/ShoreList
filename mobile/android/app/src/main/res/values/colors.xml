@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ShoreList tokens (design spec section 1). Keep in step with www/app.css and Shared/ShoreViews.swift. -->
+<resources>
+    <color name="shore_navy">#0E1F33</color>
+    <color name="shore_sail">#F4F1EA</color>
+    <color name="shore_aqua">#85CED1</color>
+    <color name="shore_aqua_ink">#1F6E73</color>
+    <color name="shore_signal">#B5362F</color>
+    <color name="shore_muted_light">#5A6573</color>
+    <color name="shore_muted_dark">#B9BCC0</color>
+    <color name="shore_raised_light">#FBF9F4</color>
+    <color name="shore_raised_dark">#16293F</color>
+    <color name="colorPrimary">#0E1F33</color>
+    <color name="colorPrimaryDark">#0E1F33</color>
+    <color name="colorAccent">#1F6E73</color>
+</resources>

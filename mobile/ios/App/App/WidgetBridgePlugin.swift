@@ -35,5 +35,13 @@ class ShoreBridgeViewController: CAPBridgeViewController {
     override open func capacitorDidLoad() {
         bridge?.registerPluginInstance(WidgetBridgePlugin())
         bridge?.registerPluginInstance(ShoreAuthPlugin())
+        bridge?.registerPluginInstance(ShoreNavPlugin())
+        // capacitor.config has one background color; follow light and dark instead.
+        if let web = webView {
+            web.isOpaque = false
+            web.backgroundColor = .shoreGround
+            web.scrollView.backgroundColor = .shoreGround
+            web.underPageBackgroundColor = .shoreGround
+        }
     }
 }

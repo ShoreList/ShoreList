@@ -29,7 +29,7 @@ public class WearMainActivity extends Activity {
         scroll.addView(list);
         setContentView(scroll);
         add("ShoreList", 18, "#F4F1EA", true);
-        add("Loading today", 13, "#D9C7A3", false);
+        add("Loading today", 13, "#B9BCC0", false);
         Handler main = new Handler(Looper.getMainLooper());
         Executors.newSingleThreadExecutor().execute(() -> {
             WearFeed f = WearFeed.load();
@@ -41,11 +41,11 @@ public class WearMainActivity extends Activity {
         list.removeAllViews();
         if (f == null) {
             add("ShoreList", 18, "#F4F1EA", true);
-            add("Couldn't reach ShoreList", 13, "#D9C7A3", false);
+            add("Couldn't reach ShoreList", 13, "#B9BCC0", false);
             return;
         }
         add(f.place, 18, "#F4F1EA", true);
-        if (!f.sunset.isEmpty()) add("Sunset " + f.sunset, 13, "#9FC3B8", false);
+        if (!f.sunset.isEmpty()) add("Sunset " + f.sunset, 13, "#85CED1", false);
         if (f.today.isEmpty()) add("Nothing listed today yet", 14, "#F4F1EA", false);
         for (String t : f.today) add(t, 14, "#F4F1EA", false);
     }
