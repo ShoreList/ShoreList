@@ -610,7 +610,7 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
     var st=(plan.items||[]).filter(isStop);
     if(st.length<2)return '';
     var ml=(plan.items||[]).filter(isMeal).map(function(x){return String(x.name).toLowerCase();}).join(' and ');
-    var sl=plan.sunset!=null&&toMin(st[st.length-1].time)>=plan.sunset-180;
+    var tm=(plan.items||[]).filter(function(x){return !x.sun&&toMin(x.time)!=null;}),sl=plan.sunset!=null&&tm.length&&toMin(tm[tm.length-1].time)>=plan.sunset-180;
     var cells=[['First stop',st[0].time],['Stops',String(st.length)],[sl?'Sunset':'Last stop',sl?clk(plan.sunset):st[st.length-1].time],['Meals',ml?ml.charAt(0).toUpperCase()+ml.slice(1):'Not in this plan']];
     return '<dl class="pl-stats">'+cells.map(function(c){return '<div><dt>'+esc(c[0])+'</dt><dd>'+esc(c[1])+'</dd></div>';}).join('')+'</dl>';
   }
