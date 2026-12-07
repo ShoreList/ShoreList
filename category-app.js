@@ -519,11 +519,7 @@ if(document.readyState!=='loading')startPage();else document.addEventListener('D
         +'<span class="cgb-ico" aria-hidden="true"><svg class="cgb-svg" focusable="false"><use href="#i-ghost" xlink:href="#i-ghost"/></svg></span>'
         +'<div class="cgb-body">'
         +'<div class="cgb-title">A Ghost Walk Through Wilmington&rsquo;s Haunted Heart</div>'
-        +'<div class="cgb-sub">Sean Austin, a paranormal investigator, leads a 90-minute walk through the city&rsquo;s historic streets after dark. <a href="https://www.seandaustin.com" target="_blank" rel="noopener noreferrer">Learn more at seandaustin.com &#8599;</a></div>'
-        +'<div class="cgb-badges">'
-        +'<span class="cgb-badge cgb-badge-coral">Founding Partner</span>'
-        +'<span class="cgb-badge">Netflix: 28 Days Haunted</span>'
-        +'<span class="cgb-badge">Travel Channel: Ghost Loop</span>'
+        +'<div class="cgb-sub">Old cemeteries, antebellum homes and brick alleys, walked after dark with a paranormal investigator as your guide. <a href="https://www.seandaustin.com" target="_blank" rel="noopener noreferrer">About Sean Austin<span class="op-sr"> (opens in a new tab)</span></a></div>'
         +'</div>'
         +'</div>'
         +'</div>';
