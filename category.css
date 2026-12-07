@@ -209,6 +209,8 @@ footer{background:#0E1F33;padding:40px 48px;text-align:center;}
 .cgb-title{font-family:'Libre Caslon Display',Georgia,serif;font-size:1.1rem;font-weight:400;color:#F4F1EA;margin-bottom:4px;}
 .cgb-sub{font-size:0.84rem;color:rgba(217,199,163,.74);line-height:1.70;}
 .cgb-sub a{color:#85CED1;text-decoration:none;font-weight:500;}
+.cgb-sub a:hover{text-decoration:underline;text-underline-offset:3px;}
+.cat-ghost-banner :focus-visible{outline-color:#85CED1;}
 .cgb-badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
 .cgb-badge{background:rgba(133,206,209,0.12);border:1px solid rgba(133,206,209,0.35);border-radius:2px;padding:4px 12px;font-size:0.70rem;font-weight:500;color:#85CED1;letter-spacing:0.08em;}
 .cgb-badge-coral{background:rgba(217,199,163,0.14);border-color:rgba(217,199,163,0.40);color:#D9C7A3;}
