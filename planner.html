@@ -594,10 +594,10 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
   function sky(plan){
     numbers(plan);
     var pts=(plan.items||[]).map(function(it,i){return {i:i,m:toMin(it.time),n:it.name,c:!!it.sun};}).filter(function(p){return p.m!=null&&!p.c;});
-    if(pts.length<2||plan.sunset==null)return '';
-    var a=Math.min(pts[0].m,plan.sunset)-30, z=Math.max(pts[pts.length-1].m,plan.sunset)+30, pv=function(m){return (m-a)/(z-a)*100;}, pc=function(m){return pv(m).toFixed(2)+'%';};
+    if(pts.length<2)return '';
+    var sn=plan.sunset!=null&&pts[pts.length-1].m>=plan.sunset-180?plan.sunset:null, a=Math.min(pts[0].m,sn==null?1e4:sn)-30, z=Math.max(pts[pts.length-1].m,sn==null?0:sn)+30, pv=function(m){return (m-a)/(z-a)*100;}, pc=function(m){return pv(m).toFixed(2)+'%';};
     var lab=function(m,t){var v=pv(m);return '<span class="'+(v<14?'l0':v>86?'l1':'')+'" style="left:'+pc(m)+'">'+t+'</span>';};
-    var h='<div class="pl-sky" role="group" aria-label="The day at a glance, sunset at '+clk(plan.sunset)+'"><div class="pl-sky-top" aria-hidden="true">'+lab(plan.sunset,'Sunset '+clk(plan.sunset))+'</div><div class="pl-sky-bar" style="--sun:'+pc(plan.sunset)+'"><span class="sun" style="left:'+pc(plan.sunset)+'" aria-hidden="true"></span>';
+    var h=sn==null?'<div class="pl-sky" role="group" aria-label="The day at a glance"><div class="pl-sky-bar" style="--sun:100%">':'<div class="pl-sky" role="group" aria-label="The day at a glance, sunset at '+clk(sn)+'"><div class="pl-sky-top" aria-hidden="true">'+lab(sn,'Sunset '+clk(sn))+'</div><div class="pl-sky-bar" style="--sun:'+pc(sn)+'"><span class="sun" style="left:'+pc(sn)+'" aria-hidden="true"></span>';
     pts.forEach(function(p){var no=NUM[p.i];h+='<a href="#stop-'+p.i+'" data-i="'+p.i+'" data-t="'+esc(clk(p.m)+' '+p.n)+'" style="left:'+pc(p.m)+'" aria-label="'+esc(clk(p.m)+', '+p.n)+'">'+(no?'<b aria-hidden="true">'+no+'</b>':'')+'</a>';});
     return h+'</div><div class="pl-sky-k" aria-hidden="true">'+lab(pts[0].m,clk(pts[0].m))+lab(pts[pts.length-1].m,clk(pts[pts.length-1].m))+'</div></div>';
   }
@@ -610,7 +610,8 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
     var st=(plan.items||[]).filter(isStop);
     if(st.length<2)return '';
     var ml=(plan.items||[]).filter(isMeal).map(function(x){return String(x.name).toLowerCase();}).join(' and ');
-    var cells=[['First stop',st[0].time],['Stops',String(st.length)],[plan.sunset!=null?'Sunset':'Last stop',plan.sunset!=null?clk(plan.sunset):st[st.length-1].time],['Meals',ml?ml.charAt(0).toUpperCase()+ml.slice(1):'Not in this plan']];
+    var sl=plan.sunset!=null&&toMin(st[st.length-1].time)>=plan.sunset-180;
+    var cells=[['First stop',st[0].time],['Stops',String(st.length)],[sl?'Sunset':'Last stop',sl?clk(plan.sunset):st[st.length-1].time],['Meals',ml?ml.charAt(0).toUpperCase()+ml.slice(1):'Not in this plan']];
     return '<dl class="pl-stats">'+cells.map(function(c){return '<div><dt>'+esc(c[0])+'</dt><dd>'+esc(c[1])+'</dd></div>';}).join('')+'</dl>';
   }
   /* The route: a coastal chart of the day's numbered stops, drawn from map points the builder gives. */
@@ -629,12 +630,12 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
     var line=function(a,dx){return a.map(function(p,j){return (j?'L':'M')+f(X(p[1])+(dx||0))+' '+f(Y(p[0]));}).join('');};
     var sea=line(SEA)+'L'+f(X(-78.06))+' '+f(Y(33.7))+'L'+f(X(-77.4))+' '+f(Y(33.7))+'L'+f(X(-77.4))+' '+f(Y(34.34))+'Z';
     var riv=line(RIVE)+line(RIVW.slice().reverse()).replace(/^M/,'L')+'Z';
-    var gs=[1,2,5,10,15].map(function(v){return v/60;}).filter(function(v){return v*k>=64;})[0]||.25, gr='', dm=function(v,h){v=Math.abs(v);var d=Math.floor(v),m=Math.round((v-d)*60);if(m===60){d++;m=0;}return d+'\u00b0'+('0'+m).slice(-2)+'\u2032'+h;};
+    var gs=[1,2,5,10,15].map(function(v){return v/60;}).filter(function(v){return v*k*cs>=64;})[0]||.25, gr='', dm=function(v,h){v=Math.abs(v);var d=Math.floor(v),m=Math.round((v-d)*60);if(m===60){d++;m=0;}return d+'\u00b0'+('0'+m).slice(-2)+'\u2032'+h;};
     for(var gl=Math.ceil((cla-H/2/k)/gs)*gs;gl<cla+H/2/k;gl+=gs){var gy=f(Y(gl));if(gy<24||gy>H-34)continue;gr+='<line class="gt" x1="0" x2="'+W+'" y1="'+gy+'" y2="'+gy+'"/><text class="gc" x="'+(W-6)+'" y="'+f(gy-5)+'" text-anchor="end">'+dm(gl,'N')+'</text>';}
     for(var gn=Math.ceil((clo-W/2/(k*cs))/gs)*gs;gn<clo+W/2/(k*cs);gn+=gs){var gx=f(X(gn));if(gx<30||gx>W-30)continue;gr+='<line class="gt" y1="0" y2="'+H+'" x1="'+gx+'" x2="'+gx+'"/><text class="gc" x="'+f(gx+5)+'" y="14">'+dm(gn,'W')+'</text>';}
     var g='<path class="sea" d="'+sea+'"/><path class="sea" d="'+riv+'"/><path class="ct ct3" d="'+line(SEA,22)+'"/>'+gr+'<path class="ct ct2" d="'+line(SEA,10)+'"/><path class="ct" d="'+line(SEA)+'"/><path class="ct" d="'+line(RIVE)+'"/><path class="ct" d="'+line(RIVW)+'"/>';
-    var labs=function(){var o='',done={};MAPL.forEach(function(l){if(done[l[0]])return;var rot=l[0]==='Cape Fear River',x=X(l[2]),y=Y(l[1]),w=l[0].length*(l[4]?6.6:7.4),x0=l[3]==='end'?x-w:l[3]==='start'?x:x-w/2;var hit=function(yy){return !l[4]&&placed.some(function(q){return q[0]>x0-16&&q[0]<x0+w+16&&q[1]>yy-24&&q[1]<yy+14;});};
-      var y2=[y,y+22,y-22,y+40].filter(function(v){return !hit(v);})[0];if(y2==null||(rot?(x<14||x>W-14||y2-w/2<18||y2+w/2>H-36):(x0<10||x0+w>W-10||y2<18||y2>H-36)))return;y=y2;done[l[0]]=1;var g='';
+    var labs=function(){var o='',done={},boxes=[];MAPL.forEach(function(l){if(done[l[0]])return;var rot=l[0]==='Cape Fear River',x=X(l[2]),y=Y(l[1]),w=l[0].length*(l[4]?6.6:7.4),x0=l[3]==='end'?x-w:l[3]==='start'?x:x-w/2;var hit=function(yy){return !l[4]&&(placed.some(function(q){return q[0]>x0-16&&q[0]<x0+w+16&&q[1]>yy-24&&q[1]<yy+14;})||boxes.some(function(b){return x0<b[1]+8&&x0+w>b[0]-8&&Math.abs(yy-b[2])<16;}));};
+      var y2=[y,y+22,y-22,y+40].filter(function(v){return !hit(v);})[0];if(y2==null||(rot?(x<14||x>W-14||y2-w/2<18||y2+w/2>H-36):(x0<10||x0+w>W-10||y2<18||y2>H-36)))return;y=y2;done[l[0]]=1;if(!l[4])boxes.push([x0,x0+w,y]);var g='';
       g+=l[4]?'<text class="wl" x="'+f(x)+'" y="'+f(y)+'" text-anchor="middle"'+(rot?' transform="rotate(-82 '+f(x)+' '+f(y)+')"':'')+'>'+l[0]+'</text>':'<text class="lb" x="'+f(x)+'" y="'+f(y)+'" text-anchor="'+l[3]+'">'+l[0]+'</text>';o+=g;});return o;};
     /* Stops close together fan out so each number stays readable; a hairline ties a moved pin to its place. */
     var placed=[], pins='', lead='';
@@ -647,17 +648,18 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
     var mpp=k*1.609/111, mi=[.25,.5,1,2,5,10].filter(function(m){return m*mpp>=40;})[0]||10, sb=f(mi*mpp);
     g+=labs()+'<path class="rt" d="'+rt+'"/>'+lead+pins+'<g aria-hidden="true"><line class="sb" x1="16" y1="'+(H-18)+'" x2="'+f(16+sb)+'" y2="'+(H-18)+'"/><line class="sb" x1="16" y1="'+(H-22)+'" x2="16" y2="'+(H-14)+'"/><line class="sb" x1="'+f(16+sb)+'" y1="'+(H-22)+'" x2="'+f(16+sb)+'" y2="'+(H-14)+'"/><text class="sc" x="'+f(22+sb)+'" y="'+(H-15)+'">'+(mi<1?(mi===.5?'Half a mile':'A quarter mile'):mi+(mi===1?' mile':' miles'))+'</text><path class="tr" d="M'+(W-24)+' '+(H-40)+'l6 16h-12z"/><text class="sc" x="'+(W-24)+'" y="'+(H-14)+'" text-anchor="middle">N</text></g>';
     var u=[];pts.forEach(function(p){var c=p.la.toFixed(4)+','+p.lo.toFixed(4);if(u[u.length-1]!==c)u.push(c);});
-    var gm=u.length<2?'https://www.google.com/maps/search/?api=1&query='+u[0]:'https://www.google.com/maps/dir/?api=1&origin='+u[0]+'&destination='+u[u.length-1]+(u.length>2?'&waypoints='+u.slice(1,-1).slice(0,8).join('%7C'):'')+'&travelmode='+(sel.move[0]==='walking'?'walking':'driving');
+    var gm=u.length<2?'https://www.google.com/maps/search/?api=1&query='+u[0]:'https://www.google.com/maps/dir/?api=1&origin='+u[0]+'&destination='+u[u.length-1]+(u.length>2?'&waypoints='+u.slice(1,-1).slice(0,8).join('%7C'):'')+'&travelmode='+(sel.move[0]==='walking'||la1-la0<.015&&lo1-lo0<.018&&lo0>-77.952?'walking':'driving');
     return '<figure class="pl-map"><div class="pl-map-k"><span>The route</span><a href="'+gm+'" target="_blank" rel="noopener">Open in Google Maps &rarr;<span class="vh"> (opens in a new tab)</span></a></div><svg viewBox="0 0 '+W+' '+H+'" role="group" aria-label="Map of the day\u2019s numbered stops, in order">'+g+'</svg><figcaption>Dashed lines show the order of the stops, not the roads.'+(off===1?' One stop has no set place, so it is not on the map.':off?' '+(['','','Two','Three','Four','Five','Six'][off]||off)+' stops have no set place, so they are not on the map.':'')+'</figcaption></figure>';
   }
   /* Add to calendar: one event per timed row, in Wilmington time. */
   function icsFile(plan){
     var dt=String(plan.date||'').replace(/-/g,''), z=function(n){return ('0'+n).slice(-2);}, now=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
-    var q=function(t){return String(t||'').replace(/\\/g,'\\\\').replace(/;/g,'\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');};
+    var q=function(t){return String(t||'').replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');};
+    var loc=function(it){var a=(it.tags||[]).filter(function(t){return /^(Downtown|Wrightsville Beach|Carolina Beach|Kure Beach)$/.test(t);})[0],g=it.at?['GEO:'+it.at[0]+';'+it.at[1]]:[];return a?['LOCATION:'+q((a==='Downtown'?'Downtown Wilmington':a)+', NC')].concat(g):g;};
     var at=function(m){m=Math.min(m,1439);return dt+'T'+z(Math.floor(m/60))+z(m%60)+'00';};
     var L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ShoreList//Day planner//EN','CALSCALE:GREGORIAN','X-WR-CALNAME:'+q(plan.title||'ShoreList day'),'BEGIN:VTIMEZONE','TZID:America/New_York','BEGIN:DAYLIGHT','TZOFFSETFROM:-0500','TZOFFSETTO:-0400','TZNAME:EDT','DTSTART:20070311T020000','RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU','END:DAYLIGHT','BEGIN:STANDARD','TZOFFSETFROM:-0400','TZOFFSETTO:-0500','TZNAME:EST','DTSTART:20071104T020000','RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU','END:STANDARD','END:VTIMEZONE'];
     (plan.items||[]).forEach(function(it,i){var m=toMin(it.time);if(m==null)return;var len=it.len||(it.sun?20:isMeal(it)?60:90),u=it.main?it.main[0]:(it.links&&it.links[0]?it.links[0][0]:'');
-      L.push('BEGIN:VEVENT','UID:'+dt+'-'+i+'@shorelist.net','DTSTAMP:'+now,'DTSTART;TZID=America/New_York:'+at(m),'DTEND;TZID=America/New_York:'+at(m+len),'SUMMARY:'+q(it.name),'DESCRIPTION:'+q(it.description||''));
+      L.push.apply(L,['BEGIN:VEVENT','UID:'+dt+'-'+i+'@shorelist.net','DTSTAMP:'+now,'DTSTART;TZID=America/New_York:'+at(m),'DTEND;TZID=America/New_York:'+at(m+len),'SUMMARY:'+q(it.name)].concat(loc(it)));L.push('DESCRIPTION:'+q(it.description||''));
       if(u)L.push('URL:'+(/^https:/.test(u)?u:'https://shorelist.net'+u));
       L.push('END:VEVENT');});
     L.push('END:VCALENDAR');

@@ -57,6 +57,7 @@
     carolina: ['Crush & Grind at 7 Harper Ave, half a block off the boardwalk, with coffee by day and wine by night'],
     kure: ['Jack Mackerel\u2019s Island Grill, Caribbean-style seafood a short walk from the Kure Beach boardwalk']
   };
+  var EAT_NEXT = { carolina: 'kure', kure: 'carolina', wrightsville: '', downtown: '' };
   /* A pick is matched directly (+2) or by a close cousin (+1). With picks made, a guide stop must match one way or the other, except on a rain plan. */
   var NEAR = { water: 'beach', beach: 'water', nature: 'active', active: 'nature', film: 'history', food: '', relaxed: 'food', history: '' };
   function photoSrc(k) { return 'https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-hero-' + k + '_480x360_crop_center.jpg'; }
@@ -196,7 +197,7 @@
       var lunchM = fullDay ? [720, 705, 735, 750, 765, 780, 795, 810, 690, 675].filter(function (m) { return !busy(m, 60); })[0] : null;
       function noon(m, d) { return !lunchM || m + d <= lunchM || m >= lunchM + 60; }
       /* The day moves from one area to the next and never doubles back. */
-      function zig(m, a, pid) { var seq = items.filter(function (x) { return x.a && !x.meal; }).concat([{ m: m, a: a, pid: pid }]).sort(function (x, y) { return x.m - y.m; }), run = []; seq.forEach(function (x) { var z = x.pid === 'battleship' ? 'across' : x.a === 'city' ? 'downtown' : x.a; if (run[run.length - 1] !== z) run.push(z); }); return run.some(function (z, k) { return run.indexOf(z) < k || (z === 'across' && ((k > 0 && run[k - 1] !== 'downtown') || (k < run.length - 1 && run[k + 1] !== 'downtown'))); }); } /* the Battleship sits across the river from downtown, so it goes next to the downtown part of a day */
+      function zig(m, a, pid) { var seq = items.filter(function (x) { return x.a && !x.meal; }).concat([{ m: m, a: a, pid: pid }]).sort(function (x, y) { return x.m - y.m; }); return [0, 1].some(function (isle) { var run = []; seq.forEach(function (x) { var z = x.pid === 'battleship' ? 'across' : x.a === 'city' ? 'downtown' : isle && x.a === 'kure' ? 'carolina' : x.a; if (run[run.length - 1] !== z) run.push(z); }); return run.some(function (z, k) { return (run.indexOf(z) < k && !(z === 'downtown' && run[k - 1] === 'across' && run[k - 2] === 'downtown' && run.indexOf('downtown') === k - 2)) || (z === 'across' && ((k > 0 && run[k - 1] !== 'downtown') || (k < run.length - 1 && run[k + 1] !== 'downtown'))); }); }); } /* the Battleship sits across the river from downtown, so it goes next to the downtown part of a day, or between two downtown stops; Carolina and Kure Beach count as one stretch of island */
       function free(m, d) { d = d || 90; return !items.some(function (it) { return m < it.m + (it.dur || 90) && it.m < m + d; }) && (win[1] < 1140 || dinner >= m + d || dinner + 60 <= m || near(dinner, 75)); }
       var filled = 0, away = 0, bdur = part === 'a full day' && !cold ? 180 : 120;
       /* A slot can slide up to an hour later or half an hour earlier to fit around tours and events. */
@@ -237,11 +238,18 @@
       cand.sort(function (a, b) { return a.m - b.m; }).forEach(function (it) {
         if (!likes.length && items.filter(function (x) { return x.fixed; }).length < 3 && !clash(it, items) && free(it.m) && noon(it.m, it.dur || 90)) items.push(it);
       });
+      var ate = [];
       function eatAt(m, fb) {
         var prev = items.filter(function (x) { return x.m < m && x.a && !x.meal; }).sort(function (a, b) { return b.m - a.m; })[0];
-        var a = prev ? (prev.a === 'city' ? 'downtown' : prev.a) : fb, e = EAT[a] || EAT.downtown;
+        var a = prev ? (prev.a === 'city' ? 'downtown' : prev.a) : fb;
         if (budget === 'free') return ' Meals cost extra and are not part of a free plan.';
-        return ' One Shore Pick in ' + TITLE[EAT[a] ? a : 'downtown'] + ': ' + e[m > 900 && e[1] ? 1 : 0] + '.' + (budget !== 'any' ? ' Meals are not counted in your budget.' : '');
+        if (!EAT[a]) a = 'downtown';
+        /* Lunch and dinner never name the same place: try the other pick here, then the next town over. */
+        var pick = [[a, m > 900 ? 1 : 0], [a, m > 900 ? 0 : 1], [EAT_NEXT[a], 0]].filter(function (c) { var t = c[0] && EAT[c[0]][c[1]]; return t && ate.indexOf(t) < 0; })[0];
+        var tail = budget !== 'any' ? ' Meals are not counted in your budget.' : '';
+        if (!pick) return tail;
+        ate.push(EAT[pick[0]][pick[1]]);
+        return ' One Shore Pick in ' + TITLE[pick[0]] + ': ' + EAT[pick[0]][pick[1]] + '.' + tail;
       }
       var lunch = (lunchM ? [lunchM] : []).concat([720, 705, 735, 690, 750, 765, 780, 795, 810, 675, 660]).filter(function (m) { return m >= win[0] && m <= win[1] && !busy(m, 60); })[0];
       if (win[0] <= 720 && win[1] >= 750 && lunch) items.push({ m: lunch, time: clock(lunch), name: 'Lunch', description: 'Shore Picks lists local places to eat.' + eatAt(lunch, area), meal: 1, a: '', k: 'food', tags: ['Meal'], links: [['/shore-picks#eat', 'Shore Picks: eat']] });
