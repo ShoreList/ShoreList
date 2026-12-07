@@ -603,9 +603,10 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
   /* Real stops are numbered 01, 02 ... in the list and on the line; meals and untimed listings are not. */
   var NUM={};
   function isMeal(it){return (it.tags||[])[0]==='Meal';}
-  function numbers(plan){NUM={};var k=0;(plan.items||[]).forEach(function(it,i){if(toMin(it.time)!=null&&!isMeal(it)&&!it.sun)NUM[i]=('0'+(++k)).slice(-2);});}
+  function isStop(it){return toMin(it.time)!=null&&!isMeal(it)&&!it.sun&&(it.tags||[])[0]!=='Free time';}
+  function numbers(plan){NUM={};var k=0;(plan.items||[]).forEach(function(it,i){if(isStop(it))NUM[i]=('0'+(++k)).slice(-2);});}
   function stats(plan){
-    var st=(plan.items||[]).filter(function(it){return toMin(it.time)!=null&&!isMeal(it)&&!it.sun;});
+    var st=(plan.items||[]).filter(isStop);
     if(st.length<2)return '';
     var ml=(plan.items||[]).filter(isMeal).map(function(x){return String(x.name).toLowerCase();}).join(' and ');
     var cells=[['First stop',st[0].time],['Stops',String(st.length)],[plan.sunset!=null?'Sunset':'Last stop',plan.sunset!=null?clk(plan.sunset):st[st.length-1].time],['Meals',ml?ml.charAt(0).toUpperCase()+ml.slice(1):'Not in this plan']];
@@ -682,7 +683,7 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
         (item.links||[]).forEach(function(l){var x=/^https:/.test(l[0]);links+='<a href="'+esc(l[0])+'"'+(x?' target="_blank" rel="noopener"':'')+'>'+esc(l[1])+' &rarr;'+(x?'<span class="vh"> (opens in a new tab)</span>':'')+'</a>';});
         if(!links)links='<a href="/things-to-do">Browse things to do &rarr;</a><a href="/shore-picks">Shore Picks &rarr;</a>';
         if(item.src&&srcs.indexOf(item.src)<0)srcs.push(item.src);
-        lst+='<li class="pl-day pl-reveal'+(isMeal(item)?' meal':'')+'" id="stop-'+i+'"><time>'+(mode==='ok'&&NUM[i]?'<span class="n" aria-hidden="true">'+NUM[i]+'</span>':'')+esc(item.time||'')+'</time><div><h3>'+esc(item.name||'')+'</h3>'+((item.tags||[]).length?'<p class="pl-meta">'+(item.tags||[]).slice(0,3).map(esc).join(' &middot; ')+'</p>':'')+(item.description?'<p>'+esc(item.description)+'</p>':'')+'<div class="pl-dlinks">'+links+'</div></div></li>';
+        lst+='<li class="pl-day pl-reveal'+(isMeal(item)||(item.tags||[])[0]==='Free time'?' meal':'')+'" id="stop-'+i+'"><time>'+(mode==='ok'&&NUM[i]?'<span class="n" aria-hidden="true">'+NUM[i]+'</span>':'')+esc(item.time||'')+'</time><div><h3>'+esc(item.name||'')+'</h3>'+((item.tags||[]).length?'<p class="pl-meta">'+(item.tags||[]).slice(0,3).map(esc).join(' &middot; ')+'</p>':'')+(item.description?'<p>'+esc(item.description)+'</p>':'')+'<div class="pl-dlinks">'+links+'</div></div></li>';
       });
       lst+='</ol>';
     }
