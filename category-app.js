@@ -350,7 +350,9 @@ function renderPage(){
   }
 
   var ni=document.getElementById('ni-'+cat),nv=ni&&ni.value,nf=ni&&document.activeElement===ni; // keep an email typed into the prerendered card
-  document.getElementById('mc').innerHTML=h;
+  var mcEl=document.getElementById('mc'),ld=mcEl.querySelector('section.ld'); // the local directory may have landed in the prerendered card first
+  mcEl.innerHTML=h;
+  if(ld){var lc=mcEl.querySelector('.list-cta');if(lc)mcEl.insertBefore(ld,lc);else mcEl.appendChild(ld);}
   if(nv||nf){ni=document.getElementById('ni-'+cat);if(ni){ni.value=nv||'';if(nf)ni.focus();}}
 }
 
