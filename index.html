@@ -912,10 +912,11 @@ a.wk-link,a.more,a.pc-link,a.c-link,a.c-dir{display:inline-block;padding:5px 0}
   .op-card-body a[href^="/legal"],a[href="/join"][style*="font-weight:500"]{display:inline-block;padding:13px 0}
 }
 /* ShoreList design tokens: the single source of truth for color and type. Linked last on every page.
-   Palette: Harbor Navy, Sailcloth, Dune Sand, Sea Glass, Signal Red (one small accent), Weathered Teak (optional).
+   Palette: Harbor Navy, Sailcloth, Dune Sand, Sea Glass, Aqua Splash (accent, navy text only), Weathered Teak (optional).
    Type: Libre Caslon Display (headlines, wordmark), Libre Caslon Text (product names), DM Sans (UI, body), DM Mono (captions). */
 :root{
   --sl-navy:#0E1F33; --sl-sailcloth:#F4F1EA; --sl-sand:#D9C7A3; --sl-seaglass:#9FC3B8; --sl-signal:#B5362F; --sl-teak:#8A5A3B;
+  --sl-aqua:#85CED1; --sl-aqua-ink:#1F6E73; --sl-aqua-mist:#E4F4F4;
   --sl-font-display:'Libre Caslon Display',Georgia,'Times New Roman',serif;
   --sl-font-text:'Libre Caslon Text',Georgia,'Times New Roman',serif;
   --sl-font-ui:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
@@ -1526,10 +1527,11 @@ body.home .sl-sky{display:none!important}:root{--hred:#0E1F33;--coral:#0E1F33}.h
 /* Live cam: picture left, title, reading and credits beside it on wide screens; navy links. */
 .hx-cam a{color:#0E1F33;text-decoration:underline;text-underline-offset:3px}.hx-cam .cam-close{min-height:48px}.hx-cam .cam-wx:empty{display:none}@media(min-width:1025px){.hx-cam{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);column-gap:48px;grid-template-rows:auto auto auto 1fr;max-width:none}.hx-cam .cam-frame{grid-column:1;grid-row:1/span 4}.hx-cam>:not(.cam-frame){grid-column:2}.hx-cam h3{margin-top:0}}@media(max-width:960px){.hx-beach .hx-cam{margin-left:18px;margin-right:18px;max-width:none}}
 /* ShoreList design tokens: the single source of truth for color and type. Linked last on every page.
-   Palette: Harbor Navy, Sailcloth, Dune Sand, Sea Glass, Signal Red (one small accent), Weathered Teak (optional).
+   Palette: Harbor Navy, Sailcloth, Dune Sand, Sea Glass, Aqua Splash (accent, navy text only), Weathered Teak (optional).
    Type: Libre Caslon Display (headlines, wordmark), Libre Caslon Text (product names), DM Sans (UI, body), DM Mono (captions). */
 :root{
   --sl-navy:#0E1F33; --sl-sailcloth:#F4F1EA; --sl-sand:#D9C7A3; --sl-seaglass:#9FC3B8; --sl-signal:#B5362F; --sl-teak:#8A5A3B;
+  --sl-aqua:#85CED1; --sl-aqua-ink:#1F6E73; --sl-aqua-mist:#E4F4F4;
   --sl-font-display:'Libre Caslon Display',Georgia,'Times New Roman',serif;
   --sl-font-text:'Libre Caslon Text',Georgia,'Times New Roman',serif;
   --sl-font-ui:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
