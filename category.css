@@ -5,6 +5,7 @@
 .skip-link:focus{top:14px;outline:3px solid var(--cream);outline-offset:2px;}
 /* -- ACCESSIBILITY: focus states -- */
 :focus-visible{outline:2px solid var(--coral);outline-offset:3px;border-radius:3px;}
+nav :focus-visible,footer :focus-visible{outline-color:var(--sl-aqua,#85CED1);}
 /* -- ACCESSIBILITY: reduced motion -- */
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:0.01ms!important;transition-duration:0.01ms!important;scroll-behavior:auto!important;}
@@ -170,7 +171,7 @@ footer{background:#0E1F33;padding:40px 48px;text-align:center;}
 .foot-logo span{color:var(--sl-aqua,#85CED1);}
 .foot-txt{font-size:0.82rem;color:rgba(217,199,163,.74);line-height:1.8;}
 .foot-txt a{color:rgba(217,199,163,.74);text-decoration:none;}
-.foot-txt a:hover{color:var(--coral);}
+.foot-txt a:hover{color:var(--sl-aqua,#85CED1);}
 @media(max-width:900px){.more-grid{grid-template-columns:repeat(2,1fr);}.list-cta{flex-direction:column;padding:36px 28px;gap:28px;text-align:center;}.list-cta::before{display:none;}}
 @media(max-width:768px){
   .nav-ev-link{display:none;}
