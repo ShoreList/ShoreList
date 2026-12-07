@@ -138,7 +138,7 @@ nav.pl-nav .r{display:flex;gap:24px;align-items:center}nav.pl-nav .r a{color:rgb
 .pl-map .sc{font:400 10px/1 'DM Mono',ui-monospace,monospace;fill:rgba(14,31,51,.74)}
 .pl-map .sb{stroke:#0E1F33;stroke-width:1.5}
 .pl-map a circle{fill:#0E1F33;stroke:#F4F1EA;stroke-width:2;transition:fill .2s}
-.pl-map a text{font:500 11px/1 'DM Mono',ui-monospace,monospace;fill:#F4F1EA;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.pl-map a text{font:500 12px/1 'DM Mono',ui-monospace,monospace;fill:#F4F1EA;text-anchor:middle;dominant-baseline:central;pointer-events:none}
 .pl-map a:hover circle,.pl-map a.on circle,.pl-map a:focus circle{fill:#1F6E73}
 .pl-map a:focus{outline:none}.pl-map a:focus-visible circle{stroke:#85CED1;stroke-width:4}
 .pl-map figcaption{font-size:var(--s-s);color:var(--muted);margin-top:12px;max-width:52ch}
@@ -628,18 +628,19 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
     var sea=line(SEA)+'L'+f(X(-78.06))+' '+f(Y(33.7))+'L'+f(X(-77.4))+' '+f(Y(33.7))+'L'+f(X(-77.4))+' '+f(Y(34.34))+'Z';
     var riv=line(RIVE)+line(RIVW.slice().reverse()).replace(/^M/,'L')+'Z';
     var g='<path class="sea" d="'+sea+'"/><path class="sea" d="'+riv+'"/><path class="ct ct3" d="'+line(SEA,22)+'"/><path class="ct ct2" d="'+line(SEA,10)+'"/><path class="ct" d="'+line(SEA)+'"/><path class="ct" d="'+line(RIVE)+'"/><path class="ct" d="'+line(RIVW)+'"/>';
-    MAPL.forEach(function(l){var x=X(l[2]),y=Y(l[1]);if(x<12||x>W-12||y<18||y>H-36)return;
-      g+=l[4]?'<text class="wl" x="'+f(x)+'" y="'+f(y)+'" text-anchor="middle"'+(l[0]==='Cape Fear River'?' transform="rotate(-82 '+f(x)+' '+f(y)+')"':'')+'>'+l[0]+'</text>':'<text class="lb" x="'+f(x)+'" y="'+f(y)+'" text-anchor="'+l[3]+'">'+l[0]+'</text>';});
+    var labs=function(){var o='';MAPL.forEach(function(l){var x=X(l[2]),y=Y(l[1]),w=l[0].length*(l[4]?6.6:7.4),x0=l[3]==='end'?x-w:l[3]==='start'?x:x-w/2;var hit=function(yy){return !l[4]&&placed.some(function(q){return q[0]>x0-16&&q[0]<x0+w+16&&q[1]>yy-24&&q[1]<yy+14;});};
+      var y2=[y,y+22,y-22,y+40].filter(function(v){return !hit(v);})[0];if(y2==null||x0<10||x0+w>W-10||y2<18||y2>H-36)return;y=y2;var g='';
+      g+=l[4]?'<text class="wl" x="'+f(x)+'" y="'+f(y)+'" text-anchor="middle"'+(l[0]==='Cape Fear River'?' transform="rotate(-82 '+f(x)+' '+f(y)+')"':'')+'>'+l[0]+'</text>':'<text class="lb" x="'+f(x)+'" y="'+f(y)+'" text-anchor="'+l[3]+'">'+l[0]+'</text>';o+=g;});return o;};
     /* Stops close together fan out so each number stays readable; a hairline ties a moved pin to its place. */
     var placed=[], pins='', lead='';
     pts.forEach(function(p){var x0=X(p.lo),y0=Y(p.la),x=x0,y=y0,t=0;
       while(t<24&&placed.some(function(q){return Math.abs(q[0]-x)<27&&Math.abs(q[1]-y)<27;})){t++;var a=t*2.4;x=x0+Math.cos(a)*(14+t*4);y=y0+Math.sin(a)*(14+t*4);}
       placed.push([x,y]);p.x=x;p.y=y;
       if(t)lead+='<line class="ld" x1="'+f(x0)+'" y1="'+f(y0)+'" x2="'+f(x)+'" y2="'+f(y)+'"/><circle class="tr" cx="'+f(x0)+'" cy="'+f(y0)+'" r="2"/>';
-      pins+='<a href="#stop-'+p.i+'" data-i="'+p.i+'" aria-label="Stop '+(+p.n)+', '+esc(p.t)+'"><circle cx="'+f(x)+'" cy="'+f(y)+'" r="13"/><text x="'+f(x)+'" y="'+f(y)+'">'+p.n+'</text></a>';});
+      pins+='<a href="#stop-'+p.i+'" data-i="'+p.i+'" aria-label="Stop '+(+p.n)+', '+esc(p.t)+'"><circle cx="'+f(x)+'" cy="'+f(y)+'" r="14"/><text x="'+f(x)+'" y="'+f(y)+'">'+p.n+'</text></a>';});
     var rt=pts.map(function(p,j){return (j?'L':'M')+f(p.x)+' '+f(p.y);}).join('');
     var mpp=k*1.609/111, mi=[.25,.5,1,2,5,10].filter(function(m){return m*mpp>=40;})[0]||10, sb=f(mi*mpp);
-    g+='<path class="rt" d="'+rt+'"/>'+lead+pins+'<g aria-hidden="true"><line class="sb" x1="16" y1="'+(H-18)+'" x2="'+f(16+sb)+'" y2="'+(H-18)+'"/><line class="sb" x1="16" y1="'+(H-22)+'" x2="16" y2="'+(H-14)+'"/><line class="sb" x1="'+f(16+sb)+'" y1="'+(H-22)+'" x2="'+f(16+sb)+'" y2="'+(H-14)+'"/><text class="sc" x="'+f(22+sb)+'" y="'+(H-15)+'">'+(mi<1?(mi===.5?'Half a mile':'A quarter mile'):mi+(mi===1?' mile':' miles'))+'</text><path class="tr" d="M'+(W-24)+' '+(H-40)+'l6 16h-12z"/><text class="sc" x="'+(W-24)+'" y="'+(H-14)+'" text-anchor="middle">N</text></g>';
+    g+=labs()+'<path class="rt" d="'+rt+'"/>'+lead+pins+'<g aria-hidden="true"><line class="sb" x1="16" y1="'+(H-18)+'" x2="'+f(16+sb)+'" y2="'+(H-18)+'"/><line class="sb" x1="16" y1="'+(H-22)+'" x2="16" y2="'+(H-14)+'"/><line class="sb" x1="'+f(16+sb)+'" y1="'+(H-22)+'" x2="'+f(16+sb)+'" y2="'+(H-14)+'"/><text class="sc" x="'+f(22+sb)+'" y="'+(H-15)+'">'+(mi<1?(mi===.5?'Half a mile':'A quarter mile'):mi+(mi===1?' mile':' miles'))+'</text><path class="tr" d="M'+(W-24)+' '+(H-40)+'l6 16h-12z"/><text class="sc" x="'+(W-24)+'" y="'+(H-14)+'" text-anchor="middle">N</text></g>';
     var u=[];pts.forEach(function(p){var c=p.la.toFixed(4)+','+p.lo.toFixed(4);if(u[u.length-1]!==c)u.push(c);});
     var gm=u.length<2?'https://www.google.com/maps/search/?api=1&query='+u[0]:'https://www.google.com/maps/dir/?api=1&origin='+u[0]+'&destination='+u[u.length-1]+(u.length>2?'&waypoints='+u.slice(1,-1).slice(0,8).join('%7C'):'')+'&travelmode='+(sel.move[0]==='walking'?'walking':'driving');
     return '<figure class="pl-map"><div class="pl-map-k"><span>The route</span><a href="'+gm+'" target="_blank" rel="noopener">Open in Google Maps &rarr;<span class="vh"> (opens in a new tab)</span></a></div><svg viewBox="0 0 '+W+' '+H+'" role="group" aria-label="Map of the day\u2019s numbered stops, in order">'+g+'</svg><figcaption>Dashed lines show the order of the stops, not the roads.'+(off===1?' One stop has no set place, so it is not on the map.':off?' '+(['','','Two','Three','Four','Five','Six'][off]||off)+' stops have no set place, so they are not on the map.':'')+'</figcaption></figure>';
