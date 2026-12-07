@@ -352,7 +352,9 @@ function renderPage(){
   var ni=document.getElementById('ni-'+cat),nv=ni&&ni.value,nf=ni&&document.activeElement===ni; // keep an email typed into the prerendered card
   var nq=document.querySelector('#mc .btn-notify[data-q]'); // Notify pressed before this script loaded
   var mcEl=document.getElementById('mc'),ld=mcEl.querySelector('section.ld'); // the local directory may have landed in the prerendered card first
+  var gb=document.getElementById('ghost-banner'); // the ghost tours banner is added before this redraw
   mcEl.innerHTML=h;
+  if(gb)mcEl.insertBefore(gb,mcEl.firstChild);
   if(ld){var lc=mcEl.querySelector('.list-cta');if(lc)mcEl.insertBefore(ld,lc);else mcEl.appendChild(ld);}
   if(nv||nf){ni=document.getElementById('ni-'+cat);if(ni){ni.value=nv||'';if(nf)ni.focus();}}
   if(nq&&nv)doNotify(cat,d.title);
@@ -512,10 +514,11 @@ if(document.readyState!=='loading')startPage();else document.addEventListener('D
     if(container){
       var banner=document.createElement('div');
       banner.className='cat-ghost-banner';
+      banner.id='ghost-banner';
       banner.innerHTML='<div class="cgb-inner">'
-        +'<span class="cgb-ico"><svg class="cgb-svg"><use href="#i-ghost" xlink:href="#i-ghost"/></svg></span>'
+        +'<span class="cgb-ico" aria-hidden="true"><svg class="cgb-svg" focusable="false"><use href="#i-ghost" xlink:href="#i-ghost"/></svg></span>'
         +'<div class="cgb-body">'
-        +'<div class="cgb-title">&#9889; A Ghost Walk Through Wilmington&rsquo;s Haunted Heart</div>'
+        +'<div class="cgb-title">A Ghost Walk Through Wilmington&rsquo;s Haunted Heart</div>'
         +'<div class="cgb-sub">Sean Austin, star of Netflix&rsquo;s <strong>28 Days Haunted</strong> and Travel Channel&rsquo;s <strong>Ghost Loop</strong>, leads his Wilmington Ghost Walk through ShoreList. A paranormal investigator guiding you through the city&rsquo;s historic streets. <a href="https://www.seandaustin.com" target="_blank" rel="noopener noreferrer">Learn more at seandaustin.com &#8599;</a></div>'
         +'<div class="cgb-badges">'
         +'<span class="cgb-badge cgb-badge-coral">&#9733; Founding Partner</span>'        +'<span class="cgb-badge">Paranormal Investigator</span>'
