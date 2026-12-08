@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ShoreList//Events//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:cameron-10002356-1799951400-17999550-c8a64732-2027-01-14@shorelist.net
+DTSTAMP:20261208T000000Z
+DTSTART:20270114T233000Z
+SUMMARY:CAM After Dark: Beyond the Lens of Storykeepers and Activists
+LOCATION:Cameron Art Museum\, Wilmington\, NC
+DESCRIPTION:Confirm details with the organizer: https://cameronartmuseum.org/event/cam-after-dark-beyond-the-lens-of-storykeepers-and-activists/
+URL:https://cameronartmuseum.org/event/cam-after-dark-beyond-the-lens-of-storykeepers-and-activists/
+END:VEVENT
+END:VCALENDAR

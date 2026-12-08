@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ShoreList//Events//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:cameron-10002359-1800176400-18025992-57373e42-2027-01-17@shorelist.net
+DTSTAMP:20261208T000000Z
+DTSTART:20270117T140000Z
+SUMMARY:Yoga at CAM with Wilmington Yoga Center
+LOCATION:Cameron Art Museum\, Wilmington\, NC
+DESCRIPTION:Confirm details with the organizer: https://cameronartmuseum.org/event/yoga-at-cam-with-wilmington-yoga-center-2/
+URL:https://cameronartmuseum.org/event/yoga-at-cam-with-wilmington-yoga-center-2/
+END:VEVENT
+END:VCALENDAR

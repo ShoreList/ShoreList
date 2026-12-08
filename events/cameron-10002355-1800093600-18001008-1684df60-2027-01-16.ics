@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ShoreList//Events//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:cameron-10002355-1800093600-18001008-1684df60-2027-01-16@shorelist.net
+DTSTAMP:20261208T000000Z
+DTSTART:20270116T150000Z
+SUMMARY:Kids@CAM: Celebrating the Japanese New Year
+LOCATION:Cameron Art Museum\, Wilmington\, NC
+DESCRIPTION:Confirm details with the organizer: https://cameronartmuseum.org/event/kidscam-celebrating-the-japanese-new-year/
+URL:https://cameronartmuseum.org/event/kidscam-celebrating-the-japanese-new-year/
+END:VEVENT
+END:VCALENDAR

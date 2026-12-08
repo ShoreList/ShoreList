@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-08",
  "events": [
   {
    "id": "rooted-in-memory-the-gullah-geechee-visi-2026-06-19",
@@ -31,20 +31,6 @@
    "sched": "Nightly Nov 27 to 28 and Dec 1 to 21 (not Nov 29 or 30); timed entry 5:30, 6:30, 7:30, 8:30 pm"
   },
   {
-   "id": "pearl-harbor-day-remembrance-at-battlesh-2026-12-07",
-   "title": "Pearl Harbor Day Remembrance at Battleship North Carolina",
-   "start": "2026-12-07",
-   "end": "2026-12-07",
-   "venue": "Battleship North Carolina",
-   "area": "Downtown",
-   "cat": "History",
-   "url": "https://events.dncr.nc.gov/event/battleship-north-carolina-pearl-harbor-day-and-veterans-dayremembrances",
-   "source": "curated",
-   "time": "9:00 AM",
-   "tickets": "Free with Battleship admission",
-   "verified": "https://events.dncr.nc.gov/event/battleship-north-carolina-pearl-harbor-day-and-veterans-dayremembrances"
-  },
-  {
    "id": "cape-fear-festival-of-trees-2026-12-08",
    "title": "Cape Fear Festival of Trees",
    "start": "2026-12-08",
@@ -57,20 +43,6 @@
    "tickets": "Free",
    "verified": "https://lifecare.org/ways-to-give/foundation-events/festival-of-trees/",
    "sched": "Daily during mall hours"
-  },
-  {
-   "id": "cameron-10002076-1796720400-17967240-4c7d12ad-2026-12-08",
-   "title": "Gentle Yoga",
-   "start": "2026-12-08",
-   "end": "2026-12-08",
-   "venue": "NC",
-   "area": "Wilmington",
-   "cat": "Arts",
-   "url": "https://cameronartmuseum.org/event/gentle-yoga-56/",
-   "source": "cameron",
-   "sourceUrl": "https://cameronartmuseum.org/event/gentle-yoga-56/",
-   "via": "Cameron Art Museum events calendar",
-   "time": "9:00 AM"
   },
   {
    "id": "cameron-10002078-1796821200-17968230-03d621d7-2026-12-09",
@@ -446,6 +418,62 @@
    "time": "3:00 PM"
   },
   {
+   "id": "cameron-10002356-1799951400-17999550-c8a64732-2027-01-14",
+   "title": "CAM After Dark: Beyond the Lens of Storykeepers and Activists",
+   "start": "2027-01-14",
+   "end": "2027-01-14",
+   "venue": "Cameron Art Museum",
+   "area": "Wilmington",
+   "cat": "Arts",
+   "url": "https://cameronartmuseum.org/event/cam-after-dark-beyond-the-lens-of-storykeepers-and-activists/",
+   "source": "cameron",
+   "sourceUrl": "https://cameronartmuseum.org/event/cam-after-dark-beyond-the-lens-of-storykeepers-and-activists/",
+   "via": "Cameron Art Museum events calendar",
+   "time": "6:30 PM"
+  },
+  {
+   "id": "cameron-10002352-1799951400-17999550-d44fc556-2027-01-14",
+   "title": "CAM After Dark: Book Talk with Jean Strouse",
+   "start": "2027-01-14",
+   "end": "2027-01-14",
+   "venue": "Cameron Art Museum",
+   "area": "Wilmington",
+   "cat": "Arts",
+   "url": "https://cameronartmuseum.org/event/cam-after-dark-book-talk-with-jean-strouse/",
+   "source": "cameron",
+   "sourceUrl": "https://cameronartmuseum.org/event/cam-after-dark-book-talk-with-jean-strouse/",
+   "via": "Cameron Art Museum events calendar",
+   "time": "6:30 PM"
+  },
+  {
+   "id": "cameron-10002354-1799920800-17999244-b312ce08-2027-01-14",
+   "title": "Mary’s Art Explorers: Mixed: A Colorful Story",
+   "start": "2027-01-14",
+   "end": "2027-01-14",
+   "venue": "Cameron Art Museum",
+   "area": "Wilmington",
+   "cat": "Arts",
+   "url": "https://cameronartmuseum.org/event/marys-art-explorers-mixed-a-colorful-story/",
+   "source": "cameron",
+   "sourceUrl": "https://cameronartmuseum.org/event/marys-art-explorers-mixed-a-colorful-story/",
+   "via": "Cameron Art Museum events calendar",
+   "time": "10:00 AM"
+  },
+  {
+   "id": "cameron-10002355-1800093600-18001008-1684df60-2027-01-16",
+   "title": "Kids@CAM: Celebrating the Japanese New Year",
+   "start": "2027-01-16",
+   "end": "2027-01-16",
+   "venue": "Cameron Art Museum",
+   "area": "Wilmington",
+   "cat": "Arts",
+   "url": "https://cameronartmuseum.org/event/kidscam-celebrating-the-japanese-new-year/",
+   "source": "cameron",
+   "sourceUrl": "https://cameronartmuseum.org/event/kidscam-celebrating-the-japanese-new-year/",
+   "via": "Cameron Art Museum events calendar",
+   "time": "10:00 AM"
+  },
+  {
    "id": "wilmington-symphony-orchestra-bernstein--2027-01-16",
    "title": "Wilmington Symphony Orchestra: Bernstein Chichester Psalms and Still Symphony No. 1",
    "start": "2027-01-16",
@@ -458,6 +486,20 @@
    "time": "7:30 PM",
    "tickets": "Tickets required",
    "verified": "https://www.wilmingtonsymphony.org/concerts"
+  },
+  {
+   "id": "cameron-10002359-1800176400-18025992-57373e42-2027-01-17",
+   "title": "Yoga at CAM with Wilmington Yoga Center",
+   "start": "2027-01-17",
+   "end": "2027-02-14",
+   "venue": "Cameron Art Museum",
+   "area": "Wilmington",
+   "cat": "Arts",
+   "url": "https://cameronartmuseum.org/event/yoga-at-cam-with-wilmington-yoga-center-2/",
+   "source": "cameron",
+   "sourceUrl": "https://cameronartmuseum.org/event/yoga-at-cam-with-wilmington-yoga-center-2/",
+   "via": "Cameron Art Museum events calendar",
+   "time": "9:00 AM"
   },
   {
    "id": "baz-luhrmann-s-romeo-juliet-in-concert-2027-01-19",
@@ -485,6 +527,20 @@
    "tickets": "Tickets required",
    "verified": "https://www.wilsoncentertickets.com/pnc-broadway-series/shows",
    "sched": "Multiple performances Jan 22 to 24"
+  },
+  {
+   "id": "cameron-10002358-1801130400-18011340-651e94ee-2027-01-28",
+   "title": "Mary’s Art Explorers: Who Was Martin Luther King, Jr.?",
+   "start": "2027-01-28",
+   "end": "2027-01-28",
+   "venue": "Cameron Art Museum",
+   "area": "Wilmington",
+   "cat": "Arts",
+   "url": "https://cameronartmuseum.org/event/marys-art-explorers-who-was-martin-luther-king-jr-2/",
+   "source": "cameron",
+   "sourceUrl": "https://cameronartmuseum.org/event/marys-art-explorers-who-was-martin-luther-king-jr-2/",
+   "via": "Cameron Art Museum events calendar",
+   "time": "10:00 AM"
   },
   {
    "id": "47th-annual-north-carolina-jazz-festival-2027-02-04",

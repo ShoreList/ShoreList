@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ShoreList//Events//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:cameron-10002352-1799951400-17999550-d44fc556-2027-01-14@shorelist.net
+DTSTAMP:20261208T000000Z
+DTSTART:20270114T233000Z
+SUMMARY:CAM After Dark: Book Talk with Jean Strouse
+LOCATION:Cameron Art Museum\, Wilmington\, NC
+DESCRIPTION:Confirm details with the organizer: https://cameronartmuseum.org/event/cam-after-dark-book-talk-with-jean-strouse/
+URL:https://cameronartmuseum.org/event/cam-after-dark-book-talk-with-jean-strouse/
+END:VEVENT
+END:VCALENDAR
