@@ -97,4 +97,5 @@ Disallow: /netlify/
 Disallow: /data/
 
 Sitemap: https://shorelist.net/sitemap.xml
+Sitemap: https://shorelist.net/sitemap-business.xml
 # LLM-readable site summary: https://shorelist.net/llms.txt
