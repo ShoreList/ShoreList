@@ -121,6 +121,10 @@
     { "url": "/shore-picks-2026", "cluster": "eat", "tier": "T1", "primary": "shore picks 2026", "geo": ["Wilmington"] },
     { "url": "/shore-picks-2026/breakfast-coffee-wilmington", "cluster": "eat", "tier": "T1", "primary": "breakfast and coffee in wilmington", "geo": ["Wilmington"] },
     { "url": "/shore-picks-2026/wrightsville-beach-restaurants", "cluster": "eat", "tier": "T1", "primary": "wrightsville beach restaurants", "geo": ["Wrightsville Beach"] },
-    { "url": "/shore-picks-2026/family-activities-wilmington", "cluster": "hub", "tier": "T1", "primary": "family activities in wilmington", "geo": ["Wilmington"] }
+    { "url": "/shore-picks-2026/family-activities-wilmington", "cluster": "hub", "tier": "T1", "primary": "family activities in wilmington", "geo": ["Wilmington"] },
+    { "url": "/business", "cluster": "business", "tier": "T2", "primary": "{city} NC marketing", "geo": ["{city}"], "also": ["websites", "logos", "ads"] },
+    { "url": "/advertise", "cluster": "business", "tier": "T2", "primary": "advertise in {city} NC", "geo": ["{city}"], "also": ["visitors", "rates"] },
+    { "url": "/wilmington-nc-web-design", "cluster": "business", "tier": "T2", "primary": "{city} NC web design", "geo": ["{city}"], "also": ["websites", "mobile"] },
+    { "url": "/wilmington-nc-logo-design", "cluster": "business", "tier": "T2", "primary": "{city} NC logo design", "geo": ["{city}"], "also": ["brand kits", "merch"] }
   ]
 }
