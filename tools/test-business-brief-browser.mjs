@@ -23,7 +23,7 @@ const headers = await fs.readFile(path.join(root, '_headers'), 'utf8');
 const csp = headers.match(/^\s*Content-Security-Policy:\s*(.+)$/m)?.[1];
 assert.ok(csp, 'test applies the repository CSP');
 const routes = new Map([
-  ['/business-brief.html', ['business-brief.html', 'text/html; charset=utf-8']],
+  ['/business-brief', ['business-brief.html', 'text/html; charset=utf-8']],
   ['/business', ['business.html', 'text/html; charset=utf-8']],
   ['/favicon.ico', ['favicon.ico', 'image/x-icon']]
 ]);
@@ -38,7 +38,7 @@ const server = http.createServer(async (request, response) => {
 });
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 const origin = `http://127.0.0.1:${server.address().port}`;
-const url = origin + '/business-brief.html';
+const url = origin + '/business-brief';
 let browser;
 
 async function check(name, work) {
@@ -438,7 +438,7 @@ try {
       assert.equal(payload.message, fixture.brief + '\nADDITIONAL NOTES\nTest note, never sent to the live endpoint.\n');
       assert.equal(payload.service, 'Starter Website, Logo Refresh, Site Care');
       assert.equal(payload.list, 'Business inquiry');
-      assert.equal(payload.source, '/business-brief.html');
+      assert.equal(payload.source, '/business-brief');
       assert.match(payload.message, /One-time total: \$1,900\nMonthly total: \$129 per month/);
       assert.equal(await fixture.page.$eval('#send-enquiry', element => element.disabled), true);
       assert.equal(await fixture.page.$eval('#project-enquiry', element => element.getAttribute('aria-busy')), 'false');

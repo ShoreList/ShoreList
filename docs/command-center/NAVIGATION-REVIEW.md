@@ -65,7 +65,34 @@ The prior planner browser round passed 23 of 24 checks. The remaining clipboard 
 
 The integrated workflow retains exact source hashes, browser/version identifiers, mobile/desktop screenshots, axe results and Lighthouse reports. Search and navigation checks cover ten widths, keyboard behavior, slow and blocked dependencies, offline recovery and reduced motion. Touched-page lab measurements include the planner, homepage, guide hub, directory, attraction hub and representative business page. Tests do not submit live forms or payments.
 
-**Current release decision: pending exact integrated browser, accessibility, performance and independent visual results.** No gate is marked passed from a source review alone.
+### First integrated browser checkpoint: bb876c
+
+Candidate `bb876c46bb5b9faaa372ae413fa3e3deda54faf4`, tested as PR merge revision `99e7d149ced30fe00eba5944070e10a156ecd212`, is **BLOCKED**. [Dedicated browser run](https://github.com/ShoreList/ShoreList/actions/runs/48471044887) and [general checks](https://github.com/ShoreList/ShoreList/actions/runs/48471044804) retain exact reports. The [separate site regressions](https://github.com/ShoreList/ShoreList/actions/runs/48471044688) passed.
+
+| Observed result | Evidence and consequence |
+| --- | --- |
+| Planner | 25/25 actual Chromium checks passed. Mobile Lighthouse performance 99/100/100, with accessibility, best practices and SEO 100 on all three runs. Median LCP 753 ms, CLS 0. Two axe states had no violations; serious manual-review incompletes on generic named groups still required explicit group roles. Mocked provider responses are not inbox proof. |
+| Search | 9/13 browser checks passed. An eager index request distorted retry/timeout behavior, and Escape could occur before focus entered the dialog. Initial fetch is now on demand; synchronous focus, a global Escape handler and generation protection address those measured failures. New query and analytics cases remain pending browser execution. |
+| Navigation | Shared headers passed the ten-width matrix. Homepage first-fold/tap size checks, narrow directory overflow, the concurrent failed-script retry and original-header fallback did not all pass. The next source candidate addresses each instead of waiving them. |
+| Directory | Actual CLS 0.726242 failed the 0.1 floor. Native initially closed details/summary navigation replaces the post-paint collapse. Long directory URLs now wrap. After-results remain pending. |
+| Business page | Four label contrast failures measured 4.44:1. The already-authored sand-section color correction from saved PR #554 is applied without its unrelated catalog changes. |
+| Homepage | Separate quality runs scored 83/94/94 performance, all other categories 100, CLS 0. H1 render delay was about 2.3–2.6 seconds. The new hero renders text immediately; actual improvement remains unmeasured. |
+| General speed gate | Homepage median 94; shop median 88 from 88/92/88, events 98 and ghost tours 99. Shop source and hero image are identical to the prior candidate, but the current failed measurement remains a release blocker. |
+| Sitemap | The general check rejected `/business-brief.html` under this repository's clean-route convention. Canonical, sitemap, search index and internal navigation now use `/business-brief`; the physical source remains `business-brief.html`. |
+
+Independent review used the same five criteria in each 100-point gate. Planner checkpoint: visual 92, mobile 92, engineering 88, functionality 95, SEO/accessibility/commercial 89. Navigation checkpoint: 88, 66, 56, 74 and 75 respectively. These are review judgments, not automated scores or success probabilities; both decisions are blocked. No unmeasured before-navigation score is invented.
+
+### Homepage directory and measurement follow-up
+
+RJ then requested high-quality cards that immediately show ShoreList's range. The new candidate moves eight destination groups directly below a tighter hero: Explore Wilmington, Food & Drink, Events, Shop, Stay & Plan, Local Businesses, For Business, and Visitor Essentials. Each group has real source-backed destinations, readable descriptions and native links. The owner's existing photo remains unchanged. There are no new card image downloads or production dependencies.
+
+The hero includes a labeled natural-language search form. It passes the typed query into the existing engine only after the modules are ready, retains input on failure, offers retry/cancel and a real guide fallback, and keeps the query out of the URL. Search remains deterministic over the current index; optional Chrome on-device model availability and a separate itinerary API are not represented as verified model execution.
+
+Measured actions distinguish intent from completion. `home_section_select` contains only a static section identifier and same-origin destination pathname. `search_select` contains query length, item type and pathname, never the words typed. Generic form submission no longer creates a lead; the owning business/directory/signup form records provider acceptance. These events establish instrumentation behavior only. GA4 receipt, attribution, completed sales and conversion lift still require production evidence.
+
+Business outcomes should be judged by qualified enquiry rate, product-to-checkout progression, relevant booking actions and return visits. Section clicks, successful searches and engaged time explain those outcomes. Extra clicks or longer visits alone do not prove success. [Baymard's homepage research](https://baymard.com/research-articles/inferring-product-catalog-from-homepage) supports communicating the breadth of an offering; it does not establish a ShoreList revenue lift. [Nielsen Norman Group's usability definition](https://www.nngroup.com/articles/usability-101-introduction-to-usability/) supports assessing task success and efficiency.
+
+The next exact candidate must pass actual browser, performance and independent visual review before any release. No gate is credited from source alone.
 
 ## Remaining operational evidence
 

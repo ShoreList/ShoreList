@@ -62,7 +62,7 @@ let browser;
 
 async function check(name, work) {
   try { const evidence = await work(); report.checks.push({ name, status: 'PASS', ...(evidence ? { evidence } : {}) }); console.log('PASS ' + name); }
-  catch (error) { report.checks.push({ name, status: 'FAIL', error: error.message }); console.error('FAIL ' + name + ': ' + error.message); }
+  catch (error) { report.checks.push({ name, status: 'FAIL', error: error.message, stack: error.stack }); console.error('FAIL ' + name + ': ' + error.message); }
 }
 async function screenshot(page, filename, fullPage = false) {
   await page.screenshot({ path: path.join(output, filename), fullPage }); report.screenshots.push(filename);
@@ -70,6 +70,7 @@ async function screenshot(page, filename, fullPage = false) {
 async function contextFor(options = {}) {
   const ctx = await browser.newContext({ viewport: { width: options.width || 390, height: options.height || 900 }, serviceWorkers: 'block', reducedMotion: options.reducedMotion || 'no-preference', javaScriptEnabled: options.javaScriptEnabled !== false });
   const state = { blockSearch: !!options.blockSearch, slowSearch: !!options.slowSearch, blockHeader: !!options.blockHeader, blockGuide: !!options.blockGuide, blockHomeBoot: !!options.blockHomeBoot, searchScripts: [], frontReadyBeforePalette: [] };
+  const guideGate = options.holdGuide ? new Promise(resolve => { state.releaseGuide = resolve; }) : null;
   await ctx.route('**/*', async route => {
     const request = route.request(); const url = new URL(request.url());
     if (url.origin !== origin) { report.externalRequestsBlocked++; await route.abort('blockedbyclient'); return; }
@@ -80,6 +81,7 @@ async function contextFor(options = {}) {
     if (!['GET', 'HEAD'].includes(request.method())) { await route.fulfill({ status: 405, body: 'Writes are disabled in navigation tests' }); return; }
     if (state.blockHeader && url.pathname === '/site-header.js') { await route.abort('failed'); return; }
     if (state.blockGuide && url.pathname === '/guide/guide.js') { await route.abort('failed'); return; }
+    if (guideGate && url.pathname === '/guide/guide.js') await guideGate;
     if (state.blockHomeBoot && url.pathname === '/guide-boot.js') { await route.abort('failed'); return; }
     if (['/front-door.js', '/shore-plus.js'].includes(url.pathname)) {
       state.searchScripts.push(url.pathname);
@@ -132,8 +134,18 @@ try {
   browser = await chromium.launch({ headless: true, ...(executablePath ? { executablePath } : {}), args: ['--no-sandbox', '--disable-dev-shm-usage'] });
   report.browser = browser.version();
 
+  const expectedSections = [
+    ['explore', 'Explore Wilmington', '/things-to-do'],
+    ['food-drink', 'Eat & drink', '/shore-picks'],
+    ['events', 'Events & weekends', '/events'],
+    ['shop', 'Shop the coast', '/shop'],
+    ['stay-plan', 'Stay & plan', '/where-to-stay'],
+    ['local-businesses', 'Local businesses', '/guide/businesses#guide-grid'],
+    ['for-business', 'For business', '/wilmington-nc-web-design'],
+    ['essentials', 'Visitor essentials', '/wilmington-weather']
+  ];
   for (const width of [340, 390, 1280]) {
-    await check(`Homepage first-fold routes and custom navigation at ${width}px`, async () => {
+    await check(`Homepage first-fold routes, eight section cards and custom navigation at ${width}px`, async () => {
       if (homeBefore) {
         const { ctx } = await contextFor({ width, blockHomeBoot: true, reducedMotion: 'reduce' }); const page = await ctx.newPage();
         try { await visit(page, '/__home-before', '#nav'); await screenshot(page, `home-before-${width}.png`); }
@@ -142,61 +154,161 @@ try {
       const { ctx } = await contextFor({ width, blockHomeBoot: true, reducedMotion: 'reduce' }); const page = await ctx.newPage();
       try {
         await visit(page, '/', '#nav');
-        assert.equal(await page.locator('.sl-hdr-v2').count(), 0);
+        assert.equal(await page.locator('.sl-hdr-v2').count(), 0, 'homepage retains the authored navigation');
         assert.deepEqual(await page.locator('.home-intents a').allTextContents(), ['Eat & drink', 'Events', 'Local businesses', 'For business']);
-        assert.deepEqual(await page.locator('.home-intents a').evaluateAll(links => links.map(link => link.getAttribute('href'))), ['/shore-picks', '/events', '/guide/businesses', '/business']);
-        assert.equal(await page.locator('.hero-actions .btn-shop').getAttribute('href'), '/shop');
-        assert.equal(await page.locator('.hero-actions .btn-plan').getAttribute('href'), '#plan-visit');
+        const primaryRoutes = await page.locator('.hero-actions a, .home-intents a').evaluateAll(links => links.map(link => link.getAttribute('href')));
+        assert.deepEqual(primaryRoutes, ['/shop', '/things-to-do', '/shore-picks', '/events', '/guide/businesses', '/business']);
         assert.equal(await page.locator('#nav .nav-cta').getAttribute('href'), '/things-to-do');
-        const layout = await geometry(page, '#nav'); assert.ok(layout.scrollWidth <= layout.clientWidth + 1);
-        const targets = await page.locator('#hero .hero-actions a, #hero .ask-bar, #hero .home-intents a').evaluateAll(elements => elements.map(el => { const r = el.getBoundingClientRect(); return { label: el.textContent.trim(), width: r.width, height: r.height, left: r.left, right: r.right }; }));
-        assert.ok(targets.every(target => target.height >= 43.5 && target.width >= 43.5 && target.left >= 0 && target.right <= width), JSON.stringify(targets));
+        assert.equal(await page.getByLabel('What would you like to find?', { exact: true }).getAttribute('placeholder'), 'Try dinner downtown');
+        assert.equal(await page.locator('#home-search-form').getAttribute('action'), '/guide');
+        const heroPaint = await page.locator('#hero h1').evaluate(el => ({ text: el.textContent, opacity: getComputedStyle(el).opacity, animation: getComputedStyle(el).animationName }));
+        assert.equal(heroPaint.opacity, '1', 'hero heading is immediately readable'); assert.equal(heroPaint.animation, 'none');
+        const layout = await geometry(page, '#nav'); assert.ok(layout.scrollWidth <= layout.clientWidth + 1, 'homepage has no horizontal overflow');
+        const targets = await page.locator('#hero .hero-actions a, #home-search-query, #hero .home-search-submit, #hero .home-intents a').evaluateAll(elements => elements.map(el => { const r = el.getBoundingClientRect(); return { label: el.getAttribute('aria-label') || el.textContent.trim() || el.id, width: r.width, height: r.height, left: r.left, right: r.right }; }));
+        assert.ok(targets.every(target => target.height >= 43.5 && target.width >= 43.5 && target.left >= 0 && target.right <= width), 'hero touch targets: ' + JSON.stringify(targets));
         const image = await page.locator('.hero-picture').innerHTML();
         if (homeBefore) {
           const beforeImage = homeBefore.match(/<picture class="hero-picture">([\s\S]*?)<\/picture>/)?.[1];
           const normalize = html => html.replace(/\s+/g, ' ').replace(/\s*\/?>/g, '>').trim();
           assert.equal(normalize(image), normalize(beforeImage), 'approved hero source markup remains unchanged');
         }
+        const directory = await geometry(page, '#home-directory');
+        assert.ok(directory.top < 900, 'the section directory begins in the first 900px, measured top=' + directory.top);
+        const cards = await page.locator('#home-directory article').evaluateAll(elements => elements.map(el => ({
+          id: el.getAttribute('data-home-section'), labelId: el.getAttribute('aria-labelledby'),
+          heading: el.querySelector('h3')?.textContent, benefit: el.querySelector(':scope > p')?.textContent,
+          links: [...el.querySelectorAll('li a')].map(a => { const r = a.getBoundingClientRect(); return { text: a.textContent.trim(), href: a.getAttribute('href'), width: r.width, height: r.height, left: r.left, right: r.right }; }),
+          nestedLinks: el.querySelectorAll('a a').length
+        })));
+        assert.deepEqual(cards.map(card => [card.id, card.heading, card.links[0].href]), expectedSections);
+        for (const card of cards) {
+          assert.equal(card.labelId, 'home-section-' + card.id, card.id + ' article has a heading label');
+          assert.ok(card.benefit.length > 20 && card.benefit.length < 120, card.id + ' has a concise benefit');
+          assert.ok(card.links.length >= 3 && card.links.length <= 5, card.id + ' gives direct choices');
+          assert.equal(card.nestedLinks, 0);
+          for (const link of card.links) {
+            assert.ok(link.text.length > 3, card.id + ' link has meaningful text');
+            assert.ok(link.width >= 43.5 && link.height >= 43.5 && link.left >= 0 && link.right <= width, card.id + ' link target fits: ' + JSON.stringify(link));
+            assert.ok(await localFile(new URL(link.href, origin).pathname), 'section link resolves to a repository page: ' + link.href);
+          }
+        }
         await screenshot(page, `home-after-${width}.png`);
+        if ([390, 1280].includes(width)) {
+          await page.locator('#home-directory').screenshot({ path: path.join(output, `home-cards-${width}.png`) }); report.screenshots.push(`home-cards-${width}.png`);
+          await page.evaluate(() => scrollTo(0, 0));
+        }
         if (width <= 1024) {
-          assert.equal(await page.locator('#mob-drawer').evaluate(el => el.inert), true);
-          await page.locator('#nav-mob').focus(); await page.keyboard.press('Enter');
-          assert.equal(await page.locator('#mob-drawer').evaluate(el => el.inert), false);
-          assert.equal(await page.locator('.mob-business-paths a[href="/guide/businesses"]').isVisible(), true);
-          assert.equal(await page.locator('.mob-business-paths a[href="/business"]').isVisible(), true);
+          assert.equal(await page.locator('#mob-drawer').evaluate(el => el.inert), true, 'closed drawer is inert');
+          await page.locator('#nav-mob').focus(); assert.equal(await focusIs(page, '#nav-mob'), true, 'menu button receives keyboard focus');
+          await page.keyboard.press('Enter');
+          await page.waitForFunction(() => document.querySelector('#nav-mob').getAttribute('aria-expanded') === 'true');
+          assert.equal(await page.locator('#mob-drawer').evaluate(el => el.inert), false, 'open drawer is interactive');
+          await page.locator('.mob-business-paths a[href="/guide/businesses"]').waitFor({ state: 'visible' });
+          assert.equal(await page.locator('.mob-business-paths a[href="/business"]').isVisible(), true, 'service route differs from directory route');
           const choices = await page.locator('.mob-business-paths a').evaluateAll(links => links.map(link => { const r = link.getBoundingClientRect(); return { width: r.width, height: r.height, top: r.top, bottom: r.bottom }; }));
-          assert.ok(choices.every(choice => choice.height >= 44 && choice.width >= 44 && choice.bottom <= 900));
+          assert.ok(choices.every(choice => choice.height >= 44 && choice.width >= 44 && choice.bottom <= 900), 'mobile business choices: ' + JSON.stringify(choices));
           await screenshot(page, `home-menu-after-${width}.png`);
-          await page.keyboard.press('Tab'); assert.equal(await focusIs(page, '.mob-search'), true);
-          await page.keyboard.press('Shift+Tab'); assert.equal(await focusIs(page, '#nav-mob'), true);
-          await page.keyboard.press('Shift+Tab'); assert.equal(await page.evaluate(() => !!document.activeElement.closest('#mob-drawer')), true);
-          await page.keyboard.press('Tab'); assert.equal(await focusIs(page, '#nav-mob'), true);
+          await page.locator('#nav-mob').focus(); await page.keyboard.press('Tab'); assert.equal(await focusIs(page, '.mob-search'), true, 'Tab enters menu at Search');
+          await page.keyboard.press('Shift+Tab'); assert.equal(await focusIs(page, '#nav-mob'), true, 'Shift+Tab returns to Menu');
+          await page.keyboard.press('Shift+Tab'); assert.equal(await page.evaluate(() => !!document.activeElement.closest('#mob-drawer')), true, 'reverse Tab wraps to last menu control');
+          await page.keyboard.press('Tab'); assert.equal(await focusIs(page, '#nav-mob'), true, 'last menu control wraps to Menu');
           await page.keyboard.press('Escape'); assert.equal(await page.locator('#nav-mob').getAttribute('aria-expanded'), 'false');
-          assert.equal(await page.locator('#mob-drawer').evaluate(el => el.inert), true); assert.equal(await focusIs(page, '#nav-mob'), true);
-          await page.keyboard.press('Tab'); assert.equal(await page.evaluate(() => !!document.activeElement.closest('#mob-drawer')), false);
+          assert.equal(await page.locator('#mob-drawer').evaluate(el => el.inert), true); assert.equal(await focusIs(page, '#nav-mob'), true, 'Escape restores Menu focus');
+          await page.keyboard.press('Tab'); assert.equal(await page.evaluate(() => !!document.activeElement.closest('#mob-drawer')), false, 'closed drawer has no tab stops');
         } else {
           for (const href of ['/shore-picks', '/business']) assert.equal(await page.locator(`#nav .nav-links > a[href="${href}"]`).isVisible(), true);
-          const links = await page.locator('#nav .nav-links > a:visible, #nav .nav-drop > a:visible, #nav .logo').evaluateAll(elements => elements.map(el => { const r = el.getBoundingClientRect(); return { width: r.width, height: r.height, left: r.left, right: r.right }; }));
-          assert.ok(links.every(link => link.height >= 43.5 && link.width >= 43.5 && link.left >= 0 && link.right <= width));
+          const links = await page.locator('#nav .nav-links > a:visible, #nav .nav-drop > a:visible, #nav .logo').evaluateAll(elements => elements.map(el => { const r = el.getBoundingClientRect(); return { text: el.textContent.trim(), width: r.width, height: r.height, left: r.left, right: r.right }; }));
+          assert.ok(links.every(link => link.height >= 43.5 && link.width >= 43.5 && link.left >= 0 && link.right <= width), 'desktop navigation targets: ' + JSON.stringify(links));
           await page.locator('#nav .nav-drop > a').focus(); assert.equal(await page.locator('#nav .nav-panel').isVisible(), true);
           await page.keyboard.press('Tab'); assert.equal(await page.evaluate(() => !!document.activeElement.closest('.nav-panel')), true);
         }
-        return { documentOverflow: Math.max(0, layout.scrollWidth - layout.clientWidth), heroTargets: targets.length, directory: '/guide/businesses', businessServices: '/business' };
+        return { documentOverflow: Math.max(0, layout.scrollWidth - layout.clientWidth), heroTargets: targets.length, primaryRoutes, directoryTop: directory.top, heroPaint, cards };
       } finally { await ctx.close(); }
     });
   }
 
-  await check('Homepage first search activation loads in order and finds the local directory', async () => {
-    const { ctx, state } = await contextFor({ width: 390, blockHomeBoot: true, reducedMotion: 'reduce' }); const page = await ctx.newPage();
+  for (const [query, method, expectedDestination] of [['dinner downtown', 'Enter', '/shore-picks'], ['website for my business', 'button', '/business-brief']]) {
+    await check(`Homepage phrase “${query}” reaches the existing palette through ${method}`, async () => {
+      const { ctx, state } = await contextFor({ width: 390, blockHomeBoot: true, reducedMotion: 'reduce' }); const page = await ctx.newPage();
+      try {
+        await visit(page, '/', '#nav'); assert.equal(await page.evaluate(() => !!window.ShorePlus), false, 'first activation precedes deferred boot');
+        await page.locator('#home-search-query').fill(query);
+        if (method === 'Enter') await page.keyboard.press('Enter'); else await page.locator('.home-search-submit').click();
+        await page.locator('.sp-ov.sp-open').waitFor();
+        assert.equal(page.url(), origin + '/', 'query is not written into the URL');
+        assert.deepEqual(state.searchScripts, ['/front-door.js', '/shore-plus.js']); assert.deepEqual(state.frontReadyBeforePalette, [true]);
+        assert.equal(await page.locator('#sp-input').inputValue(), query, 'exact phrase reaches the palette');
+        assert.equal(await page.locator('#home-search-query').inputValue(), query, 'homepage retains the phrase');
+        await page.locator(`#sp-list a[href="${expectedDestination}"]`).waitFor({ state: 'visible' });
+        await screenshot(page, method === 'Enter' ? 'home-search-dinner-390.png' : 'home-search-business-390.png');
+        await page.keyboard.press('Escape'); await page.waitForFunction(() => document.activeElement.id === 'home-search-query');
+        assert.equal(await page.locator('#home-search-query').inputValue(), query);
+        return { query, method, scriptOrder: state.searchScripts, retainedExactly: true, expectedDestination, focusRestored: true };
+      } finally { await ctx.close(); }
+    });
+  }
+
+  await check('Homepage form failure retains the phrase, offers guide fallback, and retries the exact phrase', async () => {
+    const { ctx, state } = await contextFor({ width: 390, blockSearch: true, blockHomeBoot: true }); const page = await ctx.newPage();
     try {
-      await visit(page, '/', '#nav'); assert.equal(await page.evaluate(() => !!window.ShorePlus), false);
-      await page.locator('[data-home-search]').click(); await page.locator('.sp-ov.sp-open').waitFor();
-      assert.equal(page.url(), origin + '/'); assert.deepEqual(state.searchScripts, ['/front-door.js', '/shore-plus.js']);
-      assert.deepEqual(state.frontReadyBeforePalette, [true]);
-      await page.locator('#sp-input').fill('local businesses');
-      const directory = page.locator('#sp-list a[href="/guide/businesses"]'); await directory.waitFor({ state: 'visible' });
-      await directory.click(); await page.waitForURL(origin + '/guide/businesses');
-      return { beforeDeferredBoot: true, scriptOrder: state.searchScripts, resultDestination: '/guide/businesses' };
+      await visit(page, '/', '#nav'); await page.locator('#home-search-query').fill('website for my business'); await page.keyboard.press('Enter');
+      await page.locator('#hero-search-help a').waitFor({ state: 'visible', timeout: 12000 });
+      assert.equal(await page.locator('#hero-search-help a').getAttribute('href'), '/guide');
+      assert.equal(await page.locator('#home-search-query').inputValue(), 'website for my business'); assert.equal(page.url(), origin + '/');
+      assert.equal(await page.locator('.home-search-submit').getAttribute('aria-busy'), null);
+      await page.keyboard.press('Escape'); assert.equal(await focusIs(page, '#home-search-query'), true, 'dismissed failure retains input focus');
+      state.blockSearch = false; await page.locator('.home-search-submit').click(); await page.locator('.sp-ov.sp-open').waitFor({ timeout: 12000 });
+      assert.equal(await page.locator('#sp-input').inputValue(), 'website for my business');
+      await page.keyboard.press('Escape'); await page.waitForFunction(() => document.activeElement.id === 'home-search-query');
+      return { retainedQuery: true, retryPrefill: true, noRedirect: true, fallback: '/guide' };
+    } finally { await ctx.close(); }
+  });
+
+  await check('Homepage Escape cancels slow opening without losing the phrase or opening late', async () => {
+    const { ctx } = await contextFor({ width: 390, slowSearch: true, blockHomeBoot: true }); const page = await ctx.newPage();
+    try {
+      await visit(page, '/', '#nav'); await page.locator('#home-search-query').fill('dinner downtown'); await page.keyboard.press('Enter');
+      await page.waitForFunction(() => document.querySelector('.home-search-submit').getAttribute('aria-busy') === 'true');
+      await page.keyboard.press('Escape'); assert.equal(await focusIs(page, '#home-search-query'), true);
+      await page.waitForFunction(() => !!window.ShorePlus);
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      assert.equal(await page.locator('.sp-ov.sp-open').count(), 0, 'late scripts do not open a cancelled search');
+      assert.equal(await page.locator('#home-search-query').inputValue(), 'dinner downtown');
+      await page.keyboard.press('Enter'); await page.locator('.sp-ov.sp-open').waitFor();
+      assert.equal(await page.locator('#sp-input').inputValue(), 'dinner downtown');
+      return { cancelledWithoutLateOpen: true, retainedQuery: true, subsequentSubmit: true };
+    } finally { await ctx.close(); }
+  });
+
+  await check('Homepage without JavaScript retains the guide fallback and all section links', async () => {
+    const { ctx } = await contextFor({ width: 390, javaScriptEnabled: false }); const page = await ctx.newPage();
+    try {
+      await visit(page, '/', '#nav'); assert.equal(await page.locator('#home-search-form').isVisible(), false);
+      assert.equal(await page.locator('.home-search-noscript a').isVisible(), true);
+      assert.equal(await page.locator('#home-directory article').count(), 8);
+      await page.locator('.home-search-noscript a').click(); await page.waitForURL(origin + '/guide');
+      return { fallbackDestination: '/guide', sectionLinksInHtml: true };
+    } finally { await ctx.close(); }
+  });
+
+  await check('Homepage section choice emits one clean event and direct business routes work', async () => {
+    const { ctx } = await contextFor({ width: 390, blockHomeBoot: true }); const page = await ctx.newPage();
+    try {
+      await visit(page, '/', '#nav');
+      await page.evaluate(() => {
+        window.__sectionEventFixture = []; window.gtag = function () { window.__sectionEventFixture.push([...arguments]); };
+        const directory = document.querySelector('#home-directory');
+        directory.addEventListener('click', event => event.preventDefault(), { once: true });
+        directory.querySelector('[data-home-section="for-business"] a').setAttribute('href', '/wilmington-nc-web-design?fixture=not-collected#scope');
+      });
+      await page.locator('[data-home-section="for-business"] a').first().click();
+      const events = await page.evaluate(() => window.__sectionEventFixture.filter(args => args[0] === 'event' && args[1] === 'home_section_select'));
+      assert.deepEqual(events, [['event', 'home_section_select', { section_id: 'for-business', destination_path: '/wilmington-nc-web-design' }]]);
+      await page.locator('[data-home-section="for-business"] a[href="/business-brief"]').click(); await page.waitForURL(origin + '/business-brief'); await page.locator('h1').waitFor({ state: 'visible' });
+      assert.equal(await page.locator('h1').count(), 1, 'project planner loads from a section choice');
+      await visit(page, '/', '#nav'); await page.locator('[data-home-section="local-businesses"] a').first().click();
+      await page.waitForURL(origin + '/guide/businesses#guide-grid'); await page.locator('#guide-grid [data-guide-card]').first().waitFor({ state: 'visible' }); assert.equal(await visibleCards(page), 17);
+      return { emittedEvents: events, privacy: 'Only section_id and pathname; no query, fragment, link text or user input. Local interception proves emission, not analytics receipt.', followedDestinations: ['/business-brief', '/guide/businesses#guide-grid'] };
     } finally { await ctx.close(); }
   });
 
@@ -227,8 +339,8 @@ try {
   });
 
   const sharedRoutes = [
-    ['/business', 'For business', 'page', '/business-brief.html'],
-    ['/wilmington-nc-web-design', 'For business', 'location', '/business-brief.html'],
+    ['/business', 'For business', 'page', '/business-brief'],
+    ['/wilmington-nc-web-design', 'For business', 'location', '/business-brief'],
     ['/events', 'Events', 'page', '/things-to-do'],
     ['/things-to-do/ghost-tours', 'Explore', 'location', '/things-to-do'],
     ['/shore-picks-2026/wrightsville-beach-restaurants', 'Eat & drink', 'location', '/things-to-do']
@@ -283,16 +395,17 @@ try {
         assert.equal(await page.locator('#guide-grid').count(), 0, 'hub proves no-grid startup path');
         if (width <= 760) {
           const toggle = page.locator('#gnav-toggle'); await toggle.click();
-          assert.equal(await page.locator('#gnav-links').isVisible(), true); assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
+          assert.equal(await page.locator('#gnav-menu').evaluate(el => el.open), true, 'native summary opens the mobile menu');
+          assert.equal(await page.locator('#gnav-links').isVisible(), true); assert.equal(await toggle.getAttribute('aria-expanded'), null, 'native disclosure owns expanded semantics');
           await page.locator('#gnav-links a').first().focus(); await page.keyboard.press('Escape');
           assert.equal(await page.locator('#gnav-links').isVisible(), false); assert.equal(await focusIs(page, '#gnav-toggle'), true);
-        }
+        } else assert.equal(await page.locator('#gnav-desktop').isVisible(), true, 'desktop guide navigation stays visible');
         await visit(page, '/guide/businesses', '.gnav');
         assert.equal(await visibleCards(page), 17);
         const input = page.locator('#guide-search'); await input.fill('plumber');
         assert.equal(await page.locator('#guide-count').textContent(), '0 listings'); assert.equal(await visibleCards(page), 0);
         assert.equal(await page.locator('#guide-none').isVisible(), true); assert.equal(await focusIs(page, '#guide-search'), true);
-        if (width === 390) await screenshot(page, 'guide-zero-results-390.png');
+        if (width === 390) { await input.scrollIntoViewIfNeeded(); await screenshot(page, 'guide-zero-results-390.png', true); }
         await input.fill(''); assert.equal(await visibleCards(page), 17); assert.equal(await focusIs(page, '#guide-search'), true);
         const cat = page.locator('[data-filter="cat"][data-value="Visitor center"]'); await cat.click();
         assert.equal(await visibleCards(page), 3); assert.equal(await focusIs(page, '[data-filter="cat"][data-value="Visitor center"]'), true);
@@ -354,15 +467,16 @@ try {
     try {
       await visit(page, '/business'); await page.locator('.sl-burger').click();
       const menu = await page.locator('.sl-links').evaluate(el => ({ client: el.clientHeight, scroll: el.scrollHeight, bottom: el.getBoundingClientRect().bottom, viewport: innerHeight }));
-      assert.ok(menu.scroll > menu.client); assert.ok(menu.bottom <= menu.viewport + 1);
+      assert.ok(menu.scroll > menu.client, 'short shared menu scrolls'); assert.ok(menu.bottom <= menu.viewport + 1, 'short shared menu stays in viewport');
       await page.locator('.sl-cta').focus(); assert.equal(await page.locator('.sl-cta').isVisible(), true);
-      await page.keyboard.press('Escape'); assert.equal(await focusIs(page, '.sl-burger'), true);
+      await page.keyboard.press('Escape'); assert.equal(await focusIs(page, '.sl-burger'), true, 'Escape restores shared Menu');
       await page.setViewportSize({ width: 390, height: 900 }); await page.locator('.sl-burger').click();
       await page.locator('.sl-links a').first().focus(); await page.mouse.click(8, 700);
-      assert.equal(await page.locator('.sl-links').isVisible(), false); assert.equal(await focusIs(page, '.sl-burger'), true);
-      await page.setViewportSize({ width: 1440, height: 900 }); await page.locator('.sl-links a').first().focus();
+      assert.equal(await page.locator('.sl-links').isVisible(), false, 'outside click closes shared menu'); assert.equal(await focusIs(page, '.sl-burger'), true, 'noninteractive outside click restores Menu');
+      await page.setViewportSize({ width: 1440, height: 900 }); await page.locator('.sl-links').waitFor({ state: 'visible' }); await page.locator('.sl-links a').first().focus();
       await page.setViewportSize({ width: 390, height: 900 });
-      assert.equal(await page.locator('.sl-links').isVisible(), false); assert.equal(await focusIs(page, '.sl-burger'), true);
+      await page.waitForFunction(() => document.activeElement.classList.contains('sl-burger'));
+      assert.equal(await page.locator('.sl-links').isVisible(), false, 'breakpoint closes shared menu'); assert.equal(await focusIs(page, '.sl-burger'), true, 'breakpoint preserves visible focus');
       return menu;
     } finally { await ctx.close(); }
   });
@@ -403,13 +517,46 @@ try {
       try {
         for (const route of ['/guide', '/guide/businesses']) {
           await visit(page, route, '.gnav');
-          assert.equal(await page.locator('#gnav-links').isVisible(), true); assert.equal(await page.locator('#gnav-toggle').isVisible(), false);
+          assert.equal(await page.locator('#gnav-toggle').isVisible(), true, 'native Menu remains available');
+          assert.equal(await page.locator('#gnav-menu').evaluate(el => el.open), false, 'native menu initially closed');
+          assert.equal(await page.locator('#gnav-links').isVisible(), false);
+          await page.locator('#gnav-toggle').focus(); await page.keyboard.press('Enter');
+          assert.equal(await page.locator('#gnav-menu').evaluate(el => el.open), true, 'Enter opens without guide script');
           assert.equal(await page.locator('#gnav-links a[href="/guide/businesses"]').isVisible(), true);
-          await page.locator('#gnav-links a[href="/guide/businesses"]').focus();
-          assert.equal(await focusIs(page, '#gnav-links a[href="/guide/businesses"]'), true);
+          await page.locator('#gnav-toggle').focus(); await page.keyboard.press('Space');
+          assert.equal(await page.locator('#gnav-menu').evaluate(el => el.open), false, 'Space closes without guide script');
+          await page.locator('#gnav-toggle').click();
+          await page.locator('#gnav-links a[href="/guide/businesses"]').click(); await page.waitForURL(origin + '/guide/businesses');
+          await page.locator('#guide-grid [data-guide-card]').first().waitFor({ state: 'visible' });
+          assert.equal(await visibleCards(page), 17, 'directory can be reached without guide script');
         }
       } finally { await ctx.close(); }
     }
+    return { nativeEnterAndSpace: true, directoryDestination: '/guide/businesses', requiresJavaScript: false };
+  });
+
+  await check('Delayed guide script preserves first-paint geometry and the native open state', async () => {
+    const { ctx, state } = await contextFor({ width: 390, holdGuide: true }); const page = await ctx.newPage();
+    try {
+      await page.addInitScript(() => {
+        window.__guideLayoutShifts = [];
+        new PerformanceObserver(list => { for (const entry of list.getEntries()) if (!entry.hadRecentInput) window.__guideLayoutShifts.push(entry.value); }).observe({ type: 'layout-shift', buffered: true });
+      });
+      const response = await page.goto(origin + '/guide', { waitUntil: 'commit' }); assert.equal(response.status(), 200);
+      await page.locator('#main').waitFor({ state: 'visible' });
+      await page.evaluate(() => document.fonts.ready); await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      const before = await geometry(page, '#main'); assert.ok(Math.abs(before.top - 72) <= 1, 'initial main top=' + before.top);
+      await page.locator('#gnav-toggle').click(); assert.equal(await page.locator('#gnav-menu').evaluate(el => el.open), true);
+      state.releaseGuide(); await page.waitForLoadState('domcontentloaded');
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      const after = await geometry(page, '#main');
+      assert.ok(Math.abs(after.top - before.top) <= 1, 'late script must not shift main: ' + JSON.stringify({ before, after }));
+      assert.equal(await page.locator('#gnav-menu').evaluate(el => el.open), true, 'late enhancement keeps a visitor-opened native menu open');
+      const shifts = await page.evaluate(() => window.__guideLayoutShifts); const cls = shifts.reduce((sum, shift) => sum + shift, 0);
+      assert.ok(cls <= 0.1, 'guide first-paint layout shifts: ' + cls);
+      await page.keyboard.press('Escape'); assert.equal(await focusIs(page, '#gnav-toggle'), true);
+      return { mainTopBefore: before.top, mainTopAfter: after.top, cls, shifts, nativeOpenStatePreserved: true };
+    } finally { state.releaseGuide(); await ctx.close(); }
   });
 
   await check('Guide menu remains within a 390 by 360px viewport and scrolls', async () => {
@@ -441,7 +588,7 @@ try {
     return { navigationErrors: 0, otherPageErrorsRecorded: report.pageErrors.length };
   });
 } catch (error) {
-  report.checks.push({ name: 'Browser harness execution', status: 'FAIL', error: error.message });
+  report.checks.push({ name: 'Browser harness execution', status: 'FAIL', error: error.message, stack: error.stack });
   console.error(error.message);
 } finally {
   if (browser) await browser.close();

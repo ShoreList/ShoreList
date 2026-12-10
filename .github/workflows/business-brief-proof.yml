@@ -5,6 +5,9 @@ on:
     paths:
       - business-brief.html
       - business.html
+      - business.css
+      - events.html
+      - events.css
       - tools/test-business-brief.mjs
       - tools/test-business-brief-browser.mjs
       - tools/test-business-brief-quality.mjs
@@ -16,6 +19,9 @@ on:
       - search-index.json
       - guide/guide.js
       - guide/guide.css
+      - guide/*.html
+      - tools/build-guide-hubs.mjs
+      - tools/build-search-index.mjs
       - tools/test-site-navigation.mjs
       - tools/test-site-navigation-browser.mjs
       - tools/test-search-journeys.mjs
@@ -31,6 +37,9 @@ on:
     paths:
       - business-brief.html
       - business.html
+      - business.css
+      - events.html
+      - events.css
       - tools/test-business-brief.mjs
       - tools/test-business-brief-browser.mjs
       - tools/test-business-brief-quality.mjs
@@ -41,6 +50,9 @@ on:
       - search-index.json
       - guide/guide.js
       - guide/guide.css
+      - guide/*.html
+      - tools/build-guide-hubs.mjs
+      - tools/build-search-index.mjs
       - tools/test-site-navigation.mjs
       - tools/test-site-navigation-browser.mjs
       - tools/test-search-journeys.mjs

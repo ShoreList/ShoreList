@@ -75,7 +75,7 @@
       else if (item[2] === true || item[2] && item[2].test && item[2].test(p)) a.setAttribute('aria-current', 'location');
       links.appendChild(a);
     });
-    links.appendChild(link(business ? '/business-brief.html' : '/things-to-do', business ? 'Plan a project' : 'Explore experiences', 'sl-cta'));
+    links.appendChild(link(business ? '/business-brief' : '/things-to-do', business ? 'Plan a project' : 'Explore experiences', 'sl-cta'));
     var controls = node('div', 'sl-tools');
     var search = node('button', 'sl-search');
     search.type = 'button';
@@ -125,7 +125,10 @@
     });
     d.addEventListener('click', function (e) {
       if (nav.contains(e.target)) return;
-      if (open) menu(false, links.contains(d.activeElement) || d.activeElement === d.body);
+      if (open) {
+        var interactive = e.target.closest && e.target.closest('a[href],button,input,select,textarea,[contenteditable="true"]');
+        menu(false, links.contains(d.activeElement) || !interactive);
+      }
       if (!pending) dismissHelp();
     });
     function resized() { var inside = links.contains(d.activeElement); menu(false, narrow.matches && inside); }
@@ -135,6 +138,12 @@
     /* Shared loading promises avoid duplicate files when idle-boot starts at the
        same time. Failed loads can be retried with the same visible Search control. */
     var loads = {};
+    /* idle-boot may request both search files before our first promise settles.
+       Remember either file's error, including one this loader has not awaited. */
+    d.addEventListener('error', function (e) {
+      var script = e.target, src = script && script.getAttribute && (script.getAttribute('data-sl-src') || script.getAttribute('src'));
+      if (script && script.tagName === 'SCRIPT' && /^\/(?:front-door|shore-plus)\.js$/.test(src || '')) script.setAttribute('data-sl-load-failed', 'true');
+    }, true);
     function loadScript(src, ready) {
       if (ready()) return Promise.resolve();
       if (loads[src]) return loads[src];

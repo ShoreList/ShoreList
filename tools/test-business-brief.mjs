@@ -120,7 +120,7 @@ test('static and interactive pricing is truthful, with no-JavaScript fallback an
   assert.match(html, /name="robots" content="index,follow"/);
   assert.match(html, /<title>Plan Your Business Project \| ShoreList<\/title>/);
   assert.doesNotMatch(html, /Working prototype|Business Lab/);
-  assert.match(html, /rel="canonical" href="https:\/\/shorelist.net\/business-brief.html"/);
+  assert.match(html, /rel="canonical" href="https:\/\/shorelist.net\/business-brief"/);
   assert.match(html, /id="brief-workspace"[^>]*hidden/);
   assert.match(html, /id="static-guide"/);
   assert.match(html, /<noscript>[\s\S]*JavaScript is off/);
@@ -191,7 +191,7 @@ test('enquiry payload contains the exact reviewed brief and preserves the existi
   assert.equal(result.payload.email, 'test@example.com');
   assert.equal(result.payload.service, 'Starter Website, Logo Refresh');
   assert.equal(result.payload.list, 'Business inquiry');
-  assert.equal(result.payload.source, '/business-brief.html');
+  assert.equal(result.payload.source, '/business-brief');
   assert.deepEqual(Object.keys(result.payload).sort(), ['_subject', 'budget', 'business', 'email', 'list', 'message', 'name', 'phone', 'service', 'source'].sort());
   assert.match(result.payload.message, /Monthly total: \$0 per month/);
   assert.match(result.payload.message, /Site Care is excluded/);

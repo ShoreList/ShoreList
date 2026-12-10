@@ -40,10 +40,8 @@
       track('cta_click', { link_text: label(a), link_url: href.slice(0, 120), page_path: page });
     }
   }, true);
-  document.addEventListener('submit', function (e) {
-    var f = e.target; if (!f || f.tagName !== 'FORM' || f.id === 'dropForm') return;
-    track('generate_lead', { form_id: f.id || f.getAttribute('name') || 'form', page_path: location.pathname });
-  }, true);
+  /* A submitted search or rejected enquiry is not a lead. The owning form emits
+     generate_lead only after its provider accepts the request. */
   document.addEventListener('sl:shop-signup-complete', function (e) {
     if (e.target && e.target.id === 'dropForm') track('generate_lead', { form_id: 'dropForm', page_path: location.pathname });
   });
@@ -228,7 +226,7 @@
     var rec = new SR(); rec.lang = 'en-US'; rec.interimResults = true; rec.maxAlternatives = 1;
     btn.setAttribute('aria-pressed', 'true');
     rec.onresult = function (e) { var t = ''; for (var i = 0; i < e.results.length; i++) t += e.results[i][0].transcript; input.value = t; render(t); };
-    rec.onend = rec.onerror = function () { btn.setAttribute('aria-pressed', 'false'); input.focus(); if (input.value) track('search_voice', { search_term: input.value.slice(0, 60) }); };
+    rec.onend = rec.onerror = function () { btn.setAttribute('aria-pressed', 'false'); input.focus(); if (input.value) track('search_voice', { query_length: Math.min(input.value.length, 200) }); };
     try { rec.start(); } catch (e) { btn.setAttribute('aria-pressed', 'false'); }
   }
   function loadWX() {
@@ -316,7 +314,7 @@
     ov.querySelector('[data-install]').addEventListener('click', promptInstall);
     ov.querySelector('.sp-status').addEventListener('click', function (e) {
       if (!(e.target.closest && e.target.closest('[data-search-retry]'))) return;
-      var generation = openSeq, retry = load(); render(input.value);
+      var generation = openSeq, retry = load(); render(input.value); input.focus();
       retry.then(function () {
         if (generation !== openSeq || !ov.classList.contains('sp-open')) return;
         render(input.value); input.focus();
@@ -366,7 +364,7 @@
   /* A pick teaches the ranking which kinds of listing this visitor likes (stored on this device only). */
   function picked(i) {
     var it = results[i]; if (!it) return;
-    track('search_select', { search_term: input.value.slice(0, 60), item_type: it.t });
+    track('search_select', { query_length: Math.min(input.value.length, 200), item_type: it.t, destination: String(it.url || '').split(/[?#]/)[0].slice(0, 120) });
     if (window.ShoreFront && ShoreFront.learn) ShoreFront.learn(it);
   }
   /* Follow-up taps: narrow what is on screen without retyping. Only offers what the query does not already say. */
@@ -509,9 +507,10 @@
     }
     none.innerHTML = ''; none.classList.remove('on');
     results.forEach(function (it, i) {
-      var group = /^\/(business(?:-brief\.html)?|advertise|wilmington-nc-(web|logo)-design)(?:[\/#?]|$)/.test(it.url) ? 'For your business' : labels[it.t];
+      var group = /^\/(business(?:-brief(?:\.html)?)?|advertise|wilmington-nc-(web|logo)-design)(?:[\/#?]|$)/.test(it.url) ? 'For your business' : labels[it.t];
       if (group !== lastType) { html += '<li class="sp-h" role="presentation">' + group + '</li>'; lastType = group; }
-      html += '<li class="sp-li" role="presentation"><a id="sp-o' + i + '" role="option" tabindex="-1" data-i="' + i + '" href="' + esc(it.url) + '" aria-selected="false"><span><div class="sp-t">' + esc(it.title) + '</div><div class="sp-s">' + esc(it.sub) + '</div></span>' + badge(it) + '</a></li>';
+      var guidePrice = (it.t === 'cat' || it.t === 'page') && window.ShoreFront && ShoreFront.parse && ShoreFront.parse(q).max != null;
+      html += '<li class="sp-li" role="presentation"><a id="sp-o' + i + '" role="option" tabindex="-1" data-i="' + i + '" href="' + esc(it.url) + '" aria-selected="false"><span><div class="sp-t">' + esc(it.title) + '</div><div class="sp-s">' + esc(it.sub) + (guidePrice ? ' Browse guide. Matching prices are not confirmed.' : '') + '</div></span>' + badge(it) + '</a></li>';
     });
     list.innerHTML = html; input.setAttribute('aria-expanded', 'true'); refine(q);
     setActive(0);
@@ -545,7 +544,7 @@
     f[(n + f.length) % f.length].focus();
   }
 
-  function open(src) {
+  function open(src, initialQuery) {
     build();
     var generation = ++openSeq;
     if (!ov.classList.contains('sp-open')) {
@@ -555,8 +554,8 @@
     }
     ov.classList.add('sp-open');
     document.documentElement.style.overflow = 'hidden';
-    input.value = ''; EXACT = false;
-    var ready = load(); render(input.value);
+    input.value = typeof initialQuery === 'string' ? initialQuery.trim().slice(0, 200) : ''; EXACT = false;
+    var ready = load(); render(input.value); input.focus();
     ready.then(function () {
       if (generation !== openSeq || !ov.classList.contains('sp-open')) return;
       render(input.value);
@@ -588,6 +587,7 @@
 
   document.addEventListener('keydown', function (e) {
     var tag = (e.target && e.target.tagName) || '', typing = /INPUT|TEXTAREA|SELECT/.test(tag) || (e.target && e.target.isContentEditable);
+    if (e.key === 'Escape' && ov && ov.classList.contains('sp-open')) { e.preventDefault(); close(); return; }
     if ((e.key === 'k' || e.key === 'K') && (e.ctrlKey || e.metaKey)) { e.preventDefault(); ov && ov.classList.contains('sp-open') ? close() : open('shortcut'); }
     else if (e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); open('slash'); }
   });
@@ -604,7 +604,8 @@
     window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); });
   }
 
-  /* public hooks so pages can open the palette (e.g. a hero button: onclick="ShorePlus.open('hero')") */
+  /* Pages can open a blank palette or pass an explicit search, e.g. ShorePlus.open('hero', query).
+     The query is bounded and stays in the search input, never a URL or analytics parameter. */
   window.ShorePlus = { open: open, close: close, search: search };
 
   /* living coast layer (gulls, surf, fin): loaded after the page is interactive */
@@ -622,8 +623,9 @@
       var v = (i.value || '').trim();
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) { m.textContent = 'Please enter a valid email address.'; i.focus(); return; }
       busy = true; m.textContent = 'Adding you to the list.';
+      track('form_submit_attempt', { form_id: 'slLead', page_path: location.pathname });
       fetch('https://formspree.io/f/xeevzzqd', { method: 'POST', headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' }, body: JSON.stringify({ email: v, list: 'Locals list', source: location.pathname, _subject: 'ShoreList locals list signup' }) })
-        .then(function (r) { if (!r.ok) throw new Error('bad'); m.textContent = 'You’re on the list. Talk soon.'; f.reset(); })
+        .then(function (r) { if (!r.ok) throw new Error('bad'); m.textContent = 'You’re on the list. Talk soon.'; f.reset(); track('generate_lead', { form_id: 'slLead', page_path: location.pathname }); })
         .catch(function () { m.textContent = 'That didn’t go through. Please try again in a moment.'; })
         .then(function () { busy = false; });
     });
@@ -722,7 +724,7 @@
     }).observe(document.body, { childList: true, subtree: true });
   }
 
-  function init() { build(); load(); leadBar(); ambient(); scheduleFix(); }
+  function init() { build(); leadBar(); ambient(); scheduleFix(); }
   // Search button, install prompt, newsletter strip and click tracking are not needed for first paint: build them when the browser is idle (at most 2.5 s after the page is ready).
   function later() { (window.requestIdleCallback || function (f) { return setTimeout(f, 800); })(init, { timeout: 2500 }); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', later); else later();

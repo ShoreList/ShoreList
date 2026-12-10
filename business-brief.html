@@ -7,11 +7,11 @@
   <meta name="robots" content="index,follow">
   <title>Plan Your Business Project | ShoreList</title>
   <meta name="description" content="Plan a website, logo refresh or optional site care with ShoreList. Review the scope and separate costs, then send a project enquiry when you are ready.">
-  <link rel="canonical" href="https://shorelist.net/business-brief.html">
+  <link rel="canonical" href="https://shorelist.net/business-brief">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Your next business project, made clearer | ShoreList">
   <meta property="og:description" content="Choose a starting point, see one-time and monthly costs separately, and take a project brief with you.">
-  <meta property="og:url" content="https://shorelist.net/business-brief.html">
+  <meta property="og:url" content="https://shorelist.net/business-brief">
   <meta property="og:image" content="https://shorelist.net/og-home.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <style>
@@ -389,7 +389,7 @@
         <p class="eyebrow">2. Review your starting scope</p>
         <h2 id="brief-heading">Your project brief</h2>
         <p class="brief-subtitle">A planning estimate from the published service catalog.</p>
-        <div class="totals" aria-label="Separate cost totals">
+        <div class="totals" role="group" aria-label="Separate cost totals">
           <div><span class="total-label">Project estimate</span><strong class="total-value" id="one-time-total">$0</strong><span class="total-period">one time</span></div>
           <div><span class="total-label">Optional monthly service</span><strong class="total-value" id="monthly-total">$0</strong><span class="total-period">per month</span></div>
         </div>
@@ -429,7 +429,7 @@
           <label class="sr-only" for="enquiry-brief">Project brief to be sent</label>
           <textarea id="enquiry-brief" form="project-enquiry" name="message" readonly spellcheck="false"></textarea>
         </details>
-        <div class="actions" aria-label="Keep a copy of your reviewed brief">
+        <div class="actions" role="group" aria-label="Keep a copy of your reviewed brief">
           <button class="button secondary" type="button" id="download-enquiry-brief">Download brief</button>
           <button class="button secondary" type="button" id="copy-enquiry-brief">Copy brief</button>
         </div>
@@ -614,7 +614,7 @@
           budget: '',
           message: brief + (notes ? '\nADDITIONAL NOTES\n' + notes + '\n' : ''),
           list: 'Business inquiry',
-          source: '/business-brief.html',
+          source: '/business-brief',
           _subject: 'ShoreList business inquiry: ' + services + ' (' + business + ')'
         }
       };

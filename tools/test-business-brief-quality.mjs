@@ -48,7 +48,7 @@ for (const [name, value] of Object.entries(report.budgets)) {
 }
 
 const routes = new Map([
-  ['/business-brief.html', ['business-brief.html', 'text/html; charset=utf-8']],
+  ['/business-brief', ['business-brief.html', 'text/html; charset=utf-8']],
   ['/favicon.ico', ['favicon.ico', 'image/x-icon']],
   ['/og-home.jpg', ['og-home.jpg', 'image/jpeg']],
   ['/robots.txt', ['robots.txt', 'text/plain; charset=utf-8']]
@@ -69,7 +69,7 @@ const server = http.createServer(async (request, response) => {
   } catch { response.writeHead(404); response.end('Not found'); }
 });
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
-const url = `http://127.0.0.1:${server.address().port}/business-brief.html`;
+const url = `http://127.0.0.1:${server.address().port}/business-brief`;
 let browser;
 try {
   browser = await puppeteer.launch({

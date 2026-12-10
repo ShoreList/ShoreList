@@ -19,7 +19,8 @@ const csp = (await fs.readFile(path.join(root, '_headers'), 'utf8')).match(/^\s*
 assert.ok(csp);
 const index = JSON.parse(await fs.readFile(path.join(root, 'search-index.json'), 'utf8'));
 const axe = await fs.readFile(require.resolve('axe-core/axe.min.js'), 'utf8');
-let mode = 'ready', indexRequests = 0;
+let mode = 'ready', indexRequests = 0, leadProviderStatus = null;
+const interceptedSignups = [];
 const heldIndexes = [];
 const mutations = [], external = [];
 const report = { startedAt: new Date().toISOString(), scope: 'Actual shared search runtime in a local host with real repository index and CSP; no production or business-outcome claim.', checks: [], screenshots: [], axe: [], sourceSha256: createHash('sha256').update(await fs.readFile(path.join(root, 'shore-plus.js'))).digest('hex') };
@@ -56,9 +57,13 @@ async function fresh(nextMode = 'ready', withRanking = true) {
   const page = await browser.newPage();
   page.setDefaultTimeout(12000);
   await page.setViewport({ width: 390, height: 844 });
+  await page.evaluateOnNewDocument(() => { window.testAnalytics = []; window.gtag = (...args) => window.testAnalytics.push(args); });
   await page.setRequestInterception(true);
   page.on('request', request => {
-    if (!request.url().startsWith(origin)) { external.push(request.url()); request.abort(); }
+    if (leadProviderStatus !== null && request.url() === 'https://formspree.io/f/xeevzzqd') {
+      interceptedSignups.push({ method: request.method(), simulatedStatus: leadProviderStatus });
+      request.respond({ status: request.method() === 'OPTIONS' ? 204 : leadProviderStatus, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': origin, 'Access-Control-Allow-Methods': 'POST,OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type,Accept' }, body: request.method() === 'OPTIONS' ? '' : '{}' });
+    } else if (!request.url().startsWith(origin)) { external.push(request.url()); request.abort(); }
     else if (!withRanking && new URL(request.url()).pathname === '/front-door.js') request.abort();
     else request.continue();
   });
@@ -114,10 +119,25 @@ try {
     await page.click('#open-search'); await page.keyboard.press('Escape');
     assert.equal(await page.evaluate(() => document.documentElement.style.overflow), 'clip'); await page.close();
   });
+  await check('A homepage query opens intact, resolves after loading and stays out of the URL', async () => {
+    const page = await fresh();
+    await page.keyboard.press('Escape');
+    await page.evaluate(() => { document.querySelector('#open-search').focus(); ShorePlus.open('homepage-typed', '  website for my business  '); });
+    await page.waitForFunction(() => document.querySelector('.sp-list a[data-i]'));
+    assert.equal(await page.$eval('#sp-input', el => el.value), 'website for my business');
+    const destinations = await page.$$eval('.sp-list a[data-i]', nodes => nodes.map(node => node.getAttribute('href')));
+    assert.ok(destinations.slice(0, 5).some(url => /business|web-design/.test(url)), JSON.stringify(destinations));
+    assert.equal(page.url(), origin + '/search-fixture');
+    await page.keyboard.press('Escape');
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'open-search');
+    await page.evaluate(() => ShorePlus.open('homepage-typed', 'x'.repeat(300)));
+    assert.equal(await page.$eval('#sp-input', el => el.value.length), 200);
+    await page.close();
+  });
   await check('Core customer searches surface useful destinations, unique URLs and live result counts', async () => {
     const page = await fresh();
     await page.waitForFunction(() => document.querySelector('.sp-status').textContent.includes('Choose a section'));
-    const cases = [['local businesses', '/guide/businesses'], ['website design', '/wilmington-nc-web-design'], ['project planner', '/business-brief.html'], ['restaurants', '/shore-picks'], ['events this weekend', '/events/this-weekend'], ['walking tours', '/things-to-do/walking-tours'], ['parking', '/wilmington-nc-parking']];
+    const cases = [['local businesses', '/guide/businesses'], ['website design', '/wilmington-nc-web-design'], ['project planner', '/business-brief'], ['restaurants', '/shore-picks'], ['events this weekend', '/events/this-weekend'], ['walking tours', '/things-to-do/walking-tours'], ['parking', '/wilmington-nc-parking']];
     const evidence = [];
     for (const [text, expected] of cases) {
       const start = Date.now(); await query(page, text);
@@ -141,6 +161,14 @@ try {
     await snapshot(page, '390-search-no-results.png'); await accessibility(page, 'no-results-mobile');
     await query(page, '<img src=x onerror=alert(1)>');
     assert.equal(await page.$$eval('.sp-none img', nodes => nodes.length), 0); await page.close();
+  });
+  await check('Unpriced category results are clearly browse guides for a stated budget', async () => {
+    const page = await fresh(); await page.waitForFunction(() => document.querySelector('.sp-status').textContent.includes('Choose a section'));
+    await query(page, 'kayaking under $25 with kids');
+    await page.waitForSelector('.sp-list a[data-i]');
+    const guide = await page.$eval('.sp-list a[href="/things-to-do/kayak-tours"]', el => el.textContent);
+    assert.match(guide, /Browse guide\. Matching prices are not confirmed\./);
+    await page.close(); return { guide, confirmedOffer: false };
   });
   await check('A failed index keeps routes usable and a real retry preserves the typed query', async () => {
     const start = indexRequests, page = await fresh('503');
@@ -231,7 +259,49 @@ try {
     assert.equal(await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches), true);
     await page.setOfflineMode(false); await page.close();
   });
-  await check('Search makes no mutations or external requests in the isolated runtime', async () => { assert.deepEqual(mutations, []); assert.deepEqual(external, []); return { indexRequests, mutations: 0, externalRequests: 0 }; });
+  await check('Search analytics exclude query text and search submission is never a lead', async () => {
+    const page = await fresh();
+    await page.waitForFunction(() => document.querySelector('.sp-status').textContent.includes('Choose a section'));
+    const text = 'website for my business test.person@example.com';
+    await query(page, text);
+    await page.waitForSelector('.sp-list a[data-i]');
+    await page.evaluate(() => document.querySelector('.sp-list').addEventListener('click', event => event.preventDefault()));
+    await page.click('.sp-list a[data-i]');
+    const selected = await page.evaluate(() => window.testAnalytics.filter(args => args[1] === 'search_select'));
+    assert.equal(selected.length, 1);
+    assert.equal(selected[0][2].query_length, text.length);
+    assert.deepEqual(Object.keys(selected[0][2]).sort(), ['destination', 'item_type', 'query_length']);
+    assert.doesNotMatch(JSON.stringify(selected), /test\.person|example\.com|website for my business|[?#]/);
+    await page.evaluate(() => {
+      const form = document.createElement('form'); form.id = 'search-fixture-form'; form.setAttribute('role', 'search');
+      form.addEventListener('submit', event => event.preventDefault()); document.body.appendChild(form);
+      form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+    });
+    assert.equal(await page.evaluate(() => window.testAnalytics.filter(args => args[1] === 'generate_lead').length), 0);
+    await page.close(); return { selectedEvent: selected[0], searchCountedAsLead: false };
+  });
+  await check('Signup lead is recorded once only after a mocked provider acceptance', async () => {
+    const page = await fresh(); await page.keyboard.press('Escape');
+    await page.waitForSelector('#slLeadEmail');
+    await page.click('#slLead button[type="submit"]');
+    assert.equal(await page.evaluate(() => window.testAnalytics.filter(args => args[1] === 'generate_lead').length), 0);
+    leadProviderStatus = 500;
+    await page.type('#slLeadEmail', 'navigation-proof@example.com');
+    await page.click('#slLead button[type="submit"]');
+    await page.waitForFunction(() => document.querySelector('#slLead .msg').textContent.includes('try again'));
+    assert.equal(await page.evaluate(() => window.testAnalytics.filter(args => args[1] === 'generate_lead').length), 0);
+    leadProviderStatus = 200;
+    await page.click('#slLead button[type="submit"]');
+    await page.waitForFunction(() => document.querySelector('#slLead .msg').textContent.includes('on the list'));
+    const accepted = await page.evaluate(() => window.testAnalytics.filter(args => args[1] === 'generate_lead'));
+    assert.equal(accepted.length, 1);
+    assert.deepEqual(accepted[0][2], { form_id: 'slLead', page_path: '/search-fixture' });
+    assert.doesNotMatch(JSON.stringify(accepted), /navigation-proof|example\.com/);
+    assert.equal(await page.$eval('#slLeadEmail', input => input.value), '');
+    await page.close(); leadProviderStatus = null;
+    return { providerResponses: 'Intercepted 500 and 200; no actual provider or inbox delivery.', acceptedEventCount: 1, interceptedSignups };
+  });
+  await check('Search makes no unmocked mutations or external requests in the isolated runtime', async () => { assert.deepEqual(mutations, []); assert.deepEqual(external, []); return { indexRequests, unmockedMutations: 0, externalRequests: 0, mockedSignupRequests: interceptedSignups.length }; });
 } catch (error) { report.fatal = error.stack || error.message; }
 finally {
   if (browser) await browser.close();

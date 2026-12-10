@@ -23,7 +23,7 @@ test('finding local businesses and buying business services lead to distinct des
 });
 
 test('project planning is discoverable without confusing it with a day itinerary', () => {
-  assert.equal(urls('project planner')[0], '/business-brief.html');
+  assert.equal(urls('project planner')[0], '/business-brief');
   assert.ok(urls('plan my day').includes('/planner'));
 });
 
@@ -41,12 +41,23 @@ test('a gift budget does not return a priced product above the requested amount'
   for (const item of products) assert.ok(Number(item.price) <= 25, `${item.title}: ${item.price}`);
 });
 
+test('a downtown dinner search excludes unrelated and explicitly other-area guides', () => {
+  const found = urls('dinner downtown');
+  assert.equal(found[0], '/shore-picks');
+  assert.ok(!found.includes('/shore-picks-2026/wrightsville-beach-restaurants'));
+  assert.ok(!found.includes('/shore-picks-2026/family-activities-wilmington'));
+  assert.ok(!found.includes('/shore-picks-2026/breakfast-coffee-wilmington'));
+  assert.ok(urls('restaurants Wrightsville Beach').includes('/shore-picks-2026/wrightsville-beach-restaurants'));
+  assert.ok(urls('coffee in Wilmington').includes('/shore-picks-2026/breakfast-coffee-wilmington'));
+  assert.ok(urls('family activities').includes('/shore-picks-2026/family-activities-wilmington'));
+});
+
 test('missing trade coverage stays empty rather than inventing a local provider', () => {
   assert.deepEqual(urls('plumber'), []);
 });
 
 test('new destination entries resolve to real source pages and contain no invented listing facts', () => {
-  for (const url of ['/guide/businesses', '/business-brief.html']) {
+  for (const url of ['/guide/businesses', '/business-brief']) {
     const item = catalog.find(item => item.url === url);
     assert.ok(item && item.t === 'page');
     const relative = url.slice(1) + (url.endsWith('.html') ? '' : '.html');

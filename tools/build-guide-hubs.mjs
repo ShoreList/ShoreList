@@ -1,5 +1,9 @@
 // Reads data/guide/*.json (JSON arrays from the Dec 3, 2026 check) and writes guide/*.html.
 // Run: node tools/build-guide-hubs.mjs
+// Header-only repair, preserving the released page copy, links and sitemap:
+// node tools/build-guide-hubs.mjs --navigation-only
+// Refresh only the business directory introduction from COPY below:
+// node tools/build-guide-hubs.mjs --business-introduction-only
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -123,8 +127,8 @@ const COPY = {
     lede: 'Businesses whose official pages were read on Dec. 3, 2026.',
     notes: [],
     prose: [
-      'Each card is one business from the businesses file. The address, hours, website, and source link are the ones on that official page. When that page did not publish hours, the card says they are not listed.',
-      'Airlie Gardens, the Battleship North Carolina, and Cameron Art Museum are named where a listing belongs to them. This page is not a ranking and it does not repeat Shore Picks copy.',
+      'Find visitor services, tours, shops, cafes and attractions in Wilmington and the beach towns. Each listing includes an address, a website and the source page checked on December 3, 2026.',
+      'Hours come from the linked source. If that source did not publish hours, the listing says so. Confirm current hours with the business or venue before you visit.',
     ],
   },
 };
@@ -175,18 +179,24 @@ function creditFor(hub) {
   return photo ? '<p class="gh-credit">' + esc(photo.credit) + '</p>' : '';
 }
 
+function navigationHeader(links) {
+  return '<header class="gnav"><a class="gnav-logo" href="/">Shore<span>List</span></a>'
+    + '<nav class="gnav-links gnav-desktop" id="gnav-desktop" aria-label="Primary">' + links + '</nav>'
+    + '<details class="gnav-menu" id="gnav-menu">'
+    + '<summary class="gnav-toggle" id="gnav-toggle" aria-controls="gnav-links">Menu</summary>'
+    + '<nav class="gnav-links" id="gnav-links" aria-label="Primary">' + links + '</nav>'
+    + '</details></header>';
+}
+
 function nav(current) {
   const item = (href, label) => '<a href="' + href + '"' + (current === href ? ' aria-current="page"' : '') + '>' + label + '</a>';
-  return '<header class="gnav"><a class="gnav-logo" href="/">Shore<span>List</span></a>'
-    + '<button class="gnav-toggle" id="gnav-toggle" type="button" aria-expanded="false" aria-controls="gnav-links">Menu</button>'
-    + '<nav class="gnav-links" id="gnav-links" aria-label="Primary">'
-    + '<div class="gnav-drop">' + item('/guide', 'Explore')
+  const links = '<div class="gnav-drop">' + item('/guide', 'Explore')
     + '<div class="gnav-panel">' + FEATURED.map(([id, label]) => item('/guide/' + id, label)).join('') + '</div></div>'
     + '<div class="gnav-drop">' + item('/where-to-stay', 'Stay &amp; Play')
     + '<div class="gnav-panel">' + item('/where-to-stay', 'Where to stay') + item('/things-to-do', 'Book experiences') + item('/planner', 'Plan a trip') + '</div></div>'
     + item('/shop', 'Shop')
-    + item('/events', 'Events')
-    + '</nav></header>';
+    + item('/events', 'Events');
+  return navigationHeader(links);
 }
 
 function page(hub, entries) {
@@ -285,6 +295,42 @@ function updateSitemap(indexable) {
   fs.writeFileSync(smPath, xml);
 }
 
+function updateNavigationOnly() {
+  // Use each page's current links. Some released hubs intentionally point to
+  // canonical main-site routes instead of the original directory chapters.
+  // Validate the whole set before writing so a markup mismatch fails clearly.
+  const updates = ['index', ...HUBS.map(([hub]) => hub)].map((hub) => {
+    const file = path.join(OUT, hub + '.html');
+    const html = fs.readFileSync(file, 'utf8');
+    const header = html.match(/<header class="gnav">[\s\S]*?<\/header>/g);
+    if (!header || header.length !== 1) throw new Error(hub + ': expected one guide header');
+    const links = header[0].match(/<nav\b[^>]*\bid="gnav-links"[^>]*>([\s\S]*?)<\/nav>/);
+    if (!links) throw new Error(hub + ': current primary navigation not found');
+    return { file, hub, html: html.replace(header[0], navigationHeader(links[1])) };
+  });
+  for (const update of updates) {
+    fs.writeFileSync(update.file, update.html);
+    console.log('updated navigation only', update.hub + '.html');
+  }
+}
+
+function updateBusinessIntroductionOnly() {
+  const file = path.join(OUT, 'businesses.html');
+  const html = fs.readFileSync(file, 'utf8');
+  const pattern = /<div class="gh-main"><div class="gh-prose">[\s\S]*?<\/div>/g;
+  const matches = html.match(pattern);
+  if (!matches || matches.length !== 1) throw new Error('businesses: expected one directory introduction');
+  const replacement = '<div class="gh-main"><div class="gh-prose">'
+    + COPY.businesses.prose.map((paragraph) => '<p>' + paragraph + '</p>').join('') + '</div>';
+  fs.writeFileSync(file, html.replace(pattern, replacement));
+  console.log('updated introduction only businesses.html');
+}
+
+if (process.argv.includes('--navigation-only')) {
+  updateNavigationOnly();
+} else if (process.argv.includes('--business-introduction-only')) {
+  updateBusinessIntroductionOnly();
+} else {
 const counts = {};
 const indexable = [SITE + '/guide'];
 for (const [hub] of HUBS) {
@@ -312,3 +358,4 @@ if (/\u2014|\u2013|&mdash;|&ndash;/.test(indexHtml)) throw new Error('index: em 
 fs.writeFileSync(path.join(OUT, 'index.html'), indexHtml);
 updateSitemap(indexable);
 console.log('sitemap', indexable.length);
+}

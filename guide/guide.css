@@ -36,7 +36,11 @@ a{color:var(--navy)}
 .gnav-drop:hover .gnav-panel,.gnav-drop:focus-within .gnav-panel{display:flex;flex-direction:column}
 .gnav-panel a{color:var(--sail);text-decoration:none;min-height:44px;display:flex;align-items:center;padding:0 12px;font-size:.92rem;letter-spacing:0;text-transform:none}
 .gnav-panel a:hover,.gnav-panel a:focus-visible{background:rgba(245,240,230,.08)}
-.gnav-toggle{display:none;min-width:44px;min-height:44px;background:transparent;border:1px solid rgba(245,240,230,.4);color:var(--sail);font:500 .78rem/1 var(--sans);letter-spacing:.08em;text-transform:uppercase}
+.gnav-menu{display:none}
+.gnav-toggle{display:flex;align-items:center;justify-content:center;gap:9px;min-width:44px;min-height:44px;padding:0 12px;background:transparent;border:1px solid rgba(245,240,230,.4);color:var(--sail);font:500 .78rem/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;list-style:none;cursor:pointer}
+.gnav-toggle::-webkit-details-marker{display:none}
+.gnav-toggle::after{content:"";width:7px;height:7px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+.gnav-menu[open]>.gnav-toggle::after{transform:translateY(2px) rotate(225deg)}
 
 .gh-frame{position:relative;height:min(78svh,720px);min-height:420px;overflow:hidden;background:var(--navy);color:var(--sail)}
 .gh-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.02);animation:ghKen 32s ease-in-out infinite alternate}
@@ -63,12 +67,13 @@ a{color:var(--navy)}
 .gh-filters button[aria-pressed="true"]{background:var(--navy);color:var(--sail);border-color:var(--navy)}
 .gh-count{margin:0;font-size:.85rem;color:var(--navy)}
 .gh-grid{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:14px}
-.gh-card{background:#fff;border:1px solid var(--line);padding:18px 18px 16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.gh-card{background:#fff;border:1px solid var(--line);padding:18px 18px 16px;display:flex;flex-direction:column;gap:8px;min-width:0;overflow-wrap:anywhere}
 .gh-card h2{margin:0;font-family:var(--serif);font-weight:400;font-size:1.45rem;line-height:1.15}
 .gh-meta{margin:0;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--navy)}
 .gh-card p{margin:0}
-.gh-dl{margin:4px 0 0;display:grid;grid-template-columns:7.2rem 1fr;gap:6px 10px;font-size:.92rem}
-.gh-dl dt{color:var(--navy)}
+.gh-dl{margin:4px 0 0;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;font-size:.92rem}
+.gh-dl>div{min-width:0}
+.gh-dl dt{color:var(--navy);font-weight:500}
 .gh-dl dd{margin:0}
 .gh-links{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:auto;padding-top:8px}
 .gh-links a{min-height:44px;display:inline-flex;align-items:center;font-weight:500;text-decoration:none;border-bottom:1px solid var(--dune)}
@@ -89,12 +94,11 @@ a{color:var(--navy)}
 .gh-foot a:hover{color:var(--dune)}
 
 @media(max-width:760px){
-  .gnav{flex-wrap:wrap}
-  .gnav-links{display:flex;flex:1 0 100%;position:static;top:100%;left:0;right:0;background:var(--navy);flex-direction:column;align-items:stretch;padding:8px 12px 18px;border-top:1px solid rgba(216,198,167,.25);max-height:calc(100vh - 72px);max-height:calc(100dvh - 72px);overflow:auto}
-  .gnav.has-menu .gnav-links{display:none;position:absolute}
-  .gnav.has-menu .gnav-links.open{display:flex}
+  .gnav{flex-wrap:nowrap}
+  .gnav-desktop{display:none}
+  .gnav-menu{display:block}
+  .gnav-menu>.gnav-links{display:flex;position:absolute;top:100%;left:0;right:0;background:var(--navy);flex-direction:column;align-items:stretch;padding:8px 12px 18px;border-top:1px solid rgba(216,198,167,.25);max-height:calc(100vh - 72px);max-height:calc(100dvh - 72px);overflow:auto;overscroll-behavior:contain}
   .gnav-panel{position:static;display:flex;flex-direction:column;border:0;padding:0 0 8px 12px;max-height:none;background:transparent}
-  .gnav.has-menu .gnav-toggle{display:inline-flex;align-items:center;justify-content:center}
   .gh-frame{min-height:520px;height:auto}
   .gh-copy{padding-top:72px}
 }

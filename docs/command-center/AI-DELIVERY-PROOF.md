@@ -39,9 +39,17 @@ V2 removes internal Lab/prototype terminology from the customer journey, retains
 
 The dedicated workflow now measures this page through three mobile Lighthouse runs, retains every run, evaluates the median performance score, and reports LCP, blocking time, layout shift and bytes separately. It applies the repository CSP and reuses its existing Puppeteer/Lighthouse test versions. Field INP remains unmeasured.
 
-The current Gmail connector requires reauthentication; its reconnect request was surfaced. No real enquiry was submitted and no inbox-delivery claim is made. Production also requires the coordinated service-worker version, sitemap entry, navigation entry and the independent release gates. PR #495 owns the service worker and sitemap; this branch does not overwrite that work.
+The current Gmail connector requires reauthentication; its reconnect request was surfaced. No real enquiry was submitted and no inbox-delivery claim is made. Production also requires the coordinated service-worker version, sitemap entry, navigation entry and the independent release gates. RJ subsequently confirmed that neither Claude nor Grok is actively editing those shared files. The task registry now authorizes this branch to integrate scoped cache and sitemap updates while preserving the saved work on PR #495.
 
 [Business delivery operations](BUSINESS-DELIVERY-OPERATIONS.md) contains internal scope and response drafts, acceptance evidence, account ownership and handover requirements. These are prepared operating materials, not sent messages, signed client scopes, invoices, or proof of fulfillment.
+
+## Integrated proof checkpoint and remaining gaps
+
+At candidate `bb876c46bb5b9faaa372ae413fa3e3deda54faf4`, the actual planner browser suite passed 25/25 checks in [run 48471044887](https://github.com/ShoreList/ShoreList/actions/runs/48471044887). Its source SHA-256 was `663bd9556e97c08cf70036ae5e22b267a837320cf940cb58ea9dd6f7d0249c68`. Three mobile Lighthouse performance scores were 99, 100 and 100; accessibility, best practices and SEO were 100 on each run. Median LCP was 753 ms and CLS 0. Clipboard readback, exact native download, reviewed-scope preservation, monthly opt-in and mocked failure recovery were exercised in actual Chromium. This proves those bounded browser behaviors on that exact version.
+
+The independent review still blocked release: the global navigation and shop speed gates failed, the planner's named groups required explicit roles for manual accessibility completion, and clean-route sitemap validation failed. Those fixes and the eight-card homepage are a new candidate requiring their own evidence. Source changes after bb876c do not inherit its passing scores automatically. Detailed measurements and the unchanged five-gate review criteria are recorded in [Navigation review](NAVIGATION-REVIEW.md).
+
+The homepage's current indexed search routed eight audited intentions to their intended primary destination in actual Node execution. This is rule-based routing, not a demonstrated model response. The separate itinerary endpoint can call an Anthropic API when configured; its current production key and allowance remain unknown. No new paid model call, consumer-subscription runtime integration or external-provider run was claimed or performed.
 
 ## The first complete delivery benchmark
 

@@ -37,6 +37,12 @@ const report = {
   plannedLighthouseRuns, plannedAxeRuns: pages.length * 2,
   localFunctionNote: 'A local function 503 means this static lab cannot execute that production dependency. It is incomplete local evidence, not proof the production function is broken.',
   telemetryNote: 'Axe blocks analytics writes and records them separately. Rendering assets remain real dependencies. This harness makes no claim about analytics delivery.',
+  cspPolicy: 'Production CSP is unchanged. Every page or unattributed CSP event fails, including events during the audit. Only connect-src events positively attributed to the uniquely named injected axe source, during axe, targeting an actual external stylesheet are recorded separately as audit CSSOM preload limitations. These events and all axe incomplete results remain review evidence.',
+  axePreload: {
+    enabled: true,
+    documentation: 'https://github.com/dequelabs/axe-core/blob/develop/doc/API.md#preload-configuration-in-options-parameter',
+    reason: 'Deque documents that CSSOM preload fetches external cross-domain stylesheets. Keep preload and all selected rules enabled; identify audit-generated requests by source and phase instead of weakening the site CSP or disabling accessibility checks.'
+  },
   routes: pages, sources: {}, servedSources: {}, lighthouseRuns: [], axeRuns: [],
   dependencies: [], excludedTelemetryWrites: [], applicationErrors: [], failures: [], summaries: []
 };
@@ -76,6 +82,28 @@ function telemetryWrite(value) {
     return /(^|\.)google-analytics\.com$|(^|\.)analytics\.google\.com$|^stats\.g\.doubleclick\.net$/.test(url.hostname)
       || url.hostname === 'www.google.com' && /^\/(?:g\/collect|measurement\/)/.test(url.pathname);
   } catch { return false; }
+}
+
+function classifyCspViolation(event, audit) {
+  const directive = event.effectiveDirective || event.directive;
+  const knownExternalStylesheet = audit.externalStylesheets.includes(event.blockedURI);
+  if (event.phase === 'axe' && event.sourceFile === audit.sourceUrl
+      && directive === 'connect-src' && knownExternalStylesheet) {
+    return 'axe-cssom-preload';
+  }
+  if (event.phase === 'page-before-audit') return 'page-before-audit';
+  if (event.phase === 'page-after-audit') return 'page-after-audit';
+  return 'page-or-unattributed-during-audit';
+}
+
+async function recordCspEvidence(page, run, scope) {
+  const audit = run.auditInstrumentation || { sourceUrl: '', externalStylesheets: [] };
+  const events = await page.evaluate(() => window.__qualityCspViolations || []);
+  run.cspViolations = events.map(event => ({ ...event, classification: classifyCspViolation(event, audit) }));
+  run.auditPreloadCspLimitations = run.cspViolations.filter(event => event.classification === 'axe-cssom-preload');
+  const pageViolations = run.cspViolations.filter(event => event.classification !== 'axe-cssom-preload');
+  if (pageViolations.length) failure('csp-violation', scope, JSON.stringify(pageViolations));
+  run.manualReviewRequired = (run.incomplete || []).length > 0 || run.auditPreloadCspLimitations.length > 0;
 }
 
 const contentTypes = {
@@ -215,17 +243,46 @@ async function axeRun(target, width) {
       } else request.continue();
     });
     await page.evaluateOnNewDocument(() => {
+      window.__qualityCspPhase = 'page-before-audit';
       window.__qualityCspViolations = [];
-      document.addEventListener('securitypolicyviolation', event => window.__qualityCspViolations.push({ directive: event.violatedDirective, blockedURI: event.blockedURI }));
+      document.addEventListener('securitypolicyviolation', event => window.__qualityCspViolations.push({
+        phase: window.__qualityCspPhase,
+        observedAtMilliseconds: performance.now(),
+        directive: event.violatedDirective,
+        effectiveDirective: event.effectiveDirective,
+        blockedURI: event.blockedURI,
+        sourceFile: event.sourceFile,
+        lineNumber: event.lineNumber,
+        columnNumber: event.columnNumber,
+        disposition: event.disposition
+      }));
     });
     const response = await page.goto(origin + target.route, { waitUntil: 'networkidle0', timeout: 30000 });
     assert.equal(response?.status(), 200, 'The real route must resolve successfully');
     await bounded(page.evaluate(() => document.fonts.ready.then(() => true)), 15000, scope + ' font loading');
-    await page.addScriptTag({ content: axeSource });
+    // A unique source URL is diagnostic metadata, not a fetched script or a CSP
+    // exemption. Missing/ambiguous attribution still fails the CSP gate.
+    const sourceUrl = origin + '/__quality__/axe-core-instrumentation.js';
+    const externalStylesheets = await page.evaluate(() => Array.from(document.styleSheets)
+      .map(sheet => sheet.href).filter(href => href && new URL(href, location.href).origin !== location.origin));
+    run.auditInstrumentation = { sourceUrl, externalStylesheets, cssomPreload: true };
+    run.preAuditCspViolations = await page.evaluate(async () => {
+      await new Promise(resolve => setTimeout(resolve, 0));
+      const before = window.__qualityCspViolations.slice();
+      window.__qualityCspPhase = 'axe-injection';
+      return before;
+    });
+    await page.addScriptTag({ content: axeSource + '\n//# sourceURL=' + sourceUrl });
+    await page.evaluate(() => { window.__qualityCspPhase = 'axe'; });
     const result = await bounded(page.evaluate(() => window.axe.run(document, {
       runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] },
-      resultTypes: ['violations', 'incomplete']
+      resultTypes: ['violations', 'incomplete'],
+      preload: true
     })), 30000, scope + ' axe');
+    await page.evaluate(async () => {
+      await new Promise(resolve => setTimeout(resolve, 0));
+      window.__qualityCspPhase = 'page-after-audit';
+    });
     const axeFile = path.join(directory, scope + '-axe.json');
     const screenshotFile = path.join(directory, scope + '.png');
     await fs.writeFile(axeFile, JSON.stringify(result, null, 2) + '\n');
@@ -235,16 +292,18 @@ async function axeRun(target, width) {
       artifacts: { axe: relative(axeFile), screenshot: relative(screenshotFile) },
       violations: result.violations.map(item => ({ id: item.id, impact: item.impact, help: item.help, nodes: item.nodes.length })),
       incomplete: result.incomplete.map(item => ({ id: item.id, impact: item.impact, help: item.help, nodes: item.nodes.length })),
-      cspViolations: await page.evaluate(() => window.__qualityCspViolations),
       geometry: await page.evaluate(() => ({ viewport: innerWidth, document: document.documentElement.scrollWidth, height: document.documentElement.scrollHeight }))
     });
     if (result.violations.length) failure('axe-violation', scope, result.violations.map(item => item.id).join(', '));
-    if (run.cspViolations.length) failure('csp-violation', scope, JSON.stringify(run.cspViolations));
     console.log(scope + ': ' + JSON.stringify({ status: run.status, violations: run.violations, incomplete: run.incomplete.length }));
   } catch (error) {
     run.status = 'ERROR'; run.error = errorText(error); failure('axe-execution', scope, run.error);
     console.error(scope + ': ' + run.error);
-  } finally { await context.close(); }
+  } finally {
+    try { await recordCspEvidence(page, run, scope); }
+    catch (error) { failure('csp-evidence', scope, errorText(error)); }
+    await context.close();
+  }
 }
 
 try {
@@ -301,7 +360,7 @@ try {
       medianPerformance: runs.length && runs.every(run => Number.isFinite(run.scores.performance)) ? median(runs.map(run => run.scores.performance)) : null,
       worstCls: runs.length && runs.every(run => Number.isFinite(run.cumulativeLayoutShift)) ? Math.max(...runs.map(run => run.cumulativeLayoutShift)) : null,
       completedAxeWidths: axe.map(run => run.viewport.width),
-      manualAxeReviewNeeded: axe.some(run => run.incomplete.length > 0),
+      manualAxeReviewNeeded: axe.some(run => run.manualReviewRequired),
       sourceComparison: report.sources[target.file]?.matchesBaselineSource ?? 'UNKNOWN'
     });
     if (runs.length !== target.mobileRuns) failure('incomplete-evidence', target.route, 'Completed ' + runs.length + '/' + target.mobileRuns + ' Lighthouse runs');

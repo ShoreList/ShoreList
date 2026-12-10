@@ -18,6 +18,7 @@
 .bz-in.nar{max-width:760px}
 .bz-k{font-family:'DM Mono',ui-monospace,monospace;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:#8A5A3B;margin:0 0 12px}
 .bz.navy .bz-k{color:var(--ev-glass)}
+.bz.sand .bz-k{color:#7A4E33}
 .bz h2{font-family:'Libre Caslon Display',Georgia,serif;font-weight:400;font-size:clamp(1.9rem,4vw,2.9rem);line-height:1.08;letter-spacing:-.01em;color:var(--ev-navy);text-wrap:balance;max-width:22ch}
 .bz.navy h2{color:var(--ev-sail)}
 .bz-sub{font-size:1.04rem;line-height:1.6;color:var(--ev-navy);max-width:640px;margin-top:14px}

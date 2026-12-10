@@ -278,3 +278,16 @@ As a worker finishes, record the result and assign the next unblocked task in pr
 - Files: new `tools/test-navigation-quality.mjs` only; the root integrates its existing owned workflow.
 - Scope: actual Chromium, Lighthouse and axe measurements for the homepage, guide hub, local business directory and attraction hub with production CSP and repository assets. Retain reports, revision identifiers and all measurements; report dependency or startup failures explicitly.
 - Accept: real page performance and accessibility evidence against the existing mandatory floors. No runtime changes or invented audit scores.
+
+### T-native-guide-navigation Stabilize mobile navigation before first paint
+- Owner: ChatGPT/chatgpt/vanguard-business-brief, guide implementation agent. The homepage builder handed off the two guide runtime files after the first integrated CI candidate.
+- Files: `guide/guide.js`, `guide/guide.css`, `tools/build-guide-hubs.mjs`, and the navigation headers only in `guide/index.html`, `guide/businesses.html`, `guide/kids-families.html`, `guide/things-to-do.html`, `guide/beaches.html`, `guide/events.html`, `guide/running.html`, `guide/biking.html`, `guide/boat-rentals-rides.html`.
+- Scope: fix the actual 0.726 directory layout shift and narrow-screen overflow using native disclosure behavior. Add a scoped navigation-only generation mode that preserves every existing page link, content region and sitemap; do not perform an unrelated full content regeneration.
+- Accept: stable first paint, working native navigation with scripts blocked or disabled, the same keyboard and short-height checks, and actual browser/CLS evidence. The homepage builder retains ownership of the common navigation test files and integrates requested cases.
+- Bounded follow-up after independent review: the same guide agent owns the introductory directory paragraph in `guide/businesses.html` and its generator source to replace implementation-focused wording with an accurate description of visitor services, tours, shops and attractions. Preserve the dated source checks and all listings. The quality-harness owner also separates page CSP failures from axe-injected CSSOM requests, retaining both in evidence without relaxing production CSP.
+
+### T-navigation-accessibility-followup Correct measured presentation defects
+- Owner: ChatGPT/chatgpt/vanguard-business-brief, root integrator.
+- Files: `business.css` for the single sand-section label contrast rule already present in the saved #554 patch; `events.css` for native navigation fallback when scripts are disabled or the shared header fails; its generated inline copy in `events.html`. Regenerate only that existing inline style copy, preserving all other page content and pending branch changes.
+- Scope: apply the already-authored contrast correction without importing #554 prices, promises or service content. Preserve normal enhanced-header geometry; expose original links only in the failed/disabled-script fallback state.
+- Accept: exact browser contrast and fallback navigation checks; no new checkout, catalog, policy or service promise changes. The independent review identifies inherited defects separately from new behavior.

@@ -75,7 +75,7 @@ function fixture(route = '/business', width = 1440) {
     const item = { matches: width <= Number(query.match(/\d+/)[0]), listeners: [], addEventListener(name, fn) { this.listeners.push(fn); } };
     media.push(item); return item;
   } };
-  const context = vm.createContext({ document: doc, window: win, location: { pathname: route }, Promise, setTimeout, clearTimeout });
+  const context = vm.createContext({ document: doc, window: win, location: { pathname: route, href: 'https://shorelist.net' + route, origin: 'https://shorelist.net' }, URL, Promise, setTimeout, clearTimeout });
   return { doc, win, media, context, run: source => vm.runInContext(source, context), el: (tag, attrs = {}) => {
     const el = doc.createElement(tag); for (const [name, value] of Object.entries(attrs)) { if (name === 'class') el.className = value; else el.setAttribute(name, value); } return el;
   } };
@@ -97,7 +97,7 @@ test('shared header gives business and visitor routes the appropriate task', () 
     assert.deepEqual(links.slice(0, 5).map(el => el.textContent), ['Explore', 'Eat & drink', 'Events', 'Shop', 'For business'], route);
     assert.equal(links.filter(el => el.getAttribute('aria-current')).length, 1, route);
     assert.equal(links.find(el => el.textContent === label).getAttribute('aria-current'), current, route);
-    assert.equal(links[5].getAttribute('href'), business ? '/business-brief.html' : '/things-to-do', route);
+    assert.equal(links[5].getAttribute('href'), business ? '/business-brief' : '/things-to-do', route);
     assert.equal(links[5].textContent, business ? 'Plan a project' : 'Explore experiences', route);
   }
 });
@@ -165,10 +165,27 @@ test('repeated loading clicks deduplicate and Escape cancels a later palette ope
   assert.deepEqual(opened, []); assert.equal(nav.querySelector('.sl-search-help').hidden, true);
 });
 
+test('one retry replaces both search files when idle boot requested and failed them together', async () => {
+  const f = fixture('/business', 390); const nav = f.doc.body.appendChild(f.el('nav')); f.run(headerSource);
+  const oldFront = f.doc.head.appendChild(f.el('script', { 'data-sl-src': '/front-door.js' })); oldFront.src = '/front-door.js';
+  const oldPalette = f.doc.head.appendChild(f.el('script', { 'data-sl-src': '/shore-plus.js' })); oldPalette.src = '/shore-plus.js';
+  const trigger = nav.querySelector('.sl-search'); trigger.emit('click');
+  for (const script of [oldFront, oldPalette]) { f.doc.emit('error', { target: script }); script.emit('error'); }
+  await new Promise(resolve => setImmediate(resolve)); trigger.emit('click');
+  const newFront = f.doc.querySelectorAll('script').find(script => script.src === '/front-door.js'); assert.notEqual(newFront, oldFront);
+  f.win.ShoreFront = {}; newFront.emit('load'); await new Promise(resolve => setImmediate(resolve));
+  const newPalette = f.doc.querySelectorAll('script').find(script => script.src === '/shore-plus.js'); assert.notEqual(newPalette, oldPalette);
+  const opened = []; f.win.ShorePlus = { open: source => opened.push(source) }; newPalette.emit('load'); await new Promise(resolve => setImmediate(resolve));
+  assert.deepEqual(opened, ['header']);
+});
+
 function guideFixture(withGrid = false) {
   const f = fixture('/guide', 390); const shell = f.doc.body.appendChild(f.el('header'));
-  const toggle = shell.appendChild(f.el('button', { id: 'gnav-toggle', 'aria-expanded': 'false' }));
-  const links = shell.appendChild(f.el('nav', { id: 'gnav-links' })); links.appendChild(f.el('a'));
+  shell.appendChild(f.el('a', { class: 'gnav-logo', href: '/' }));
+  const menu = shell.appendChild(f.el('details', { id: 'gnav-menu' })); menu.open = false;
+  const toggle = menu.appendChild(f.el('summary', { id: 'gnav-toggle' }));
+  const links = menu.appendChild(f.el('nav', { id: 'gnav-links' })); links.appendChild(f.el('a', { href: '/guide' }));
+  const desktop = shell.appendChild(f.el('nav', { id: 'gnav-desktop' })); desktop.appendChild(f.el('a', { href: '/guide' }));
   if (withGrid) {
     const grid = f.doc.body.appendChild(f.el('ul', { id: 'guide-grid' }));
     for (const attrs of [
@@ -181,14 +198,17 @@ function guideFixture(withGrid = false) {
       for (const value of values) f.doc.body.appendChild(f.el('button', { 'data-filter': kind, 'data-value': value }));
     }
   }
-  f.run(guideSource); return { ...f, toggle, links };
+  f.run(guideSource); return { ...f, menu, toggle, links, desktop };
 }
 
-test('guide hub without a grid still opens and closes its mobile menu', () => {
-  const f = guideFixture(); f.toggle.emit('click'); assert.equal(f.links.classList.contains('open'), true);
+test('guide hub without a grid adds Escape to the native menu without replacing its semantics', () => {
+  const f = guideFixture(); f.menu.open = true;
   f.links.children[0].focus(); f.doc.emit('keydown', { key: 'Escape' });
-  assert.equal(f.links.classList.contains('open'), false); assert.equal(f.doc.activeElement, f.toggle);
-  assert.equal(f.toggle.getAttribute('aria-label'), 'Open menu');
+  assert.equal(f.menu.open, false); assert.equal(f.doc.activeElement, f.toggle);
+  assert.equal(f.toggle.getAttribute('aria-expanded'), null);
+  f.menu.open = true; f.links.children[0].focus(); f.media[0].matches = false; f.media[0].listeners[0]();
+  assert.equal(f.doc.activeElement, f.desktop.children[0]); assert.equal(f.menu.open, false);
+  f.media[0].matches = true; f.media[0].listeners[0](); assert.equal(f.doc.activeElement, f.toggle);
 });
 
 test('guide category, area and text filters combine; count, hidden cards and reset agree', () => {
@@ -206,7 +226,9 @@ test('guide category, area and text filters combine; count, hidden cards and res
 
 function homeFixture() {
   const f = fixture('/', 390);
-  const trigger = f.doc.body.appendChild(f.el('a', { 'data-home-search': '', href: '/guide' }));
+  const form = f.doc.body.appendChild(f.el('form', { id: 'home-search-form', action: '/guide' }));
+  const input = form.appendChild(f.el('input', { id: 'home-search-query', type: 'search' })); input.value = '';
+  const trigger = form.appendChild(f.el('button', { type: 'submit', class: 'home-search-submit' }));
   const menuButton = f.doc.body.appendChild(f.el('button', { id: 'nav-mob' }));
   const menuSearch = f.doc.body.appendChild(f.el('button', { class: 'mob-search' }));
   for (const id of ['hero-search-help', 'menu-search-help']) {
@@ -216,25 +238,25 @@ function homeFixture() {
   const query = f.doc.querySelector;
   f.doc.querySelector = selector => selector === '#mob-drawer .mob-search' ? menuSearch : query(selector);
   const closes = []; f.context.closeNav = () => closes.push('close'); f.run(homeSource);
-  return { ...f, trigger, menuButton, menuSearch, closes };
+  return { ...f, form, input, trigger, menuButton, menuSearch, closes };
 }
 
 test('first homepage search activation loads ShoreFront before ShorePlus without changing route', async () => {
-  const f = homeFixture(); const opened = []; f.trigger.emit('click');
+  const f = homeFixture(); const opened = []; f.input.value = 'dinner downtown'; f.form.emit('submit');
   assert.equal(f.trigger.getAttribute('aria-busy'), 'true'); assert.equal(f.doc.querySelectorAll('script').length, 1);
   assert.equal(f.doc.querySelector('script').src, '/front-door.js');
   f.win.ShoreFront = {}; f.doc.querySelector('script').emit('load'); await new Promise(resolve => setImmediate(resolve));
   const palette = f.doc.querySelectorAll('script').find(script => script.src === '/shore-plus.js'); assert.ok(palette);
-  f.win.ShorePlus = { open: source => opened.push(source) }; palette.emit('load'); await new Promise(resolve => setImmediate(resolve));
-  assert.deepEqual(opened, ['hero']); assert.equal(f.context.location.href, undefined); assert.equal(f.doc.activeElement, f.trigger);
-  assert.equal(f.doc.getElementById('hero-search-help').hidden, true); assert.equal(f.trigger.getAttribute('role'), 'button');
+  f.win.ShorePlus = { open: (source, query) => opened.push({ source, query }) }; palette.emit('load'); await new Promise(resolve => setImmediate(resolve));
+  assert.deepEqual(opened, [{ source: 'home-search', query: 'dinner downtown' }]); assert.equal(f.context.location.href, 'https://shorelist.net/'); assert.equal(f.doc.activeElement, f.input);
+  assert.equal(f.doc.getElementById('hero-search-help').hidden, true); assert.equal(f.input.value, 'dinner downtown');
 });
 
 test('homepage menu search failure retains useful links and a retry restores the menu trigger', async () => {
   const f = homeFixture(); const opened = []; f.context.menuSearch(); f.doc.querySelector('script').emit('error');
   await new Promise(resolve => setImmediate(resolve));
   const help = f.doc.getElementById('menu-search-help'); assert.equal(help.hidden, false); assert.equal(help.querySelector('a').hidden, false);
-  assert.equal(help.querySelector('a').getAttribute('href'), '/guide'); assert.equal(f.context.location.href, undefined); assert.equal(f.closes.length, 0);
+  assert.equal(help.querySelector('a').getAttribute('href'), '/guide'); assert.equal(f.context.location.href, 'https://shorelist.net/'); assert.equal(f.closes.length, 0);
   f.context.menuSearch(); f.win.ShoreFront = {}; f.doc.querySelector('script').emit('load'); await new Promise(resolve => setImmediate(resolve));
   f.win.ShorePlus = { open: source => opened.push(source) };
   f.doc.querySelectorAll('script').find(script => script.src === '/shore-plus.js').emit('load'); await new Promise(resolve => setImmediate(resolve));
@@ -242,10 +264,41 @@ test('homepage menu search failure retains useful links and a retry restores the
 });
 
 test('Escape cancels a pending homepage search and a late script cannot open it', async () => {
-  const f = homeFixture(); const opened = []; f.trigger.emit('click'); f.trigger.emit('click');
+  const f = homeFixture(); const opened = []; f.input.value = 'dinner downtown'; f.form.emit('submit'); f.form.emit('submit');
   assert.equal(f.doc.querySelectorAll('script').length, 1); f.doc.emit('keydown', { key: 'Escape' });
   f.win.ShoreFront = {}; f.doc.querySelector('script').emit('load'); await new Promise(resolve => setImmediate(resolve));
   f.win.ShorePlus = { open: source => opened.push(source) };
   f.doc.querySelectorAll('script').find(script => script.src === '/shore-plus.js').emit('load'); await new Promise(resolve => setImmediate(resolve));
-  assert.deepEqual(opened, []); assert.equal(f.doc.activeElement, f.trigger); assert.equal(f.trigger.getAttribute('aria-busy'), null);
+  assert.deepEqual(opened, []); assert.equal(f.doc.activeElement, f.input); assert.equal(f.trigger.getAttribute('aria-busy'), null); assert.equal(f.input.value, 'dinner downtown');
+});
+
+test('homepage natural-language query survives a failed load and is submitted on retry', async () => {
+  const f = homeFixture(); const opened = []; f.input.value = 'website for my business'; f.form.emit('submit');
+  f.doc.querySelector('script').emit('error'); await new Promise(resolve => setImmediate(resolve));
+  assert.equal(f.input.value, 'website for my business'); assert.equal(f.doc.getElementById('hero-search-help').hidden, false);
+  assert.equal(f.context.location.href, 'https://shorelist.net/');
+  f.win.ShoreFront = {}; f.win.ShorePlus = { open: (source, query) => opened.push({ source, query }) }; f.form.emit('submit');
+  assert.deepEqual(opened, [{ source: 'home-search', query: 'website for my business' }]); assert.equal(f.doc.activeElement, f.input);
+});
+
+test('editing a pending homepage phrase cancels the old request without losing the new text', async () => {
+  const f = homeFixture(); const opened = []; f.input.value = 'dinner downtown'; f.form.emit('submit');
+  f.input.value = 'website for my business'; f.input.emit('input');
+  assert.equal(f.trigger.getAttribute('aria-busy'), null);
+  f.win.ShoreFront = {}; f.doc.querySelector('script').emit('load'); await new Promise(resolve => setImmediate(resolve));
+  f.win.ShorePlus = { open: (source, query) => opened.push({ source, query }) };
+  f.doc.querySelectorAll('script').find(script => script.src === '/shore-plus.js').emit('load'); await new Promise(resolve => setImmediate(resolve));
+  assert.deepEqual(opened, []); assert.equal(f.input.value, 'website for my business');
+  f.form.emit('submit'); assert.deepEqual(opened, [{ source: 'home-search', query: 'website for my business' }]);
+});
+
+test('homepage section measurement emits one same-origin pathname event without query or text', () => {
+  const f = fixture('/'); const directory = f.doc.body.appendChild(f.el('section', { id: 'home-directory' }));
+  const section = directory.appendChild(f.el('article', { 'data-home-section': 'for-business' }));
+  const link = section.appendChild(f.el('a', { href: '/business?private=fixture-only#scope' })); const child = link.appendChild(f.el('span'));
+  const events = []; f.win.gtag = (...args) => events.push(JSON.parse(JSON.stringify(args)));
+  const source = fs.readFileSync(path.join(root, 'index.html'), 'utf8').match(/\/\* home-section-tracking:start \*\/([\s\S]*?)\/\* home-section-tracking:end \*\//)?.[1];
+  assert.ok(source); f.run(source); f.doc.emit('click', { target: child });
+  assert.deepEqual(events, [['event', 'home_section_select', { section_id: 'for-business', destination_path: '/business' }]]);
+  link.setAttribute('href', 'https://example.invalid/business?private=fixture-only'); f.doc.emit('click', { target: link }); assert.equal(events.length, 1);
 });
