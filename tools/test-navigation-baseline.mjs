@@ -20,7 +20,7 @@ import { gzipSync } from 'node:zlib';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
-const expectedBaseline = '5eec9ece98462e215b2ee1d3399526638b7bf741';
+const expectedBaseline = '2eb8816c0d1aafd892c0d9b11936739760447dcf';
 const categories = ['performance', 'accessibility', 'best-practices', 'seo'];
 const floors = { performance: 90, accessibility: 96, 'best-practices': 90, seo: 90, cls: 0.1 };
 const browserArgs = ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage'];

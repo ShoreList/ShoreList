@@ -32,6 +32,12 @@ const approvedHeroSizes = {
   from: '(min-width: 1407px) 900px, (min-width: 821px) 64vw, max(100vw, 390px, min(52.5svh, 465px)), 100vw',
   to: '(min-width: 821px) min(42vw, 372px), max(100vw, 390px, min(52.5svh, 465px)), 100vw'
 };
+const approvedDesktopHero = {
+  media: '(min-width: 821px)',
+  mobileMedia: 'not all and (min-width: 821px)',
+  avif: '/img/hero/shorelist-owner-coast-82045d232118-576-8f767f13c9b2.avif 1x, /img/hero/shorelist-owner-coast-82045d232118-864-bd82eacf310b.avif 2x, /img/hero/shorelist-owner-coast-82045d232118-1152-d9c7c0ae6c25.avif 3x',
+  webp: '/img/hero/shorelist-owner-coast-82045d232118-576-6cedcb601dec.webp 1x, /img/hero/shorelist-owner-coast-82045d232118-864-9e7923bdbbf6.webp 2x, /img/hero/shorelist-owner-coast-82045d232118-1152-4a1e7b405116.webp 3x'
+};
 await fs.mkdir(output, { recursive: true });
 const headers = await fs.readFile(path.join(root, '_headers'), 'utf8');
 const csp = headers.match(/^\s*Content-Security-Policy:\s*(.+)$/m)?.[1];
@@ -230,14 +236,26 @@ async function experienceStaticPredicate(page) {
   return { pass: after.links.length === 8 && after.duplicateLists === 0 && after.animation === 'none' && after.infiniteAnimations === 0 && maximumMovement < 0.5 && fullyVisible && after.documentOverflow <= 1 && after.stripOverflow <= 1, maximumMovement, fullyVisible, ...after };
 }
 function assertApprovedHeroMarkup(current, historical, label) {
-  assert.equal(current.split(approvedHeroDerivative.to).length - 1, 1, label + ' references the exact approved derivative once');
-  assert.equal(historical.split(approvedHeroDerivative.from).length - 1, 1, label + ' baseline references the preserved source once');
   const normalize = html => html.replace(/\s+/g, ' ').replace(/\s*\/?>/g, '>').trim();
-  const hints = [...current.matchAll(/\b(?:imagesizes|sizes)="([^"]+)"/g)];
+  const desktopTags = [...current.matchAll(/<(?:source|link)\b[^>]*>/gi)].map(match => match[0]).filter(tag => tag.includes(`media="${approvedDesktopHero.media}"`));
+  const expectedDesktopTags = label === 'Hero picture'
+    ? ['avif', 'webp'].map(type => `<source media="${approvedDesktopHero.media}" type="image/${type}" srcset="${approvedDesktopHero[type]}">`)
+    : [`<link rel="preload" as="image" type="image/avif" fetchpriority="high" media="${approvedDesktopHero.media}" imagesrcset="${approvedDesktopHero.avif}">`];
+  assert.deepEqual(desktopTags.map(normalize), expectedDesktopTags.map(normalize), label + ' adds only the exact reviewed desktop density selection');
+  let comparable = current;
+  for (const tag of desktopTags) comparable = comparable.replace(tag, '');
+  if (label === 'Hero preload') {
+    const media = ` media="${approvedDesktopHero.mobileMedia}"`;
+    assert.equal(comparable.split(media).length - 1, 1, 'mobile preload has the exact complementary media condition');
+    comparable = comparable.replace(media, '');
+  }
+  assert.equal(comparable.split(approvedHeroDerivative.to).length - 1, 1, label + ' fallback references the exact approved derivative once');
+  assert.equal(historical.split(approvedHeroDerivative.from).length - 1, 1, label + ' baseline references the preserved source once');
+  const hints = [...comparable.matchAll(/\b(?:imagesizes|sizes)="([^"]+)"/g)];
   assert.equal(hints.length, label === 'Hero picture' ? 2 : 1, label + ' keeps the source-size hints');
   for (const hint of hints) assert.equal(hint[1], approvedHeroSizes.to, label + ' advertises the reviewed native-size desktop slot');
-  const originalHint = current.replaceAll(approvedHeroSizes.to, approvedHeroSizes.from);
-  assert.equal(normalize(originalHint.replace(approvedHeroDerivative.to, approvedHeroDerivative.from)), normalize(historical), label + ' preserves all assets, attributes and fallbacks outside the two reviewed substitutions');
+  const originalHint = comparable.replaceAll(approvedHeroSizes.to, approvedHeroSizes.from);
+  assert.equal(normalize(originalHint.replace(approvedHeroDerivative.to, approvedHeroDerivative.from)), normalize(historical), label + ' preserves all assets, attributes and fallbacks outside the reviewed responsive selection');
 }
 async function heroDotState(page) {
   return page.locator('.hero-static .hud-live i').evaluate(dot => {
@@ -258,6 +276,10 @@ async function heroDotState(page) {
 async function heroImageState(page) {
   return page.locator('#hero .hero-photo').evaluate(async image => {
     await image.decode();
+    // Capture the initial browser load before the explicit byte-decoding fetch.
+    const initialRequests = performance.getEntriesByType('resource')
+      .filter(entry => ['link', 'img'].includes(entry.initiatorType) && new URL(entry.name).pathname.startsWith('/img/hero/shorelist-owner-coast-'))
+      .map(entry => ({ path: new URL(entry.name).pathname, initiator: entry.initiatorType }));
     // Decode the resource bytes: naturalWidth is density-corrected for srcset.
     const bitmap = await createImageBitmap(await (await fetch(image.currentSrc)).blob());
     const pixels = { width: bitmap.width, height: bitmap.height }; bitmap.close();
@@ -266,7 +288,7 @@ async function heroImageState(page) {
     const scale = fit(r.width / pixels.width, r.height / pixels.height);
     const painted = { width: pixels.width * scale, height: pixels.height * scale };
     const copy = document.querySelector('#hero .hero-copy').getBoundingClientRect();
-    return { currentSrc: new URL(image.currentSrc).pathname, pixels, viewport: innerWidth, dpr: devicePixelRatio,
+    return { currentSrc: new URL(image.currentSrc).pathname, pixels, initialRequests, viewport: innerWidth, dpr: devicePixelRatio,
       box: { left: r.left, right: r.right, top: r.top, bottom: r.bottom, width: r.width, height: r.height }, painted,
       copyRight: copy.right, objectFit: style.objectFit, animation: style.animationName, transform: style.transform,
       nativePixelsSufficient: painted.width * devicePixelRatio <= pixels.width + 1 && painted.height * devicePixelRatio <= pixels.height + 1 };
@@ -339,8 +361,9 @@ try {
           const beforePreloads = [...homeBefore.matchAll(/<link\b[^>]*>/gi)].map(match => match[0]).filter(tag => /\brel=["']preload["']/.test(tag) && /\bas=["']image["']/.test(tag) && /\btype=["']image\/avif["']/.test(tag));
           assert.equal(beforePreloads.length, 1, 'baseline has one AVIF hero preload');
           const preload = page.locator('head > link[rel="preload"][as="image"][type="image/avif"]');
-          assert.equal(await preload.count(), 1, 'candidate has one AVIF hero preload');
-          assertApprovedHeroMarkup(await preload.evaluate(element => element.outerHTML), beforePreloads[0], 'Hero preload');
+          assert.equal(await preload.count(), 2, 'candidate has separate desktop and mobile AVIF preloads');
+          assert.equal(await preload.evaluateAll(elements => elements.filter(element => matchMedia(element.media).matches).length), 1, 'exactly one responsive hero preload is active');
+          assertApprovedHeroMarkup((await preload.evaluateAll(elements => elements.map(element => element.outerHTML))).join('\n'), beforePreloads[0], 'Hero preload');
         }
         const directory = await geometry(page, '#home-directory');
         assert.ok(directory.top < height, 'the section directory begins within the first viewport, measured top=' + directory.top + ', height=' + height);
@@ -404,6 +427,8 @@ try {
         await visit(page, '/', '#nav'); await page.evaluate(() => document.fonts.ready);
         const image = await heroImageState(page);
         assert.equal(image.nativePixelsSufficient, true, 'actual decoded source covers painted dimensions at 2x: ' + JSON.stringify(image));
+        assert.equal(image.initialRequests.length, 1, 'preload and picture share one initial hero request: ' + JSON.stringify(image.initialRequests));
+        assert.deepEqual([...new Set(image.initialRequests.map(request => request.path))], [image.currentSrc], 'preload and picture fetch only the selected hero resource');
         assert.ok(Math.abs(image.box.width / image.box.height - image.pixels.width / image.pixels.height) < 0.002, 'desktop photograph keeps its native composition without cover cropping');
         assert.equal(image.animation, 'none'); assert.equal(image.transform, 'none');
         assert.ok(image.box.left >= image.copyRight, 'natural photo and opaque text surface occupy separate columns');

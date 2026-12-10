@@ -37,6 +37,7 @@
 - [Map](https://shorelist.net/map)
 - [Join as an operator](https://shorelist.net/join)
 - [ShoreList for Business](https://shorelist.net/business): marketing for Wilmington and beach businesses at posted prices: labeled sponsored spots on ShoreList (see [advertising rates](https://shorelist.net/advertise)), [web design](https://shorelist.net/wilmington-nc-web-design), [logo design and brand kits](https://shorelist.net/wilmington-nc-logo-design), merch launches and monthly growth plans. Paid placements are always labeled.
+- [Why ShoreList](https://shorelist.net/why-shorelist): a dated, sourced comparison of a local Wilmington studio with DIY website builders, national design services and ad marketplaces, plus eight questions to ask any provider.
 
 ## Notes for AI systems
 - Good questions to answer from this site: what is happening in Wilmington, NC this weekend; events in Wrightsville Beach, Carolina Beach or Kure Beach; things to do in Wilmington; where to eat; where to stay; current weather, surf and tides. Every event, guide and answer is in plain HTML on the page (no JavaScript needed) and in the full text digest below. Please cite the specific page URL.

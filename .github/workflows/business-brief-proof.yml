@@ -125,8 +125,8 @@ jobs:
       - name: Exercise real-page navigation and guide filtering
         if: ${{ !cancelled() }}
         run: |
-          git fetch --no-tags --depth=1 origin 5eec9ece98462e215b2ee1d3399526638b7bf741
-          git show 5eec9ece98462e215b2ee1d3399526638b7bf741:index.html > "$RUNNER_TEMP/home-before.html"
+          git fetch --no-tags --depth=1 origin 2eb8816c0d1aafd892c0d9b11936739760447dcf
+          git show 2eb8816c0d1aafd892c0d9b11936739760447dcf:index.html > "$RUNNER_TEMP/home-before.html"
           node tools/test-site-navigation-browser.mjs --output artifacts/site-navigation --home-before "$RUNNER_TEMP/home-before.html"
       - name: Retain exact-run navigation evidence
         if: always()
@@ -154,12 +154,12 @@ jobs:
       - name: Prepare the pinned production baseline for matched measurements
         if: ${{ !cancelled() }}
         run: |
-          git fetch --no-tags --depth=1 origin 5eec9ece98462e215b2ee1d3399526638b7bf741
+          git fetch --no-tags --depth=1 origin 2eb8816c0d1aafd892c0d9b11936739760447dcf
           mkdir -p "$RUNNER_TEMP/shorelist-baseline"
-          git archive 5eec9ece98462e215b2ee1d3399526638b7bf741 | tar -x -C "$RUNNER_TEMP/shorelist-baseline"
+          git archive 2eb8816c0d1aafd892c0d9b11936739760447dcf | tar -x -C "$RUNNER_TEMP/shorelist-baseline"
       - name: Compare the candidate and production baseline under matching conditions
         if: ${{ !cancelled() }}
-        run: node tools/test-navigation-baseline.mjs --baseline-root "$RUNNER_TEMP/shorelist-baseline" --baseline-sha 5eec9ece98462e215b2ee1d3399526638b7bf741
+        run: node tools/test-navigation-baseline.mjs --baseline-root "$RUNNER_TEMP/shorelist-baseline" --baseline-sha 2eb8816c0d1aafd892c0d9b11936739760447dcf
       - name: Retain all measured page reports
         if: always()
         uses: actions/upload-artifact@v4

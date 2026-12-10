@@ -40,6 +40,16 @@ await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 const origin = `http://127.0.0.1:${server.address().port}`;
 const url = origin + '/business-brief';
 let browser;
+const foundingNow = Date.UTC(2026, 11, 10, 12);
+const foundingEnd = Date.UTC(2027, 1, 1, 5);
+
+async function installPricingClock(page) {
+  // Freeze only the page's pricing clock. Browser timers and Node timings stay real.
+  await page.evaluateOnNewDocument(timestamp => {
+    window.__briefTestNow = timestamp;
+    Date.now = () => window.__briefTestNow;
+  }, foundingNow);
+}
 
 async function check(name, work) {
   try {
@@ -113,6 +123,7 @@ async function copiedEnquiryText(page) {
 // Every enquiry request is intercepted. This harness must never contact the live inbox.
 async function formFixture() {
   const page = await browser.newPage();
+  await installPricingClock(page);
   page.setDefaultTimeout(25000);
   await page.setViewport({ width: 390, height: 844 });
   const fixture = { page, mode: 'success', posts: [], pending: [], unexpected: [], errors: [] };
@@ -175,6 +186,7 @@ try {
   });
   report.browser = await browser.version();
   const page = await browser.newPage();
+  await installPricingClock(page);
   page.setDefaultTimeout(10000);
   const requests = [];
   const externalRequests = [];
@@ -235,19 +247,19 @@ try {
     assert.equal(focusStyle.style, 'solid');
     assert.ok(parseFloat(focusStyle.width) >= 2);
     await page.keyboard.press('Space');
-    assert.deepEqual(await totals(page), { oneTime: '$1,450', monthly: '$0', items: ['website'] });
+    assert.deepEqual(await totals(page), { oneTime: '$1,250', monthly: '$0', items: ['website'] });
     assert.equal(await page.evaluate(() => document.activeElement?.id), 'goal-website');
     return focusStyle;
   });
 
   await check('Care goal cannot add recurring cost until explicit monthly opt-in', async () => {
     await page.click('#goal-care');
-    assert.deepEqual(await totals(page), { oneTime: '$1,450', monthly: '$0', items: ['website'] });
+    assert.deepEqual(await totals(page), { oneTime: '$1,250', monthly: '$0', items: ['website'] });
     assert.equal(await page.$eval('#monthly-pending', element => element.hidden), false);
     await page.click('#include-monthly');
-    assert.deepEqual(await totals(page), { oneTime: '$1,450', monthly: '$129', items: ['website', 'care'] });
+    assert.deepEqual(await totals(page), { oneTime: '$1,250', monthly: '$129', items: ['website', 'care'] });
     await page.click('#goal-brand');
-    assert.deepEqual(await totals(page), { oneTime: '$1,900', monthly: '$129', items: ['website', 'brand', 'care'] });
+    assert.deepEqual(await totals(page), { oneTime: '$1,625', monthly: '$129', items: ['website', 'brand', 'care'] });
     await screenshot(page, '390-selected.png');
     await page.setViewport({ width: 1280, height: 800 });
     await screenshot(page, '1280-selected.png');
@@ -263,9 +275,9 @@ try {
       try { content = await fs.readFile(downloaded, 'utf8'); break; } catch { await delay(100); }
     }
     assert.ok(content, 'browser downloaded the text file');
-    assert.match(content, /One-time total: \$1,900\nMonthly total: \$129 per month/);
+    assert.match(content, /One-time total: \$1,625\nMonthly total: \$129 per month/);
     assert.match(content, /https:\/\/shorelist.net\/business#prices/);
-    assert.match(content, /2026-12-09/);
+    assert.match(content, /2026-12-10/);
     assert.match(content, /Preparing, copying or downloading this brief does not send an enquiry/);
     assert.match(content, /QUESTIONS BEFORE A QUOTE/);
     assert.equal(content, await page.$eval('#brief-text', element => element.value));
@@ -277,7 +289,7 @@ try {
     await page.click('#download-brief');
     assert.equal(await page.$eval('#copy-brief', element => element.open && !element.hidden), true);
     assert.match(await page.$eval('#brief-status', element => element.textContent), /download could not start/);
-    assert.match(await page.$eval('#brief-text', element => element.value), /One-time total: \$1,900/);
+    assert.match(await page.$eval('#brief-text', element => element.value), /One-time total: \$1,625/);
     await page.evaluate(() => { URL.createObjectURL = window.originalCreateObjectURL; delete window.originalCreateObjectURL; });
   });
 
@@ -298,7 +310,7 @@ try {
 
   await check('Opting out removes monthly scope from screen and export', async () => {
     await page.click('#include-monthly');
-    assert.deepEqual(await totals(page), { oneTime: '$1,900', monthly: '$0', items: ['website', 'brand'] });
+    assert.deepEqual(await totals(page), { oneTime: '$1,625', monthly: '$0', items: ['website', 'brand'] });
     const text = await page.$eval('#brief-text', element => element.value);
     assert.match(text, /Site Care is excluded/);
     assert.doesNotMatch(text, /Site Care: \$129/);
@@ -323,8 +335,8 @@ try {
   await check('After loading, selections and export text work offline without storage', async () => {
     await page.setOfflineMode(true);
     await page.click('#goal-brand');
-    assert.deepEqual(await totals(page), { oneTime: '$450', monthly: '$0', items: ['brand'] });
-    assert.match(await page.$eval('#brief-text', element => element.value), /Logo Refresh: \$450 one time/);
+    assert.deepEqual(await totals(page), { oneTime: '$375', monthly: '$0', items: ['brand'] });
+    assert.match(await page.$eval('#brief-text', element => element.value), /Logo Refresh: \$375 one time/);
     await page.setOfflineMode(false);
   });
 
@@ -344,7 +356,7 @@ try {
     const started = Date.now();
     await page.goto(url, { waitUntil: 'networkidle0' });
     await page.click('#goal-website');
-    assert.equal((await totals(page)).oneTime, '$1,450');
+    assert.equal((await totals(page)).oneTime, '$1,250');
     assert.equal(await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches), true);
     return { completionMs: Date.now() - started, meaning: 'Interaction timing in a throttled lab fixture, not Core Web Vitals.' };
   });
@@ -357,7 +369,9 @@ try {
     assert.equal(await noJs.$eval('#static-guide', element => element.hidden), false);
     assert.equal(await noJs.$eval('#brief-workspace', element => element.hidden), true);
     assert.match(await noJs.$eval('body', element => element.innerText), /JavaScript is off/);
-    assert.match(await noJs.$eval('#static-guide', element => element.innerText), /\$1,450/);
+    assert.match(await noJs.$eval('#static-guide', element => element.innerText), /\$1,250/);
+    assert.match(await noJs.$eval('#static-guide', element => element.innerText), /standard \$1,450/);
+    assert.match(await noJs.$eval('#pricing-note', element => element.innerText), /January 31, 2027 at 11:59 PM Eastern/);
     assert.equal(await noJs.$eval('noscript a', element => element.getAttribute('href')), 'mailto:rj@shorelist.net');
     assert.equal(await noJs.$eval('#enquiry-step', element => element.hidden), true);
     await screenshot(noJs, '390-no-javascript.png');
@@ -400,7 +414,7 @@ try {
       await fixture.page.click('#edit-selections');
       assert.equal(await fixture.page.evaluate(() => document.activeElement?.id), 'project-goals-heading');
       assert.equal(await fixture.page.$eval('#enquiry-step', element => element.hidden), true);
-      assert.deepEqual(await totals(fixture.page), { oneTime: '$1,900', monthly: '$129', items: ['website', 'brand', 'care'] });
+      assert.deepEqual(await totals(fixture.page), { oneTime: '$1,625', monthly: '$129', items: ['website', 'brand', 'care'] });
       assert.equal(fixture.posts.length, 0);
       await fixture.verifyIsolation();
       return measurements;
@@ -439,7 +453,7 @@ try {
       assert.equal(payload.service, 'Starter Website, Logo Refresh, Site Care');
       assert.equal(payload.list, 'Business inquiry');
       assert.equal(payload.source, '/business-brief');
-      assert.match(payload.message, /One-time total: \$1,900\nMonthly total: \$129 per month/);
+      assert.match(payload.message, /One-time total: \$1,625\nMonthly total: \$129 per month/);
       assert.equal(await fixture.page.$eval('#send-enquiry', element => element.disabled), true);
       assert.equal(await fixture.page.$eval('#project-enquiry', element => element.getAttribute('aria-busy')), 'false');
       assert.doesNotMatch(await fixture.page.$eval('#enquiry-status', element => element.textContent), /We got it|inbox|will reply/);
@@ -481,7 +495,7 @@ try {
       await delay(150);
       assert.equal(fixture.posts.length, 1);
       assert.ok(fixture.posts[0].message.startsWith(fixture.brief));
-      assert.match(fixture.posts[0].message, /Starter Website: \$1,450 one time/);
+      assert.match(fixture.posts[0].message, /Starter Website: \$1,250 one time/);
       await fixture.respond(fixture.pending[0]);
       await fixture.page.waitForFunction(() => document.querySelector('#enquiry-status').textContent.includes('accepted your submission'));
       assert.equal(await fixture.page.$eval('#enquiry-brief', element => element.value), fixture.brief);
@@ -499,6 +513,39 @@ try {
       assert.match(await fixture.page.$eval('#enquiry-status', element => element.textContent), /Review the updated brief/);
       assert.equal(await fixture.page.evaluate(() => document.activeElement?.id), 'enquiry-brief');
       await fixture.verifyIsolation();
+    } finally { await fixture.page.close(); }
+  });
+
+  await check('Expiry requires a fresh price review before sending the exact updated standard-rate brief', async () => {
+    const fixture = await formFixture();
+    try {
+      await fixture.fill();
+      assert.match(fixture.brief, /One-time total: \$1,625\nMonthly total: \$129 per month/);
+      await fixture.page.evaluate(timestamp => { window.__briefTestNow = timestamp; }, foundingEnd);
+      await fixture.page.click('#send-enquiry');
+      assert.equal(fixture.posts.length, 0, 'the first submit after expiry only updates the review');
+      assert.match(await fixture.page.$eval('#enquiry-status', element => element.textContent), /Catalog rates changed.*Send enquiry again/);
+      assert.equal(await fixture.page.$eval('#review-details', element => element.open), true);
+      assert.equal(await fixture.page.evaluate(() => document.activeElement?.id), 'enquiry-brief');
+      assert.deepEqual(await totals(fixture.page), { oneTime: '$1,900', monthly: '$129', items: ['website', 'brand', 'care'] });
+      assert.match(await fixture.page.$eval('#website-price', element => element.textContent), /^\$1,450 one time$/);
+      assert.match(await fixture.page.$eval('#brand-price', element => element.textContent), /^\$450 one time$/);
+      assert.equal(await fixture.page.$eval('#contact-name', element => element.value), 'Test Customer');
+      assert.equal(await fixture.page.$eval('#contact-email', element => element.value), 'test@example.com');
+      const reviewed = await fixture.page.$eval('#enquiry-brief', element => element.value);
+      assert.match(reviewed, /Rate basis: Standard rates/);
+      assert.match(reviewed, /One-time total: \$1,900\nMonthly total: \$129 per month/);
+      assert.doesNotMatch(reviewed, /Starter Website: \$1,250|Logo Refresh: \$375/);
+      assert.equal(await copiedEnquiryText(fixture.page), reviewed);
+      const updatedDownload = await downloadedText(fixture.page, '#download-enquiry-brief');
+      assert.equal(updatedDownload.text, reviewed);
+      assert.equal(fixture.posts.length, 0, 'review exports never submit');
+      await fixture.page.click('#send-enquiry');
+      await fixture.page.waitForFunction(() => document.querySelector('#enquiry-status').textContent.includes('accepted your submission'));
+      assert.equal(fixture.posts.length, 1);
+      assert.equal(fixture.posts[0].message, reviewed + '\nADDITIONAL NOTES\nTest note, never sent to the live endpoint.\n');
+      await fixture.verifyIsolation();
+      return { cutoff: new Date(foundingEnd).toISOString(), before: '$1,625', after: '$1,900', monthly: '$129', mockPosts: fixture.posts.length, export: updatedDownload.file, liveRequests: 0 };
     } finally { await fixture.page.close(); }
   });
 
