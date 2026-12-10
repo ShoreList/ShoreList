@@ -20,6 +20,7 @@
   function safeUrl(u) { return /^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(\/|$)/i.test(String(u || '')); }
   function tagged(u, id, slot) {
     var x = new URL(u);
+    if (x.hostname.replace(/^www\./, '') === location.hostname.replace(/^www\./, '')) return x.toString();
     x.searchParams.set('utm_source', 'shorelist.net');
     x.searchParams.set('utm_medium', 'sponsored');
     x.searchParams.set('utm_campaign', id);
@@ -59,12 +60,12 @@
     d.head.appendChild(st);
   }
   /* Where the card would appear on screen. A card is only swapped in while that
-     spot is off screen, so nothing the visitor is reading moves. Previews show at once. */
+     spot is still below the screen, so nothing the visitor is reading moves. Previews show at once. */
   function offscreen(box) {
     var t = box.hidden ? (box.nextElementSibling || box.parentNode) : box;
     if (!t || !t.getBoundingClientRect) return true;
     var r = t.getBoundingClientRect(), h = w.innerHeight || d.documentElement.clientHeight;
-    return box.hidden ? (r.top >= h || r.top < 0) : (r.top >= h || r.bottom < 0);
+    return r.top >= h;
   }
   function build(s, slot, preview) {
     var frag = d.createDocumentFragment(), img = false;
@@ -84,7 +85,7 @@
     var external = new URL(s.url).hostname.replace(/^www\./, '') !== location.hostname.replace(/^www\./, '');
     a.rel = 'sponsored noopener';
     if (external) a.target = '_blank';
-    a.setAttribute('aria-label', (s.cta || 'Visit') + ': ' + s.name);
+    a.setAttribute('aria-label', (s.cta || 'Visit') + ': ' + s.name + (external ? ' (opens in a new tab)' : ''));
     a.addEventListener('click', function () { track('sponsor_click', { sponsor: s.id, slot: slot }); });
     frag.appendChild(a);
     return { frag: frag, img: img };
