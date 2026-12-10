@@ -3,8 +3,8 @@
    - Instant, offline matching over shop-catalog.json: scene, vibe, budget, who-for, free text,
      season and (when the beach report loads) weather. Nothing here needs the network once the
      catalog is on the page.
-   - Optional AI re-rank through /.netlify/functions/shop-bot. It can only pick ids the page
-     already knows, and any failure leaves the instant picks exactly as they were.
+   - Rules-based only (aiOK = false): no AI re-rank. /.netlify/functions/shop-bot always answers off, and the page
+     keeps its instant picks exactly as they were.
    - Shopify pieces go through the existing on-site bag (shop-cart.js takes over a.buy links),
      other stores get a plain link. */
 (function () {
@@ -330,7 +330,7 @@
   /* ------------------------------------------------------------------ chat panel */
   var S = { scene: '', vibe: '', budget: '', who: '', q: '' };
   var pending = null, autoCollapsed = false;
-  var ui = null, uidN = 0, seen = [], lastSig = '', lastChip = null, aiOK = true, aiCache = {}, lastFocus = null, opened = false, lastTurn = null;
+  var ui = null, uidN = 0, seen = [], lastSig = '', lastChip = null, aiOK = false, aiCache = {}, lastFocus = null, opened = false, lastTurn = null;
   var DIAL = null;
   function sceneOpts() {
     var sc = (catData && catData.scenes) || []; var out = [];
@@ -493,7 +493,7 @@
         '<div class="rb-log" id="rbLog" role="log" aria-live="polite" aria-relevant="additions" aria-label="Conversation with Tidebot" tabindex="0"></div>' +
         '<div class="rb-dial"><button class="rb-dialtog" type="button" aria-expanded="true" aria-controls="rbDial">Dial it in <span id="rbSum">tap to choose</span></button><div class="rb-dialbody" id="rbDial">' + dialHtml() + '</div></div>' +
         '<form class="rb-form" autocomplete="off"><label class="rb-sr" for="rbQ">Tell Tidebot what you are after</label><input id="rbQ" type="text" maxlength="140" placeholder="Try: gift for my dad who loves golf" enterkeyhint="send"/><button class="rb-send" type="submit">Go</button></form>' +
-        '<p class="rb-fine">Picks come from the live shop catalog. Optional AI tuning only chooses from the same shop.</p>' +
+        '<p class="rb-fine">Picks come from the live shop catalog, matched by simple rules on this page. No AI.</p>' +
       '</section>';
     document.body.appendChild(root);
     var st = document.createElement('style'); st.textContent = '.rb-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}'; document.head.appendChild(st);
