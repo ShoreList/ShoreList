@@ -81,18 +81,18 @@
     get(cur);
   }
 
-  // ---------- concierge ("Shore AI") ----------
+  // ---------- Shore Concierge (rules-based, ShoreList listings only) ----------
   // Answer path: on-device model (Chrome Prompt API, private, no key) -> server model -> site search.
   var ctx = { text: '' }, ctxExtra = '';
   function setCtx(d, beach) { ctxExtra = (d.flag ? ', estimated ' + d.flag : '') + (d.water != null ? ', water ' + Math.round(d.water) + 'F' : ''); try { document.dispatchEvent(new CustomEvent('shore:cond', { detail: d })); } catch (e) {} ctx.text = beach + ': ' + Math.round(d.temp) + 'F, ' + WXs(d.code) + (d.wave != null ? ', waves ' + (d.wave * 3.281).toFixed(1) + ' ft' : '') + (d.set ? ', sunset ' + new Date(d.set).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) : '') + ctxExtra; }
   function WXs(c) { return c === 0 ? 'clear' : c < 4 ? 'partly cloudy' : c < 50 ? 'foggy' : c < 70 ? 'rain' : c < 95 ? 'showers' : 'storms'; }
   window.__shoreCtx = setCtx;
   var fab = document.createElement('button');
-  fab.className = 'cc-fab'; fab.type = 'button'; fab.setAttribute('aria-label', 'Open Shore AI concierge'); fab.setAttribute('aria-expanded', 'false'); fab.setAttribute('aria-controls', 'cc');
-  fab.innerHTML = '<span class="orb" aria-hidden="true"></span><span class="lbl">Shore AI</span>';
+  fab.className = 'cc-fab'; fab.type = 'button'; fab.setAttribute('aria-label', 'Open the Shore Concierge'); fab.setAttribute('aria-expanded', 'false'); fab.setAttribute('aria-controls', 'cc');
+  fab.innerHTML = '<span class="orb" aria-hidden="true"></span><span class="lbl">Concierge</span>';
   var box = document.createElement('div');
-  box.className = 'cc'; box.id = 'cc'; box.hidden = true; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Shore AI concierge');
-  box.innerHTML = '<header><span class="orb big" aria-hidden="true"></span><div>Shore AI<small id="ccs">Experiences, events and shop picks, tuned to right now</small></div><button type="button" class="spk" id="ccsp" aria-pressed="false" title="Read answers aloud">&#128266;</button></header><div class="log" id="ccl" aria-live="polite"><div class="m bot">Hi, I\'m Shore AI. Ask me anything about Wilmington and the beaches, or tap the mic.</div></div><div class="chips" id="ccc"></div><form id="ccf"><input id="cci" type="text" maxlength="200" placeholder="Ask anything about the coast" aria-label="Your question" autocomplete="off"/><button type="button" id="ccm" class="mic" aria-label="Speak your question" hidden>&#127908;</button><button type="submit">Ask</button></form>';
+  box.className = 'cc'; box.id = 'cc'; box.hidden = true; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Shore Concierge');
+  box.innerHTML = '<header><span class="orb big" aria-hidden="true"></span><div>Shore Concierge<small id="ccs">Rules-based picks from ShoreList listings, not AI</small></div><button type="button" class="spk" id="ccsp" aria-pressed="false" title="Read answers aloud">&#128266;</button></header><div class="log" id="ccl" aria-live="polite"><div class="m bot">Hi, I\'m the Shore Concierge. I match your question to ShoreList\'s own tours, events and guides. I follow set rules and I am not AI.</div></div><div class="chips" id="ccc"></div><form id="ccf"><input id="cci" type="text" maxlength="200" placeholder="Ask anything about the coast" aria-label="Your question" autocomplete="off"/><button type="button" id="ccm" class="mic" aria-label="Speak your question" hidden>&#127908;</button><button type="submit">Ask</button></form>';
   document.body.appendChild(fab); document.body.appendChild(box);
   var log = box.querySelector('#ccl'), speakOn = false;
   function add(cls, html) { var d = document.createElement('div'); d.className = 'm ' + cls; d.innerHTML = html; log.appendChild(d); log.scrollTop = log.scrollHeight; return d; }
@@ -124,7 +124,7 @@
         var extra = [];
         if (/shop|gear|shirt|tee|hat|apparel|merch|tote|chair|umbrella|towel/i.test(q)) extra.push({ title: 'ShoreList Shop', sub: 'Coastal tees, totes and beach gear', url: '/shop' });
         if (/event|tonight|weekend|festival|music|this week|today/i.test(q)) extra.push({ title: 'Events Guide', sub: 'Dated local events, updated regularly', url: '/events' });
-        if (/plan|itinerary|day|trip/i.test(q)) extra.push({ title: 'AI Trip Planner', sub: 'Build a full day for your group', url: '/planner' });
+        if (/plan|itinerary|day|trip/i.test(q)) extra.push({ title: 'Trip Planner', sub: 'Build a full day for your group', url: '/planner' });
         hits = extra.concat(hits).slice(0, 4);
       }
       var fallback = hits.length ? 'Here are the closest matches:' : 'I could not find an exact match. Try experiences, events or the shop:';
