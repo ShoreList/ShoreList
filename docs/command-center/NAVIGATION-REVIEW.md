@@ -143,6 +143,29 @@ The older glass planning tile also has a pointer-following glow. Its description
 
 These are independently identified accessibility corrections. They are not presented as a performance fix or as an unchanged-runtime repeat. HTML outside style elements is byte-identical to c502, and no first-load script logic was changed. The diagnostic pass will measure this exact next candidate and retain both the earlier failures and the new results. Actual screenshots and computed-style confirmation remain required before assigning a new review score.
 
+## Full photo and diagnostic checkpoint: 3dabb18
+
+Candidate `3dabb18cecbf49f1568426b0a44b0e297c215f53` was measured as PR merge revision `46d40931b4519cbc88f0100856d75d4214ed0d59`. The independent reviewer checked 24 artifact source hashes against the candidate. The preview returned HTTP 200 with exact matching homepage, stylesheet, search module and service-worker bytes.
+
+| Actual evidence | Result |
+| --- | --- |
+| Customer journeys | Navigation 50/50, search 17/17 and planner 25/25 passed in [run 48475422128](https://github.com/ShoreList/ShoreList/actions/runs/48475422128). |
+| Planner quality | Performance 100/100/100; accessibility, best practices and SEO 100 in all runs. Median LCP 754.59 ms, median TBT 0, CLS 0. Both axe states had no violations or incompletes. |
+| Existing speed budget | Homepage 95, shop 97, events 98 and ghost tours 98; all four other-category scores were 100. Each passed on its first measurement in [run 48475422142](https://github.com/ShoreList/ShoreList/actions/runs/48475422142). Every original report and Chrome trace is retained. |
+| Dedicated page quality | Homepage 72/95/94; guide 99, directory 99, attraction 97 and business 99. All seven runs scored 100 for accessibility, best practices and SEO. The first homepage run still failed the unchanged 90 floor, with TBT 1197.67 ms. |
+| Repository gates | General check and [site regressions](https://github.com/ShoreList/ShoreList/actions/runs/48475422126) passed. |
+| Visual/manual | Exact 390×844 and 1280×800 first screens and the complete 320 px card directory were independently inspected with no layout blocker. Actual photo, newsletter and restaurant hover styles matched the reviewed corrections. |
+
+The manual inventory accounts for all 220 unique homepage incomplete targets. The corrected photo/text groups have documented composited bounds and actual cascade checks; for example, restaurant hover 6.156:1, glass chip 4.598:1, planning credit 4.708:1 and newsletter placeholder 7.027:1. Seven ticker targets could not be dismissed as ordinary photo incompletes: actual keyboard focus landed fully outside the visible strip while a decorative duplicate label remained visible.
+
+The ticker is a real inherited defect. Its native Fishing Charters link was focused at x=-700.28, width193.17, while the visible ticker spanned x0–1348. It moves for 48 seconds and only pauses while hovered/focused; no independent pause control exists. [W3C's guidance for SC2.2.2](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html) specifically explains why focus-only pause is insufficient. The next bounded correction retains the eight original destinations as stationary wrapped links, removes the duplicate/mask/movement, and adds actual keyboard-visibility regression coverage at 320, 390 and 1280 px.
+
+The new raw trace narrows the performance finding. First-run renderer tasks spanned 895.609 ms of elapsed time but 174.020 ms of thread CPU time; the next runs spanned 175.765/158.683 ms and 188.694/174.407 ms respectively. Most excess elapsed time occurred while the renderer was off CPU. This is supported timing evidence, not proof of the specific scheduler, IPC or GPU cause. It does not turn the failed 72 into a passing observation. The small HUD animation remains an optimization opportunity, but the trace does not establish it as the cause of this failure.
+
+The same five independent review gates scored the planner 92/92/92/95/95 and navigation 94/93/86/92/89. The integrated decision remains **HOLD** for the failed strict first-load measurement, ticker defect, missing matched no-regression comparison, and incomplete production verification. These are review judgments with the same 25 criteria, not success probabilities.
+
+The next measurement plan also addresses G2's separate no-regression clause. Historical November scores and measurements on different hosts do not establish a comparison. A pinned production baseline and the candidate will be measured on the same runner using two real gzip/CSP servers, fresh browsers, three alternating homepage pairs and one alternating pair for each other touched route. Both sides' complete observations, raw artifacts and source identity are retained; lower candidate performance medians fail. Existing individual candidate floors, browser flags and general budget remain unchanged. No production baseline exists for the new planner.
+
 ## Remaining operational evidence
 
 - Actual provider acceptance and arrival in the owner's inbox are not yet verified. Inbox access requested reauthentication. Mocked success proves browser handling only.

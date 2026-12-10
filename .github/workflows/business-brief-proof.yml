@@ -32,6 +32,7 @@ on:
       - things-to-do/index.html
       - tools/test-attraction-status.mjs
       - tools/test-navigation-quality.mjs
+      - tools/test-navigation-baseline.mjs
   push:
     branches: [main]
     paths:
@@ -63,6 +64,7 @@ on:
       - things-to-do/index.html
       - tools/test-attraction-status.mjs
       - tools/test-navigation-quality.mjs
+      - tools/test-navigation-baseline.mjs
 
 permissions:
   contents: read
@@ -149,11 +151,28 @@ jobs:
         run: npm install --no-save puppeteer@23.11.1 lighthouse@12 axe-core@4
       - name: Measure the actual homepage and discovery pages
         run: node tools/test-navigation-quality.mjs
+      - name: Prepare the pinned production baseline for matched measurements
+        if: ${{ !cancelled() }}
+        run: |
+          git fetch --no-tags --depth=1 origin 5eec9ece98462e215b2ee1d3399526638b7bf741
+          mkdir -p "$RUNNER_TEMP/shorelist-baseline"
+          git archive 5eec9ece98462e215b2ee1d3399526638b7bf741 | tar -x -C "$RUNNER_TEMP/shorelist-baseline"
+      - name: Compare the candidate and production baseline under matching conditions
+        if: ${{ !cancelled() }}
+        run: node tools/test-navigation-baseline.mjs --baseline-root "$RUNNER_TEMP/shorelist-baseline" --baseline-sha 5eec9ece98462e215b2ee1d3399526638b7bf741
       - name: Retain all measured page reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: navigation-quality-${{ github.sha }}
           path: artifacts/navigation-quality/
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Retain both sides of the performance comparison
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: navigation-baseline-${{ github.sha }}
+          path: artifacts/navigation-baseline/
           if-no-files-found: warn
           retention-days: 14

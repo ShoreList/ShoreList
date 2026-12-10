@@ -299,3 +299,15 @@ As a worker finishes, record the result and assign the next unblocked task in pr
 - Coordination: rechecked open PRs #508 and #545. Preserve #508's saved `tools/lighthouse-budget.mjs` changes by leaving that file untouched; #545 changes mobile app files only. No concurrent open PR changes the new wrapper or workflow file.
 - Scope: keep all CLI Lighthouse reports, raw traces and host context through the existing `LIGHTHOUSE_BIN` hook. Preserve the original scoring, throttling, page order, browser settings, retry counts and median policy. The navigation-quality harness retains its separate every-run floor.
 - Accept: record c502's failed first homepage run (69/95/95) and shop median 88, then make one diagnostic pass with the same runtime source unless an independently identified accessibility fix is required. Never erase a failure, warm the page to force a pass, or lower a threshold.
+
+### T-visible-experience-navigation Keep every focused link visible
+- Owner: ChatGPT/chatgpt/vanguard-business-brief, existing homepage/navigation builder.
+- Files: owned `home.css`, `index.html`, and `tools/test-site-navigation-browser.mjs`.
+- Evidence: exact 3dabb preview keyboard review found the focused Fishing Charters link fully clipped at x=-700.28 while a decorative duplicate label was visible. The 48-second auto-moving strip has only hover/focus pause, with no independent pause control.
+- Scope: retain the eight native experience destinations in a stationary wrapped layout, remove the duplicate loop and edge mask, preserve the site's existing type/colors and 48 px targets. Verify actual keyboard traversal, visibility and no automatic motion at 320, 390 and 1280 px.
+
+### T-matched-performance-baseline Verify the separate no-regression requirement
+- Owner: ChatGPT/chatgpt/vanguard-business-brief, quality agent for new `tools/test-navigation-baseline.mjs`; root owns the existing workflow integration.
+- Scope: G2 requires no regression against the production baseline as well as the score floor. Pin baseline `5eec9ece98462e215b2ee1d3399526638b7bf741`, use two real gzip/CSP servers on the same runner, and retain both sides' exact source identity, reports, traces and environment.
+- Protocol set before measurement: three homepage pairs ordered baseline/candidate, candidate/baseline, baseline/candidate; one alternating-order pair for each other touched route. Use a fresh browser for every measurement with the same existing quality browser flags. No preparatory page load, discarded observation, retry, adjusted score or lowered floor. Compare complete per-route performance medians; a lower candidate median fails. Preserve the original every-run candidate floor and existing general budget unchanged.
+- Accept: complete matched evidence for all five touched routes. Historical November scores and independent runs on different hosts cannot establish this requirement. The new planner has no production predecessor; its own browser/performance gates remain separate.

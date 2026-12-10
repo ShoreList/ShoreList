@@ -141,6 +141,30 @@ async function heroContrastFloor(page) {
     return { assumption: 'Fully white photograph; minimum alpha of each computed navy gradient; actual computed text color and alpha.', overlayOpacity: shade.opacity, minimumOverlayAlpha: floor, worstCaseBackground: background, text };
   });
 }
+async function experienceState(page) {
+  return page.evaluate(() => {
+    const strip = document.querySelector('.hx-ticker'), track = strip.querySelector('.hx-tk');
+    const bounds = element => { const r = element.getBoundingClientRect(); return { left: r.left, right: r.right, top: r.top, bottom: r.bottom, width: r.width, height: r.height }; };
+    return {
+      viewport: { width: innerWidth, height: innerHeight },
+      documentOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      stripOverflow: strip.scrollWidth - strip.clientWidth,
+      animation: getComputedStyle(track).animationName,
+      infiniteAnimations: track.getAnimations({ subtree: true }).filter(animation => animation.effect.getTiming().iterations === Infinity).length,
+      edgeContent: ['::before', '::after'].map(pseudo => getComputedStyle(strip, pseudo).content),
+      duplicateLists: track.querySelectorAll('ul[aria-hidden]').length,
+      links: [...track.querySelector('ul[aria-label]').querySelectorAll('a')].map(link => ({ label: link.textContent.trim(), href: link.getAttribute('href'), tabIndex: link.tabIndex, ...bounds(link) }))
+    };
+  });
+}
+async function experienceStaticPredicate(page) {
+  await page.evaluate(async () => { await document.fonts.ready; document.querySelector('.hx-ticker').scrollIntoView({ block: 'center', behavior: 'instant' }); await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))); });
+  await page.mouse.move(1, 1); // The old ticker paused on hover; sample while it is neither hovered nor focused.
+  const before = await experienceState(page); await delay(400); const after = await experienceState(page);
+  const maximumMovement = Math.max(...after.links.map((link, index) => Math.max(Math.abs(link.left - before.links[index].left), Math.abs(link.top - before.links[index].top))));
+  const fullyVisible = after.links.every(link => link.left >= 0 && link.right <= after.viewport.width && link.top >= 0 && link.bottom <= after.viewport.height);
+  return { pass: after.links.length === 8 && after.duplicateLists === 0 && after.animation === 'none' && after.infiniteAnimations === 0 && maximumMovement < 0.5 && fullyVisible && after.documentOverflow <= 1 && after.stripOverflow <= 1, maximumMovement, fullyVisible, ...after };
+}
 
 try {
   const configured = process.env.CHROME_BIN || process.env.PUPPETEER_EXECUTABLE_PATH;
@@ -247,6 +271,57 @@ try {
           await page.keyboard.press('Tab'); assert.equal(await page.evaluate(() => !!document.activeElement.closest('.nav-panel')), true);
         }
         return { viewport: { width, height }, documentOverflow: Math.max(0, layout.scrollWidth - layout.clientWidth), heroTargets: targets.length, primaryRoutes, directoryTop: directory.top, heroPaint, contrast, cards };
+      } finally { await ctx.close(); }
+    });
+  }
+
+  for (const width of [320, 390, 1280]) {
+    await check(`Eight static experience links remain visible through native Tab navigation at ${width}px`, async () => {
+      const { ctx } = await contextFor({ width, height: width === 390 ? 844 : width === 1280 ? 800 : 900, blockHomeBoot: true, reducedMotion: 'no-preference' }); const page = await ctx.newPage();
+      try {
+        await visit(page, '/', '#nav');
+        const state = await experienceStaticPredicate(page);
+        assert.equal(state.pass, true, 'all eight links are visible and stationary with motion preferences unchanged: ' + JSON.stringify(state));
+        assert.deepEqual(state.edgeContent, ['none', 'none'], 'the strip has no edge mask');
+        assert.deepEqual(state.links.map(link => [link.label, link.href]), [
+          ['Ghost Tours', '/things-to-do/ghost-tours'], ['Fishing Charters', '/things-to-do/fishing-charters'],
+          ['Kayak Adventures', '/things-to-do/kayak-tours'], ['River Cruises', '/things-to-do/river-cruises'],
+          ['Surf Lessons', '/things-to-do/surf-lessons'], ['Paddleboard Tours', '/things-to-do/paddleboard'],
+          ['Bike Tours', '/things-to-do/bike-tours'], ['Nature Walks', '/things-to-do/nature-walks']
+        ], 'the eight original labels and destinations are preserved');
+        assert.ok(state.links.every(link => link.width >= 48 && link.height >= 48 && link.tabIndex === 0), 'all eight links are native 48px targets');
+        await page.locator('#home-directory article').last().locator('a').last().focus();
+        const focused = [];
+        for (let index = 0; index < 8; index++) {
+          await page.keyboard.press('Tab');
+          await page.waitForFunction(index => document.activeElement === document.querySelectorAll('.hx-tk ul[aria-label] a')[index], index);
+          await page.waitForFunction(() => { const r = document.activeElement.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight; });
+          const link = await page.evaluate(() => {
+            const element = document.activeElement, r = element.getBoundingClientRect(), style = getComputedStyle(element);
+            const points = [[r.left + 4, r.top + 4], [r.right - 4, r.top + 4], [r.left + 4, r.bottom - 4], [r.right - 4, r.bottom - 4], [r.left + r.width / 2, r.top + r.height / 2]];
+            return { label: element.textContent.trim(), href: element.getAttribute('href'), left: r.left, right: r.right, top: r.top, bottom: r.bottom, focusVisible: element.matches(':focus-visible'), outlineStyle: style.outlineStyle, outlineWidth: parseFloat(style.outlineWidth), unobscured: points.every(([x, y]) => { const hit = document.elementFromPoint(x, y); return hit === element || element.contains(hit); }), documentOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+          });
+          assert.equal(link.focusVisible, true, 'keyboard focus is visible for ' + link.label);
+          assert.equal(link.outlineStyle, 'solid', 'focus has a painted solid outline for ' + link.label);
+          assert.ok(link.outlineWidth >= 2, 'focus outline is at least 2px for ' + link.label);
+          link.outlineContrast = await colorContrast(page, '.hx-tk ul[aria-label] a:focus', '.hx-ticker', 'outline-color');
+          assert.ok(link.outlineContrast.ratio >= 3, 'focus outline contrasts with the strip: ' + JSON.stringify(link.outlineContrast));
+          assert.equal(link.unobscured, true, 'the focused link is not clipped or behind another element: ' + JSON.stringify(link));
+          assert.ok(link.documentOverflow <= 1, 'Tab does not introduce horizontal overflow'); focused.push(link);
+        }
+        await screenshot(page, `home-experiences-${width}.png`);
+        return { reducedMotion: 'no-preference', stationaryBeforeFocus: state, nativeTabOrder: focused };
+      } finally { await ctx.close(); }
+    });
+  }
+  if (homeBefore && /@keyframes\s+hxTick\b/.test(homeBefore)) {
+    await check('The static experience predicate rejects the historical moving ticker', async () => {
+      const { ctx } = await contextFor({ width: 390, height: 844, blockHomeBoot: true, reducedMotion: 'no-preference' }); const page = await ctx.newPage();
+      try {
+        await visit(page, '/__home-before', '#nav'); const state = await experienceStaticPredicate(page);
+        assert.equal(state.pass, false, 'negative control must fail the same static, visible eight-link predicate');
+        assert.ok(state.infiniteAnimations > 0 && state.maximumMovement > 1, 'the historical ticker really moves while neither hovered nor focused: ' + JSON.stringify(state));
+        return { expectedFailure: true, scope: report.homepageBefore.scope, historicalState: state };
       } finally { await ctx.close(); }
     });
   }
