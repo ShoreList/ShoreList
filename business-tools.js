@@ -17,9 +17,12 @@
   /* After the end date, say so plainly and hide the founding offer instead of leaving it on the page. */
   if(ms<=0){
     d.documentElement.className+=' bz-ended';
-    Array.prototype.forEach.call(d.querySelectorAll('.bz-hero .bz-fine'),function(el){
+    Array.prototype.forEach.call(d.querySelectorAll('[data-bz-founding-line]'),function(el){
       el.textContent='The Founding Client Program ended on January 31, 2027. Standard published rates apply.';
     });
+    /* Standard wording and prices are written into the page next to each founding one. */
+    Array.prototype.forEach.call(d.querySelectorAll('[data-bz-std]'),function(el){ el.textContent=el.getAttribute('data-bz-std'); });
+    Array.prototype.forEach.call(d.querySelectorAll('[data-bz-std-html]'),function(el){ el.innerHTML=el.getAttribute('data-bz-std-html'); });
   }
 
   /* PageSpeed link: a plain GET form to Google's own tool, so it works without this script too. */

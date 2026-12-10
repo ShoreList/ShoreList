@@ -41,7 +41,7 @@
 .bz-group>p{font-size:.95rem;color:var(--ev-navy);margin-top:10px;max-width:640px}
 .bz-rows{list-style:none;margin:0;padding:0}
 .bz-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 28px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--ev-line)}
-.bz-row h4{font-family:'Libre Caslon Text',Georgia,serif;font-weight:400;font-size:1.12rem;color:var(--ev-navy);margin:0}
+.bz-row h4,.bz-group .bz-row h3{font-family:'Libre Caslon Text',Georgia,serif;font-weight:400;font-size:1.12rem;color:var(--ev-navy);margin:0;padding:0;border:0}
 .bz-row p{grid-column:1;font-size:.95rem;line-height:1.55;color:var(--ev-navy);margin:2px 0 0;max-width:62ch}
 .bz-price{grid-column:2;grid-row:1/span 2;align-self:start;font-family:'Libre Caslon Text',Georgia,serif;font-size:1.12rem;color:var(--ev-navy);white-space:nowrap;text-align:right}
 .bz-price small{display:block;font-family:'DM Sans',system-ui,sans-serif;font-size:.74rem;letter-spacing:.06em;color:#7A4E33;text-transform:uppercase}
@@ -205,4 +205,4 @@ html:not(.js) .bz-score{display:none}
 .bz-ours{font-weight:500;color:#7A4E33}
 .bz-tier li{position:relative;padding-left:18px}
 .bz-tier li::before{content:"";position:absolute;left:0;top:.8em;width:8px;height:1px;background:var(--ev-sand)}
-.bz-ended #founding,.bz-ended .bz-hero .bz-cta a[href="#founding"]{display:none}
+.bz-ended #founding,.bz-ended .bz-hero .bz-cta a[href="#founding"],.bz-ended .bz-found-line,.bz-ended .bz-fo{display:none}
