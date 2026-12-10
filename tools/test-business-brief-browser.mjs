@@ -165,7 +165,7 @@ try {
     assert.match(content, /No information has been sent to ShoreList/);
     assert.match(content, /QUESTIONS BEFORE A QUOTE/);
     assert.equal(content, await page.$eval('#brief-text', element => element.value));
-    return { file: 'downloads/shorelist-growth-brief.txt', bytes: Buffer.byteLength(content) };
+    return { file: path.relative(output, downloaded), bytes: Buffer.byteLength(content) };
   });
 
   await check('Unavailable download API leaves the complete selectable text visible', async () => {
