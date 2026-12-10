@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0E1F33">
-  <meta name="robots" content="noindex,nofollow">
-  <title>Build Your Growth Brief | ShoreList Business Lab</title>
-  <meta name="description" content="Explore a dated snapshot of ShoreList website, logo and site care services. Choose your goals and download an unsubmitted project brief.">
+  <meta name="robots" content="index,follow">
+  <title>Plan Your Business Project | ShoreList</title>
+  <meta name="description" content="Plan a website, logo refresh or optional site care with ShoreList. Review the scope and separate costs, then send a project enquiry when you are ready.">
   <link rel="canonical" href="https://shorelist.net/business-brief.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Your next business project, made clearer | ShoreList">
@@ -101,7 +101,7 @@
     p { margin: 0 0 16px; }
     .hero-note { max-width: 350px; color: var(--ink-muted); }
     .hero-note p:last-child { margin-bottom: 0; }
-    .prototype { font-size: .82rem; }
+    .scope-note { font-size: .88rem; }
     .intro-rule {
       display: flex;
       flex-wrap: wrap;
@@ -120,7 +120,7 @@
       grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
       align-items: start;
       gap: 32px;
-      padding-bottom: 56px;
+      padding-bottom: 36px;
     }
     .selection, .brief { min-width: 0; }
     .section-note { color: var(--ink-muted); font-size: .92rem; }
@@ -179,9 +179,11 @@
     .service-list h3 { font-size: 1.35rem; margin-bottom: 8px; }
     .service-list p { margin: 0 0 8px; font-size: .86rem; }
     .service-list .line-price { font-weight: 650; }
+    .scope-detail summary { min-height: 44px; padding-block: 10px; font-size: .82rem; }
     .pending { margin-top: 22px; padding: 15px; border-left: 3px solid var(--sand); background: rgba(217, 199, 163, .1); font-size: .87rem; }
     .brief-limit { margin-top: 22px; font-size: .8rem; }
-    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 25px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .main-action { width: 100%; margin-top: 24px; }
     .button {
       display: inline-flex;
       align-items: center;
@@ -224,6 +226,33 @@
     .questions h2 { font-size: 1.8rem; }
     .question-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin: 25px 0 0; padding-left: 20px; }
     .question-list li { padding-left: 4px; font-size: .91rem; }
+    .planning-notes { padding-block: 15px 22px; border-top: 1px solid var(--line); }
+    .planning-notes > summary { min-height: 44px; padding-block: 11px; font-size: .92rem; font-weight: 600; }
+    .planning-notes p { font-size: .86rem; color: var(--ink-muted); }
+    .enquiry { max-width: 850px; margin: 0 auto 40px; }
+    .enquiry-heading { display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; align-items: start; }
+    .plain-button { min-height: 44px; padding: 9px 15px; border: 1px solid var(--navy); background: transparent; color: var(--navy); font-weight: 600; }
+    .review-card { margin-block: 20px 28px; padding: 23px 26px; background: var(--navy); color: var(--sailcloth); }
+    .review-card p { margin: 0 0 8px; }
+    .review-card summary { min-height: 44px; padding-block: 11px; font-size: .86rem; }
+    .review-card :focus-visible { outline-color: var(--glass); }
+    .enquiry-form { padding: 30px; background: var(--paper); border: 1px solid var(--line); }
+    .contact-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+    .contact-grid label { display: block; font-size: .88rem; font-weight: 600; }
+    .contact-grid input, .contact-grid textarea {
+      width: 100%; min-height: 48px; margin-top: 7px; padding: 12px;
+      border: 1px solid var(--ink-muted); border-radius: 0; background: white; color: var(--navy);
+      font: 1rem/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .contact-grid textarea { min-height: 110px; }
+    .full-width { grid-column: 1 / -1; }
+    .field-note { font-size: .8rem; font-weight: 400; color: var(--ink-muted); }
+    .enquiry-form .button { margin-top: 24px; background: var(--navy); color: var(--sailcloth); }
+    .form-status { margin: 18px 0 0; font-size: .9rem; }
+    .privacy-note { margin-top: 16px; font-size: .81rem; color: var(--ink-muted); }
+    .enquiry-form a, .enquiry-email { display: inline-flex; align-items: center; min-height: 44px; }
+    input[aria-invalid="true"] { border: 2px solid var(--navy); }
+    fieldset:disabled { opacity: .8; }
     footer { border-top: 1px solid var(--line); padding-block: 24px 35px; font-size: .8rem; color: var(--ink-muted); }
     footer p { margin: 0; }
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
@@ -233,6 +262,7 @@
       .hero-note { max-width: 600px; }
       .workspace { grid-template-columns: 1fr; }
       .static-cards, .question-list { grid-template-columns: 1fr; gap: 16px; }
+      .contact-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 480px) {
       .wrap { width: calc(100% - 32px); }
@@ -250,6 +280,7 @@
       .actions { flex-direction: column; }
       .button { width: 100%; }
       .intro-rule { align-items: flex-start; }
+      .enquiry-form, .review-card { padding: 22px 18px; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     @media print {
@@ -271,12 +302,12 @@
   <main class="wrap" id="main" tabindex="-1">
     <section class="hero" aria-labelledby="hero-title">
       <div>
-        <p class="eyebrow">Wilmington, North Carolina / Growth Brief</p>
-        <h1 id="hero-title">A clearer next step for your business.</h1>
+        <p class="eyebrow">Wilmington, North Carolina / Project planning</p>
+        <h1 id="hero-title">Plan your next business project.</h1>
       </div>
       <div class="hero-note">
-        <p>Choose what you want to improve. Explore a starting scope and take a brief with you.</p>
-        <p class="prototype"><strong>Working prototype.</strong> This is a rules-based selector, not an automated site audit or a quote.</p>
+        <p>Choose your priorities, review the scope, and take a clear brief into your project enquiry.</p>
+        <p class="scope-note">Your final scope, schedule and price are confirmed in writing.</p>
       </div>
     </section>
     <div class="intro-rule">
@@ -287,7 +318,7 @@
     <section class="static-guide" id="static-guide" aria-labelledby="static-heading">
       <h2 id="static-heading">Three starting points.</h2>
       <p>These scopes are a dated catalog snapshot. Confirm current scope and price with ShoreList before deciding.</p>
-      <noscript><p><strong>JavaScript is off.</strong> The selector and download need JavaScript. You can still review the services below and use the project enquiry link.</p></noscript>
+      <noscript><p><strong>JavaScript is off.</strong> You can review the starting scopes below, then email your project details to <a class="enquiry-email" href="mailto:rj@shorelist.net">rj@shorelist.net</a>.</p></noscript>
       <div class="static-cards">
         <article>
           <h3>Starter Website</h3>
@@ -308,10 +339,10 @@
       <a class="text-link" href="/business#start">Open the project enquiry form</a>
     </section>
 
-    <section class="workspace" id="brief-workspace" aria-label="Build your growth brief" hidden>
+    <section class="workspace" id="brief-workspace" aria-label="Plan your project" hidden>
       <div class="selection">
-        <p class="eyebrow">Your priorities</p>
-        <h2>What needs attention?</h2>
+        <p class="eyebrow">1. Choose your priorities</p>
+        <h2 id="project-goals-heading" tabindex="-1">What would you like to improve?</h2>
         <p class="section-note">Choose any that fit. Each goal adds one service at most.</p>
         <fieldset>
           <legend>Select your project goals</legend>
@@ -343,31 +374,33 @@
         <div class="monthly-choice">
           <label for="include-monthly">
             <input type="checkbox" id="include-monthly" aria-describedby="monthly-description">
-            <span>Include monthly services in my brief.</span>
+            <span>Include Site Care in my brief.</span>
           </label>
-          <p id="monthly-description">Off by default. Site Care is included only when you choose its goal and this option. This does not enroll you in a plan.</p>
+          <p id="monthly-description">Off by default. Choose its goal and this option to add Site Care. This does not start a subscription.</p>
         </div>
         <div class="next-step">
           <h3>A starting point you can keep.</h3>
-          <p>Your selections stay on this page. The tool does not submit an enquiry or save to an account. Download your brief, then bring it to the project enquiry form when you are ready.</p>
-          <a class="text-link" href="/business#start">Open the project enquiry form</a>
+          <p>Download or copy your brief at any time. Your selections stay on this page until you choose to send an enquiry.</p>
+          <a class="text-link" href="/business#prices">Explore the full service catalog</a>
         </div>
       </div>
 
       <aside class="brief" aria-labelledby="brief-heading">
-        <p class="eyebrow">Your working brief</p>
-        <h2 id="brief-heading">Make room for what matters.</h2>
-        <p class="brief-subtitle">Selected catalog services. No payment or booking is made here.</p>
+        <p class="eyebrow">2. Review your starting scope</p>
+        <h2 id="brief-heading">Your project brief</h2>
+        <p class="brief-subtitle">A planning estimate from the published service catalog.</p>
         <div class="totals" aria-label="Separate cost totals">
-          <div><span class="total-label">One-time scope</span><strong class="total-value" id="one-time-total">$0</strong><span class="total-period">one time</span></div>
-          <div><span class="total-label">Optional ongoing scope</span><strong class="total-value" id="monthly-total">$0</strong><span class="total-period">per month</span></div>
+          <div><span class="total-label">Project estimate</span><strong class="total-value" id="one-time-total">$0</strong><span class="total-period">one time</span></div>
+          <div><span class="total-label">Optional monthly service</span><strong class="total-value" id="monthly-total">$0</strong><span class="total-period">per month</span></div>
         </div>
         <p class="empty" id="empty-state">Choose a goal to see its scope here. Nothing is selected yet.</p>
         <ul class="service-list" id="service-list" aria-label="Selected services"></ul>
-        <p class="pending" id="monthly-pending" hidden>Site Care is a saved goal for this page, but its monthly service is excluded. Opt in to monthly services to include its scope and price.</p>
-        <p class="brief-limit">This snapshot may change. Any taxes, domain costs, paid software and other third-party costs are not calculated here. Final scope and price need written confirmation.</p>
+        <p class="pending" id="monthly-pending" hidden>Site Care matches your selected goal but is excluded from the estimate. Opt in to monthly services to include its scope and price.</p>
+        <p class="brief-limit">Estimate in USD. Taxes, domain fees, paid software and other third-party costs are confirmed in your written quote. No payment is taken here.</p>
+        <button class="button main-action" type="button" id="continue-enquiry" disabled>Continue to project enquiry</button>
         <div class="actions">
-          <button class="button" type="button" id="download-brief" disabled>Download my brief</button>
+          <button class="button secondary" type="button" id="download-brief" disabled>Download brief</button>
+          <button class="button secondary" type="button" id="copy-brief-button" disabled>Copy brief</button>
           <button class="button secondary" type="button" id="clear-brief">Clear selections</button>
         </div>
         <p class="status" id="brief-status" role="status" aria-live="polite" aria-atomic="true">No services selected.</p>
@@ -379,19 +412,58 @@
       </aside>
     </section>
 
-    <section class="questions" aria-labelledby="questions-heading">
-      <p class="eyebrow">Before a project starts</p>
-      <h2>Three questions to bring with you.</h2>
+    <section class="enquiry" id="enquiry-step" aria-labelledby="enquiry-heading" hidden>
+      <div class="enquiry-heading">
+        <div>
+          <p class="eyebrow">3. Start a conversation</p>
+          <h2 id="enquiry-heading" tabindex="-1">Tell us about your project.</h2>
+        </div>
+        <button class="plain-button" type="button" id="edit-selections">Edit my selections</button>
+      </div>
+      <p>Your brief is ready to include. Add your contact details and send when you are ready. This requests a conversation, not an order or subscription.</p>
+      <div class="review-card">
+        <p id="enquiry-summary"></p>
+        <p id="enquiry-totals"></p>
+        <details id="review-details">
+          <summary>Review the full brief included with your enquiry</summary>
+          <label class="sr-only" for="enquiry-brief">Project brief to be sent</label>
+          <textarea id="enquiry-brief" form="project-enquiry" name="message" readonly spellcheck="false"></textarea>
+        </details>
+      </div>
+      <form class="enquiry-form" id="project-enquiry" action="https://formspree.io/f/xeevzzqd" method="POST" novalidate>
+        <fieldset id="enquiry-fields" disabled>
+          <legend>Your contact details</legend>
+          <div class="contact-grid">
+            <label for="contact-name">Your name<input id="contact-name" name="name" required maxlength="100" autocomplete="name"></label>
+            <label for="contact-business">Business name<input id="contact-business" name="business" required maxlength="160" autocomplete="organization"></label>
+            <label class="full-width" for="contact-email">Email<input id="contact-email" name="email" type="email" required maxlength="254" autocomplete="email" aria-describedby="email-use"></label>
+            <label class="full-width" for="contact-notes">Anything else? <span class="field-note">Optional, up to 1,200 characters</span><textarea id="contact-notes" name="notes" rows="3" maxlength="1200" placeholder="A goal, a deadline, or a question about the scope."></textarea></label>
+          </div>
+          <label hidden aria-hidden="true">Leave this empty<input name="_gotcha" tabindex="-1" autocomplete="off"></label>
+          <button class="button" type="submit" id="send-enquiry">Send enquiry</button>
+        </fieldset>
+        <p class="form-status" id="enquiry-status" role="status" aria-live="polite" aria-atomic="true" tabindex="-1">Nothing is sent until you choose Send enquiry.</p>
+        <p class="privacy-note" id="email-use">Your contact details, notes and reviewed brief are sent to ShoreList through Formspree to answer this enquiry. <a href="/legal">Privacy and terms</a></p>
+        <p class="privacy-note">Prefer email? Download your brief and attach it to an email to <a href="mailto:rj@shorelist.net">rj@shorelist.net</a>.</p>
+      </form>
+      <button class="plain-button" type="button" id="start-another" hidden>Start another project brief</button>
+    </section>
+
+    <details class="planning-notes">
+      <summary>How this planner works</summary>
+      <p>This rules-based selector matches your goals to a dated service catalog. It does not inspect or audit your website. The estimate supports a conversation; your scope, schedule, price and any third-party costs need written confirmation.</p>
+      <p>Before a project starts, we will need to confirm:</p>
       <ol class="question-list">
         <li>What should a customer be able to do after visiting your website?</li>
         <li>Which photos, copy and brand files do you already own or have permission to use?</li>
         <li>What must be confirmed about scope, accounts, timing and ongoing costs?</li>
       </ol>
-    </section>
+      <p>Search rankings, sales and social reach depend on factors beyond a project brief. No particular result is promised.</p>
+    </details>
   </main>
   <footer class="wrap">
-    <p>ShoreList Business Lab. A planning tool for Wilmington and the beaches.</p>
-    <p>Rules-based selections. No automated diagnosis, results promise or order.</p>
+    <p>ShoreList LLC. Websites, identity and local visibility for Wilmington and the beaches.</p>
+    <a class="text-link" href="/business">Explore ShoreList for Business</a>
   </footer>
 
   <script type="application/json" id="brief-catalog">
@@ -469,12 +541,11 @@
     function buildText(state) {
       var selection = calculate(state);
       var lines = [
-        'SHORELIST GROWTH BRIEF',
-        'Unsubmitted working brief. Not a quote, order, enrollment or automated site audit.',
+        'SHORELIST PROJECT BRIEF',
+        'Planning estimate. Not a quote, order, enrollment or automated site audit.',
         '',
         'Catalog snapshot: ' + catalog.snapshotDate,
         'Source: ' + catalog.sourceUrl,
-        'Source revision: ' + catalog.sourceRevision,
         'Currency: ' + catalog.currency,
         '',
         'PROJECT GOALS'
@@ -503,9 +574,45 @@
       lines.push('', 'LIMITS AND NEXT STEP');
       lines.push('This rules-based selector uses a dated catalog snapshot. It has not inspected a website or diagnosed a business.');
       lines.push('Taxes, domain costs, paid software and other third-party costs are not calculated. Any additions need written confirmation.');
-      lines.push('No information has been sent to ShoreList by this tool. Bring this brief to the project enquiry form: https://shorelist.net/business#start');
+      lines.push('Preparing, copying or downloading this brief does not send an enquiry. Use Send enquiry on the planner, or attach this brief to an email to rj@shorelist.net.');
       lines.push('No sales, search ranking or social reach result is promised.');
       return lines.join('\n') + '\n';
+    }
+
+    function buildInquiry(state, fields) {
+      var values = fields || {};
+      var name = String(values.name || '').trim();
+      var business = String(values.business || '').trim();
+      var email = String(values.email || '').trim();
+      var notes = String(values.notes || '').trim();
+      var errors = [];
+      if (!name || name.length > 100) errors.push({ field: 'name', message: 'Add your name, up to 100 characters.' });
+      if (!business || business.length > 160) errors.push({ field: 'business', message: 'Add your business name, up to 160 characters.' });
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || email.length > 254) errors.push({ field: 'email', message: 'Add a valid email address.' });
+      if (notes.length > 1200) errors.push({ field: 'notes', message: 'Keep your additional notes within 1,200 characters.' });
+      var result = calculate(state);
+      if (!result.goals.length) errors.push({ field: 'goals', message: 'Choose at least one project goal before sending an enquiry.' });
+      if (String(values._gotcha || '').trim()) errors.push({ field: 'form', message: 'This enquiry cannot be sent. Please use the email option below.' });
+      if (errors.length) return { valid: false, errors: errors, payload: null };
+      var brief = buildText(state);
+      var services = result.services.map(function (service) { return service.name; }).join(', ') || 'Not sure yet';
+      return {
+        valid: true,
+        errors: [],
+        brief: brief,
+        payload: {
+          name: name,
+          business: business,
+          email: email,
+          phone: '',
+          service: services,
+          budget: '',
+          message: brief + (notes ? '\nADDITIONAL NOTES\n' + notes + '\n' : ''),
+          list: 'Business inquiry',
+          source: '/business-brief.html',
+          _subject: 'ShoreList business inquiry: ' + services + ' (' + business + ')'
+        }
+      };
     }
 
     root.ShoreListBrief = Object.freeze({
@@ -513,7 +620,8 @@
       money: money,
       initialState: initialState,
       calculate: calculate,
-      buildText: buildText
+      buildText: buildText,
+      buildInquiry: buildInquiry
     });
   }(window));
   </script>
@@ -529,6 +637,20 @@
     var status = document.getElementById('brief-status');
     var copyPanel = document.getElementById('copy-brief');
     var briefText = document.getElementById('brief-text');
+    var copyButton = document.getElementById('copy-brief-button');
+    var continueButton = document.getElementById('continue-enquiry');
+    var clearButton = document.getElementById('clear-brief');
+    var workspace = document.getElementById('brief-workspace');
+    var enquiryStep = document.getElementById('enquiry-step');
+    var enquiryForm = document.getElementById('project-enquiry');
+    var enquiryFields = document.getElementById('enquiry-fields');
+    var enquiryBrief = document.getElementById('enquiry-brief');
+    var enquiryStatus = document.getElementById('enquiry-status');
+    var sendButton = document.getElementById('send-enquiry');
+    var editButton = document.getElementById('edit-selections');
+    var startAnother = document.getElementById('start-another');
+    var sending = false;
+    var accepted = false;
 
     function readState() {
       return {
@@ -545,6 +667,7 @@
     }
 
     function render() {
+      if (sending || accepted) return;
       var state = readState();
       var result = model.calculate(state);
       while (serviceList.firstChild) serviceList.removeChild(serviceList.firstChild);
@@ -553,7 +676,11 @@
         item.setAttribute('data-service', service.id);
         appendText(item, 'h3', service.name);
         appendText(item, 'p', model.money(service.amountCents) + (service.billing === 'monthly' ? ' per month' : ' one time'), 'line-price');
-        appendText(item, 'p', service.scope);
+        var scope = document.createElement('details');
+        scope.className = 'scope-detail';
+        appendText(scope, 'summary', 'Included scope');
+        appendText(scope, 'p', service.scope);
+        item.appendChild(scope);
         serviceList.appendChild(item);
       });
       document.getElementById('one-time-total').textContent = model.money(result.oneTimeCents);
@@ -562,19 +689,26 @@
       document.getElementById('empty-state').textContent = result.excludedMonthly.length ? 'No services included yet. Your Site Care goal needs a monthly opt-in.' : 'Choose a goal to see its scope here. Nothing is selected yet.';
       document.getElementById('monthly-pending').hidden = result.excludedMonthly.length === 0;
       downloadButton.disabled = result.goals.length === 0;
+      copyButton.disabled = result.goals.length === 0;
+      continueButton.disabled = result.goals.length === 0;
+      sendButton.disabled = result.goals.length === 0;
       copyPanel.hidden = result.goals.length === 0;
       briefText.value = result.goals.length ? model.buildText(state) : '';
+      enquiryBrief.value = briefText.value;
+      document.getElementById('enquiry-summary').textContent = result.services.length ? result.services.map(function (service) { return service.name; }).join(' + ') : 'Site Care goal to discuss. No monthly service included.';
+      document.getElementById('enquiry-totals').textContent = model.money(result.oneTimeCents) + ' one time / ' + model.money(result.monthlyCents) + ' per month. Final scope and price confirmed in writing.';
       if (!result.goals.length) copyPanel.open = false;
       status.textContent = result.services.length + (result.services.length === 1 ? ' service' : ' services') + ' included. ' + model.money(result.oneTimeCents) + ' one time; ' + model.money(result.monthlyCents) + ' per month.' + (result.excludedMonthly.length ? ' Site Care is excluded until you opt in.' : '');
     }
 
     goalInputs.forEach(function (input) { input.addEventListener('change', render); });
     monthlyInput.addEventListener('change', render);
-    document.getElementById('clear-brief').addEventListener('click', function () {
+    clearButton.addEventListener('click', function () {
+      if (sending || accepted) return;
       goalInputs.forEach(function (input) { input.checked = false; });
       monthlyInput.checked = false;
       render();
-      status.textContent = 'Selections cleared. Monthly services are off. Nothing has been sent.';
+      status.textContent = 'Selections cleared. Monthly services are off.';
     });
     downloadButton.addEventListener('click', function () {
       var state = readState();
@@ -590,15 +724,133 @@
         link.click();
         document.body.removeChild(link);
         setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-        status.textContent = 'Brief prepared for download. It has not been sent to ShoreList. You can also read or copy it below.';
+        status.textContent = 'Brief prepared for download. Downloading does not send an enquiry. You can also read or copy it below.';
       } catch (error) {
         copyPanel.open = true;
         status.textContent = 'The download could not start. Your complete brief is below; select and copy its text.';
       }
     });
+
+    copyButton.addEventListener('click', function () {
+      if (!readState().goals.length) return;
+      var text = model.buildText(readState());
+      function manualCopy() {
+        copyPanel.open = true;
+        briefText.focus();
+        briefText.select();
+        status.textContent = 'Your brief is selected below. Use your device copy command.';
+      }
+      if (!navigator.clipboard || !navigator.clipboard.writeText) { manualCopy(); return; }
+      navigator.clipboard.writeText(text).then(function () {
+        status.textContent = 'Project brief copied. Copying does not send an enquiry.';
+      }).catch(manualCopy);
+    });
+
+    continueButton.addEventListener('click', function () {
+      if (!readState().goals.length || sending || accepted) return;
+      render();
+      workspace.hidden = true;
+      enquiryStep.hidden = false;
+      enquiryFields.disabled = false;
+      document.getElementById('enquiry-heading').focus();
+    });
+    editButton.addEventListener('click', function () {
+      if (sending || accepted) return;
+      enquiryStep.hidden = true;
+      workspace.hidden = false;
+      document.getElementById('project-goals-heading').focus();
+    });
+
+    function setSending(value) {
+      sending = value;
+      var locked = sending || accepted;
+      goalInputs.forEach(function (input) { input.disabled = locked; });
+      monthlyInput.disabled = locked;
+      clearButton.disabled = locked;
+      continueButton.disabled = locked || !readState().goals.length;
+      editButton.disabled = locked;
+      enquiryFields.disabled = locked;
+      enquiryForm.setAttribute('aria-busy', sending ? 'true' : 'false');
+      sendButton.textContent = sending ? 'Sending enquiry...' : accepted ? 'Enquiry accepted' : 'Send enquiry';
+      sendButton.disabled = locked || !readState().goals.length;
+    }
+
+    enquiryForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      if (sending || accepted) return;
+      var fields = {};
+      ['name', 'business', 'email', 'notes', '_gotcha'].forEach(function (name) {
+        fields[name] = enquiryForm.elements[name].value;
+      });
+      ['name', 'business', 'email', 'notes'].forEach(function (name) { enquiryForm.elements[name].removeAttribute('aria-invalid'); });
+      var inquiry = model.buildInquiry(readState(), fields);
+      if (!inquiry.valid) {
+        enquiryStatus.textContent = inquiry.errors[0].message;
+        inquiry.errors.forEach(function (error) {
+          if (enquiryForm.elements[error.field]) enquiryForm.elements[error.field].setAttribute('aria-invalid', 'true');
+        });
+        var invalidField = enquiryForm.elements[inquiry.errors[0].field];
+        if (invalidField) invalidField.focus(); else enquiryStatus.focus();
+        return;
+      }
+      if (inquiry.brief !== enquiryBrief.value) {
+        render();
+        document.getElementById('review-details').open = true;
+        enquiryStatus.textContent = 'Your selections changed. Review the updated brief before sending.';
+        enquiryBrief.focus();
+        return;
+      }
+      if (typeof fetch !== 'function' || typeof AbortController !== 'function') {
+        enquiryStatus.textContent = 'This browser cannot send the enquiry here. Download your brief and use the email option below.';
+        enquiryStatus.focus();
+        return;
+      }
+      // Capture the exact reviewed payload before disabling every editable control.
+      var body = JSON.stringify(inquiry.payload);
+      var controller = new AbortController();
+      var timer = setTimeout(function () { controller.abort(); }, 15000);
+      setSending(true);
+      enquiryStatus.textContent = 'Sending the contact details and brief you reviewed...';
+      fetch('https://formspree.io/f/xeevzzqd', {
+        method: 'POST',
+        headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+        body: body,
+        signal: controller.signal
+      }).then(function (response) {
+        if (!response.ok) {
+          var error = new Error('Provider did not accept the enquiry');
+          error.httpStatus = response.status;
+          throw error;
+        }
+        accepted = true;
+        enquiryStatus.textContent = 'The enquiry service accepted your submission. This confirms submission, not a booking or agreed quote. You can keep a copy of your brief.';
+        startAnother.hidden = false;
+      }).catch(function (error) {
+        enquiryStatus.textContent = error.httpStatus
+          ? 'The enquiry was not accepted right now. Your details are still here. Try later or use the email option below.'
+          : 'Receipt could not be confirmed. Your details are still here. Please email ShoreList to check before sending again.';
+      }).then(function () {
+        clearTimeout(timer);
+        setSending(false);
+        enquiryStatus.focus();
+      });
+    });
+
+    startAnother.addEventListener('click', function () {
+      if (sending) return;
+      accepted = false;
+      enquiryForm.reset();
+      startAnother.hidden = true;
+      setSending(false);
+      clearButton.click();
+      enquiryStep.hidden = true;
+      workspace.hidden = false;
+      enquiryStatus.textContent = 'Nothing is sent until you choose Send enquiry.';
+      document.getElementById('project-goals-heading').focus();
+    });
     render();
     document.getElementById('static-guide').hidden = true;
-    document.getElementById('brief-workspace').hidden = false;
+    workspace.hidden = false;
     window.addEventListener('pageshow', render);
   }());
   </script>

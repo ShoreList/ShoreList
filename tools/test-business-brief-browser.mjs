@@ -18,7 +18,7 @@ const output = path.resolve(outputIndex === -1 ? path.join(root, 'artifacts/busi
 await fs.mkdir(output, { recursive: true });
 // A fresh directory prevents a previous run's file from making a failed download pass.
 const downloadDirectory = await fs.mkdtemp(path.join(output, 'downloads-'));
-const report = { startedAt: new Date().toISOString(), scope: 'Standalone Growth Brief preview, local Chromium fixture; not production or field performance.', checks: [], screenshots: [], errors: [] };
+const report = { startedAt: new Date().toISOString(), scope: 'Project planner in local Chromium. Enquiry endpoint is intercepted: no live submissions, inbox delivery, production or field-performance claim.', checks: [], screenshots: [], errors: [] };
 const headers = await fs.readFile(path.join(root, '_headers'), 'utf8');
 const csp = headers.match(/^\s*Content-Security-Policy:\s*(.+)$/m)?.[1];
 assert.ok(csp, 'test applies the repository CSP');
@@ -61,6 +61,63 @@ async function totals(page) {
     monthly: document.querySelector('#monthly-total').textContent,
     items: [...document.querySelectorAll('#service-list li')].map(item => item.dataset.service)
   }));
+}
+
+// Every enquiry request is intercepted. This harness must never contact the live inbox.
+async function formFixture() {
+  const page = await browser.newPage();
+  page.setDefaultTimeout(25000);
+  await page.setViewport({ width: 390, height: 844 });
+  const fixture = { page, mode: 'success', posts: [], pending: [], unexpected: [], errors: [] };
+  page.on('pageerror', error => fixture.errors.push(error.message));
+  await page.evaluateOnNewDocument(() => {
+    window.__cspViolations = [];
+    document.addEventListener('securitypolicyviolation', event => window.__cspViolations.push(event.violatedDirective));
+  });
+  const cors = { 'access-control-allow-origin': origin, 'access-control-allow-methods': 'POST, OPTIONS', 'access-control-allow-headers': 'content-type, accept' };
+  fixture.respond = request => request.respond({ status: 200, headers: cors, contentType: 'application/json', body: JSON.stringify({ ok: true }) });
+  await page.setRequestInterception(true);
+  page.on('request', request => {
+    if (request.url().startsWith(origin) || request.url().startsWith('blob:')) { request.continue(); return; }
+    if (request.url() !== 'https://formspree.io/f/xeevzzqd') {
+      fixture.unexpected.push(request.url());
+      request.abort();
+      return;
+    }
+    if (request.method() === 'OPTIONS') {
+      request.respond({ status: 204, headers: cors });
+      return;
+    }
+    if (request.method() !== 'POST') { fixture.unexpected.push(request.method()); request.abort(); return; }
+    fixture.posts.push(JSON.parse(request.postData()));
+    if (fixture.mode === 'hold') { fixture.pending.push(request); return; }
+    if (fixture.mode === 'network') { request.abort('failed'); return; }
+    const status = typeof fixture.mode === 'number' ? fixture.mode : 200;
+    request.respond({ status, headers: cors, contentType: 'application/json', body: JSON.stringify(status === 200 ? { ok: true } : { errors: [{ message: 'Mock provider failure' }] }) });
+  });
+  await page.goto(url, { waitUntil: 'networkidle0' });
+  await page.click('#goal-website');
+  await page.click('#goal-brand');
+  await page.click('#goal-care');
+  await page.click('#include-monthly');
+  assert.equal(fixture.posts.length, 0);
+  await page.click('#continue-enquiry');
+  assert.equal(await page.evaluate(() => document.activeElement?.id), 'enquiry-heading');
+  assert.equal(await page.$eval('#brief-workspace', element => element.hidden), true);
+  assert.equal(await page.$eval('#enquiry-step', element => element.hidden), false);
+  fixture.brief = await page.$eval('#enquiry-brief', element => element.value);
+  fixture.fill = async () => {
+    await page.type('#contact-name', 'Test Customer');
+    await page.type('#contact-business', 'Test Business');
+    await page.type('#contact-email', 'test@example.com');
+    await page.type('#contact-notes', 'Test note, never sent to the live endpoint.');
+  };
+  fixture.verifyIsolation = async () => {
+    assert.deepEqual(fixture.unexpected, []);
+    assert.deepEqual(fixture.errors, []);
+    assert.deepEqual(await page.evaluate(() => window.__cspViolations), []);
+  };
+  return fixture;
 }
 
 try {
@@ -162,7 +219,7 @@ try {
     assert.match(content, /One-time total: \$1,900\nMonthly total: \$129 per month/);
     assert.match(content, /https:\/\/shorelist.net\/business#prices/);
     assert.match(content, /2026-12-09/);
-    assert.match(content, /No information has been sent to ShoreList/);
+    assert.match(content, /Preparing, copying or downloading this brief does not send an enquiry/);
     assert.match(content, /QUESTIONS BEFORE A QUOTE/);
     assert.equal(content, await page.$eval('#brief-text', element => element.value));
     return { file: path.relative(output, downloaded), bytes: Buffer.byteLength(content) };
@@ -175,6 +232,23 @@ try {
     assert.match(await page.$eval('#brief-status', element => element.textContent), /download could not start/);
     assert.match(await page.$eval('#brief-text', element => element.value), /One-time total: \$1,900/);
     await page.evaluate(() => { URL.createObjectURL = window.originalCreateObjectURL; delete window.originalCreateObjectURL; });
+  });
+
+  await check('Copy writes the full brief to the browser clipboard and denial selects a manual fallback', async () => {
+    await browser.defaultBrowserContext().overridePermissions(origin, ['clipboard-read', 'clipboard-write']);
+    await page.click('#copy-brief-button');
+    await page.waitForFunction(() => document.querySelector('#brief-status').textContent.includes('Project brief copied'));
+    const clipboard = await page.evaluate(() => navigator.clipboard.readText());
+    assert.equal(clipboard, await page.$eval('#brief-text', element => element.value));
+    await page.evaluate(() => {
+      Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: () => Promise.reject(new Error('Test clipboard denial')) } });
+    });
+    await page.click('#copy-brief-button');
+    await page.waitForFunction(() => document.querySelector('#brief-status').textContent.includes('Use your device copy command'));
+    assert.equal(await page.evaluate(() => document.activeElement?.id), 'brief-text');
+    assert.equal(await page.$eval('#brief-text', element => element.selectionEnd - element.selectionStart), clipboard.length);
+    await page.evaluate(() => { delete navigator.clipboard; });
+    return { clipboardCharacters: clipboard.length };
   });
 
   await check('Opting out removes monthly scope from screen and export', async () => {
@@ -239,7 +313,8 @@ try {
     assert.equal(await noJs.$eval('#brief-workspace', element => element.hidden), true);
     assert.match(await noJs.$eval('body', element => element.innerText), /JavaScript is off/);
     assert.match(await noJs.$eval('#static-guide', element => element.innerText), /\$1,450/);
-    assert.equal(await noJs.$eval('#static-guide a', element => element.getAttribute('href')), '/business#start');
+    assert.equal(await noJs.$eval('noscript a', element => element.getAttribute('href')), 'mailto:rj@shorelist.net');
+    assert.equal(await noJs.$eval('#enquiry-step', element => element.hidden), true);
     await screenshot(noJs, '390-no-javascript.png');
     await noJs.close();
   });
@@ -249,6 +324,154 @@ try {
     assert.ok(requests.every(request => request.method === 'GET'), 'all observed requests are GET');
     assert.deepEqual(report.errors, []);
     return { externalRequests: externalRequests.length, requests: requests.length, mutations: 0 };
+  });
+
+  await check('Enquiry is progressively revealed with an editable return path and fits every required width', async () => {
+    const fixture = await formFixture();
+    try {
+      const measurements = [];
+      for (const width of [320, 360, 375, 390, 402, 430, 768, 1024, 1440, 1920]) {
+        await fixture.page.setViewport({ width, height: 844 });
+        const extent = await fixture.page.evaluate(() => document.documentElement.scrollWidth);
+        assert.ok(extent <= width, `${width}px enquiry overflow: ${extent}`);
+        measurements.push({ width, document: extent });
+      }
+      await fixture.page.setViewport({ width: 390, height: 844 });
+      await screenshot(fixture.page, '390-enquiry.png');
+      await fixture.page.setViewport({ width: 1280, height: 800 });
+      await screenshot(fixture.page, '1280-enquiry.png');
+      await fixture.page.click('#edit-selections');
+      assert.equal(await fixture.page.evaluate(() => document.activeElement?.id), 'project-goals-heading');
+      assert.equal(await fixture.page.$eval('#enquiry-step', element => element.hidden), true);
+      assert.deepEqual(await totals(fixture.page), { oneTime: '$1,900', monthly: '$129', items: ['website', 'brand', 'care'] });
+      assert.equal(fixture.posts.length, 0);
+      await fixture.verifyIsolation();
+      return measurements;
+    } finally { await fixture.page.close(); }
+  });
+
+  await check('Invalid enquiry focuses the missing field and makes no POST; typing and reviewing do not send', async () => {
+    const fixture = await formFixture();
+    try {
+      await fixture.page.click('#send-enquiry');
+      assert.equal(await fixture.page.evaluate(() => document.activeElement?.id), 'contact-name');
+      assert.equal(await fixture.page.$eval('#contact-name', element => element.getAttribute('aria-invalid')), 'true');
+      assert.equal(fixture.posts.length, 0);
+      await fixture.fill();
+      await fixture.page.$eval('#contact-email', element => { element.value = 'invalid'; });
+      await fixture.page.click('#send-enquiry');
+      assert.equal(await fixture.page.evaluate(() => document.activeElement?.id), 'contact-email');
+      assert.equal(fixture.posts.length, 0);
+      await fixture.verifyIsolation();
+    } finally { await fixture.page.close(); }
+  });
+
+  await check('Successful mocked submission sends exactly the reviewed brief with the existing payload schema', async () => {
+    const fixture = await formFixture();
+    try {
+      await fixture.fill();
+      assert.equal(fixture.posts.length, 0);
+      await fixture.page.click('#send-enquiry');
+      await fixture.page.waitForFunction(() => document.querySelector('#enquiry-status').textContent.includes('accepted your submission'));
+      assert.equal(fixture.posts.length, 1);
+      const payload = fixture.posts[0];
+      assert.equal(payload.name, 'Test Customer');
+      assert.equal(payload.business, 'Test Business');
+      assert.equal(payload.email, 'test@example.com');
+      assert.equal(payload.message, fixture.brief + '\nADDITIONAL NOTES\nTest note, never sent to the live endpoint.\n');
+      assert.equal(payload.service, 'Starter Website, Logo Refresh, Site Care');
+      assert.equal(payload.list, 'Business inquiry');
+      assert.equal(payload.source, '/business-brief.html');
+      assert.match(payload.message, /One-time total: \$1,900\nMonthly total: \$129 per month/);
+      assert.equal(await fixture.page.$eval('#send-enquiry', element => element.disabled), true);
+      assert.equal(await fixture.page.$eval('#project-enquiry', element => element.getAttribute('aria-busy')), 'false');
+      assert.doesNotMatch(await fixture.page.$eval('#enquiry-status', element => element.textContent), /We got it|inbox|will reply/);
+      await fixture.page.click('#start-another');
+      assert.deepEqual(await totals(fixture.page), { oneTime: '$0', monthly: '$0', items: [] });
+      assert.equal(await fixture.page.$eval('#contact-email', element => element.value), '');
+      await fixture.verifyIsolation();
+      return { mockPosts: fixture.posts.length, messageCharacters: payload.message.length, inboxDelivery: 'Not tested; endpoint intercepted.' };
+    } finally { await fixture.page.close(); }
+  });
+
+  await check('In-flight enquiry locks edits, prevents duplicate submissions and preserves its payload snapshot', async () => {
+    const fixture = await formFixture();
+    try {
+      await fixture.fill();
+      fixture.mode = 'hold';
+      await fixture.page.click('#send-enquiry');
+      for (let attempt = 0; attempt < 50 && fixture.posts.length === 0; attempt += 1) await delay(20);
+      assert.equal(fixture.posts.length, 1);
+      assert.equal(await fixture.page.$eval('#enquiry-fields', element => element.disabled), true);
+      assert.equal(await fixture.page.$eval('#goal-website', element => element.disabled), true);
+      assert.equal(await fixture.page.$eval('#edit-selections', element => element.disabled), true);
+      await fixture.page.evaluate(() => {
+        document.querySelector('#project-enquiry').requestSubmit();
+        document.querySelector('#project-enquiry').requestSubmit();
+        document.querySelector('#goal-website').checked = false;
+      });
+      await delay(150);
+      assert.equal(fixture.posts.length, 1);
+      assert.ok(fixture.posts[0].message.startsWith(fixture.brief));
+      assert.match(fixture.posts[0].message, /Starter Website: \$1,450 one time/);
+      await fixture.respond(fixture.pending[0]);
+      await fixture.page.waitForFunction(() => document.querySelector('#enquiry-status').textContent.includes('accepted your submission'));
+      assert.equal(await fixture.page.$eval('#enquiry-brief', element => element.value), fixture.brief);
+      await fixture.verifyIsolation();
+    } finally { await fixture.page.close(); }
+  });
+
+  await check('Changed unreviewed selections require a fresh review before any POST', async () => {
+    const fixture = await formFixture();
+    try {
+      await fixture.fill();
+      await fixture.page.$eval('#goal-care', element => { element.checked = false; });
+      await fixture.page.click('#send-enquiry');
+      assert.equal(fixture.posts.length, 0);
+      assert.match(await fixture.page.$eval('#enquiry-status', element => element.textContent), /Review the updated brief/);
+      assert.equal(await fixture.page.evaluate(() => document.activeElement?.id), 'enquiry-brief');
+      await fixture.verifyIsolation();
+    } finally { await fixture.page.close(); }
+  });
+
+  for (const responseMode of [429, 500, 'network']) {
+    await check(`Mocked ${responseMode} failure keeps the full enquiry editable without claiming acceptance`, async () => {
+      const fixture = await formFixture();
+      try {
+        await fixture.fill();
+        fixture.mode = responseMode;
+        await fixture.page.click('#send-enquiry');
+        await fixture.page.waitForFunction(() => document.querySelector('#project-enquiry').getAttribute('aria-busy') === 'false');
+        assert.equal(fixture.posts.length, 1);
+        assert.equal(await fixture.page.$eval('#contact-name', element => element.value), 'Test Customer');
+        assert.equal(await fixture.page.$eval('#contact-email', element => element.value), 'test@example.com');
+        assert.equal(await fixture.page.$eval('#enquiry-brief', element => element.value), fixture.brief);
+        assert.equal(await fixture.page.$eval('#enquiry-fields', element => element.disabled), false);
+        assert.equal(await fixture.page.$eval('#send-enquiry', element => element.disabled), false);
+        assert.equal(await fixture.page.$eval('#start-another', element => element.hidden), true);
+        assert.match(await fixture.page.$eval('#enquiry-status', element => element.textContent), /not accepted|could not be confirmed/);
+        await fixture.verifyIsolation();
+      } finally { await fixture.page.close(); }
+    });
+  }
+
+  await check('The real 15-second timeout aborts a held mock request and keeps the draft', async () => {
+    const fixture = await formFixture();
+    try {
+      await fixture.fill();
+      fixture.mode = 'hold';
+      const started = Date.now();
+      await fixture.page.click('#send-enquiry');
+      await fixture.page.waitForFunction(() => document.querySelector('#enquiry-status').textContent.includes('Receipt could not be confirmed'), { timeout: 25000 });
+      const elapsed = Date.now() - started;
+      assert.ok(elapsed >= 14500 && elapsed < 25000, `actual timeout took ${elapsed}ms`);
+      assert.equal(fixture.posts.length, 1);
+      assert.equal(await fixture.page.$eval('#enquiry-fields', element => element.disabled), false);
+      assert.equal(await fixture.page.$eval('#contact-email', element => element.value), 'test@example.com');
+      assert.equal(await fixture.page.$eval('#enquiry-brief', element => element.value), fixture.brief);
+      await fixture.verifyIsolation();
+      return { elapsedMs: elapsed, mockPosts: fixture.posts.length, liveRequests: 0 };
+    } finally { await fixture.page.close(); }
   });
 } catch (error) {
   report.checks.push({ name: 'Browser harness setup or execution', status: 'FAIL', error: error.message });

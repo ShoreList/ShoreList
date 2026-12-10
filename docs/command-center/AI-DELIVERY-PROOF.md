@@ -25,11 +25,23 @@ Three deliveries are a management learning threshold, not statistical proof of m
 | Main baseline | `5eec9ece98462e215b2ee1d3399526638b7bf741` | Current baseline at audit. Existing prices and scope must be rechecked before quoting. |
 | Sponsor reporting | [PR #555](https://github.com/ShoreList/ShoreList/pull/555), head `43a5f40928faf32da66e229867914c41f3b0c879` | Open draft. CI and Netlify preview succeeded. On December 9 at 10:40 p.m. EST an independent ChatGPT agent reran `node --check sponsor-slot.js` and `node --test tools/test-sponsor-reporting.mjs` with Node 24.22.3: both exit 0; 14 tests passed. Source blobs checked before execution. Actual GA4 receipt and paid-campaign results remain UNKNOWN. |
 | Studio showroom | [PR #556](https://github.com/ShoreList/ShoreList/pull/556), head `e8528ff4dbacbc612252811eb2b609739c580147` | Open draft. [Preview](https://deploy-preview-556--stellular-yeot-4f4d8a.netlify.app/studio-showroom.html) responded 200 and matched pinned HTML. Cloud-browser test exercised six industry/size combinations, explanatory action, Enter/Tab and visible focus at observed 1363 x 936. This is a fictional concept page, not a working enquiry, order or reservation system. |
-| Growth Brief | This branch, `business-brief.html` | Bounded rules-based selector, local export, three catalog services, separate one-time/monthly values and explicit monthly opt-in. Actual run results belong in the PR and the proof workflow artifact; source existence alone is not a passed test. No lead, order, subscription, payment or AI inference is created. |
+| Project planner | This branch, `business-brief.html` | V2 adds a progressive customer enquiry with an explicit send action to the existing Formspree endpoint, exact reviewed-scope payload, validation, duplicate protection and a 15-second abort. Local export and separate one-time/monthly values remain. An enquiry creates no order, subscription or payment. Actual provider acceptance and inbox receipt are separate evidence; mocked responses prove only browser handling. |
 
 Sponsor runtime blob: `0694f38e201959c42c3709c46f191f952f153b70`. Test blob: `7a345998b0b31a77e12e2be3345196dfb7f13828`.
 
 Studio preview SHA-256: `f175c2c0718eb07e9619f340bdd73df543502a533a8f17f3aef8684dfbf5f3a2`. Its inner phone layout is 390 px; that does not establish a full-page mobile viewport audit. The preview's failed Netlify Drawer iframe was visibly present. The current site-check speed job audits four other routes, not Studio. Sponsor's new tests are not yet called by that general CI workflow. These limitations remain open.
+
+## December 9 follow-up: professional customer journey
+
+RJ requested an established-quality, working experience and then expanded the priority to fast wayfinding, premium design and two build/review cycles. The planner's V1 Chromium proof passed 14 checks against source SHA-256 `bab2a70d1d90bb1b27b9f4eddcdc936b0a728244e66e6a9a65c159316bc8d776`. Independent customer review found a weak enquiry handoff: the 2,063-character full export exceeded the existing destination field's declared 2,000-character limit. V2 sends the reviewed brief directly from its own form rather than relying on that paste route.
+
+V2 removes internal Lab/prototype terminology from the customer journey, retains accurate planning-estimate and monthly-consent explanations, and keeps scope details expandable. Choices remain editable before sending. Failure states retain the contact fields and reviewed brief. The JavaScript-free view exposes static services and a direct email path, with no accidental GET submission of contact details. Source existence is not proof that those behaviors passed a browser run; see the exact CI artifact and independent review for results.
+
+The dedicated workflow now measures this page through three mobile Lighthouse runs, retains every run, evaluates the median performance score, and reports LCP, blocking time, layout shift and bytes separately. It applies the repository CSP and reuses its existing Puppeteer/Lighthouse test versions. Field INP remains unmeasured.
+
+The current Gmail connector requires reauthentication; its reconnect request was surfaced. No real enquiry was submitted and no inbox-delivery claim is made. Production also requires the coordinated service-worker version, sitemap entry, navigation entry and the independent release gates. PR #495 owns the service worker and sitemap; this branch does not overwrite that work.
+
+[Business delivery operations](BUSINESS-DELIVERY-OPERATIONS.md) contains internal scope and response drafts, acceptance evidence, account ownership and handover requirements. These are prepared operating materials, not sent messages, signed client scopes, invoices, or proof of fulfillment.
 
 ## The first complete delivery benchmark
 

@@ -98,10 +98,10 @@ test('export includes the real selected scope, explicit opt-in, totals, source, 
   assert.match(text, /Monthly services opted in for this brief: yes/);
   assert.match(text, /Catalog snapshot: 2026-12-09/);
   assert.ok(text.includes(catalog.sourceUrl));
-  assert.ok(text.includes(catalog.sourceRevision));
+  assert.ok(!text.includes(catalog.sourceRevision), 'internal commit stays out of customer copy');
   assert.match(text, /QUESTIONS BEFORE A QUOTE/);
   assert.match(text, /up to one hour of edits/i);
-  assert.match(text, /No information has been sent to ShoreList/);
+  assert.match(text, /Preparing, copying or downloading this brief does not send an enquiry/);
   assert.match(text, /Not a quote, order, enrollment or automated site audit/);
   assert.match(text, /Taxes, domain costs, paid software/);
   assert.equal((text.match(/^- Starter Website:/gm) || []).length, 1);
@@ -116,12 +116,17 @@ test('a deferred monthly goal exports as excluded and carries no recurring cost'
   assert.doesNotMatch(text, /Site Care: \$129/);
 });
 
-test('static and interactive pricing is truthful, with no-JavaScript fallback and preview metadata', () => {
-  assert.match(html, /name="robots" content="noindex,nofollow"/);
+test('static and interactive pricing is truthful, with no-JavaScript fallback and customer metadata', () => {
+  assert.match(html, /name="robots" content="index,follow"/);
+  assert.match(html, /<title>Plan Your Business Project \| ShoreList<\/title>/);
+  assert.doesNotMatch(html, /Working prototype|Business Lab/);
   assert.match(html, /rel="canonical" href="https:\/\/shorelist.net\/business-brief.html"/);
   assert.match(html, /id="brief-workspace"[^>]*hidden/);
   assert.match(html, /id="static-guide"/);
   assert.match(html, /<noscript>[\s\S]*JavaScript is off/);
+  assert.match(html, /<noscript>[\s\S]*href="mailto:rj@shorelist.net"/);
+  assert.match(html, /id="enquiry-step"[^>]*hidden/);
+  assert.match(html, /id="project-enquiry" action="https:\/\/formspree.io\/f\/xeevzzqd" method="POST"/);
   assert.match(html, /id="include-monthly"(?![^>]*checked)/);
   assert.match(html, /id="download-brief" disabled/);
   assert.match(html, /role="status" aria-live="polite"/);
@@ -136,13 +141,65 @@ test('static and interactive pricing is truthful, with no-JavaScript fallback an
   assert.equal(ids.length, new Set(ids).size, 'unique IDs');
 });
 
-test('runtime is self-contained, parses, fits the static-page budget, and does not send or persist selections', () => {
+test('runtime is self-contained, parses, fits the static-page budget, and does not persist selections', () => {
   const runtime = script('brief-core') + '\n' + script('brief-ui');
   new vm.Script(runtime);
   assert.doesNotMatch(html, /<script\b[^>]*\bsrc=/i);
-  assert.doesNotMatch(runtime, /\b(fetch|XMLHttpRequest|WebSocket|sendBeacon|localStorage|sessionStorage|indexedDB)\b/);
-  assert.doesNotMatch(html, /<form\b/i);
+  assert.doesNotMatch(runtime, /\b(XMLHttpRequest|WebSocket|sendBeacon|localStorage|sessionStorage|indexedDB)\b/);
+  assert.doesNotMatch(script('brief-core'), /\bfetch\b/);
+  assert.match(script('brief-ui'), /addEventListener\('submit'/);
+  assert.match(script('brief-ui'), /controller.abort\(\); \}, 15000\)/);
+  const formRuntime = fs.readFileSync(path.join(root, 'business.js'), 'utf8');
+  const existingEndpoint = formRuntime.match(/fetch\('(https:\/\/formspree.io\/f\/[a-z]+)'/)[1];
+  assert.ok(script('brief-ui').includes("fetch('" + existingEndpoint + "'"));
   assert.doesNotMatch(runtime, /\.innerHTML\s*=/);
   assert.doesNotMatch(html, /[\u2013\u2014]/);
   assert.ok(gzipSync(Buffer.from(html)).length < 15000, 'whole standalone page under 15 KB gzip');
+});
+
+test('enquiry requires a goal and bounded valid contact details; it never fabricates missing information', () => {
+  const validFields = { name: 'Test Customer', business: 'Test Business', email: 'test@example.com', notes: 'A test brief only.' };
+  assert.equal(model.buildInquiry({ goals: [], includeMonthly: false }, validFields).valid, false);
+  for (const fields of [
+    {},
+    { ...validFields, name: '   ' },
+    { ...validFields, business: '' },
+    { ...validFields, email: 'invalid' },
+    { ...validFields, email: 'a@b.invalid\nother@example.com' },
+    { ...validFields, name: 'a'.repeat(101) },
+    { ...validFields, business: 'a'.repeat(161) },
+    { ...validFields, notes: 'a'.repeat(1201) },
+    { ...validFields, _gotcha: 'bot' }
+  ]) {
+    const result = model.buildInquiry({ goals: ['website'], includeMonthly: false }, fields);
+    assert.equal(result.valid, false);
+    assert.equal(result.payload, null);
+    assert.ok(result.errors.length > 0);
+  }
+});
+
+test('enquiry payload contains the exact reviewed brief and preserves the existing endpoint schema', () => {
+  const state = { goals: ['website', 'brand', 'care'], includeMonthly: false };
+  const result = model.buildInquiry(state, { name: ' Test Customer ', business: ' Test Business ', email: ' test@example.com ', notes: ' A supplied test note. ' });
+  assert.equal(result.valid, true);
+  assert.equal(result.brief, model.buildText(state));
+  assert.equal(result.payload.message, result.brief + '\nADDITIONAL NOTES\nA supplied test note.\n');
+  assert.equal(result.payload.name, 'Test Customer');
+  assert.equal(result.payload.business, 'Test Business');
+  assert.equal(result.payload.email, 'test@example.com');
+  assert.equal(result.payload.service, 'Starter Website, Logo Refresh');
+  assert.equal(result.payload.list, 'Business inquiry');
+  assert.equal(result.payload.source, '/business-brief.html');
+  assert.deepEqual(Object.keys(result.payload).sort(), ['_subject', 'budget', 'business', 'email', 'list', 'message', 'name', 'phone', 'service', 'source'].sort());
+  assert.match(result.payload.message, /Monthly total: \$0 per month/);
+  assert.match(result.payload.message, /Site Care is excluded/);
+});
+
+test('enquiry text retains the complete brief even when it is longer than the other page message field', () => {
+  const state = { goals: ['website', 'brand', 'care'], includeMonthly: true };
+  const result = model.buildInquiry(state, { name: 'Test Customer', business: 'Test Business', email: 'test@example.com', notes: 'x'.repeat(1200) });
+  assert.equal(result.valid, true);
+  assert.ok(result.payload.message.length > 2000);
+  assert.ok(result.payload.message.startsWith(model.buildText(state)));
+  assert.ok(result.payload.message.endsWith('x'.repeat(1200) + '\n'));
 });

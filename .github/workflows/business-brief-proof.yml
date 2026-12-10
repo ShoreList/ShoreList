@@ -7,6 +7,7 @@ on:
       - business.html
       - tools/test-business-brief.mjs
       - tools/test-business-brief-browser.mjs
+      - tools/test-business-brief-quality.mjs
       - .github/workflows/business-brief-proof.yml
       - docs/command-center/AI-DELIVERY-PROOF.md
   push:
@@ -16,6 +17,7 @@ on:
       - business.html
       - tools/test-business-brief.mjs
       - tools/test-business-brief-browser.mjs
+      - tools/test-business-brief-quality.mjs
       - .github/workflows/business-brief-proof.yml
 
 permissions:
@@ -32,12 +34,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Install existing repository browser-test version
-        run: npm install --no-save puppeteer@23.11.1
+      - name: Install existing repository browser and Lighthouse test versions
+        run: npm install --no-save puppeteer@23.11.1 lighthouse@12
       - name: Verify catalog parity and business behavior
         run: node --test tools/test-business-brief.mjs
       - name: Exercise the actual page in Chromium
         run: node tools/test-business-brief-browser.mjs
+      - name: Measure this page's mobile performance and accessibility
+        run: node tools/test-business-brief-quality.mjs
+      - name: Verify the remaining required attribution gates
+        run: |
+          node tools/test-attrib.mjs
+          node tools/test-shop-analytics.mjs
       - name: Retain exact-run browser evidence
         if: always()
         uses: actions/upload-artifact@v4
