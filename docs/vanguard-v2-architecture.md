@@ -1,23 +1,27 @@
-# Project Vanguard V2 — implementation contract
+# Project Vanguard V2: implementation contract
 Date: 2026-12-09. Status: proposed architecture, not production functionality.
 Evidence: VERIFIED = observed source or executed test; ESTIMATE = author judgment; HYPOTHESIS = untested outcome; UNKNOWN = unavailable evidence.
 
 ## Product audit
-ESTIMATE: five equal 20-point dimensions (utility, differentiation, revenue, feasibility, ecosystem). The author's V1/V2 totals are concept judgments, not independent engineering or release scores.
-| Product | V1 | V2 | Acceptance objective |
-|---|---:|---:|---|
-| Shore Intelligence |83|93| Every factual answer has source/date or explicitly says unknown; useful next action |
-| Digital Twin |76|90| List alternative, reliable location data, source licenses, lazy map |
-| Studio |87|95| Honest fictional examples, responsive previews, portable project brief |
-| ShoreScore |89|96| Evidence-based findings, no invented scores, practical remediation |
-| ShoreConnect |80|92| Consent-based introductions, abuse controls, no public personal contacts |
-| ShoreAds |86|95| Inventory conflicts prevented, distinct preview events, measured campaign reports |
-| ShoreBrand |77|91| Editable assets, contrast checks, documented fonts and export rights |
-| ShoreDesk |85|94| Private per-client authorization, approvals, versioned deliverables |
-| ShoreMarket |79|92| Source dates, geographic units, suppression and population limits |
-| ShoreBook |82|93| Partner-authorized inventory, terms, payment and cancellation tests |
-| Business Journal |84|93| Editorial/sponsor separation, corrections, original reporting |
-| My ShoreList |81|93| Export/delete preferences, no sensitive data in public storage |
+
+The former author-assigned concept scores have been retired. They did not measure technical delivery, demand or profit. RJ's December 9, 2026 instruction requires a demonstrated AI delivery workflow before advertising that capability. The same twelve products remain in scope; the table defines what evidence would earn a stronger claim. None of these objectives is a release approval.
+
+| Product | Evidence needed before its proposed commercial claim |
+|---|---|
+| Shore Intelligence | Factual answers have sources and dates, unknowns are explicit, and the next action works. A rules-based selector is labeled as such. |
+| Digital Twin | Useful list/map tasks, licensed maintained location data, working fallback, lazy loading and measured cost. |
+| Studio | An approved brief becomes a tested deployed website and portable handoff. A fictional showroom alone is partial evidence. |
+| ShoreScore | Findings are reproducible from the inspected page; proposed repairs are implemented and retested. Existing work remains with PR #554. |
+| ShoreConnect | Permission to share details, real counterparties, successful matching and response tracking. |
+| ShoreAds | Confirmed inventory, preview exclusion, verified metric receipt, honest definitions and a delivered campaign report. |
+| ShoreBrand | Actual editable exports, quality and contrast checks, authorized inputs, manageable revisions and customer acceptance. |
+| ShoreDesk | Real per-customer authorization, isolation, recovery and delivery tests before calling it a secure portal. |
+| ShoreMarket | Source dates, geographic units, coverage and suppression limits, and useful reports that customers value. |
+| ShoreBook | Partner-authorized inventory and complete booking, payment, cancellation and support paths. |
+| Business Journal | Original sourced reporting, rights, correction process, sponsor separation and actual distribution evidence. |
+| My ShoreList | Saving, retrieval, export and deletion work, with clear local storage limits and no sensitive public data. |
+
+Current execution evidence and the three-platform verification protocol live in [AI-DELIVERY-PROOF.md](command-center/AI-DELIVERY-PROOF.md). Provider documentation supports capability; it does not prove account configuration or a completed ShoreList run. Independent ChatGPT agents are not Claude or Grok executions.
 
 ## Shared architecture
 One immutable ShoreList business ID across verified public profiles, offers, events and content. Map external IDs separately and record source URL, observed date, license and field-level evidence. Never label imported records owner-verified. Private client projects, leads, payments and contact details belong in authorized server-side storage, not the public repository or JSON exports. Owner claims require identity/authority verification and moderation. Organic search results never sell editorial rank; sponsored inventory is labeled and separated.
