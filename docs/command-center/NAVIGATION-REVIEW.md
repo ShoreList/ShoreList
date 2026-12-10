@@ -166,6 +166,27 @@ The same five independent review gates scored the planner 92/92/92/95/95 and nav
 
 The next measurement plan also addresses G2's separate no-regression clause. Historical November scores and measurements on different hosts do not establish a comparison. A pinned production baseline and the candidate will be measured on the same runner using two real gzip/CSP servers, fresh browsers, three alternating homepage pairs and one alternating pair for each other touched route. Both sides' complete observations, raw artifacts and source identity are retained; lower candidate performance medians fail. Existing individual candidate floors, browser flags and general budget remain unchanged. No production baseline exists for the new planner.
 
+## Stationary-link and matched-baseline checkpoint: 2c47feb
+
+Candidate `2c47feb23aa4b1622866f1e706ce1011ee778399` was measured as PR merge revision `45c7c2731eef938f7e1579570edcb9bc88a1afd3`. The original eight experience links now remain stationary in a responsive grid. Independent live keyboard review confirmed visible links and a painted composite focus ring; the historical moving-strip negative control still detects the prior defect.
+
+| Actual evidence | Result |
+| --- | --- |
+| Planner and search | Planner 25/25 and search 17/17 browser checks passed. Planner Lighthouse scores were 100 in all categories on all three runs, with no axe violations or incompletes. |
+| Navigation | 51/54 passed. All three failed assertions measured only the dark outline and overlooked the opaque light outer ring. Actual live styles show a 3 px uninterrupted visible band with 14.746:1 contrast. The next test correction measures either a qualifying solid outline or a tightly bounded opaque, centered, zero-blur ring; real Tab order, occlusion, viewport and stationary-link checks remain unchanged. It requires a new browser run before crediting the corrected assertions. |
+| Dedicated quality | Homepage performance 81/94/94; the first observation failed the unchanged 90 floor. All seven accessibility, best-practices and SEO measurements were 100. |
+| General speed | Homepage 76/95/94, median 94; shop 93, events 98 and ghost tours 100. The existing median-based budget passed. This does not override the separate every-run quality floor. |
+| Matched baseline | Homepage baseline 95/95/95 versus candidate 94/95/94: median 94 is below 95, so the no-regression requirement failed. Guide 99 versus 99, directory 99 versus 99, attractions 98 versus 98 and business 99 versus 99. Business accessibility improved from 96 to 100. |
+| Source identity and retention | All 52 recorded files on each side matched their respective Git objects. All 14 paired measurements, traces, logs and environment records were retained. General checks and site regressions passed. |
+
+Evidence: [dedicated and matched run 48477064640](https://github.com/ShoreList/ShoreList/actions/runs/48477064640), [general run 48477064283](https://github.com/ShoreList/ShoreList/actions/runs/48477064283) and [regressions 48477064309](https://github.com/ShoreList/ShoreList/actions/runs/48477064309).
+
+The paired homepage reports identify the existing hero photograph as the candidate LCP element, compared with the heading on the baseline. Both sides requested the same 13 initial URLs and recorded zero TBT and CLS. Median simulated LCP was 2,854.2 ms baseline versus 3,003.5 ms candidate; observed unthrottled median LCP was 98 ms versus 88 ms. These distinct measurements do not support a claim of broad CSS or JavaScript slowdown. The candidate compressed HTML increased by 3,108 bytes.
+
+The shared 151,579-byte AVIF has an explicit estimated compression opportunity. The bounded follow-up encodes the same approved photograph at identical dimensions and crop, retains the existing asset, and adds the independently reviewed derivative `shorelist-owner-coast-82045d232118-864-bd82eacf310b.avif`. It is 128,531 bytes: 23,048 bytes or 15.205% smaller, with the same 864×1152 dimensions and sRGB/YUV420 color metadata. Full-photo, 390 px display and 100% texture comparisons found slight fine-texture softening without a material scene, framing or color change. Preload and picture references stay aligned, and the photo-preservation test whitelists only the exact reviewed path and source/output hashes. This is web-file compression, not generated photography or an image redesign. The byte saving is not credited as a measured page-speed or conversion improvement before the next run.
+
+The dedicated first-run trace separately records 599.620 ms of aggregate renderer task span with 104.433 ms of thread CPU, compared with 101.964/94.245 ms and 128.874/121.422 ms in the following runs. The approximately 495 ms aggregate off-CPU interval is evidence of elapsed wait, not proof of a specific host, scheduler, IPC or GPU cause. The largest individual task spans 210.089 ms with 14.735 ms of thread CPU; its empty arguments and the recorded lifecycle flows do not identify a synchronous wait cause. Image compression is not represented as its cure. Both performance failures remain release blockers, and all earlier failed observations remain part of the record.
+
 ## Remaining operational evidence
 
 - Actual provider acceptance and arrival in the owner's inbox are not yet verified. Inbox access requested reauthentication. Mocked success proves browser handling only.

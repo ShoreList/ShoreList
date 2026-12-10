@@ -19,6 +19,14 @@ const outputArg = process.argv.indexOf('--output');
 const output = path.resolve(outputArg < 0 ? path.join(root, 'artifacts/site-navigation') : process.argv[outputArg + 1]);
 const beforeArg = process.argv.indexOf('--home-before');
 const homeBefore = beforeArg < 0 ? null : await fs.readFile(path.resolve(process.argv[beforeArg + 1]), 'utf8');
+// Independently reviewed compression of the same approved 864x1152 photograph.
+// Only this exact derivative is allowed to differ from historical hero markup.
+const approvedHeroDerivative = {
+  from: '/img/hero/shorelist-owner-coast-82045d232118-864-b7d1cafc334f.avif',
+  to: '/img/hero/shorelist-owner-coast-82045d232118-864-bd82eacf310b.avif',
+  sourceSha256: 'b7d1cafc334fc3d246b227497719eb68078d20522134d0b78d5cfebd8f6306a8',
+  sha256: 'bd82eacf310bf229fdc16f654efd68d7a09619e9207a3c576e4785ee8811b21a'
+};
 await fs.mkdir(output, { recursive: true });
 const headers = await fs.readFile(path.join(root, '_headers'), 'utf8');
 const csp = headers.match(/^\s*Content-Security-Policy:\s*(.+)$/m)?.[1];
@@ -122,6 +130,47 @@ async function colorContrast(page, selector, backgroundSelector, property = 'col
     return { property, color, background, ratio: (Math.max(foregroundLuminance, backgroundLuminance) + 0.05) / (Math.min(foregroundLuminance, backgroundLuminance) + 0.05) };
   }, { selector, backgroundSelector, property });
 }
+function paintedFocusIndicator(style) {
+  const color = value => {
+    const match = /^rgba?\(([^)]+)\)$/.exec(value || '');
+    if (!match) return null;
+    const channels = match[1].trim().split(/[\s,/]+/).map(Number);
+    if (![3, 4].includes(channels.length) || !channels.every(Number.isFinite) || channels.slice(0, 3).some(c => c < 0 || c > 255)) return null;
+    const alpha = channels[3] ?? 1;
+    return alpha >= 0 && alpha <= 1 ? { rgb: channels.slice(0, 3), alpha } : null;
+  };
+  const luminance = rgb => rgb.map(v => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }).reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+  const contrast = (foreground, background) => {
+    if (!foreground || !background || background.alpha !== 1) return 0;
+    const a = luminance(foreground.rgb.map((c, i) => c * foreground.alpha + background.rgb[i] * (1 - foreground.alpha))), b = luminance(background.rgb);
+    return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+  };
+  const background = color(style.stripBackground), outlineColor = color(style.outlineColor);
+  const width = style.outlineWidth, offset = style.outlineOffset;
+  const paintedOutline = !['none', 'hidden'].includes(style.outlineStyle) && width > 0;
+  const outline = { color: style.outlineColor, width, offset, style: style.outlineStyle, contrast: contrast(outlineColor, background) };
+  outline.pass = style.opacity === '1' && style.outlineStyle === 'solid' && width >= 2 && offset >= 0 && outline.contrast >= 3;
+  // Restrict this alternative to one opaque, centered, zero-blur outer ring.
+  // Other shadows need their own painted-geometry proof; do not treat a glow as a focus ring.
+  const match = /^(rgba?\([^)]+\))\s+(-?[\d.]+)px\s+(-?[\d.]+)px\s+(-?[\d.]+)px\s+(-?[\d.]+)px$/.exec(style.boxShadow || '');
+  const shadow = { value: style.boxShadow, pass: false };
+  if (match) {
+    const foreground = color(match[1]), [x, y, blur, spread] = match.slice(2).map(Number);
+    shadow.geometry = { x, y, blur, spread };
+    shadow.opaque = foreground?.alpha === 1;
+    shadow.stripContrast = contrast(foreground, background);
+    // Outline occupies [offset, offset + width] outside the border. Use the
+    // largest uninterrupted exposed shadow band, never the sum of two thin bands.
+    const innerWidth = paintedOutline ? Math.min(spread, Math.max(0, offset)) : spread;
+    const outerWidth = paintedOutline ? Math.max(0, spread - Math.max(0, offset + width)) : spread;
+    shadow.exposedWidth = Math.max(0, innerWidth, outerWidth);
+    const outlineAdjacent = paintedOutline && offset < spread && offset + width > 0;
+    const adjacentOutline = outlineColor && background?.alpha === 1 ? { rgb: outlineColor.rgb.map((c, i) => c * outlineColor.alpha + background.rgb[i] * (1 - outlineColor.alpha)), alpha: 1 } : null;
+    shadow.adjacentContrast = outlineAdjacent ? Math.min(shadow.stripContrast, contrast(foreground, adjacentOutline)) : shadow.stripContrast;
+    shadow.pass = style.opacity === '1' && shadow.opaque && x === 0 && y === 0 && blur === 0 && spread > 0 && shadow.exposedWidth >= 2 && shadow.adjacentContrast >= 3;
+  }
+  return { pass: outline.pass || shadow.pass, background: style.stripBackground, outline, shadow };
+}
 async function heroContrastFloor(page) {
   return page.evaluate(() => {
     function channels(value) { return value.match(/[\d.]+/g).map(Number); }
@@ -165,6 +214,12 @@ async function experienceStaticPredicate(page) {
   const fullyVisible = after.links.every(link => link.left >= 0 && link.right <= after.viewport.width && link.top >= 0 && link.bottom <= after.viewport.height);
   return { pass: after.links.length === 8 && after.duplicateLists === 0 && after.animation === 'none' && after.infiniteAnimations === 0 && maximumMovement < 0.5 && fullyVisible && after.documentOverflow <= 1 && after.stripOverflow <= 1, maximumMovement, fullyVisible, ...after };
 }
+function assertApprovedHeroMarkup(current, historical, label) {
+  assert.equal(current.split(approvedHeroDerivative.to).length - 1, 1, label + ' references the exact approved derivative once');
+  assert.equal(historical.split(approvedHeroDerivative.from).length - 1, 1, label + ' baseline references the preserved source once');
+  const normalize = html => html.replace(/\s+/g, ' ').replace(/\s*\/?>/g, '>').trim();
+  assert.equal(normalize(current.replace(approvedHeroDerivative.to, approvedHeroDerivative.from)), normalize(historical), label + ' preserves every other attribute and fallback');
+}
 
 try {
   const configured = process.env.CHROME_BIN || process.env.PUPPETEER_EXECUTABLE_PATH;
@@ -176,6 +231,13 @@ try {
   }
   browser = await chromium.launch({ headless: true, ...(executablePath ? { executablePath } : {}), args: ['--no-sandbox', '--disable-dev-shm-usage'] });
   report.browser = browser.version();
+  await check('Hero AVIF uses the exact approved derivative and preserves the original asset', async () => {
+    for (const [url, expected] of [[approvedHeroDerivative.from, approvedHeroDerivative.sourceSha256], [approvedHeroDerivative.to, approvedHeroDerivative.sha256]]) {
+      const actual = createHash('sha256').update(await fs.readFile(path.join(root, url.slice(1)))).digest('hex');
+      assert.equal(actual, expected, 'approved hero asset hash: ' + url); report.files[url.slice(1)] = actual;
+    }
+    return approvedHeroDerivative;
+  });
 
   const expectedSections = [
     ['explore', 'Explore Wilmington', '/things-to-do'],
@@ -217,8 +279,13 @@ try {
         const image = await page.locator('.hero-picture').innerHTML();
         if (homeBefore) {
           const beforeImage = homeBefore.match(/<picture class="hero-picture">([\s\S]*?)<\/picture>/)?.[1];
-          const normalize = html => html.replace(/\s+/g, ' ').replace(/\s*\/?>/g, '>').trim();
-          assert.equal(normalize(image), normalize(beforeImage), 'approved hero source markup remains unchanged');
+          assert.ok(beforeImage, 'historical approved hero picture exists');
+          assertApprovedHeroMarkup(image, beforeImage, 'Hero picture');
+          const beforePreloads = [...homeBefore.matchAll(/<link\b[^>]*>/gi)].map(match => match[0]).filter(tag => /\brel=["']preload["']/.test(tag) && /\bas=["']image["']/.test(tag) && /\btype=["']image\/avif["']/.test(tag));
+          assert.equal(beforePreloads.length, 1, 'baseline has one AVIF hero preload');
+          const preload = page.locator('head > link[rel="preload"][as="image"][type="image/avif"]');
+          assert.equal(await preload.count(), 1, 'candidate has one AVIF hero preload');
+          assertApprovedHeroMarkup(await preload.evaluate(element => element.outerHTML), beforePreloads[0], 'Hero preload');
         }
         const directory = await geometry(page, '#home-directory');
         assert.ok(directory.top < height, 'the section directory begins within the first viewport, measured top=' + directory.top + ', height=' + height);
@@ -299,13 +366,11 @@ try {
           const link = await page.evaluate(() => {
             const element = document.activeElement, r = element.getBoundingClientRect(), style = getComputedStyle(element);
             const points = [[r.left + 4, r.top + 4], [r.right - 4, r.top + 4], [r.left + 4, r.bottom - 4], [r.right - 4, r.bottom - 4], [r.left + r.width / 2, r.top + r.height / 2]];
-            return { label: element.textContent.trim(), href: element.getAttribute('href'), left: r.left, right: r.right, top: r.top, bottom: r.bottom, focusVisible: element.matches(':focus-visible'), outlineStyle: style.outlineStyle, outlineWidth: parseFloat(style.outlineWidth), unobscured: points.every(([x, y]) => { const hit = document.elementFromPoint(x, y); return hit === element || element.contains(hit); }), documentOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+            return { label: element.textContent.trim(), href: element.getAttribute('href'), left: r.left, right: r.right, top: r.top, bottom: r.bottom, focusVisible: element.matches(':focus-visible'), outlineStyle: style.outlineStyle, outlineColor: style.outlineColor, outlineWidth: parseFloat(style.outlineWidth), outlineOffset: parseFloat(style.outlineOffset), boxShadow: style.boxShadow, opacity: style.opacity, stripBackground: getComputedStyle(element.closest('.hx-ticker')).backgroundColor, unobscured: points.every(([x, y]) => { const hit = document.elementFromPoint(x, y); return hit === element || element.contains(hit); }), documentOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth };
           });
           assert.equal(link.focusVisible, true, 'keyboard focus is visible for ' + link.label);
-          assert.equal(link.outlineStyle, 'solid', 'focus has a painted solid outline for ' + link.label);
-          assert.ok(link.outlineWidth >= 2, 'focus outline is at least 2px for ' + link.label);
-          link.outlineContrast = await colorContrast(page, '.hx-tk ul[aria-label] a:focus', '.hx-ticker', 'outline-color');
-          assert.ok(link.outlineContrast.ratio >= 3, 'focus outline contrasts with the strip: ' + JSON.stringify(link.outlineContrast));
+          link.focusIndicator = paintedFocusIndicator(link);
+          assert.equal(link.focusIndicator.pass, true, 'focus has a painted >=2px indicator with >=3:1 adjacent contrast: ' + JSON.stringify(link.focusIndicator));
           assert.equal(link.unobscured, true, 'the focused link is not clipped or behind another element: ' + JSON.stringify(link));
           assert.ok(link.documentOverflow <= 1, 'Tab does not introduce horizontal overflow'); focused.push(link);
         }
