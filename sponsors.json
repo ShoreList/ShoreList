@@ -1,0 +1,16 @@
+{
+  "about": "Paid sponsor cards for ShoreList. sponsor-slot.js shows a sponsor only between start and end (YYYY-MM-DD, Eastern time) and only in the slots listed. Slots: events-top (top of the Events feed), events (Events guide), shore-picks, weekly, cat:<category> (a things-to-do category page, for example cat:ghost-tours). url must be https. img must be a file under /img/ that the business supplied or licensed. Entries with preview true never show to visitors; add ?sl-sponsor-preview=<id> to a page URL to see any entry before it starts.",
+  "sponsors": [
+    {
+      "id": "house-business-example",
+      "preview": true,
+      "name": "ShoreList for Business",
+      "line": "Posted prices for local ads, websites, logos and merch, made in Wilmington.",
+      "url": "https://shorelist.net/business",
+      "cta": "See prices",
+      "img": "/img/hero/shorelist-owner-coast-82045d232118-576-6cedcb601dec.webp",
+      "alt": "A sandy path beneath coastal trees opens onto the water",
+      "slots": ["events-top", "events", "shore-picks", "weekly", "cat:ghost-tours"]
+    }
+  ]
+}

@@ -75,7 +75,7 @@
     return f;
   }
   function spon() {
-    var a = d.createElement('article'); a.className = 'ld-spon';
+    var a = d.createElement('article'); a.className = 'ld-spon'; a.setAttribute('data-sl-slot', 'cat:' + cat);
     a.innerHTML = '<b>Sponsored spot available</b><p>Own a business in this category? Featured spots are clearly labeled and reach visitors who are planning right now.</p><a href="/advertise">See partner options</a>';
     return a;
   }
@@ -86,12 +86,21 @@
       else if (++tries > 14) { clearInterval(t); var mc = d.getElementById('mc'); if (mc) mc.appendChild(sec); }
     }, 150);
   }
+  /* Paid sponsor cards come from sponsor-slot.js, which leaves the house box alone when no sponsor is active. */
+  function sponsors(sec) {
+    var box = sec.querySelector('.ld-spon');
+    if (!box) return;
+    if (w.slSponsorFill) { w.slSponsorFill(box); return; }
+    (w.slSponsorQueue = w.slSponsorQueue || []).push(box);
+    if (d.querySelector('script[data-sl-src="/sponsor-slot.js"]')) return;
+    var s = d.createElement('script'); s.src = '/sponsor-slot.js'; s.async = true; s.setAttribute('data-sl-src', '/sponsor-slot.js'); d.body.appendChild(s);
+  }
   function go() {
     fetch('/local-directory.json').then(function (r) { return r.json(); }).then(function (all) {
       var list = all.filter(function (b) { return b.c.indexOf(cat) > -1; });
       if (!list.length) return;
       var st = d.createElement('style'); st.textContent = CSS; d.head.appendChild(st);
-      var sec = build(list); var g = sec.querySelector('.ld-grid'); if (g) g.appendChild(spon()); sec.appendChild(lead()); place(sec);
+      var sec = build(list); var g = sec.querySelector('.ld-grid'); if (g) g.appendChild(spon()); sec.appendChild(lead()); place(sec); sponsors(sec);
     }).catch(function () {});
   }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', go); else go();

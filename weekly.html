@@ -136,7 +136,7 @@ window.addEventListener('load',function(){
   </div>
 </div></section>
 </main>
-<div class="sl-spon-w"><aside class="sl-spon" aria-label="Sponsor information"><b>Sponsored spot available</b><span>Local business? Featured spots are always labeled and reach people who are planning now.</span><a href="/advertise">See partner options</a></aside></div>
+<div class="sl-spon-w"><aside class="sl-spon" aria-label="Sponsor information" data-sl-slot="weekly"><b>Sponsored spot available</b><span>Local business? Featured spots are always labeled and reach people who are planning now.</span><a href="/advertise">See partner options</a></aside></div>
 <footer class="ev-foot"><div>&copy; 2026 ShoreList LLC &middot; Wilmington, NC &amp; the Beaches</div><div><a href="/events">Events Guide</a><a href="/things-to-do">Things to Do</a><a href="/shore-picks">Shore Picks</a><a href="/planner">Trip Planner</a><a href="/guides">PDF Guides</a><a href="/prints">Art Prints</a><a href="/shipping-returns">Shipping &amp; Returns</a><a href="/size-guide">Size Guide</a><a href="/gift-guide">Gift Guide</a><a href="/legal">Privacy &amp; Terms</a></div></footer>
 <script>
 (function(){var f=document.getElementById('join'),m=document.getElementById('msg');
@@ -146,6 +146,7 @@ var b=f.querySelector('button');b.disabled=true;b.textContent='Joining...';
 fetch('https://formspree.io/f/xeevzzqd',{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify({email:v,list:f.getAttribute('data-list'),source:location.pathname,_subject:'The Shore Report signup'})}).then(function(r){if(!r.ok)throw 0;m.textContent='You are in. Watch your inbox for the next issue.';f.reset();t('weekly_signup',{})}).catch(function(){m.textContent='Something went wrong. Please try again, or email rj@shorelist.net.'}).finally(function(){b.disabled=false;b.textContent='Get it free'})});})();
 </script>
 <script data-idle="/shore-plus.js"></script>
+<script data-idle="/sponsor-slot.js"></script>
 
 <script src="/guide-boot.js" defer></script>
 <script src="/idle-boot.js" defer></script>
