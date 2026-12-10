@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ShoreList//Events//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:cameron-10002353-1799859600-17998704-707cf4f6-2027-01-13@shorelist.net
+DTSTAMP:20261210T000000Z
+DTSTART:20270113T220000Z
+SUMMARY:With a Southern Accent: Book Launch and Tour
+LOCATION:Cameron Art Museum\, Wilmington\, NC
+DESCRIPTION:Confirm details with the organizer: https://cameronartmuseum.org/event/with-a-southern-accent-book-launch-and-tour/
+URL:https://cameronartmuseum.org/event/with-a-southern-accent-book-launch-and-tour/
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ShoreList//Events//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:cameron-10002361-1797708600-17977176-24ff4474-2026-12-19@shorelist.net
+DTSTAMP:20261210T000000Z
+DTSTART:20261220T003000Z
+SUMMARY:The Sounds of Christmas At CAM
+LOCATION:Cameron Art Museum\, Wilmington\, NC
+DESCRIPTION:Confirm details with the organizer: https://cameronartmuseum.org/event/the-sounds-of-christmas-at-cam-2/
+URL:https://cameronartmuseum.org/event/the-sounds-of-christmas-at-cam-2/
+END:VEVENT
+END:VCALENDAR
