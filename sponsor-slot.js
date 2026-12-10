@@ -1,8 +1,8 @@
 /* Sponsor slots: swaps a house "Sponsored spot available" box for a paid,
    clearly labeled sponsor card, only while a sponsor in /sponsors.json is
    active for that slot. With no active sponsor nothing on the page changes.
-   Every link gets UTM tags and rel="sponsored" so the business sees the visits
-   in its own analytics. Add ?sl-sponsor-preview=<id> to a page URL to show a
+   Every link gets rel="sponsored", and links to other sites get UTM tags so the
+   business sees the visits in its own analytics. Add ?sl-sponsor-preview=<id> to a page URL to show a
    sponsor before its start date (for the business to approve). */
 (function () {
   'use strict';
@@ -11,7 +11,7 @@
   function track(n, p) { try { if (typeof w.gtag === 'function') w.gtag('event', n, p || {}); } catch (e) {} }
   function today() {
     try { return new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' }); }
-    catch (e) { return new Date().toISOString().slice(0, 10); }
+    catch (e) { return new Date(Date.now() - 5 * 3600000).toISOString().slice(0, 10); }
   }
   function previewId() {
     var m = /[?&]sl-sponsor-preview=([a-z0-9-]{1,60})/.exec(location.search);
