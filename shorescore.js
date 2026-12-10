@@ -1,5 +1,5 @@
 /* Shore Score: a live 0-100 beach-day score computed on-device from the current conditions
-   (temperature, water, surf, sky, estimated flag). Opens Shore AI with a tailored question. */
+   (temperature, water, surf, sky, estimated flag). Opens the Shore Concierge with a tailored question. */
 (function () {
   'use strict';
   var pill, last = null;
@@ -27,7 +27,7 @@
     var css = document.createElement('style');
     css.textContent = '.ss{position:fixed;right:16px;bottom:78px;z-index:9000;display:flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border-radius:100px;border:1px solid rgba(255,255,255,.18);background:rgba(14,31,51,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#D9C7A3;font:600 .78rem/1.1 "DM Sans",system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 30px -10px rgba(0,0,0,.6);opacity:0;transform:translateY(10px);transition:opacity .6s,transform .6s}.ss.on{opacity:1;transform:none}.ss svg{width:38px;height:38px;flex:none}.ss small{display:block;font-weight:500;opacity:.75;margin-top:2px}.ss:hover{border-color:#D9C7A3}@media(max-width:700px){.ss{display:none}}';
     document.head.appendChild(css);
-    pill = document.createElement('button'); pill.type = 'button'; pill.className = 'ss'; pill.setAttribute('aria-label', 'Beach score, open Shore AI for ideas');
+    pill = document.createElement('button'); pill.type = 'button'; pill.className = 'ss'; pill.setAttribute('aria-label', 'Beach score, open the Shore Concierge for ideas');
     pill.addEventListener('click', function () { if (last) document.dispatchEvent(new CustomEvent('shore:ask', { detail: last.q })); });
     document.body.appendChild(pill); return pill;
   }

@@ -81,18 +81,18 @@
     get(cur);
   }
 
-  // ---------- concierge ("Shore AI") ----------
-  // Answer path: on-device model (Chrome Prompt API, private, no key) -> server model -> site search.
+  // ---------- Shore Concierge (rules-based, ShoreList listings only) ----------
+  // Answers come only from fixed rules and the ShoreList search index. No AI model, no network call beyond the index.
   var ctx = { text: '' }, ctxExtra = '';
   function setCtx(d, beach) { ctxExtra = (d.flag ? ', estimated ' + d.flag : '') + (d.water != null ? ', water ' + Math.round(d.water) + 'F' : ''); try { document.dispatchEvent(new CustomEvent('shore:cond', { detail: d })); } catch (e) {} ctx.text = beach + ': ' + Math.round(d.temp) + 'F, ' + WXs(d.code) + (d.wave != null ? ', waves ' + (d.wave * 3.281).toFixed(1) + ' ft' : '') + (d.set ? ', sunset ' + new Date(d.set).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) : '') + ctxExtra; }
   function WXs(c) { return c === 0 ? 'clear' : c < 4 ? 'partly cloudy' : c < 50 ? 'foggy' : c < 70 ? 'rain' : c < 95 ? 'showers' : 'storms'; }
   window.__shoreCtx = setCtx;
   var fab = document.createElement('button');
-  fab.className = 'cc-fab'; fab.type = 'button'; fab.setAttribute('aria-label', 'Open Shore AI concierge'); fab.setAttribute('aria-expanded', 'false'); fab.setAttribute('aria-controls', 'cc');
-  fab.innerHTML = '<span class="orb" aria-hidden="true"></span><span class="lbl">Shore AI</span>';
+  fab.className = 'cc-fab'; fab.type = 'button'; fab.setAttribute('aria-label', 'Open the Shore Concierge'); fab.setAttribute('aria-expanded', 'false'); fab.setAttribute('aria-controls', 'cc');
+  fab.innerHTML = '<span class="orb" aria-hidden="true"></span><span class="lbl">Concierge</span>';
   var box = document.createElement('div');
-  box.className = 'cc'; box.id = 'cc'; box.hidden = true; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Shore AI concierge');
-  box.innerHTML = '<header><span class="orb big" aria-hidden="true"></span><div>Shore AI<small id="ccs">Experiences, events and shop picks, tuned to right now</small></div><button type="button" class="spk" id="ccsp" aria-pressed="false" title="Read answers aloud">&#128266;</button></header><div class="log" id="ccl" aria-live="polite"><div class="m bot">Hi, I\'m Shore AI. Ask me anything about Wilmington and the beaches, or tap the mic.</div></div><div class="chips" id="ccc"></div><form id="ccf"><input id="cci" type="text" maxlength="200" placeholder="Ask anything about the coast" aria-label="Your question" autocomplete="off"/><button type="button" id="ccm" class="mic" aria-label="Speak your question" hidden>&#127908;</button><button type="submit">Ask</button></form>';
+  box.className = 'cc'; box.id = 'cc'; box.hidden = true; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Shore Concierge');
+  box.innerHTML = '<header><span class="orb big" aria-hidden="true"></span><div>Shore Concierge<small id="ccs">Rules-based picks from ShoreList listings, not AI</small></div><button type="button" class="spk" id="ccsp" aria-pressed="false" title="Read answers aloud">&#128266;</button></header><div class="log" id="ccl" aria-live="polite"><div class="m bot">Hi, I\'m the Shore Concierge. I match your question to ShoreList\'s own tours, events and guides. I follow set rules and I am not AI.</div></div><div class="chips" id="ccc"></div><form id="ccf"><input id="cci" type="text" maxlength="200" placeholder="Ask anything about the coast" aria-label="Your question" autocomplete="off"/><button type="button" id="ccm" class="mic" aria-label="Speak your question" hidden>&#127908;</button><button type="submit">Ask</button></form>';
   document.body.appendChild(fab); document.body.appendChild(box);
   var log = box.querySelector('#ccl'), speakOn = false;
   function add(cls, html) { var d = document.createElement('div'); d.className = 'm ' + cls; d.innerHTML = html; log.appendChild(d); log.scrollTop = log.scrollHeight; return d; }
@@ -105,13 +105,6 @@
   function typeInto(el, text, cb) {
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = text; cb && cb(); return; }
     var i = 0; (function step() { el.textContent = text.slice(0, i); i += 2; log.scrollTop = log.scrollHeight; if (i <= text.length + 1) setTimeout(step, 14); else { el.textContent = text; cb && cb(); } })();
-  }
-  var local = null;
-  function onDevice(q, hits) {
-    if (!window.LanguageModel || !LanguageModel.create) return Promise.reject();
-    return (local || (local = LanguageModel.create({ initialPrompts: [{ role: 'system', content: 'You are the ShoreList concierge for Wilmington NC and Wrightsville, Carolina and Kure Beach. Answer in at most 2 short warm sentences using only the options given. Never invent prices or dates.' }] }))).then(function (s) {
-      return s.prompt('Now: ' + ctx.text + '\nVisitor asks: ' + q + '\nOptions:\n' + hits.map(function (h) { return '- ' + h.title + ': ' + (h.sub || ''); }).join('\n'));
-    });
   }
   function ask(q) {
     q = q.trim(); if (q.length < 2) return; track('concierge_ask');
@@ -133,11 +126,7 @@
         wait.innerHTML = '<span class="tx"></span><div class="links">' + hits.map(function (h) { return '<a href="' + esc(h.url) + '">' + esc(h.title) + ' <small>' + esc(section(h)) + (h.sub ? ' &middot; ' + esc(String(h.sub).slice(0, 80)) : '') + '</small></a>'; }).join('') + '</div>';
         typeInto(wait.querySelector('.tx'), text, function () { if (speakOn && window.speechSynthesis) { try { speechSynthesis.cancel(); speechSynthesis.speak(new SpeechSynthesisUtterance(text)); } catch (e) {} } });
       }
-      onDevice(q, hits).then(function (t) { box.querySelector('#ccs').textContent = 'Answered on your device'; show(String(t).slice(0, 500)); })
-        .catch(function () {
-          return fetch('/.netlify/functions/concierge', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q: q, context: ctx.text, candidates: hits.map(function (h) { return { title: h.title, sub: h.sub }; }) }) })
-            .then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) { show(d.text || fallback); }).catch(function () { show(fallback); });
-        });
+      show(fallback);
     });
   }
   fab.addEventListener('click', function () { box.hidden = !box.hidden; fab.setAttribute('aria-expanded', String(!box.hidden)); if (!box.hidden) { loadIndex(); chipsNow(); box.querySelector('#cci').focus(); track('concierge_open'); } });
