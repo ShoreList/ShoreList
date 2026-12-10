@@ -217,7 +217,43 @@ The original G2 text references the existing budget and no-regression requiremen
 
 **UNKNOWN until measured:** the stationary dot's effect on performance, the diagnostic's ability to identify a cause, and the next candidate's release scores. The current release decision remains HOLD.
 
-## Remaining operational evidence
+## Stationary indicator checkpoint: 1e1ec741
+
+**VERIFIED:** candidate `1e1ec7415673d9fe10c2a040147de77a634061ca` was measured as PR merge `767bad9fee1ffc0533ebf36015ed77b4ed24c5e9`; their Git trees are identical. Navigation passes 60/60, search 17/17 and planner 25/25: **102/102**, preserving all 97 previous checks and all 12 homepage viewport checks. The five added checks cover the stationary dot in normal/reduced motion at 390/1280 and detect the historical animated defect. Pending weather data stays hidden. Navigation/search used Chrome 131.0.6778.204; planner and Lighthouse used Chrome 158.0.8127.88.
+
+| VERIFIED observation | Exact result and limit |
+| --- | --- |
+| Targeted animation | All six homepage reports have no non-composited-animation items, and their retained traces have no unsupported box-shadow event. This establishes the specific correction, not the cause of all first-load variation. |
+| Dedicated homepage | 93/95/95; every recorded individual floor passes. Guide/directory/attractions/business score 99/99/98/99. |
+| General budget | Homepage 83/95/95, median 95; shop 93, events 98, ghost tours 98. The median-based job passes. The cold 83 and its 496.03 ms TBT remain recorded. |
+| Matched comparison | Homepage median 95 to 96; guide 99 to 99, directory 99 to 99, attractions 98 to 97, business 99 to 99. The attractions pair fails the unchanged no-regression rule. |
+| Attractions interpretation | Simulated FCP is 1,245.895 to 1,527.464 ms; raw trace FCP is 110.765 to 95.835 ms. Simulated LCP differs by only 0.535 ms, with TBT zero in both. One pair does not establish a specific new slowdown or justify excluding its failed result. |
+| Planner | All four Lighthouse categories are 100 on all three runs. Median LCP is 753.76 ms, TBT is 0/20/0 ms, CLS is zero, and both axe states have no violations or incompletes. |
+| Preview | Homepage, home.css and SW439 return HTTP 200 and the exact reviewed bytes. |
+
+Evidence: [dedicated and comparison run 48483720193](https://github.com/ShoreList/ShoreList/actions/runs/48483720193), [general run 48483720295](https://github.com/ShoreList/ShoreList/actions/runs/48483720295), and [regressions 48483720220](https://github.com/ShoreList/ShoreList/actions/runs/48483720220).
+
+**ESTIMATE:** the independent reviewer retains the same 25-criterion scores: planner 92/92/92/95/95 and homepage/navigation 94/95/88/92/94. The dedicated pass is credited, but the matched failure and unresolved general first-load concern do not support promoting Engineering above its existing 88. Release remains HOLD.
+
+The separately reviewed diagnostic is committed as `80974208cfe092fc1537970132015700bbb02430` on `chatgpt/cold-load-observation`; [run 48484601358](https://github.com/ShoreList/ShoreList/actions/runs/48484601358) observes the unchanged 0fbe runtime. Actual resolved core 23.11.1/24.43.1 source hashes are checked before browser launch; historical nested dependency parity remains UNKNOWN. The original measurement order, all reports, missing-data limits and per-trace observer overhead are retained. Diagnostic results cannot replace release evidence.
+
+**First diagnostic outcome: INCOMPLETE.** The original seven Lighthouse and ten axe measurements complete, with homepage 80/95/96 and original exit 1. All 91 selected CDP commands are acknowledged. Seven observed CPU-rate commands are rate 1 cleanup commands after their respective traces; no command above 1 is recorded by either instrumented controller. Effective initial CPU state remains UNKNOWN. All seven monotonic anchors align, but zero renderer samples were captured, and kernel runqueue accounting is explicitly disabled. Reported synchronous observation work is 0.572–0.733% per trace, excluding the intended renderer sampling that never occurred.
+
+The collector incorrectly assumed Chromium's internal trace name must equal Linux `/proc` comm. [Chromium's Linux naming implementation](https://chromium.googlesource.com/chromium/src/+/main/base/threading/platform_thread_linux.cc) does not rename a process main thread through that path. The prior artifact does not retain rejected comm values, so exact runtime names cannot be reconstructed. A separately labeled, independently reviewed collector repair is bounded to one new observation with the same pinned application and original measurement order. No release rerun, kernel setting change, CPU reset or gate waiver follows from this diagnostic failure.
+
+**Rejected optimization:** two conservative compression candidates for the existing 121,834-byte attractions hero grew to 146,151 and 126,965 bytes. They also changed encoding metadata. The existing image is retained; a Lighthouse byte-saving estimate alone does not establish a valid replacement or a correction to the attractions comparison.
+
+## Premium gateway candidate, December 10
+
+**VERIFIED build, visual result pending:** authored index SHA256 `9198fbaa318925e9aceacf76aeb2a41ae5fdebacab5a90b2cf921d2cbfa142f5` changes the existing eight-card gateway. Original vector pictograms, restrained sea-glass/sailcloth surfaces, 14px links, shorter natural card spacing and a navy business card clarify the available routes. The existing Plan a project link becomes a 48px primary action without changing its destination or label. Cards use two columns at 360px and above; below that width a single card column contains two link columns, with the primary action spanning both. No external assets, dependencies, generated photography or ongoing decorative animation are added. The total addition is 998 gzip bytes.
+
+**Evidence-informed choices:** [Baymard's mobile discovery research](https://baymard.com/research-articles/mobile-ecommerce-search-and-navigation) supports visible categories and usable search; its older retail context does not prove ShoreList sales impact. [NN/G's credibility research](https://www.nngroup.com/articles/trustworthy-design/) supports organized navigation, appropriate imagery and upfront information. [NN/G's information architecture guidance](https://www.nngroup.com/articles/3-ia-mistakes/) supports descriptive paths. The official [Faro travel template](https://www.framer.com/marketplace/templates/faro/) and [Linear site](https://linear.app/) are design references for restrained hierarchy and clear contextual actions, not empirical conversion evidence. No template code, imagery or paid service was acquired. Applying these ideas to ShoreList is an **ESTIMATE** design judgment; measurable conversion/revenue impact is **UNKNOWN**.
+
+The new runtime receives the same existing browser and release checks once. Prior 1e measurements remain historical evidence and do not certify this changed design. Source checks preserve the eight groups, 29 native destinations, H1/search structures and original hero picture/preload; actual desktop/mobile screenshots and independent exact-revision scores are required before release. The owner's requested premium standard includes observed image sharpness/cropping and resolved typography, spacing and interactions. No award or universal superiority claim is made.
+
+Diagnostic expansion is stopped at the owner's efficiency direction. The corrected collector remains an unapproved local draft whose ownership fixture failed; no corrected observation was run. Its results cannot change the release decision. The original incomplete observation remains retained above.
+
+## Remaining operational evidence (current)
 
 - Actual provider acceptance and arrival in the owner's inbox are not yet verified. Inbox access requested reauthentication. Mocked success proves browser handling only.
 - Field Core Web Vitals and production analytics receipt remain unknown. Lab results cannot substitute for those observations.

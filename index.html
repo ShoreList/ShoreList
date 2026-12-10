@@ -36,26 +36,38 @@
 <style>
 /* Critical styles: base, nav, hero and the approved explore and town sections. Everything else is in /home.css. */
 /* The section directory is useful navigation on first paint, without a reveal. */
-.home-directory{padding:36px 20px 48px;background:#F4F1EA;color:#0E1F33}
+.home-directory{padding:44px 24px 52px;background:#F4F1EA;color:#0E1F33}
 .home-directory-inner{max-width:1180px;margin:0 auto}
-.home-directory-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px 32px;flex-wrap:wrap;margin:0 0 24px}
+.home-directory-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px 32px;flex-wrap:wrap;margin:0 0 26px}
 .home-directory-head h2{margin:0;font:400 clamp(1.9rem,3.2vw,2.7rem)/1.1 "Libre Caslon Display",Georgia,serif;letter-spacing:-.02em}
-.home-directory-head p{margin:0;max-width:33rem;font:400 15px/1.5 "DM Sans",system-ui,sans-serif;color:#4C5B6A}
-.home-directory-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.home-directory-card{display:flex;flex-direction:column;min-width:0;padding:20px;border:1px solid #D9C7A3;border-top:3px solid #0E1F33;background:#FBFAF7;color:#0E1F33;transition:border-color .18s ease,background-color .18s ease}
-.home-directory-card h3{margin:0 0 8px;font:400 clamp(1.4rem,2vw,1.65rem)/1.1 "Libre Caslon Display",Georgia,serif;letter-spacing:-.015em}
-.home-directory-card>p{margin:0 0 12px;font:400 14px/1.5 "DM Sans",system-ui,sans-serif;color:#4C5B6A}
-.home-directory-card ul{list-style:none;margin:auto 0 0;padding:0}
-.home-directory-card li+li{border-top:1px solid rgba(14,31,51,.12)}
-.home-directory-card a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:8px 0;color:#0E1F33;text-decoration:none;font:500 13px/1.35 "DM Sans",system-ui,sans-serif;overflow-wrap:anywhere}
-.home-directory-card a::after{content:"\203A";flex:none;color:#6C817A;font-size:20px;line-height:1;transition:transform .18s ease}
-.home-directory-card a:hover{color:#0E1F33;text-decoration:underline;text-underline-offset:3px}
-.home-directory-card a:hover::after{transform:translateX(3px)}
-.home-directory-card:focus-within,.home-directory-card:hover{border-color:#557368;background:#fff}
-.home-directory-card a:focus-visible{outline:2px solid #0E1F33!important;outline-offset:2px!important;box-shadow:none!important}
+.home-directory-head>p{margin:0;max-width:31rem;font:400 15px/1.5 "DM Sans",system-ui,sans-serif;color:#465B63}
+.home-directory-eyebrow{margin:0 0 10px;font:500 10px/1.4 "DM Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:#315B50}
+.home-directory-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;gap:18px}
+.home-directory-card{--directory-surface:#FFFDF9;--directory-ink:#0E1F33;--directory-muted:#465B63;--directory-line:rgba(14,31,51,.15);--directory-icon-bg:#E5EDE6;--directory-icon:#315B50;--directory-edge:#D5D9CF;--directory-focus:#557368;min-width:0;padding:22px 20px 12px;border:1px solid var(--directory-edge);border-radius:16px;background:var(--directory-surface);color:var(--directory-ink);transition:border-color .18s ease,box-shadow .18s ease}
+.home-directory-card[data-home-section="explore"],.home-directory-card[data-home-section="stay-plan"],.home-directory-card[data-home-section="local-businesses"]{--directory-surface:#EAF1EC;--directory-icon-bg:#D7E5DC;--directory-edge:#CBD9CE}
+.home-directory-card[data-home-section="events"],.home-directory-card[data-home-section="essentials"]{--directory-surface:#F9F6ED;--directory-icon-bg:#EDE5D3;--directory-icon:#63543B;--directory-edge:#DDD6C6}
+.home-directory-card[data-home-section="for-business"]{--directory-surface:#10283D;--directory-ink:#F4F1EA;--directory-muted:#CAD8DD;--directory-line:rgba(217,199,163,.25);--directory-icon-bg:#294456;--directory-icon:#E3D2AF;--directory-edge:#294456;--directory-focus:#8FAFA9}
+.home-directory-card-head{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+.home-directory-icon{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;border-radius:11px;background:var(--directory-icon-bg);color:var(--directory-icon)}
+.home-directory-icon svg{display:block;width:24px;height:24px}
+.home-directory-card h3{min-width:0;margin:0;font:400 clamp(1.4rem,2vw,1.65rem)/1.08 "Libre Caslon Display",Georgia,serif;letter-spacing:-.015em;color:var(--directory-ink)}
+.home-directory-card>p{margin:0 0 14px;font:400 14px/1.5 "DM Sans",system-ui,sans-serif;color:var(--directory-muted)}
+.home-directory-card ul{list-style:none;margin:0;padding:0}
+.home-directory-card li{min-width:0;border-top:1px solid var(--directory-line)}
+.home-directory-card a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:10px 0;color:var(--directory-ink);text-decoration:none;font:500 14px/1.4 "DM Sans",system-ui,sans-serif;overflow-wrap:normal}
+.home-directory-card a::after{content:"\2192";flex:none;color:var(--directory-icon);font-size:17px;line-height:1}
+.home-directory-card a:hover{color:var(--directory-ink);text-decoration:underline;text-underline-offset:4px}
+.home-directory-card .home-directory-primary{border-top:0}
+.home-directory-card .home-directory-action{min-height:48px;margin:8px 0 4px;padding:10px 12px;border-radius:8px;background:#E3D2AF;color:#0E1F33}
+.home-directory-card .home-directory-action::after{color:#0E1F33}
+.home-directory-card .home-directory-action:hover{background:#F4F1EA;color:#0E1F33;text-decoration:none}
+.home-directory-card:focus-within{border-color:var(--directory-focus);box-shadow:0 8px 24px rgba(14,31,51,.1)}
+.home-directory-card a:focus-visible{outline:2px solid var(--directory-ink)!important;outline-offset:3px!important;box-shadow:none!important}
+@media(hover:hover){.home-directory-card:hover{border-color:var(--directory-focus);box-shadow:0 8px 24px rgba(14,31,51,.1)}}
 @media(max-width:1050px){.home-directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:540px){.home-directory{padding:28px 16px 36px}.home-directory-head{gap:8px;margin-bottom:18px}.home-directory-head p{font-size:14px}.home-directory-grid{gap:12px}.home-directory-card{padding:16px 12px}.home-directory-card h3{font-size:1.4rem}.home-directory-card>p{font-size:13px}.home-directory-card a{font-size:12px;min-height:48px}}
-@media(prefers-reduced-motion:reduce){.home-directory-card,.home-directory-card a::after{transition:none}}
+@media(max-width:540px){.home-directory{padding:28px 16px 36px}.home-directory-head{gap:12px;margin-bottom:20px}.home-directory-head>p{font-size:14px}.home-directory-eyebrow{margin-bottom:8px}.home-directory-grid{gap:12px}.home-directory-card{padding:16px 12px 8px;border-radius:14px}.home-directory-card-head{gap:8px;margin-bottom:10px}.home-directory-icon{flex-basis:28px;width:28px;height:28px;border-radius:8px}.home-directory-icon svg{width:20px;height:20px}.home-directory-card h3{font-size:1.375rem}.home-directory-card>p{margin-bottom:12px}.home-directory-card a{min-height:48px}}
+@media(max-width:359px){.home-directory-grid{grid-template-columns:minmax(0,1fr)}.home-directory-card{padding:18px 16px 8px}.home-directory-card-head{gap:12px}.home-directory-icon{flex-basis:36px;width:36px;height:36px;border-radius:11px}.home-directory-icon svg{width:24px;height:24px}.home-directory-card h3{font-size:1.55rem}.home-directory-card ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}.home-directory-primary{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.home-directory-card{transition:none}}
 
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
 html{scroll-behavior:smooth;}
@@ -504,38 +516,38 @@ window.addEventListener('load',function(){
 
 <section class="home-directory" id="home-directory" aria-labelledby="home-directory-h">
   <div class="home-directory-inner">
-    <div class="home-directory-head"><h2 id="home-directory-h">Where would you like to start?</h2><p>Explore Wilmington, plan your time here, shop the coast or build your business.</p></div>
+    <div class="home-directory-head"><div><p class="home-directory-eyebrow">Explore ShoreList</p><h2 id="home-directory-h">Where would you like to start?</h2></div><p>Explore Wilmington, plan your time here, shop the coast or build your business.</p></div>
     <div class="home-directory-grid">
       <article class="home-directory-card" data-home-section="explore" aria-labelledby="home-section-explore">
-        <h3 id="home-section-explore">Explore Wilmington</h3><p>Find experiences, beaches and places to explore.</p>
+        <div class="home-directory-card-head"><span class="home-directory-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></svg></span><h3 id="home-section-explore">Explore Wilmington</h3></div><p>Find experiences, beaches and places to explore.</p>
         <ul><li><a href="/things-to-do">Things to do</a></li><li><a href="/beaches">Beaches</a></li><li><a href="/downtown">Downtown</a></li><li><a href="/map">Explore the map</a></li></ul>
       </article>
       <article class="home-directory-card" data-home-section="food-drink" aria-labelledby="home-section-food-drink">
-        <h3 id="home-section-food-drink">Eat &amp; drink</h3><p>Choose somewhere to eat, sip or meet.</p>
+        <div class="home-directory-card-head"><span class="home-directory-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 3v5a3 3 0 0 0 6 0V3M8 3v18M17 21V3c3 3 3 7 0 9h-2"/></svg></span><h3 id="home-section-food-drink">Eat &amp; drink</h3></div><p>Choose somewhere to eat, sip or meet.</p>
         <ul><li><a href="/shore-picks">Restaurant guide</a></li><li><a href="/shore-picks-2026/breakfast-coffee-wilmington">Breakfast &amp; coffee</a></li><li><a href="/shore-picks-2026/wrightsville-beach-restaurants">Wrightsville dining</a></li></ul>
       </article>
       <article class="home-directory-card" data-home-section="events" aria-labelledby="home-section-events">
-        <h3 id="home-section-events">Events &amp; weekends</h3><p>See dated listings and plan your next outing.</p>
+        <div class="home-directory-card-head"><span class="home-directory-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4M16.5 3v4M3.5 10h17m-13 5 2.5 2.5 6-6"/></svg></span><h3 id="home-section-events">Events &amp; weekends</h3></div><p>See dated listings and plan your next outing.</p>
         <ul><li><a href="/events">All events</a></li><li><a href="/events/this-weekend">This weekend</a></li><li><a href="/events/by-month">Browse by month</a></li><li><a href="/events/downtown-wilmington">Downtown events</a></li></ul>
       </article>
       <article class="home-directory-card" data-home-section="shop" aria-labelledby="home-section-shop">
-        <h3 id="home-section-shop">Shop the coast</h3><p>Coastal goods, gifts and pieces for home.</p>
+        <div class="home-directory-card-head"><span class="home-directory-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg></span><h3 id="home-section-shop">Shop the coast</h3></div><p>Coastal goods, gifts and pieces for home.</p>
         <ul><li><a href="/shop">Shop all goods</a></li><li><a href="/shop/gear-and-gifts">Gear &amp; gifts</a></li><li><a href="/shop/home-decor">Home &amp; beach house</a></li><li><a href="/shop/wrightsville-beach">Wrightsville collection</a></li></ul>
       </article>
       <article class="home-directory-card" data-home-section="stay-plan" aria-labelledby="home-section-stay-plan">
-        <h3 id="home-section-stay-plan">Stay &amp; plan</h3><p>Put your stay and your day together.</p>
+        <div class="home-directory-card-head"><span class="home-directory-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 11 9-8 9 8M5 10v11h14V10M9 21v-7h6v7"/></svg></span><h3 id="home-section-stay-plan">Stay &amp; plan</h3></div><p>Put your stay and your day together.</p>
         <ul><li><a href="/where-to-stay">Where to stay</a></li><li><a href="/plan-your-trip">Trip planning guide</a></li><li><a href="/planner">Build a day plan</a></li></ul>
       </article>
       <article class="home-directory-card" data-home-section="local-businesses" aria-labelledby="home-section-local-businesses">
-        <h3 id="home-section-local-businesses">Local businesses</h3><p>Browse published listings and useful local places.</p>
+        <div class="home-directory-card-head"><span class="home-directory-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 9h16l-2-5H6L4 9ZM4 9v2a2 2 0 0 0 4 0 2 2 0 0 0 4 0 2 2 0 0 0 4 0 2 2 0 0 0 4 0V9M5 13v8h14v-8M10 21v-6h4v6"/></svg></span><h3 id="home-section-local-businesses">Local businesses</h3></div><p>Find local places and services.</p>
         <ul><li><a href="/guide/businesses#guide-grid">Business directory</a></li><li><a href="/map">Local map</a></li><li><a href="/join">List an experience</a></li></ul>
       </article>
       <article class="home-directory-card" data-home-section="for-business" aria-labelledby="home-section-for-business">
-        <h3 id="home-section-for-business">For business</h3><p>Get a website, identity or local advertising.</p>
-        <ul><li><a href="/wilmington-nc-web-design">Website design</a></li><li><a href="/wilmington-nc-logo-design">Logo design</a></li><li><a href="/advertise">Advertising</a></li><li><a href="/business-brief">Plan a project</a></li></ul>
+        <div class="home-directory-card-head"><span class="home-directory-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01m-2 8 3-3 3 3m-3-3V18"/></svg></span><h3 id="home-section-for-business">For business</h3></div><p>Get a website, identity or local advertising.</p>
+        <ul><li><a href="/wilmington-nc-web-design">Website design</a></li><li><a href="/wilmington-nc-logo-design">Logo design</a></li><li><a href="/advertise">Advertising</a></li><li class="home-directory-primary"><a class="home-directory-action" href="/business-brief">Plan a project</a></li></ul>
       </article>
       <article class="home-directory-card" data-home-section="essentials" aria-labelledby="home-section-essentials">
-        <h3 id="home-section-essentials">Visitor essentials</h3><p>Check the practical details before heading out.</p>
+        <div class="home-directory-card-head"><span class="home-directory-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v2M5.6 5.6 7 7M3 12h2m14 0h2m-4-5 1.4-1.4M8 13a4 4 0 1 1 8 0M3 17c2-2 4 2 6 0s4 2 6 0 4 2 6 0M3 21c2-2 4 2 6 0s4 2 6 0 4 2 6 0"/></svg></span><h3 id="home-section-essentials">Visitor essentials</h3></div><p>Check the practical details before heading out.</p>
         <ul><li><a href="/wilmington-weather">Weather &amp; surf</a></li><li><a href="/wilmington-nc-parking">Parking guide</a></li><li><a href="/cams">Live cams</a></li><li><a href="/wilmington-nc-faq">Visitor FAQ</a></li></ul>
       </article>
     </div>
