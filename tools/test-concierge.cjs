@@ -31,7 +31,9 @@ test('the hosted concierge is rules-based: published titles only, no model or ne
   const match = await request(body);
   assert.equal(match.statusCode, 200);
   assert.equal(JSON.parse(match.body).text, 'Start with Ghost Tours for current details.');
-  const first = await request({ q: 'zzz qqq', candidates: [{ title: 'Shop' }, { title: 'Ghost Tours' }] });
-  assert.equal(JSON.parse(first.body).text, 'Start with Shop for current details.');
+  const plural = await request({ q: 'ghost tour', candidates: [{ title: 'Shop' }, { title: 'Ghost Tours' }] });
+  assert.equal(JSON.parse(plural.body).text, 'Start with Ghost Tours for current details.');
+  const none = await request({ q: 'zzz qqq', candidates: [{ title: 'Shop' }, { title: 'Ghost Tours' }] });
+  assert.match(JSON.parse(none.body).text, /could not verify/);
   assert.equal(fetch.mock.callCount(), 0);
 });

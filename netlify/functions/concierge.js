@@ -18,12 +18,14 @@ const NO_MATCH = 'I could not verify that from these results. Try the links belo
 const STOP = new Set(['a', 'an', 'and', 'the', 'to', 'for', 'of', 'in', 'on', 'at', 'is', 'are', 'what', 'where', 'how', 'i', 'we', 'me', 'my', 'our', 'can', 'do', 'any', 'with', 'near', 'best', 'good', 'some', 'there', 'it']);
 const words = (text) => String(text || '').toLowerCase().match(/[a-z0-9]+/g) || [];
 
-// Highest word overlap wins; ties keep the published search order the visitor saw.
+// Highest word overlap wins; ties keep the published search order. No overlap means no pick.
 function pick(question, options) {
   const asked = new Set(words(question).filter((w) => w.length > 1 && !STOP.has(w)));
-  let best = options[0], top = 0;
+  const stem = (w) => w.replace(/s$/, '');
+  const askedStems = new Set([...asked].map(stem));
+  let best = null, top = 0;
   for (const option of options) {
-    const score = new Set(words(option.title + ' ' + option.description).filter((w) => asked.has(w) || asked.has(w.replace(/s$/, '')))).size;
+    const score = new Set(words(option.title + ' ' + option.description).filter((w) => askedStems.has(stem(w)))).size;
     if (score > top) { best = option; top = score; }
   }
   return best;
@@ -59,5 +61,6 @@ exports.handler = async (event) => {
 
   const rl = await rateLimitDurable(event, 'concierge:' + clientIp(event), RATE.max, RATE.windowMs);
   if (!rl.ok) return { statusCode: 429, headers: { ...headers, 'Retry-After': String(rl.retryAfter) }, body: JSON.stringify({ error: 'Too many requests' }) };
-  return respond(200, { text: 'Start with ' + pick(question, options).title + ' for current details.' });
+  const best = pick(question, options);
+  return respond(200, { text: best ? 'Start with ' + best.title + ' for current details.' : NO_MATCH });
 };
