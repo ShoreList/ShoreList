@@ -91,6 +91,7 @@
     var box = sec.querySelector('.ld-spon');
     if (!box) return;
     if (w.slSponsorFill) { w.slSponsorFill(box); return; }
+    (w.slSponsorQueue = w.slSponsorQueue || []).push(box);
     if (d.querySelector('script[data-sl-src="/sponsor-slot.js"]')) return;
     var s = d.createElement('script'); s.src = '/sponsor-slot.js'; s.async = true; s.setAttribute('data-sl-src', '/sponsor-slot.js'); d.body.appendChild(s);
   }

@@ -54,7 +54,7 @@
       '.sl-sp-on .sl-sp-l{display:block;font-size:.95rem;line-height:1.55;margin:0;color:#0E1F33}' +
       '.sl-sp-on a.sl-sp-a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;margin:0;border-radius:2px;background:#0E1F33;color:#F4F1EA!important;font-weight:500;text-decoration:none;white-space:nowrap;justify-self:start}' +
       '.sl-sp-on a.sl-sp-a:hover{background:#1a3452}.sl-sp-on a.sl-sp-a:focus-visible{outline:2px solid #0E1F33;outline-offset:3px}' +
-      '.sl-spon-top.sl-sp-on{max-width:1180px;margin:24px auto 0;box-sizing:border-box}' +
+      '.sl-spon-top.sl-sp-on{width:calc(100% - 32px);max-width:1180px;margin:24px auto 0;box-sizing:border-box}' +
       '@media(min-width:720px){.sl-spon.sl-sp-on{grid-template-columns:auto 1fr auto}.sl-spon.sl-sp-on:not(.sl-sp-has-img){grid-template-columns:1fr auto}.sl-sp-on .sl-sp-img{width:168px}}';
     d.head.appendChild(st);
   }
@@ -104,5 +104,7 @@
       var all = d.querySelectorAll('[data-sl-slot]');
       for (var i = 0; i < all.length; i++) fill(all[i]);
       while (waiting.length) fill(waiting.shift());
+      var q = w.slSponsorQueue || [];
+      while (q.length) fill(q.shift());
     });
 })();
