@@ -1,6 +1,6 @@
 # Customer navigation and project enquiry release review
 
-Review date: December 9, 2026, America/New_York. Repository baseline: `5eec9ece98462e215b2ee1d3399526638b7bf741`. This record separates observed behavior, tests, lab measurements and business outcomes. It does not claim revenue, conversion lift, field performance or national superiority.
+Review updated: December 10, 2026, America/New_York. Repository baseline: `5eec9ece98462e215b2ee1d3399526638b7bf741`. This record separates observed behavior, tests, lab measurements and business outcomes. It does not claim revenue, conversion lift, field performance or national superiority.
 
 ## Customer benefit and scope
 
@@ -186,6 +186,36 @@ The paired homepage reports identify the existing hero photograph as the candida
 The shared 151,579-byte AVIF has an explicit estimated compression opportunity. The bounded follow-up encodes the same approved photograph at identical dimensions and crop, retains the existing asset, and adds the independently reviewed derivative `shorelist-owner-coast-82045d232118-864-bd82eacf310b.avif`. It is 128,531 bytes: 23,048 bytes or 15.205% smaller, with the same 864×1152 dimensions and sRGB/YUV420 color metadata. Full-photo, 390 px display and 100% texture comparisons found slight fine-texture softening without a material scene, framing or color change. Preload and picture references stay aligned, and the photo-preservation test whitelists only the exact reviewed path and source/output hashes. This is web-file compression, not generated photography or an image redesign. The byte saving is not credited as a measured page-speed or conversion improvement before the next run.
 
 The dedicated first-run trace separately records 599.620 ms of aggregate renderer task span with 104.433 ms of thread CPU, compared with 101.964/94.245 ms and 128.874/121.422 ms in the following runs. The approximately 495 ms aggregate off-CPU interval is evidence of elapsed wait, not proof of a specific host, scheduler, IPC or GPU cause. The largest individual task spans 210.089 ms with 14.735 ms of thread CPU; its empty arguments and the recorded lifecycle flows do not identify a synchronous wait cause. Image compression is not represented as its cure. Both performance failures remain release blockers, and all earlier failed observations remain part of the record.
+
+## Reviewed compression and focus checkpoint: 0fbe814
+
+**VERIFIED:** candidate `0fbe81448b6bf63efb165810fb0ca52c8b846e1d` was measured as PR merge revision `57b9603292f59f5c7217032087813a4ca5a7858a`. All 97 actual browser checks passed: navigation 55/55, search 17/17 and planner 25/25. The planner scored 100 in all four Lighthouse categories on all three runs, with median LCP 755.55 ms, TBT 0, CLS 0 and no axe violations or incompletes in either tested state.
+
+| VERIFIED observation | Exact result |
+| --- | --- |
+| Dedicated homepage | 79/95/95; first run fails the recorded every-run 90 floor, with TBT 729.39 ms. |
+| Existing general budget | Homepage 69/96/96, median 96; shop 95, events 98 and ghost tours 95. The established median policy passes; the 69 remains retained. |
+| Matched homepage | Baseline 95/95/95 versus candidate 95/96/96, medians 95 to 96. All six runs record TBT 0 and CLS 0. |
+| Other matched pages | Guide 99 to 99, directory 99 to 99, attractions 98 to 98 and business 99 to 99. Business accessibility improves 96 to 100. One pair per route is not a stability estimate. |
+| Source and requests | All 52 recorded files per revision match their Git objects. The new 128,531-byte AVIF is requested in all three paired candidate runs and the first dedicated run, with HTTP 200 and no disk/service-worker cache. |
+| LCP sample | Matched median 2,855.3 ms baseline to 2,704.7 ms candidate. The baseline LCP is the heading; the candidate LCP is its photograph. |
+| Preview and manual review | Exact homepage, SW438 and AVIF bytes returned HTTP 200. Required 390 by 844 and 1280 by 800 screens, all eight cards at 320 and stationary links at 320/390/1280 were reviewed. All 24 native Tab/focus checks pass. |
+
+Evidence: [dedicated and comparison run 48478758614](https://github.com/ShoreList/ShoreList/actions/runs/48478758614), [general run 48478758602](https://github.com/ShoreList/ShoreList/actions/runs/48478758602) and [regressions 48478758571](https://github.com/ShoreList/ShoreList/actions/runs/48478758571).
+
+**ESTIMATE (independent quality judgments):** the same 25 criteria yield planner 92/92/92/95/95 and homepage/navigation 94/95/88/92/94, in Visual, Mobile, Engineering, Functionality and SEO/accessibility/commercial order. Engineering stays below 90. The reviewer accounts for all 213 remaining homepage incomplete targets through the previously reviewed unchanged groups; no new target is introduced. These scores are not success probabilities or blanket accessibility certification.
+
+**VERIFIED timing, UNKNOWN mechanism:** the failed first dedicated trace contains 672.432 ms aggregate renderer task span and 173.542 ms reported thread CPU, approximately 498.890 ms off CPU. The largest individual task spans 218.713/19.623 ms. Existing trace flows do not establish a scheduler, GPU or synchronous IPC cause. The smaller image did not cure this behavior.
+
+The original G2 text references the existing budget and no-regression requirement. The stricter every-run floor is a recorded task/harness commitment, which remains unchanged. G10 is a post-merge verification obligation. Actual enquiry receipt is a distinct acceptance item in T-ai-delivery-proof and BUSINESS-DELIVERY-OPERATIONS; it is not an invented new checkout/payment requirement.
+
+### Bounded continuation after RJ's instruction to keep working
+
+**VERIFIED opportunity:** Lighthouse and the raw trace identify the decorative `.hero-static .hud-live i` as a non-composited `hudping` animation of `box-shadow`. The next source changes only that selector to `animation:none`, preserving the dot, label and linked HUD. Shared keyframes remain for the separate `.pv-live` indicator. Four normal/reduced-motion computed/layout checks and a historical negative control supplement the existing checks; the pending HUD stays hidden and no live-weather availability is claimed.
+
+**HYPOTHESIS under investigation:** the first-run delay involves first-process/host state or unobserved CPU throttling. The dedicated harness reuses one browser; the matched harness starts fresh browsers only after earlier page measurements. Configured simulated throttling does not itself prove the actual CDP CPU-rate state. A separate, bounded diagnostic branch observes the unchanged 0fbe runtime and original quality harness, recording selected throttle commands/acknowledgements and available Linux scheduling/cgroup counters with identity, timing and overhead checks. Its observations cannot substitute for release scores. No warm-up page, discarded result, automatic retry, privilege escalation or threshold reduction is allowed.
+
+**UNKNOWN until measured:** the stationary dot's effect on performance, the diagnostic's ability to identify a cause, and the next candidate's release scores. The current release decision remains HOLD.
 
 ## Remaining operational evidence
 

@@ -220,6 +220,25 @@ function assertApprovedHeroMarkup(current, historical, label) {
   const normalize = html => html.replace(/\s+/g, ' ').replace(/\s*\/?>/g, '>').trim();
   assert.equal(normalize(current.replace(approvedHeroDerivative.to, approvedHeroDerivative.from)), normalize(historical), label + ' preserves every other attribute and fallback');
 }
+async function heroDotState(page) {
+  return page.locator('.hero-static .hud-live i').evaluate(dot => {
+    const style = getComputedStyle(dot), rectangle = dot.getBoundingClientRect(), hud = dot.closest('.hero-hud'), hudStyle = getComputedStyle(hud);
+    return {
+      animationName: style.animationName,
+      animations: dot.getAnimations().map(animation => ({
+        name: animation.animationName || null, playState: animation.playState,
+        properties: [...new Set((animation.effect?.getKeyframes() || []).flatMap(frame => Object.keys(frame)))].filter(name => !['offset', 'computedOffset', 'easing', 'composite'].includes(name))
+      })),
+      width: rectangle.width, height: rectangle.height, cssWidth: style.width, cssHeight: style.height,
+      color: style.backgroundColor, borderRadius: style.borderRadius, ariaHidden: dot.getAttribute('aria-hidden'),
+      label: dot.parentElement.textContent.trim(), href: hud.getAttribute('href'),
+      pendingHud: { isLive: hud.classList.contains('is-live'), opacity: hudStyle.opacity, visibility: hudStyle.visibility, dotVisibility: style.visibility }
+    };
+  });
+}
+function heroDotIsStationary(state) {
+  return state.animationName === 'none' && !state.animations.some(animation => !['finished', 'idle'].includes(animation.playState));
+}
 
 try {
   const configured = process.env.CHROME_BIN || process.env.PUPPETEER_EXECUTABLE_PATH;
@@ -338,6 +357,41 @@ try {
           await page.keyboard.press('Tab'); assert.equal(await page.evaluate(() => !!document.activeElement.closest('.nav-panel')), true);
         }
         return { viewport: { width, height }, documentOverflow: Math.max(0, layout.scrollWidth - layout.clientWidth), heroTargets: targets.length, primaryRoutes, directoryTop: directory.top, heroPaint, contrast, cards };
+      } finally { await ctx.close(); }
+    });
+  }
+
+  for (const width of [390, 1280]) {
+    for (const reducedMotion of ['no-preference', 'reduce']) {
+      await check(`Decorative hero dot remains stationary at ${width}px with ${reducedMotion} motion`, async () => {
+        const { ctx } = await contextFor({ width, height: width === 390 ? 844 : 800, blockHomeBoot: true, reducedMotion }); const page = await ctx.newPage();
+        try {
+          await visit(page, '/', '#nav');
+          await page.evaluate(() => document.fonts.ready.then(() => true));
+          const state = await heroDotState(page);
+          assert.equal(heroDotIsStationary(state), true, 'hero dot has no CSS or active animation: ' + JSON.stringify(state));
+          assert.deepEqual([state.width, state.height, state.cssWidth, state.cssHeight], [7, 7, '7px', '7px'], 'the existing decorative dot geometry is preserved');
+          assert.equal(state.color, 'rgb(171, 197, 209)'); assert.equal(state.borderRadius, '50%');
+          assert.equal(state.ariaHidden, 'true'); assert.equal(state.label, 'Live'); assert.equal(state.href, '/wilmington-weather');
+          assert.deepEqual(state.pendingHud, { isLive: false, opacity: '0', visibility: 'hidden', dotVisibility: 'hidden' }, 'the test does not expose pending conditions or imply live-data availability');
+          await screenshot(page, `home-hud-pending-${width}-${reducedMotion}.png`);
+          return { reducedMotion, scope: 'Computed and layout state of the actual pending HUD with its loader blocked. The hidden HUD is not exposed; the screenshot is the unchanged page, not proof of live weather data.', state };
+        } finally { await ctx.close(); }
+      });
+    }
+  }
+  if (homeBefore) {
+    await check('The stationary hero-dot predicate rejects the historical box-shadow animation', async () => {
+      const { ctx } = await contextFor({ width: 390, height: 844, blockHomeBoot: true, reducedMotion: 'no-preference' }); const page = await ctx.newPage();
+      try {
+        await visit(page, '/__home-before', '#nav');
+        await page.waitForFunction(() => document.querySelector('.hero-static .hud-live i').getAnimations().some(animation => animation.animationName === 'hudping'));
+        const state = await heroDotState(page);
+        assert.equal(heroDotIsStationary(state), false, 'the unchanged historical animation must fail the same stationary predicate');
+        assert.equal(state.animationName, 'hudping');
+        assert.ok(state.animations.some(animation => animation.name === 'hudping' && animation.properties.includes('boxShadow')), 'the historical control actually animates box-shadow');
+        assert.equal(state.pendingHud.isLive, false); assert.equal(state.pendingHud.visibility, 'hidden');
+        return { expectedFailure: true, scope: report.homepageBefore.scope + '; pending HUD stays hidden and no live-data availability is asserted.', historicalState: state };
       } finally { await ctx.close(); }
     });
   }
