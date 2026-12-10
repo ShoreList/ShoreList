@@ -123,7 +123,7 @@
 .bz-tp{font-family:'Libre Caslon Display',Georgia,serif;font-size:2.6rem;line-height:1;color:var(--ev-sail);margin:16px 0 0}
 .bz-tp small{display:block;font-family:'DM Sans',system-ui,sans-serif;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ev-glass);margin-top:8px}
 .bz-ts{font-size:.86rem;color:rgba(244,241,234,.8);margin:8px 0 0}
-.bz-tier ul{margin:18px 0 24px;padding:16px 0 0 1.1em;border-top:1px solid rgba(244,241,234,.18);font-size:.95rem;line-height:1.6;color:rgba(244,241,234,.92);flex:1}
+.bz-tier ul{list-style:none;margin:18px 0 24px;padding:16px 0 0;border-top:1px solid rgba(244,241,234,.18);font-size:.95rem;line-height:1.6;color:rgba(244,241,234,.92);flex:1}
 .bz-tier .bz-btn{width:100%}
 .bz-also{font-size:.95rem;line-height:1.6;color:rgba(244,241,234,.88);margin-top:22px;max-width:780px}
 .bz-stack-h{font-family:'Libre Caslon Display',Georgia,serif;font-weight:400;font-size:1.6rem;color:var(--ev-sail);margin-top:56px;padding-bottom:12px;border-bottom:1px solid rgba(244,241,234,.28)}
@@ -150,7 +150,7 @@
 .bz-yn input:focus-visible+span{outline:2px solid var(--ev-navy);outline-offset:3px}
 .bz-score>button{grid-column:1/-1;justify-self:start;margin-top:26px;font:inherit;font-weight:500;font-size:1rem;min-height:54px;padding:0 30px;border:0;border-radius:2px;background:var(--ev-navy);color:var(--ev-sail);cursor:pointer}
 .bz-score>button:hover{background:#1c3250}
-html:not(.js) .bz-score>button{display:none}
+html:not(.js) .bz-score{display:none}
 .bz-score-msg{grid-column:1/-1;min-height:1.4em;margin:10px 0 0;font-weight:500;color:var(--ev-navy)}
 .bz-result{grid-column:1/-1;margin-top:10px;background:#fff;border:1px solid var(--ev-line);border-radius:2px;padding:clamp(20px,3.4vw,34px);color:var(--ev-navy)}
 .bz-result:focus{outline:2px solid var(--ev-navy);outline-offset:3px}
@@ -200,3 +200,5 @@ html:not(.js) .bz-score>button{display:none}
 @media print{body *{visibility:hidden}.bz-result,.bz-result *{visibility:visible}.bz-result{position:absolute;left:0;top:0;border:0}.bz-r-acts{display:none}}
 .bz-ask{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
 .bz-ours{font-weight:500;color:#7A4E33}
+.bz-tier li{position:relative;padding-left:18px}
+.bz-tier li::before{content:"";position:absolute;left:0;top:.8em;width:8px;height:1px;background:var(--ev-sand)}

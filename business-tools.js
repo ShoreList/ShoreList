@@ -59,7 +59,7 @@
       html+='<p>Every basic is covered. The next step is reach: a labeled Featured Placement puts you in front of visitors planning their trip.</p>';
     }
     html+='<p class="bz-r-pkg">If you would rather we do it: <b>'+esc(pkg)+'</b></p>';
-    html+='<div class="bz-r-acts"><a class="bz-btn" href="#start" data-bz-send>Send me this fix plan</a>';
+    html+='<div class="bz-r-acts"><a class="bz-btn" href="#start" data-bz-send>'+(gaps.length?'Ask us to do this':'Ask about Featured Placement')+'</a>';
     if(navigator.clipboard&&window.isSecureContext)html+='<button type="button" data-bz-copy>Copy plan</button>';
     if(window.print)html+='<button type="button" data-bz-print>Print</button>';
     html+='</div><p class="bz-r-note" data-bz-acts-msg role="status" aria-live="polite">Scored by fixed rules, not AI. Nothing has been sent.</p>';
