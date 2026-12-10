@@ -117,7 +117,7 @@
         var extra = [];
         if (/shop|gear|shirt|tee|hat|apparel|merch|tote|chair|umbrella|towel/i.test(q)) extra.push({ title: 'ShoreList Shop', sub: 'Coastal tees, totes and beach gear', url: '/shop' });
         if (/event|tonight|weekend|festival|music|this week|today/i.test(q)) extra.push({ title: 'Events Guide', sub: 'Dated local events, updated regularly', url: '/events' });
-        if (/plan|itinerary|day|trip/i.test(q)) extra.push({ title: 'Trip Planner', sub: 'Build a full day for your group', url: '/planner' });
+        if (/plan|itinerary|day|trip/i.test(q)) extra.push({ title: 'AI Trip Planner', sub: 'Build a full day for your group', url: '/planner' });
         hits = extra.concat(hits).slice(0, 4);
       }
       var fallback = hits.length ? 'Here are the closest matches:' : 'I could not find an exact match. Try experiences, events or the shop:';

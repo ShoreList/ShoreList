@@ -14,10 +14,18 @@
     else if(ms>0)el.textContent=' Final day.';
   });
 
+  /* After the end date, say so plainly and hide the founding offer instead of leaving it on the page. */
+  if(ms<=0){
+    d.documentElement.className+=' bz-ended';
+    Array.prototype.forEach.call(d.querySelectorAll('.bz-hero .bz-fine'),function(el){
+      el.textContent='The Founding Client Program ended on January 31, 2027. Standard published rates apply.';
+    });
+  }
+
   /* PageSpeed link: a plain GET form to Google's own tool, so it works without this script too. */
   var psi=d.querySelector('[data-bz-psi]');
   if(psi)psi.addEventListener('submit',function(){
-    var u=psi.elements.url;if(u)u.value=u.value.replace(/^\s+|\s+$/g,'');
+    var u=psi.elements.url;if(u){u.value=u.value.replace(/^\s+|\s+$/g,'');if(u.value&&!/^https?:\/\//i.test(u.value))u.value='https://'+u.value;}
     track('pagespeed_check',{});
   });
 
