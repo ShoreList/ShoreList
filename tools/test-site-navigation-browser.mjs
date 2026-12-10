@@ -217,7 +217,7 @@ try {
           }
         }
         await screenshot(page, `home-after-${width}.png`);
-        if ([390, 1280].includes(width)) {
+        if ([320, 390, 1280].includes(width)) {
           await page.locator('#home-directory').screenshot({ path: path.join(output, `home-cards-${width}.png`) }); report.screenshots.push(`home-cards-${width}.png`);
           await page.evaluate(() => scrollTo(0, 0));
         }

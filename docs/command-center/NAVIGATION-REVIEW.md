@@ -114,6 +114,35 @@ Source-based worst-case photo bounds use an entirely white image, actual text co
 
 The search heading's axe engine error was independently checked against actual live computed colors: #3C5263 on solid #F4F1EA, ratio7.218:1. The four Google Fonts CSP events were positively attributed to the uniquely named injected axe source during CSSOM preload; all remain retained as audit limitations. Production CSP was unchanged. Other photo/pseudo-element incompletes are assessed separately and are not dismissed merely because the automated violation list is empty.
 
+## Contrast and full-width checkpoint: c50284
+
+Candidate `c50284b803ac2b7ddb984819950faa489bdcc859`, tested as PR merge revision `77ee039f06a4e8f9c5ca9dca279cb187dddf3bb0`, remains **HOLD**. Source hashes confirm that the measured application files match this candidate. [Dedicated run 48473786909](https://github.com/ShoreList/ShoreList/actions/runs/48473786909), [site check 48473786886](https://github.com/ShoreList/ShoreList/actions/runs/48473786886) and [site regressions 48473786828](https://github.com/ShoreList/ShoreList/actions/runs/48473786828) retain the original outcomes.
+
+| Evidence | Exact result |
+| --- | --- |
+| Navigation | 50/50 actual browser checks passed. The homepage matrix now includes all required widths, no horizontal overflow and the measured tap targets. Exact 390×844 and 1280×800 screenshots are retained. The next evidence pass also captures the entire card directory at 320 px. |
+| Search | 17/17 actual browser checks passed. The corrected real-form fixture exercised rejected and accepted provider responses and safe analytics; no live enquiry was sent. |
+| Planner | 25/25 actual browser checks passed. The planner's three Lighthouse runs scored 100 in all four categories; both axe states contained no violations or incompletes. |
+| Dedicated page quality | Homepage performance 69/95/95, guide99, directory99, attraction91 and business99. Accessibility, best practices and SEO were100 in all seven runs. The first homepage run failed the unchanged90 floor. |
+| General speed | Homepage80/94/94, median94; shop88/88/92, median88; events98; ghost tours99. The shop failed its unchanged90 floor. |
+| Other repository gates | General check and site regressions passed. Those passes do not override failed performance gates. |
+
+The homepage's failed first run recorded TBT1602ms and Lighthouse CPU benchmark1266.5, versus0ms and benchmarks2536.5/2535 on the following two runs. Each initial trace requested13 resources and328,862 measured bytes. Broad HTML parsing, style/layout and other work slowed together. This supports a host/cold-process contribution as a **HYPOTHESIS**, not a proven cause or a waiver. Later DOM audits counted1315 versus1152 elements; the delayed widget bootstrap can cross that later interval, so identical requests do not prove identical runtime state at every audit point. No raw traces were retained in this checkpoint.
+
+The identified non-composited animation is the small HUD dot's box-shadow pulse. The photo's transform animation was not attributed as the cause, and the forced-reflow audit had no attributed entries. The inline stylesheet contains a real reduction opportunity, but deleting styles without deferred-state coverage would be speculative. Runtime remains frozen for the diagnostic comparison unless a separately established accessibility defect requires correction.
+
+The next pass retains every original Lighthouse report, trace, DevTools log and host context. The established budget script remains untouched; its documented binary hook invokes an evidence wrapper with the same original arguments and the CLI's `--save-assets` flag. The touched-page harness keeps its independent every-run floors. No warm-up navigation, discarded first run, scoring adjustment, changed throttling or lowered threshold is permitted. [Lighthouse's variability guidance](https://developers.google.com/web/tools/lighthouse/variability) explains why repeated measurements need environment context; it does not establish the cause of these particular failures.
+
+Independent manual review bounded the business hero's weakest credit text at4.628:1, attraction jump links at6.757:1 and the attraction live indicator at6.602:1 using conservative rounding and actual composed backgrounds. Guide hero labels/credits and the newsletter photo credit likewise have explicit bounds. Eighty-three solid-background homepage text pairs measured at least7.275:1. Other homepage photo families remain separately under review; zero axe violations alone does not dispose of those incomplete findings.
+
+### Follow-up corrections selected for the diagnostic candidate
+
+The manual review identified five further homepage photo families needing a guaranteed backing: planning tiles, category cards, town cards, the restaurant band and day-planner band. The next source raises only their minimum existing navy overlays, preserving stronger stops, photos, dimensions, typography, content and links. The restaurant pill description becomes opaque Sailcloth on hover/focus because its existing lighter hover backing otherwise reduced the contrast bound to4.203:1. The newsletter keeps its genuine image with an86%-Sailcloth backing behind the text, and uses the already-established opaque secondary color#3C5263 for its placeholder. The shared injected newsletter styles match the homepage source; the already-passing credit backing stays unchanged.
+
+The older glass planning tile also has a pointer-following glow. Its descriptions and chip labels now use opaque white within that tile only; the planning credit increases from60% to72% Sailcloth. This bounds interactive contrast without moving content or changing imagery.
+
+These are independently identified accessibility corrections. They are not presented as a performance fix or as an unchanged-runtime repeat. HTML outside style elements is byte-identical to c502, and no first-load script logic was changed. The diagnostic pass will measure this exact next candidate and retain both the earlier failures and the new results. Actual screenshots and computed-style confirmation remain required before assigning a new review score.
+
 ## Remaining operational evidence
 
 - Actual provider acceptance and arrival in the owner's inbox are not yet verified. Inbox access requested reauthentication. Mocked success proves browser handling only.

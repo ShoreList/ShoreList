@@ -51,6 +51,12 @@ The independent review still blocked release: the global navigation and shop spe
 
 The homepage's current indexed search routed eight audited intentions to their intended primary destination in actual Node execution. This is rule-based routing, not a demonstrated model response. The separate itinerary endpoint can call an Anthropic API when configured; its current production key and allowance remain unknown. No new paid model call, consumer-subscription runtime integration or external-provider run was claimed or performed.
 
+### Latest bounded delivery evidence
+
+At candidate `c50284b803ac2b7ddb984819950faa489bdcc859`, [actual browser run 48473786909](https://github.com/ShoreList/ShoreList/actions/runs/48473786909) passed25/25 planner,50/50 navigation and17/17 search checks. The planner scored100 in performance, accessibility, best practices and SEO on all three Lighthouse runs, with no axe violations or incompletes in its two tested states. The eight-card homepage, native guide navigation, search failure recovery and exact project export are implemented and reviewable in the PR preview.
+
+This is proof of bounded ChatGPT-led implementation and tested browser behavior. It is not proof of another model's execution, actual client demand, a sale, production analytics receipt or enquiry arrival in the owner's inbox. The integrated release remains held because the same candidate recorded a first homepage performance score69 and shop median88, below their90 floors, and manual homepage photo-contrast review is unfinished. Preserve these failures alongside the passing tests; the diagnostic follow-up retains raw traces without changing acceptance thresholds. Detailed exact-version evidence remains in [Navigation review](NAVIGATION-REVIEW.md).
+
 ## The first complete delivery benchmark
 
 Use one approved ShoreList brief with authentic assets and one exact expected customer action. Reuse this acceptance brief across all three platforms if interchangeability is the claim being tested. Keep separate branches and never let two agents edit the same file.

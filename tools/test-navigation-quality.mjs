@@ -10,6 +10,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import http from 'node:http';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
@@ -34,6 +35,7 @@ const report = {
   scope: 'Local gzip server, exact repository pages and unchanged production CSP. Real public external assets; no fake function data, no form submission. Lab characterization only, not deployment, field INP, or a production baseline comparison.',
   floors: { performance: 90, accessibility: 96, 'best-practices': 90, seo: 90, cls: 0.1 },
   policy: 'Every measured Lighthouse run must meet every score floor and CLS <= 0.1. Axe WCAG violations fail. Missing runs, startup errors and failed dependencies cannot pass. Axe incomplete findings require manual review.',
+  diagnosticPolicy: 'Keep every run, including the first and failures. Save the exact returned Lighthouse Trace and DevtoolsLog plus environment/timing context. Host snapshots are observations only: no warmup, extra navigation, retries, order changes, score adjustment or gate exclusions.',
   plannedLighthouseRuns, plannedAxeRuns: pages.length * 2,
   localFunctionNote: 'A local function 503 means this static lab cannot execute that production dependency. It is incomplete local evidence, not proof the production function is broken.',
   telemetryNote: 'Axe blocks analytics writes and records them separately. Rendering assets remain real dependencies. This harness makes no claim about analytics delivery.',
@@ -53,6 +55,84 @@ const errorText = error => error?.stack || error?.message || String(error);
 const median = values => [...values].sort((a, b) => a - b)[Math.floor(values.length / 2)];
 const blockedTransactions = ['*formspree.io/*', '*api.stripe.com/*', '*checkout.stripe.com/*'];
 let directory, server, origin, browser, puppeteer, lighthouse, axeSource;
+
+function hostSnapshot() {
+  const cpus = os.cpus();
+  const cpuTimes = cpus.reduce((total, cpu) => {
+    for (const [key, value] of Object.entries(cpu.times)) total[key] = (total[key] || 0) + value;
+    return total;
+  }, {});
+  const frequencies = cpus.map(cpu => cpu.speed).filter(Number.isFinite);
+  return {
+    recordedAt: new Date().toISOString(),
+    processUptimeSeconds: process.uptime(),
+    processCpuUsageMicroseconds: process.cpuUsage(),
+    processResourceUsage: process.resourceUsage(),
+    systemUptimeSeconds: os.uptime(),
+    loadAverage: os.loadavg(),
+    freeMemoryBytes: os.freemem(),
+    totalMemoryBytes: os.totalmem(),
+    logicalCpuCount: cpus.length,
+    availableParallelism: os.availableParallelism(),
+    cpuModels: [...new Set(cpus.map(cpu => cpu.model))],
+    cpuFrequencyMHz: frequencies.length ? { min: Math.min(...frequencies), max: Math.max(...frequencies) } : null,
+    aggregateCpuTimesMilliseconds: cpuTimes,
+    note: 'Cumulative host/process observations, not a CPU calibration or proof of exclusive runner capacity.'
+  };
+}
+
+async function retainLighthouseDiagnostics(result, scope, context) {
+  // Node API returns these public artifacts; saving them does not request a
+  // second trace or change the Lighthouse run. Keep data in its returned shape.
+  // https://github.com/GoogleChrome/lighthouse/blob/main/docs/readme.md
+  // https://github.com/GoogleChrome/lighthouse/blob/main/docs/plugins.md
+  const retained = { status: 'COMPLETE', files: {}, errors: [] };
+  const artifacts = result.artifacts || {};
+  async function save(key, suffix, value, valid) {
+    try {
+      assert.ok(valid, 'Lighthouse ' + key + ' artifact is missing or malformed');
+      const content = JSON.stringify(value) + '\n';
+      const file = path.join(directory, scope + suffix);
+      await fs.writeFile(file, content);
+      retained.files[key] = { path: relative(file), sha256: sha(content), bytes: Buffer.byteLength(content) };
+    } catch (error) {
+      retained.status = 'INCOMPLETE';
+      retained.errors.push({ artifact: key, error: errorText(error) });
+      failure('diagnostic-evidence', scope, key + ': ' + errorText(error));
+    }
+  }
+  await save('trace', '.trace.json', artifacts.Trace, Array.isArray(artifacts.Trace?.traceEvents) && artifacts.Trace.traceEvents.length > 0);
+  await save('devtoolsLog', '.devtoolslog.json', artifacts.DevtoolsLog, Array.isArray(artifacts.DevtoolsLog) && artifacts.DevtoolsLog.length > 0);
+  const environment = {
+    scope,
+    gitRevision: report.gitRevision,
+    workflowRevision: report.workflowRevision,
+    toolVersions: report.toolVersions,
+    browser: report.browser,
+    before: context.before,
+    after: context.after,
+    lighthouseEnvironment: result.lhr.environment,
+    lighthouseTiming: result.lhr.timing,
+    configSettings: result.lhr.configSettings,
+    runWarnings: result.lhr.runWarnings || [],
+    observedAndSimulatedMetrics: result.lhr.audits?.metrics?.details?.items || [],
+    mainThreadWork: result.lhr.audits?.['mainthread-work-breakdown']?.details?.items || [],
+    domAudit: result.lhr.audits?.['dom-size']?.details?.items || [],
+    // DOMStats is optional internal evidence, unlike the public Trace/DevtoolsLog.
+    // Its collection can happen after a delayed app bootstrap; retain its timing.
+    domStatsArtifact: artifacts.DOMStats ?? null,
+    consoleMessages: artifacts.ConsoleMessages ?? null,
+    artifactKeys: Object.keys(artifacts).sort(),
+    traceEventCount: artifacts.Trace?.traceEvents?.length ?? null,
+    devtoolsMessageCount: Array.isArray(artifacts.DevtoolsLog) ? artifacts.DevtoolsLog.length : null,
+    retention: retained,
+    interpretation: 'Trace metrics and later DOM audit state may cover different intervals. Host/benchmark variation is diagnostic evidence, never an automatic waiver of a failed score.'
+  };
+  // Snapshot retention first to avoid a self-reference when adding this file.
+  environment.retention = JSON.parse(JSON.stringify(retained));
+  await save('environment', '.environment.json', environment, true);
+  return retained;
+}
 
 function bounded(promise, milliseconds, label) {
   let timer;
@@ -171,16 +251,21 @@ async function mobileRun(page, index) {
   report.lighthouseRuns.push(run);
   try {
     const port = Number(new URL(browser.wsEndpoint()).port);
+    const before = hostSnapshot();
+    run.hostContext = { before };
     const result = await bounded(lighthouse(origin + page.route, {
       port, logLevel: 'error', output: ['json', 'html'], formFactor: 'mobile',
       onlyCategories: ['performance', 'accessibility', 'best-practices', 'seo'],
       maxWaitForLoad: 35000, maxWaitForFcp: 20000, blockedUrlPatterns: blockedTransactions
     }), 90000, scope);
+    const after = hostSnapshot();
+    run.hostContext.after = after;
     assert.ok(result?.lhr, 'Lighthouse did not return an LHR');
     const lhr = result.lhr;
     const jsonFile = path.join(directory, scope + '.json');
     const htmlFile = path.join(directory, scope + '.html');
     await fs.writeFile(jsonFile, JSON.stringify(lhr, null, 2) + '\n');
+    run.diagnostics = await retainLighthouseDiagnostics(result, scope, { before, after });
     assert.ok(Array.isArray(result.report) && typeof result.report[1] === 'string', 'Lighthouse HTML report is missing');
     await fs.writeFile(htmlFile, result.report[1]);
     Object.assign(run, {
@@ -208,6 +293,7 @@ async function mobileRun(page, index) {
     }
     console.log(scope + ': ' + JSON.stringify({ status: run.status, scores: run.scores, cls: run.cumulativeLayoutShift }));
   } catch (error) {
+    if (run.hostContext && !run.hostContext.after) run.hostContext.after = hostSnapshot();
     run.status = 'ERROR'; run.error = errorText(error); failure('lighthouse-execution', scope, run.error);
     console.error(scope + ': ' + run.error);
     if (/timed out after/.test(run.error)) throw error; // a timed-out audit must not overlap the next run
@@ -342,6 +428,16 @@ try {
     args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage']
   });
   report.browser = await browser.version();
+  report.runnerContext = {
+    platform: process.platform, architecture: process.arch, kernelRelease: os.release(),
+    nodeVersions: process.versions,
+    runner: Object.fromEntries(['CI', 'RUNNER_OS', 'RUNNER_ARCH', 'ImageOS', 'ImageVersion', 'GITHUB_RUN_ID', 'GITHUB_RUN_ATTEMPT', 'GITHUB_JOB']
+      .filter(key => process.env[key] !== undefined).map(key => [key, process.env[key]])),
+    beforeMeasurements: hostSnapshot(),
+    browserProcessId: browser.process()?.pid ?? null,
+    executionOrder: pages.flatMap(target => Array.from({ length: target.mobileRuns }, (_, index) => target.key + '-mobile-' + (index + 1))),
+    note: 'One reused browser, sequential measured runs, no preparatory page navigation or discarded first run. Axe checks still follow each route as before.'
+  };
   for (const target of pages) {
     for (let index = 1; index <= target.mobileRuns; index += 1) await mobileRun(target, index);
     for (const width of [390, 1280]) await axeRun(target, width);
