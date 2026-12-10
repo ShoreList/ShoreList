@@ -255,6 +255,19 @@ Diagnostic expansion is stopped at the owner's efficiency direction. The correct
 
 ## Remaining operational evidence (current)
 
+### Card checkpoint and subsequent image correction
+
+**VERIFIED card checkpoint:** `e5b15871a5e4c12a86018f5d8c51fc87b27c158c` and its measured merge `357014ca7f3408ebc51e3f8e854c0508a876b1f2` have the same tree. The actual 320/390/1280 screenshots show the new card hierarchy and project action, and all102 browser checks pass. General homepage Lighthouse is90 with all other categories100; planner scores100 in all four categories on all three runs. The separate dedicated first-load score is75 (median95), and the matched attractions result is95 to92. These failed observations remain retained and block release; the cards' visual improvement does not waive them. [Dedicated/browser run48487446665](https://github.com/ShoreList/ShoreList/actions/runs/48487446665) and [general run48487446759](https://github.com/ShoreList/ShoreList/actions/runs/48487446759).
+
+**Concrete image defect:** the desktop picture filled1280CSSpx even though its largest native source is1152px wide. A live preview at1363px also selected the1152px source and painted it about1377.5px wide during its old drift. Its responsive hint understated the full-width slot; dense navy shading separately suppressed visible detail. No compression defect is inferred from those observations.
+
+**VERIFIED source correction, rendered results pending:** index SHA256 `ea99e9e9b2f28f5b7a4c98b3ded73ada88a6110322a0f8c83f55c9a9b544c94a` presents the same photograph as an uncropped3:4 portrait capped372CSSpx on desktop, beside opaque navy copy. At1280 the image's designed dimensions are372×496, establishing a640px hero floor before any additional copy height. Picture/preload hints match. No new image or artificial upscale is introduced. Photo drift stops, while mobile geometry and its contrast-protecting scrim stay intact. Reserved HUD tracks handle valid long-form values before and after data loads.
+
+**Requested interaction finish:** CSS-only hover cues lift cards3px/scale1.01, lift primary actions2px/scale1.012 and move destination arrows3px. They apply only to devices with a fine pointer and hover capability; reduced motion disables their transforms and transitions. Search receives a visible focus-within treatment. [Google's animation guidance](https://web.dev/articles/animations-guide) and [MDN's hover](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/hover) and [reduced-motion](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion) documentation inform this implementation. Actual smoothness and commercial benefit are not inferred from those references alone.
+
+The same102 original behavior checks remain. The existing browser harness adds the821px boundary, actual decoded source-pixel coverage at2x, the historical full-width negative case, a hidden formatted-HUD fixture and fine-pointer/reduced-motion/touch hover checks. Only the exact newly approved size hint and earlier AVIF substitution are allowed in historical photo-markup comparisons. Desktop contrast is proven against the actual opaque copy surface; the original mobile gradient proof and4.5:1 text floor remain. These are targeted checks for concrete changes, with no new framework or lowered gate. Exact new screenshots, CI results and independent scores remain pending.
+
+
 - Actual provider acceptance and arrival in the owner's inbox are not yet verified. Inbox access requested reauthentication. Mocked success proves browser handling only.
 - Field Core Web Vitals and production analytics receipt remain unknown. Lab results cannot substitute for those observations.
 - Existing tour refund wording conflicts across some pages, checkout and receipts. This release does not invent a cancellation policy or silently change commercial terms.

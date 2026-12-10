@@ -20,12 +20,17 @@ const output = path.resolve(outputArg < 0 ? path.join(root, 'artifacts/site-navi
 const beforeArg = process.argv.indexOf('--home-before');
 const homeBefore = beforeArg < 0 ? null : await fs.readFile(path.resolve(process.argv[beforeArg + 1]), 'utf8');
 // Independently reviewed compression of the same approved 864x1152 photograph.
-// Only this exact derivative is allowed to differ from historical hero markup.
+// This exact derivative and the reviewed desktop slot hint are the only
+// permitted differences from historical hero source and preload markup.
 const approvedHeroDerivative = {
   from: '/img/hero/shorelist-owner-coast-82045d232118-864-b7d1cafc334f.avif',
   to: '/img/hero/shorelist-owner-coast-82045d232118-864-bd82eacf310b.avif',
   sourceSha256: 'b7d1cafc334fc3d246b227497719eb68078d20522134d0b78d5cfebd8f6306a8',
   sha256: 'bd82eacf310bf229fdc16f654efd68d7a09619e9207a3c576e4785ee8811b21a'
+};
+const approvedHeroSizes = {
+  from: '(min-width: 1407px) 900px, (min-width: 821px) 64vw, max(100vw, 390px, min(52.5svh, 465px)), 100vw',
+  to: '(min-width: 821px) min(42vw, 372px), max(100vw, 390px, min(52.5svh, 465px)), 100vw'
 };
 await fs.mkdir(output, { recursive: true });
 const headers = await fs.readFile(path.join(root, '_headers'), 'utf8');
@@ -34,7 +39,7 @@ assert.ok(csp, 'repository CSP must be applied to the actual pages');
 const report = {
   startedAt: new Date().toISOString(), node: process.version,
   scope: 'Local repository HTML, CSS and scripts in Chromium, with repository CSP. All non-local requests are intercepted and blocked; local function endpoints return fixtures. No live submissions or production verification.',
-  widths: [320, 360, 375, 390, 402, 430, 768, 1024, 1440, 1920],
+  widths: [320, 340, 360, 375, 390, 402, 430, 768, 821, 1024, 1280, 1440, 1920],
   checks: [], screenshots: [], pageErrors: [], externalRequestsBlocked: 0, localFunctionFixtures: 0,
   files: {}, homepageBefore: homeBefore ? { sourceSha256: createHash('sha256').update(homeBefore).digest('hex'), scope: 'Historical index HTML served against current local assets; this is a source-baseline comparison, not a separate historical deployed build.' } : { status: 'No baseline HTML supplied; pass --home-before to capture before screenshots.' }
 };
@@ -76,7 +81,7 @@ async function screenshot(page, filename, fullPage = false) {
   await page.screenshot({ path: path.join(output, filename), fullPage }); report.screenshots.push(filename);
 }
 async function contextFor(options = {}) {
-  const ctx = await browser.newContext({ viewport: { width: options.width || 390, height: options.height || 900 }, serviceWorkers: 'block', reducedMotion: options.reducedMotion || 'no-preference', javaScriptEnabled: options.javaScriptEnabled !== false });
+  const ctx = await browser.newContext({ viewport: { width: options.width || 390, height: options.height || 900 }, deviceScaleFactor: options.deviceScaleFactor || 1, hasTouch: !!options.hasTouch, isMobile: !!options.isMobile, serviceWorkers: 'block', reducedMotion: options.reducedMotion || 'no-preference', javaScriptEnabled: options.javaScriptEnabled !== false });
   const state = { blockSearch: !!options.blockSearch, slowSearch: !!options.slowSearch, blockHeader: !!options.blockHeader, blockGuide: !!options.blockGuide, blockHomeBoot: !!options.blockHomeBoot, searchScripts: [], frontReadyBeforePalette: [] };
   const guideGate = options.holdGuide ? new Promise(resolve => { state.releaseGuide = resolve; }) : null;
   await ctx.route('**/*', async route => {
@@ -178,8 +183,18 @@ async function heroContrastFloor(page) {
     const shade = getComputedStyle(document.querySelector('#hero .hero-shade'));
     const gradients = shade.backgroundImage.match(/linear-gradient\([\s\S]*?\)(?=,\s*linear-gradient|$)/g) || [];
     const layers = gradients.map(gradient => (gradient.match(/rgba?\([^)]+\)/g) || []).map(channels));
-    if (!layers.length || layers.some(colors => !colors.length || colors.some(c => c[0] !== 23 || c[1] !== 47 || c[2] !== 69))) throw new Error('Contrast proof requires the authored navy gradient colors');
-    const floor = 1 - layers.reduce((remaining, colors) => remaining * (1 - Math.min(...colors.map(c => c[3] ?? 1))), 1);
+    if (innerWidth < 821 && (!layers.length || layers.some(colors => !colors.length || colors.some(c => c[0] !== 23 || c[1] !== 47 || c[2] !== 69)))) throw new Error('Mobile contrast proof requires the authored navy gradient colors');
+    let floor = 1 - layers.reduce((remaining, colors) => remaining * (1 - Math.min(...colors.map(c => c[3] ?? 1))), 1);
+    let backgroundMode = 'navy gradient over a fully white photograph';
+    if (innerWidth >= 821) {
+      const copy = document.querySelector('#hero .hero-copy'), style = getComputedStyle(copy), box = copy.getBoundingClientRect();
+      if (style.backgroundColor !== 'rgb(23, 47, 69)' || style.backgroundImage !== 'none' || style.opacity !== '1') throw new Error('Desktop contrast proof requires an opaque navy copy surface');
+      for (const element of copy.querySelectorAll('h1, .hero-sub, .hero-actions, .hero-ask, .hero-hud, .hero-credit')) {
+        const r = element.getBoundingClientRect();
+        if (r.left < box.left - 1 || r.right > box.right + 1 || r.top < box.top - 1 || r.bottom > box.bottom + 1) throw new Error('Hero content escapes the proven opaque surface: ' + element.className);
+      }
+      floor = 1; backgroundMode = 'opaque navy copy surface, with text and controls inside its bounds';
+    }
     const background = [23, 47, 69].map(c => c * floor + 255 * (1 - floor));
     const text = ['#hero .hero-sub', '#home-search-form label', '#hero .hero-credit'].map(selector => {
       const style = getComputedStyle(document.querySelector(selector)); const rgba = channels(style.color); const alpha = rgba[3] ?? 1;
@@ -187,7 +202,7 @@ async function heroContrastFloor(page) {
       const a = luminance(foreground), b = luminance(background);
       return { selector, color: style.color, opacity: style.opacity, ratio: (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05) };
     });
-    return { assumption: 'Fully white photograph; minimum alpha of each computed navy gradient; actual computed text color and alpha.', overlayOpacity: shade.opacity, minimumOverlayAlpha: floor, worstCaseBackground: background, text };
+    return { assumption: 'Mobile: fully white photograph and minimum authored gradient alpha. Desktop: measured opaque copy surface. Actual computed text color and alpha in both modes.', backgroundMode, overlayOpacity: shade.opacity, minimumOverlayAlpha: floor, worstCaseBackground: background, text };
   });
 }
 async function experienceState(page) {
@@ -218,7 +233,11 @@ function assertApprovedHeroMarkup(current, historical, label) {
   assert.equal(current.split(approvedHeroDerivative.to).length - 1, 1, label + ' references the exact approved derivative once');
   assert.equal(historical.split(approvedHeroDerivative.from).length - 1, 1, label + ' baseline references the preserved source once');
   const normalize = html => html.replace(/\s+/g, ' ').replace(/\s*\/?>/g, '>').trim();
-  assert.equal(normalize(current.replace(approvedHeroDerivative.to, approvedHeroDerivative.from)), normalize(historical), label + ' preserves every other attribute and fallback');
+  const hints = [...current.matchAll(/\b(?:imagesizes|sizes)="([^"]+)"/g)];
+  assert.equal(hints.length, label === 'Hero picture' ? 2 : 1, label + ' keeps the source-size hints');
+  for (const hint of hints) assert.equal(hint[1], approvedHeroSizes.to, label + ' advertises the reviewed native-size desktop slot');
+  const originalHint = current.replaceAll(approvedHeroSizes.to, approvedHeroSizes.from);
+  assert.equal(normalize(originalHint.replace(approvedHeroDerivative.to, approvedHeroDerivative.from)), normalize(historical), label + ' preserves all assets, attributes and fallbacks outside the two reviewed substitutions');
 }
 async function heroDotState(page) {
   return page.locator('.hero-static .hud-live i').evaluate(dot => {
@@ -234,6 +253,23 @@ async function heroDotState(page) {
       label: dot.parentElement.textContent.trim(), href: hud.getAttribute('href'),
       pendingHud: { isLive: hud.classList.contains('is-live'), opacity: hudStyle.opacity, visibility: hudStyle.visibility, dotVisibility: style.visibility }
     };
+  });
+}
+async function heroImageState(page) {
+  return page.locator('#hero .hero-photo').evaluate(async image => {
+    await image.decode();
+    // Decode the resource bytes: naturalWidth is density-corrected for srcset.
+    const bitmap = await createImageBitmap(await (await fetch(image.currentSrc)).blob());
+    const pixels = { width: bitmap.width, height: bitmap.height }; bitmap.close();
+    const r = image.getBoundingClientRect(), style = getComputedStyle(image);
+    const fit = style.objectFit === 'contain' ? Math.min : Math.max;
+    const scale = fit(r.width / pixels.width, r.height / pixels.height);
+    const painted = { width: pixels.width * scale, height: pixels.height * scale };
+    const copy = document.querySelector('#hero .hero-copy').getBoundingClientRect();
+    return { currentSrc: new URL(image.currentSrc).pathname, pixels, viewport: innerWidth, dpr: devicePixelRatio,
+      box: { left: r.left, right: r.right, top: r.top, bottom: r.bottom, width: r.width, height: r.height }, painted,
+      copyRight: copy.right, objectFit: style.objectFit, animation: style.animationName, transform: style.transform,
+      nativePixelsSufficient: painted.width * devicePixelRatio <= pixels.width + 1 && painted.height * devicePixelRatio <= pixels.height + 1 };
   });
 }
 function heroDotIsStationary(state) {
@@ -268,7 +304,7 @@ try {
     ['for-business', 'For business', '/wilmington-nc-web-design'],
     ['essentials', 'Visitor essentials', '/wilmington-weather']
   ];
-  for (const width of [320, 340, 360, 375, 390, 402, 430, 768, 1024, 1280, 1440, 1920]) {
+  for (const width of [320, 340, 360, 375, 390, 402, 430, 768, 821, 1024, 1280, 1440, 1920]) {
     await check(`Homepage first-fold routes, eight section cards and custom navigation at ${width}px`, async () => {
       const height = width === 390 ? 844 : width === 1280 ? 800 : 900;
       if (homeBefore) {
@@ -357,6 +393,61 @@ try {
           await page.keyboard.press('Tab'); assert.equal(await page.evaluate(() => !!document.activeElement.closest('.nav-panel')), true);
         }
         return { viewport: { width, height }, documentOverflow: Math.max(0, layout.scrollWidth - layout.clientWidth), heroTargets: targets.length, primaryRoutes, directoryTop: directory.top, heroPaint, contrast, cards };
+      } finally { await ctx.close(); }
+    });
+  }
+
+  for (const width of [821, 1280, 1920]) {
+    await check(`Desktop hero uses sufficient native photo pixels at ${width}px and 2x density`, async () => {
+      const { ctx } = await contextFor({ width, height: width === 1280 ? 800 : 900, deviceScaleFactor: 2, blockHomeBoot: true, reducedMotion: 'reduce' }); const page = await ctx.newPage();
+      try {
+        await visit(page, '/', '#nav'); await page.evaluate(() => document.fonts.ready);
+        const image = await heroImageState(page);
+        assert.equal(image.nativePixelsSufficient, true, 'actual decoded source covers painted dimensions at 2x: ' + JSON.stringify(image));
+        assert.ok(Math.abs(image.box.width / image.box.height - image.pixels.width / image.pixels.height) < 0.002, 'desktop photograph keeps its native composition without cover cropping');
+        assert.equal(image.animation, 'none'); assert.equal(image.transform, 'none');
+        assert.ok(image.box.left >= image.copyRight, 'natural photo and opaque text surface occupy separate columns');
+        const hudBefore = await geometry(page, '#hero .hero-hud');
+        const hud = await page.evaluate(() => {
+          // Hidden, clearly identified local layout fixture; never exposed as live readings.
+          const values = { air: '104°', water: '~100°', surf: '12.9 ft', tide: 'High 12:59 PM' };
+          for (const [key, value] of Object.entries(values)) document.querySelector(`[data-hud="${key}"]`).textContent = value;
+          const el = document.querySelector('#hero .hero-hud'), box = el.getBoundingClientRect();
+          return { scope: 'Hidden HUD with long valid-format local layout fixtures; no live-data claim', isLive: el.classList.contains('is-live'), visibility: getComputedStyle(el).visibility, width: box.width, height: box.height, overflow: el.scrollWidth - el.clientWidth,
+            cellsFit: [...el.children].every(cell => { const r = cell.getBoundingClientRect(); return r.left >= box.left - 1 && r.right <= box.right + 1 && cell.scrollWidth <= cell.clientWidth + 1; }) };
+        });
+        assert.equal(hud.isLive, false); assert.equal(hud.visibility, 'hidden'); assert.ok(hud.overflow <= 1 && hud.cellsFit, 'actual formatted values fit: ' + JSON.stringify(hud));
+        assert.ok(Math.abs(hud.height - hudBefore.height) < 1, 'pending HUD reserves space for formatted readings');
+        return { image, hud, contrast: await heroContrastFloor(page) };
+      } finally { await ctx.close(); }
+    });
+  }
+  if (homeBefore) await check('Native-photo coverage rejects the historical full-width desktop stretch', async () => {
+    const { ctx } = await contextFor({ width: 1280, height: 800, blockHomeBoot: true, reducedMotion: 'reduce' }); const page = await ctx.newPage();
+    try { await visit(page, '/__home-before', '#nav'); const image = await heroImageState(page); assert.equal(image.nativePixelsSufficient, false); return image; }
+    finally { await ctx.close(); }
+  });
+
+  for (const mode of ['fine-pointer', 'reduced-motion', 'touch']) {
+    await check(`Homepage hover cues preserve layout and respect ${mode}`, async () => {
+      const { ctx } = await contextFor({ width: mode === 'touch' ? 390 : 1280, height: 900, blockHomeBoot: true, reducedMotion: mode === 'reduced-motion' ? 'reduce' : 'no-preference', hasTouch: mode === 'touch', isMobile: mode === 'touch' }); const page = await ctx.newPage();
+      try {
+        await visit(page, '/', '#nav'); await page.evaluate(() => document.fonts.ready);
+        const selector = '.home-directory-card[data-home-section="explore"]', neighbor = '.home-directory-card[data-home-section="food-drink"]';
+        await page.locator(selector).scrollIntoViewIfNeeded();
+        const before = await geometry(page, selector), adjacentBefore = await geometry(page, neighbor);
+        await page.locator(selector + ' a').first().hover();
+        await page.locator(selector).evaluate(el => Promise.allSettled(el.getAnimations({ subtree: true }).map(animation => animation.finished)));
+        const after = await geometry(page, selector), adjacentAfter = await geometry(page, neighbor);
+        const cue = await page.locator(selector).evaluate(el => ({ transform: getComputedStyle(el).transform, transition: getComputedStyle(el).transitionDuration, arrow: getComputedStyle(el.querySelector('a'), '::after').transform, fine: matchMedia('(hover:hover) and (pointer:fine)').matches }));
+        if (mode === 'fine-pointer') { assert.equal(cue.fine, true); assert.ok(after.width > before.width && after.top < before.top, 'hover enlarges and lifts the card'); assert.notEqual(cue.arrow, 'none'); }
+        else { assert.equal(cue.transform, 'none'); assert.equal(cue.arrow, 'none'); if (mode === 'reduced-motion') assert.ok(cue.transition.split(',').every(value => parseFloat(value) === 0)); }
+        assert.ok(Math.abs(adjacentAfter.left - adjacentBefore.left) < 0.5 && Math.abs(adjacentAfter.top - adjacentBefore.top) < 0.5, 'hover does not move neighboring content');
+        assert.ok(after.scrollWidth <= after.clientWidth + 1 && after.right < adjacentAfter.left, 'hover stays within the card gap and viewport');
+        const target = await page.locator(selector + ' a').first().evaluate(el => { const r = el.getBoundingClientRect(); return el.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)); });
+        assert.equal(target, true, 'the visible destination remains clickable');
+        if (mode === 'fine-pointer') await screenshot(page, 'home-card-hover-1280.png');
+        return { mode, cue, before, after, adjacentBefore, adjacentAfter };
       } finally { await ctx.close(); }
     });
   }
