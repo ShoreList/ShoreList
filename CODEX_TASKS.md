@@ -239,3 +239,11 @@ Closed as superseded with branches and history preserved: signup privacy [#330](
 | Product photos | The Sanderling merchant has two usable Ivory reference angles for the broken extra slots. The front maps to all four available Ivory sizes. | Confirm actual studio provenance and document the exact Higgsfield pair before any gallery release. [Pending photo evidence](docs/shop-photo-review.json) |
 
 As a worker finishes, record the result and assign the next unblocked task in priority order. Keep ownership disjoint and carry forward actual evidence. Recount only production additions at the deadline and report any shortfall.
+
+
+### T-ai-delivery-proof Demonstrate the bounded AI delivery workflow
+- Owner: ChatGPT/chatgpt/vanguard-business-brief. Assigned by RJ's December 9, 2026 ET request for a proven AI-led business plan and deliverable evidence.
+- Files: new `business-brief.html`, `tools/test-business-brief.mjs`, `tools/test-business-brief-browser.mjs`, `.github/workflows/business-brief-proof.yml`, `docs/vanguard-v2-architecture.md`, and `docs/command-center/AI-DELIVERY-PROOF.md`.
+- Scope: a deterministic, local-export service brief using a dated catalog snapshot, evidence-based claim limits, repeatable tests, and preview-only validation. No inquiry submission, payment, account change, extra API spend, or production capability claim.
+- Coordination: main `5eec9ece98462e215b2ee1d3399526638b7bf741`; inspected all 10 open PR file lists on December 9 ET. Preserve #554 business/score files, #555 sponsor files, #556 Studio, and #495 service worker ownership.
+- Accept: catalog parity, no silent recurring enrollment, accurate totals/export, keyboard/mobile/failure checks, source/test evidence, and independent review. Production still requires the existing release gates and coordinated cache version.
