@@ -1,0 +1,55 @@
+name: first-load-observation
+
+# A single isolated experiment. This branch has no PR and never changes release
+# thresholds, release jobs, the measured source or the original audit order.
+on:
+  push:
+    branches: [chatgpt/cold-load-observation]
+    paths:
+      - tools/diagnose-first-load.mjs
+      - .github/workflows/first-load-observation.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: first-load-observation
+  cancel-in-progress: false
+
+jobs:
+  observe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out observation code
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          path: observation-code
+      - name: Check out the unchanged application candidate
+        uses: actions/checkout@v4
+        with:
+          ref: 0fbe81448b6bf63efb165810fb0ca52c8b846e1d
+          persist-credentials: false
+          path: pinned-application
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.23.5
+      - name: Verify observer fixtures without launching a browser
+        run: node observation-code/tools/diagnose-first-load.mjs --self-test
+      - name: Install the retained test tool versions
+        working-directory: pinned-application
+        run: npm install --no-save --package-lock=false puppeteer@23.11.1 lighthouse@12.8.2 axe-core@4.14.1
+      - name: Observe the unchanged quality harness exactly once
+        run: |
+          timeout --signal=TERM --kill-after=10s 780s node observation-code/tools/diagnose-first-load.mjs \
+            --site-root "$GITHUB_WORKSPACE/pinned-application" \
+            --output "$GITHUB_WORKSPACE/observation-artifacts"
+      - name: Retain every original report and diagnostic observation
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: first-load-observation-${{ github.sha }}
+          path: observation-artifacts/
+          if-no-files-found: error
+          retention-days: 14
