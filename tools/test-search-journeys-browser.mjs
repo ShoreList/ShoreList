@@ -24,7 +24,7 @@ const interceptedSignups = [];
 const heldIndexes = [];
 const mutations = [], external = [];
 const report = { startedAt: new Date().toISOString(), scope: 'Actual shared search runtime in a local host with real repository index and CSP; no production or business-outcome claim.', checks: [], screenshots: [], axe: [], sourceSha256: createHash('sha256').update(await fs.readFile(path.join(root, 'shore-plus.js'))).digest('hex') };
-const host = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Search journey test host</title><style>body{margin:0;background:#f4f1ea;color:#0e1f33;font:16px/1.6 system-ui}main{padding:40px}button{min-height:44px;padding:8px 16px}h1{font-family:Georgia,serif}</style></head><body><main id="host-main"><h1>ShoreList search test host</h1><button id="open-search" onclick="ShorePlus.open(\'test-launcher\')">Search ShoreList</button></main><script src="/front-door.js" defer></script><script src="/shore-plus.js" defer></script></body></html>';
+const host = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Search journey test host</title><style>body{margin:0;background:#f4f1ea;color:#0e1f33;font:16px/1.6 system-ui}main{padding:40px}button{min-height:44px;padding:8px 16px}h1{font-family:Georgia,serif}</style></head><body><main id="host-main"><h1>ShoreList search test host</h1><button id="open-search" onclick="ShorePlus.open(\'test-launcher\')">Search ShoreList</button></main><section id="locals-list" aria-label="Email signup"><h2>Locals list</h2><form id="slLead" novalidate><label for="slLeadEmail">Email address</label><input id="slLeadEmail" type="email" name="email" required><button type="submit">Sign me up</button><p class="msg" role="status" aria-live="polite"></p></form></section><script src="/front-door.js" defer></script><script src="/shore-plus.js" defer></script></body></html>';
 const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
 const server = http.createServer(async (request, response) => {
   if (!['GET', 'HEAD'].includes(request.method)) { mutations.push(request.method + ' ' + request.url); response.writeHead(405); response.end(); return; }
@@ -84,6 +84,7 @@ async function accessibility(page, state) {
   const result = await page.evaluate(() => axe.run(document.querySelector('.sp-ov'), { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] } }));
   report.axe.push({ state, version: result.testEngine.version, violations: result.violations, incomplete: result.incomplete });
   assert.deepEqual(result.violations.map(item => ({ id: item.id, impact: item.impact, nodes: item.nodes.map(node => node.target) })), []);
+  assert.deepEqual(result.incomplete.filter(item => item.id === 'aria-required-children').map(item => item.nodes.map(node => node.target)), [], 'Empty results must not expose a listbox without options');
 }
 try {
   browser = await puppeteer.launch({ headless: true, executablePath: process.env.CHROME_BIN || process.env.PUPPETEER_EXECUTABLE_PATH || undefined, args: ['--no-sandbox', '--disable-setuid-sandbox'] });
@@ -91,6 +92,7 @@ try {
   await check('Six clear starting routes fit all ten widths and every visible control is at least 44px', async () => {
     const page = await fresh();
     await page.waitForFunction(() => document.querySelector('.sp-status').textContent.includes('Choose a section'));
+    assert.equal(await page.$eval('#sp-list', list => list.hidden && list.getClientRects().length === 0), true);
     const expected = ['/things-to-do', '/shore-picks', '/events/this-weekend', '/guide/businesses', '/shop', '/business'];
     assert.deepEqual(await page.$$eval('.sp-routes a', nodes => nodes.map(node => node.getAttribute('href'))), expected);
     const widths = [];
@@ -145,6 +147,7 @@ try {
       assert.ok(found.slice(0, 5).includes(expected), text + ': ' + JSON.stringify(found));
       assert.equal(new Set(found).size, found.length);
       assert.match(await page.$eval('.sp-status', el => el.textContent), /results? shown/);
+      assert.equal(await page.$eval('#sp-list', list => list.hidden), false);
       assert.equal(await page.$eval('.sp-status', el => el.getAttribute('aria-live')), 'polite');
       evidence.push({ text, found, typedAndRenderedMs: Date.now() - start });
     }
@@ -156,6 +159,7 @@ try {
   await check('No matching trade is announced honestly with recovery links; query markup is escaped', async () => {
     const page = await fresh(); await page.waitForFunction(() => document.querySelector('.sp-status').textContent.includes('Choose a section'));
     await query(page, 'plumber'); assert.equal(await page.$$eval('.sp-list a[data-i]', nodes => nodes.length), 0);
+    assert.equal(await page.$eval('#sp-list', list => list.hidden && list.getClientRects().length === 0), true);
     assert.equal(await page.$eval('.sp-status', el => el.textContent), 'No matching results.');
     assert.ok((await page.$$eval('.sp-none a', nodes => nodes.map(node => node.getAttribute('href')))).includes('/guide/businesses'));
     await snapshot(page, '390-search-no-results.png'); await accessibility(page, 'no-results-mobile');

@@ -94,6 +94,26 @@ Business outcomes should be judged by qualified enquiry rate, product-to-checkou
 
 The next exact candidate must pass actual browser, performance and independent visual review before any release. No gate is credited from source alone.
 
+## Eight-card browser checkpoint: b4f3d4
+
+Candidate `b4f3d428ba2c75a03efd2cf78993efc779ca71ea` deployed to the PR preview. Direct HTTP verification returned 200 and exact source equality for the homepage, clean planner route and service worker. This is verified preview delivery, not production.
+
+[Dedicated run 48472772019](https://github.com/ShoreList/ShoreList/actions/runs/48472772019) measured the following:
+
+- Actual navigation: 41/41 browser checks passed, including the two typed phrases, retained query after failure, cancellation/retry, real directory/planner destinations, no-JavaScript links, native guide and the ten-width shared-header matrix.
+- Search: 16/17 passed. The new signup-analytics test's isolated host omitted the signup region, so its selector timed out before exercising provider handling. The fixture is corrected to include the actual static form. The acceptance assertion remains and requires a fresh run.
+- Planner: 25/25 browser checks passed; Lighthouse performance/accessibility/best-practices/SEO were all 100 on each of three runs. Median LCP 754 ms, CLS 0. Both axe states had no violations or incompletes.
+- Touched-page quality: every measured run passed its configured floor. Homepage performance 92/94/94, guide 99, directory 99, attraction hub 91 and business 99; all seven runs measured 100 for accessibility, best practices and SEO. Directory CLS fell from 0.726242 to 0. The other page measurements remain lab evidence, not field performance.
+- General repository checks, the existing speed gate and site regressions all passed. The existing speed run measured homepage median95, shop90, events98 and ghost tours95. The dedicated homepage LCP was about2.85–3.00 seconds, above the aspirational1.8-second target even though its score floor passed.
+
+Independent source/hash and live desktop review confirmed both searches, eight cards, directory zero-results behavior and the actual planner handoff. Before the next corrections the same five review gates scored planner92/92/92/95/95 and navigation92/90/89/91/87; the integrated decision remained HOLD.
+
+Manual review identified real remaining work despite zero automated violations. Small hero text over bright photo regions required bounded contrast; initially empty search results exposed a listbox without options; the custom homepage/card test matrix needed all mandatory widths and the requested screenshot heights. The next candidate hides empty result lists, preserves populated-result semantics, strengthens only the existing navy photo overlays, and expands homepage coverage to320,340,360,375,390,402,430,768,1024,1280,1440 and1920px, including390×844 and1280×800 captures.
+
+Source-based worst-case photo bounds use an entirely white image, actual text color/alpha and the weakest authored overlay. Homepage body/label/credit calculate5.94/6.46/4.82:1; guide small kicker/credit4.935/5.486:1; business credit5.346:1 and attraction body8.152:1. These calculations support the change but do not replace the next computed-style browser checks and visual review.
+
+The search heading's axe engine error was independently checked against actual live computed colors: #3C5263 on solid #F4F1EA, ratio7.218:1. The four Google Fonts CSP events were positively attributed to the uniquely named injected axe source during CSSOM preload; all remain retained as audit limitations. Production CSP was unchanged. Other photo/pseudo-element incompletes are assessed separately and are not dismissed merely because the automated violation list is empty.
+
 ## Remaining operational evidence
 
 - Actual provider acceptance and arrival in the owner's inbox are not yet verified. Inbox access requested reauthentication. Mocked success proves browser handling only.

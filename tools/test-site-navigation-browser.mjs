@@ -28,7 +28,7 @@ const report = {
   scope: 'Local repository HTML, CSS and scripts in Chromium, with repository CSP. All non-local requests are intercepted and blocked; local function endpoints return fixtures. No live submissions or production verification.',
   widths: [320, 360, 375, 390, 402, 430, 768, 1024, 1440, 1920],
   checks: [], screenshots: [], pageErrors: [], externalRequestsBlocked: 0, localFunctionFixtures: 0,
-  files: {}, homepageBefore: homeBefore ? { sourceSha256: createHash('sha256').update(homeBefore).digest('hex') } : { status: 'No baseline HTML supplied; pass --home-before to capture before screenshots.' }
+  files: {}, homepageBefore: homeBefore ? { sourceSha256: createHash('sha256').update(homeBefore).digest('hex'), scope: 'Historical index HTML served against current local assets; this is a source-baseline comparison, not a separate historical deployed build.' } : { status: 'No baseline HTML supplied; pass --home-before to capture before screenshots.' }
 };
 for (const name of ['index.html', 'home.css', 'site-header.js', 'guide/guide.js', 'guide/guide.css', 'shore-plus.js', 'front-door.js', 'search-index.json']) {
   report.files[name] = createHash('sha256').update(await fs.readFile(path.join(root, name))).digest('hex');
@@ -122,6 +122,25 @@ async function colorContrast(page, selector, backgroundSelector, property = 'col
     return { property, color, background, ratio: (Math.max(foregroundLuminance, backgroundLuminance) + 0.05) / (Math.min(foregroundLuminance, backgroundLuminance) + 0.05) };
   }, { selector, backgroundSelector, property });
 }
+async function heroContrastFloor(page) {
+  return page.evaluate(() => {
+    function channels(value) { return value.match(/[\d.]+/g).map(Number); }
+    function luminance(rgb) { const c = rgb.map(v => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; }
+    const shade = getComputedStyle(document.querySelector('#hero .hero-shade'));
+    const gradients = shade.backgroundImage.match(/linear-gradient\([\s\S]*?\)(?=,\s*linear-gradient|$)/g) || [];
+    const layers = gradients.map(gradient => (gradient.match(/rgba?\([^)]+\)/g) || []).map(channels));
+    if (!layers.length || layers.some(colors => !colors.length || colors.some(c => c[0] !== 23 || c[1] !== 47 || c[2] !== 69))) throw new Error('Contrast proof requires the authored navy gradient colors');
+    const floor = 1 - layers.reduce((remaining, colors) => remaining * (1 - Math.min(...colors.map(c => c[3] ?? 1))), 1);
+    const background = [23, 47, 69].map(c => c * floor + 255 * (1 - floor));
+    const text = ['#hero .hero-sub', '#home-search-form label', '#hero .hero-credit'].map(selector => {
+      const style = getComputedStyle(document.querySelector(selector)); const rgba = channels(style.color); const alpha = rgba[3] ?? 1;
+      const foreground = rgba.slice(0, 3).map((c, i) => c * alpha + background[i] * (1 - alpha));
+      const a = luminance(foreground), b = luminance(background);
+      return { selector, color: style.color, opacity: style.opacity, ratio: (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05) };
+    });
+    return { assumption: 'Fully white photograph; minimum alpha of each computed navy gradient; actual computed text color and alpha.', overlayOpacity: shade.opacity, minimumOverlayAlpha: floor, worstCaseBackground: background, text };
+  });
+}
 
 try {
   const configured = process.env.CHROME_BIN || process.env.PUPPETEER_EXECUTABLE_PATH;
@@ -144,14 +163,15 @@ try {
     ['for-business', 'For business', '/wilmington-nc-web-design'],
     ['essentials', 'Visitor essentials', '/wilmington-weather']
   ];
-  for (const width of [340, 390, 1280]) {
+  for (const width of [320, 340, 360, 375, 390, 402, 430, 768, 1024, 1280, 1440, 1920]) {
     await check(`Homepage first-fold routes, eight section cards and custom navigation at ${width}px`, async () => {
+      const height = width === 390 ? 844 : width === 1280 ? 800 : 900;
       if (homeBefore) {
-        const { ctx } = await contextFor({ width, blockHomeBoot: true, reducedMotion: 'reduce' }); const page = await ctx.newPage();
+        const { ctx } = await contextFor({ width, height, blockHomeBoot: true, reducedMotion: 'reduce' }); const page = await ctx.newPage();
         try { await visit(page, '/__home-before', '#nav'); await screenshot(page, `home-before-${width}.png`); }
         finally { await ctx.close(); }
       }
-      const { ctx } = await contextFor({ width, blockHomeBoot: true, reducedMotion: 'reduce' }); const page = await ctx.newPage();
+      const { ctx } = await contextFor({ width, height, blockHomeBoot: true, reducedMotion: 'reduce' }); const page = await ctx.newPage();
       try {
         await visit(page, '/', '#nav');
         assert.equal(await page.locator('.sl-hdr-v2').count(), 0, 'homepage retains the authored navigation');
@@ -163,6 +183,10 @@ try {
         assert.equal(await page.locator('#home-search-form').getAttribute('action'), '/guide');
         const heroPaint = await page.locator('#hero h1').evaluate(el => ({ text: el.textContent, opacity: getComputedStyle(el).opacity, animation: getComputedStyle(el).animationName }));
         assert.equal(heroPaint.opacity, '1', 'hero heading is immediately readable'); assert.equal(heroPaint.animation, 'none');
+        const contrast = await heroContrastFloor(page);
+        assert.equal(contrast.overlayOpacity, '1', 'contrast proof requires full overlay-element opacity');
+        assert.ok(contrast.minimumOverlayAlpha >= 0.8, 'hero navy overlay has a safe minimum at this breakpoint');
+        assert.ok(contrast.text.every(text => text.opacity === '1' && text.ratio >= 4.5), 'hero body, label and credit worst-case contrast: ' + JSON.stringify(contrast));
         const layout = await geometry(page, '#nav'); assert.ok(layout.scrollWidth <= layout.clientWidth + 1, 'homepage has no horizontal overflow');
         const targets = await page.locator('#hero .hero-actions a, #home-search-query, #hero .home-search-submit, #hero .home-intents a').evaluateAll(elements => elements.map(el => { const r = el.getBoundingClientRect(); return { label: el.getAttribute('aria-label') || el.textContent.trim() || el.id, width: r.width, height: r.height, left: r.left, right: r.right }; }));
         assert.ok(targets.every(target => target.height >= 43.5 && target.width >= 43.5 && target.left >= 0 && target.right <= width), 'hero touch targets: ' + JSON.stringify(targets));
@@ -173,7 +197,7 @@ try {
           assert.equal(normalize(image), normalize(beforeImage), 'approved hero source markup remains unchanged');
         }
         const directory = await geometry(page, '#home-directory');
-        assert.ok(directory.top < 900, 'the section directory begins in the first 900px, measured top=' + directory.top);
+        assert.ok(directory.top < height, 'the section directory begins within the first viewport, measured top=' + directory.top + ', height=' + height);
         const cards = await page.locator('#home-directory article').evaluateAll(elements => elements.map(el => ({
           id: el.getAttribute('data-home-section'), labelId: el.getAttribute('aria-labelledby'),
           heading: el.querySelector('h3')?.textContent, benefit: el.querySelector(':scope > p')?.textContent,
@@ -206,7 +230,7 @@ try {
           await page.locator('.mob-business-paths a[href="/guide/businesses"]').waitFor({ state: 'visible' });
           assert.equal(await page.locator('.mob-business-paths a[href="/business"]').isVisible(), true, 'service route differs from directory route');
           const choices = await page.locator('.mob-business-paths a').evaluateAll(links => links.map(link => { const r = link.getBoundingClientRect(); return { width: r.width, height: r.height, top: r.top, bottom: r.bottom }; }));
-          assert.ok(choices.every(choice => choice.height >= 44 && choice.width >= 44 && choice.bottom <= 900), 'mobile business choices: ' + JSON.stringify(choices));
+          assert.ok(choices.every(choice => choice.height >= 44 && choice.width >= 44 && choice.bottom <= height), 'mobile business choices: ' + JSON.stringify(choices));
           await screenshot(page, `home-menu-after-${width}.png`);
           await page.locator('#nav-mob').focus(); await page.keyboard.press('Tab'); assert.equal(await focusIs(page, '.mob-search'), true, 'Tab enters menu at Search');
           await page.keyboard.press('Shift+Tab'); assert.equal(await focusIs(page, '#nav-mob'), true, 'Shift+Tab returns to Menu');
@@ -222,7 +246,7 @@ try {
           await page.locator('#nav .nav-drop > a').focus(); assert.equal(await page.locator('#nav .nav-panel').isVisible(), true);
           await page.keyboard.press('Tab'); assert.equal(await page.evaluate(() => !!document.activeElement.closest('.nav-panel')), true);
         }
-        return { documentOverflow: Math.max(0, layout.scrollWidth - layout.clientWidth), heroTargets: targets.length, primaryRoutes, directoryTop: directory.top, heroPaint, cards };
+        return { viewport: { width, height }, documentOverflow: Math.max(0, layout.scrollWidth - layout.clientWidth), heroTargets: targets.length, primaryRoutes, directoryTop: directory.top, heroPaint, contrast, cards };
       } finally { await ctx.close(); }
     });
   }

@@ -152,7 +152,7 @@
     '.sp-in input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#D9C7A3;font:500 1.05rem "DM Sans",system-ui,sans-serif}',
     '.sp-in input::placeholder{color:rgba(217,199,163,.5)}',
     '.sp-esc{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;font:500 12px/1 var(--sl-font-mono,"DM Mono",ui-monospace,monospace);letter-spacing:.06em;border:1px solid rgba(217,199,163,.3);border-radius:2px;padding:0 10px;background:none;color:inherit;cursor:pointer}.sp-esc:hover,.sp-esc:focus-visible{border-color:#D9C7A3}',
-    '.sp-list{list-style:none;margin:0;padding:8px;max-height:min(56vh,420px);overflow:auto}',
+    '.sp-list{list-style:none;margin:0;padding:8px;max-height:min(56vh,420px);overflow:auto}.sp-list[hidden]{display:none!important}',
     '.sp-h{padding:8px 10px 4px;font:700 .68rem "DM Sans",system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#D9C7A3}',
     '.sp-li a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:2px;color:inherit;text-decoration:none}',
     '.sp-li a[aria-selected=true],.sp-li a:hover{background:rgba(181,54,47,.18)}',
@@ -286,7 +286,7 @@
       '<div class="sp-routes" role="group" aria-label="Choose what you need">' + ROUTES.map(function (route) { return '<a href="' + route[0] + '"><span><strong>' + route[1] + '</strong><small>' + route[2] + '</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>'; }).join('') + '</div>' +
       '<div class="sp-chips" role="group" aria-label="Common questions"></div>' +
       '<p class="sp-note">Search ShoreList pages and listings. Check current details on each page.</p><p class="sp-status" role="status" aria-live="polite"></p><p class="sp-fix" aria-live="polite"></p><div class="sp-und"></div><div class="sp-answ" role="status" aria-live="polite"></div><div class="sp-ref" role="group" aria-label="Narrow these results"></div>' +
-      '<ul class="sp-list" id="sp-list" role="listbox" aria-label="Results"></ul><div class="sp-none"></div>' +
+      '<ul class="sp-list" id="sp-list" role="listbox" aria-label="Results" hidden></ul><div class="sp-none"></div>' +
       '<div class="sp-foot"><div class="sp-quicklinks"><a href="/where-to-stay">Where to stay</a><a href="/wilmington-weather">Weather</a><a href="/wilmington-nc-parking">Parking</a><button type="button" class="sp-install" data-install hidden>Install ShoreList</button></div><span class="sp-wx"></span><span class="sp-keys">Arrow keys to browse. Enter to open.</span></div></div>';
     document.body.appendChild(ov);
     input = ov.querySelector('#sp-input'); list = ov.querySelector('#sp-list');
@@ -488,7 +488,7 @@
     var status = ov.querySelector('.sp-status');
     ov.querySelector('[data-install]').hidden = !deferredInstall || !!norm(q);
     if (loadState === 'loading' || loadState === 'error' || !norm(q)) {
-      list.innerHTML = ''; none.innerHTML = ''; none.classList.remove('on');
+      list.innerHTML = ''; list.hidden = true; none.innerHTML = ''; none.classList.remove('on');
       clearTimeout(refT); var refinements = ov.querySelector('.sp-ref'); refinements.innerHTML = ''; refinements.classList.remove('on');
       input.removeAttribute('aria-activedescendant'); input.setAttribute('aria-expanded', 'false'); active = -1;
       status.innerHTML = loadState === 'error' ? 'Search could not load. You can still use the links above. <button type="button" data-search-retry="1">Try again</button>' : loadState === 'loading' ? 'Loading search. The quick links are ready to use.' : 'Choose a section, or search for something specific.';
@@ -496,7 +496,7 @@
     }
     status.textContent = results.length ? results.length + (results.length === 1 ? ' result shown.' : ' results shown.') : 'No matching results.';
     if (!results.length) {
-      list.innerHTML = '';
+      list.innerHTML = ''; list.hidden = true;
       var hasBudget = window.ShoreFront && ShoreFront.parse && ShoreFront.parse(q).max != null;
       none.innerHTML = hasBudget && search(q.replace(BUDGET, ' ')).length
         ? '<p class="sp-empty">Nothing matches \u201c' + esc(q) + '\u201d at that price.<br/><button type="button" class="sp-drop" data-drop="1">Show every price</button></p>'
@@ -512,7 +512,7 @@
       var guidePrice = (it.t === 'cat' || it.t === 'page') && window.ShoreFront && ShoreFront.parse && ShoreFront.parse(q).max != null;
       html += '<li class="sp-li" role="presentation"><a id="sp-o' + i + '" role="option" tabindex="-1" data-i="' + i + '" href="' + esc(it.url) + '" aria-selected="false"><span><div class="sp-t">' + esc(it.title) + '</div><div class="sp-s">' + esc(it.sub) + (guidePrice ? ' Browse guide. Matching prices are not confirmed.' : '') + '</div></span>' + badge(it) + '</a></li>';
     });
-    list.innerHTML = html; input.setAttribute('aria-expanded', 'true'); refine(q);
+    list.innerHTML = html; list.hidden = false; input.setAttribute('aria-expanded', 'true'); refine(q);
     setActive(0);
   }
 
