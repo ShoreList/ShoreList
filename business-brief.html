@@ -429,6 +429,11 @@
           <label class="sr-only" for="enquiry-brief">Project brief to be sent</label>
           <textarea id="enquiry-brief" form="project-enquiry" name="message" readonly spellcheck="false"></textarea>
         </details>
+        <div class="actions" aria-label="Keep a copy of your reviewed brief">
+          <button class="button secondary" type="button" id="download-enquiry-brief">Download brief</button>
+          <button class="button secondary" type="button" id="copy-enquiry-brief">Copy brief</button>
+        </div>
+        <p class="status" id="enquiry-export-status" role="status" aria-live="polite" aria-atomic="true">Keep a copy at any time. These actions do not send an enquiry.</p>
       </div>
       <form class="enquiry-form" id="project-enquiry" action="https://formspree.io/f/xeevzzqd" method="POST" novalidate>
         <fieldset id="enquiry-fields" disabled>
@@ -646,11 +651,15 @@
     var enquiryFields = document.getElementById('enquiry-fields');
     var enquiryBrief = document.getElementById('enquiry-brief');
     var enquiryStatus = document.getElementById('enquiry-status');
+    var enquiryExportStatus = document.getElementById('enquiry-export-status');
+    var reviewDetails = document.getElementById('review-details');
     var sendButton = document.getElementById('send-enquiry');
     var editButton = document.getElementById('edit-selections');
     var startAnother = document.getElementById('start-another');
     var sending = false;
     var accepted = false;
+    var reviewedBrief = '';
+    var submittedBrief = '';
 
     function readState() {
       return {
@@ -694,7 +703,8 @@
       sendButton.disabled = result.goals.length === 0;
       copyPanel.hidden = result.goals.length === 0;
       briefText.value = result.goals.length ? model.buildText(state) : '';
-      enquiryBrief.value = briefText.value;
+      reviewedBrief = briefText.value;
+      enquiryBrief.value = reviewedBrief;
       document.getElementById('enquiry-summary').textContent = result.services.length ? result.services.map(function (service) { return service.name; }).join(' + ') : 'Site Care goal to discuss. No monthly service included.';
       document.getElementById('enquiry-totals').textContent = model.money(result.oneTimeCents) + ' one time / ' + model.money(result.monthlyCents) + ' per month. Final scope and price confirmed in writing.';
       if (!result.goals.length) copyPanel.open = false;
@@ -710,11 +720,9 @@
       render();
       status.textContent = 'Selections cleared. Monthly services are off.';
     });
-    downloadButton.addEventListener('click', function () {
-      var state = readState();
-      if (!state.goals.length) return;
-      var text = model.buildText(state);
-      briefText.value = text;
+    function downloadText(text, textField, panel, exportStatus) {
+      if (!text) return;
+      textField.value = text;
       try {
         var url = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
         var link = document.createElement('a');
@@ -724,26 +732,43 @@
         link.click();
         document.body.removeChild(link);
         setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-        status.textContent = 'Brief prepared for download. Downloading does not send an enquiry. You can also read or copy it below.';
+        exportStatus.textContent = 'Brief prepared for download. Downloading does not send an enquiry. You can also read or copy the full brief.';
       } catch (error) {
-        copyPanel.open = true;
-        status.textContent = 'The download could not start. Your complete brief is below; select and copy its text.';
+        panel.open = true;
+        textField.focus();
+        textField.select();
+        exportStatus.textContent = 'The download could not start. Your complete brief is selected; use your device copy command.';
       }
-    });
+    }
 
-    copyButton.addEventListener('click', function () {
-      if (!readState().goals.length) return;
-      var text = model.buildText(readState());
+    function copyText(text, textField, panel, exportStatus) {
+      if (!text) return;
+      textField.value = text;
       function manualCopy() {
-        copyPanel.open = true;
-        briefText.focus();
-        briefText.select();
-        status.textContent = 'Your brief is selected below. Use your device copy command.';
+        panel.open = true;
+        textField.focus();
+        textField.select();
+        exportStatus.textContent = 'Your brief is selected. Use your device copy command.';
       }
       if (!navigator.clipboard || !navigator.clipboard.writeText) { manualCopy(); return; }
       navigator.clipboard.writeText(text).then(function () {
-        status.textContent = 'Project brief copied. Copying does not send an enquiry.';
+        exportStatus.textContent = 'Project brief copied. Copying does not send an enquiry.';
       }).catch(manualCopy);
+    }
+
+    downloadButton.addEventListener('click', function () {
+      if (!readState().goals.length) return;
+      downloadText(model.buildText(readState()), briefText, copyPanel, status);
+    });
+    copyButton.addEventListener('click', function () {
+      if (!readState().goals.length) return;
+      copyText(model.buildText(readState()), briefText, copyPanel, status);
+    });
+    document.getElementById('download-enquiry-brief').addEventListener('click', function () {
+      downloadText(sending || accepted ? submittedBrief : reviewedBrief, enquiryBrief, reviewDetails, enquiryExportStatus);
+    });
+    document.getElementById('copy-enquiry-brief').addEventListener('click', function () {
+      copyText(sending || accepted ? submittedBrief : reviewedBrief, enquiryBrief, reviewDetails, enquiryExportStatus);
     });
 
     continueButton.addEventListener('click', function () {
@@ -793,9 +818,9 @@
         if (invalidField) invalidField.focus(); else enquiryStatus.focus();
         return;
       }
-      if (inquiry.brief !== enquiryBrief.value) {
+      if (inquiry.brief !== reviewedBrief || inquiry.brief !== enquiryBrief.value) {
         render();
-        document.getElementById('review-details').open = true;
+        reviewDetails.open = true;
         enquiryStatus.textContent = 'Your selections changed. Review the updated brief before sending.';
         enquiryBrief.focus();
         return;
@@ -807,6 +832,7 @@
       }
       // Capture the exact reviewed payload before disabling every editable control.
       var body = JSON.stringify(inquiry.payload);
+      submittedBrief = inquiry.brief;
       var controller = new AbortController();
       var timer = setTimeout(function () { controller.abort(); }, 15000);
       setSending(true);
@@ -839,6 +865,7 @@
     startAnother.addEventListener('click', function () {
       if (sending) return;
       accepted = false;
+      submittedBrief = '';
       enquiryForm.reset();
       startAnother.hidden = true;
       setSending(false);
@@ -846,6 +873,7 @@
       enquiryStep.hidden = true;
       workspace.hidden = false;
       enquiryStatus.textContent = 'Nothing is sent until you choose Send enquiry.';
+      enquiryExportStatus.textContent = 'Keep a copy at any time. These actions do not send an enquiry.';
       document.getElementById('project-goals-heading').focus();
     });
     render();

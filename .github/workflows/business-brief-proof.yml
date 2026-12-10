@@ -10,6 +10,22 @@ on:
       - tools/test-business-brief-quality.mjs
       - .github/workflows/business-brief-proof.yml
       - docs/command-center/AI-DELIVERY-PROOF.md
+      - site-header.js
+      - shore-plus.js
+      - front-door.js
+      - search-index.json
+      - guide/guide.js
+      - guide/guide.css
+      - tools/test-site-navigation.mjs
+      - tools/test-site-navigation-browser.mjs
+      - tools/test-search-journeys.mjs
+      - tools/test-search-journeys-browser.mjs
+      - tools/test-attrib.mjs
+      - index.html
+      - home.css
+      - things-to-do/index.html
+      - tools/test-attraction-status.mjs
+      - tools/test-navigation-quality.mjs
   push:
     branches: [main]
     paths:
@@ -19,6 +35,22 @@ on:
       - tools/test-business-brief-browser.mjs
       - tools/test-business-brief-quality.mjs
       - .github/workflows/business-brief-proof.yml
+      - site-header.js
+      - shore-plus.js
+      - front-door.js
+      - search-index.json
+      - guide/guide.js
+      - guide/guide.css
+      - tools/test-site-navigation.mjs
+      - tools/test-site-navigation-browser.mjs
+      - tools/test-search-journeys.mjs
+      - tools/test-search-journeys-browser.mjs
+      - tools/test-attrib.mjs
+      - index.html
+      - home.css
+      - things-to-do/index.html
+      - tools/test-attraction-status.mjs
+      - tools/test-navigation-quality.mjs
 
 permissions:
   contents: read
@@ -35,14 +67,16 @@ jobs:
         with:
           node-version: 22
       - name: Install existing repository browser and Lighthouse test versions
-        run: npm install --no-save puppeteer@23.11.1 lighthouse@12
+        run: npm install --no-save puppeteer@23.11.1 lighthouse@12 axe-core@4
       - name: Verify catalog parity and business behavior
         run: node --test tools/test-business-brief.mjs
       - name: Exercise the actual page in Chromium
         run: node tools/test-business-brief-browser.mjs
       - name: Measure this page's mobile performance and accessibility
+        if: ${{ !cancelled() }}
         run: node tools/test-business-brief-quality.mjs
       - name: Verify the remaining required attribution gates
+        if: ${{ !cancelled() }}
         run: |
           node tools/test-attrib.mjs
           node tools/test-shop-analytics.mjs
@@ -52,5 +86,62 @@ jobs:
         with:
           name: business-brief-proof-${{ github.sha }}
           path: artifacts/business-brief/
+          if-no-files-found: warn
+          retention-days: 14
+
+  navigation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install test-only browser and accessibility tools
+        run: npm install --no-save puppeteer@23.11.1 playwright@1.62.1 axe-core@4
+      - name: Select the actual Chromium executable
+        run: node --input-type=module -e "import puppeteer from 'puppeteer';import fs from 'node:fs';fs.appendFileSync(process.env.GITHUB_ENV, 'CHROME_BIN=' + puppeteer.executablePath() + '\n');"
+      - name: Verify customer searches and navigation behavior
+        run: node --test tools/test-search-journeys.mjs tools/test-site-navigation.mjs tools/test-attraction-status.mjs
+      - name: Exercise the shared search dialog and accessibility states
+        if: ${{ !cancelled() }}
+        run: node tools/test-search-journeys-browser.mjs
+      - name: Exercise real-page navigation and guide filtering
+        if: ${{ !cancelled() }}
+        run: |
+          git fetch --no-tags --depth=1 origin 5eec9ece98462e215b2ee1d3399526638b7bf741
+          git show 5eec9ece98462e215b2ee1d3399526638b7bf741:index.html > "$RUNNER_TEMP/home-before.html"
+          node tools/test-site-navigation-browser.mjs --output artifacts/site-navigation --home-before "$RUNNER_TEMP/home-before.html"
+      - name: Retain exact-run navigation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: navigation-proof-${{ github.sha }}
+          path: artifacts/
+          if-no-files-found: warn
+          retention-days: 14
+
+  navigation-quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install test-only page measurement tools
+        run: npm install --no-save puppeteer@23.11.1 lighthouse@12 axe-core@4
+      - name: Measure the actual homepage and discovery pages
+        run: node tools/test-navigation-quality.mjs
+      - name: Retain all measured page reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: navigation-quality-${{ github.sha }}
+          path: artifacts/navigation-quality/
           if-no-files-found: warn
           retention-days: 14

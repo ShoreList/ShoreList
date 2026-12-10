@@ -13,10 +13,23 @@ const t = (name, fn) => tests.push([name, fn]);
 let calls = [];
 global.fetch = async (url, o = {}) => { calls.push({ url: String(url), o }); const body = String(url).includes('checkout/sessions?') ? { data: [], has_more: false } : String(url).includes('checkout/sessions') ? { url: 'https://checkout.stripe.com/x' } : { id: 'e1' }; return { ok: true, status: 200, json: async () => body }; };
 const SITE = 'https://shorelist.net';
-const ymd = (d) => d.toISOString().slice(0, 10);
-const nyToday = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date());
-let date = ''; for (let i = 1; i < 800; i++) { const d = new Date(nyToday + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + i); if (d.getUTCDay() !== 2) { date = ymd(d); break; } }
-const slot = (date.slice(5) >= '03-15' && date.slice(5) <= '11-14') ? '9:00 AM' : '11:30 AM';
+// The operator now publishes dated departures. Attribution tests need a real
+// bookable fixture; the former weekday/season guess is not its current schedule.
+const nyToday = S.todayNY();
+const fixtureTour = S.getTour('wwt-original');
+assert(fixtureTour && fixtureTour.live, 'Attribution fixture requires the published walking tour');
+let date = '', slot = '';
+for (let offset = 1; offset <= S.BOOKING_HORIZON_DAYS && !date; offset++) {
+  const candidate = S.addDays(nyToday, offset);
+  for (const time of S.slotsFor(fixtureTour, candidate)) {
+    if (S.checkDateSlot(fixtureTour, candidate, time) === '') {
+      date = candidate;
+      slot = time;
+      break;
+    }
+  }
+}
+assert(date && slot, 'Attribution fixture requires a published future departure within the booking horizon');
 const post = (data) => ({ httpMethod: 'POST', headers: { origin: SITE, 'x-nf-client-connection-ip': '203.0.113.' + Math.floor(Math.random() * 200) }, body: JSON.stringify(data) });
 const fresh = (f) => { for (const k of Object.keys(require.cache)) if (k.includes('/netlify/functions/')) delete require.cache[k]; return require('../netlify/functions/' + f).handler; };
 const stripeBody = () => new URLSearchParams(calls.find((c) => c.o.method === 'POST' && c.url === 'https://api.stripe.com/v1/checkout/sessions').o.body);
@@ -39,6 +52,15 @@ t('create-checkout: attribution lands in Stripe metadata; junk dropped; core met
 });
 t('create-checkout: no attrib, or garbage attrib, still books normally with no attr_ keys', async () => {
   for (const a of [undefined, null, 'x', [1], 5, { utm_source: 7 }]) { calls = []; const r = await fresh('create-checkout.js')(post(booking({ attrib: a }))); assert.strictEqual(r.statusCode, 200); assert(![...stripeBody().keys()].some((k) => k.includes('attr_'))); }
+});
+t('create-checkout: an unavailable slot still fails closed before any Stripe request', async () => {
+  const unavailable = 'not-a-published-departure';
+  assert(!S.slotsFor(fixtureTour, date).includes(unavailable));
+  calls = [];
+  const r = await fresh('create-checkout.js')(post(booking({ timeSlot: unavailable, attrib: { utm_source: 'test' } })));
+  assert.strictEqual(r.statusCode, 400);
+  assert.match(JSON.parse(r.body).error, /time is not available/);
+  assert.strictEqual(calls.length, 0, 'Rejected departures must not create Stripe sessions or send notifications');
 });
 t('create-guide-checkout: attribution in metadata; price and ids still server-side', async () => {
   calls = []; const r = await fresh('create-guide-checkout.js')(post({ product: 'beach-day-field-guide', attrib: { utm_source: 'Newsletter', landing: '/guides', referrer_host: 'google.com', amount: 1 }, price: 1 }));
@@ -82,6 +104,19 @@ t('pages: checkout starters load attrib.js and send it', () => {
   const r = (f) => fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8');
   assert(/attrib\.js[\s\S]*category-app\.js/.test(r('category.html'))); assert(r('guides.html').includes('/attrib.js')); assert(r('index.html').includes('/attrib.js'));
   assert(r('category-app.js').includes('attrib:window.ShoreAttrib')); assert(r('guides.html').includes('attrib:window.ShoreAttrib'));
-  for (const f of fs.readdirSync(new URL('../things-to-do/', import.meta.url)).filter((x) => x.endsWith('.html'))) assert(r('things-to-do/' + f).includes('/attrib.js'), f);
+  // Editorial link-out guides do not initialize checkout. Require attribution
+  // on every actual category-app starter, before that app can submit a booking.
+  const checkoutPages = [];
+  for (const f of fs.readdirSync(new URL('../things-to-do/', import.meta.url)).filter((x) => x.endsWith('.html'))) {
+    const page = r('things-to-do/' + f);
+    const scripts = [...page.matchAll(/<script\b[^>]*(?:src|data-idle)=["']([^"']+)["'][^>]*>/g)].map((match) => match[1]);
+    const checkoutAt = scripts.indexOf('/category-app.js');
+    if (checkoutAt < 0) continue;
+    checkoutPages.push(f);
+    const attributionAt = scripts.indexOf('/attrib.js');
+    assert(attributionAt >= 0 && attributionAt < checkoutAt, f + ': attribution must load before checkout');
+  }
+  assert(checkoutPages.length > 0, 'At least one checkout starter must be covered');
+  assert(checkoutPages.includes('walking-tours.html'), 'The live walking-tour starter must remain covered');
 });
 (async () => { for (const [name, fn] of tests) { const q = [console.log, console.error, console.warn]; console.error = console.warn = () => {}; try { await fn(); n++; console.error = q[1]; console.warn = q[2]; console.log('ok  ' + name); } catch (e) { console.error = q[1]; console.warn = q[2]; console.log('FAIL ' + name + '\n  ' + (e && e.stack || e)); process.exitCode = 1; } } console.log(`\n${n}/${tests.length} passed`); })();

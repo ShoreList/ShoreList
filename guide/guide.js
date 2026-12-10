@@ -1,5 +1,33 @@
 /* Filter for guide hub cards. Cards stay in the HTML so the page works with JavaScript off. */
 (function () {
+  /* Navigation works on the hub too, which has no filter grid. */
+  var navBtn = document.getElementById('gnav-toggle');
+  var navLinks = document.getElementById('gnav-links');
+  if (navBtn && navLinks) {
+    navBtn.parentNode.classList.add('has-menu');
+    var narrow = window.matchMedia('(max-width:760px)');
+    function setMenu(open, restore) {
+      navLinks.classList.toggle('open', !!open && narrow.matches);
+      navBtn.setAttribute('aria-expanded', open && narrow.matches ? 'true' : 'false');
+      navBtn.setAttribute('aria-label', open && narrow.matches ? 'Close menu' : 'Open menu');
+      navBtn.textContent = open && narrow.matches ? 'Close' : 'Menu';
+      if (restore) navBtn.focus();
+    }
+    navBtn.addEventListener('click', function () { setMenu(navBtn.getAttribute('aria-expanded') !== 'true', false); });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && navBtn.getAttribute('aria-expanded') === 'true') {
+        event.preventDefault(); setMenu(false, true);
+      }
+    });
+    document.addEventListener('click', function (event) {
+      if (navBtn.getAttribute('aria-expanded') === 'true' && !navBtn.contains(event.target) && !navLinks.contains(event.target)) {
+        setMenu(false, navLinks.contains(document.activeElement) || document.activeElement === document.body);
+      }
+    });
+    function resizeMenu() { setMenu(false, narrow.matches && navLinks.contains(document.activeElement)); }
+    if (narrow.addEventListener) narrow.addEventListener('change', resizeMenu); else if (narrow.addListener) narrow.addListener(resizeMenu);
+    setMenu(false, false);
+  }
   var root = document.getElementById('guide-grid');
   if (!root) return;
   var cards = [].slice.call(root.querySelectorAll('[data-guide-card]'));
@@ -51,16 +79,6 @@
     search.addEventListener('input', function () {
       q = search.value.trim().toLowerCase();
       apply();
-    });
-  }
-
-  var navBtn = document.getElementById('gnav-toggle');
-  var navLinks = document.getElementById('gnav-links');
-  if (navBtn && navLinks) {
-    navBtn.addEventListener('click', function () {
-      var open = navLinks.classList.toggle('open');
-      navBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      navBtn.textContent = open ? 'Close' : 'Menu';
     });
   }
 })();

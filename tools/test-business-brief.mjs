@@ -126,6 +126,8 @@ test('static and interactive pricing is truthful, with no-JavaScript fallback an
   assert.match(html, /<noscript>[\s\S]*JavaScript is off/);
   assert.match(html, /<noscript>[\s\S]*href="mailto:rj@shorelist.net"/);
   assert.match(html, /id="enquiry-step"[^>]*hidden/);
+  assert.match(html, /type="button" id="download-enquiry-brief"/);
+  assert.match(html, /type="button" id="copy-enquiry-brief"/);
   assert.match(html, /id="project-enquiry" action="https:\/\/formspree.io\/f\/xeevzzqd" method="POST"/);
   assert.match(html, /id="include-monthly"(?![^>]*checked)/);
   assert.match(html, /id="download-brief" disabled/);

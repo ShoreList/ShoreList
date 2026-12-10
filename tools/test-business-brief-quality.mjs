@@ -11,12 +11,15 @@ import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
+import { createRequire } from 'node:module';
 import { gzipSync } from 'node:zlib';
 import puppeteer from 'puppeteer';
 import lighthouse from 'lighthouse';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const output = path.join(root, 'artifacts/business-brief/quality');
+const require = createRequire(import.meta.url);
+const axeSource = await fs.readFile(require.resolve('axe-core/axe.min.js'), 'utf8');
 await fs.mkdir(output, { recursive: true });
 const html = await fs.readFile(path.join(root, 'business-brief.html'), 'utf8');
 const headers = await fs.readFile(path.join(root, '_headers'), 'utf8');
@@ -38,7 +41,7 @@ const report = {
     initialCssGzip: { bytes: gzipSync(styles).length, limit: 50 * 1024 },
     htmlGzip: { bytes: gzipSync(html).length, limit: 750 * 1024 }
   },
-  runs: [], failures: []
+  runs: [], accessibilityStates: [], failures: []
 };
 for (const [name, value] of Object.entries(report.budgets)) {
   if (value.bytes >= value.limit) report.failures.push(`${name} exceeds its compressed-byte budget`);
@@ -76,6 +79,17 @@ try {
   });
   report.browser = await browser.version();
   const port = Number(new URL(browser.wsEndpoint()).port);
+  const auditPage = await browser.newPage();
+  await auditPage.setViewport({ width: 390, height: 844 });
+  await auditPage.goto(url, { waitUntil: 'networkidle0' });
+  await auditPage.addScriptTag({ content: axeSource });
+  for (const state of ['priorities', 'enquiry']) {
+    if (state === 'enquiry') { await auditPage.click('#goal-website'); await auditPage.click('#continue-enquiry'); }
+    const result = await auditPage.evaluate(() => axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] } }));
+    report.accessibilityStates.push({ state, engine: result.testEngine, violations: result.violations, incomplete: result.incomplete });
+    if (result.violations.length) report.failures.push(`${state}: axe violations ${result.violations.map(item => item.id).join(', ')}`);
+  }
+  await auditPage.close();
   for (let index = 1; index <= 3; index += 1) {
     const result = await lighthouse(url, {
       port,

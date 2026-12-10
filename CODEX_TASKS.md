@@ -247,3 +247,34 @@ As a worker finishes, record the result and assign the next unblocked task in pr
 - Scope: a deterministic project planner using the dated service catalog, local export, and an explicit customer enquiry through the existing provider. V2 adds bounded failure recovery and a reviewed-brief handoff. Tests use intercepted provider responses; a successful simulation is not proof of inbox delivery. No payment, account change, extra API spend, or unsupported production capability claim.
 - Coordination: main `5eec9ece98462e215b2ee1d3399526638b7bf741`; inspected all 10 open PR file lists on December 9 ET. Preserve #554 business/score files, #555 sponsor files, #556 Studio, and #495 service worker ownership.
 - Accept: catalog parity, no silent recurring enrollment, accurate totals/export/payload, keyboard/mobile/failure checks, touched-page Lighthouse evidence, and independent review. Production still requires the existing release gates, verified enquiry receipt, discoverability, sitemap coordination and a coordinated cache version.
+
+### T-intent-navigation Make visitor goals easy to find
+- Owner: ChatGPT/chatgpt/vanguard-business-brief. Assigned by RJ's December 9 ET follow-up for fast wayfinding, premium presentation and two build/review rounds.
+- Files: `site-header.js`, `guide/guide.js`, `guide/guide.css`, `shore-plus.js`, `front-door.js`, `tools/build-search-index.mjs`, generated `search-index.json`, `tools/test-site-navigation.mjs`, `tools/test-site-navigation-browser.mjs`, `tools/test-search-journeys.mjs`, `tools/test-search-journeys-browser.mjs`, and `docs/command-center/NAVIGATION-REVIEW.md`.
+- Scope: shared inner-page navigation and search, a functioning guide-hub mobile menu, separate paths for finding local businesses and buying business services, honest loading/empty/failure states, and accessible keyboard/mobile behavior. Keep the homepage's authored header and shop Bag flow intact. No unowned homepage, business-catalog, sitemap or service-worker edits.
+- Coordination: all 11 current PR heads rechecked; these paths do not overlap their active file lists. Within this task, the navigation builder owns site-header/guide and their two tests; the root owns search modules, generated index and search tests.
+- Accept: actual customer task checks, two recorded improvement rounds, exact-version independent design review, all ten required widths, browser error recovery and no regression in the existing release gates. Cache-version coordination remains required before production.
+
+### T-attribution-fixture Keep the required regression gate aligned with real booking rules
+- Owner: ChatGPT/chatgpt/vanguard-business-brief; separate reviewer confirmed unchanged-main failures.
+- Files: `tools/test-attrib.mjs` only.
+- Scope: derive the mocked checkout fixture from published availability and check attribution only on pages that actually initialize checkout. Preserve production booking guards, dates, prices and metadata assertions. Add a rejected-slot test that proves no checkout request is made.
+- Accept: deterministic pass with mocked Stripe/notification calls; demonstrate the previous failures were stale fixtures on the exact main baseline. No live order or customer message.
+
+### T-coordinated-release Integrate the customer journeys on the homepage
+- Owner: ChatGPT/chatgpt/vanguard-business-brief. RJ confirmed in this session that neither Claude nor Grok is actively editing the homepage or shared release files, then requested more parallel building.
+- Files: `index.html`, `home.css`, `sw.js`, `sitemap.xml`, and the existing owned navigation test/workflow files. The root owns cache and sitemap. The navigation builder owns the scoped homepage changes.
+- Scope: preserve the existing authored hero and genuine imagery; expose clear visitor, shopping and business routes, and a reliable first-activation search. Keep current checkout and promotions intact. Coordinate the eventual cache/version and sitemap additions without discarding the saved changes on open branch #495.
+- Accept: two reviewed navigation iterations, exact mobile/desktop screenshots, no homepage performance regression, functional keyboard/mobile/search, current source/preview parity, and all release gates before production.
+
+### T-attraction-status Correct closed-attraction recommendations
+- Owner: ChatGPT/chatgpt/vanguard-business-brief, source and implementation reviewer.
+- Files: `things-to-do/index.html`, its actual generator if applicable after identifying and claiming the precise path, and new `tools/test-attraction-status.mjs`.
+- Scope: reconcile the aquarium recommendation and structured data with the current official operating status. Do not change booking, refund rules, provider arrangements or invent substitute availability.
+- Accept: official source recorded, visible and structured wording agree, no purchase invitation for the closed site, and a meaningful regression check.
+
+### T-navigation-quality Measure the touched customer journeys
+- Owner: ChatGPT/chatgpt/vanguard-business-brief, isolated quality harness builder.
+- Files: new `tools/test-navigation-quality.mjs` only; the root integrates its existing owned workflow.
+- Scope: actual Chromium, Lighthouse and axe measurements for the homepage, guide hub, local business directory and attraction hub with production CSP and repository assets. Retain reports, revision identifiers and all measurements; report dependency or startup failures explicitly.
+- Accept: real page performance and accessibility evidence against the existing mandatory floors. No runtime changes or invented audit scores.

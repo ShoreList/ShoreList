@@ -63,6 +63,53 @@ async function totals(page) {
   }));
 }
 
+async function downloadedText(page, selector) {
+  // Each action gets a fresh folder, so an earlier export cannot satisfy this check.
+  const directory = await fs.mkdtemp(path.join(downloadDirectory, 'export-'));
+  const session = await page.createCDPSession();
+  try {
+    await session.send('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: directory });
+    await page.click(selector);
+    const file = path.join(directory, 'shorelist-growth-brief.txt');
+    for (let attempt = 0; attempt < 50; attempt += 1) {
+      try { return { text: await fs.readFile(file, 'utf8'), file: path.relative(output, file) }; }
+      catch { await delay(100); }
+    }
+    assert.fail('The requested browser export did not produce a new file');
+  } finally { await session.detach(); }
+}
+
+async function nativeCopy(page, buttonSelector, statusSelector) {
+  // overridePermissions denies omitted permissions. Plain-text writes use the
+  // distinct sanitized-write permission; read/write alone does not grant it.
+  await browser.defaultBrowserContext().overridePermissions(origin, ['clipboard-read', 'clipboard-write', 'clipboard-sanitized-write']);
+  await page.bringToFront();
+  const environment = await page.evaluate(async () => ({
+    secure: isSecureContext,
+    focused: document.hasFocus(),
+    clipboardAvailable: typeof navigator.clipboard?.writeText === 'function',
+    readPermission: (await navigator.permissions.query({ name: 'clipboard-read' })).state,
+    writePermission: (await navigator.permissions.query({ name: 'clipboard-write' })).state
+  }));
+  assert.equal(environment.clipboardAvailable, true, 'native clipboard API is available');
+  assert.equal(environment.readPermission, 'granted', 'native clipboard read permission is granted');
+  assert.equal(environment.writePermission, 'granted', 'native text-write permission is granted');
+  assert.equal(environment.focused, true, 'native clipboard check uses the foreground page');
+  await page.$eval(statusSelector, element => { element.textContent = ''; });
+  await page.click(buttonSelector);
+  await page.waitForFunction(selector => {
+    const text = document.querySelector(selector).textContent;
+    return text.includes('Project brief copied') || text.includes('Use your device copy command');
+  }, {}, statusSelector);
+  const outcome = await page.$eval(statusSelector, element => element.textContent);
+  assert.match(outcome, /Project brief copied/, `Native copy used a fallback: ${JSON.stringify({ ...environment, outcome })}`);
+  return page.evaluate(() => navigator.clipboard.readText());
+}
+
+async function copiedEnquiryText(page) {
+  return nativeCopy(page, '#copy-enquiry-brief', '#enquiry-export-status');
+}
+
 // Every enquiry request is intercepted. This harness must never contact the live inbox.
 async function formFixture() {
   const page = await browser.newPage();
@@ -235,19 +282,17 @@ try {
   });
 
   await check('Copy writes the full brief to the browser clipboard and denial selects a manual fallback', async () => {
-    await browser.defaultBrowserContext().overridePermissions(origin, ['clipboard-read', 'clipboard-write']);
-    await page.click('#copy-brief-button');
-    await page.waitForFunction(() => document.querySelector('#brief-status').textContent.includes('Project brief copied'));
-    const clipboard = await page.evaluate(() => navigator.clipboard.readText());
+    const clipboard = await nativeCopy(page, '#copy-brief-button', '#brief-status');
     assert.equal(clipboard, await page.$eval('#brief-text', element => element.value));
     await page.evaluate(() => {
       Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: () => Promise.reject(new Error('Test clipboard denial')) } });
     });
-    await page.click('#copy-brief-button');
-    await page.waitForFunction(() => document.querySelector('#brief-status').textContent.includes('Use your device copy command'));
-    assert.equal(await page.evaluate(() => document.activeElement?.id), 'brief-text');
-    assert.equal(await page.$eval('#brief-text', element => element.selectionEnd - element.selectionStart), clipboard.length);
-    await page.evaluate(() => { delete navigator.clipboard; });
+    try {
+      await page.click('#copy-brief-button');
+      await page.waitForFunction(() => document.querySelector('#brief-status').textContent.includes('Use your device copy command'));
+      assert.equal(await page.evaluate(() => document.activeElement?.id), 'brief-text');
+      assert.equal(await page.$eval('#brief-text', element => element.selectionEnd - element.selectionStart), clipboard.length);
+    } finally { await page.evaluate(() => { delete navigator.clipboard; }); }
     return { clipboardCharacters: clipboard.length };
   });
 
@@ -340,6 +385,18 @@ try {
       await screenshot(fixture.page, '390-enquiry.png');
       await fixture.page.setViewport({ width: 1280, height: 800 });
       await screenshot(fixture.page, '1280-enquiry.png');
+      for (const selector of ['#download-enquiry-brief', '#copy-enquiry-brief']) {
+        const bounds = await fixture.page.$eval(selector, element => {
+          const rect = element.getBoundingClientRect();
+          return { width: rect.width, height: rect.height, type: element.type, disabled: element.disabled };
+        });
+        assert.ok(bounds.width >= 44 && bounds.height >= 44, `${selector} meets the target size`);
+        assert.equal(bounds.type, 'button');
+        assert.equal(bounds.disabled, false);
+      }
+      assert.equal(await copiedEnquiryText(fixture.page), fixture.brief);
+      const draftDownload = await downloadedText(fixture.page, '#download-enquiry-brief');
+      assert.equal(draftDownload.text, fixture.brief);
       await fixture.page.click('#edit-selections');
       assert.equal(await fixture.page.evaluate(() => document.activeElement?.id), 'project-goals-heading');
       assert.equal(await fixture.page.$eval('#enquiry-step', element => element.hidden), true);
@@ -386,11 +443,22 @@ try {
       assert.equal(await fixture.page.$eval('#send-enquiry', element => element.disabled), true);
       assert.equal(await fixture.page.$eval('#project-enquiry', element => element.getAttribute('aria-busy')), 'false');
       assert.doesNotMatch(await fixture.page.$eval('#enquiry-status', element => element.textContent), /We got it|inbox|will reply/);
+      // Accepted exports must use the submitted snapshot, never mutable DOM controls.
+      await fixture.page.evaluate(() => {
+        document.querySelectorAll('input[name="goal"]').forEach(element => { element.checked = false; });
+        document.querySelector('#include-monthly').checked = false;
+        document.querySelector('#enquiry-brief').value = 'Unreviewed DOM change after acceptance';
+      });
+      assert.equal(await copiedEnquiryText(fixture.page), fixture.brief);
+      assert.equal(await fixture.page.$eval('#enquiry-brief', element => element.value), fixture.brief);
+      const acceptedDownload = await downloadedText(fixture.page, '#download-enquiry-brief');
+      assert.equal(acceptedDownload.text, fixture.brief);
+      assert.equal(fixture.posts.length, 1, 'accepted exports never resubmit the enquiry');
       await fixture.page.click('#start-another');
       assert.deepEqual(await totals(fixture.page), { oneTime: '$0', monthly: '$0', items: [] });
       assert.equal(await fixture.page.$eval('#contact-email', element => element.value), '');
       await fixture.verifyIsolation();
-      return { mockPosts: fixture.posts.length, messageCharacters: payload.message.length, inboxDelivery: 'Not tested; endpoint intercepted.' };
+      return { mockPosts: fixture.posts.length, messageCharacters: payload.message.length, acceptedExport: acceptedDownload.file, inboxDelivery: 'Not tested; endpoint intercepted.' };
     } finally { await fixture.page.close(); }
   });
 
@@ -450,10 +518,37 @@ try {
         assert.equal(await fixture.page.$eval('#send-enquiry', element => element.disabled), false);
         assert.equal(await fixture.page.$eval('#start-another', element => element.hidden), true);
         assert.match(await fixture.page.$eval('#enquiry-status', element => element.textContent), /not accepted|could not be confirmed/);
+        assert.equal(await copiedEnquiryText(fixture.page), fixture.brief);
+        const failureDownload = await downloadedText(fixture.page, '#download-enquiry-brief');
+        assert.equal(failureDownload.text, fixture.brief);
+        assert.equal(fixture.posts.length, 1, 'exporting a retained draft does not retry submission');
         await fixture.verifyIsolation();
       } finally { await fixture.page.close(); }
     });
   }
+
+  await check('Enquiry export fallback selects the exact reviewed text and stays keyboard accessible', async () => {
+    const fixture = await formFixture();
+    try {
+      await fixture.page.evaluate(() => {
+        Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: () => Promise.reject(new Error('Test clipboard denial')) } });
+        document.querySelector('#enquiry-brief').value = 'Unreviewed DOM change';
+        document.querySelector('#copy-enquiry-brief').focus();
+      });
+      await fixture.page.keyboard.press('Enter');
+      await fixture.page.waitForFunction(() => document.querySelector('#enquiry-export-status').textContent.includes('Use your device copy command'));
+      assert.equal(await fixture.page.evaluate(() => document.activeElement?.id), 'enquiry-brief');
+      assert.equal(await fixture.page.$eval('#review-details', element => element.open), true);
+      assert.equal(await fixture.page.$eval('#enquiry-brief', element => element.value), fixture.brief);
+      assert.equal(await fixture.page.$eval('#enquiry-brief', element => element.selectionEnd - element.selectionStart), fixture.brief.length);
+      await fixture.page.evaluate(() => { URL.createObjectURL = () => { throw new Error('Test unavailable download'); }; });
+      await fixture.page.click('#download-enquiry-brief');
+      assert.match(await fixture.page.$eval('#enquiry-export-status', element => element.textContent), /download could not start/);
+      assert.equal(await fixture.page.$eval('#enquiry-brief', element => element.value), fixture.brief);
+      assert.equal(fixture.posts.length, 0);
+      await fixture.verifyIsolation();
+    } finally { await fixture.page.close(); }
+  });
 
   await check('The real 15-second timeout aborts a held mock request and keeps the draft', async () => {
     const fixture = await formFixture();
