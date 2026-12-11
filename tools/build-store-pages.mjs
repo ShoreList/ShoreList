@@ -4,6 +4,7 @@
 // tools/check-site.mjs fails if a gift-guide link is not a live catalog item, so re-run this after the catalog changes.
 import fs from 'node:fs';
 import { liveCategories, KINDS } from './shop-categories.mjs';
+import { giftCardBlock, GIFT_CSS, GIFT_CATS } from './gift-card.mjs';
 
 const SITE = 'https://shorelist.net';
 const MAIL = 'rj@shorelist.net';
@@ -35,7 +36,7 @@ const SHOP_TAIL = `<script src="/attrib.js" defer></script>
 </script>
 `;
 
-function page({ slug, title, desc, eye, h1, lede, body, ld = [], wide = false, ogImage = `${SITE}/img/hero/wb-banks-1920.webp`, orderBy = false, nav = NAV, tail = '' }) {
+function page({ slug, title, desc, eye, h1, lede, body, ld = [], wide = false, ogImage = `${SITE}/img/hero/wb-banks-1920.webp`, orderBy = false, nav = NAV, tail = '', head = '' }) {
   const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'ShoreList', item: SITE + '/' },
     { '@type': 'ListItem', position: 2, name: 'Shop', item: SITE + '/shop' },
@@ -77,7 +78,7 @@ ${lds}
 <link rel="stylesheet" href="/events.css"/>
 <link rel="stylesheet" href="/luxe.css"/>
 <link rel="stylesheet" href="/tokens.css"/>
-<link rel="stylesheet" href="/store-pages.css"/>
+<link rel="stylesheet" href="/store-pages.css"/>${head}
 <script data-idle="/luxe.js"></script>
 </head>
 <body class="ev-page">
@@ -589,12 +590,14 @@ for (const c of cats) {
   const secs = groups.map((g) => g.k === 'all'
     ? `<section class="gg-sec" id="${c.id}-all" aria-labelledby="${c.id}-all-h"><h2 id="${c.id}-all-h">${esc(c.name)} picks</h2><p>${esc(c.about)}</p><ul class="gg-grid">${g.items.map(catCard).join('')}</ul></section>`
     : `<section class="gg-sec" id="${c.id}-${g.k}" aria-labelledby="${c.id}-${g.k}-h"><h2 id="${c.id}-${g.k}-h">${esc(kindName.get(g.k))}</h2><ul class="gg-grid">${g.items.map(catCard).join('')}</ul></section>`).join('\n');
+  // The ShoreList Gift Card band (tools/gift-card.mjs) on the categories where a gift is the point.
+  const gift = GIFT_CATS.includes(c.id);
   const faqs = [...(c.faq || []),
     ['How does shipping work?', 'Free US shipping on orders of $75 or more, applied at checkout. ShoreList Originals are made to order and most ship within 2 to 7 business days; Gear and Home pieces ship directly from their makers. Pieces from both stores check out in one bag. <a href="/shipping-returns">Shipping and returns</a>.'],
   ];
   const body = `<nav class="gg-jump" aria-label="Shop categories">${catNav(c.id)}${kindJump}</nav>
 ${c.orderBy ? `<p class="order-by">${holidayDelivery}</p>\n` : ''}<p class="tp-note">${c.items.length} pieces, ${stores}. Prices are before shipping and tax.${picked ? '' : ' ' + esc(c.about)}</p>
-${secs}
+${gift ? giftCardBlock() + '\n' : ''}${secs}
 <section class="gg-sec" id="more" aria-labelledby="${c.id}-more-h"><h2 id="${c.id}-more-h">More from the shop</h2><p>See every piece on the <a href="/shop">ShoreList shop</a>, shop by beach town on the <a href="/shop/wrightsville-beach">Wrightsville Beach</a>, <a href="/shop/carolina-beach">Carolina Beach</a>, <a href="/shop/kure-beach">Kure Beach</a> and <a href="/shop/wilmington">Wilmington</a> pages, or by person and price in the <a href="/gift-guide">gift guide</a>.</p></section>
 <section class="tp-faq" id="faq"><h2>Questions</h2>${faqs.map(([q, a]) => `<h3>${q}</h3><p>${a}</p>`).join('')}</section>`;
   const url = (i) => (i.href.startsWith('/') ? SITE + i.href : i.href);
@@ -603,7 +606,7 @@ ${secs}
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) },
   ];
   const cover = c.items.find((i) => i.store === 'originals' && (i.lookbook || i.img)) || c.items[0];
-  const html = page({ slug: `shop/${c.id}`, title: c.title, desc: c.desc, eye: c.name, h1: c.h1, lede: c.lede, body, ld, wide: true, orderBy: !!c.orderBy, ogImage: String(cover.lookbook || cover.img).replace(/_1000x(\.\w+)$/, '_1200x$1'), nav: SHOP_NAV, tail: SHOP_TAIL });
+  const html = page({ slug: `shop/${c.id}`, title: c.title, desc: c.desc, eye: c.name, h1: c.h1, lede: c.lede, body, ld, wide: true, orderBy: !!c.orderBy, ogImage: String(cover.lookbook || cover.img).replace(/_1000x(\.\w+)$/, '_1200x$1'), nav: SHOP_NAV, tail: SHOP_TAIL, head: gift ? `\n<style>${GIFT_CSS}</style>` : '' });
   out[`shop/${c.id}.html`] = html.replace('<body class="ev-page">', `<body class="ev-page" data-shop-category="${c.id}">`);
 }
 
