@@ -73,7 +73,7 @@ test('a plain model reply is kept and book now is removed for Captain Cape', () 
   assert.doesNotMatch(say, /book now/i);
 });
 
-test('handler uses the fallback when no model key is set', async () => {
+test('handler answers from the rules-based guide, never a model', async () => {
   g.resetGuide();
   const prev = process.env.ANTHROPIC_API_KEY;
   delete process.env.ANTHROPIC_API_KEY;
@@ -89,7 +89,7 @@ test('handler uses the fallback when no model key is set', async () => {
     assert.equal(res.statusCode, 200);
     assert.equal(body.ok, true);
     assert.equal(body.source, 'fallback');
-    assert.equal(body.reason, 'not_configured');
+    assert.equal(body.reason, 'rules');
     assert.equal(body.character, 'cape');
     assert.match(body.greeting, /Cap here/);
     assert.ok(body.links.length >= 1);
