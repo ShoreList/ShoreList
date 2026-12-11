@@ -7,6 +7,7 @@
 // Run: node tools/build-shop-static.mjs   (node tools/build-shop-static.mjs --check exits 1 if shop.html is stale)
 import fs from 'node:fs';
 import { liveCategories } from './shop-categories.mjs';
+import { giftCardBlock, GIFT_CSS } from './gift-card.mjs';
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const cat = JSON.parse(fs.readFileSync('shop-catalog.json', 'utf8'));
@@ -114,6 +115,9 @@ put('wbfeat', wbCards.join('\n'));
 put('cards', cards.join('\n'));
 if (html.includes('<!--SHOP-STATIC:beachhouse-->')) put('beachhouse', houseBand);
 put('lcp', lcp);
+// The ShoreList Gift Card band and its styles (tools/gift-card.mjs, shared with the Christmas and Gear and Gifts pages).
+if (html.includes('<!--SHOP-STATIC:giftcard-->')) put('giftcard', giftCardBlock());
+html = html.replace(/(\/\*SHOP-STATIC:giftcss\*\/)[\s\S]*?(\/\*\/SHOP-STATIC:giftcss\*\/)/, (_, a, z) => `${a}\n${GIFT_CSS}\n${z}`);
 if (fs.existsSync('index.html')) { let ix = fs.readFileSync('index.html', 'utf8'); ix = ix.replace(/(<!--SHOP-STATIC:homeband-->)[\s\S]*?(<!--\/SHOP-STATIC:homeband-->)/, (_, a, z) => `${a}\n    ${homeBand}\n    ${z}`); if (process.argv.includes('--check')) { if (ix !== fs.readFileSync('index.html', 'utf8')) { console.error('index.html shop band is stale: run node tools/build-shop-static.mjs'); process.exit(1); } } else fs.writeFileSync('index.html', ix); }
 put('ld', `<script type="application/ld+json">${JSON.stringify(ld)}</script>`);
 if (process.argv.includes('--check')) { if (html !== fs.readFileSync('shop.html', 'utf8')) { console.error('shop.html static blocks are stale: run node tools/build-shop-static.mjs'); process.exit(1); } console.log('shop static blocks current'); }
