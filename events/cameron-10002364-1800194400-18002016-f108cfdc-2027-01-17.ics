@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ShoreList//Events//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:cameron-10002364-1800194400-18002016-f108cfdc-2027-01-17@shorelist.net
+DTSTAMP:20261211T000000Z
+DTSTART:20270117T190000Z
+SUMMARY:A Day of Remembrance: Celebrating Gullah Heritage
+LOCATION:Cameron Art Museum\, Wilmington\, NC
+DESCRIPTION:Confirm details with the organizer: https://cameronartmuseum.org/event/a-day-of-remembrance-celebrating-gullah-heritage/
+URL:https://cameronartmuseum.org/event/a-day-of-remembrance-celebrating-gullah-heritage/
+END:VEVENT
+END:VCALENDAR

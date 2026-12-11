@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-11",
  "events": [
   {
    "id": "rooted-in-memory-the-gullah-geechee-visi-2026-06-19",
@@ -184,6 +184,20 @@
    "time": "9:00 AM"
   },
   {
+   "id": "cameron-10002362-1797444000-17974512-561ccc8d-2026-12-16",
+   "title": "Live! at CAM Café: Laura McLean",
+   "start": "2026-12-16",
+   "end": "2026-12-16",
+   "venue": "Cameron Art Museum",
+   "area": "Wilmington",
+   "cat": "Arts",
+   "url": "https://cameronartmuseum.org/event/live-at-cam-cafe-8/",
+   "source": "cameron",
+   "sourceUrl": "https://cameronartmuseum.org/event/live-at-cam-cafe-8/",
+   "via": "Cameron Art Museum events calendar",
+   "time": "6:00 PM"
+  },
+  {
    "id": "cameron-10002079-1797426000-17974278-3f18d405-2026-12-16",
    "title": "Public Tour",
    "start": "2026-12-16",
@@ -210,6 +224,20 @@
    "time": "7:30 PM",
    "tickets": "Tickets required",
    "verified": "https://www.wilsoncentertickets.com/events/detail/leslie-odom-jr-1442850"
+  },
+  {
+   "id": "cameron-10002363-1797530400-17975376-0b24e4cf-2026-12-17",
+   "title": "Live! at CAM Café: Roger Davis",
+   "start": "2026-12-17",
+   "end": "2026-12-17",
+   "venue": "Cameron Art Museum",
+   "area": "Wilmington",
+   "cat": "Arts",
+   "url": "https://cameronartmuseum.org/event/live-at-cam-cafe-roger-davis-7/",
+   "source": "cameron",
+   "sourceUrl": "https://cameronartmuseum.org/event/live-at-cam-cafe-roger-davis-7/",
+   "via": "Cameron Art Museum events calendar",
+   "time": "6:00 PM"
   },
   {
    "id": "cameron-10000404-1797501600-17975052-00a4d178-2026-12-17",
@@ -460,6 +488,20 @@
    "time": "10:00 AM"
   },
   {
+   "id": "fort-fisher-tag-localist-com-2008-EventI-0b76446b-2027-01-16",
+   "title": "Fort Fisher's 162nd Anniversary Commemoration",
+   "start": "2027-01-16",
+   "end": "2027-01-16",
+   "venue": "Fort Fisher State Historic Site",
+   "area": "Kure Beach",
+   "cat": "History",
+   "url": "https://events.dncr.nc.gov/event/fort-fishers-162nd-anniversary-commemoration",
+   "source": "fort-fisher",
+   "sourceUrl": "https://events.dncr.nc.gov/event/fort-fishers-162nd-anniversary-commemoration",
+   "via": "NC DNCR events calendar: Fort Fisher State Historic Site",
+   "time": "10:00 AM"
+  },
+  {
    "id": "cameron-10002355-1800093600-18001008-1684df60-2027-01-16",
    "title": "Kids@CAM: Celebrating the Japanese New Year",
    "start": "2027-01-16",
@@ -486,6 +528,20 @@
    "time": "7:30 PM",
    "tickets": "Tickets required",
    "verified": "https://www.wilmingtonsymphony.org/concerts"
+  },
+  {
+   "id": "cameron-10002364-1800194400-18002016-f108cfdc-2027-01-17",
+   "title": "A Day of Remembrance: Celebrating Gullah Heritage",
+   "start": "2027-01-17",
+   "end": "2027-01-17",
+   "venue": "Cameron Art Museum",
+   "area": "Wilmington",
+   "cat": "Arts",
+   "url": "https://cameronartmuseum.org/event/a-day-of-remembrance-celebrating-gullah-heritage/",
+   "source": "cameron",
+   "sourceUrl": "https://cameronartmuseum.org/event/a-day-of-remembrance-celebrating-gullah-heritage/",
+   "via": "Cameron Art Museum events calendar",
+   "time": "2:00 PM"
   },
   {
    "id": "cameron-10002359-1800176400-18025992-57373e42-2027-01-17",
@@ -516,7 +572,7 @@
   },
   {
    "id": "cameron-10002356-1800556200-18005562-bcbef6c6-2027-01-21",
-   "title": "CAM After Dark: Beyond the Lens",
+   "title": "CAM After Dark: Beyond the Frame",
    "start": "2027-01-21",
    "end": "2027-01-21",
    "venue": "Cameron Art Museum",

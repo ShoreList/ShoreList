@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ShoreList//Events//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:cameron-10002363-1797530400-17975376-0b24e4cf-2026-12-17@shorelist.net
+DTSTAMP:20261211T000000Z
+DTSTART:20261217T230000Z
+SUMMARY:Live! at CAM Café: Roger Davis
+LOCATION:Cameron Art Museum\, Wilmington\, NC
+DESCRIPTION:Confirm details with the organizer: https://cameronartmuseum.org/event/live-at-cam-cafe-roger-davis-7/
+URL:https://cameronartmuseum.org/event/live-at-cam-cafe-roger-davis-7/
+END:VEVENT
+END:VCALENDAR

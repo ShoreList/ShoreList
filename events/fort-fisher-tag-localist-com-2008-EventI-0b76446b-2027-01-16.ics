@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ShoreList//Events//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:fort-fisher-tag-localist-com-2008-EventI-0b76446b-2027-01-16@shorelist.net
+DTSTAMP:20261211T000000Z
+DTSTART:20270116T150000Z
+SUMMARY:Fort Fisher's 162nd Anniversary Commemoration
+LOCATION:Fort Fisher State Historic Site\, Kure Beach\, NC
+DESCRIPTION:Confirm details with the organizer: https://events.dncr.nc.gov/event/fort-fishers-162nd-anniversary-commemoration
+URL:https://events.dncr.nc.gov/event/fort-fishers-162nd-anniversary-commemoration
+END:VEVENT
+END:VCALENDAR
