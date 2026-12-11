@@ -28,6 +28,8 @@
     rain: '<path d="M7 15h10a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.5 1.8A3.7 3.7 0 0 0 7 15zM9 18l-1 3M13 18l-1 3M17 18l-1 3"/>',
     storm: '<path d="M7 14h10a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.5 1.8A3.7 3.7 0 0 0 7 14zM13 15l-3 4h3l-2 3"/>'
   };
+  /* A drizzle or shower code with under a 20% rain chance reads as overcast, so the label never says rain when the odds say dry */
+  function dry(c, p) { return p != null && p < 20 && ((c >= 51 && c <= 67) || (c >= 80 && c <= 82)) ? 3 : c; }
   function icon(c) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICON[kind(c)] + '</svg>'; }
   function hr12(iso) { var h = +iso.slice(11, 13); return (h % 12 || 12) + (h < 12 ? ' AM' : ' PM'); }
   function clock(iso) { var h = +iso.slice(11, 13), m = iso.slice(14, 16); return (h % 12 || 12) + ':' + m + (h < 12 ? ' AM' : ' PM'); }
@@ -48,8 +50,8 @@
     });
   }
 
-  function suggest(c) {
-    var t = c.temperature_2m, wind = c.wind_speed_10m, code = c.weather_code, wet = code >= 51, day = c.is_day, out = [];
+  function suggest(c, rp) {
+    var t = c.temperature_2m, wind = c.wind_speed_10m, code = c.weather_code, wet = code >= 51 || (rp != null && rp >= 35), day = c.is_day, out = [];
     function add(href, title, why) { out.push({ href: href, title: title, why: why }); }
     if (code >= 95) add('/things-to-do/museums', 'Head indoors', 'Thunderstorms nearby. Museums are the smart call.');
     if (wet) { add('/things-to-do/museums', 'Museums and history', 'A wet day is a good day for the Battleship, the railroad museum and galleries.'); add('/shore-picks', 'A long lunch', 'Rain passes faster over good food. See our Shore Picks.'); }
@@ -66,17 +68,17 @@
 
   function paint(i, x) {
     var c = x.current, dly = x.daily, h = x.hourly;
-    var T = $('wxT'), C = $('wxC'); T.classList.remove('sk'); C.classList.remove('sk');
-    T.innerHTML = Math.round(c.temperature_2m) + '&deg;';
+    var T = $('wxT'), C = $('wxC'); T.hidden = false; $('wxHero').classList.remove('wx-off'); T.classList.remove('sk'); C.classList.remove('sk');
+    T.innerHTML = Math.round(c.temperature_2m) + '<span class="deg">&deg;F</span>';
     C.textContent = label(c.weather_code) + ' in ' + P[i].n;
-    $('wxF').textContent = 'Feels like ' + Math.round(c.apparent_temperature) + '°F. High ' + Math.round(dly.temperature_2m_max[0]) + '°, low ' + Math.round(dly.temperature_2m_min[0]) + '°.';
+    $('wxF').textContent = 'Feels like ' + Math.round(c.apparent_temperature) + '°F. High ' + Math.round(dly.temperature_2m_max[0]) + '°F, low ' + Math.round(dly.temperature_2m_min[0]) + '°F.';
     var stats = [
       ['Wind', Math.round(c.wind_speed_10m) + ' mph ' + compass(c.wind_direction_10m)],
-      ['Gusts', Math.round(c.wind_gusts_10m) + ' mph'],
       ['Humidity', Math.round(c.relative_humidity_2m) + '%'],
-      ['Rain chance', (dly.precipitation_probability_max[0] == null ? '--' : dly.precipitation_probability_max[0]) + '%'],
-      ['UV index', dly.uv_index_max[0] == null ? '--' : Math.round(dly.uv_index_max[0])],
-      ['Sun', clock(dly.sunrise[0]).replace(' AM', '') + ' / ' + clock(dly.sunset[0]).replace(' PM', '')]
+      ['Rain today', (dly.precipitation_probability_max[0] == null ? '--' : dly.precipitation_probability_max[0]) + '%'],
+      ['UV peak today', dly.uv_index_max[0] == null ? '--' : Math.round(dly.uv_index_max[0])],
+      ['Sunrise', clock(dly.sunrise[0])],
+      ['Sunset', clock(dly.sunset[0])]
     ];
     $('wxStats').innerHTML = stats.map(function (s) { return '<div class="stat"><small>' + s[0] + '</small><b>' + esc(s[1]) + '</b></div>'; }).join('');
     var sky = c.weather_code >= 51 ? 'rain' : !c.is_day ? 'night' : c.weather_code <= 2 ? 'clear' : 'day';
@@ -85,19 +87,23 @@
     for (var k = 0; k < h.time.length; k++) { if (h.time[k].slice(0, 13) >= nowKey) { start = k; break; } }
     var hh = '';
     for (var a = start; a < Math.min(start + 24, h.time.length); a++) {
-      hh += '<div class="hr"><small>' + (a === start ? 'Now' : hr12(h.time[a])) + '</small>' + icon(h.weather_code[a]) + '<b>' + Math.round(h.temperature_2m[a]) + '&deg;</b><i>' + (h.precipitation_probability[a] == null ? '' : h.precipitation_probability[a] + '%') + '</i></div>';
+      hh += '<div class="hr"><small>' + (a === start ? 'Now' : hr12(h.time[a])) + '</small>' + icon(dry(h.weather_code[a], h.precipitation_probability[a])) + '<b>' + Math.round(h.temperature_2m[a]) + '&deg;</b><i>' + (h.precipitation_probability[a] == null ? '' : h.precipitation_probability[a] + '%') + '</i></div>';
     }
     $('wxHours').innerHTML = hh;
+    var wLo = Math.min.apply(null, dly.temperature_2m_min), wHi = Math.max.apply(null, dly.temperature_2m_max), wSpan = (wHi - wLo) || 1;
     $('wxDays').innerHTML = dly.time.map(function (day, n) {
-      var dt = new Date(day + 'T12:00:00');
-      return '<div class="day"><span class="n">' + (n === 0 ? 'Today' : DOW[dt.getDay()]) + '</span>' + icon(dly.weather_code[n]) + '<span class="d">' + label(dly.weather_code[n]) + ', ' + (dly.precipitation_probability_max[n] == null ? 0 : dly.precipitation_probability_max[n]) + '% rain</span><span class="hl">' + Math.round(dly.temperature_2m_max[n]) + '&deg; <span>' + Math.round(dly.temperature_2m_min[n]) + '&deg;</span></span></div>';
+      var dt = new Date(day + 'T12:00:00'), lo = dly.temperature_2m_min[n], hi = dly.temperature_2m_max[n];
+      var bar = '<span class="bar" aria-hidden="true"><i style="left:' + ((lo - wLo) / wSpan * 100).toFixed(1) + '%;width:' + Math.max(4, (hi - lo) / wSpan * 100).toFixed(1) + '%"></i></span>';
+      return '<div class="day"><span class="n">' + (n === 0 ? 'Today' : DOW[dt.getDay()]) + '</span>' + icon(dry(dly.weather_code[n], dly.precipitation_probability_max[n])) + '<span class="d">' + label(dry(dly.weather_code[n], dly.precipitation_probability_max[n])) + ' \u00b7 ' + (dly.precipitation_probability_max[n] == null ? 0 : dly.precipitation_probability_max[n]) + '%</span><span class="rg"><span class="lo"><span class="sl-sr">Low </span>' + Math.round(lo) + '&deg;</span>' + bar + '<span class="hi"><span class="sl-sr">High </span>' + Math.round(hi) + '&deg;</span></span></div>';
     }).join('');
-    $('wxSug').innerHTML = suggest(c).map(function (s) { return '<a href="' + s.href + '" data-sug="' + esc(s.title) + '"><b>' + esc(s.title) + '</b><span>' + esc(s.why) + '</span><i>See options</i></a>'; }).join('');
-    var u = $('wxUpd'); if (u && !u.querySelector('time')) u.insertAdjacentHTML('afterbegin', '<time></time> ');
+    $('wxSug').innerHTML = suggest(c, dly.precipitation_probability_max[0]).map(function (s) { return '<a href="' + s.href + '" data-sug="' + esc(s.title) + '"><b>' + esc(s.title) + '</b><span>' + esc(s.why) + '</span><i>See options</i></a>'; }).join('');
+    var u = $('wxUpd'); if (u && !u.querySelector('time')) u.insertAdjacentHTML('afterbegin', '<time></time>');
     if (u) u.querySelector('time').textContent = 'Updated ' + clock(c.time) + '.';
   }
   function fail() {
-    var C = $('wxC'); C.classList.remove('sk'); $('wxT').classList.remove('sk'); $('wxT').innerHTML = '--&deg;';
+    var W = $('wxStats').parentNode; if (!W.style.minHeight) W.style.minHeight = W.offsetHeight + 'px';
+    $('wxHero').classList.add('wx-off');
+    var C = $('wxC'); C.classList.remove('sk'); $('wxT').classList.remove('sk'); $('wxT').innerHTML = ''; $('wxT').hidden = true;
     C.textContent = 'Live weather is not loading right now';
     $('wxF').innerHTML = 'Try again in a moment, or see the <a href="https://www.weather.gov/ilm/" target="_blank" rel="noopener" style="color:inherit">National Weather Service</a>.';
     $('wxStats').innerHTML = '';
@@ -117,5 +123,21 @@
     // warm the other locations when idle so tab switches feel instant
     (w.requestIdleCallback || function (f) { setTimeout(f, 2500); })(function () { [1, 2, 3].forEach(function (i) { load(i).catch(function () {}); }); });
   }
-  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', init); else init();
+
+  /* Tide charts come from the shared beach widget; give their high and low labels their own bands above and below the curve, with a spaced time */
+  function tideTidy(root) {
+    [].forEach.call(root.querySelectorAll('svg.tide-svg:not([data-tidy])'), function (s) {
+      s.setAttribute('data-tidy', '1'); s.setAttribute('viewBox', '0 -14 300 98');
+      [].forEach.call(s.querySelectorAll('text'), function (t) {
+        var v = t.textContent, hi = v.charAt(0) === 'H';
+        t.textContent = v.replace(/(\d)(AM|PM)$/, '$1 $2');
+        t.setAttribute('y', hi ? '-4' : '82');
+      });
+    });
+  }
+  function watchTides() {
+    var b = d.querySelector('[data-beachwx]'); if (!b || !w.MutationObserver) return;
+    tideTidy(b); new MutationObserver(function () { tideTidy(b); }).observe(b, { childList: true, subtree: true });
+  }
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', function () { init(); watchTides(); }); else { init(); watchTides(); }
 })();
