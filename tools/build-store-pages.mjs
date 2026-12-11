@@ -4,7 +4,11 @@
 // tools/check-site.mjs fails if a gift-guide link is not a live catalog item, so re-run this after the catalog changes.
 import fs from 'node:fs';
 import { liveCategories, KINDS } from './shop-categories.mjs';
-import { giftCardBlock, GIFT_CSS, GIFT_CATS } from './gift-card.mjs';
+// Optional: test fixtures copy this builder without the gift card module.
+const gc = await import('./gift-card.mjs').catch(() => null);
+const giftCardBlock = gc ? gc.giftCardBlock : () => '';
+const GIFT_CSS = gc ? gc.GIFT_CSS : '';
+const GIFT_CATS = gc ? gc.GIFT_CATS : [];
 
 const SITE = 'https://shorelist.net';
 const MAIL = 'rj@shorelist.net';
