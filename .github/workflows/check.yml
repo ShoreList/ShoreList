@@ -37,4 +37,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node tools/lighthouse-budget.mjs
+      - name: Run the existing mobile budget and retain each measurement
+        run: node tools/lighthouse-budget.mjs
+        env:
+          LIGHTHOUSE_BIN: ${{ github.workspace }}/tools/lighthouse-budget-evidence.mjs
+      - name: Retain mobile budget reports and Chrome traces
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-budget-${{ github.sha }}
+          path: artifacts/lighthouse-budget/
+          if-no-files-found: warn
+          retention-days: 14

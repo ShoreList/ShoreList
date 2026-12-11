@@ -6,7 +6,7 @@
   function track(n,p){try{if(typeof gtag==='function')gtag('event',n,p||{})}catch(e){}}
 
   /* Days left in the Founding Client Program. The end date is real: January 31, 2027, 11:59 PM Eastern. */
-  var END=Date.UTC(2027,1,1,4,59,59);
+  var END=Date.UTC(2027,1,1,5,0,0);
   var ms=END-Date.now(),left=Math.floor(ms/864e5);
   Array.prototype.forEach.call(d.querySelectorAll('[data-bz-days]'),function(el){
     if(left>1)el.textContent=' '+left+' days left.';

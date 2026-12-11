@@ -14,7 +14,8 @@
 <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable site summary"/>
 <link rel="sitemap" type="application/xml" href="/sitemap.xml"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
-<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="/img/hero/shorelist-owner-coast-82045d232118-576-8f767f13c9b2.avif 576w, /img/hero/shorelist-owner-coast-82045d232118-864-b7d1cafc334f.avif 864w, /img/hero/shorelist-owner-coast-82045d232118-1152-d9c7c0ae6c25.avif 1152w" imagesizes="(min-width: 1407px) 900px, (min-width: 821px) 64vw, max(100vw, 390px, min(52.5svh, 465px)), 100vw">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" media="(min-width: 821px)" imagesrcset="/img/hero/shorelist-owner-coast-82045d232118-576-8f767f13c9b2.avif 1x, /img/hero/shorelist-owner-coast-82045d232118-864-bd82eacf310b.avif 2x, /img/hero/shorelist-owner-coast-82045d232118-1152-d9c7c0ae6c25.avif 3x">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" media="not all and (min-width: 821px)" imagesrcset="/img/hero/shorelist-owner-coast-82045d232118-576-8f767f13c9b2.avif 576w, /img/hero/shorelist-owner-coast-82045d232118-864-bd82eacf310b.avif 864w, /img/hero/shorelist-owner-coast-82045d232118-1152-d9c7c0ae6c25.avif 1152w" imagesizes="(min-width: 821px) min(42vw, 372px), max(100vw, 390px, min(52.5svh, 465px)), 100vw">
 <script>
 /* Sale bar is in the HTML. This only picks the Eastern date before first paint, so the bar does not pop in later. */
 (function(){var n=Date.now(),a='off',w=[['SHORE15',Date.UTC(2026,10,25,4,0,0),Date.UTC(2026,10,27,4,59,0)],['SHOREFRIDAY15',Date.UTC(2026,10,27,5,0,0),Date.UTC(2026,10,28,4,59,0)],['SHORECYBER15',Date.UTC(2026,10,30,5,0,0),Date.UTC(2026,11,1,4,59,0)],['xmas',Date.UTC(2026,11,1,4,59,0),Date.UTC(2026,11,8,5,0,0)]];for(var i=0;i<w.length;i++){if(n>=w[i][1]&&n<w[i][2]){a=w[i][0];break;}}document.documentElement.setAttribute('data-sale',a);})();
@@ -35,6 +36,40 @@
 <style id="home-fonts">@font-face{font-family:"DM Sans";font-style:normal;font-weight:400;font-display:optional;src:url("/fonts/dm-sans-400-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"DM Sans";font-style:normal;font-weight:500;font-display:optional;src:url("/fonts/dm-sans-500-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Libre Caslon Display";font-style:normal;font-weight:400;font-display:optional;src:url("/fonts/libre-caslon-display-400-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Libre Caslon Text";font-style:normal;font-weight:400;font-display:optional;src:url("/fonts/libre-caslon-text-400-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"DM Mono";font-style:normal;font-weight:400;font-display:optional;src:url("/fonts/dm-mono-400-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"DM Mono";font-style:normal;font-weight:500;font-display:optional;src:url("/fonts/dm-mono-500-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
 <style>
 /* Critical styles: base, nav, hero and the approved explore and town sections. Everything else is in /home.css. */
+/* The section directory is useful navigation on first paint, without a reveal. */
+.home-directory{padding:44px 24px 52px;background:#F4F1EA;color:#0E1F33}
+.home-directory-inner{max-width:1180px;margin:0 auto}
+.home-directory-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px 32px;flex-wrap:wrap;margin:0 0 26px}
+.home-directory-head h2{margin:0;font:400 clamp(1.9rem,3.2vw,2.7rem)/1.1 "Libre Caslon Display",Georgia,serif;letter-spacing:-.02em}
+.home-directory-head>p{margin:0;max-width:31rem;font:400 15px/1.5 "DM Sans",system-ui,sans-serif;color:#465B63}
+.home-directory-eyebrow{margin:0 0 10px;font:500 10px/1.4 "DM Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:#315B50}
+.home-directory-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;gap:18px}
+.home-directory-card{--directory-surface:#FFFDF9;--directory-ink:#0E1F33;--directory-muted:#465B63;--directory-line:rgba(14,31,51,.15);--directory-icon-bg:#E5EDE6;--directory-icon:#315B50;--directory-edge:#D5D9CF;--directory-focus:#557368;position:relative;min-width:0;padding:22px 20px 12px;border:1px solid var(--directory-edge);border-radius:16px;background:var(--directory-surface);color:var(--directory-ink);transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+.home-directory-card[data-home-section="explore"],.home-directory-card[data-home-section="stay-plan"],.home-directory-card[data-home-section="local-businesses"]{--directory-surface:#EAF1EC;--directory-icon-bg:#D7E5DC;--directory-edge:#CBD9CE}
+.home-directory-card[data-home-section="events"],.home-directory-card[data-home-section="essentials"]{--directory-surface:#F9F6ED;--directory-icon-bg:#EDE5D3;--directory-icon:#63543B;--directory-edge:#DDD6C6}
+.home-directory-card[data-home-section="for-business"]{--directory-surface:#10283D;--directory-ink:#F4F1EA;--directory-muted:#CAD8DD;--directory-line:rgba(217,199,163,.25);--directory-icon-bg:#294456;--directory-icon:#E3D2AF;--directory-edge:#294456;--directory-focus:#8FAFA9}
+.home-directory-card-head{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+.home-directory-icon{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;border-radius:11px;background:var(--directory-icon-bg);color:var(--directory-icon)}
+.home-directory-icon svg{display:block;width:24px;height:24px}
+.home-directory-card h3{min-width:0;margin:0;font:400 clamp(1.4rem,2vw,1.65rem)/1.08 "Libre Caslon Display",Georgia,serif;letter-spacing:-.015em;color:var(--directory-ink)}
+.home-directory-card>p{margin:0 0 14px;font:400 14px/1.5 "DM Sans",system-ui,sans-serif;color:var(--directory-muted)}
+.home-directory-card ul{list-style:none;margin:0;padding:0}
+.home-directory-card li{min-width:0;border-top:1px solid var(--directory-line)}
+.home-directory-card a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:10px 0;color:var(--directory-ink);text-decoration:none;font:500 14px/1.4 "DM Sans",system-ui,sans-serif;overflow-wrap:normal}
+.home-directory-card a::after{content:"\2192";flex:none;color:var(--directory-icon);font-size:17px;line-height:1;transition:transform .18s ease}
+.home-directory-card a:hover{color:var(--directory-ink);text-decoration:underline;text-underline-offset:4px}
+.home-directory-card .home-directory-primary{border-top:0}
+.home-directory-card .home-directory-action{min-height:48px;margin:8px 0 4px;padding:10px 12px;border-radius:8px;background:#E3D2AF;color:#0E1F33;transition:transform .18s ease,background-color .18s ease}
+.home-directory-card .home-directory-action::after{color:#0E1F33}
+.home-directory-card .home-directory-action:hover{background:#F4F1EA;color:#0E1F33;text-decoration:none}
+.home-directory-card:focus-within{border-color:var(--directory-focus);box-shadow:0 8px 24px rgba(14,31,51,.1)}
+.home-directory-card a:focus-visible{outline:2px solid var(--directory-ink)!important;outline-offset:3px!important;box-shadow:none!important}
+@media(hover:hover) and (pointer:fine){.home-directory-card:hover{z-index:1;transform:translateY(-3px) scale(1.01);border-color:var(--directory-focus);box-shadow:0 8px 24px rgba(14,31,51,.1)}.home-directory-card a:hover::after{transform:translateX(3px)}.home-directory-card .home-directory-action:hover{transform:translateY(-2px) scale(1.012)}}
+@media(max-width:1050px){.home-directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.home-directory{padding:28px 16px 36px}.home-directory-head{gap:12px;margin-bottom:20px}.home-directory-head>p{font-size:14px}.home-directory-eyebrow{margin-bottom:8px}.home-directory-grid{gap:12px}.home-directory-card{padding:16px 12px 8px;border-radius:14px}.home-directory-card-head{gap:8px;margin-bottom:10px}.home-directory-icon{flex-basis:28px;width:28px;height:28px;border-radius:8px}.home-directory-icon svg{width:20px;height:20px}.home-directory-card h3{font-size:1.375rem}.home-directory-card>p{margin-bottom:12px}.home-directory-card a{min-height:48px}}
+@media(max-width:359px){.home-directory-grid{grid-template-columns:minmax(0,1fr)}.home-directory-card{padding:18px 16px 8px}.home-directory-card-head{gap:12px}.home-directory-icon{flex-basis:36px;width:36px;height:36px;border-radius:11px}.home-directory-icon svg{width:24px;height:24px}.home-directory-card h3{font-size:1.55rem}.home-directory-card ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}.home-directory-primary{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.home-directory-card,.home-directory-card a::after,.home-directory-card .home-directory-action{transition:none!important;transform:none!important}}
+
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
 html{scroll-behavior:smooth;}
 html,body{max-width:100%;overflow-x:clip;overflow-y:auto}
@@ -67,7 +102,7 @@ nav.scrolled{background:#172F45;}
 .nav-panel a{display:flex!important;align-items:center;min-height:44px;padding:0 12px;letter-spacing:.02em!important;text-transform:none!important;font-size:.95rem!important;color:#F5F0E6!important}
 .nav-panel a::before{display:none}
 .nav-panel a:hover,.nav-panel a:focus-visible{background:rgba(245,240,230,.08)}
-.logo{font-size:1.65rem;font-weight:500;line-height:1;display:flex;align-items:baseline;text-decoration:none;}
+.logo{font-size:1.65rem;font-weight:500;line-height:1;display:flex;align-items:center;min-height:44px;text-decoration:none;}
 .logo-s{font-family:'Libre Caslon Display',Georgia,serif;font-style:normal;color:var(--cream);}
 .logo-l{font-family:'DM Sans',sans-serif;font-weight:500;color:#D9C7A3;}
 .nav-links{display:flex;gap:24px;align-items:center;}
@@ -105,17 +140,17 @@ html[data-sale="SHOREFRIDAY15"] .sl-sale,html[data-sale="SHORECYBER15"] .sl-sale
 html[data-sale="SHOREFRIDAY15"] .sl-sale [data-code="SHOREFRIDAY15"],html[data-sale="SHORECYBER15"] .sl-sale [data-code="SHORECYBER15"]{display:inline}
 html[data-sale="SHOREFRIDAY15"] nav,html[data-sale="SHORECYBER15"] nav{top:56px}
 html[data-sale="SHOREFRIDAY15"] .hero,html[data-sale="SHORECYBER15"] .hero{padding-top:176px}
-.hero-static{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:100svh;height:auto;background:#172F45;color:#F5F0E6;overflow:hidden}
+.hero-static{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:0;height:auto;background:#172F45;color:#F5F0E6;overflow:hidden}
 .hero-static .hero-picture{position:absolute;inset:0;z-index:0}
 .hero-static .hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:53% 58%;z-index:0}
-@media(min-width:821px){.hero-static .hero-picture{inset:0;width:100%}.hero-static .hero-photo{object-position:53% 42%}}
-.hero-static .hero-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(23,47,69,.62) 0%,rgba(23,47,69,.2) 28%,rgba(23,47,69,.72) 70%,rgba(23,47,69,.92) 100%)}
-@media(min-width:821px){.hero-static .hero-shade{background:linear-gradient(100deg,rgba(23,47,69,.88) 0%,rgba(23,47,69,.55) 42%,rgba(23,47,69,.22) 100%),linear-gradient(180deg,rgba(23,47,69,.62) 0%,rgba(23,47,69,.12) 30%,rgba(23,47,69,.72) 100%);mask-image:none;-webkit-mask-image:none}}
+/* On mobile, the navy scrim stays at least 80% opaque for text over the photograph. Desktop copy has its own opaque navy column. */
+.hero-static .hero-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(23,47,69,.84) 0%,rgba(23,47,69,.8) 28%,rgba(23,47,69,.84) 70%,rgba(23,47,69,.92) 100%)}
 .hero-static .hero-copy{position:relative;z-index:2;width:min(760px,100%);padding:24px 20px 28px}
-.hero-static h1{font-family:'Libre Caslon Display',Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(2.5rem,8vw,4.6rem);line-height:1.02;letter-spacing:-.5px;margin:0 0 10px;color:#F4F1EA}
+.hero-static h1{font-family:'Libre Caslon Display',Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(2.5rem,5vw,4.2rem);line-height:1.02;letter-spacing:-.5px;margin:0 0 10px;color:#F4F1EA}
 .hero-static .hero-sub{font-family:system-ui,sans-serif;font-size:1.02rem;line-height:1.4;max-width:34rem;margin:0 0 18px;color:rgba(244,241,234,.94)}
+#hero h1,#hero .hero-sub,#hero .hero-copy{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}
 .hero-static .hero-actions{display:flex;flex-wrap:wrap;gap:10px}
-.hero-static .btn-shop,.hero-static .btn-plan{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 16px;text-decoration:none;font:500 .95rem system-ui,sans-serif}
+.hero-static .btn-shop,.hero-static .btn-plan{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 16px;text-decoration:none;font:500 .95rem system-ui,sans-serif;transition:transform .18s ease,box-shadow .18s ease}
 .hero-static .btn-shop{background:#F5F0E6;color:#172F45}
 .hero-static .btn-plan{background:transparent;color:#F4F1EA;border:1px solid rgba(244,241,234,.75)}
 .hero-static .hero-credit{position:relative;z-index:2;margin:12px 0 0;font:400 11px/1.3 system-ui,sans-serif;color:rgba(244,241,234,.8)}
@@ -124,28 +159,52 @@ html[data-sale="SHOREFRIDAY15"] .hero,html[data-sale="SHORECYBER15"] .hero{paddi
 .hero-static .hero-hud>span{display:flex;flex-direction:column;justify-content:center;gap:3px;min-height:52px;padding:8px 14px}
 .hero-static .hero-hud>span+span{border-left:1px solid rgba(244,241,234,.14)}
 .hero-static .hud-live{flex-direction:row!important;align-items:center;gap:7px!important;font:500 12px/1 var(--sl-font-mono);letter-spacing:.14em;text-transform:uppercase;color:#ABC5D1}
-.hero-static .hud-live i{width:7px;height:7px;border-radius:50%;background:#ABC5D1;animation:hudping 2.4s ease-out infinite}
+.hero-static .hud-live i{width:7px;height:7px;border-radius:50%;background:#ABC5D1;animation:none}
 .hero-static .hud-cell small{font:500 12px/1 var(--sl-font-mono);letter-spacing:.1em;text-transform:uppercase;color:rgba(244,241,234,.7)}
 .hero-static .hud-cell b{font:500 1.05rem/1 var(--sl-font-mono);font-variant-numeric:tabular-nums;letter-spacing:-.01em;color:#F4F1EA;white-space:nowrap}
 .hero-static .hero-hud:hover,.hero-static .hero-hud:focus-visible{border-color:rgba(217,199,163,.7)}
 @keyframes hudping{0%{box-shadow:0 0 0 0 rgba(159,195,184,.6)}70%,100%{box-shadow:0 0 0 9px rgba(159,195,184,0)}}
 .hero-static .hero-ask{margin:16px 0 0;max-width:560px}
-.hero-static .ask-bar{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 16px;border:1px solid rgba(244,241,234,.32);background:rgba(9,20,34,.74);color:#F4F1EA;text-decoration:none;font:500 .95rem system-ui,sans-serif}
-.hero-static .ask-bar span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hero-static .ask-bar em{font-style:normal;color:rgba(244,241,234,.7)}
-.hero-static .ask-bar i{display:none}
-.hero-static .ask-bar:hover,.hero-static .ask-bar:focus-visible{border-color:#D9C7A3}
+.hero-static .home-search-form{margin:0}
+.hero-static .home-search-form label{display:block;margin:0 0 7px;font:500 14px/1.3 "DM Sans",system-ui,sans-serif;color:#F4F1EA}
+.hero-static .home-search-row{display:flex;align-items:center;gap:4px;padding:4px;border:1px solid #D9C7A3;border-radius:2px;background:#F4F1EA}
+.hero-static .home-search-row:focus-within{border-color:#9FC3B8;box-shadow:0 0 0 2px #9FC3B8}
+.hero-static .home-search-row input{min-width:0;flex:1;min-height:44px;padding:0 10px;border:0;border-radius:0;background:transparent;color:#0E1F33;font:400 16px/1.4 "DM Sans",system-ui,sans-serif}
+.hero-static .home-search-row input::placeholder{color:#4C5B6A;opacity:1}
+.hero-static .home-search-submit{display:inline-flex;align-items:center;justify-content:center;min-width:80px;min-height:44px;padding:0 12px;border:0;border-radius:2px;background:#0E1F33;color:#F4F1EA;font:500 14px/1 "DM Sans",system-ui,sans-serif;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease}
+.hero-static .home-search-submit:hover{background:#253C52}
+.hero-static .home-search-submit[aria-busy="true"]{background:#253C52}
+#home-search-query:focus-visible{outline:2px solid #0E1F33!important;outline-offset:-4px!important;box-shadow:none!important}
+.hero-static .home-search-submit:focus-visible{outline:2px solid #F4F1EA!important;outline-offset:-4px!important;box-shadow:none!important}
+.hero-static .home-search-noscript a{display:inline-flex;align-items:center;min-height:44px;color:#F4F1EA;font:500 14px/1.4 "DM Sans",system-ui,sans-serif;text-underline-offset:3px}
 .hero-static .ask-chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 0}.hero-static .ask-chips a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;font:500 12px/1 var(--sl-font-mono);letter-spacing:.08em;text-transform:uppercase;color:#F4F1EA;text-decoration:none;border:1px solid rgba(244,241,234,.22);background:rgba(9,20,34,.6)}.hero-static .ask-chips a:hover,.hero-static .ask-chips a:focus-visible{border-color:#D9C7A3}.hero-static .ask-chips a{justify-content:center;padding:0 8px;white-space:nowrap}.ask-more{display:none}@media(max-width:380px){.ask-mid{display:none}}
+.hero-static .ask-chips.home-intents a{font:500 13px/1.3 "DM Sans",system-ui,sans-serif;letter-spacing:0;text-transform:none}
+.home-search-help{margin:10px 0;padding:12px 14px;background:#F4F1EA;color:#0E1F33;border:1px solid #D9C7A3;font:400 14px/1.5 "DM Sans",system-ui,sans-serif}
+.home-search-help[hidden],.home-search-help a[hidden]{display:none!important}
+.home-search-help p{margin:0;color:#0E1F33;font:inherit}
+.home-search-help a{display:inline-flex;align-items:center;min-height:44px;color:#0E1F33;text-decoration:underline;font:500 14px/1.4 "DM Sans",system-ui,sans-serif}
 @media(min-width:821px){.hero-static .ask-chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}.hero-static .ask-chips a{padding:0 14px}.ask-more{display:inline}}
-@media(max-width:820px){.hero-static .ask-bar i{display:none}}
+@media(hover:hover) and (pointer:fine){.hero-static .btn-shop:hover,.hero-static .btn-plan:hover,.hero-static .home-search-submit:hover{transform:translateY(-2px) scale(1.012);box-shadow:0 4px 12px rgba(0,0,0,.16)}}
 .hero-static .hero-hud{transition:opacity .5s,visibility .5s}.hero-static .hero-hud:not(.is-live){opacity:0;visibility:hidden;pointer-events:none}.hero-static .hero-hud>span[hidden]{display:none!important}
-@keyframes heroDrift{from{transform:scale(1.02)}to{transform:scale(1.1) translate3d(-1.2%,-1%,0)}}
-.hero-static .hero-photo{animation:heroDrift 28s ease-in-out infinite alternate}
+.hero-static .hero-photo{animation:none;transform:none}
 @media(max-width:420px){.hero-static .hero-hud>span{padding:8px 10px}.hero-static .hud-tide{display:none!important}}
-@media(max-width:820px){.hero-static{height:auto;min-height:100svh;padding-top:76px}html[data-sale="SHOREFRIDAY15"] .hero-static,html[data-sale="SHORECYBER15"] .hero-static{padding-top:132px}.hero-static .hero-shade{background:linear-gradient(180deg,rgba(23,47,69,.78) 0%,rgba(23,47,69,.42) 28%,rgba(23,47,69,.62) 58%,rgba(23,47,69,.9) 100%)}}
+@media(max-width:820px){.hero-static{height:auto;min-height:0;padding-top:76px}html[data-sale="SHOREFRIDAY15"] .hero-static,html[data-sale="SHORECYBER15"] .hero-static{padding-top:132px}.hero-static .hero-shade{background:linear-gradient(180deg,rgba(23,47,69,.84) 0%,rgba(23,47,69,.8) 28%,rgba(23,47,69,.82) 58%,rgba(23,47,69,.9) 100%)}}
 @media(max-width:359px){.hero-static h1{font-size:2.2rem}.hero-static .hero-eyebrow{font-size:11px;letter-spacing:.08em}}
-@media(prefers-reduced-motion:reduce){.hero-static .hero-photo,.hero-static .hud-live i{animation:none}}
+@media(prefers-reduced-motion:reduce){.hero-static .hero-photo,.hero-static .hud-live i{animation:none}.hero-static .btn-shop,.hero-static .btn-plan,.hero-static .home-search-submit{transition:none!important;transform:none!important}}
 body.home .cc-fab,body.home .cc{display:none!important}
-@media(min-width:821px){.hero-static{height:auto;min-height:100svh;padding-top:72px}.hero-static .hero-copy{padding:40px 48px 56px}}
+@media(min-width:821px){
+  .hero-static{display:grid;grid-template-columns:minmax(0,1fr) min(42vw,372px);align-items:center;column-gap:clamp(28px,4vw,56px);height:auto;min-height:0;padding:112px max(32px,calc((100vw - 1180px)/2)) 32px}
+  .hero-static .hero-picture{position:relative;inset:auto;grid-column:2;grid-row:1;display:block;width:100%;aspect-ratio:3/4;overflow:hidden;border-radius:16px;outline:1px solid rgba(244,241,234,.16);outline-offset:-1px}
+  .hero-static .hero-photo{object-fit:contain;object-position:center;animation:none!important;transform:none!important}
+  .hero-static .hero-shade{display:none}
+  .hero-static .hero-copy{grid-column:1;grid-row:1;width:100%;max-width:620px;padding:0;background:#172F45}
+  .hero-static .hero-hud{display:grid;grid-template-columns:80px repeat(3,minmax(0,1fr)) minmax(140px,1.5fr);width:100%;max-width:560px}
+  .hero-static .hero-hud>span{min-width:0;padding:8px 10px}
+}
+@media(min-width:821px) and (max-width:1050px){
+  .hero-static .hero-hud{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:minmax(52px,auto) minmax(44px,auto)}
+  .hero-static .hero-hud>.hud-tide{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;gap:12px;min-height:44px;border-left:0;border-top:1px solid rgba(244,241,234,.14)}
+}
 .hero{min-height:100vh;
   background:var(--teal);
   display:flex;flex-direction:column;justify-content:center;
@@ -227,7 +286,7 @@ html[data-sale="SHOREFRIDAY15"] .hero,html[data-sale="SHORECYBER15"] .hero{paddi
 .town-card:focus-visible{outline:3px solid #F4F1EA;outline-offset:3px;}
 .town-card .tc-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.6s cubic-bezier(.2,.7,.2,1);}
 .town-card:hover .tc-photo,.town-card:focus-visible .tc-photo{}
-.tc-scrim{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(4,18,30,.10) 0%,rgba(4,18,30,.08) 34%,rgba(4,18,30,.62) 66%,rgba(4,18,30,.90) 100%);}
+.tc-scrim{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(4,18,30,.80) 0%,rgba(4,18,30,.80) 34%,rgba(4,18,30,.80) 66%,rgba(4,18,30,.90) 100%);}
 .tc-glare{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .4s;background:#0E1F33;}
 .town-card:hover .tc-glare{opacity:1;}
 .tc-live{position:absolute;top:16px;left:16px;z-index:1;display:inline-flex;align-items:center;gap:8px;padding:8px 13px 8px 11px;border-radius:2px;background:rgba(14,31,51,.55);border:1px solid rgba(255,255,255,.22);color:#fff;font-size:.78rem;font-weight:500;letter-spacing:.01em;}
@@ -261,6 +320,7 @@ html[data-sale="SHOREFRIDAY15"] .hero,html[data-sale="SHORECYBER15"] .hero{paddi
 .nav-mob{padding:13px;margin:-8px;min-width:48px;min-height:48px;justify-content:center;}
 .nav-links a{position:relative;}
 nav#nav .nav-links a:not(.nav-cta){display:inline-flex;align-items:center;min-height:48px;}
+nav#nav .nav-links>a,nav#nav .nav-drop>a{min-width:44px;justify-content:center}
 .tod button,.cond button{position:relative;}
 .tod button::after{content:"";position:absolute;left:0;right:0;top:-6px;bottom:-6px;}
 .cond button::after{content:"";position:absolute;left:0;right:0;top:-4px;bottom:-4px;}
@@ -386,18 +446,14 @@ window.addEventListener('load',function(){
         <a href="/guide/kids-families">Kids and Families</a>
         <a href="/things-to-do">Things to Do</a>
         <a href="/guide/businesses">Local Businesses</a>
-      </div>
-    </div>
-    <div class="nav-drop">
-      <a href="/where-to-stay">Stay &amp; Play</a>
-      <div class="nav-panel">
         <a href="/where-to-stay">Where to stay</a>
-        <a href="/things-to-do">Book experiences</a>
         <a href="/planner">Plan a trip</a>
       </div>
     </div>
+    <a href="/shore-picks">Eat &amp; drink</a>
     <a href="/shop">Shop</a>
-    <a href="/events">Events</a><a href="/this-weekend">This weekend</a>
+    <a href="/events">Events</a>
+    <a href="/business">For business</a>
     <a href="/things-to-do" class="nav-cta">Book an Experience</a>
   </div>
   <button class="nav-mob" id="nav-mob" type="button" onclick="toggleNav()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mob-drawer">
@@ -405,20 +461,24 @@ window.addEventListener('load',function(){
   </button>
 </nav>
 <!-- ── MOBILE DRAWER ── -->
-<div class="mob-drawer" id="mob-drawer">
-  <button type="button" class="mob-search" onclick="menuSearch()"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Search tours, events and the shop</button>
+<div class="mob-drawer" id="mob-drawer" inert>
+  <button type="button" class="mob-search" onclick="menuSearch()" aria-haspopup="dialog"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Search Wilmington</button>
+  <div class="home-search-help" id="menu-search-help" hidden><p role="status" aria-live="polite"></p><a href="/guide" onclick="closeNav()" hidden>Browse the guide</a></div>
+  <div class="mob-business-paths" role="group" aria-label="Business in Wilmington">
+    <a href="/guide/businesses" onclick="closeNav()"><span>Local businesses</span><small>Browse the local directory</small></a>
+    <a href="/business" onclick="closeNav()"><span>For business</span><small>Websites, logos and site care</small></a>
+  </div>
+  <a href="/shore-picks" onclick="closeNav()">Eat &amp; drink</a>
   <a href="/guide" onclick="closeNav()">Explore</a>
   <a href="/things-to-do/river-cruises" onclick="closeNav()">Boat Rentals and Rides</a>
   <a href="/beaches" onclick="closeNav()">Beaches</a>
   <a href="/guide/kids-families" onclick="closeNav()">Kids and Families</a>
   <a href="/things-to-do" onclick="closeNav()">Things to Do</a>
-  <a href="/guide/businesses" onclick="closeNav()">Local Businesses</a>
   <a href="/where-to-stay" onclick="closeNav()">Stay &amp; Play</a>
   <a href="/shop" onclick="closeNav()">Shop</a>
   <a href="/events" onclick="closeNav()">Events</a>
   <a href="/this-weekend" onclick="closeNav()">This weekend</a>
   <a href="/things-to-do" class="mob-cta" onclick="closeNav()">Book an Experience</a>
-  <a href="/shore-picks" onclick="closeNav()">Shore Picks</a>
   <a href="/cams" onclick="closeNav()">Live cams</a>
   <a href="/wilmington-weather" onclick="closeNav()">Weather</a>
   <a href="/map" onclick="closeNav()">Map</a>
@@ -430,20 +490,33 @@ window.addEventListener('load',function(){
 <main id="main">
 <section class="hero-static" id="hero" aria-label="Wilmington and the beaches">
   <picture class="hero-picture">
-    <source type="image/avif" srcset="/img/hero/shorelist-owner-coast-82045d232118-576-8f767f13c9b2.avif 576w, /img/hero/shorelist-owner-coast-82045d232118-864-b7d1cafc334f.avif 864w, /img/hero/shorelist-owner-coast-82045d232118-1152-d9c7c0ae6c25.avif 1152w" sizes="(min-width: 1407px) 900px, (min-width: 821px) 64vw, max(100vw, 390px, min(52.5svh, 465px)), 100vw">
-    <source type="image/webp" srcset="/img/hero/shorelist-owner-coast-82045d232118-576-6cedcb601dec.webp 576w, /img/hero/shorelist-owner-coast-82045d232118-864-9e7923bdbbf6.webp 864w, /img/hero/shorelist-owner-coast-82045d232118-1152-4a1e7b405116.webp 1152w" sizes="(min-width: 1407px) 900px, (min-width: 821px) 64vw, max(100vw, 390px, min(52.5svh, 465px)), 100vw">
+    <source media="(min-width: 821px)" type="image/avif" srcset="/img/hero/shorelist-owner-coast-82045d232118-576-8f767f13c9b2.avif 1x, /img/hero/shorelist-owner-coast-82045d232118-864-bd82eacf310b.avif 2x, /img/hero/shorelist-owner-coast-82045d232118-1152-d9c7c0ae6c25.avif 3x">
+    <source type="image/avif" srcset="/img/hero/shorelist-owner-coast-82045d232118-576-8f767f13c9b2.avif 576w, /img/hero/shorelist-owner-coast-82045d232118-864-bd82eacf310b.avif 864w, /img/hero/shorelist-owner-coast-82045d232118-1152-d9c7c0ae6c25.avif 1152w" sizes="(min-width: 821px) min(42vw, 372px), max(100vw, 390px, min(52.5svh, 465px)), 100vw">
+    <source media="(min-width: 821px)" type="image/webp" srcset="/img/hero/shorelist-owner-coast-82045d232118-576-6cedcb601dec.webp 1x, /img/hero/shorelist-owner-coast-82045d232118-864-9e7923bdbbf6.webp 2x, /img/hero/shorelist-owner-coast-82045d232118-1152-4a1e7b405116.webp 3x">
+    <source type="image/webp" srcset="/img/hero/shorelist-owner-coast-82045d232118-576-6cedcb601dec.webp 576w, /img/hero/shorelist-owner-coast-82045d232118-864-9e7923bdbbf6.webp 864w, /img/hero/shorelist-owner-coast-82045d232118-1152-4a1e7b405116.webp 1152w" sizes="(min-width: 821px) min(42vw, 372px), max(100vw, 390px, min(52.5svh, 465px)), 100vw">
     <img class="hero-photo" src="/img/hero/shorelist-owner-coast-82045d232118-1152-fe409d0da139.jpg" alt="A sandy path beneath coastal trees opens onto the water" width="1152" height="1536" fetchpriority="high" decoding="async">
   </picture>
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="hero-copy">
     <p class="hero-eyebrow">34.23&deg;N &middot; 77.94&deg;W &middot; Wilmington, NC</p>
-    <h1>Wilmington NC and Wrightsville Beach guide, tours and shop.</h1>
-    <p class="hero-sub">Experiences, tours, museums, coastal apparel and beach gear, from downtown to Wrightsville, Carolina and Kure Beach.</p>
+    <h1>Wilmington, your way.</h1>
+    <p class="hero-sub">Things to do, places to eat, local businesses and help growing yours. Start here, from downtown to the beaches.</p>
     <div class="hero-actions">
       <a class="btn-shop" href="/shop">Shop the coast</a>
-      <a class="btn-plan" href="#plan-visit">Plan your visit</a>
+      <a class="btn-plan" href="/things-to-do">Things to do</a>
     </div>
-    <div class="hero-ask"><a class="ask-bar" href="/planner" data-ask=""><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Ask ShoreList: <em>kids today<span class="ask-mid">, date night</span><span class="ask-more">, gifts under $25</span></em></span><i aria-hidden="true">&#8984;K</i></a><span class="ask-chips"><a href="/planner" data-ask="with kids today">Kids today</a><a href="/planner" data-ask="date night downtown">Date night</a><a href="/planner" data-ask="which beach is best right now">Best beach now</a><a href="/planner" data-ask="rainy day">Rainy day</a></span></div>
+    <div class="hero-ask">
+      <form class="home-search-form" id="home-search-form" action="/guide" method="get" role="search" aria-label="Search Wilmington">
+        <label for="home-search-query">What would you like to find?</label>
+        <div class="home-search-row">
+          <input id="home-search-query" type="search" placeholder="Try dinner downtown" maxlength="160" autocomplete="off" enterkeyhint="search">
+          <button class="home-search-submit" type="submit" aria-haspopup="dialog">Search</button>
+        </div>
+      </form>
+      <noscript><style>.home-search-form{display:none!important}</style><p class="home-search-noscript"><a href="/guide">Browse the Wilmington guide</a></p></noscript>
+      <div class="home-search-help" id="hero-search-help" hidden><p role="status" aria-live="polite"></p><a href="/guide" hidden>Browse the guide</a></div>
+      <span class="ask-chips home-intents" role="group" aria-label="Find your way"><a href="/shore-picks">Eat &amp; drink</a><a href="/events">Events</a><a href="/guide/businesses">Local businesses</a><a href="/business">For business</a></span>
+    </div>
       <a class="hero-hud" href="/wilmington-weather" aria-label="Live conditions at Wrightsville Beach: see the full beach report">
       <span class="hud-live"><i aria-hidden="true"></i>Live</span>
       <span class="hud-cell"><small>Air</small><b data-hud="air">--&deg;</b></span>
@@ -455,7 +528,47 @@ window.addEventListener('load',function(){
   </div>
 </section>
 
-<!-- ── CATEGORY TICKER ── -->
+<section class="home-directory" id="home-directory" aria-labelledby="home-directory-h">
+  <div class="home-directory-inner">
+    <div class="home-directory-head"><div><p class="home-directory-eyebrow">Explore ShoreList</p><h2 id="home-directory-h">Where would you like to start?</h2></div><p>Explore Wilmington, plan your time here, shop the coast or build your business.</p></div>
+    <div class="home-directory-grid">
+      <article class="home-directory-card" data-home-section="explore" aria-labelledby="home-section-explore">
+        <div class="home-directory-card-head"><span class="home-directory-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></svg></span><h3 id="home-section-explore">Explore Wilmington</h3></div><p>Find experiences, beaches and places to explore.</p>
+        <ul><li><a href="/things-to-do">Things to do</a></li><li><a href="/beaches">Beaches</a></li><li><a href="/downtown">Downtown</a></li><li><a href="/map">Explore the map</a></li></ul>
+      </article>
+      <article class="home-directory-card" data-home-section="food-drink" aria-labelledby="home-section-food-drink">
+        <div class="home-directory-card-head"><span class="home-directory-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 3v5a3 3 0 0 0 6 0V3M8 3v18M17 21V3c3 3 3 7 0 9h-2"/></svg></span><h3 id="home-section-food-drink">Eat &amp; drink</h3></div><p>Choose somewhere to eat, sip or meet.</p>
+        <ul><li><a href="/shore-picks">Restaurant guide</a></li><li><a href="/shore-picks-2026/breakfast-coffee-wilmington">Breakfast &amp; coffee</a></li><li><a href="/shore-picks-2026/wrightsville-beach-restaurants">Wrightsville dining</a></li></ul>
+      </article>
+      <article class="home-directory-card" data-home-section="events" aria-labelledby="home-section-events">
+        <div class="home-directory-card-head"><span class="home-directory-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4M16.5 3v4M3.5 10h17m-13 5 2.5 2.5 6-6"/></svg></span><h3 id="home-section-events">Events &amp; weekends</h3></div><p>See dated listings and plan your next outing.</p>
+        <ul><li><a href="/events">All events</a></li><li><a href="/events/this-weekend">This weekend</a></li><li><a href="/events/by-month">Browse by month</a></li><li><a href="/events/downtown-wilmington">Downtown events</a></li></ul>
+      </article>
+      <article class="home-directory-card" data-home-section="shop" aria-labelledby="home-section-shop">
+        <div class="home-directory-card-head"><span class="home-directory-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg></span><h3 id="home-section-shop">Shop the coast</h3></div><p>Coastal goods, gifts and pieces for home.</p>
+        <ul><li><a href="/shop">Shop all goods</a></li><li><a href="/shop/gear-and-gifts">Gear &amp; gifts</a></li><li><a href="/shop/home-decor">Home &amp; beach house</a></li><li><a href="/shop/wrightsville-beach">Wrightsville collection</a></li></ul>
+      </article>
+      <article class="home-directory-card" data-home-section="stay-plan" aria-labelledby="home-section-stay-plan">
+        <div class="home-directory-card-head"><span class="home-directory-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 11 9-8 9 8M5 10v11h14V10M9 21v-7h6v7"/></svg></span><h3 id="home-section-stay-plan">Stay &amp; plan</h3></div><p>Put your stay and your day together.</p>
+        <ul><li><a href="/where-to-stay">Where to stay</a></li><li><a href="/plan-your-trip">Trip planning guide</a></li><li><a href="/planner">Build a day plan</a></li></ul>
+      </article>
+      <article class="home-directory-card" data-home-section="local-businesses" aria-labelledby="home-section-local-businesses">
+        <div class="home-directory-card-head"><span class="home-directory-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 9h16l-2-5H6L4 9ZM4 9v2a2 2 0 0 0 4 0 2 2 0 0 0 4 0 2 2 0 0 0 4 0 2 2 0 0 0 4 0V9M5 13v8h14v-8M10 21v-6h4v6"/></svg></span><h3 id="home-section-local-businesses">Local businesses</h3></div><p>Find local places and services.</p>
+        <ul><li><a href="/guide/businesses#guide-grid">Business directory</a></li><li><a href="/map">Local map</a></li><li><a href="/join">List an experience</a></li></ul>
+      </article>
+      <article class="home-directory-card" data-home-section="for-business" aria-labelledby="home-section-for-business">
+        <div class="home-directory-card-head"><span class="home-directory-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01m-2 8 3-3 3 3m-3-3V18"/></svg></span><h3 id="home-section-for-business">For business</h3></div><p>Get a website, identity or local advertising.</p>
+        <ul><li><a href="/wilmington-nc-web-design">Website design</a></li><li><a href="/wilmington-nc-logo-design">Logo design</a></li><li><a href="/advertise">Advertising</a></li><li class="home-directory-primary"><a class="home-directory-action" href="/business-brief">Plan a project</a></li></ul>
+      </article>
+      <article class="home-directory-card" data-home-section="essentials" aria-labelledby="home-section-essentials">
+        <div class="home-directory-card-head"><span class="home-directory-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v2M5.6 5.6 7 7M3 12h2m14 0h2m-4-5 1.4-1.4M8 13a4 4 0 1 1 8 0M3 17c2-2 4 2 6 0s4 2 6 0 4 2 6 0M3 21c2-2 4 2 6 0s4 2 6 0 4 2 6 0"/></svg></span><h3 id="home-section-essentials">Visitor essentials</h3></div><p>Check the practical details before heading out.</p>
+        <ul><li><a href="/wilmington-weather">Weather &amp; surf</a></li><li><a href="/wilmington-nc-parking">Parking guide</a></li><li><a href="/cams">Live cams</a></li><li><a href="/wilmington-nc-faq">Visitor FAQ</a></li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ── POPULAR EXPERIENCES ── -->
 <div class="hx-ticker">
   <div class="hx-tk">
     <ul aria-label="Popular experiences">
@@ -468,34 +581,10 @@ window.addEventListener('load',function(){
       <li><a href="/things-to-do/bike-tours">Bike Tours</a></li>
       <li><a href="/things-to-do/nature-walks">Nature Walks</a></li>
     </ul>
-    <ul aria-hidden="true">
-      <li><a href="/things-to-do/ghost-tours" tabindex="-1">Ghost Tours</a></li>
-      <li><a href="/things-to-do/fishing-charters" tabindex="-1">Fishing Charters</a></li>
-      <li><a href="/things-to-do/kayak-tours" tabindex="-1">Kayak Adventures</a></li>
-      <li><a href="/things-to-do/river-cruises" tabindex="-1">River Cruises</a></li>
-      <li><a href="/things-to-do/surf-lessons" tabindex="-1">Surf Lessons</a></li>
-      <li><a href="/things-to-do/paddleboard" tabindex="-1">Paddleboard Tours</a></li>
-      <li><a href="/things-to-do/bike-tours" tabindex="-1">Bike Tours</a></li>
-      <li><a href="/things-to-do/nature-walks" tabindex="-1">Nature Walks</a></li>
-    </ul>
   </div>
 </div>
 
-<section class="cine-chapters sl-reveal" aria-labelledby="chapters-h">
-  <div class="cine-inner">
-    <div class="cine-rule" aria-hidden="true"><i></i><i></i><i></i></div>
-    <p class="cine-kicker">Explore</p>
-    <h2 id="chapters-h">Wilmington, by chapter</h2>
-    <p>The water, the weekend, and the beaches. Hours stay blank when a source did not publish them.</p>
-    <ul class="cine-grid">
-      <li><a href="/things-to-do/river-cruises"><b>Boat rentals and rides</b><span>Published winter schedules</span></a></li>
-      <li><a href="/events/this-weekend"><b>This weekend</b><span>Dated events, Friday through Sunday</span></a></li>
-      <li><a href="/beaches"><b>Beaches</b><span>Wrightsville, Carolina and Kure</span></a></li>
-      <li><a href="/guide/kids-families"><b>Kids and families</b><span>Museums and programs. Aquarium closed.</span></a></li>
-      <li><a href="/things-to-do"><b>Things to do</b><span>Official listings, checked Dec. 3</span></a></li>
-    </ul>
-  </div>
-</section>
+
 
 <div class="trust-bar">
   <div class="trust-inner">
@@ -1084,19 +1173,16 @@ body.home .cc-fab,body.home .cc{display:none!important}
 .hx-dark .hx-chip{background:rgba(244,241,234,.1);border:1px solid rgba(244,241,234,.2);color:var(--hs)}
 .hx-btn-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 
-/* ---------- category ticker ---------- */
-.hx-ticker{position:relative;overflow:hidden;background:var(--hn);border-top:1px solid rgba(217,199,163,.28);border-bottom:1px solid rgba(217,199,163,.16)}
-.hx-ticker::before,.hx-ticker::after{content:"";position:absolute;top:0;bottom:0;width:70px;z-index:1;pointer-events:none}
-.hx-ticker::before{left:0;background:linear-gradient(90deg,#0E1F33,rgba(14,31,51,0))}
-.hx-ticker::after{right:0;background:linear-gradient(270deg,#0E1F33,rgba(14,31,51,0))}
-.hx-tk{display:flex;width:max-content;animation:hxTick 48s linear infinite}
-.hx-ticker:hover .hx-tk,.hx-ticker:focus-within .hx-tk{animation-play-state:paused}
-.hx-tk ul{display:flex;list-style:none;margin:0;padding:0}
-.hx-tk li{display:flex;align-items:center}
-.hx-tk li::after{content:"";width:5px;height:5px;transform:rotate(45deg);background:var(--hg);opacity:.7;margin:0 6px}
-.hx-tk a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;font-size:.76rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;color:var(--hs);text-decoration:none;transition:color .2s}
-.hx-tk a:hover{color:var(--hcoral)}
-@keyframes hxTick{to{transform:translateX(-50%)}}
+/* ---------- static experience links ---------- */
+.hx-ticker{position:relative;max-width:100%;overflow:visible;padding:12px 20px;background:var(--hn);border-top:1px solid rgba(217,199,163,.28);border-bottom:1px solid rgba(217,199,163,.16)}
+.hx-ticker::before,.hx-ticker::after{content:none}
+.hx-tk{width:100%;max-width:1180px;margin:0 auto}
+.hx-tk ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;list-style:none;margin:0;padding:0}
+.hx-tk li{min-width:0}
+.hx-tk a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:8px 12px;border:1px solid rgba(217,199,163,.28);border-radius:2px;background:rgba(244,241,234,.03);font-size:14px;line-height:1.35;font-weight:500;letter-spacing:.01em;text-align:center;overflow-wrap:anywhere;color:var(--hs);text-decoration:none;transition:background-color .2s,border-color .2s}
+.hx-tk a:hover{color:var(--hs);background:rgba(244,241,234,.1);border-color:rgba(217,199,163,.65)}
+.hx-tk a:focus-visible{outline:2px solid var(--hs);outline-offset:2px;box-shadow:none}
+@media(max-width:600px){.hx-ticker{padding:12px 16px}.hx-tk ul{grid-template-columns:repeat(2,minmax(0,1fr))}.hx-tk a{padding:8px 10px;font-size:13px}}
 
 /* ---------- plan your visit ---------- */
 .hx-plan{padding:64px 24px 28px}
@@ -1245,7 +1331,7 @@ body.home .cc-fab,body.home .cc{display:none!important}
 .hx-planner{padding:70px 20px;background:var(--hs)}
 .hx-pl-band{max-width:1180px;margin:0 auto;border-radius:2px;position:relative;overflow:hidden;isolation:isolate;padding:64px 56px 34px;display:grid;grid-template-columns:1.05fr 1fr;gap:26px 48px;align-items:center;color:var(--hs);background:var(--hn);}
 .hx-pl-bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
-.hx-pl-band::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(14,31,51,.95) 10%,rgba(14,31,51,.8) 55%,rgba(14,31,51,.58) 100%)}
+.hx-pl-band::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(14,31,51,.95) 10%,rgba(14,31,51,.9) 55%,rgba(14,31,51,.9) 100%)}
 .hx-pl-band .hx-h{font-size:clamp(2rem,4.2vw,3.3rem);color:var(--hs)}
 .hx-pl-band .hx-h em{color:var(--hcoral)}
 .hx-pl-band .hx-eye{color:var(--hg)}
@@ -1348,9 +1434,6 @@ body.home{padding-bottom:0}/* the footer carries the safe-area inset itself (max
 }
 .hx-swipe{display:none;margin:0 18px 8px;font-size:.8rem;font-weight:500;color:var(--hmute)}
 @media(prefers-reduced-motion:reduce){
- .hx-tk{animation:none;width:auto}
- .hx-ticker{overflow-x:auto}
- .hx-tk ul[aria-hidden]{display:none}
  .hx-eye.live::before,.pc-cursor{animation:none}
  .hx-tile,.hx-ev,.hx-xp,.hx-xp-ph img,.hx-row,.hx-more{transition:none}
 }
@@ -1362,6 +1445,7 @@ body.home{padding-bottom:0}/* the footer carries the safe-area inset itself (max
 .hx-beach .bwc .upd,.hx-beach .bwg dt,.hx-beach .bwg small,.hx-beach .bwt small{font-size:.75rem}
 section#today-plan .tp-eye,section#today-plan .tp-fit,section#sp-promo .sp-eyebrow{font-size:.75rem}
 main #explore .cats-grid .cat .cat-live{font-size:.75rem}
+#explore .cats-grid .cat::before{background:linear-gradient(180deg,rgba(4,25,32,.78) 40%,rgba(4,25,32,.82) 100%)}
 @media(max-width:640px){.hx-ctl .hx-arrow:not(.hx-play){display:none}}
 
 /* the shop band: Sailcloth ground, thin Dune Sand rule, three tiles, no prices */
@@ -1383,6 +1467,12 @@ main #explore .cats-grid .cat .cat-live{font-size:.75rem}
 .mob-drawer .mob-search{display:flex;align-items:center;gap:8px;width:100%;min-height:48px;margin:0 0 12px;padding:12px 16px;background:rgba(244,241,234,.06);border:1px solid rgba(217,199,163,.28);border-radius:2px;color:#F4F1EA;font:500 1rem/1.2 "DM Sans",system-ui,sans-serif;text-align:left;cursor:pointer}
 .mob-drawer .mob-search svg{width:18px;height:18px;flex:none;stroke:#D9C7A3}
 .mob-drawer .mob-search:hover{border-color:#D9C7A3}
+.mob-business-paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.mob-drawer .mob-business-paths a{display:flex;flex-direction:column;justify-content:center;gap:5px;min-height:84px;padding:12px;border:1px solid rgba(217,199,163,.35);background:rgba(244,241,234,.04);letter-spacing:0;font-size:14px;line-height:1.3}
+.mob-drawer .mob-business-paths small{font-size:12px;font-weight:400;line-height:1.4;color:#D9C7A3}
+.mob-drawer .mob-business-paths a:hover{border-color:#D9C7A3}
+#mob-drawer .home-search-help a,#mob-drawer .home-search-help a:hover,#mob-drawer .home-search-help a:focus-visible{color:#0E1F33;border:0;padding:0;letter-spacing:0}
+#mob-drawer .home-search-help a:focus-visible{outline:2px solid #0E1F33!important;outline-offset:3px}
 .mob-drawer .mob-search:focus-visible,.mob-drawer a:focus-visible{outline:2px solid #D9C7A3!important;outline-offset:2px;box-shadow:none!important}
 .mob-drawer a{color:#F4F1EA}
 .mob-drawer a:hover,.mob-drawer a.mob-op:hover{color:#D9C7A3}
@@ -1416,7 +1506,7 @@ html[data-sale="SHOREFRIDAY15"] #mob-drawer.mob-drawer,html[data-sale="SHORECYBE
 .pv-txt{position:relative;z-index:2;padding-right:44px}
 .pv-ph{position:absolute;inset:0;z-index:-2}
 .pv-ph img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.02);transition:transform 1.2s cubic-bezier(.2,.8,.2,1),filter .6s;filter:saturate(1.06) contrast(1.04)}
-.pv-photo::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,22,38,.28) 0%,rgba(10,22,38,.06) 26%,rgba(10,22,38,.62) 56%,rgba(10,22,38,.95) 100%)}
+.pv-photo::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,22,38,.82) 0%,rgba(10,22,38,.82) 26%,rgba(10,22,38,.82) 56%,rgba(10,22,38,.95) 100%)}
 .pv-photo{border-color:rgba(244,241,234,.18)!important}
 .pv-feature b{font-size:clamp(1.6rem,3.2vw,2.3rem)!important;letter-spacing:-.01em}
 .pv-feature .d{font-size:.95rem!important}
@@ -1431,6 +1521,7 @@ html[data-sale="SHOREFRIDAY15"] #mob-drawer.mob-drawer,html[data-sale="SHORECYBE
 /* glass utility cards */
 .pv-glass{justify-content:space-between!important;background:linear-gradient(160deg,rgba(244,241,234,.09),rgba(244,241,234,.02) 60%)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .pv-glass::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(260px circle at var(--mx,80%) var(--my,0%),rgba(159,224,200,.16),transparent 60%);opacity:.9;transition:opacity .3s}
+.hx-plan .pv-card.pv-glass .d,.pv-glass .pv-chips i{color:#fff}
 .hx-plan .pv-glass .ic{width:44px;height:44px;border-radius:50%;background:transparent!important;box-shadow:none!important;border:1px solid rgba(217,199,163,.45);display:grid;place-items:center;margin-bottom:22px}
 .hx-plan .pv-glass .ic svg{width:21px;height:21px;fill:none;stroke:#D9C7A3;stroke-width:1.6}
 .hx-plan .pv-glass .ic svg .f{fill:rgba(217,199,163,.18);stroke:none}
@@ -1439,7 +1530,7 @@ html[data-sale="SHOREFRIDAY15"] #mob-drawer.mob-drawer,html[data-sale="SHORECYBE
 @property --pva{syntax:'<angle>';inherits:false;initial-value:0deg}
 @keyframes pvspin{to{--pva:360deg}}
 .pv-ai b{font-size:1.45rem!important}
-.pv-credit{margin:16px 0 0;font-size:.75rem;line-height:1.45;color:rgba(244,241,234,.6)}
+.pv-credit{margin:16px 0 0;font-size:.75rem;line-height:1.45;color:rgba(244,241,234,.72)}
 .pv-credit a{color:#D9C7A3;text-decoration:underline;text-decoration-color:rgba(217,199,163,.45);text-underline-offset:2px}.pv-credit a:hover{color:#F4F1EA}
 @media(hover:hover){
  .hx-plan .pv-card:hover{transform:translateY(-4px);border-color:rgba(217,199,163,.6)!important;box-shadow:0 22px 50px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08)}
@@ -1515,14 +1606,15 @@ html:root{--sl-font-mono:'SL Mono','DM Mono',ui-monospace,'SFMono-Regular',Menlo
 
 /* Email band (same rules shore-plus.js injects on other pages) */
 .sl-lead{position:relative;isolation:isolate;scroll-margin-top:96px;overflow:hidden;background:var(--sl-sand,#D9C7A3);color:#0E1F33;min-height:clamp(440px,38vw,580px);padding:64px 24px;text-align:center;font-family:"DM Sans",system-ui,sans-serif}
-.sl-lead picture,.sl-lead .bg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.sl-lead picture,.sl-lead .bg{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.sl-lead::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:rgba(244,241,234,.86)}
 .sl-lead .bg{object-fit:cover;object-position:50% 100%}
 .sl-lead h2{font-family:"Libre Caslon Display",Georgia,serif;font-weight:400;font-size:clamp(28px,3.5vw,44px);line-height:1.12;letter-spacing:-.01em;text-wrap:balance;margin:0 0 12px;color:#0E1F33}
 .sl-lead p{margin:0 auto 24px;max-width:44ch;color:#0E1F33;line-height:1.55;text-wrap:pretty}
 .sl-lead button:focus-visible,.sl-lead input:focus-visible{outline:2px solid #0E1F33;outline-offset:3px}
 .sl-lead form{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;max-width:520px;margin:0 auto}
 .sl-lead input{flex:1;min-width:220px;min-height:48px;padding:12px 16px;border-radius:2px;border:1px solid rgba(14,31,51,.55);background:rgba(244,241,234,.92);color:#0E1F33;font:inherit}
-.sl-lead input::placeholder{color:rgba(14,31,51,.62)}
+.sl-lead input::placeholder{color:#3C5263}
 .sl-lead input:focus{outline:2px solid #0E1F33;outline-offset:2px}
 .sl-lead button{border:1px solid #0E1F33;border-radius:2px;background:#0E1F33;color:#F4F1EA;font:500 15px "DM Sans",system-ui,sans-serif;letter-spacing:.02em;min-height:48px;padding:12px 24px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
 .sl-lead button:hover{background:var(--sl-aqua,#85CED1);border-color:var(--sl-aqua,#85CED1);color:#0E1F33}
@@ -1647,9 +1739,6 @@ body:not(.home):not(.pg-home) .dock{display:none!important}
 .sl-sky{z-index:-1!important}
 </style><!--HOME-CSS:end-->
 <style>
-.hx-ticker{background:#172F45}
-.hx-ticker::before{background:linear-gradient(90deg,#172F45,rgba(23,47,69,0))}
-.hx-ticker::after{background:linear-gradient(270deg,#172F45,rgba(23,47,69,0))}
 .cine-chapters{background:#F4F1EA;color:#0E1F33;padding:72px 22px 80px}
 .cine-inner{max-width:1100px;margin:0 auto}
 .cine-rule{display:flex;width:72px;height:6px;margin:0 0 18px}
@@ -1992,7 +2081,7 @@ body:not(.home):not(.pg-home) .dock{display:none!important}
 #sp-promo .sp-band{max-width:1180px;margin:0 auto;border-radius:2px;position:relative;overflow:hidden;isolation:isolate;padding:64px 56px;display:grid;grid-template-columns:1.1fr 1fr;gap:44px;align-items:center;color:#F4F1EA;background:#0E1F33;}
 #sp-promo .sp-bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
 #sp-promo .sp-band:hover .sp-bg{}
-#sp-promo .sp-band::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(14,31,51,.94) 8%,rgba(14,31,51,.7) 52%,rgba(14,31,51,.38) 100%)}
+#sp-promo .sp-band::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(14,31,51,.94) 8%,rgba(14,31,51,.88) 52%,rgba(14,31,51,.88) 100%)}
 #sp-promo .sp-eyebrow{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(244,241,234,.38);color:#F4F1EA;font-weight:500;font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;padding:8px 16px;border-radius:2px;margin-bottom:20px;background:rgba(244,241,234,.08)}
 #sp-promo .sp-eyebrow i{width:7px;height:7px;border-radius:50%;background:#9FC3B8;animation:spPulse 2.2s infinite}
 @keyframes spPulse{70%{}100%{}}
@@ -2010,6 +2099,7 @@ body:not(.home):not(.pg-home) .dock{display:none!important}
 #sp-promo .sp-ic svg{width:26px;height:26px;fill:none;stroke:#0E1F33;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #sp-promo .sp-pill .t{font-family:'Libre Caslon Display',Georgia,serif;font-weight:400;color:#F4F1EA;font-size:1.2rem;display:block;line-height:1.2}
 #sp-promo .sp-pill .d{font-size:.92rem;color:rgba(244,241,234,.78)}
+#sp-promo .sp-pill:hover .d,#sp-promo .sp-pill:focus-visible .d{color:#F4F1EA}
 #sp-promo .sp-go{margin-left:auto;flex:none;width:34px;height:34px;border-radius:2px;border:1px solid rgba(244,241,234,.4);display:grid;place-items:center}
 #sp-promo .sp-go svg{width:15px;height:15px;fill:none;stroke:#F4F1EA;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 #sp-promo .sp-note{grid-column:1/-1;margin:0;font-size:.78rem;color:rgba(244,241,234,.66);max-width:none}
@@ -2053,9 +2143,9 @@ body:not(.home):not(.pg-home) .dock{display:none!important}
   <div class="hx-pl-band">
     <img class="hx-pl-bg" alt="" loading="lazy" decoding="async" width="1920" height="1371" src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-real-dt-bridge_1920x.webp" srcset="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-real-dt-bridge_1280x.webp 1280w, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-real-dt-bridge_1920x.webp 1920w" sizes="(max-width:1220px) 100vw, 1180px"/>
     <div>
-      <p class="hx-eye">✦ AI-Powered &nbsp;&middot;&nbsp; Free</p>
-      <h2 class="hx-h" id="pc-h">Your Wilmington day, <em>built in seconds.</em></h2>
-      <p class="hx-copy">Tell our AI what you're into, who's coming, what you love, how you like to spend your time, and get a custom itinerary with direct booking links for every stop. Or browse what's <a href="/this-weekend">happening this weekend in Wilmington</a>.</p>
+      <p class="hx-eye">Your Wilmington day</p>
+      <h2 class="hx-h" id="pc-h">Plan a day <em>around you.</em></h2>
+      <p class="hx-copy">Choose your interests, group and pace to build a suggested day from ShoreList pages and listings, with guide and booking links where available. Confirm hours and availability before you go. Or browse what's <a href="/this-weekend">happening this weekend in Wilmington</a>.</p>
     </div>
     <div class="hx-ask">
       <p class="hx-ask-l">Try asking...</p>
@@ -2187,7 +2277,9 @@ window.addEventListener('scroll',function(){
 },{passive:true});
 function _setNav(o){
   var b=document.getElementById('nav-mob'),d=document.getElementById('mob-drawer');
+  if(!o&&_homeSearchSource==='menu')_cancelHomeSearch();
   b.classList.toggle('open',o);d.classList.toggle('open',o);
+  if(o)d.removeAttribute('inert');else d.setAttribute('inert','');
   b.setAttribute('aria-expanded',o?'true':'false');
   b.setAttribute('aria-label',o?'Close navigation menu':'Open navigation menu');
   document.body.style.overflow=o?'hidden':'';
@@ -2196,21 +2288,90 @@ function _setNav(o){
 }
 function toggleNav(){_setNav(!document.getElementById('mob-drawer').classList.contains('open'));}
 function closeNav(){_setNav(false);}
-function menuSearch(){
-  var btn=document.querySelector('#mob-drawer .mob-search');
-  function go(){closeNav();document.getElementById('nav-mob').focus();ShorePlus.open('menu');}
-  if(window.ShorePlus){go();return;}
-  if(btn.getAttribute('aria-busy')==='true')return;
-  btn.setAttribute('aria-busy','true');btn.lastChild.nodeValue='Opening search\u2026';
-  if(!document.querySelector('script[data-sl-src="/shore-plus.js"]')){var sp=document.createElement('script');sp.src='/shore-plus.js';sp.setAttribute('data-sl-src','/shore-plus.js');document.body.appendChild(sp);}
-  var n=0;(function wait(){if(window.ShorePlus){btn.removeAttribute('aria-busy');btn.lastChild.nodeValue='Search tours, events and the shop';go();}else if(++n<30){setTimeout(wait,100);}else{location.href='/things-to-do';}})();
+/* home-search:start */
+/* Bind the first activation here, before the deferred home module is ready. */
+var _homeSearchLoads={},_homeSearchPending=false,_homeSearchTicket=0,_homeSearchSource='',_homeSearchTrigger=null;
+document.addEventListener('error',function(event){
+  var script=event.target,src=script&&script.getAttribute&&(script.getAttribute('data-sl-src')||script.getAttribute('src'));
+  if(script&&script.tagName==='SCRIPT'&&/^\/(?:front-door|shore-plus)\.js$/.test(src||''))script.setAttribute('data-sl-load-failed','true');
+},true);
+function _homeSearchAsset(src,ready){
+  if(ready())return Promise.resolve();
+  if(_homeSearchLoads[src])return _homeSearchLoads[src];
+  _homeSearchLoads[src]=new Promise(function(resolve,reject){
+    var script=document.querySelector('script[src="'+src+'"],script[data-sl-src="'+src+'"]');
+    if(script&&script.getAttribute('data-sl-load-failed')==='true'){script.parentNode.removeChild(script);script=null;}
+    var fresh=!script,done=false,timer;
+    if(!script){script=document.createElement('script');script.src=src;script.async=false;script.setAttribute('data-sl-src',src);}
+    function finish(ok){
+      if(done)return;done=true;clearTimeout(timer);
+      script.removeEventListener('load',loaded);script.removeEventListener('error',failed);
+      if(ok&&ready())resolve();
+      else{script.setAttribute('data-sl-load-failed','true');_homeSearchLoads[src]=null;reject(new Error('Search script unavailable'));}
+    }
+    function loaded(){finish(true);}function failed(){finish(false);}
+    script.addEventListener('load',loaded);script.addEventListener('error',failed);timer=setTimeout(failed,8000);
+    if(fresh)document.head.appendChild(script);else if(ready())finish(true);
+  });
+  return _homeSearchLoads[src];
 }
+function _cancelHomeSearch(){
+  _homeSearchTicket++;_homeSearchPending=false;
+  if(_homeSearchTrigger)_homeSearchTrigger.removeAttribute('aria-busy');
+  var helps=document.querySelectorAll('.home-search-help');for(var i=0;i<helps.length;i++)helps[i].hidden=true;
+  _homeSearchSource='';
+}
+function _openHomeSearch(trigger,source,query){
+  if(_homeSearchPending)return;
+  _cancelHomeSearch();_homeSearchSource=source;_homeSearchTrigger=trigger;
+  var ticket=_homeSearchTicket,help=document.getElementById(source==='menu'?'menu-search-help':'hero-search-help');
+  function open(){
+    if(ticket!==_homeSearchTicket)return;
+    _homeSearchPending=false;trigger.removeAttribute('aria-busy');help.hidden=true;_homeSearchSource='';
+    if(source==='menu'){closeNav();document.getElementById('nav-mob').focus();}else document.getElementById('home-search-query').focus();
+    window.ShorePlus.open(source,query||'');
+  }
+  if(window.ShoreFront&&window.ShorePlus&&typeof window.ShorePlus.open==='function'){open();return;}
+  _homeSearchPending=true;trigger.setAttribute('aria-busy','true');
+  help.querySelector('p').textContent='Opening search...';help.querySelector('a').hidden=true;help.hidden=false;
+  _homeSearchAsset('/front-door.js',function(){return !!window.ShoreFront;})
+    .then(function(){return _homeSearchAsset('/shore-plus.js',function(){return !!(window.ShorePlus&&window.ShorePlus.open);});})
+    .then(open).catch(function(){
+      if(ticket!==_homeSearchTicket)return;
+      _homeSearchPending=false;trigger.removeAttribute('aria-busy');
+      help.querySelector('p').textContent='Search could not load. Try Search again, or browse the guide.';
+      help.querySelector('a').hidden=false;help.hidden=false;
+    });
+}
+function menuSearch(){_openHomeSearch(document.querySelector('#mob-drawer .mob-search'),'menu');}
+(function(){
+  var form=document.getElementById('home-search-form'),input=document.getElementById('home-search-query');if(!form||!input)return;
+  var trigger=form.querySelector('button[type="submit"]');
+  form.addEventListener('submit',function(event){event.preventDefault();_openHomeSearch(trigger,'home-search',input.value.trim());});
+  input.addEventListener('input',function(){if(_homeSearchPending&&_homeSearchSource==='home-search')_cancelHomeSearch();});
+  document.addEventListener('keydown',function(event){
+    if(event.key==='Escape'&&_homeSearchSource==='home-search'){event.preventDefault();_cancelHomeSearch();input.focus();}
+  });
+})();
+/* home-search:end */
+/* home-section-tracking:start */
+(function(){
+  var directory=document.getElementById('home-directory');if(!directory)return;
+  document.addEventListener('click',function(event){
+    var link=event.target.closest&&event.target.closest('a[href]');if(!link||!directory.contains(link))return;
+    var section=link.closest('[data-home-section]');if(!section)return;
+    var destination;try{destination=new URL(link.getAttribute('href'),location.href);}catch(error){return;}
+    if(destination.origin!==location.origin)return;
+    try{if(typeof window.gtag==='function')window.gtag('event','home_section_select',{section_id:section.getAttribute('data-home-section'),destination_path:destination.pathname});}catch(error){}
+  });
+})();
+/* home-section-tracking:end */
 if(window.matchMedia){var _navMq=window.matchMedia('(min-width:1025px)'),_navWide=function(){if(_navMq.matches&&document.getElementById('mob-drawer').classList.contains('open')){closeNav();var lg=document.querySelector('#nav .logo');if(lg)lg.focus();}};if(_navMq.addEventListener){_navMq.addEventListener('change',_navWide);}else if(_navMq.addListener){_navMq.addListener(_navWide);}}
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.getElementById('mob-drawer').classList.contains('open')){closeNav();document.getElementById('nav-mob').focus();}});
 document.addEventListener('keydown',function(e){
   if(e.key!=='Tab')return;
   var d=document.getElementById('mob-drawer');if(!d.classList.contains('open'))return;
-  var f=[document.getElementById('nav-mob')].concat([].slice.call(d.querySelectorAll('a[href],button'))),a=document.activeElement,i=f.indexOf(a);
+  var f=[document.getElementById('nav-mob')].concat([].filter.call(d.querySelectorAll('a[href],button'),function(el){return !el.hidden&&el.offsetParent!==null;})),a=document.activeElement,i=f.indexOf(a);
   if(i<0){e.preventDefault();f[0].focus();}
   else if(e.shiftKey&&i===0){e.preventDefault();f[f.length-1].focus();}
   else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus();}

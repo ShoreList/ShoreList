@@ -123,7 +123,7 @@
     var url = it.url || '';
     if (it.t === 'page' && /wilmington-weather|\/surf|parking/.test(url)) return 'conditions';
     if (it.t === 'event' || /\/events/.test(url)) return 'events';
-    if (/shore-picks/.test(url)) return 'picks';
+    if (/^\/shore-picks(?:-2026)?$/.test(url) || /\/shore-picks/.test(url) && /\beat\b|food|restaurants?|dinner|lunch|breakfast|brunch|coffee|cafes?|drinks/.test(norm((it.title || '') + ' ' + (it.kw || '')))) return 'picks';
     if (it.t === 'tour' || it.t === 'cat' || /waitlist/.test(url)) return 'book';
     if (it.t === 'shop' || /\/shop/.test(url)) return 'shop';
     return 'guides';
@@ -433,6 +433,13 @@
     scored = [];
     src.forEach(function (it) {
       var b = bucket(it), price = priceOf(it), hay = hayOf(it);
+      /* A food guide for a named beach is not an exact downtown answer. The
+         general food hubs stay available; unrelated family guides get no food boost. */
+      if (I.picks && b === 'picks') {
+        var placeText = norm((it.title || '') + ' ' + (it.area || '') + ' ' + (it.town || '') + ' ' + (it.url || ''));
+        if (p.town && TOWNS.some(function (town) { return town[0] !== p.town && town[1].test(placeText); }) && !TOWNS.some(function (town) { return town[0] === p.town && town[1].test(placeText); })) return;
+        if (/\bdinner\b/.test(nq) && /breakfast|brunch|coffee/.test(hay) && !/dinner|lunch|restaurants?/.test(hay)) return;
+      }
       /* hard filters: a budget or a date the visitor typed is never ignored */
       if (p.max != null && (price == null || price > p.max)) return;
       if (p.max != null && (it.t === 'page' && !(I.picks && b === 'picks') || it.t === 'cat' && !subject.length)) return;   /* a guide page has no price, and a category alone is not a price, so neither answers a budget by itself */

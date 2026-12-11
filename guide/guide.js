@@ -1,5 +1,45 @@
 /* Filter for guide hub cards. Cards stay in the HTML so the page works with JavaScript off. */
 (function () {
+  /* The native disclosure works before this script and when it is blocked.
+     JavaScript adds dismissal and focus handling, without changing its layout. */
+  var navMenu = document.getElementById('gnav-menu');
+  var navBtn = document.getElementById('gnav-toggle');
+  var navLinks = document.getElementById('gnav-links');
+  var desktopLinks = document.getElementById('gnav-desktop');
+  if (navMenu && navBtn && navLinks) {
+    var narrow = window.matchMedia('(max-width:760px)');
+    function closeMenu(restore) {
+      navMenu.open = false;
+      if (restore && narrow.matches) navBtn.focus();
+    }
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && navMenu.open) {
+        event.preventDefault(); closeMenu(true);
+      }
+    });
+    document.addEventListener('click', function (event) {
+      if (navMenu.open && !navMenu.contains(event.target)) {
+        closeMenu(navLinks.contains(document.activeElement) || document.activeElement === document.body);
+      }
+    });
+    function resizeMenu() {
+      var active = document.activeElement;
+      var wasMobile = navMenu.contains(active);
+      var wasDesktop = desktopLinks && desktopLinks.contains(active);
+      closeMenu(false);
+      if (narrow.matches && wasDesktop) {
+        navBtn.focus();
+      } else if (!narrow.matches && wasMobile) {
+        var href = active && active.getAttribute('href');
+        var equivalent = desktopLinks && [].slice.call(desktopLinks.querySelectorAll('a')).filter(function (link) {
+          return href && link.getAttribute('href') === href;
+        })[0];
+        var fallback = document.querySelector('.gnav-logo');
+        if (equivalent || fallback) (equivalent || fallback).focus();
+      }
+    }
+    if (narrow.addEventListener) narrow.addEventListener('change', resizeMenu); else if (narrow.addListener) narrow.addListener(resizeMenu);
+  }
   var root = document.getElementById('guide-grid');
   if (!root) return;
   var cards = [].slice.call(root.querySelectorAll('[data-guide-card]'));
@@ -51,16 +91,6 @@
     search.addEventListener('input', function () {
       q = search.value.trim().toLowerCase();
       apply();
-    });
-  }
-
-  var navBtn = document.getElementById('gnav-toggle');
-  var navLinks = document.getElementById('gnav-links');
-  if (navBtn && navLinks) {
-    navBtn.addEventListener('click', function () {
-      var open = navLinks.classList.toggle('open');
-      navBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      navBtn.textContent = open ? 'Close' : 'Menu';
     });
   }
 })();

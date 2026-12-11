@@ -30,6 +30,8 @@ for (const [slug, arr] of Object.entries(ctx.OPS)) {
   }
 }
 const pages = [
+  ['Local businesses in Wilmington', 'Browse published local business listings by name, category and area', '/guide/businesses', 'local businesses business directory find local shops services visitor centers nearby businesses'],
+  ['Plan your business project', 'Choose website, logo and optional site care services, review the scope and send a project enquiry', '/business-brief', 'project planner website quote logo quote business brief estimate enquiry'],
   ['Things to do in Wilmington, NC', 'Every tour, activity and rental category for Wilmington and the beaches', '/things-to-do', 'things to do activities tours attractions what to do'],
   ['Where to stay in Wilmington, NC', 'Choosing between downtown, Wrightsville Beach, Carolina Beach, Kure Beach and midtown', '/where-to-stay', 'hotels lodging stay resort rental inn bed breakfast oceanfront riverfront accommodation'],
   ['Wilmington events this weekend', 'What is on this Friday to Sunday', '/events/this-weekend', 'weekend events tonight saturday sunday friday'],
