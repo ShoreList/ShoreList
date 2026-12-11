@@ -217,9 +217,11 @@ function page(i) {
     ? `<div class="pp-th" role="group" aria-label="Photos">${pics.slice(0, 8).map((p, k) => `<button type="button" aria-pressed="${k === 0}" data-src="${esc(sized(p.src, 1200))}" data-alt="${esc(plain(p.alt))}"${i.house ? ` data-fit="${p.fit === 'cover' ? 'cover' : 'contain'}" data-pos="${esc(p.pos || '50% 50%')}"` : ''} aria-label="Photo ${k + 1} of ${Math.min(pics.length, 8)}"><img src="${esc(sized(p.src, 160))}" alt=""${i.house ? lookAttr(p) : ''} width="64" height="80" loading="lazy" decoding="async"/></button>`).join('')}</div>`
     : '';
   const aiNote = pics.some((p) => p.styled) ? '<p class="pp-ai">Lookbook image created with AI from the real product photo. The other photos show the actual product.</p>' : '';
-  const designText = designEssay({ name: i.name, townName, townBlurb: TOWN[0], facts, house: !!i.house, maker: makerOf(i) });
+  const designText = designEssay({ name: i.name, townName, townBlurb: TOWN[0], facts, house: !!i.house, maker: makerOf(i), about: i.about });
   const designWords = designWordCount(designText);
-  if (designWords < 150 || designWords > 250) throw new Error(handle + ' design words ' + designWords);
+  // Gear and Home pieces with their own `about` copy are held to 90 words of specific text rather than padded to 150.
+  const designMin = i.house && i.about ? 90 : 150;
+  if (designWords < designMin || designWords > 250) throw new Error(handle + ' design words ' + designWords);
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -285,7 +287,7 @@ ${factHtml}
 </div>
 </div>
 <section class="pp-more">
-<h2 class="pp-h">About the design</h2>
+<h2 class="pp-h">${i.house ? 'About this piece' : 'About the design'}</h2>
 <p>${esc(designText)}</p>
 <h2 class="pp-h">About ${i.house ? 'Gear and Home' : esc(townName)}</h2>
 <p>${esc(TOWN[0])} <a href="${TOWN[1]}">${esc(TOWN[2])}</a>.</p>

@@ -21,7 +21,7 @@ function words(s) {
   return plain(s).split(/\s+/).filter(Boolean).length;
 }
 
-export function designEssay({ name, townName, townBlurb, facts, house, maker }) {
+export function designEssay({ name, townName, townBlurb, facts, house, maker, about }) {
   const n = plain(name);
   const key = /blue crab/i.test(n) ? 'crab'
     : /sea oat/i.test(n) ? 'oats'
@@ -39,6 +39,10 @@ export function designEssay({ name, townName, townBlurb, facts, house, maker }) 
   let text;
   if (key) {
     text = n + ' is a ShoreList piece for ' + townName + '. ' + ESSAY[key] + (factLine ? ' ' + factLine + '.' : '');
+  } else if (house && about) {
+    // Piece-specific copy from the maker's own description (shop-beach-house.json `about`), not the store blurb.
+    // The Details list already shows the facts, so they are not repeated here.
+    return plain(about).replace(/\s+/g, ' ').trim();
   } else if (house) {
     text = n + ' is a Gear and Home piece' + (maker ? ', from ' + maker : '') + '. It is not a ShoreList Original and it does not carry a town name. Gear and Home pieces come from independent makers and ship from those makers. They are not printed after you order. They go in the same bag as the Originals and check out together. Returns depend on the maker, so write to ShoreList before you send a piece back. If it arrives damaged, write with the order number and photos. ' + plain(townBlurb) + (factLine ? ' ' + factLine + '.' : '');
   } else {
