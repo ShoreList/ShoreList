@@ -97,7 +97,8 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
 .chip.good{color:#3E4A58;border-color:#8A94A0;background:#fff}
 .flt{border:1px solid rgba(14,31,51,.12);background:#fff;padding:14px 16px;margin:20px 0 6px}
 .flt-g{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 8px}
-.flt-g:last-of-type,.flt-g:has(+.flt-g[hidden]){margin-bottom:4px}
+.flt-g:last-of-type{margin-bottom:4px}
+.flt-g:has(+.flt-g[hidden]){margin-bottom:4px}
 .flt-g[hidden],.flt button[hidden]{display:none!important}
 .flt-t{font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#4A5563;min-width:76px}
 .flt button{min-height:44px;padding:0 14px;border:1px solid #d8d2c3;background:#fff;color:#0E1F33;font:500 .88rem 'DM Sans',sans-serif;cursor:pointer;border-radius:2px}
@@ -847,18 +848,19 @@ function pick(g,v){st[g]=v;[].forEach.call(bar.querySelectorAll('button[data-g="
 function weeks(){wbs.forEach(function(b){var e=WEND[b.getAttribute('data-v')];b.hidden=st.x==='hide'&&!!e&&e<today;if(b.hidden&&st.w===b.getAttribute('data-v'))pick('w','all');});}
 if(allOver){var so=document.getElementById('season-over');if(so)so.hidden=false;st.x='show';}
 else if(ended&&xg){xg.hidden=false;xb.textContent='Include '+ended+' that ended';}
-function apply(){weeks();var n=0,gone=0;cards.forEach(function(c){var ok=has(c,'data-w',st.w)&&has(c,'data-l',st.l);var old=over(c);var show=ok&&(st.x==='show'||!old);if(ok&&old&&!show)gone++;c.hidden=!show;if(show)n++;});
+function apply(){weeks();var wg=wbs[0]&&wbs[0].parentNode;if(wg)wg.hidden=wbs.every(function(b){return b.hidden||b.getAttribute('data-v')==='all';});var n=0,gone=0,em=0;cards.forEach(function(c){var ok=has(c,'data-w',st.w)&&has(c,'data-l',st.l);var old=over(c);var show=ok&&(st.x==='show'||!old);if(ok&&old)em++;if(ok&&old&&!show)gone++;c.hidden=!show;if(show)n++;});
 [].forEach.call(document.querySelectorAll('.ev-sec'),function(s){s.hidden=!s.querySelector('.ev:not([hidden])');});
-out.textContent='Showing '+n+' of '+cards.length+(cards.length===1?' listing':' listings')+(gone?'. '+gone+(gone===1?' that already ended is hidden.':' that already ended are hidden.'):'.');}
+if(xb&&!allOver)xb.textContent=em?'Include '+em+' that ended':'Include ended';out.textContent='Showing '+n+' of '+cards.length+(cards.length===1?' listing':' listings')+(gone?'. '+gone+(gone===1?' that already ended is hidden.':' that already ended are hidden.'):'.');}
 function setX(v){st.x=v;if(xb)xb.setAttribute('aria-pressed',v==='show'?'true':'false');apply();}
 bar.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var g=b.getAttribute('data-g');
 if(g==='x'){setX(st.x==='show'?'hide':'show');return;}
 pick(g,b.getAttribute('data-v'));apply();});
-function reveal(id){var t=id&&document.getElementById(id);if(!t||!t.classList.contains('ev')||!t.hidden)return false;if(over(t)&&st.x==='hide')setX('show');if(t.hidden){pick('w','all');pick('l','all');apply();}return true;}
-document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var id=decodeURIComponent(a.getAttribute('href').slice(1));if(reveal(id)){e.preventDefault();var t=document.getElementById(id);t.scrollIntoView();if(history.replaceState)history.replaceState(null,'','#'+id);}});
+function reveal(id){var t=id&&document.getElementById(id);if(!t||!t.hidden||!(t.classList.contains('ev')||t.classList.contains('ev-sec')))return false;if(st.x==='hide'&&(t.classList.contains('ev-sec')||over(t)))setX('show');if(t.hidden){pick('w','all');pick('l','all');apply();}return true;}
+function hid(h){try{return decodeURIComponent(h);}catch(e){return h;}}
+document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var id=hid(a.getAttribute('href').slice(1));if(reveal(id)){e.preventDefault();var t=document.getElementById(id);t.scrollIntoView();if(history.replaceState)history.replaceState(null,'','#'+id);}});
 apply();
-if(location.hash){var hid=decodeURIComponent(location.hash.slice(1));if(reveal(hid))document.getElementById(hid).scrollIntoView();}
-window.addEventListener('hashchange',function(){var h=decodeURIComponent(location.hash.slice(1));if(reveal(h))document.getElementById(h).scrollIntoView();});
+if(location.hash){var h0=hid(location.hash.slice(1));if(reveal(h0))document.getElementById(h0).scrollIntoView();}
+window.addEventListener('hashchange',function(){var h=hid(location.hash.slice(1));if(reveal(h))document.getElementById(h).scrollIntoView();});
 })();
 </script>
 </body>
