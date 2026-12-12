@@ -1,19 +1,31 @@
 name: refresh-events
+# Daily events refresh plus a freshness check. GitHub delays or drops busy scheduled runs (Dec 2026 runs started
+# 9 to 17 hours late and Dec 9 had none), so it is scheduled three times a day; a run with no changes commits nothing.
 on:
   schedule:
-    - cron: '17 9 * * *'
+    - cron: '17 5 * * *'   # 12:17 AM Eastern, right after the date changes
+    - cron: '47 10 * * *'  # 5:47 AM Eastern, backup
+    - cron: '17 16 * * *'  # 11:17 AM Eastern, picks up same-day calendar changes
   workflow_dispatch:
 permissions:
   contents: write
+  issues: write
+concurrency:
+  group: refresh-events
+  cancel-in-progress: false
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 20
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      # Fail soft: a feed problem must never block the site builders or open issues/PRs. Per-source status goes to tools/feed-health.json.
+      # Fail soft: a feed problem must never block the page builders. Per-source status goes to tools/feed-health.json,
+      # and the freshness check below raises one alert issue only when a problem lasts.
       - name: Refresh feeds
         continue-on-error: true
         run: node tools/refresh-events.mjs
@@ -21,10 +33,41 @@ jobs:
       - run: node tools/build-llms.mjs
       - name: Commit if changed
         run: |
-          if [ -n "$(git status --porcelain events-data.json tools/feed-health.json events.html events llms-full.txt sitemap.xml)" ]; then
+          if [ -n "$(git status --porcelain events-data.json tools/feed-health.json events.html events this-weekend.html llms-full.txt sitemap.xml)" ]; then
             git config user.name "ShoreList events bot"
             git config user.email "noreply@shorelist.net"
             git add -A events-data.json tools/feed-health.json events.html events this-weekend.html llms-full.txt sitemap.xml
             git commit -m "Refresh events feed"
-            git push
+            for i in 1 2 3; do
+              git pull --rebase --quiet origin main && git push && exit 0
+              sleep 10
+            done
+            echo "push failed after 3 tries"; exit 1
+          fi
+      # Read-only: reports stale data, feeds failing 2+ days, a live site behind the repo and dead official event pages.
+      - name: Freshness check
+        id: fresh
+        if: ${{ !cancelled() }}
+        run: node tools/check-freshness.mjs --live --links --out "$RUNNER_TEMP/freshness.md"
+      # One issue at a time. GitHub emails the repo owner when it opens; later runs update it quietly and close it once clear.
+      - name: Open, update or close the freshness alert
+        if: ${{ !cancelled() && steps.fresh.outcome == 'success' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          ALERT: ${{ steps.fresh.outputs.alert }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="Site freshness check needs attention"
+          body="$(cat "$RUNNER_TEMP/freshness.md")"$'\n\n'"Latest run: $RUN_URL"
+          num="$(gh api "repos/$REPO/issues?state=open&per_page=100" --jq ".[] | select(.title == \"$title\" and .pull_request == null) | .number" | head -n1)"
+          if [ "$ALERT" = "true" ]; then
+            if [ -n "$num" ]; then
+              gh api -X PATCH "repos/$REPO/issues/$num" -f body="$body" > /dev/null
+            else
+              gh api -X POST "repos/$REPO/issues" -f title="$title" -f body="$body" > /dev/null
+            fi
+          elif [ -n "$num" ]; then
+            gh api -X POST "repos/$REPO/issues/$num/comments" -f body="All clear on this run. Closing."$'\n\n'"$RUN_URL" > /dev/null
+            gh api -X PATCH "repos/$REPO/issues/$num" -f state=closed > /dev/null
           fi
