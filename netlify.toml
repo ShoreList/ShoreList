@@ -343,9 +343,12 @@
   force = true
 
 [[redirects]]
+  # force: a guides/ article directory must not turn /guides into /guides/.
+  # This URL is the paid PDF shop.
   from = "/guides"
   to = "/guides.html"
   status = 200
+  force = true
 
 [[redirects]]
   from = "/prints"
