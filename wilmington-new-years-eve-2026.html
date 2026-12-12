@@ -98,6 +98,8 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
 .flt{border:1px solid rgba(14,31,51,.12);background:#fff;padding:14px 16px;margin:20px 0 6px}
 .flt-g{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 8px}
 .flt-g:last-of-type{margin-bottom:4px}
+.flt-g:has(+.flt-g[hidden]){margin-bottom:4px}
+.flt-g[hidden],.flt button[hidden]{display:none!important}
 .flt-t{font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#4A5563;min-width:76px}
 .flt button{min-height:44px;padding:0 14px;border:1px solid #d8d2c3;background:#fff;color:#0E1F33;font:500 .88rem 'DM Sans',sans-serif;cursor:pointer;border-radius:2px}
 .flt button[aria-pressed="true"]{background:#0E1F33;color:#fff;border-color:#0E1F33}
@@ -224,7 +226,6 @@ main a:focus-visible,main button:focus-visible,main summary:focus-visible{outlin
       <div>
         <div class="hero-tag">Verified event guide</div>
         <h1 class="hero-title">New Year&#39;s Eve and Day in Wilmington, <em>2026 to 2027</em></h1>
-        <p class="ev-updated">Updated December 5, 2026 ET.</p>
         <p class="hero-sub">A beach ball at midnight on the Carolina Beach Boardwalk, a noon plunge at the Oceanic Pier, and what is still open through January 3.</p>
         <p class="hero-meta">Updated Dec 5, 2026 &middot; Facts checked Dec 4, 2026</p>
       </div>
@@ -254,9 +255,11 @@ main a:focus-visible,main button:focus-visible,main summary:focus-visible{outlin
       <a href="#plans">Plans</a>
       <a href="#faq">FAQ</a>
     </div>
+    <p class="hub-note season-over" id="season-over" hidden>Every listing in this New Year 2026 to 2027 guide has now ended. For what is on in Wilmington now, see <a href="/events">upcoming events</a> and <a href="/this-weekend">this weekend</a>.</p>
     <div class="flt" id="flt" hidden role="group" aria-label="Filter listings">
   <div class="flt-g"><span class="flt-t">When</span><button type="button" data-g="w" data-v="all" aria-pressed="true">All dates</button><button type="button" data-g="w" data-v="b1" aria-pressed="false">Dec 26 to 30</button><button type="button" data-g="w" data-v="b2" aria-pressed="false">Dec 31</button><button type="button" data-g="w" data-v="b3" aria-pressed="false">Jan 1</button><button type="button" data-g="w" data-v="b4" aria-pressed="false">Jan 2 to 3</button></div>
   <div class="flt-g"><span class="flt-t">Good for</span><button type="button" data-g="l" data-v="all" aria-pressed="true">All</button><button type="button" data-g="l" data-v="free" aria-pressed="false">Free</button><button type="button" data-g="l" data-v="kid" aria-pressed="false">Kid-friendly</button><button type="button" data-g="l" data-v="rain" aria-pressed="false">Rain-proof</button><button type="button" data-g="l" data-v="book" aria-pressed="false">Book ahead</button></div>
+  <div class="flt-g" id="flt-x" hidden><span class="flt-t">Ended</span><button type="button" data-g="x" data-v="show" aria-pressed="false">Include ended</button></div>
   <p class="flt-n" id="flt-n" aria-live="polite"></p>
 </div>
     <ul class="legend-grid" aria-label="What the labels mean"><li><span class="chip free" title="Admission is free, per the organizer.">Free</span><span>Admission is free.</span></li><li><span class="chip kid" title="The organizer describes it as family friendly or has kid programming.">Kid-friendly</span><span>The organizer says family friendly or runs kid programming.</span></li><li><span class="chip rain" title="Held indoors or mostly under cover.">Rain-proof</span><span>Held indoors or mostly under cover.</span></li><li><span class="chip book" title="Tickets or registration are needed ahead of time.">Book ahead</span><span>Tickets or registration are needed ahead.</span></li><li><span class="chip sold" title="The organizer shows it as sold out.">Sold out</span><span>Shown as sold out.</span></li><li><span class="chip confirm" title="The organizer did not post every detail.">Confirm with organizer</span><span>The organizer left out a time, date or price.</span></li></ul><p class="legend-note">A "Basis" link under each tip shows where that detail came from. We print a crowd signal only when the organizer or venue gives one.</p>
@@ -273,7 +276,7 @@ main a:focus-visible,main button:focus-visible,main summary:focus-visible{outlin
     <h2 id="h-dec31">Countdowns, a gala, and a family noon</h2>
     <p class="hub-note">Wave Transit runs no fixed route, microtransit or paratransit service on New Year&#39;s Day, so book your ride home before you go out.</p>
     <ul class="evs">
-<li class="ev" id="iol" data-l="free kid" data-w="b2">
+<li class="ev" id="iol" data-l="free kid" data-w="b2" data-end="2026-12-31">
   <div class="ev-date">Thu Dec 31, from 8 p.m.</div>
   <div class="ev-body">
     <h3>Island of Lights New Year Celebration</h3>
@@ -287,7 +290,7 @@ main a:focus-visible,main button:focus-visible,main summary:focus-visible{outlin
     <p class="ev-src">Official source: <a href="http://www.pleasureislandoflights.com/the-new-year-celebration.html" rel="noopener" target="_blank">Island of Lights<span class="sr"> (opens in a new tab)</span></a>. Last verified Dec 4, 2026.</p>
   </div>
 </li>
-<li class="ev" id="cruise" data-l="book rain" data-w="b2">
+<li class="ev" id="cruise" data-l="book rain" data-w="b2" data-end="2026-12-31">
   <div class="ev-date">Thu Dec 31</div>
   <div class="ev-body">
     <h3>New Year&#39;s Eve Cruise on the Henrietta</h3>
@@ -300,7 +303,7 @@ main a:focus-visible,main button:focus-visible,main summary:focus-visible{outlin
     <p class="ev-src">Official source: <a href="https://capefearriverboats.com/wilmington-boat-tours/new-years-eve-cruise/" rel="noopener" target="_blank">Cape Fear Riverboats<span class="sr"> (opens in a new tab)</span></a>. Last verified Dec 4, 2026.</p>
   </div>
 </li>
-<li class="ev" id="gala" data-l="book rain" data-w="b2">
+<li class="ev" id="gala" data-l="book rain" data-w="b2" data-end="2026-12-31">
   <div class="ev-date">Thu Dec 31</div>
   <div class="ev-body">
     <h3>New Year&#39;s Eve Gala</h3>
@@ -313,7 +316,7 @@ main a:focus-visible,main button:focus-visible,main summary:focus-visible{outlin
     <p class="ev-src">Official source: <a href="https://www.thalianhall.org/thcpa-nyegala-26" rel="noopener" target="_blank">Thalian Hall<span class="sr"> (opens in a new tab)</span></a>. Last verified Dec 4, 2026.</p>
   </div>
 </li>
-<li class="ev" id="noon" data-l="kid book rain" data-w="b2">
+<li class="ev" id="noon" data-l="kid book rain" data-w="b2" data-end="2026-12-31">
   <div class="ev-date">Thu Dec 31, 9 a.m. to noon</div>
   <div class="ev-body">
     <h3>New Year&#39;s Noon</h3>
@@ -334,7 +337,7 @@ main a:focus-visible,main button:focus-visible,main summary:focus-visible{outlin
     <h2 id="h-jan1">Into the Atlantic at noon, by the Oceanic Pier</h2>
     <p class="hub-note">December 31 falls on a Thursday and January 1 on a Friday, so New Year&#39;s Day opens a long weekend.</p>
     <ul class="evs">
-<li class="ev" id="battleship" data-l="rain" data-w="b3">
+<li class="ev" id="battleship" data-l="rain" data-w="b3" data-end="2027-01-01">
   <div class="ev-date">Fri Jan 1, 8 a.m. to 5 p.m.</div>
   <div class="ev-body">
     <h3>Battleship North Carolina on New Year&#39;s Day</h3>
@@ -347,7 +350,7 @@ main a:focus-visible,main button:focus-visible,main summary:focus-visible{outlin
     <p class="ev-src">Official source: <a href="https://battleshipnc.com/visit/" rel="noopener" target="_blank">Plan your visit<span class="sr"> (opens in a new tab)</span></a>. Last verified Dec 4, 2026.</p>
   </div>
 </li>
-<li class="ev" id="hikes" data-l="free" data-w="b3">
+<li class="ev" id="hikes" data-l="free" data-w="b3" data-end="2027-01-01">
   <div class="ev-date">Fri Jan 1</div>
   <div class="ev-body">
     <h3>First Day Hikes</h3>
@@ -359,7 +362,7 @@ main a:focus-visible,main button:focus-visible,main summary:focus-visible{outlin
     <p class="ev-src">Official source: <a href="https://www.ncparks.gov/event-terms/first-day-hike" rel="noopener" target="_blank">NC State Parks<span class="sr"> (opens in a new tab)</span></a>. Last verified Dec 4, 2026.</p>
   </div>
 </li>
-<li class="ev" id="plunge" data-l="book" data-w="b3">
+<li class="ev" id="plunge" data-l="book" data-w="b3" data-end="2027-01-01">
   <div class="ev-date">Fri Jan 1, 12 p.m.</div>
   <div class="ev-body">
     <h3>Wrightsville Plunge</h3>
@@ -381,7 +384,7 @@ main a:focus-visible,main button:focus-visible,main summary:focus-visible{outlin
     <h2 id="h-thru">The rink, the trees, a last river cruise, and what stays closed</h2>
     <p class="hub-note">Use this list for the long weekend after the countdown.</p>
     <ul class="evs">
-<li class="ev" id="cruiselast" data-l="book" data-w="b1">
+<li class="ev" id="cruiselast" data-l="book" data-w="b1" data-end="2026-12-30">
   <div class="ev-date">Dec 26, 27, 28, 29 and 30, 5:30 and 7 p.m.</div>
   <div class="ev-body">
     <h3>Holiday Lights River Cruise</h3>
@@ -391,7 +394,7 @@ main a:focus-visible,main button:focus-visible,main summary:focus-visible{outlin
     <p class="ev-src">Official source: <a href="https://wilmingtonwatertours.net/cruises/holiday-lights/" rel="noopener" target="_blank">Wilmington Water Tours<span class="sr"> (opens in a new tab)</span></a>. Last verified Dec 4, 2026.</p>
   </div>
 </li>
-<li class="ev" id="airliehours" data-l="" data-w="b2 b3 b4">
+<li class="ev" id="airliehours" data-l="" data-w="b1 b2 b4" data-end="2027-01-03">
   <div class="ev-date">Closed Dec 24 to 27, Jan 1 and Mondays in January</div>
   <div class="ev-body">
     <h3>Airlie Gardens daytime hours</h3>
@@ -401,7 +404,7 @@ main a:focus-visible,main button:focus-visible,main summary:focus-visible{outlin
     <p class="ev-src">Official source: <a href="https://airliegardens.org/plan-your-visit/" rel="noopener" target="_blank">Airlie Gardens<span class="sr"> (opens in a new tab)</span></a>. Last verified Dec 4, 2026.</p>
   </div>
 </li>
-<li class="ev" id="ice" data-l="" data-w="b2 b3 b4">
+<li class="ev" id="ice" data-l="" data-w="b2 b3 b4" data-end="2027-01-03">
   <div class="ev-date">Through Sun Jan 3, Wednesday to Sunday</div>
   <div class="ev-body">
     <h3>Boardwalk on Ice</h3>
@@ -413,7 +416,7 @@ main a:focus-visible,main button:focus-visible,main summary:focus-visible{outlin
     <p class="ev-src">Official source: <a href="https://www.visitnc.com/events/boardwalk-ice-carolina-beach" rel="noopener" target="_blank">VisitNC listing<span class="sr"> (opens in a new tab)</span></a>. Last verified Dec 4, 2026.</p>
   </div>
 </li>
-<li class="ev" id="trees" data-l="free rain" data-w="b2 b3 b4">
+<li class="ev" id="trees" data-l="free rain" data-w="b2 b3 b4" data-end="2027-01-03">
   <div class="ev-date">Through Jan 3</div>
   <div class="ev-body">
     <h3>Cape Fear Festival of Trees</h3>
@@ -495,12 +498,31 @@ main a:focus-visible,main button:focus-visible,main summary:focus-visible{outlin
 <script src="/idle-boot.js" defer></script>
 <script>
 (function(){var bar=document.getElementById('flt');if(!bar)return;bar.hidden=false;
-var cards=[].slice.call(document.querySelectorAll('.ev'));var st={w:'all',l:'all'};var out=document.getElementById('flt-n');
-function apply(){var n=0;cards.forEach(function(c){var okw=st.w==='all'||c.getAttribute('data-w').split(' ').indexOf(st.w)>-1;var okl=st.l==='all'||c.getAttribute('data-l').split(' ').indexOf(st.l)>-1;var show=okw&&okl;c.hidden=!show;if(show)n++;});
+var cards=[].slice.call(document.querySelectorAll('.ev'));var st={w:'all',l:'all',x:'hide'};var out=document.getElementById('flt-n');
+function p2(n){return (n<10?'0':'')+n;}
+var today;try{var pt={};new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).forEach(function(p){pt[p.type]=p.value;});today=pt.year+'-'+pt.month+'-'+pt.day;if(!/^\d{4}-\d{2}-\d{2}$/.test(today))throw 0;}catch(e){var d=new Date();today=d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());}
+var WEND={"b1":"2026-12-30","b2":"2026-12-31","b3":"2027-01-01","b4":"2027-01-03"};
+function over(c){var d=c.getAttribute('data-end');return !!d&&d<today;}
+function has(c,a,v){return v==='all'||(c.getAttribute(a)||'').split(' ').indexOf(v)>-1;}
+var ended=cards.filter(over).length,allOver=ended===cards.length;var xg=document.getElementById('flt-x'),xb=xg&&xg.querySelector('button');
+var wbs=[].slice.call(bar.querySelectorAll('button[data-g="w"]'));
+function pick(g,v){st[g]=v;[].forEach.call(bar.querySelectorAll('button[data-g="'+g+'"]'),function(x){x.setAttribute('aria-pressed',x.getAttribute('data-v')===v?'true':'false');});}
+function weeks(){wbs.forEach(function(b){var e=WEND[b.getAttribute('data-v')];b.hidden=st.x==='hide'&&!!e&&e<today;if(b.hidden&&st.w===b.getAttribute('data-v'))pick('w','all');});}
+if(allOver){var so=document.getElementById('season-over');if(so)so.hidden=false;st.x='show';}
+else if(ended&&xg){xg.hidden=false;xb.textContent='Include '+ended+' that ended';}
+function apply(){weeks();var wg=wbs[0]&&wbs[0].parentNode;if(wg)wg.hidden=wbs.every(function(b){return b.hidden||b.getAttribute('data-v')==='all';});var n=0,gone=0,em=0;cards.forEach(function(c){var ok=has(c,'data-w',st.w)&&has(c,'data-l',st.l);var old=over(c);var show=ok&&(st.x==='show'||!old);if(ok&&old)em++;if(ok&&old&&!show)gone++;c.hidden=!show;if(show)n++;});
 [].forEach.call(document.querySelectorAll('.ev-sec'),function(s){s.hidden=!s.querySelector('.ev:not([hidden])');});
-out.textContent='Showing '+n+' of '+cards.length+' listings';}
-bar.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var g=b.getAttribute('data-g');st[g]=b.getAttribute('data-v');
-[].forEach.call(bar.querySelectorAll('button[data-g="'+g+'"]'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});apply();});
+if(xb&&!allOver)xb.textContent=em?'Include '+em+' that ended':'Include ended';out.textContent='Showing '+n+' of '+cards.length+(cards.length===1?' listing':' listings')+(gone?'. '+gone+(gone===1?' that already ended is hidden.':' that already ended are hidden.'):'.');}
+function setX(v){st.x=v;if(xb)xb.setAttribute('aria-pressed',v==='show'?'true':'false');apply();}
+bar.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var g=b.getAttribute('data-g');
+if(g==='x'){setX(st.x==='show'?'hide':'show');return;}
+pick(g,b.getAttribute('data-v'));apply();});
+function reveal(id){var t=id&&document.getElementById(id);if(!t||!t.hidden||!(t.classList.contains('ev')||t.classList.contains('ev-sec')))return false;if(st.x==='hide'&&(t.classList.contains('ev-sec')||over(t)))setX('show');if(t.hidden){pick('w','all');pick('l','all');apply();}return true;}
+function hid(h){try{return decodeURIComponent(h);}catch(e){return h;}}
+document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var id=hid(a.getAttribute('href').slice(1));if(reveal(id)){e.preventDefault();var t=document.getElementById(id);t.scrollIntoView();if(history.replaceState)history.replaceState(null,'','#'+id);}});
+apply();
+if(location.hash){var h0=hid(location.hash.slice(1));if(reveal(h0))document.getElementById(h0).scrollIntoView();}
+window.addEventListener('hashchange',function(){var h=hid(location.hash.slice(1));if(reveal(h))document.getElementById(h).scrollIntoView();});
 })();
 </script>
 </body>

@@ -3,8 +3,13 @@
 // feed events that fuzzy-match an existing event (title + date) are dropped; per-source health is returned for tools/feed-health.json.
 import { robotsAllows, mergeDeduped } from './feeds/lib.mjs';
 
+export function etDate(d) {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+}
+
 export async function refresh({ data, cfg, parsers, fetchText, now = new Date(), prevHealth = {} }) {
-  const today = now.toISOString().slice(0, 10), horizon = new Date(now.getTime() + cfg.horizonDays * 864e5).toISOString().slice(0, 10);
+  // Dates are Wilmington (Eastern) calendar days, so an evening run never stamps tomorrow's date or drops tonight's events early.
+  const today = etDate(now), horizon = etDate(new Date(now.getTime() + cfg.horizonDays * 864e5));
   const health = {}, log = [];
   let events = data.events.filter((e) => e.source === 'curated'); // curated: kept as-is
   for (const f of cfg.feeds) {

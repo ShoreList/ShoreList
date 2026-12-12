@@ -4,10 +4,13 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { parsers } from './index.mjs';
 import { robotsAllows, isDuplicate, mergeDeduped, parseDt, makeId } from './lib.mjs';
-import { refresh } from '../refresh-core.mjs';
+import { refresh, etDate } from '../refresh-core.mjs';
+import { assess, report } from '../check-freshness.mjs';
 
 const fx = (n) => readFileSync(new URL('../fixtures/' + n, import.meta.url), 'utf8');
-const cfg = JSON.parse(readFileSync(new URL('../event-sources.json', import.meta.url), 'utf8'));
+const rawCfg = JSON.parse(readFileSync(new URL('../event-sources.json', import.meta.url), 'utf8'));
+// Parser and refresh tests cover every feed module, including ones switched off in production (enabled: false).
+const cfg = { ...rawCfg, feeds: rawCfg.feeds.map((f) => ({ ...f, enabled: true })) };
 const feed = (id) => cfg.feeds.find((f) => f.id === id);
 const ctx = { today: '2026-11-21', horizon: '2027-03-21' };
 const run = (id, file) => parsers[id].parse(fx(file), feed(id), ctx).filter((e) => e.end >= ctx.today && e.start <= ctx.horizon);
@@ -135,4 +138,41 @@ test('refresh: HTTP errors, HTML bodies and robots disallow all fail soft', asyn
   assert.match(out.health.sources['fort-fisher'].error, /HTTP 503/); assert.match(out.health.sources.battleship.error, /not an iCalendar/);
   assert.match(out.health.sources.riverwatch.error, /robots\.txt disallows/); assert.match(out.health.sources.cameron.error, /robots\.txt unavailable/);
   assert.equal(out.health.sources['wrightsville-town'].ok, true); assert.ok(out.data.events.some((e) => e.id === 'cur-1')); assert.ok(Object.keys(urls).length === cfg.feeds.length);
+});
+
+test('refresh dates use Wilmington time, so an evening run keeps tonight and stamps today', async () => {
+  assert.equal(etDate(new Date('2026-12-12T02:28:00Z')), '2026-12-11');
+  const data = { updated: '2026-12-10', events: [{ id: 'tonight', title: 'Tonight', start: '2026-12-11', end: '2026-12-11', source: 'curated' }] };
+  const out = await refresh({ data, cfg: { horizonDays: 30, feeds: [] }, parsers, fetchText: async () => ({ status: 404, text: '' }), now: new Date('2026-12-12T02:28:00Z') });
+  assert.equal(out.data.updated, '2026-12-11'); assert.ok(out.data.events.some((e) => e.id === 'tonight'));
+});
+
+test('freshness check alerts on stale data, long feed failures, stale deploys and dead official pages only', () => {
+  const ev = [{ id: 'a', title: 'A', start: '2026-12-12', end: '2026-12-12', source: 'curated' }];
+  const fcfg = { feeds: [{ id: 'x', name: 'Feed X' }, { id: 'y', name: 'Feed Y' }, { id: 'z', name: 'Feed Z' }] };
+  const health = { sources: {
+    x: { ok: false, error: 'HTTP 500', lastSuccess: '2026-12-09T09:00:00Z' },
+    y: { ok: false, error: 'HTTP 500', lastSuccess: '2026-12-11T14:00:00Z' },
+    z: { ok: false, error: 'not an iCalendar document', lastSuccess: null } } };
+  const ok = assess({ data: { updated: '2026-12-12', events: ev }, health: { sources: {} }, cfg: { feeds: [] }, today: '2026-12-12', live: { updated: '2026-12-12' } });
+  assert.deepEqual(ok.alerts, []);
+  const r = assess({ data: { updated: '2026-12-10', events: ev }, health, cfg: fcfg, today: '2026-12-12', live: { updated: '2026-12-09' },
+    links: [{ url: 'https://example.org/gone', status: 404, titles: ['A'] }, { url: 'https://example.org/slow', status: 0, titles: ['B'] }] });
+  assert.equal(r.alerts.length, 4); // stale data, Feed X 3 days, live behind repo, 404 page
+  // Just after midnight: yesterday's data and a live site one deploy behind are normal, not alerts.
+  const early = assess({ data: { updated: '2026-12-11', events: ev }, health: { sources: {} }, cfg: { feeds: [] }, today: '2026-12-12', etHour: 0, live: { updated: '2026-12-11' } });
+  assert.deepEqual(early.alerts, []); assert.ok(early.notes.some((n) => /not landed yet/.test(n)));
+  const deploying = assess({ data: { updated: '2026-12-12', events: ev }, health: { sources: {} }, cfg: { feeds: [] }, today: '2026-12-12', live: { updated: '2026-12-11' } });
+  assert.deepEqual(deploying.alerts, []); assert.ok(deploying.notes.some((n) => /still deploying/.test(n)));
+  assert.ok(r.alerts.some((a) => /Feed X/.test(a))); assert.ok(!r.alerts.some((a) => /Feed Y|Feed Z|slow/.test(a)));
+  assert.ok(r.notes.some((n) => /Feed Y/.test(n)) && r.notes.some((n) => /Feed Z: has never loaded/.test(n)));
+  assert.ok(assess({ data: { updated: '2026-12-12', events: [] }, health: { sources: {} }, cfg: { feeds: [] }, today: '2026-12-12' }).alerts.some((a) => /next 7 days/.test(a)));
+  assert.match(report(r, '2026-12-12'), /Needs attention/);
+});
+
+test('disabled feeds are skipped by the refresh', async () => {
+  const off = { horizonDays: 30, feeds: [{ ...cfg.feeds[0], enabled: false }] };
+  let calls = 0;
+  const out = await refresh({ data: { events: [] }, cfg: off, parsers, fetchText: async () => { calls++; return { status: 200, text: '' }; }, now: new Date('2026-12-12T10:00:00Z') });
+  assert.equal(calls, 0); assert.deepEqual(out.health.sources, {});
 });
