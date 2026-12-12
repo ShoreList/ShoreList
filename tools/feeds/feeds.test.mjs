@@ -159,6 +159,11 @@ test('freshness check alerts on stale data, long feed failures, stale deploys an
   const r = assess({ data: { updated: '2026-12-10', events: ev }, health, cfg: fcfg, today: '2026-12-12', live: { updated: '2026-12-09' },
     links: [{ url: 'https://example.org/gone', status: 404, titles: ['A'] }, { url: 'https://example.org/slow', status: 0, titles: ['B'] }] });
   assert.equal(r.alerts.length, 4); // stale data, Feed X 3 days, live behind repo, 404 page
+  // Just after midnight: yesterday's data and a live site one deploy behind are normal, not alerts.
+  const early = assess({ data: { updated: '2026-12-11', events: ev }, health: { sources: {} }, cfg: { feeds: [] }, today: '2026-12-12', etHour: 0, live: { updated: '2026-12-11' } });
+  assert.deepEqual(early.alerts, []); assert.ok(early.notes.some((n) => /not landed yet/.test(n)));
+  const deploying = assess({ data: { updated: '2026-12-12', events: ev }, health: { sources: {} }, cfg: { feeds: [] }, today: '2026-12-12', live: { updated: '2026-12-11' } });
+  assert.deepEqual(deploying.alerts, []); assert.ok(deploying.notes.some((n) => /still deploying/.test(n)));
   assert.ok(r.alerts.some((a) => /Feed X/.test(a))); assert.ok(!r.alerts.some((a) => /Feed Y|Feed Z|slow/.test(a)));
   assert.ok(r.notes.some((n) => /Feed Y/.test(n)) && r.notes.some((n) => /Feed Z: has never loaded/.test(n)));
   assert.ok(assess({ data: { updated: '2026-12-12', events: [] }, health: { sources: {} }, cfg: { feeds: [] }, today: '2026-12-12' }).alerts.some((a) => /next 7 days/.test(a)));

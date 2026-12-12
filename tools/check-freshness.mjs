@@ -14,10 +14,13 @@ const daysBetween = (a, b) => Math.round((Date.parse(b + 'T00:00:00Z') - Date.pa
 const addDays = (d, n) => new Date(Date.parse(d + 'T00:00:00Z') + n * DAY).toISOString().slice(0, 10);
 
 // Pure: decide alerts and notes from data already loaded. live = { updated } | { error } | null; links = [{ url, status, titles }].
-export function assess({ data, health, cfg, today, live = null, links = [] }) {
+// etHour: current hour in Wilmington. A run before noon may simply not have refreshed yet, so one missed day only alerts after noon.
+export function assess({ data, health, cfg, today, etHour = 23, live = null, links = [] }) {
   const alerts = [], notes = [];
   const upd = data.updated || '';
-  if (!upd || daysBetween(upd, today) >= 1) alerts.push(`Events data was last refreshed on ${upd || 'an unknown date'}; today is ${today}. The daily refresh did not run or did not commit.`);
+  const lag = upd ? daysBetween(upd, today) : 99;
+  if (lag >= 2 || (lag >= 1 && etHour >= 12)) alerts.push(`Events data was last refreshed on ${upd || 'an unknown date'}; today is ${today}. The daily refresh did not run or did not commit.`);
+  else if (lag >= 1) notes.push(`Events data is from ${upd}; today's refresh has not landed yet. Will alert if it is still missing after noon.`);
   for (const f of cfg.feeds) {
     if (f.enabled === false) continue;
     const h = (health.sources || {})[f.id];
@@ -30,7 +33,8 @@ export function assess({ data, health, cfg, today, live = null, links = [] }) {
   }
   if (live) {
     if (live.error) notes.push(`Could not read the live events data (${live.error}).`);
-    else if (live.updated && upd && live.updated < upd && daysBetween(live.updated, today) >= 1) alerts.push(`The live site still serves events data from ${live.updated} while the repo has ${upd}. The deploy may be failing.`);
+    else if (live.updated && upd && daysBetween(live.updated, upd) >= 1 && daysBetween(live.updated, today) >= 2) alerts.push(`The live site still serves events data from ${live.updated} while the repo has ${upd}. The deploy may be failing.`);
+    else if (live.updated && upd && live.updated < upd) notes.push(`The live site shows events data from ${live.updated}; the ${upd} update is still deploying.`);
   }
   for (const l of links) {
     if (l.status === 404 || l.status === 410) alerts.push(`Official page for ${l.titles.join(', ')} returns ${l.status}: ${l.url}. Check whether the event is cancelled or moved before it stays listed.`);
@@ -85,7 +89,8 @@ async function main() {
       links.push({ url, status, titles: [...new Set(titles)] });
     }
   }
-  const res = assess({ data, health, cfg, today, live, links });
+  const etHour = +new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', hourCycle: 'h23' }).format(new Date());
+  const res = assess({ data, health, cfg, today, etHour, live, links });
   const unreachable = links.filter((l) => l.status === 0 || l.status >= 500).length;
   if (unreachable) res.notes.push(`${unreachable} official event page(s) could not be reached today (timeouts or server errors); not treated as removed.`);
   const md = report(res, today);

@@ -39,7 +39,15 @@ jobs:
             git add -A events-data.json tools/feed-health.json events.html events this-weekend.html llms-full.txt sitemap.xml
             git commit -m "Refresh events feed"
             for i in 1 2 3; do
-              git pull --rebase --quiet origin main && git push && exit 0
+              if git pull --rebase --quiet origin main && git push; then exit 0; fi
+              # Another commit touched the same generated files: keep the fresh data, rebuild on top of the newest main.
+              git rebase --abort 2>/dev/null || true
+              cp events-data.json tools/feed-health.json "$RUNNER_TEMP/"
+              git fetch --quiet origin main && git reset --hard --quiet origin/main
+              cp "$RUNNER_TEMP/events-data.json" events-data.json && cp "$RUNNER_TEMP/feed-health.json" tools/feed-health.json
+              node tools/build-events-pages.mjs && node tools/build-llms.mjs
+              git add -A events-data.json tools/feed-health.json events.html events this-weekend.html llms-full.txt sitemap.xml
+              git diff --cached --quiet || git commit -m "Refresh events feed"
               sleep 10
             done
             echo "push failed after 3 tries"; exit 1

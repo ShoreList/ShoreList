@@ -9,7 +9,7 @@ export function etDate(d) {
 
 export async function refresh({ data, cfg, parsers, fetchText, now = new Date(), prevHealth = {} }) {
   // Dates are Wilmington (Eastern) calendar days, so an evening run never stamps tomorrow's date or drops tonight's events early.
-  const today = etDate(now), horizon = new Date(now.getTime() + cfg.horizonDays * 864e5).toISOString().slice(0, 10);
+  const today = etDate(now), horizon = etDate(new Date(now.getTime() + cfg.horizonDays * 864e5));
   const health = {}, log = [];
   let events = data.events.filter((e) => e.source === 'curated'); // curated: kept as-is
   for (const f of cfg.feeds) {
