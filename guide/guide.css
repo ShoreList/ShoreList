@@ -79,6 +79,8 @@ a{color:var(--navy)}
 .gh-links{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:auto;padding-top:8px}
 .gh-links a{min-height:44px;display:inline-flex;align-items:center;font-weight:500;text-decoration:none;border-bottom:1px solid var(--dune)}
 .gh-note{margin:0 0 14px;padding:12px 14px;background:#fff;border-left:3px solid var(--navy)}
+.gh-paid{margin:18px 0 6px;max-width:62ch;font-size:.98rem;line-height:1.55;color:rgba(14,31,51,.82)}
+.gh-paid a{color:var(--navy)}
 .sr-label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .gh-empty,.gh-soon{padding:28px 0 8px}
 .gh-soon h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.8rem,4vw,2.6rem);margin:0 0 10px}

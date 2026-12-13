@@ -6,6 +6,8 @@ Format: newest first. Each future entry: date, PR or action, what changed, evide
 
 ## 2026-12-13
 
+- Guides: each of the six free local guides ends its shop block with one line to the matching $14 PDF on /guides. The paid guide cards now have stable anchors. Set lines and gift card lines are unchanged. `sw.js` is `sl-v463-2026-12-13`. Rollback: revert this commit and bump `sw.js`.
+
 - Guides: the paid PDF guides page lists the six free local guides. `/guides/shark-tooth-hunting-wilmington-nc` redirects to the existing `/guide/` page. The printables index adds the Airlie Gardens visitor card PDF. The paid guide prices are unchanged. `sw.js` is `sl-v462-2026-12-13`. Rollback: revert this commit and bump `sw.js`.
 
 - Things to do: sailboat rides, paddleboard, beach chairs, beach picnics, and fishing charters each gain a three-card ShoreList collection strip. Cards, prices, and images come from shop-catalog.json. Each strip links the collection and says free US shipping on orders of $75 or more. `sw.js` is `sl-v461-2026-12-13`. Rollback: revert this commit and bump `sw.js`.
