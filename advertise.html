@@ -11,6 +11,7 @@
 <meta property="og:title" content="Advertise in Wilmington NC | ShoreList Spotlight"/><meta property="og:description" content="Advertise with ShoreList through a defined founding pilot: five approved finished-video placements, agreed dates and a written scope before payment."/><meta property="og:type" content="website"/><meta property="og:url" content="https://shorelist.net/advertise"/>
 <script>document.documentElement.className+=' js'</script>
 <script>
+if(location.origin==='https://shorelist.net'){
 window.addEventListener('load',function(){
   function load(){
     if(document.querySelector('script[data-sl-ga]'))return;
@@ -23,8 +24,9 @@ window.addEventListener('load',function(){
   document.addEventListener('pointerdown',load,{once:true,passive:true});
   setTimeout(function(){if(window.requestIdleCallback)requestIdleCallback(load);else load();},5000);
 });
+}
 </script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EN91RH3PZV');</script>
+<script>if(location.origin==='https://shorelist.net'){window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments);};window.gtag('js',new Date());window.gtag('config','G-EN91RH3PZV');}</script>
 <meta property="og:image" content="https://shorelist.net/img/og/sl-wb-aerial-1200x630.jpg"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:alt" content="Aerial view of Wrightsville Beach and Banks Channel"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:image" content="https://shorelist.net/img/og/sl-wb-aerial-1200x630.jpg"/>
 <link rel="icon" href="/favicon.ico"/><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"/>
 <link rel="manifest" href="/manifest.webmanifest"/>

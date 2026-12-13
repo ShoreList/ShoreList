@@ -143,3 +143,58 @@ for (const page of ['wilmington-nc-web-design', 'wilmington-nc-logo-design']) te
   h.pick('not an offered service'); assert.equal(h.elements.service.value, original); h.pick('Not sure yet'); assert.equal(h.elements.service.value, 'Not sure yet'); h.pick(original);
   h.events.length = 0; h.fill(); h.submit(); await tick(); assert.equal(JSON.parse(h.requests[0].body).service, original); assert.equal(h.events.filter(e => e[1] === 'generate_lead').length, 0);
 });
+
+// Run the actual page analytics blocks: no substituted production-loader implementation.
+function analyticsFixture(page, origin, options = {}) {
+  const html = readFileSync(join(root, page + '.html'), 'utf8');
+  const blocks = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)]
+    .map(match => match[1]).filter(source => source.includes('googletagmanager.com/gtag/js') || source.includes("gtag('config'"));
+  assert.equal(blocks.length, 2, 'execute both actual inline analytics blocks');
+  const windowEvents = [], documentEvents = [], timers = [], idle = [], tags = [];
+  if (options.existingTag) tags.push({ attributes: { 'data-sl-ga': '1' }, src: 'existing-tag-fixture' });
+  const document = {
+    querySelector(selector) { assert.equal(selector, 'script[data-sl-ga]'); return tags.find(tag => tag.attributes['data-sl-ga']) || null; },
+    createElement(name) { assert.equal(name, 'script'); return { attributes: {}, setAttribute(key, value) { this.attributes[key] = value; } }; },
+    head: { appendChild(tag) { tags.push(tag); } },
+    addEventListener(name, callback, eventOptions) { documentEvents.push({ name, callback, eventOptions }); }
+  };
+  const context = { document, location: { origin },
+    addEventListener(name, callback) { windowEvents.push({ name, callback }); },
+    setTimeout(callback, delay) { timers.push({ callback, delay }); }
+  };
+  context.window = context;
+  if (!options.noIdle) context.requestIdleCallback = callback => idle.push(callback);
+  for (const source of blocks) runInNewContext(source, context);
+  return { context, windowEvents, documentEvents, timers, idle, tags,
+    load() { for (const event of windowEvents) if (event.name === 'load') event.callback(); },
+    pointer() { for (const event of documentEvents) if (event.name === 'pointerdown') event.callback(); },
+    timer() { for (const event of timers) event.callback(); },
+    flushIdle() { for (const callback of idle) callback(); }
+  };
+}
+for (const page of ['business', 'advertise']) {
+  test(page + ': actual inline analytics stay inactive on preview, localhost and other noncanonical origins', () => {
+    for (const origin of ['https://deploy-preview-999--example.netlify.app', 'http://localhost:3000', 'http://127.0.0.1:8080', 'http://shorelist.net', 'https://shorelist.net.example.invalid']) {
+      const h = analyticsFixture(page, origin); h.load(); h.pointer(); h.timer(); h.flushIdle();
+      assert.equal(h.context.gtag, undefined, origin); assert.equal(h.context.dataLayer, undefined, origin);
+      assert.equal(h.windowEvents.length, 0, origin + ': no load listener registered'); assert.equal(h.documentEvents.length, 0, origin + ': no pointer listener registered');
+      assert.equal(h.timers.length, 0, origin); assert.equal(h.idle.length, 0, origin); assert.equal(h.tags.length, 0, origin);
+    }
+  });
+  test(page + ': canonical analytics configure once and pointer/timer/idle loading is deduplicated', () => {
+    const h = analyticsFixture(page, 'https://shorelist.net');
+    assert.equal(h.context.dataLayer.filter(args => args[0] === 'js').length, 1);
+    const configs = h.context.dataLayer.filter(args => args[0] === 'config'); assert.equal(configs.length, 1); assert.equal(configs[0][1], 'G-EN91RH3PZV');
+    assert.equal(h.tags.length, 0, 'loading is deferred'); h.load();
+    assert.equal(h.timers.length, 1); assert.equal(h.timers[0].delay, 5000);
+    assert.equal(h.documentEvents.length, 1); assert.equal(h.documentEvents[0].name, 'pointerdown'); assert.equal(h.documentEvents[0].eventOptions.once, true); assert.equal(h.documentEvents[0].eventOptions.passive, true);
+    h.pointer(); h.pointer(); h.timer(); h.flushIdle();
+    assert.equal(h.tags.length, 1); assert.equal(h.tags[0].src, 'https://www.googletagmanager.com/gtag/js?id=G-EN91RH3PZV'); assert.equal(h.tags[0].async, true); assert.equal(h.tags[0].attributes['data-sl-ga'], '1');
+    assert.equal(h.context.dataLayer.filter(args => args[0] === 'config').length, 1);
+  });
+  test(page + ': canonical idle fallback and an existing analytics tag preserve single loading', () => {
+    const idleFirst = analyticsFixture(page, 'https://shorelist.net'); idleFirst.load(); idleFirst.timer(); assert.equal(idleFirst.tags.length, 0); idleFirst.flushIdle(); idleFirst.pointer(); assert.equal(idleFirst.tags.length, 1);
+    const noIdle = analyticsFixture(page, 'https://shorelist.net', { noIdle: true }); noIdle.load(); noIdle.timer(); noIdle.pointer(); assert.equal(noIdle.tags.length, 1);
+    const existing = analyticsFixture(page, 'https://shorelist.net', { existingTag: true }); existing.load(); existing.pointer(); existing.timer(); existing.flushIdle(); assert.equal(existing.tags.length, 1); assert.equal(existing.tags[0].src, 'existing-tag-fixture');
+  });
+}
