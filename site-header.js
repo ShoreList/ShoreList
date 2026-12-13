@@ -34,7 +34,7 @@
     var business = p === '/business' || p === '/advertise';
     if (!business) html += '<a href="/things-to-do" class="sl-cta">Book an Experience</a>';
     html += '</div>';
-    if (p === '/business') html += '<a class="sb-start-link" href="/advertise#start">Start online</a>';
+    if (p === '/business') html += '<a class="sb-start-link" href="/advertise#enquire">Start online</a>';
     if (p === '/advertise') html += '<a class="sb-start-link" href="#enquire" data-bz-pick="Help choosing a service">Start online</a>';
     nav.innerHTML = html;
     nav.classList.add('sl-hdr');
