@@ -37,6 +37,8 @@ for (const file of ['shop.html', 'gift-guide.html']) {
 }
 const sm = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
 for (const m of sm.matchAll(/\/shop\/products\/([a-z0-9-]+)/g)) add(m[1]);
+const setsFile = JSON.parse(fs.readFileSync(path.join(root, 'shop-sets.json'), 'utf8'));
+for (const set of setsFile.sets || []) for (const handle of set.handles || []) add(handle);
 
 async function statusOf(handle) {
   const url = `${STORE}/products/${handle}.js`;
