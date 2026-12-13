@@ -88,6 +88,9 @@ a{color:var(--navy)}
 .gh-chapters a{display:flex;flex-direction:column;justify-content:flex-end;min-height:140px;padding:18px;text-decoration:none;background:var(--navy);color:var(--sail)}
 .gh-plan{margin:8px 2px 0;font-size:.92rem;line-height:1.45;color:rgba(14,31,51,.82)}
 .gh-plan a{color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+.gh-rush{margin:18px 2px 0;font-size:.92rem;line-height:1.45}
+.gh-rush a{color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+html[data-rush="off"] .gh-rush{display:none}
 .gh-chapters .gh-plan a{display:inline;min-height:44px;padding:0;background:none;color:var(--navy);font-family:var(--sans);font-size:inherit;text-decoration:underline;text-underline-offset:3px}
 .gh-chapters a strong{font-family:var(--serif);font-weight:400;font-size:1.45rem}
 .gh-chapters a span{color:var(--dune);font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}

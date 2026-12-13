@@ -6,6 +6,8 @@ Format: newest first. Each future entry: date, PR or action, what changed, evide
 
 ## 2026-12-13
 
+- Guides and printables: a last-minute gift line shows through December 24, 2026 Eastern, then hides. It links the $35 three-guide pack. `sw.js` is `sl-v468-2026-12-13`. Rollback: revert this commit and bump `sw.js`.
+
 - Homepage: the map is gone. Under the hero, a coastal launchpad, a 30-second day and gift matcher, and a shop with real prices. `sw.js` is `sl-v467-2026-12-13`. Rollback: revert this commit and bump `sw.js`.
 
 - Printables: each free 4 x 6 card on the index names the matching $14 PDF guide, and the page ends with a line to pick any 3 guides for $35. `sw.js` is `sl-v466-2026-12-13`. Rollback: revert this commit and bump `sw.js`.
