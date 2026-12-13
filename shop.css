@@ -96,8 +96,8 @@ a.hero-img:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
   .hero-cta .sbtn{min-height:48px;padding:0 16px}
   .hero-start{margin:14px 0 0}
   .hero-start-grid{gap:12px 8px}
-  .hero-img{aspect-ratio:16/10;max-height:38vh}
-  .hero-img img{width:100%;height:auto;aspect-ratio:16/10;max-height:38vh;object-fit:cover}
+  .hero-img{position:relative;display:block;width:100%;height:220px;min-height:220px;max-height:220px;aspect-ratio:auto;overflow:hidden}
+  .hero-img img{position:absolute;inset:0;width:100%;height:100%;max-height:none;aspect-ratio:auto;object-fit:cover}
 }
 
 /* sections */

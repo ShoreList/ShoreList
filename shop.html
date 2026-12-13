@@ -190,8 +190,8 @@ body.shop .card .ph{box-shadow:inset 0 0 0 1px transparent;transition:box-shadow
 @media(max-width:899px){
   body.shop .hero-in{display:flex;flex-direction:column}
   body.shop .hero-txt{order:1;padding-bottom:8px}
-  body.shop .hero-img{order:2;width:100%;aspect-ratio:16/10;max-height:38vh}
-  body.shop .hero-img img{width:100%;height:auto;aspect-ratio:16/10;max-height:38vh;object-fit:cover}
+  body.shop .hero-img{order:2;position:relative;display:block;width:100%;height:220px;min-height:220px;max-height:220px;aspect-ratio:auto;overflow:hidden}
+  body.shop .hero-img img{position:absolute;inset:0;width:100%;height:100%;max-height:none;aspect-ratio:auto;object-fit:cover}
   body.shop .hero-start{order:3}
   body.shop .hero h1{font-size:1.85rem}
 }
@@ -229,6 +229,39 @@ body.shop .card .ph{box-shadow:inset 0 0 0 1px transparent;transition:box-shadow
   <div class="sl-tools"><button type="button" class="sl-srch" aria-label="Search ShoreList"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>Search</span></button><button type="button" class="sl-bag" aria-label="Open your bag">Bag</button></div>
   <button type="button" class="sl-burger" aria-label="Open menu" aria-expanded="false" aria-controls="sl-links"><span></span><span></span><span></span></button>
 </nav>
+<header class="hero" id="top">
+  <div class="hero-in">
+    <div class="hero-txt">
+      <p class="kicker">The ShoreList Shop</p>
+      <h1>Wilmington and Wrightsville Beach apparel and gifts</h1>
+      <p class="lead">Goods from Wilmington&rsquo;s coast. Two stores, one bag: ShoreList Originals, made to order with our beach towns on them, and Gear and Home for the house and the beach.</p>
+      <div class="hero-cta"><a class="sbtn" href="#featured" id="heroShop">Shop Bestsellers</a><a class="sbtn ghost" href="#gift-card">Send a Gift Card</a><a class="sbtn ghost" href="/shop/books">Shop Books</a></div>
+      <p class="shop-trust">Free Shipping $75+ <span aria-hidden="true">&middot;</span> 10% Off Coastal Pairs <span aria-hidden="true">&middot;</span> Instant Gift Cards</p>
+    </div>
+    <figure class="hero-img"><picture><source type="image/avif" srcset="/img/shop/shorelist-photo-shore-800-86efc71a.avif 800w, /img/shop/shorelist-photo-shore-1133-526435c5.avif 1133w" sizes="(min-width:900px) 43vw, 100vw"><img src="/img/shop/shorelist-photo-shore-1133-47c0b555.webp" srcset="/img/shop/shorelist-photo-shore-800-a04ec452.webp 800w, /img/shop/shorelist-photo-shore-1133-47c0b555.webp 1133w" sizes="(min-width:900px) 43vw, 100vw" alt="Waves breaking under a peach and lavender sky, with seabirds overhead" width="1600" height="1000" fetchpriority="high" loading="eager" decoding="sync"></picture><figcaption class="hero-cr">Photo: ShoreList, all rights reserved</figcaption></figure>
+    <section class="hero-start" id="featured" aria-labelledby="wbFeatH">
+      <nav class="shop-stores" aria-label="The two ShoreList stores"><a href="#originals"><b>ShoreList Originals</b><span>Beach names, landmarks and the ShoreList mark</span></a><a href="#gear-home"><b>Gear and Home</b><span>Unbranded pieces, picked by ShoreList</span></a></nav>
+<!--SHOP-STATIC:cats-->
+<nav class="shop-cats" aria-label="Shop by category"><span>Shop by</span><a href="/shop/christmas">Christmas</a><a href="/shop/azalea-festival">Azalea Fest</a><a href="/shop/summer">Summer</a><a href="/shop/gear-and-gifts">Gear and Gifts</a><a href="/shop/coastal-home-decor">Home Decor</a><a href="/shop/winter-gear">Winter Gear</a><a href="/shop/surf">Surf</a></nav>
+<!--/SHOP-STATIC:cats-->
+      <p class="shop-front-delivery">Free US shipping on orders of $75 or more, Gear and Home included. Originals are made to order. Tax and the delivery estimate are shown at checkout.</p>
+      <div class="hero-start-h"><h2 id="wbFeatH">Start here</h2><a class="tlink" href="#results">Shop everything</a></div>
+      <div class="grid hero-start-grid" id="wbFeat">
+<!--SHOP-STATIC:wbfeat-->
+<article class="card"><div class="ph" data-qv="the-sloop-embroidered-crewneck-wrightsville-beach"><img class="p1" src="/shop-art/sloop-crewneck-480-1795318122.jpg" alt="Studio photo of the Wrightsville Beach Crewneck, Sloop Embroidery." fetchpriority="low" loading="lazy" decoding="async" width="800" height="1000"/></div><div class="bd"><h3><a href="/shop/products/the-sloop-embroidered-crewneck-wrightsville-beach" data-qv="the-sloop-embroidered-crewneck-wrightsville-beach" aria-haspopup="dialog">Wrightsville Beach Crewneck</a></h3><div class="row"><span class="price">From $72</span></div><p class="made-note">A little sloop under sail stitched on the chest, with WB for Wrightsville Beach beneath it.</p></div></article>
+<article class="card"><div class="ph" data-qv="the-blue-crab-embroidered-crewneck-kure-beach"><img class="p1" src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/17367446352125890490_2048_480x.jpg?v=1795668925" alt="Studio photo of the Kure Beach Blue Crab Embroidered Crewneck." fetchpriority="low" loading="lazy" decoding="async" width="800" height="1000"/></div><div class="bd"><h3><a href="/shop/products/the-blue-crab-embroidered-crewneck-kure-beach" data-qv="the-blue-crab-embroidered-crewneck-kure-beach" aria-haspopup="dialog">Kure Beach Blue Crab Embroidered Crewneck</a></h3><div class="row"><span class="price">From $72</span></div><p class="made-note">An Atlantic blue crab stitched small on the chest of a crewneck, in white or chalky mint.</p></div></article>
+<article class="card"><div class="ph" data-qv="airlie-oak-framed-art-print-wrightsville-beach-and-wilmington"><img class="p1" src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/18372799870615515575_2048_480x.jpg" alt="Studio photo of the Airlie Oak Art Print, Wilmington NC." fetchpriority="low" loading="lazy" decoding="async" width="800" height="1000"/></div><div class="bd"><h3><a href="/shop/products/airlie-oak-framed-art-print-wrightsville-beach-and-wilmington" data-qv="airlie-oak-framed-art-print-wrightsville-beach-and-wilmington" aria-haspopup="dialog">Airlie Oak Art Print</a></h3><div class="row"><span class="price">From $84</span></div><p class="made-note">A framed art print of the Airlie Oak, the roughly 500 year old Southern live oak at Airlie Gardens in Wilmington NC, set like a botanical plate on warm ivory with a Wrightsville Beach and Wilmington caption. Made to order.</p></div></article>
+<article class="card"><div class="ph" data-qv="wrightsville-beach-hoodie-varsity"><img class="p1" src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/2994141325846479500_2048_480x.jpg?v=1795827218" alt="Studio mockup of the Wrightsville Beach Hoodie, Varsity Fleece, with a small sailboat crest on the left chest." fetchpriority="low" loading="lazy" decoding="async" width="800" height="1000"/></div><div class="bd"><h3><a href="/shop/products/wrightsville-beach-hoodie-varsity" data-qv="wrightsville-beach-hoodie-varsity" aria-haspopup="dialog">Wrightsville Beach Hoodie</a></h3><div class="row"><span class="price">From $73</span></div><p class="made-note">A small crest on the left chest, with WRIGHTSVILLE BEACH around a sailboat and a red flag, on a garment-dyed heavyweight hoodie. True Navy or Denim.</p></div></article>
+<article class="card"><div class="ph" data-qv="wrightsville-beach-tee-varsity"><img class="p1" src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/17468496152942394856_2048_480x.jpg?v=1795827478" alt="Studio mockup of the Wrightsville Beach T-Shirt, Varsity Tee in Blue Spruce, with a small sailboat crest on the left chest." fetchpriority="low" loading="lazy" decoding="async" width="800" height="1000"/></div><div class="bd"><h3><a href="/shop/products/wrightsville-beach-tee-varsity" data-qv="wrightsville-beach-tee-varsity" aria-haspopup="dialog">Wrightsville Beach T-Shirt</a></h3><div class="row"><span class="price">From $41</span></div><p class="made-note">A small crest on the left chest, with WRIGHTSVILLE BEACH around a sailboat and a red flag, on a garment-dyed tee. The back has a small flag with WRIGHTSVILLE BEACH under it. Blue Jean or Blue Spruce.</p></div></article>
+<!--/SHOP-STATIC:wbfeat-->
+      </div>
+<!--SHOP-STATIC:cards-->
+
+<!--/SHOP-STATIC:cards-->
+    </section>
+  </div>
+</header>
+
 <!--HOME-CSS:start--><style id="home-css">
 /* Cinematic hero + widgets. Loaded after shorelist.css. */
 .hero.hero-cine{background:#0E1F33!important;color:#fff;min-height:100svh;padding-top:110px;overflow:hidden}
@@ -744,8 +777,8 @@ a.hero-img:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
   .hero-cta .sbtn{min-height:48px;padding:0 16px}
   .hero-start{margin:14px 0 0}
   .hero-start-grid{gap:12px 8px}
-  .hero-img{aspect-ratio:16/10;max-height:38vh}
-  .hero-img img{width:100%;height:auto;aspect-ratio:16/10;max-height:38vh;object-fit:cover}
+  .hero-img{position:relative;display:block;width:100%;height:220px;min-height:220px;max-height:220px;aspect-ratio:auto;overflow:hidden}
+  .hero-img img{position:absolute;inset:0;width:100%;height:100%;max-height:none;aspect-ratio:auto;object-fit:cover}
 }
 
 /* sections */
@@ -1056,38 +1089,7 @@ body{padding-bottom:88px}
 body:not(.home):not(.pg-home) .dock{display:none!important}
 .sl-sky{z-index:-1!important}
 </style><!--HOME-CSS:end-->
-<header class="hero" id="top">
-  <div class="hero-in">
-    <div class="hero-txt">
-      <p class="kicker">The ShoreList Shop</p>
-      <h1>Wilmington and Wrightsville Beach apparel and gifts</h1>
-      <p class="lead">Goods from Wilmington&rsquo;s coast. Two stores, one bag: ShoreList Originals, made to order with our beach towns on them, and Gear and Home for the house and the beach.</p>
-      <div class="hero-cta"><a class="sbtn" href="#featured" id="heroShop">Shop Bestsellers</a><a class="sbtn ghost" href="#gift-card">Send a Gift Card</a><a class="sbtn ghost" href="/shop/books">Shop Books</a></div>
-      <p class="shop-trust">Free Shipping $75+ <span aria-hidden="true">&middot;</span> 10% Off Coastal Pairs <span aria-hidden="true">&middot;</span> Instant Gift Cards</p>
-    </div>
-    <figure class="hero-img"><picture><source type="image/avif" srcset="/img/shop/shorelist-photo-shore-800-86efc71a.avif 800w, /img/shop/shorelist-photo-shore-1133-526435c5.avif 1133w" sizes="(min-width:900px) 43vw, 100vw"><img src="/img/shop/shorelist-photo-shore-1133-47c0b555.webp" srcset="/img/shop/shorelist-photo-shore-800-a04ec452.webp 800w, /img/shop/shorelist-photo-shore-1133-47c0b555.webp 1133w" sizes="(min-width:900px) 43vw, 100vw" alt="Waves breaking under a peach and lavender sky, with seabirds overhead" width="1600" height="1000" fetchpriority="high" loading="eager" decoding="async"></picture><figcaption class="hero-cr">Photo: ShoreList, all rights reserved</figcaption></figure>
-    <section class="hero-start" id="featured" aria-labelledby="wbFeatH">
-      <nav class="shop-stores" aria-label="The two ShoreList stores"><a href="#originals"><b>ShoreList Originals</b><span>Beach names, landmarks and the ShoreList mark</span></a><a href="#gear-home"><b>Gear and Home</b><span>Unbranded pieces, picked by ShoreList</span></a></nav>
-<!--SHOP-STATIC:cats-->
-<nav class="shop-cats" aria-label="Shop by category"><span>Shop by</span><a href="/shop/christmas">Christmas</a><a href="/shop/azalea-festival">Azalea Fest</a><a href="/shop/summer">Summer</a><a href="/shop/gear-and-gifts">Gear and Gifts</a><a href="/shop/coastal-home-decor">Home Decor</a><a href="/shop/winter-gear">Winter Gear</a><a href="/shop/surf">Surf</a></nav>
-<!--/SHOP-STATIC:cats-->
-      <p class="shop-front-delivery">Free US shipping on orders of $75 or more, Gear and Home included. Originals are made to order. Tax and the delivery estimate are shown at checkout.</p>
-      <div class="hero-start-h"><h2 id="wbFeatH">Start here</h2><a class="tlink" href="#results">Shop everything</a></div>
-      <div class="grid hero-start-grid" id="wbFeat">
-<!--SHOP-STATIC:wbfeat-->
-<article class="card"><div class="ph" data-qv="the-sloop-embroidered-crewneck-wrightsville-beach"><img class="p1" src="/shop-art/sloop-crewneck-480-1795318122.jpg" alt="Studio photo of the Wrightsville Beach Crewneck, Sloop Embroidery." fetchpriority="low" loading="lazy" decoding="async" width="800" height="1000"/></div><div class="bd"><h3><a href="/shop/products/the-sloop-embroidered-crewneck-wrightsville-beach" data-qv="the-sloop-embroidered-crewneck-wrightsville-beach" aria-haspopup="dialog">Wrightsville Beach Crewneck</a></h3><div class="row"><span class="price">From $72</span></div><p class="made-note">A little sloop under sail stitched on the chest, with WB for Wrightsville Beach beneath it.</p></div></article>
-<article class="card"><div class="ph" data-qv="the-blue-crab-embroidered-crewneck-kure-beach"><img class="p1" src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/17367446352125890490_2048_480x.jpg?v=1795668925" alt="Studio photo of the Kure Beach Blue Crab Embroidered Crewneck." fetchpriority="low" loading="lazy" decoding="async" width="800" height="1000"/></div><div class="bd"><h3><a href="/shop/products/the-blue-crab-embroidered-crewneck-kure-beach" data-qv="the-blue-crab-embroidered-crewneck-kure-beach" aria-haspopup="dialog">Kure Beach Blue Crab Embroidered Crewneck</a></h3><div class="row"><span class="price">From $72</span></div><p class="made-note">An Atlantic blue crab stitched small on the chest of a crewneck, in white or chalky mint.</p></div></article>
-<article class="card"><div class="ph" data-qv="airlie-oak-framed-art-print-wrightsville-beach-and-wilmington"><img class="p1" src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/18372799870615515575_2048_480x.jpg" alt="Studio photo of the Airlie Oak Art Print, Wilmington NC." fetchpriority="low" loading="lazy" decoding="async" width="800" height="1000"/></div><div class="bd"><h3><a href="/shop/products/airlie-oak-framed-art-print-wrightsville-beach-and-wilmington" data-qv="airlie-oak-framed-art-print-wrightsville-beach-and-wilmington" aria-haspopup="dialog">Airlie Oak Art Print</a></h3><div class="row"><span class="price">From $84</span></div><p class="made-note">A framed art print of the Airlie Oak, the roughly 500 year old Southern live oak at Airlie Gardens in Wilmington NC, set like a botanical plate on warm ivory with a Wrightsville Beach and Wilmington caption. Made to order.</p></div></article>
-<article class="card"><div class="ph" data-qv="wrightsville-beach-hoodie-varsity"><img class="p1" src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/2994141325846479500_2048_480x.jpg?v=1795827218" alt="Studio mockup of the Wrightsville Beach Hoodie, Varsity Fleece, with a small sailboat crest on the left chest." fetchpriority="low" loading="lazy" decoding="async" width="800" height="1000"/></div><div class="bd"><h3><a href="/shop/products/wrightsville-beach-hoodie-varsity" data-qv="wrightsville-beach-hoodie-varsity" aria-haspopup="dialog">Wrightsville Beach Hoodie</a></h3><div class="row"><span class="price">From $73</span></div><p class="made-note">A small crest on the left chest, with WRIGHTSVILLE BEACH around a sailboat and a red flag, on a garment-dyed heavyweight hoodie. True Navy or Denim.</p></div></article>
-<article class="card"><div class="ph" data-qv="wrightsville-beach-tee-varsity"><img class="p1" src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/17468496152942394856_2048_480x.jpg?v=1795827478" alt="Studio mockup of the Wrightsville Beach T-Shirt, Varsity Tee in Blue Spruce, with a small sailboat crest on the left chest." fetchpriority="low" loading="lazy" decoding="async" width="800" height="1000"/></div><div class="bd"><h3><a href="/shop/products/wrightsville-beach-tee-varsity" data-qv="wrightsville-beach-tee-varsity" aria-haspopup="dialog">Wrightsville Beach T-Shirt</a></h3><div class="row"><span class="price">From $41</span></div><p class="made-note">A small crest on the left chest, with WRIGHTSVILLE BEACH around a sailboat and a red flag, on a garment-dyed tee. The back has a small flag with WRIGHTSVILLE BEACH under it. Blue Jean or Blue Spruce.</p></div></article>
-<!--/SHOP-STATIC:wbfeat-->
-      </div>
-<!--SHOP-STATIC:cards-->
 
-<!--/SHOP-STATIC:cards-->
-    </section>
-  </div>
-</header>
 <main id="main">
   <div class="wrap">
     <header class="store-head" id="originals"><div class="shop-rule" aria-hidden="true"><i></i><i></i><i></i></div><p class="store-kick">Our own designs</p><h2>ShoreList Originals</h2><p>Beach names and landmarks, stitched or printed after you order. Gear and Home, farther down, is unbranded and chosen for the house and the beach.</p></header>
