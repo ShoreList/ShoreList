@@ -1,0 +1,34 @@
+name: Verify exact Business mobile budgets
+on:
+  pull_request:
+    branches: [fix/business-clear-next-step]
+permissions:
+  contents: read
+jobs:
+  exact-mobile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify unchanged preview runtime bytes and audit both routes
+        run: |
+          sha256sum -c <<'CHECKSUM'
+          1146a9a8e15f0f5b5f2da6e122853eba28b9bc78e63cbab88bf332b1321fe328  business.html
+          b4dd183e040d79cd715044659340aaa2fffef23b6187f82d18bdc68f8b1e4a73  advertise.html
+          e734fae43bc15c147b1d9a0e52318f3b63695a4bdb927447ba1bfd6ce6cc75f2  business-offers.css
+          6ba2a5c6b4697563618180c17bc8f8107a556caa4d35f6be03e55db863666f41  idle-boot.js
+          CHECKSUM
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const s = fs.readFileSync('tools/lighthouse-budget.mjs','utf8');
+          const edited = s.replace(/const PAGES = \[[\s\S]*?\n\];/, `const PAGES = [
+            ['/business.html', { performance: 90, accessibility: 98, 'best-practices': 90, seo: 100 }],
+            ['/advertise.html', { performance: 90, accessibility: 98, 'best-practices': 90, seo: 100 }],
+          ];`);
+          if (edited === s) throw Error('Budget route selector did not match');
+          fs.writeFileSync('/tmp/shore-route-gate.mjs',edited);
+          NODE
+          node /tmp/shore-route-gate.mjs
