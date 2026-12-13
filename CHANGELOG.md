@@ -6,6 +6,8 @@ Format: newest first. Each future entry: date, PR or action, what changed, evide
 
 ## 2026-12-13
 
+- Homepage: the search control and coastal pal stay in a clear lane beside the tiles, the field-guide tile hides the cover title, the surf tile fits air, surf, and water, and the matcher intro is sailcloth on navy. `sw.js` is `sl-v473-2026-12-13`. Rollback: revert this commit and bump `sw.js`.
+
 - Coastal pal: with no paid model key, questions go to ShoreList's Workers AI guide, with the last eight turns and a pal id. World questions stay general. Wilmington, beach, shop, and tour questions still add ShoreList cards, and shop cards keep the Shopify studio image and catalog price. Voice uses the Deepgram Aura-2 endpoint, with browser speech only if that call fails. The portrait still clears the homepage dock. `sw.js` is `sl-v472-2026-12-13`. Evidence: `node --test tools/test-coastal-pal.cjs` exit 0 (16 pass); `node tools/check-site.mjs` exit 0; `node tools/check-keywords.mjs` exit 0; `node tools/thin-content-gate.mjs --site . --entities tools/local-entities.json --warn-only` exit 0. Rollback: revert this commit and bump `sw.js`.
 
 - Homepage: the launchpad is cinematic glass over real photography, shop tabs show one panel, and the search pill and coastal pal clear the dock. `sw.js` is `sl-v471-2026-12-13`. Rollback: revert this commit and bump `sw.js`.
