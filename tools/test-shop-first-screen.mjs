@@ -39,6 +39,31 @@ try{
     assert.equal(m.heroHref,'#featured','main CTA points at real products');
     assert.match(m.productHref||'',/^\/shop\/products\//,'featured product has a real item path');
     assert.match(m.headline,/Coastal apparel and gifts/,'headline clearly communicates the shop');
+    // Functional controls: widgets use real catalog links; marketing consent cannot be implicit.
+    await page.click('[data-compass="art"]');
+    const art=await page.evaluate(()=>({
+      selected:document.querySelector('[data-compass="art"]').getAttribute('aria-pressed'),
+      href:document.querySelector('#shopCompassLink').getAttribute('href'),
+      copy:document.querySelector('#shopCompassName').textContent.trim()
+    }));
+    assert.equal(art.selected,'true','art choice selected');
+    assert.match(art.href,/^(\/shop\/products\/|\/prints)/,'art choice goes to a real product or directory');
+    await page.click('[data-compass="gift"]');
+    assert.equal(await page.$eval('#shopCompassLink',el=>el.getAttribute('href')),'#gift-card','gift-card link is real');
+    await page.click('[data-compass="apparel"]');
+    assert.match(await page.$eval('#shopCompassLink',el=>el.getAttribute('href')),/^\/shop\/products\//,'apparel recommendations come from existing cards');
+    const form=await page.evaluate(()=>{
+      const c=document.getElementById('dropConsent'),f=document.getElementById('dropForm');
+      return {unchecked:!c.checked,required:c.required,method:f.method,action:f.action,hasPolicy:!!f.querySelector('.sl-optin-consent a[href="/legal"]'),
+        text:document.getElementById('dropH').textContent.trim(),hasGlossary:!!document.getElementById('shopCompass')};
+    });
+    assert.ok(form.unchecked && form.required && form.hasPolicy && form.hasGlossary, 'honest optional marketing request with explicit consent');
+    assert.equal(form.method,'post','no personal data in a GET URL');
+    assert.ok(form.action.startsWith('https://formspree.io/'),'lead request still has configured provider');
+    await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}]);
+    assert.equal(await page.$eval('.hero-img',el=>getComputedStyle(el,'::after').animationName),'none','motion adapts to accessibility setting');
+    console.log('GLASS_PASS '+width+'px '+JSON.stringify({art:art.href,consent:form.required,widget:true}));
+    await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'no-preference'}]);
     console.log('PASS '+width+'px '+JSON.stringify(m));
     // PR-only evidence: exact viewport screenshot from the same Chromium QA run.
     // Never logs a screenshot on the main-branch CI run.
