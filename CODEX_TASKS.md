@@ -15,8 +15,15 @@ Legend: P0 launch-critical (do before 5 PM Thu), P1 this week, P2 soon, P3 hygie
 
 ### T-books Dedicated Books storefront at /shop/books
 - Owner: Grok/cursor/shop-books-storefront-cd04
-- Files: `shop/books/index.html`, `shop.html`, `tools/build-shop-static.mjs`, `tools/build-search-index.mjs`, `sitemap.xml`, `search-index.json`, `sw.js`, `CHANGELOG.md`, `CODEX_TASKS.md`.
+- Files: `shop/books.html`, `shop.html`, `tools/build-shop-static.mjs`, `tools/build-search-index.mjs`, `sitemap.xml`, `search-index.json`, `sw.js`, `CHANGELOG.md`, `CODEX_TASKS.md`.
 - Do: coastal Books page for digital editions and paperback editions in production. Book 1 is the live $13.99 EPUB and 6x9 PDF. No invented paperback price, ISBN, or buy button.
+
+### T-books-route Accessible canonical Books route (PR #620 continuation)
+- Owner: ChatGPT/fix/books-route-root-integration, continuing Grok/cursor/shop-books-direct-200-cd04 under the owner's engineering takeover.
+- Files: `shop/books.html` (renamed from `shop/books/index.html`), `sw.js`, `sitemap.xml`, `CODEX_TASKS.md`, `CHANGELOG.md`.
+- Do: serve `/shop/books` directly and give all four existing gallery radio controls accessible names. Preserve the existing product, price, artwork, checkout targets and all preceding newsletter fixes.
+- Evidence: independent source review 97/100; 75/75 browser assertions across 320/390/1280 with JavaScript on and off; three matched mobile runs per version retain performance 100 and improve accessibility 95 to 100. Final integration, CI and hosted/production parity are required before release. Revenue and paid delivery remain UNKNOWN.
+- Impact: HYPOTHESIS, fewer accessibility and navigation obstacles on the existing book purchase path. No new book publication or catalog change.
 
 - Owner: Grok/feat/beach-merch-strip. Shop the beach collection merch strip on beaches.html, masonboro-island.html, and carolina-beach-boardwalk.html.
 
