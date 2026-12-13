@@ -6,6 +6,8 @@ Format: newest first. Each future entry: date, PR or action, what changed, evide
 
 ## 2026-12-13
 
+- Shop: on the two hats that have a live 10% pair, that pair block now sits above the buy button. The Kure Beach blue crab dad hat pairs with the print and the tote. The Carolina Beach pelican beanie pairs with the print and the tee. The other eight hats have no pair, so those pages are unchanged. Prices and the pair totals are the same. `sw.js` is `sl-v457-2026-12-13`. Rollback: revert this commit and bump `sw.js`.
+
 - Homepage polish: the featured crewneck uses a photo URL that loads, the photo credit sits on its own line in that card, the coastal pal portrait is clipped to a circle, and tide, surf, and water questions repeat the live Wrightsville reading. `sw.js` is `sl-v456-2026-12-13`. Rollback: revert this commit and bump `sw.js`.
 
 - Homepage hero: Wilmington Right Now deck (live verdict, coast pins, tonight, shop, Ask ShoreList) and a coastal pal with eight guides, voice, Talk Live, Wilmington history, and Build My Day. The pal calls a model only when `OPENAI_API_KEY`, `XAI_API_KEY`, or `ANTHROPIC_API_KEY` is set, and otherwise answers from ShoreList pages. `sw.js` is `sl-v455-2026-12-13`. Rollback: revert this commit and bump `sw.js`.
