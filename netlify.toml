@@ -11,6 +11,10 @@
 [functions."shop-bot"]
   included_files = ["shop-catalog.json", "data/operators.json"]
 
+# Coastal pal reads the shop catalog so recommendation prices match the file.
+[functions."coastal-pal"]
+  included_files = ["shop-catalog.json", "data/operators.json"]
+
 # Gift finder checks every returned handle against the same catalog.
 [functions."gift-finder"]
   included_files = ["shop-catalog.json", "data/operators.json", "data/market.json"]
