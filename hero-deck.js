@@ -3,7 +3,7 @@
   if (window.__heroDeck) return;
   window.__heroDeck = 1;
   var d = document;
-  var deck = d.getElementById('coast-map') || d.getElementById('hero-deck');
+  var deck = d.getElementById('coast-map') || d.getElementById('hero-deck') || d.getElementById('hero');
   if (!deck || !window.CoastalKnowledge) return;
   var K = window.CoastalKnowledge;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -59,6 +59,13 @@
     });
     hud.classList.add('is-live');
     live = x;
+    var surfBadge = d.querySelector('[data-launch="surf"]');
+    if (surfBadge) {
+      var bits = [Math.round(x.temp) + '\u00b0'];
+      if (x.waveFt != null) bits.push(x.waveFt.toFixed(1) + ' ft');
+      surfBadge.textContent = bits.join(' \u00b7 ');
+    }
+    try { d.dispatchEvent(new CustomEvent('shore:hud', { detail: { air: Math.round(x.temp) } })); } catch (e) {}
   }
   function verdictFor(x) {
     if (!x || x.temp == null) return 'Reading the live beach feed.';
@@ -142,6 +149,8 @@
     var e = pool[0];
     if (!e || !tnTitle) return;
     tnTitle.textContent = e.title;
+    var tonightBadge = d.querySelector('[data-launch="tonight"]');
+    if (tonightBadge) tonightBadge.textContent = e.time || 'On tonight';
     var bits = [];
     if (e.venue) bits.push(e.venue);
     if (e.time) bits.push(e.time);
