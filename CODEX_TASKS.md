@@ -289,3 +289,6 @@ As a worker finishes, record the result and assign the next unblocked task in pr
 
 ### T-field-guide-picker-20261213
 - Owner: ChatGPT/root. The owner flagged the paid guides on iPhone and requested scored, tested deployment and visual post-release review. Own guides.html and the narrow cache/release entries coordinated in #557 and #508. Preserve every current guide, asset, payment path and price.
+
+### T-spotlight-sponsor-correction-20261213
+- Owner: ChatGPT/root, existing #555. Own sponsor-slot.js, sponsored fallback copy on Events, Weekly and Shore Picks, house preview data, and sponsor regression tests. Shared cache, events page and release records coordinated with #557/#508 after Field Guides. No active sponsor, new sale, account or external communications.

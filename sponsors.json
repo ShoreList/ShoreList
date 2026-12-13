@@ -5,9 +5,9 @@
       "id": "house-business-example",
       "preview": true,
       "name": "ShoreList for Business",
-      "line": "Posted prices for local ads, websites, logos and merch, made in Wilmington.",
+      "line": "ShoreList Spotlight places approved, business-supplied videos on agreed ShoreList social channels.",
       "url": "https://shorelist.net/business",
-      "cta": "See prices",
+      "cta": "See the social pilot",
       "img": "/img/hero/shorelist-owner-coast-82045d232118-576-6cedcb601dec.webp",
       "alt": "A sandy path beneath coastal trees opens onto the water",
       "slots": ["events-top", "events", "shore-picks", "weekly", "cat:ghost-tours"]
