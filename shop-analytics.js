@@ -105,4 +105,17 @@
   Object.keys(map).forEach(function (n) {
     d.addEventListener('shopanalytics:' + n, function (e) { try { map[n](e.detail || {}); } catch (err) {} });
   });
+
+  /* Guide merch strips: <a data-sl-event="guide_merch_click" data-sl-page="/beaches" data-sl-product="catalog-id"> */
+  d.addEventListener('click', function (e) {
+    var el = e.target;
+    if (!el || !el.closest) return;
+    var t = el.closest('[data-sl-event="guide_merch_click"]');
+    if (!t) return;
+    var page = t.getAttribute('data-sl-page') || '';
+    var product = t.getAttribute('data-sl-product') || '';
+    var params = { page: String(page).slice(0, 80) };
+    if (product) params.product_id = String(product).slice(0, 120);
+    fire('guide_merch_click', params);
+  });
 })();
