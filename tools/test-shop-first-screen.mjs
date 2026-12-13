@@ -63,6 +63,30 @@ try{
     await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}]);
     assert.equal(await page.$eval('.hero-img',el=>getComputedStyle(el,'::after').animationName),'none','motion adapts to accessibility setting');
     console.log('GLASS_PASS '+width+'px '+JSON.stringify({art:art.href,consent:form.required,widget:true}));
+    if(width===390){
+      const marketing=await page.evaluate(async ()=>{
+        const form=document.querySelector('#dropForm'),email=document.querySelector('#dropEmail'),consent=document.querySelector('#dropConsent'),status=document.querySelector('#dropMsg');
+        const prev=window.fetch,requests=[];
+        window.fetch=(url,options)=>{if(String(url).includes('formspree.io')){requests.push({url:String(url),options});return Promise.resolve({ok:true});}return prev(url,options);};
+        email.value='test@example.invalid';
+        let invalidBefore=form.checkValidity();
+        consent.checked=true;
+        form.requestSubmit();
+        await new Promise(resolve=>setTimeout(resolve,25));
+        const state={invalidBefore,count:requests.length,request:requests[0]?JSON.parse(requests[0].options.body):null,
+          status:status.textContent.trim(),cleared:email.value==='',checkboxReset:!consent.checked};
+        window.fetch=prev;return state;
+      });
+      assert.equal(marketing.invalidBefore,false,'no marketing signup without explicit opt-in');
+      assert.equal(marketing.count,1,'one consented lead request; no duplicates');
+      assert.equal(marketing.request.email_marketing_consent,'yes','consent is recorded');
+      assert.equal(marketing.request.source,'/shop.html','shop source is recorded');
+      assert.match(marketing.status,/Request received/,'do not falsely claim Shopify email enrollment');
+      assert.ok(marketing.cleared&&marketing.checkboxReset,'successful request clears personal input');
+      console.log('MARKETING_PASS '+JSON.stringify({count:marketing.count,explicitConsent:true,honestCopy:true}));
+    }
+    await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
+    await new Promise(resolve=>setTimeout(resolve,90));
     await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'no-preference'}]);
     console.log('PASS '+width+'px '+JSON.stringify(m));
     // PR-only evidence: exact viewport screenshot from the same Chromium QA run.
