@@ -127,7 +127,7 @@ for (const [rel, handle] of Object.entries(collectionFiles)) {
 
 const GIFTS = Object.keys(variants).filter((handle) => {
   const p = livePrice(handle);
-  return p && p.max < 50 && fs.existsSync(path.join(root, 'shop', 'products', handle + '.html')) && handle !== 'shorelist-gift-card';
+  return p && p.max <= 50 && fs.existsSync(path.join(root, 'shop', 'products', handle + '.html')) && handle !== 'shorelist-gift-card';
 }).sort((a, b) => livePrice(a).min - livePrice(b).min || a.localeCompare(b));
 const byHandle = new Map();
 const beachHouse = JSON.parse(fs.readFileSync(path.join(root, 'shop-beach-house.json'), 'utf8'));
