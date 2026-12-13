@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
 <!--SHOP-STATIC:lcp-->
 <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
-<link rel="preload" as="image" href="/img/hero-mobile/wb-golden.webp" fetchpriority="high">
 <link rel="preconnect" href="https://shorelist.myshopify.com" crossorigin>
 <!--/SHOP-STATIC:lcp-->
 <script>
@@ -50,7 +49,247 @@ nav.sl-hdr{display:flex;align-items:center;min-height:64px;padding:0 16px;backgr
 .sl-sale{flex-direction:column;gap:2px;padding:6px 12px;min-height:0;font-size:13px;line-height:1.25}
 }
 .made-note{margin:4px 0 0;font:400 12px/1.35 system-ui,sans-serif}
+
+@media(max-width:1024px){
+  nav.sl-hdr .sl-links{display:none}
+  nav.sl-hdr .sl-burger{display:block;background:none;border:0;width:48px;height:48px;padding:13px 11px}
+  nav.sl-hdr .sl-burger span{display:block;height:2px;background:#D9C7A3;margin:5px 0}
+}
+nav.sl-hdr{justify-content:space-between}
+.dept-band{display:grid;gap:12px;padding:16px 20px 8px;background:#F4F1EA}
+.dept-card{position:relative;display:flex;align-items:flex-end;aspect-ratio:16/10;min-height:220px;overflow:hidden;color:#F4F1EA;background:#0E1F33}
+.dept-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.dept-womens img{object-position:center 42%}
+.dept-ground img{width:165%;height:165%;max-width:none;left:50%;right:auto;top:auto;bottom:-6%;transform:translateX(-50%);object-position:center 72%}
+.dept-veil{position:absolute;inset:0;background:linear-gradient(to top,rgba(14,31,51,.78),rgba(14,31,51,.12) 58%)}
+.dept-tx{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:22px 20px 18px;max-width:40rem}
+.dept-card h2{font-family:"Libre Caslon Display",Georgia,serif;font-weight:400;font-size:clamp(1.8rem,3vw,2.7rem);color:#F4F1EA;margin:0}
+.dept-card p{margin:0;max-width:46ch;font-size:.95rem;line-height:1.45}
+.dept-card .lbl{font:500 .78rem "DM Sans",system-ui,sans-serif;font-variant-caps:all-small-caps;letter-spacing:.16em}
+.dept-card .cred{font-size:.72rem;line-height:1.35;opacity:.85}
+.dept-card .sbtn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;margin-top:6px;padding:0 30px;border:1px solid #F4F1EA;border-radius:2px;background:transparent;color:#F4F1EA;font:500 .8rem "DM Sans",system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
+.dept-womens{aspect-ratio:16/9;min-height:260px}
 </style>
+
+<script>
+window.addEventListener('load',function(){
+  function load(){
+    if(document.querySelector('script[data-sl-ga]'))return;
+    var tag=document.createElement('script');
+    tag.async=true;
+    tag.setAttribute('data-sl-ga','1');
+    tag.src='https://www.googletagmanager.com/gtag/js?id=G-EN91RH3PZV';
+    document.head.appendChild(tag);
+  }
+  document.addEventListener('pointerdown',load,{once:true,passive:true});
+  setTimeout(function(){if(window.requestIdleCallback)requestIdleCallback(load);else load();},5000);
+});
+</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EN91RH3PZV');</script>
+<link rel="manifest" href="/manifest.webmanifest"/>
+<link rel="icon" type="image/png" sizes="180x180" href="/apple-touch-icon.png"/>
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"/>
+<style id="shop-front-door">
+.shop-stores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;margin:14px 0 0;border-top:1px solid #d8cbb6}
+.shop-stores a{display:block;min-height:44px;padding:10px 0;border-bottom:1px solid #d8cbb6;color:#0e1f33;text-decoration:none}
+.shop-stores b{display:flex;align-items:center;justify-content:space-between;font:500 .9rem/1.25 system-ui,sans-serif}
+.shop-stores b::after{content:"\2192";font-size:.9rem;color:#526473;margin-left:6px}
+.shop-stores span{display:block;margin-top:3px;font:400 .75rem/1.35 system-ui,sans-serif;color:#3d4d5c}
+.shop-stores a:focus-visible{outline:2px solid #0e1f33;outline-offset:2px}
+.shop-cats{display:flex;gap:8px;margin:12px -20px 0;padding:2px 20px 4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.shop-cats::-webkit-scrollbar{display:none}
+.shop-cats span{flex:0 0 auto;align-self:center;font:500 .68rem/1 var(--mono,monospace);letter-spacing:.14em;text-transform:uppercase;color:#3d4d5c;margin-right:2px}
+.shop-cats a{flex:0 0 auto;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid #d8cbb6;border-radius:2px;background:#fbf8f2;color:#0e1f33;font:500 .84rem/1 system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+.shop-cats a:hover{border-color:#0e1f33}
+.shop-cats a:focus-visible{outline:2px solid #0e1f33;outline-offset:2px}
+@media(min-width:900px){.shop-cats{flex-wrap:wrap;overflow:visible;margin:12px 0 0;padding:0}}
+.shop-front-delivery{font:400 .75rem/1.45 system-ui,sans-serif;color:#3d4d5c;margin:12px 0 4px}
+.hero-start .card .made-note{display:none}
+.hero-start .card h3{min-height:2.6em}
+.hero-txt .kicker{letter-spacing:.18em}
+.hero-txt .lead{margin:8px 0 0;max-width:40ch}
+.hero-txt .hero-cta{margin:12px 0 0}
+.hero-start-h{border-top:1px solid #d8cbb6;padding-top:12px}
+.store-head{scroll-margin-top:80px;padding:var(--sp,64px) 0 0}
+.store-kick,.bh-kick{font:500 .72rem/1 var(--mono,monospace);letter-spacing:.16em;text-transform:uppercase;margin:0 0 10px}
+.store-head h2{font-size:clamp(2.1rem,5.6vw,3.2rem);line-height:1.05;margin:0 0 10px}
+.store-head p:last-child{max-width:56ch;margin:0}
+.store-head+.sec{padding-top:32px}
+.bh-band{scroll-margin-top:80px;margin:var(--sp,64px) 0 0;padding:clamp(24px,4vw,44px);background:#E6EFEB;border-top:3px solid #9fc3b8;display:grid;gap:28px}
+.bh-band h2{font-size:clamp(2.1rem,5.6vw,3.2rem);line-height:1.05;margin:0 0 10px}
+.bh-groups{display:flex;flex-wrap:wrap;gap:8px}
+.bh-groups a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid #9fc3b8;background:#F4F1EA;color:#0e1f33;text-decoration:none;font:500 .84rem/1 system-ui,sans-serif}
+.bh-groups span{font:500 .72rem/1 var(--mono,monospace);opacity:.8}
+.bh-groups a:focus-visible{outline:2px solid #0e1f33;outline-offset:2px}
+.bh-band-grid small{display:block;font-size:.78rem;color:#3d4d5c;margin-top:2px}
+.bh-band-tx p{max-width:52ch;margin:0 0 18px}
+.bh-band-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.bh-band-grid a{display:block;color:#0e1f33;text-decoration:none}
+.bh-ph{display:block;aspect-ratio:4/5;background:#fff;overflow:hidden}
+.bh-ph img{width:100%;height:100%;object-fit:contain;display:block}
+.bh-ph img.fit-c{object-fit:cover}
+.bh-band-grid b{display:block;margin-top:8px;font:400 1rem/1.25 var(--serif,Georgia,serif)}
+.bh-band-grid i{display:block;font-style:normal;font-size:.9rem;margin-top:2px}
+.bh-band-grid a:hover b{text-decoration:underline;text-underline-offset:3px}
+.bh-band-grid a:focus-visible{outline:2px solid #0e1f33;outline-offset:3px}
+@media(min-width:900px){.bh-band{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);align-items:center}.bh-band-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:899px){.hero-txt{padding-top:20px}.hero-txt h1{font-size:clamp(2rem,8vw,2.7rem);line-height:1.04}.hero-txt .lead{font-size:.88rem;line-height:1.45}.hero-start{margin-top:20px}.hero-start-grid .card .ph{aspect-ratio:4/5}}
+</style>
+<style id="shop-boutique">
+/* Boutique pass: hero is words and one photo, the edit runs full width under it, warm tiles so studio shots read as one set. */
+body.shop{--tile:#ECE6DB}
+.hero-start{padding:0 var(--gut,20px) 28px}
+@media(max-width:899px){.hero-txt{padding-bottom:0}.hero-start{margin:20px 0 0}}
+@media(min-width:900px){
+ .hero-in,body.shop .hero-in{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);grid-template-areas:"txt img" "start start";min-height:0}
+ .hero-txt{grid-area:txt;padding-top:64px;padding-bottom:64px}
+ .hero-img,body.shop .hero-img{grid-area:img;position:relative;top:auto;align-self:stretch;height:auto;min-height:min(70vh,620px);max-height:820px;aspect-ratio:auto}
+ .hero-start{grid-area:start;width:100%;max-width:1280px;margin:0 auto;padding:72px var(--gut) 8px}
+ .hero-start-h{border-top:0;border-bottom:1px solid #d8cbb6;padding:0 0 14px;margin:0 0 28px}
+ .hero-start-h h2{font-family:var(--serif);font-size:clamp(1.7rem,2.3vw,2.2rem);font-weight:400;letter-spacing:-.01em;text-transform:none}
+ .hero-start-grid+.hero-start-h{margin-top:72px}
+ .hero-start-grid,.grid.hero-start-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 24px}
+ .hero-start-grid .card h3{font-size:1rem}
+}
+/* product and tile photos sit on one warm ground; photos keep their true colors (no blend) */
+body.shop a.cblock[data-coll] .cp{background:#fff}
+body.shop .card .ph,body.shop .hero-start-grid .card .ph,body.shop .town .tp,body.shop .mtile .tp,body.shop .bh-ph{background:var(--tile);isolation:isolate}
+body.shop .card .ph img{transition:transform .5s ease,opacity .35s}
+@media(hover:hover){body.shop .card:hover .ph{box-shadow:inset 0 0 0 1px #D9C7A3}body.shop .card:hover .ph img.p1{transform:none}body.shop .cblock:hover img,body.shop .town:hover img{transform:none}}
+body.shop .cblock img,body.shop .town img{transition:transform .5s ease}
+body.shop .cblock .cp,body.shop .town .tp{overflow:hidden}
+body.shop .card .price{font-size:.92rem;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:reduce){body.shop .card .ph img,body.shop .cblock img,body.shop .town img{transition:none!important;transform:none!important}}
+/* collections: five equal tiles in one row on wide screens, a swipeable row on phones */
+body.shop .cblocks{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(64%,1fr);grid-template-columns:none;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut);scrollbar-width:none;margin:0 calc(var(--gut) * -1);padding:0 var(--gut) 6px}
+body.shop .cblocks::-webkit-scrollbar{display:none}
+body.shop .cblock,body.shop .cblock.wide{grid-column:auto;scroll-snap-align:start}
+body.shop .cblock .cp,body.shop .cblock.wide .cp{aspect-ratio:4/5}
+body.shop .cblock h3{font-size:1.3rem;margin-top:14px}
+body.shop .cblock p{font-size:.88rem;line-height:1.45}
+body.shop .cblock .go{margin-top:8px;font-size:.7rem}
+@media(min-width:700px){body.shop .cblocks{grid-auto-columns:minmax(36%,1fr)}}
+@media(min-width:1100px){body.shop .cblocks{grid-auto-flow:row;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-columns:auto;overflow:visible;margin:0;padding:0;gap:24px}}
+/* products stay the only thing moving on the shop: no gulls over the grid */
+body.shop .sl-sky{display:none}
+/* the motif tiles repeat the motif filters below, so the filters carry them */
+body.shop #motifs{display:none}
+/* filters: one quiet style for every chip */
+body.shop .chip.type{border-style:solid}
+body.shop .chip{border-color:rgba(14,31,51,.2)}
+/* batch 2: real photography only. ShoreList's own coast photo in the hero (credit in img/shop/credits.txt) */
+body.shop figure.hero-img{position:relative;margin:0}
+body.shop .hero-img img{object-fit:cover;object-position:50% 60%}
+body.shop .hero-cr{position:absolute;left:0;right:0;bottom:0;margin:0;padding:32px 16px 12px;text-align:right;background:linear-gradient(to top,color-mix(in srgb,var(--sl-navy) 70%,transparent),transparent);color:var(--sl-sailcloth);font:400 12px/1.2 var(--sl-font-mono);letter-spacing:.02em}
+body.shop a.cblock[href="/prints"] img{object-fit:cover;object-position:50% 46%}
+.shop-depts{display:flex;flex-wrap:nowrap;overflow-x:auto;height:52px;align-items:center;gap:4px;padding:0 clamp(16px,3.2vw,40px);background:#172F45;border-bottom:1px solid rgba(216,198,167,.35)}
+.shop-depts a{display:inline-flex;align-items:center;flex:none;height:44px;padding:0 12px;color:#F5F0E6;text-decoration:none;font:500 .84rem/1 "Libre Caslon Text",Georgia,serif;font-variant-caps:all-small-caps;letter-spacing:.12em;text-transform:none;white-space:nowrap}
+.shop-depts a:hover,.shop-depts a:focus-visible{color:#D8C6A7}
+.shop-rule{display:flex;width:72px;height:6px;margin:28px 0 0}
+.shop-rule i{flex:1;display:block}
+.shop-rule i:nth-child(1){background:#0E1F33}
+.shop-rule i:nth-child(2){background:#D9C7A3}
+.shop-rule i:nth-child(3){background:#9FC3B8}
+body.shop .kicker,body.shop .store-kick{letter-spacing:.2em}
+body.shop .card .ph{box-shadow:inset 0 0 0 1px transparent;transition:box-shadow .35s ease}
+@media(hover:hover){body.shop .card:hover .ph{box-shadow:inset 0 0 0 1px #D9C7A3}}
+.shop-depts-note a{color:inherit;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.shop-depts-note{margin:0;min-height:2.9rem;padding:8px clamp(16px,3.2vw,40px) 10px;background:#F4F1EA;color:#0E1F33;font:400 .9rem/1.45 system-ui,sans-serif}
+@media(min-width:700px){.shop-depts-note{min-height:0}}
+@media(max-width:899px){
+  body.shop .hero-in{display:flex;flex-direction:column}
+  body.shop .hero-txt{order:1}
+  body.shop .hero-img{order:2;width:100%;aspect-ratio:4/5;max-height:78vw}
+  body.shop .hero-start{order:3}
+}
+/*SHOP-STATIC:giftcss*/
+.gcard{margin:56px 0 8px;padding:40px 0 16px;border-top:1px solid rgba(14,31,51,.16);color:#0E1F33}
+.gcard-in{display:grid;gap:28px;align-items:center}
+@media(min-width:900px){.gcard-in{grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:56px}}
+.gcard-face{position:relative;margin:0;max-width:420px;aspect-ratio:960/605;border-radius:14px;overflow:hidden;background:#E9DCCB;box-shadow:0 1px 2px rgba(14,31,51,.10),0 18px 36px -18px rgba(14,31,51,.45)}
+.gcard-face img{display:block;width:100%;height:100%;object-fit:cover}
+.gcard-mark{position:absolute;inset:16px 18px auto 18px;display:flex;justify-content:space-between;align-items:baseline;color:#0E1F33;pointer-events:none}
+.gcard-mark b{font:400 1.45rem/1 'Libre Caslon Display',Georgia,serif}
+.gcard-mark i{font:500 .62rem/1 'DM Mono',ui-monospace,monospace;font-style:normal;letter-spacing:.2em;text-transform:uppercase}
+.gcard .gcard-tx>.gcard-eye{font:500 .7rem/1.4 'DM Mono',ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;margin:0 0 10px}
+.gcard .gcard-tx h2{font:400 clamp(1.7rem,3vw,2.2rem)/1.1 'Libre Caslon Display',Georgia,serif;margin:0 0 12px!important;font-size:clamp(1.7rem,3vw,2.2rem)!important}
+.gcard-tx>p{max-width:54ch;margin:0 0 18px;font:400 1rem/1.6 'DM Sans',system-ui,sans-serif}
+.gcard-tx .gcard-note{font-size:.85rem;margin:6px 0 0;opacity:.8}
+.gcard .gcard-tx .slbag-msg:empty{min-height:0;margin:0}
+.gcard-pick{max-width:440px}
+.gcard-btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 30px;border:1px solid #0E1F33;border-radius:2px;background:#0E1F33;color:#F4F1EA;font:500 .8rem 'DM Sans',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
+.gcard-btn:focus-visible{outline:2px solid #0E1F33;outline-offset:3px}
+/*/SHOP-STATIC:giftcss*/
+</style>
+</head>
+<body class="shop">
+<aside class="sl-sale" aria-label="Shop offer"><span data-code="xmas">For Christmas delivery, we recommend ordering by December 8 (US standard shipping). Arrival is not guaranteed.</span></aside>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="sl-hdr shop-nav" aria-label="Primary">
+  <a href="/" class="sl-logo" aria-label="ShoreList home">ShoreList</a>
+  <div class="sl-links" id="sl-links">
+    <a href="/shop/wrightsville-beach">Wrightsville Beach</a><a href="/shop/carolina-beach">Carolina Beach</a><a href="/shop/kure-beach">Kure Beach</a><a href="/shop/wilmington">Wilmington</a><a href="/shop/home-decor">Gear and Home</a><a href="/gift-guide">Gifts</a><a href="/prints">Art prints</a>
+    <div class="mobile-social" role="group" aria-label="Follow ShoreList"><a href="#drops">Sign up for emails</a><a href="https://www.tiktok.com/@shorelist" target="_blank" rel="noopener noreferrer" aria-label="ShoreList on TikTok">TikTok</a><a href="https://www.instagram.com/shorelist" target="_blank" rel="noopener noreferrer" aria-label="ShoreList on Instagram">Instagram</a></div>
+  </div>
+  <div class="sl-tools"><button type="button" class="sl-srch" aria-label="Search ShoreList"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>Search</span></button><button type="button" class="sl-bag" aria-label="Open your bag">Bag</button></div>
+  <button type="button" class="sl-burger" aria-label="Open menu" aria-expanded="false" aria-controls="sl-links"><span></span><span></span><span></span></button>
+</nav>
+<nav class="shop-depts" aria-label="Shop collections">
+  <a href="#mens">Men's</a>
+  <a href="#womens">Women's</a>
+  <a href="#unisex">Unisex</a>
+  <a href="#accessories">Accessories</a>
+</nav>
+<p class="shop-depts-note">Every tee and crewneck comes in a relaxed unisex fit. <a href="/size-guide">Find your size</a></p>
+<section class="dept-band" aria-label="Men's, Women's, Unisex and Accessories">
+  <article class="dept-card dept-womens" id="womens">
+    <picture>
+      <source type="image/avif" srcset="/img/hero-mobile/wb-golden.avif">
+      <img src="/img/hero-mobile/wb-golden.webp" alt="The shoreline at Wrightsville Beach, with houses and people on the sand" width="960" height="638" fetchpriority="high">
+    </picture>
+    <div class="dept-veil" aria-hidden="true"></div>
+    <div class="dept-tx">
+      <p class="lbl">Apparel</p>
+      <h2>Women's</h2>
+      <p>Crewnecks and tees in a relaxed unisex fit, sized for every body on the beach.</p>
+      <a class="sbtn ghost" href="/shop?type=tops#results">Shop the crewnecks</a>
+      <p class="cred">Photo: NCSU16, CC BY-SA 3.0, via Wikimedia Commons.</p>
+    </div>
+  </article>
+  <article class="dept-card dept-ground" id="mens">
+    <img src="/img/hero-mobile/wb-banks.webp" alt="Banks Channel at Wrightsville Beach" width="960" height="720" loading="lazy" decoding="async">
+    <div class="dept-veil" aria-hidden="true"></div>
+    <div class="dept-tx">
+      <p class="lbl">Apparel</p>
+      <h2>Men's</h2>
+      <p>Crewnecks and tees with the town on the chest, in that same unisex cut.</p>
+      <a class="sbtn ghost" href="/shop?type=tops#results">Shop the crewnecks</a>
+      <p class="cred">Photo: Gerry Dincher, CC BY-SA 2.0, via Wikimedia Commons.</p>
+    </div>
+  </article>
+  <article class="dept-card dept-ground" id="unisex">
+    <img src="/img/hero-mobile/cb-dunes.webp" alt="Dunes and beach grass at Carolina Beach" width="960" height="720" loading="lazy" decoding="async">
+    <div class="dept-veil" aria-hidden="true"></div>
+    <div class="dept-tx">
+      <p class="lbl">Apparel</p>
+      <h2>Unisex</h2>
+      <p>Every tee and crewneck in the shop is one cut.</p>
+      <a class="sbtn ghost" href="/shop?type=tops#results">Shop the crewnecks</a>
+      <p class="cred">Photo: Mx. Granger, CC0, via Wikimedia Commons.</p>
+    </div>
+  </article>
+  <article class="dept-card dept-ground" id="accessories">
+    <img src="/img/hero-mobile/kure-dawn2.webp" alt="Boardwalks through the dunes at Kure Beach" width="960" height="720" loading="lazy" decoding="async">
+    <div class="dept-veil" aria-hidden="true"></div>
+    <div class="dept-tx">
+      <p class="lbl">Caps and beanies</p>
+      <h2>Accessories</h2>
+      <p>Caps and beanies from the same checked list.</p>
+      <a class="sbtn ghost" href="/shop?type=hats#results">Shop caps and beanies</a>
+      <p class="cred">Photo: Staniulis, CC0, via Wikimedia Commons.</p>
+    </div>
+  </article>
+</section>
 <!--HOME-CSS:start--><style id="home-css">
 /* Cinematic hero + widgets. Loaded after shorelist.css. */
 .hero.hero-cine{background:#0E1F33!important;color:#fff;min-height:100svh;padding-top:110px;overflow:hidden}
@@ -846,222 +1085,6 @@ body{padding-bottom:88px}
 body:not(.home):not(.pg-home) .dock{display:none!important}
 .sl-sky{z-index:-1!important}
 </style><!--HOME-CSS:end-->
-<script>
-window.addEventListener('load',function(){
-  function load(){
-    if(document.querySelector('script[data-sl-ga]'))return;
-    var tag=document.createElement('script');
-    tag.async=true;
-    tag.setAttribute('data-sl-ga','1');
-    tag.src='https://www.googletagmanager.com/gtag/js?id=G-EN91RH3PZV';
-    document.head.appendChild(tag);
-  }
-  document.addEventListener('pointerdown',load,{once:true,passive:true});
-  setTimeout(function(){if(window.requestIdleCallback)requestIdleCallback(load);else load();},5000);
-});
-</script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EN91RH3PZV');</script>
-<link rel="manifest" href="/manifest.webmanifest"/>
-<link rel="icon" type="image/png" sizes="180x180" href="/apple-touch-icon.png"/>
-<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"/>
-<style id="shop-front-door">
-.shop-stores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;margin:14px 0 0;border-top:1px solid #d8cbb6}
-.shop-stores a{display:block;min-height:44px;padding:10px 0;border-bottom:1px solid #d8cbb6;color:#0e1f33;text-decoration:none}
-.shop-stores b{display:flex;align-items:center;justify-content:space-between;font:500 .9rem/1.25 system-ui,sans-serif}
-.shop-stores b::after{content:"\2192";font-size:.9rem;color:#526473;margin-left:6px}
-.shop-stores span{display:block;margin-top:3px;font:400 .75rem/1.35 system-ui,sans-serif;color:#3d4d5c}
-.shop-stores a:focus-visible{outline:2px solid #0e1f33;outline-offset:2px}
-.shop-cats{display:flex;gap:8px;margin:12px -20px 0;padding:2px 20px 4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.shop-cats::-webkit-scrollbar{display:none}
-.shop-cats span{flex:0 0 auto;align-self:center;font:500 .68rem/1 var(--mono,monospace);letter-spacing:.14em;text-transform:uppercase;color:#3d4d5c;margin-right:2px}
-.shop-cats a{flex:0 0 auto;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid #d8cbb6;border-radius:2px;background:#fbf8f2;color:#0e1f33;font:500 .84rem/1 system-ui,sans-serif;text-decoration:none;white-space:nowrap}
-.shop-cats a:hover{border-color:#0e1f33}
-.shop-cats a:focus-visible{outline:2px solid #0e1f33;outline-offset:2px}
-@media(min-width:900px){.shop-cats{flex-wrap:wrap;overflow:visible;margin:12px 0 0;padding:0}}
-.shop-front-delivery{font:400 .75rem/1.45 system-ui,sans-serif;color:#3d4d5c;margin:12px 0 4px}
-.hero-start .card .made-note{display:none}
-.hero-start .card h3{min-height:2.6em}
-.hero-txt .kicker{letter-spacing:.18em}
-.hero-txt .lead{margin:8px 0 0;max-width:40ch}
-.hero-txt .hero-cta{margin:12px 0 0}
-.hero-start-h{border-top:1px solid #d8cbb6;padding-top:12px}
-.store-head{scroll-margin-top:80px;padding:var(--sp,64px) 0 0}
-.store-kick,.bh-kick{font:500 .72rem/1 var(--mono,monospace);letter-spacing:.16em;text-transform:uppercase;margin:0 0 10px}
-.store-head h2{font-size:clamp(2.1rem,5.6vw,3.2rem);line-height:1.05;margin:0 0 10px}
-.store-head p:last-child{max-width:56ch;margin:0}
-.store-head+.sec{padding-top:32px}
-.bh-band{scroll-margin-top:80px;margin:var(--sp,64px) 0 0;padding:clamp(24px,4vw,44px);background:#E6EFEB;border-top:3px solid #9fc3b8;display:grid;gap:28px}
-.bh-band h2{font-size:clamp(2.1rem,5.6vw,3.2rem);line-height:1.05;margin:0 0 10px}
-.bh-groups{display:flex;flex-wrap:wrap;gap:8px}
-.bh-groups a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid #9fc3b8;background:#F4F1EA;color:#0e1f33;text-decoration:none;font:500 .84rem/1 system-ui,sans-serif}
-.bh-groups span{font:500 .72rem/1 var(--mono,monospace);opacity:.8}
-.bh-groups a:focus-visible{outline:2px solid #0e1f33;outline-offset:2px}
-.bh-band-grid small{display:block;font-size:.78rem;color:#3d4d5c;margin-top:2px}
-.bh-band-tx p{max-width:52ch;margin:0 0 18px}
-.bh-band-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.bh-band-grid a{display:block;color:#0e1f33;text-decoration:none}
-.bh-ph{display:block;aspect-ratio:4/5;background:#fff;overflow:hidden}
-.bh-ph img{width:100%;height:100%;object-fit:contain;display:block}
-.bh-ph img.fit-c{object-fit:cover}
-.bh-band-grid b{display:block;margin-top:8px;font:400 1rem/1.25 var(--serif,Georgia,serif)}
-.bh-band-grid i{display:block;font-style:normal;font-size:.9rem;margin-top:2px}
-.bh-band-grid a:hover b{text-decoration:underline;text-underline-offset:3px}
-.bh-band-grid a:focus-visible{outline:2px solid #0e1f33;outline-offset:3px}
-@media(min-width:900px){.bh-band{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);align-items:center}.bh-band-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:899px){.hero-txt{padding-top:20px}.hero-txt h1{font-size:clamp(2rem,8vw,2.7rem);line-height:1.04}.hero-txt .lead{font-size:.88rem;line-height:1.45}.hero-start{margin-top:20px}.hero-start-grid .card .ph{aspect-ratio:4/5}}
-</style>
-<style id="shop-boutique">
-/* Boutique pass: hero is words and one photo, the edit runs full width under it, warm tiles so studio shots read as one set. */
-body.shop{--tile:#ECE6DB}
-.hero-start{padding:0 var(--gut,20px) 28px}
-@media(max-width:899px){.hero-txt{padding-bottom:0}.hero-start{margin:20px 0 0}}
-@media(min-width:900px){
- .hero-in,body.shop .hero-in{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);grid-template-areas:"txt img" "start start";min-height:0}
- .hero-txt{grid-area:txt;padding-top:64px;padding-bottom:64px}
- .hero-img,body.shop .hero-img{grid-area:img;position:relative;top:auto;align-self:stretch;height:auto;min-height:min(70vh,620px);max-height:820px;aspect-ratio:auto}
- .hero-start{grid-area:start;width:100%;max-width:1280px;margin:0 auto;padding:72px var(--gut) 8px}
- .hero-start-h{border-top:0;border-bottom:1px solid #d8cbb6;padding:0 0 14px;margin:0 0 28px}
- .hero-start-h h2{font-family:var(--serif);font-size:clamp(1.7rem,2.3vw,2.2rem);font-weight:400;letter-spacing:-.01em;text-transform:none}
- .hero-start-grid+.hero-start-h{margin-top:72px}
- .hero-start-grid,.grid.hero-start-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 24px}
- .hero-start-grid .card h3{font-size:1rem}
-}
-/* product and tile photos sit on one warm ground; photos keep their true colors (no blend) */
-body.shop a.cblock[data-coll] .cp{background:#fff}
-body.shop .card .ph,body.shop .hero-start-grid .card .ph,body.shop .town .tp,body.shop .mtile .tp,body.shop .bh-ph{background:var(--tile);isolation:isolate}
-body.shop .card .ph img{transition:transform .5s ease,opacity .35s}
-@media(hover:hover){body.shop .card:hover .ph{box-shadow:inset 0 0 0 1px #D9C7A3}body.shop .card:hover .ph img.p1{transform:none}body.shop .cblock:hover img,body.shop .town:hover img{transform:none}}
-body.shop .cblock img,body.shop .town img{transition:transform .5s ease}
-body.shop .cblock .cp,body.shop .town .tp{overflow:hidden}
-body.shop .card .price{font-size:.92rem;letter-spacing:.01em;font-variant-numeric:tabular-nums}
-@media(prefers-reduced-motion:reduce){body.shop .card .ph img,body.shop .cblock img,body.shop .town img{transition:none!important;transform:none!important}}
-/* collections: five equal tiles in one row on wide screens, a swipeable row on phones */
-body.shop .cblocks{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(64%,1fr);grid-template-columns:none;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut);scrollbar-width:none;margin:0 calc(var(--gut) * -1);padding:0 var(--gut) 6px}
-body.shop .cblocks::-webkit-scrollbar{display:none}
-body.shop .cblock,body.shop .cblock.wide{grid-column:auto;scroll-snap-align:start}
-body.shop .cblock .cp,body.shop .cblock.wide .cp{aspect-ratio:4/5}
-body.shop .cblock h3{font-size:1.3rem;margin-top:14px}
-body.shop .cblock p{font-size:.88rem;line-height:1.45}
-body.shop .cblock .go{margin-top:8px;font-size:.7rem}
-@media(min-width:700px){body.shop .cblocks{grid-auto-columns:minmax(36%,1fr)}}
-@media(min-width:1100px){body.shop .cblocks{grid-auto-flow:row;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-columns:auto;overflow:visible;margin:0;padding:0;gap:24px}}
-/* products stay the only thing moving on the shop: no gulls over the grid */
-body.shop .sl-sky{display:none}
-/* the motif tiles repeat the motif filters below, so the filters carry them */
-body.shop #motifs{display:none}
-/* filters: one quiet style for every chip */
-body.shop .chip.type{border-style:solid}
-body.shop .chip{border-color:rgba(14,31,51,.2)}
-/* batch 2: real photography only. ShoreList's own coast photo in the hero (credit in img/shop/credits.txt) */
-body.shop figure.hero-img{position:relative;margin:0}
-body.shop .hero-img img{object-fit:cover;object-position:50% 60%}
-body.shop .hero-cr{position:absolute;left:0;right:0;bottom:0;margin:0;padding:32px 16px 12px;text-align:right;background:linear-gradient(to top,color-mix(in srgb,var(--sl-navy) 70%,transparent),transparent);color:var(--sl-sailcloth);font:400 12px/1.2 var(--sl-font-mono);letter-spacing:.02em}
-body.shop a.cblock[href="/prints"] img{object-fit:cover;object-position:50% 46%}
-.shop-depts{display:flex;flex-wrap:nowrap;overflow-x:auto;height:52px;align-items:center;gap:4px;padding:0 clamp(16px,3.2vw,40px);background:#172F45;border-bottom:1px solid rgba(216,198,167,.35)}
-.shop-depts a{display:inline-flex;align-items:center;flex:none;height:44px;padding:0 12px;color:#F5F0E6;text-decoration:none;font:500 .84rem/1 "Libre Caslon Text",Georgia,serif;font-variant-caps:all-small-caps;letter-spacing:.12em;text-transform:none;white-space:nowrap}
-.shop-depts a:hover,.shop-depts a:focus-visible{color:#D8C6A7}
-.shop-rule{display:flex;width:72px;height:6px;margin:28px 0 0}
-.shop-rule i{flex:1;display:block}
-.shop-rule i:nth-child(1){background:#0E1F33}
-.shop-rule i:nth-child(2){background:#D9C7A3}
-.shop-rule i:nth-child(3){background:#9FC3B8}
-body.shop .kicker,body.shop .store-kick{letter-spacing:.2em}
-body.shop .card .ph{box-shadow:inset 0 0 0 1px transparent;transition:box-shadow .35s ease}
-@media(hover:hover){body.shop .card:hover .ph{box-shadow:inset 0 0 0 1px #D9C7A3}}
-.shop-depts-note a{color:inherit;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
-.shop-depts-note{margin:0;min-height:2.9rem;padding:8px clamp(16px,3.2vw,40px) 10px;background:#F4F1EA;color:#0E1F33;font:400 .9rem/1.45 system-ui,sans-serif}
-@media(min-width:700px){.shop-depts-note{min-height:0}}
-@media(max-width:899px){
-  body.shop .hero-in{display:flex;flex-direction:column}
-  body.shop .hero-txt{order:1}
-  body.shop .hero-img{order:2;width:100%;aspect-ratio:4/5;max-height:78vw}
-  body.shop .hero-start{order:3}
-}
-/*SHOP-STATIC:giftcss*/
-.gcard{margin:56px 0 8px;padding:40px 0 16px;border-top:1px solid rgba(14,31,51,.16);color:#0E1F33}
-.gcard-in{display:grid;gap:28px;align-items:center}
-@media(min-width:900px){.gcard-in{grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:56px}}
-.gcard-face{position:relative;margin:0;max-width:420px;aspect-ratio:960/605;border-radius:14px;overflow:hidden;background:#E9DCCB;box-shadow:0 1px 2px rgba(14,31,51,.10),0 18px 36px -18px rgba(14,31,51,.45)}
-.gcard-face img{display:block;width:100%;height:100%;object-fit:cover}
-.gcard-mark{position:absolute;inset:16px 18px auto 18px;display:flex;justify-content:space-between;align-items:baseline;color:#0E1F33;pointer-events:none}
-.gcard-mark b{font:400 1.45rem/1 'Libre Caslon Display',Georgia,serif}
-.gcard-mark i{font:500 .62rem/1 'DM Mono',ui-monospace,monospace;font-style:normal;letter-spacing:.2em;text-transform:uppercase}
-.gcard .gcard-tx>.gcard-eye{font:500 .7rem/1.4 'DM Mono',ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;margin:0 0 10px}
-.gcard .gcard-tx h2{font:400 clamp(1.7rem,3vw,2.2rem)/1.1 'Libre Caslon Display',Georgia,serif;margin:0 0 12px!important;font-size:clamp(1.7rem,3vw,2.2rem)!important}
-.gcard-tx>p{max-width:54ch;margin:0 0 18px;font:400 1rem/1.6 'DM Sans',system-ui,sans-serif}
-.gcard-tx .gcard-note{font-size:.85rem;margin:6px 0 0;opacity:.8}
-.gcard .gcard-tx .slbag-msg:empty{min-height:0;margin:0}
-.gcard-pick{max-width:440px}
-.gcard-btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 30px;border:1px solid #0E1F33;border-radius:2px;background:#0E1F33;color:#F4F1EA;font:500 .8rem 'DM Sans',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
-.gcard-btn:focus-visible{outline:2px solid #0E1F33;outline-offset:3px}
-/*/SHOP-STATIC:giftcss*/
-</style>
-</head>
-<body class="shop">
-<aside class="sl-sale" aria-label="Shop offer"><span data-code="xmas">For Christmas delivery, we recommend ordering by December 8 (US standard shipping). Arrival is not guaranteed.</span></aside>
-<a class="skip" href="#main">Skip to content</a>
-<nav class="sl-hdr shop-nav" aria-label="Primary">
-  <a href="/" class="sl-logo" aria-label="ShoreList home">ShoreList</a>
-  <div class="sl-links" id="sl-links">
-    <a href="/shop/wrightsville-beach">Wrightsville Beach</a><a href="/shop/carolina-beach">Carolina Beach</a><a href="/shop/kure-beach">Kure Beach</a><a href="/shop/wilmington">Wilmington</a><a href="/shop/home-decor">Gear and Home</a><a href="/gift-guide">Gifts</a><a href="/prints">Art prints</a>
-    <div class="mobile-social" role="group" aria-label="Follow ShoreList"><a href="#drops">Sign up for emails</a><a href="https://www.tiktok.com/@shorelist" target="_blank" rel="noopener noreferrer" aria-label="ShoreList on TikTok">TikTok</a><a href="https://www.instagram.com/shorelist" target="_blank" rel="noopener noreferrer" aria-label="ShoreList on Instagram">Instagram</a></div>
-  </div>
-  <div class="sl-tools"><button type="button" class="sl-srch" aria-label="Search ShoreList"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>Search</span></button><button type="button" class="sl-bag" aria-label="Open your bag">Bag</button></div>
-  <button type="button" class="sl-burger" aria-label="Open menu" aria-expanded="false" aria-controls="sl-links"><span></span><span></span><span></span></button>
-</nav>
-<nav class="shop-depts" aria-label="Shop collections">
-  <a href="#mens">Men's</a>
-  <a href="#womens">Women's</a>
-  <a href="#unisex">Unisex</a>
-  <a href="#accessories">Accessories</a>
-</nav>
-<p class="shop-depts-note">Every tee and crewneck comes in a relaxed unisex fit. <a href="/size-guide">Find your size</a></p>
-<section class="dept-band" aria-label="Men's, Women's, Unisex and Accessories">
-  <article class="dept-card dept-womens" id="womens">
-    <img src="/img/hero-mobile/wb-golden.webp" alt="The shoreline at Wrightsville Beach, with houses and people on the sand" width="960" height="638" fetchpriority="high">
-    <div class="dept-veil" aria-hidden="true"></div>
-    <div class="dept-tx">
-      <p class="lbl">Apparel</p>
-      <h2>Women's</h2>
-      <p>Crewnecks and tees in a relaxed unisex fit, sized for every body on the beach.</p>
-      <a class="sbtn ghost" href="/shop?type=tops#results">Shop the crewnecks</a>
-      <p class="cred">Photo: NCSU16, CC BY-SA 3.0, via Wikimedia Commons.</p>
-    </div>
-  </article>
-  <article class="dept-card dept-ground" id="mens">
-    <img src="/img/hero-mobile/wb-banks.webp" alt="Banks Channel at Wrightsville Beach" width="960" height="720" loading="lazy" decoding="async">
-    <div class="dept-veil" aria-hidden="true"></div>
-    <div class="dept-tx">
-      <p class="lbl">Apparel</p>
-      <h2>Men's</h2>
-      <p>Crewnecks and tees with the town on the chest, in that same unisex cut.</p>
-      <a class="sbtn ghost" href="/shop?type=tops#results">Shop the crewnecks</a>
-      <p class="cred">Photo: Gerry Dincher, CC BY-SA 2.0, via Wikimedia Commons.</p>
-    </div>
-  </article>
-  <article class="dept-card dept-ground" id="unisex">
-    <img src="/img/hero-mobile/cb-dunes.webp" alt="Dunes and beach grass at Carolina Beach" width="960" height="720" loading="lazy" decoding="async">
-    <div class="dept-veil" aria-hidden="true"></div>
-    <div class="dept-tx">
-      <p class="lbl">Apparel</p>
-      <h2>Unisex</h2>
-      <p>Every tee and crewneck in the shop is one cut.</p>
-      <a class="sbtn ghost" href="/shop?type=tops#results">Shop the crewnecks</a>
-      <p class="cred">Photo: Mx. Granger, CC0, via Wikimedia Commons.</p>
-    </div>
-  </article>
-  <article class="dept-card dept-ground" id="accessories">
-    <img src="/img/hero-mobile/kure-dawn2.webp" alt="Boardwalks through the dunes at Kure Beach" width="960" height="720" loading="lazy" decoding="async">
-    <div class="dept-veil" aria-hidden="true"></div>
-    <div class="dept-tx">
-      <p class="lbl">Caps and beanies</p>
-      <h2>Accessories</h2>
-      <p>Caps and beanies from the same checked list.</p>
-      <a class="sbtn ghost" href="/shop?type=hats#results">Shop caps and beanies</a>
-      <p class="cred">Photo: Staniulis, CC0, via Wikimedia Commons.</p>
-    </div>
-  </article>
-</section>
 <header class="hero" id="top">
   <div class="hero-in">
     <div class="hero-txt">
