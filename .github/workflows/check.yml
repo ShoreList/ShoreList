@@ -30,6 +30,7 @@ jobs:
       - run: node --test tools/test-guide.cjs
       - run: node tools/test-guide-pick.mjs
       - run: node tools/test-guide-rush.mjs
+      - run: node tools/test-guide-holiday.mjs
       - run: node --test tools/test-coastal-pal.cjs
       - run: node --test tools/test-app-today.cjs
       - run: node --test tools/test-app-api.cjs
