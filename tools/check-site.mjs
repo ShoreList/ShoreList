@@ -181,6 +181,28 @@ try {
     if (!m) bad(`index.html: FAQ markup question not found in visible FAQ: ${q.name}`);
     else if (dec(m[1]) !== dec(q.acceptedAnswer.text)) bad(`index.html: FAQ markup and visible answer differ: ${q.name}`);
   }
+  const guidesPage = fs.readFileSync('guides.html', 'utf8');
+  const guideDesc = 'Printable PDF travel guides to Wilmington, NC and the beaches. $14 each, any 3 for $35, or the original four for $39. Instant download.';
+  if (guideDesc.length > 160) bad('guides.html: description is over 160 characters');
+  if (guidesPage.split(guideDesc).length - 1 !== 2) bad('guides.html: description is not on both the meta and og tags');
+  const guideBlocks = [...guidesPage.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+  const guideFaq = guideBlocks.find((j) => j && j['@type'] === 'FAQPage');
+  if (!guideFaq) bad('guides.html: missing FAQPage');
+  const faqStart = guidesPage.indexOf('<div class="gd-faq">');
+  const faqEnd = guidesPage.indexOf('</div>', faqStart);
+  const faqHtml = faqStart >= 0 && faqEnd > faqStart ? guidesPage.slice(faqStart, faqEnd) : '';
+  const pairs = [...faqHtml.matchAll(/<h3>([\s\S]*?)<\/h3>\s*<p>([\s\S]*?)<\/p>/g)];
+  if (!guideFaq.mainEntity || guideFaq.mainEntity.length !== pairs.length) bad('guides.html: FAQPage question count does not match the visible Questions section');
+  for (let i = 0; i < pairs.length; i++) {
+    const q = guideFaq.mainEntity[i];
+    if (dec(pairs[i][1]) !== q.name) bad('guides.html: FAQ question differs from the visible heading: ' + q.name);
+    if (dec(pairs[i][2]) !== dec(q.acceptedAnswer && q.acceptedAnswer.text)) bad('guides.html: FAQ answer differs from the visible text: ' + q.name);
+  }
+  for (const p of guideBlocks.filter((j) => j && j['@type'] === 'Product' && j.sku)) {
+    const id = 'guide-' + p.sku;
+    if (!guidesPage.includes('id="' + id + '"')) continue;
+    if (!p.offers || p.offers.url !== 'https://shorelist.net/guides#' + id) bad('guides.html: ' + p.sku + ' offer URL does not point at its card');
+  }
   const liveN = Object.values(JSON.parse(fs.readFileSync('operators-public.json', 'utf8')).categories).flat().filter((t) => t.live).length;
   const six = home.match(/Founding Partner &nbsp;&middot;&nbsp; (\d+) tours/);
   if (six && +six[1] !== liveN) bad(`index.html: founding partner card says ${six[1]} tours but ${liveN} experiences are live in operators-public.json`);
