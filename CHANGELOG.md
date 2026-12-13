@@ -6,6 +6,8 @@ Format: newest first. Each future entry: date, PR or action, what changed, evide
 
 ## 2026-12-13
 
+- Shore Report: correct signup requests to use native POST and explicit opt-in, recover from duplicate or stalled submissions, and distinguish a received request from a confirmed newsletter subscription. The shared analytics listener skips this managed form; its own event records accepted requests without personal data. The mobile signup area has a solid navy surface and uses a smaller rendition of the existing licensed hero photo. Unverified external subscription destinations are replaced with the existing guides and request paths. `sw.js` is `sl-v478-2026-12-13`; a dedicated 17-case regression test is added to CI. No provider/account change or confirmed newsletter delivery is claimed. Rollback: revert this release commit and increment `sw.js` again.
+
 - Guides: Wilmington Holidays 2026 leads the Choose a guide grid through January 1, 2027 Eastern, with one line above its price. After that the grid order and the line return to normal. The card anchor is unchanged. `sw.js` is `sl-v477-2026-12-13`. Rollback: revert this commit and bump `sw.js`.
 
 - Guides and shop: cinematic guide hero with a visual 3-for-$35 picker, one slim shop announcement bar, editorial product cards, and trip rails. The shop hero keeps the Books button from the books storefront, and the gift card section keeps its line to the $14 guides and the $35 pack. `/downtown-wilmington` and `/surf-report` redirect with 301. `sw.js` is `sl-v476-2026-12-13`. Rollback: revert this commit and bump `sw.js`.

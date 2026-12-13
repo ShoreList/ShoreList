@@ -31,6 +31,7 @@ window.addEventListener('load',function(){
 <meta property="og:image:alt" content="The Wilmington Riverwalk at sunset with the Cape Fear Memorial Bridge lit in the distance"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:image" content="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-hero-riverwalk-bridge_1200x630_crop_center.jpg"/>
 <link rel="icon" href="/favicon.ico"/><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"/>
 <link rel="manifest" href="/manifest.webmanifest"/>
+<link rel="preconnect" href="https://cdn.shopify.com"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500&family=Libre+Caslon+Display&family=Libre+Caslon+Text:wght@400&display=swap" onload="this.onload=null;this.rel='stylesheet'"/><noscript><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500&family=Libre+Caslon+Display&family=Libre+Caslon+Text:wght@400&display=swap" rel="stylesheet"/></noscript>
 <link rel="stylesheet" href="/events.css"/>
@@ -49,14 +50,19 @@ window.addEventListener('load',function(){
 .pg-card p{font-size:.96rem;line-height:1.55;color:var(--ev-mute);margin-top:8px}
 .pg-ic{display:grid;place-items:center;width:42px;height:42px;border-radius:2px;background:rgba(159,195,184,.35);margin-bottom:14px}
 .pg-ic svg{width:22px;height:22px;fill:none;stroke:var(--ev-teal);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.wk-form{display:flex;gap:10px;flex-wrap:wrap;max-width:560px;margin-top:26px}
-.wk-form input[type=email]{flex:1 1 260px;min-height:52px;padding:0 20px;border-radius:2px;border:1.5px solid rgba(244,241,234,.45);background:rgba(244,241,234,.12);color:#fff;font:inherit;font-size:1rem}
+.wk-signup{max-width:600px;margin-top:26px;padding:20px;box-sizing:border-box;background:#0E1F33;border:1px solid rgba(244,241,234,.3);border-radius:2px}
+.wk-form{display:flex;gap:10px;flex-wrap:wrap;max-width:560px;margin-top:0}
+.wk-form input[type=email]{flex:1 1 260px;min-width:0;max-width:100%;box-sizing:border-box;min-height:52px;padding:0 20px;border-radius:2px;border:1.5px solid rgba(244,241,234,.45);background:rgba(244,241,234,.12);color:#fff;font:inherit;font-size:1rem}
 .wk-form input::placeholder{color:rgba(244,241,234,.78)}
 .wk-form input:focus{outline:2px solid var(--ev-glass);outline-offset:2px}
 .wk-form button{font:inherit;font-weight:500;font-size:1rem;min-height:52px;padding:0 28px;border:0;border-radius:2px;background:var(--ev-red2);color:#fff;cursor:pointer}
 .wk-form button:hover{background:var(--ev-red)}
 .wk-form button[disabled]{opacity:.6;cursor:progress}
-.wk-msg{font-weight:500;color:var(--ev-glass);margin-top:12px;min-height:1.6em}
+.wk-consent{display:flex;align-items:center;gap:10px;flex:1 0 100%;min-height:44px;cursor:pointer;color:#fff;font-size:.94rem;line-height:1.5}
+.wk-consent input{flex:0 0 22px;width:22px;height:22px;accent-color:var(--ev-glass)}
+.wk-form button:focus-visible,.wk-msg:focus-visible{outline:2px solid var(--ev-glass);outline-offset:4px}
+.wk-msg{font-weight:500;color:#fff;margin-top:12px;min-height:1.6em;max-width:560px;overflow-wrap:anywhere}
+.wk-msg:empty{margin-top:0;min-height:0}
 .wk-fine{font-size:.86rem;color:rgba(244,241,234,.82);max-width:600px;margin-top:6px}
 .ev-page .wk-fine a{color:#D9C7A3;font-weight:500;text-decoration:underline;display:inline-block;padding:13px 2px}
 .wk-issue{margin-top:26px;max-width:820px;background:#fff;border:1px solid var(--ev-line);border-radius:2px;overflow:hidden}
@@ -86,6 +92,13 @@ window.addEventListener('load',function(){
 .sl-spon b{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#8A5A3B}
 .sl-spon a{font-weight:500;color:#B5362F;margin-left:auto;padding:12px 0;min-height:44px;display:inline-flex;align-items:center}
 .sl-spon-w{padding:0 clamp(16px,4vw,40px);background:var(--ev-sail)}
+@media(max-width:767px){
+  body.wk-signup-in-view .cpal-launch:not(:focus-within):not(:has([aria-expanded="true"])),
+  body:has(.wk-signup:focus-within) .cpal-launch:not(:focus-within):not(:has([aria-expanded="true"])){opacity:0;pointer-events:none}
+}
+@media(max-width:599px){
+  .ev-hero::before{background:linear-gradient(100deg,rgba(14,31,51,.93) 6%,rgba(14,31,51,.84) 50%,rgba(14,31,51,.75) 100%),linear-gradient(0deg,rgba(14,31,51,.9),rgba(14,31,51,0) 52%)}
+}
 </style>
 <script data-idle="/luxe.js"></script>
 <link rel="stylesheet" href="/tokens.css"/>
@@ -96,18 +109,28 @@ window.addEventListener('load',function(){
 <nav class="ev-nav" aria-label="Primary"><a class="nav-logo" href="/" aria-label="ShoreList home">Shore<span>List</span></a><div class="nav-right"><a href="/events">Events</a><a href="/things-to-do">Things to Do</a><a href="/shore-picks">Shore Picks</a><a class="nav-book" href="/things-to-do">Book Experiences</a></div></nav>
 <main id="main">
 <header class="ev-hero">
-  <img class="ev-hero-img" src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-real-dt-bridge_1920x.webp" alt="The Wilmington Riverwalk at sunset with the Cape Fear Memorial Bridge lit in the distance" width="1920" height="1371" decoding="async" fetchpriority="high"/>
+  <picture>
+    <source media="(max-width:599px)" srcset="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-real-dt-bridge_750x1371_crop_center.webp" width="750" height="1371"/>
+    <img class="ev-hero-img" src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-real-dt-bridge_1280x.webp" srcset="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-real-dt-bridge_1280x.webp 1280w, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-real-dt-bridge_1920x.webp 1920w" sizes="100vw" alt="The Wilmington Riverwalk at sunset with the Cape Fear Memorial Bridge lit in the distance" width="1920" height="1371" decoding="async" fetchpriority="high"/>
+  </picture>
   <div class="ev-wrap">
     <p class="ev-eye"><i></i>The Shore Report</p>
     <h1>The Shore Report: Wilmington events, every week</h1>
     <p class="ev-lede">Your week on the coast, sorted. One free letter every week with what is happening in Wilmington and the beaches, new things to try, a ready-made itinerary and the beach conditions that matter.</p>
-    <form class="wk-form" id="join" data-list="The Shore Report" novalidate>
+    <div class="wk-signup">
+    <form class="wk-form" id="join" data-list="The Shore Report" data-sl-lead-managed="true" method="post" action="https://formspree.io/f/xeevzzqd">
       <label for="em" class="sr">Email address</label>
-      <input id="em" type="email" name="email" placeholder="you@email.com" autocomplete="email" required/>
-      <button type="submit">Get it free</button>
+      <input id="em" type="email" name="email" placeholder="you@email.com" autocomplete="email" aria-describedby="wk-request-note msg" maxlength="254" required/>
+      <label class="wk-consent" for="wk-consent"><input id="wk-consent" type="checkbox" name="consent" value="shore-report-v1" aria-describedby="wk-request-note msg" required/>Send me The Shore Report by email.</label>
+      <button type="submit">Request free updates</button>
+      <input type="hidden" name="list" value="The Shore Report"/>
+      <input type="hidden" name="source" value="/weekly"/>
+      <input type="hidden" name="_subject" value="The Shore Report signup request"/>
     </form>
-    <p class="wk-msg" role="status" aria-live="polite" id="msg"></p>
-    <p class="wk-fine"><a href="https://theshorereport.substack.com/" target="_blank" rel="noopener">Read past issues on Substack</a> &middot; Free, weekly, unsubscribe anytime. We never sell your email. Hero photo: Unexpected Snacks, CC BY-SA 4.0, via Wikimedia Commons.</p>
+    <p class="wk-msg" role="status" aria-live="polite" aria-atomic="true" tabindex="-1" id="msg"></p>
+    <p class="wk-fine" id="wk-request-note">Sending a request does not confirm your subscription. Your email goes to ShoreList through Formspree. <a href="/legal#privacy">Privacy &amp; terms</a>.</p>
+    </div>
+    <p class="wk-fine"><a href="/guides">Explore local guides</a> &middot; Free, weekly, unsubscribe anytime. We never sell your email. Hero photo: Unexpected Snacks, CC BY-SA 4.0, via Wikimedia Commons.</p>
   </div>
   <p class="hero-credit">Photo: Unexpected Snacks, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener license">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Wilmington,_NC_Riverwalk_and_Cape_Fear_Memorial_Bridge_at_Sunset.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
 </header>
@@ -133,22 +156,16 @@ window.addEventListener('load',function(){
 </div></section>
 
 <section class="pg" aria-labelledby="tiers"><div class="pg-in">
-  <h2 id="tiers">Free for everyone. <em>Insider</em> for the obsessed.</h2><p class="pg-sub">The Shore Report is always free. Paid membership is planned for people who want the full local playbook, and it will run through our Substack.</p>
+  <h2 id="tiers">Free for everyone. <em>Insider</em> for the obsessed.</h2><p class="pg-sub">The Shore Report is always free. Paid membership is planned for people who want the full local playbook. Request updates to hear about launch details when they are ready.</p>
   <div class="wk-tiers">
-    <div class="wk-tier"><span class="wk-tag">Always free</span><h3>Free</h3><ul><li>The weekly letter in your inbox</li><li>Events, new things to do, beach report</li><li>One ready-made itinerary</li><li>Full archive on the site</li></ul><a class="pg-btn" href="#join">Join free</a></div>
-    <div class="wk-tier in"><span class="wk-tag">Coming soon</span><h3>Insider</h3><ul><li>Deep-dive guides and seasonal playbooks</li><li>Early access to new experiences and waitlist spots</li><li>Member-only perks from local businesses</li><li>Pricing and launch details announced to the list first</li></ul><a class="pg-btn" href="https://theshorereport.substack.com/subscribe" target="_blank" rel="noopener">Subscribe on Substack</a></div>
+    <div class="wk-tier"><span class="wk-tag">Always free</span><h3>Free</h3><ul><li>The weekly letter in your inbox</li><li>Events, new things to do, beach report</li><li>One ready-made itinerary</li><li>Local guides and practical planning ideas</li></ul><a class="pg-btn" href="#join">Request free updates</a></div>
+    <div class="wk-tier in"><span class="wk-tag">Coming soon</span><h3>Insider</h3><ul><li>Deep-dive guides and seasonal playbooks</li><li>Early access to new experiences and waitlist spots</li><li>Member-only perks from local businesses</li><li>Pricing and launch details announced to the list first</li></ul><a class="pg-btn" href="#join">Request launch updates</a></div>
   </div>
 </div></section>
 </main>
 <div class="sl-spon-w"><aside class="sl-spon" aria-label="Sponsor information" data-sl-slot="weekly"><b>Sponsored spot available</b><span>Local business? Featured spots are always labeled and reach people who are planning now.</span><a href="/advertise">See partner options</a></aside></div>
 <footer class="ev-foot"><div>&copy; 2026 ShoreList LLC &middot; Wilmington, NC &amp; the Beaches</div><div><a href="/events">Events Guide</a><a href="/things-to-do">Things to Do</a><a href="/shore-picks">Shore Picks</a><a href="/planner">Trip Planner</a><a href="/guides">PDF Guides</a><a href="/prints">Art Prints</a><a href="/shipping-returns">Shipping &amp; Returns</a><a href="/size-guide">Size Guide</a><a href="/gift-guide">Gift Guide</a><a href="/legal">Privacy &amp; Terms</a></div></footer>
-<script>
-(function(){var f=document.getElementById('join'),m=document.getElementById('msg');
-function t(n,p){try{if(typeof gtag==='function')gtag('event',n,p||{})}catch(e){}}
-f.addEventListener('submit',function(e){e.preventDefault();var v=f.email.value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){m.textContent='Please enter a valid email address.';f.email.focus();return}
-var b=f.querySelector('button');b.disabled=true;b.textContent='Joining...';
-fetch('https://formspree.io/f/xeevzzqd',{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify({email:v,list:f.getAttribute('data-list'),source:location.pathname,_subject:'The Shore Report signup'})}).then(function(r){if(!r.ok)throw 0;m.textContent='You are in. Watch your inbox for the next issue.';f.reset();t('weekly_signup',{})}).catch(function(){m.textContent='Something went wrong. Please try again, or email rj@shorelist.net.'}).finally(function(){b.disabled=false;b.textContent='Get it free'})});})();
-</script>
+<script src="/weekly-signup.js" defer></script>
 <script data-idle="/shore-plus.js"></script>
 <script data-idle="/sponsor-slot.js"></script>
 
