@@ -30,8 +30,8 @@ window.addEventListener('load',function(){
 <meta property="og:image" content="https://shorelist.net/img/og/sl-wb-aerial-1200x630.jpg"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:alt" content="Aerial view of Wrightsville Beach and Banks Channel"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:image" content="https://shorelist.net/img/og/sl-wb-aerial-1200x630.jpg"/>
 <link rel="icon" href="/favicon.ico"/><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"/>
 <link rel="manifest" href="/manifest.webmanifest"/>
-<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500&family=Libre+Caslon+Display&family=Libre+Caslon+Text:wght@400&display=swap" onload="this.onload=null;this.rel='stylesheet'"/><noscript><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500&family=Libre+Caslon+Display&family=Libre+Caslon+Text:wght@400&display=swap" rel="stylesheet"/></noscript>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/libre-caslon-display-400-latin.woff2" crossorigin/>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/dm-sans-400-latin.woff2" crossorigin/>
 <link rel="stylesheet" href="/events.css"/>
 <link rel="stylesheet" href="/luxe.css"/>
 <link rel="stylesheet" href="/business.css"/>
@@ -90,7 +90,7 @@ window.addEventListener('load',function(){
 
 <section class="bz sb-section sb-start" id="start" aria-labelledby="enquire-h"><div class="bz-in nar"><p class="sb-kicker">Your next step</p><h2 id="enquire-h">Tell us what you<br/> want to build.</h2><p class="bz-sub">Choose a service and start with your name and email. Your business details, public links and preferred dates can follow. No call required.</p>
  <form id="enquire" class="bz-form" data-bz-form data-sl-lead-managed="true" action="https://formspree.io/f/xeevzzqd" method="post" aria-describedby="enquiry-scope enquiry-privacy">
-  <p class="sb-form-scope full" id="enquiry-scope"><strong>Your selected service starts a conversation.</strong> This is an enquiry, not an order or reservation. We agree availability, scope, timing and total price before any invoice or payment. The defined Spotlight pilot remains $199 for five approved placements.</p>
+  <p class="sb-form-scope full" id="enquiry-scope"><strong>No call required.</strong> We reply by email to confirm availability, scope, timing and price. Sending this enquiry does not reserve anything or charge you.</p>
   <label for="bz-name">Your name <span aria-hidden="true">*</span><input id="bz-name" name="name" maxlength="100" required autocomplete="name"/></label>
   <label for="bz-email">Email <span aria-hidden="true">*</span><input id="bz-email" name="email" type="email" maxlength="254" required autocomplete="email"/></label>
   <label class="full" for="bz-business">Business name <span class="opt">optional</span><input id="bz-business" name="business" maxlength="150" autocomplete="organization"/></label>

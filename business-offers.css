@@ -1,4 +1,11 @@
 /* ShoreList Spotlight. Page-scoped treatment; shared site styles stay intact. */
+@font-face{font-family:"DM Sans";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/dm-sans-400-latin.woff2") format("woff2")}
+@font-face{font-family:"DM Sans";font-style:normal;font-weight:500;font-display:swap;src:url("/fonts/dm-sans-500-latin.woff2") format("woff2")}
+@font-face{font-family:"DM Mono";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/dm-mono-400-latin.woff2") format("woff2")}
+@font-face{font-family:"DM Mono";font-style:normal;font-weight:500;font-display:swap;src:url("/fonts/dm-mono-500-latin.woff2") format("woff2")}
+@font-face{font-family:"Libre Caslon Display";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/libre-caslon-display-400-latin.woff2") format("woff2")}
+@font-face{font-family:"Libre Caslon Text";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/libre-caslon-text-400-latin.woff2") format("woff2")}
+.sl-business .cpal-fig img{overflow:clip}
 .sl-business{--sb-ink:#0e1f33;--sb-paper:#f4f1ea;--sb-sea:#9fc3b8;--sb-line:#aab9b4;background:var(--sb-paper);color:var(--sb-ink);scroll-behavior:auto}
 .sl-business section[id],.sl-business #enquire,.sl-business .sb-anchor{scroll-margin-top:88px}
 .sl-business .sb-anchor{display:block;height:0}
