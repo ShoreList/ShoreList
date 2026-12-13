@@ -217,56 +217,7 @@ body.shop .card .ph{box-shadow:inset 0 0 0 1px transparent;transition:box-shadow
 /*/SHOP-STATIC:giftcss*/
 </style>
 <script src="/site-navigation.js" defer></script>
-<!-- SHOP FIRST-SCREEN EDIT: scoped enhancement; retains all product/checkout mechanics -->
-<style id="shop-first-screen-edit">
-/* Make real featured products visible without an empty full-screen photo. */
-@media (min-width:900px){
- body.shop .hero-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);grid-template-areas:"txt img" "start start";min-height:0!important;align-items:stretch}
- body.shop .hero-txt{grid-area:txt;padding:30px clamp(28px,4.8vw,72px) 26px max(28px,calc((100vw - 1280px)/2 + 28px));justify-content:center;min-height:0}
- body.shop .hero-txt .kicker{margin:0 0 10px}
- body.shop .hero h1{font-size:clamp(2.45rem,3.4vw,3.6rem);line-height:1.07;max-width:16ch;margin:8px 0 12px}
- body.shop .hero-txt .lead{font-size:clamp(.94rem,1.04vw,1.03rem);line-height:1.52;max-width:43ch}
- body.shop .hero-cta{margin:17px 0 0;gap:8px}
- body.shop .hero-cta .sbtn{min-height:46px;padding:0 18px}
- body.shop .hero-img{grid-area:img;position:relative!important;top:auto!important;align-self:stretch!important;height:clamp(355px,29vw,425px)!important;min-height:0!important;max-height:425px!important;overflow:hidden}
- body.shop .hero-img img{width:100%;height:100%;object-fit:cover;object-position:50% 42%}
- body.shop .hero-start{grid-area:start;padding:18px var(--gut,24px) 20px!important;max-width:1280px;width:100%;box-sizing:border-box;margin:0 auto}
- body.shop .shop-stores{margin-top:0}
- body.shop .shop-cats{margin-top:8px}
- body.shop .shop-front-delivery{margin:9px 0 0}
- body.shop .hero-start-h{margin:16px 0 16px;padding:0 0 10px}
- body.shop .hero-start-h h2{font-size:clamp(1.6rem,2vw,2.1rem)}
- body.shop .hero-start-grid,body.shop .grid.hero-start-grid{gap:24px 16px}
- body.shop .hero-start-grid .card .ph{aspect-ratio:4/4.3}
-}
-/* On phones keep the first real product in reach, with no floating overlaid controls. */
-@media (max-width:899px){
- body.shop .hero h1{max-width:20ch}
- body.shop .hero-txt{padding:18px max(18px,var(--gut,20px)) 10px}
- body.shop .hero-txt .lead{max-width:43ch}
- body.shop .hero-cta{gap:8px;margin:14px 0 0}
- body.shop .hero-cta .sbtn{min-height:46px}
- body.shop .hero-img{height:148px!important;min-height:148px!important;max-height:148px!important}
- body.shop .hero-img img{object-position:50% 42%}
- body.shop .hero-start{margin-top:8px;padding-bottom:18px}
- body.shop .shop-stores{margin-top:8px}
- body.shop .shop-cats{margin-top:9px}
- body.shop .hero-start-h{margin:10px 0 12px}
- body.shop .hero-start-grid .card .ph{aspect-ratio:4/4.4}
-}
-body.shop .shop-stores a{transition:background-color .2s ease,padding-left .2s ease;border-radius:2px}
-body.shop .shop-stores a:hover{background:#e6efeb;padding-left:8px}
-body.shop .shop-cats a{transition:background-color .2s ease,border-color .2s ease}
-body.shop .shop-cats a:hover{background:#e6efeb;border-color:#0e1f33}
-body.shop .hero-start-h .tlink{min-height:44px;display:inline-flex;align-items:center}
-body.shop .hero-start-grid .card{border:1px solid rgba(14,31,51,.12)}
-body.shop .hero-start-grid .card .ph:focus-visible,
-body.shop .hero-start-grid .card a:focus-visible{outline:3px solid #1f6e73;outline-offset:2px}
-@media(prefers-reduced-motion:reduce){
- body.shop .shop-stores a,body.shop .shop-cats a{transition:none}
-}
-</style>
-<!-- /SHOP FIRST-SCREEN EDIT -->
+
 </head>
 <body class="shop">
 <aside class="sl-sale" aria-label="Shop offer"><span data-code="xmas-card">Instant gift card by email, no shipping wait. <a href="#gift-card">Send a gift card</a></span></aside>
@@ -1746,5 +1697,55 @@ fetch(f.action,{method:'POST',headers:{'Accept':'application/json','Content-Type
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://shorelist.net/#org","name":"ShoreList","url":"https://shorelist.net/","logo":"https://shorelist.net/icons/icon-512.png","areaServed":"Wilmington, North Carolina"},{"@type":"Brand","@id":"https://shorelist.net/shop#brand","name":"ShoreList"},{"@type":"CollectionPage","@id":"https://shorelist.net/shop#page","url":"https://shorelist.net/shop","name":"The ShoreList Shop","description":"Wilmington NC souvenirs, embroidered crewnecks, caps, totes and art prints designed for Wrightsville Beach, Carolina Beach and Kure Beach, made to order.","isPartOf":{"@id":"https://shorelist.net/#org"},"mainEntity":{"@id":"https://shorelist.net/shop#start"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://shorelist.net/"},{"@type":"ListItem","position":2,"name":"Shop","item":"https://shorelist.net/shop"}]}},{"@type":"ItemList","@id":"https://shorelist.net/shop#start","name":"Start here","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"Product","name":"Wrightsville Beach Crewneck, Sloop Embroidery","image":"https://cdn.shopify.com/s/files/1/0686/5213/8580/files/180126218099143496_2048.jpg?v=1795318122","url":"https://shorelist.myshopify.com/products/the-sloop-embroidered-crewneck-wrightsville-beach","brand":{"@id":"https://shorelist.net/shop#brand"},"offers":{"@type":"Offer","price":"72","priceCurrency":"USD","url":"https://shorelist.myshopify.com/products/the-sloop-embroidered-crewneck-wrightsville-beach"}}},{"@type":"ListItem","position":2,"item":{"@type":"Product","name":"Kure Beach Blue Crab Embroidered Crewneck","image":"https://cdn.shopify.com/s/files/1/0686/5213/8580/files/17367446352125890490_2048.jpg?v=1795668925","url":"https://shorelist.myshopify.com/products/the-blue-crab-embroidered-crewneck-kure-beach","brand":{"@id":"https://shorelist.net/shop#brand"},"offers":{"@type":"Offer","price":"72","priceCurrency":"USD","url":"https://shorelist.myshopify.com/products/the-blue-crab-embroidered-crewneck-kure-beach"}}},{"@type":"ListItem","position":3,"item":{"@type":"Product","name":"Airlie Oak Art Print, Wilmington NC","image":"https://cdn.shopify.com/s/files/1/0686/5213/8580/files/18372799870615515575_2048.jpg","url":"https://shorelist.myshopify.com/products/airlie-oak-framed-art-print-wrightsville-beach-and-wilmington","brand":{"@id":"https://shorelist.net/shop#brand"},"offers":{"@type":"Offer","price":"84","priceCurrency":"USD","url":"https://shorelist.myshopify.com/products/airlie-oak-framed-art-print-wrightsville-beach-and-wilmington"}}},{"@type":"ListItem","position":4,"item":{"@type":"Product","name":"Wrightsville Beach Hoodie, Varsity Fleece","image":"https://cdn.shopify.com/s/files/1/0686/5213/8580/files/2994141325846479500_2048.jpg?v=1795827218","url":"https://shorelist.myshopify.com/products/wrightsville-beach-hoodie-varsity","brand":{"@id":"https://shorelist.net/shop#brand"},"offers":{"@type":"Offer","price":"73","priceCurrency":"USD","url":"https://shorelist.myshopify.com/products/wrightsville-beach-hoodie-varsity"}}},{"@type":"ListItem","position":5,"item":{"@type":"Product","name":"Wrightsville Beach T-Shirt, Varsity Tee","image":"https://cdn.shopify.com/s/files/1/0686/5213/8580/files/17468496152942394856_2048.jpg?v=1795827478","url":"https://shorelist.myshopify.com/products/wrightsville-beach-tee-varsity","brand":{"@id":"https://shorelist.net/shop#brand"},"offers":{"@type":"Offer","price":"41","priceCurrency":"USD","url":"https://shorelist.myshopify.com/products/wrightsville-beach-tee-varsity"}}}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What can I buy in the ShoreList Shop?","acceptedAnswer":{"@type":"Answer","text":"The shop is two stores in one bag. ShoreList Originals are our own embroidered and printed apparel, home goods, beach gear and can coolers, designed for Wilmington, Wrightsville Beach, Carolina Beach and Kure Beach and made to order. Gear and Home is unbranded: throws, pillows, a lamp, baskets, Turkish beach towels, beach totes, a surf changing poncho and a bottle opener from independent makers and suppliers, picked by ShoreList."}},{"@type":"Question","name":"Where can I find a gift from Wilmington NC?","acceptedAnswer":{"@type":"Answer","text":"The gift guide sorts pieces from the shop by who is getting them, from can coolers and mugs to embroidered crewnecks and beach-day gear."}},{"@type":"Question","name":"How does checkout work?","acceptedAnswer":{"@type":"Answer","text":"ShoreList Originals and Gear and Home pieces go in your bag and check out together on one secure page. Harbor Goods pieces open on our Fourthwall shop, where you choose your options and check out separately. Shopify sale codes do not apply to Harbor Goods."}},{"@type":"Question","name":"How long does an order take?","acceptedAnswer":{"@type":"Answer","text":"Every ShoreList Original is made after you order it, so nothing sits in a warehouse. Most orders ship within 2 to 7 business days of being submitted, then delivery time applies. Gear and Home pieces are not made to order; they ship directly from their makers on their own schedule. The shipping method, cost and estimated delivery for your address are shown at checkout, and you will get a tracking link by email when your order ships."}},{"@type":"Question","name":"What is your returns policy?","acceptedAnswer":{"@type":"Answer","text":"Because each ShoreList Original is made for you, we do not take returns for a change of mind or a different size. Please check the size guide first. If something arrives damaged, defective, misprinted or in the wrong size, write to rj@shorelist.net within 30 days of delivery with your order number and a photo, and we will arrange a replacement or refund at no cost to you. Gear and Home pieces ship from their makers, so please contact ShoreList before returning one. Full details are on the delivery and returns page."}},{"@type":"Question","name":"How do I find my size?","acceptedAnswer":{"@type":"Answer","text":"Our size guide has measurements for the apparel. Open any piece, then choose your size on the product."}},{"@type":"Question","name":"Are the product images photographs?","acceptedAnswer":{"@type":"Answer","text":"Product images show the exact design, as supplier photographs or mockups made from the final artwork. The coast photo on this page was taken by ShoreList."}},{"@type":"Question","name":"Is the shop affiliated with Airlie Gardens or the places on your products?","acceptedAnswer":{"@type":"Answer","text":"No. ShoreList is an independent Wilmington company. The Airlie Oak and the other landmarks and places on our products are named only to describe what is shown. ShoreList is unofficial and not affiliated with, sponsored by or endorsed by Airlie Gardens, New Hanover County or any other place or organization shown."}}]}]}</script>
 <!--/SHOP-STATIC:ld-->
 
+<!-- SHOP FIRST-SCREEN EDIT: scoped enhancement; retains all product/checkout mechanics -->
+<style id="shop-first-screen-edit">
+/* Make real featured products visible without an empty full-screen photo. */
+@media (min-width:900px){
+ body.shop .hero-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);grid-template-areas:"txt img" "start start";min-height:0!important;align-items:stretch}
+ body.shop .hero-txt{grid-area:txt;padding:30px clamp(28px,4.8vw,72px) 26px max(28px,calc((100vw - 1280px)/2 + 28px));justify-content:center;min-height:0}
+ body.shop .hero-txt .kicker{margin:0 0 10px}
+ body.shop .hero h1{font-size:clamp(2.45rem,3.4vw,3.6rem);line-height:1.07;max-width:16ch;margin:8px 0 12px}
+ body.shop .hero-txt .lead{font-size:clamp(.94rem,1.04vw,1.03rem);line-height:1.52;max-width:43ch}
+ body.shop .hero-cta{margin:17px 0 0;gap:8px}
+ body.shop .hero-cta .sbtn{min-height:46px;padding:0 18px}
+ body.shop .hero-img{grid-area:img;position:relative!important;top:auto!important;align-self:stretch!important;height:clamp(355px,29vw,425px)!important;min-height:0!important;max-height:425px!important;overflow:hidden}
+ body.shop .hero-img img{width:100%;height:100%;object-fit:cover;object-position:50% 42%}
+ body.shop .hero-start{grid-area:start;padding:18px var(--gut,24px) 20px!important;max-width:1280px;width:100%;box-sizing:border-box;margin:0 auto}
+ body.shop .shop-stores{margin-top:0}
+ body.shop .shop-cats{margin-top:8px}
+ body.shop .shop-front-delivery{margin:9px 0 0}
+ body.shop .hero-start-h{margin:16px 0 16px;padding:0 0 10px}
+ body.shop .hero-start-h h2{font-size:clamp(1.6rem,2vw,2.1rem)}
+ body.shop .hero-start-grid,body.shop .grid.hero-start-grid{gap:24px 16px}
+ body.shop .hero-start-grid .card .ph{aspect-ratio:4/4.3}
+}
+/* On phones keep the first real product in reach, with no floating overlaid controls. */
+@media (max-width:899px){
+ body.shop .hero h1{max-width:20ch}
+ body.shop .hero-txt{padding:18px max(18px,var(--gut,20px)) 10px}
+ body.shop .hero-txt .lead{max-width:43ch}
+ body.shop .hero-cta{gap:8px;margin:14px 0 0}
+ body.shop .hero-cta .sbtn{min-height:46px}
+ body.shop .hero-img{height:148px!important;min-height:148px!important;max-height:148px!important}
+ body.shop .hero-img img{object-position:50% 42%}
+ body.shop .hero-start{margin-top:8px;padding-bottom:18px}
+ body.shop .shop-stores{margin-top:8px}
+ body.shop .shop-cats{margin-top:9px}
+ body.shop .hero-start-h{margin:10px 0 12px}
+ body.shop .hero-start-grid .card .ph{aspect-ratio:4/4.4}
+}
+body.shop .shop-stores a{transition:background-color .2s ease,padding-left .2s ease;border-radius:2px}
+body.shop .shop-stores a:hover{background:#e6efeb;padding-left:8px}
+body.shop .shop-cats a{transition:background-color .2s ease,border-color .2s ease}
+body.shop .shop-cats a:hover{background:#e6efeb;border-color:#0e1f33}
+body.shop .hero-start-h .tlink{min-height:44px;display:inline-flex;align-items:center}
+body.shop .hero-start-grid .card{border:1px solid rgba(14,31,51,.12)}
+body.shop .hero-start-grid .card .ph:focus-visible,
+body.shop .hero-start-grid .card a:focus-visible{outline:3px solid #1f6e73;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){
+ body.shop .shop-stores a,body.shop .shop-cats a{transition:none}
+}
+</style>
+<!-- /SHOP FIRST-SCREEN EDIT -->
 </body>
 </html>
