@@ -264,5 +264,29 @@ try { const { execFileSync } = await import('node:child_process'); execFileSync(
   }
 }
 
+{
+  const gifts = JSON.parse(fs.readFileSync('tools/print-gift-guides.json', 'utf8'));
+  const guidesPage = fs.readFileSync('guides.html', 'utf8');
+  const wanted = new Set();
+  for (const gift of gifts) {
+    const file = 'shop/products/' + gift.handle + '.html';
+    const id = String(gift.href).split('#')[1];
+    if (!id || !guidesPage.includes('id="' + id + '"')) bad(file + ': gift guide anchor missing ' + gift.href);
+    const line = '<p class="pp-gift">Giving this as a gift? Add <a href="' + gift.href + '">' + gift.title + '</a>, a $14 printable trip guide that downloads instantly.</p>';
+    if (/[–—]/.test(line)) bad(file + ': gift guide line has an em or en dash');
+    const html = fs.readFileSync(file, 'utf8');
+    const n = html.split(line).length - 1;
+    if (n !== 1) bad(file + ': gift guide line appears ' + n + ' times');
+    wanted.add(file);
+  }
+  for (const file of fs.readdirSync('shop/products')) {
+    if (!file.endsWith('.html')) continue;
+    const rel = 'shop/products/' + file;
+    if (wanted.has(rel)) continue;
+    const html = fs.readFileSync(rel, 'utf8');
+    if (html.includes('Giving this as a gift?')) bad(rel + ': unexpected gift guide line');
+  }
+}
+
 if (fails.length) { console.error(fails.join('\n')); process.exit(1); }
 console.log(`ok: ${pages.length} pages, ${cat.items.length} products`);

@@ -16,6 +16,8 @@ function addDays(iso, n) {
 }
 const root = path.join(import.meta.dirname, '..');
 const designGuides = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, 'design-guides.json'), 'utf8'));
+const printGifts = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, 'print-gift-guides.json'), 'utf8'));
+const printGift = new Map(printGifts.map((g) => [g.handle, g]));
 const cat = JSON.parse(fs.readFileSync(path.join(root, 'shop-catalog.json'), 'utf8'));
 const houseBook = JSON.parse(fs.readFileSync(path.join(root, 'shop-beach-house.json'), 'utf8'));
 const variantPath = path.join(root, 'shop-variants.json');
@@ -189,6 +191,10 @@ function page(i) {
   const guideHtml = designHit && !String(setHtml + pairHtml).includes(designHit.href)
     ? `<p class="pp-guide">${esc(designHit.before)}<a href="${esc(designHit.href)}">${esc(designHit.link)}</a></p>`
     : '';
+  const gift = printGift.get(handle);
+  const giftHtml = gift
+    ? `<p class="pp-gift">Giving this as a gift? Add <a href="${esc(gift.href)}">${esc(gift.title)}</a>, a $14 printable trip guide that downloads instantly.</p>`
+    : '';
   const book = variants[handle];
   const rows = Array.isArray(book?.variants) ? book.variants : [];
   const onlyVariant = rows.length === 1 ? rows[0] : null;
@@ -334,7 +340,7 @@ ${factHtml}
 <p>${esc(designText)}</p>
 <h2 class="pp-h">About ${i.house ? 'Gear and Home' : esc(townName)}</h2>
 <p>${esc(TOWN[0])} <a href="${TOWN[1]}">${esc(TOWN[2])}</a>.</p>
-${setHtml ? setHtml + '\n' : ''}${pairAboveButton ? '' : (pairHtml ? pairHtml + '\n' : '')}${guideHtml ? guideHtml + '\n' : ''}${relatedHtml}
+${setHtml ? setHtml + '\n' : ''}${pairAboveButton ? '' : (pairHtml ? pairHtml + '\n' : '')}${giftHtml ? giftHtml + '\n' : ''}${guideHtml ? guideHtml + '\n' : ''}${relatedHtml}
 </section>
 </main>
 <footer class="ev-foot"><div>&copy; 2026 ShoreList LLC &middot; Wilmington, NC &amp; the Beaches</div><div><a href="/shop">Shop</a><a href="/gift-guide">Gift guide</a><a href="/shipping-returns">Shipping &amp; Returns</a><a href="/legal">Privacy &amp; Terms</a></div></footer>
