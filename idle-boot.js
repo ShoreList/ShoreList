@@ -4,7 +4,8 @@
    largest-paint window. */
 (function () {
   /* The shared header is small and shapes the first view, so it loads now rather than with the idle scripts. */
-  if (document.querySelector('script[data-idle="/luxe.js"]') && !document.querySelector('script[data-sl-src="/site-header.js"]')) {
+  if (!document.querySelector('nav[data-native-site-header] .sl-directory') &&
+      document.querySelector('script[data-idle="/luxe.js"]') && !document.querySelector('script[data-sl-src="/site-header.js"]')) {
     var h = document.createElement('script');
     h.src = '/site-header.js';
     h.setAttribute('data-sl-src', '/site-header.js');
