@@ -125,35 +125,18 @@ for (const [rel, handle] of Object.entries(collectionFiles)) {
   console.log('collection', url, title.length, desc.length);
 }
 
-const GIFTS = [
-  'kure-beach-lifeguard-stand-printed-canvas-tote-bag',
-  'kure-beach-scallop-shell-printed-canvas-tote-bag',
-  'wrightsville-beach-can-cooler',
-  'wrightsville-beach-sloop-can-cooler-sleeve',
-  'carolina-beach-can-cooler',
-  'kure-beach-can-cooler',
-  'wrightsville-beach-sloop-printed-mug',
-  'wrightsville-beach-scallop-shell-printed-mug',
-  'airlie-oak-wilmington-printed-mug',
-  'carolina-beach-lifeguard-stand-printed-mug',
-  'kure-beach-lifeguard-stand-printed-mug',
-  'airlie-oak-wilmington-all-over-print-zip-pouch',
-  'carolina-beach-lifeguard-stand-printed-zip-pouch',
-  'kure-beach-lifeguard-stand-printed-zip-pouch',
-  'wrightsville-beach-sloop-printed-tea-towel',
-  'airlie-oak-wilmington-tea-towel',
-  'wrightsville-beach-christmas-ornament-2026',
-  'sea-oats-carolina-coast-kiss-cut-vinyl-sticker-3-inch',
-  'blue-crab-carolina-coast-kiss-cut-vinyl-sticker-3-inch',
-  'camellia-carolina-coast-kiss-cut-vinyl-sticker-3-inch',
-];
+const GIFTS = Object.keys(variants).filter((handle) => {
+  const p = livePrice(handle);
+  return p && p.max < 50 && fs.existsSync(path.join(root, 'shop', 'products', handle + '.html')) && handle !== 'shorelist-gift-card';
+}).sort((a, b) => livePrice(a).min - livePrice(b).min || a.localeCompare(b));
 const byHandle = new Map();
-for (const i of catalog.items || []) {
+const beachHouse = JSON.parse(fs.readFileSync(path.join(root, 'shop-beach-house.json'), 'utf8'));
+for (const i of [...(catalog.items || []), ...(beachHouse.items || [])]) {
   const m = /\/products\/([a-z0-9-]+)/i.exec(i.url || '');
   if (m) byHandle.set(m[1].toLowerCase(), i);
   if (i.id) byHandle.set(String(i.id).toLowerCase(), i);
 }
-const giftMeta = seo.collections['gifts-under-40'];
+const giftMeta = seo.collections['gifts-under-50'];
 const giftTitle = giftMeta.seoTitle;
 const giftDesc = giftMeta.seoDescription;
 const cards = GIFTS.map((handle, i) => {
@@ -178,7 +161,7 @@ const giftLd = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
   name: giftTitle,
-  url: 'https://shorelist.net/shop/collections/gifts-under-40',
+  url: 'https://shorelist.net/shop/collections/gifts-under-50',
   description: giftDesc,
   mainEntity: { '@type': 'ItemList', numberOfItems: GIFTS.length, itemListElement: itemList },
 };
@@ -189,10 +172,10 @@ const giftHtml = `<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
 <meta name="theme-color" content="#0E1F33"/>
 <meta name="robots" content="index,follow"/>
-<link rel="canonical" href="https://shorelist.net/shop/collections/gifts-under-40"/>
+<link rel="canonical" href="https://shorelist.net/shop/collections/gifts-under-50"/>
 <title>${esc(giftTitle)}</title>
 <meta name="description" content="${esc(giftDesc)}"/>
-<meta property="og:title" content="${esc(giftTitle)}"/><meta property="og:description" content="${esc(giftDesc)}"/><meta property="og:type" content="website"/><meta property="og:url" content="https://shorelist.net/shop/collections/gifts-under-40"/>
+<meta property="og:title" content="${esc(giftTitle)}"/><meta property="og:description" content="${esc(giftDesc)}"/><meta property="og:type" content="website"/><meta property="og:url" content="https://shorelist.net/shop/collections/gifts-under-50"/>
 <meta property="og:image" content="${esc(byHandle.get(GIFTS[0]).img)}"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:image" content="${esc(byHandle.get(GIFTS[0]).img)}"/>
 <link rel="icon" href="/favicon.ico"/><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"/>
 <script>document.documentElement.className+=' js'</script>
@@ -213,7 +196,7 @@ window.addEventListener('load',function(){
 <link rel="manifest" href="/manifest.webmanifest"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500&family=Libre+Caslon+Display&family=Libre+Caslon+Text:wght@400&display=swap" onload="this.onload=null;this.rel='stylesheet'"/><noscript><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500&family=Libre+Caslon+Display&family=Libre+Caslon+Text:wght@400&display=swap" rel="stylesheet"/></noscript>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ShoreList","item":"https://shorelist.net/"},{"@type":"ListItem","position":2,"name":"Shop","item":"https://shorelist.net/shop"},{"@type":"ListItem","position":3,"name":"Gifts under $40","item":"https://shorelist.net/shop/collections/gifts-under-40"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ShoreList","item":"https://shorelist.net/"},{"@type":"ListItem","position":2,"name":"Shop","item":"https://shorelist.net/shop"},{"@type":"ListItem","position":3,"name":"Gifts under $50","item":"https://shorelist.net/shop/collections/gifts-under-50"}]}</script>
 <script type="application/ld+json">${JSON.stringify(giftLd)}</script>
 <link rel="stylesheet" href="/events.css"/>
 <link rel="stylesheet" href="/luxe.css"/>
@@ -228,13 +211,13 @@ window.addEventListener('load',function(){
 <header class="ev-hero ev-hero-sub">
   <div class="ev-wrap">
     <p class="ev-eye"><i></i>From the shop</p>
-    <h1>Gifts under $40</h1>
+    <h1>Gifts under $50</h1>
     <p class="ev-lede">Totes, drinkware, pouches, tea towels, a Christmas ornament and stickers from Wilmington, Wrightsville Beach, Carolina Beach and Kure Beach. Every piece is made after you order.</p>
   </div>
 </header>
-<section id="events-feed" aria-label="Gifts under $40">
+<section id="events-feed" aria-label="Gifts under $50">
 <div class="ef-in"><div class="tp-in gg-wide">
-<nav class="gg-jump" aria-label="Shop categories"><p class="gg-jump-row"><span>Categories</span><a href="/shop/christmas">Christmas</a><a href="/shop/collections/gifts-under-40" aria-current="page">Under $40</a><a href="/shop/gear-and-gifts">Gear and Gifts</a><a href="/shop/wrightsville-beach">Wrightsville Beach</a><a href="/shop/carolina-beach">Carolina Beach</a><a href="/shop/kure-beach">Kure Beach</a><a href="/shop/wilmington">Wilmington</a></p></nav>
+<nav class="gg-jump" aria-label="Shop categories"><p class="gg-jump-row"><span>Categories</span><a href="/shop/christmas">Christmas</a><a href="/shop/collections/gifts-under-50" aria-current="page">Under $50</a><a href="/shop/gear-and-gifts">Gear and Gifts</a><a href="/shop/wrightsville-beach">Wrightsville Beach</a><a href="/shop/carolina-beach">Carolina Beach</a><a href="/shop/kure-beach">Kure Beach</a><a href="/shop/wilmington">Wilmington</a></p></nav>
 <p class="tp-note">${GIFTS.length} pieces from ShoreList Originals. Prices are before shipping and tax.</p>
 <section class="gg-sec" id="gifts" aria-labelledby="gifts-h"><h2 id="gifts-h">The collection</h2><ul class="gg-grid">${cards.join('')}</ul></section>
 <section class="gg-sec" id="more" aria-labelledby="gifts-more-h"><h2 id="gifts-more-h">More from the shop</h2><p>See every piece on the <a href="/shop">ShoreList shop</a>, or the <a href="/shop/christmas">Christmas</a> page for the rest of the holiday list.</p></section>
@@ -260,11 +243,11 @@ window.addEventListener('load',function(){
 </html>
 `;
 fs.mkdirSync(path.join(root, 'shop', 'collections'), { recursive: true });
-fs.writeFileSync(path.join(root, 'shop', 'collections', 'gifts-under-40.html'), giftHtml);
+fs.writeFileSync(path.join(root, 'shop', 'collections', 'gifts-under-50.html'), giftHtml);
 
 const smPath = path.join(root, 'sitemap.xml');
 let sm = fs.readFileSync(smPath, 'utf8');
-const loc = 'https://shorelist.net/shop/collections/gifts-under-40';
+const loc = 'https://shorelist.net/shop/collections/gifts-under-50';
 if (!sm.includes(`<loc>${loc}</loc>`)) {
   const row = `  <url><loc>${loc}</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>\n`;
   sm = sm.replace('  <!-- shop-categories:end -->', row + '  <!-- shop-categories:end -->');

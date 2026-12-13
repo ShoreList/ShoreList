@@ -62,6 +62,19 @@
   status = 404
   force = true
 
+# The under $40 gift list moved to under $50 after live prices rose.
+[[redirects]]
+  from = "/shop/collections/gifts-under-40"
+  to = "/shop/collections/gifts-under-50"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/collections/gifts-under-40.html"
+  to = "/shop/collections/gifts-under-50"
+  status = 301
+  force = true
+
 # Shopify hosts checkout. These addresses are the ShoreList product pages.
 [[redirects]]
   from = "/products/:handle"
