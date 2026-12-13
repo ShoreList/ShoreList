@@ -80,7 +80,7 @@ const pages = [
 // Shop category pages: one entry per live category (tools/shop-categories.mjs), so search never points at an empty one.
 const { liveCategories } = await import('./shop-categories.mjs');
 for (const c of liveCategories()) pages.push([`Shop ${c.name}`, `${c.items.length} pieces: ${c.desc.replace(/\.$/, '')}`, `/shop/${c.id}`, `${c.name} ${c.short} category shop ${[...new Set(c.items.map((i) => i.kind))].join(' ')}`.toLowerCase()]);
-pages.push(['Gifts under $40', 'Totes, drinkware, pouches, tea towels, a Christmas ornament and stickers from Wilmington and the beaches', '/shop/collections/gifts-under-40', 'gifts under 40 christmas ornament tote mug pouch sticker']);
+pages.push(['Gifts under $50', 'Tees, caps, beanies, a tote and towels from Wilmington and Wrightsville Beach, priced under $50', '/shop/collections/gifts-under-50', 'gifts under 50 tee cap beanie tote towel']);
 for (const [title, sub, url, kw] of pages) items.push({ t: 'page', title, sub, url, kw });
 
 const events = JSON.parse(fs.readFileSync(new URL('../events-data.json', import.meta.url), 'utf8')).events || [];

@@ -61,7 +61,7 @@ export async function checkBeachEssentials({ browser, root }) {
         assert.equal(top.grid,width<700?1:4);assert.deepEqual(top.groups,[3,2]);assert.equal(top.cards.length,5);
         assert.equal(new Set(top.cards.map(c=>c[0])).size,5);
         assert(top.cards.every(c=>/^https:\/\/shorelist\.net\/shop\/products\/[a-z0-9-]+$/.test(c[0])&&c[2]&&c[3]==='contain'));
-        assert.deepEqual(top.cards.map(c=>c[1]),['$48','$36','$48','$39','$38']);
+        assert.deepEqual(top.cards.map(c=>c[1]),['$56','$38','$56','$39','$38']);
         if (proof) await page.screenshot({path:path.join(proof,label+'-landing.png')});
         // Record known target issues, but collect the full matrix before failing the gate.
         for (const x of top.buttons) if(x.w<44||x.h<44) failures.push({label,criterion:'44px target',...x});
