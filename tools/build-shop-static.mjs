@@ -79,9 +79,8 @@ const titleLink = (i) => fs.existsSync(`shop/products/${i.id}.html`)
   : `<button type="button" data-qv="${esc(i.id)}" aria-haspopup="dialog">${esc(splitName(i.name))}</button>`;
 const wbCards = wbFeat.map((i, k) => {
   const f = k === 0 ? lcpSrc : sized(leadOf(i), 480);
-  // Only card 1 (same-origin copy) loads before first paint: a second eager Shopify CDN image opened another origin in the
-  // LCP window (speed gate diagnosis, Dec 2), and a sync decode held the paint. Card 1 stays eager and high priority.
-  const pri = k === 0 ? 'fetchpriority="high" loading="eager"' : 'fetchpriority="low" loading="lazy"';
+  // The coast photo in the hero is the LCP. These cards sit under it, so none of them compete for the first paint.
+  const pri = 'fetchpriority="low" loading="lazy"';
   const decoding = 'async';
   return `<article class="card"><div class="ph" data-qv="${esc(i.id)}"><img class="p1" src="${esc(f)}" alt="${esc(i.alt || i.name)}" ${pri} decoding="${decoding}" width="800" height="1000"/></div><div class="bd"><h3>${titleLink(i)}</h3><div class="row"><span class="price">${esc(money(i))}</span></div><p class="made-note">${esc(i.meta || '')}</p></div></article>`;
 });
@@ -89,7 +88,7 @@ const cards = firstScreen.map((i) => {
   const f = sized(leadOf(i), 480);
   return `<article class="card"><div class="ph" data-qv="${esc(i.id)}"><img class="p1" src="${esc(f)}" alt="${esc(i.alt || i.name)}" fetchpriority="low" loading="lazy" decoding="async" width="800" height="1000"/></div><div class="bd"><h3>${titleLink(i)}</h3><div class="row"><span class="price">${esc(money(i))}</span></div><p class="made-note">${esc(i.meta || '')}</p></div></article>`;
 });
-const lcp = lcpSrc ? `<link rel="preconnect" href="https://cdn.shopify.com" crossorigin>\n<link rel="preload" as="image" href="${esc(lcpSrc)}" fetchpriority="high" media="(max-width: 899px)">` : '';
+const lcp = `<link rel="preconnect" href="https://cdn.shopify.com" crossorigin>\n<link rel="preload" as="image" href="/img/shop/shorelist-photo-shore-800-86efc71a.avif" imagesrcset="/img/shop/shorelist-photo-shore-800-86efc71a.avif 800w, /img/shop/shorelist-photo-shore-1133-526435c5.avif 1133w" imagesizes="(min-width:900px) 43vw, 100vw" type="image/avif" fetchpriority="high">`;
 
 const faqBlock = html.match(/<!--SHOP-STATIC:faq-->([\s\S]*?)<!--\/SHOP-STATIC:faq-->/)[1];
 const strip = (h) => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, ' ').trim();
