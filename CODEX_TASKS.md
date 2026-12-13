@@ -2,6 +2,14 @@
 
 Rules: `AGENTS.md`. Each task is independently testable. "Files" lists the only files the task may touch; two agents never hold overlapping files at once. Claim a task by adding `Owner: <agent>/<branch>` on your branch's copy. "Impact" is ESTIMATE or HYPOTHESIS unless stated. Launch: Thu 2026-11-26 5 PM ET.
 
+### ATL-LEGACY-ENQUIRY-01 Safe website and logo project enquiries
+- Owner: ChatGPT/fix/legacy-enquiry-privacy-20261213. Root integrates the existing prepared candidate and qualification delta from fresh main `fbf77ef`; the independent reviewer did not author either. Narrow shared metadata changes are coordinated with held PR #557 and #508, whose unrelated work remains held.
+- Files: `wilmington-nc-web-design.html`, `wilmington-nc-logo-design.html`, `tools/test-business-inquiry.cjs`; the two matching search source rows, regenerated search index and selected LLM entries, sitemap dates, cache version and additive release records.
+- Scope: native POST and required validation for the existing enquiry endpoint, fixed service/source routing, bounded optional inputs and private request handling. Replace unsupported old packages and delivery promises with written-scope enquiries, preserving URLs, licensed images, existing agreements, navigation and the approved Spotlight pilot.
+- Discovery: correct the two search/digest summaries and align their existing `sitemap-business.xml` dates with the page commit. The primary sitemap and every other sitemap entry are preserved. No claim that search engines will index or rank them.
+- Acceptance: exact-source independent review at least 95/100 overall and 90/category; native and enhanced form recovery without live provider submissions, mobile/keyboard/contrast checks, matched performance, required CI and verified live source parity. No new service promise, account, provider, payment or pricing change. Customer demand and revenue lift remain UNKNOWN.
+
+
 ### ATL-TRUST Shared signup requests and current business comparison
 - Owner: ChatGPT/work/shorelist-trust-and-signup-release. Root integrates the disjoint shared-signup and Why page authors after independent review, under the owner's engineering takeover. The shared signup overlap was explicitly coordinated in held PR #557; its unrelated work and hold are preserved.
 - Files: `shore-plus.js`, `why-shorelist.html`, `tools/test-locals-signup.cjs`, `tools/test-why-shorelist.cjs`; three pilot/Why rows in `tools/build-search-index.mjs`, regenerated `search-index.json` and three selected entries in `llms-full.txt`, two matching descriptions in `llms.txt`; optional selected-page mode in `tools/build-llms.mjs` with `tools/test-build-llms-scoped.cjs`; three additive CI test steps, next cache version, generated sitemap dates and additive release records.
