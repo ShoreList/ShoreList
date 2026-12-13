@@ -55,6 +55,11 @@ a{color:var(--navy)}
 .gh-main{max-width:1120px;margin:0 auto;padding:36px 22px 72px}
 .gh-prose{max-width:42rem;font-size:1.02rem;line-height:1.6}
 .gh-prose p{margin:0 0 14px}
+.gh-prose h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.15;margin:32px 0 10px}
+.gh-prose h3{font-size:1.05rem;font-weight:500;margin:18px 0 6px}
+.gh-prose ul{margin:0 0 16px;padding-left:1.15rem}
+.gh-prose li{margin:0 0 8px}
+.gh-prose strong{font-weight:500}
 .gh-tools{display:flex;flex-direction:column;gap:12px;margin:28px 0 18px}
 .gh-search{width:100%;min-height:48px;padding:0 14px;border:1px solid var(--line);background:#fff;color:var(--ink);font:400 1rem/1 var(--sans)}
 .gh-filters{display:flex;flex-wrap:wrap;gap:8px}

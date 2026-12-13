@@ -26,7 +26,10 @@
 .pp-ship dt{flex:none;width:32%;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;opacity:.7;padding-top:2px}
 .pp-ship dd{margin:0;flex:1;line-height:1.5}
 .pp-ship a{font-weight:500}
-html[data-sale]:not([data-sale="xmas"]) .pp-ship .pp-xmas{display:none}
+.pp-xmas .xmas-order{display:none}
+html[data-xmas="order"] .pp-xmas .xmas-order{display:inline}
+html[data-xmas="order"] .pp-xmas .xmas-card{display:none}
+html[data-xmas="off"] .pp-ship .pp-xmas{display:none}
 .pp-buy .tp-facts{margin:0;font-size:.86rem;border-top:1px solid rgba(14,31,51,.14)}
 .pp-buy .tp-facts div{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid rgba(14,31,51,.1)}
 .pp-buy .tp-facts dt{flex:none;width:32%;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;opacity:.7;padding-top:2px}

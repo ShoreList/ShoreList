@@ -1,5 +1,14 @@
 /* Filter for guide hub cards. Cards stay in the HTML so the page works with JavaScript off. */
 (function () {
+  var navBtn = document.getElementById('gnav-toggle');
+  var navLinks = document.getElementById('gnav-links');
+  if (navBtn && navLinks) {
+    navBtn.addEventListener('click', function () {
+      var open = navLinks.classList.toggle('open');
+      navBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      navBtn.textContent = open ? 'Close' : 'Menu';
+    });
+  }
   var root = document.getElementById('guide-grid');
   if (!root) return;
   var cards = [].slice.call(root.querySelectorAll('[data-guide-card]'));
@@ -54,13 +63,4 @@
     });
   }
 
-  var navBtn = document.getElementById('gnav-toggle');
-  var navLinks = document.getElementById('gnav-links');
-  if (navBtn && navLinks) {
-    navBtn.addEventListener('click', function () {
-      var open = navLinks.classList.toggle('open');
-      navBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      navBtn.textContent = open ? 'Close' : 'Menu';
-    });
-  }
 })();

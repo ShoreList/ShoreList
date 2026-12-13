@@ -12,12 +12,12 @@ function byHandle(list) {
 test('fallback stays inside the catalog, the budget and Wrightsville first', () => {
   const list = items();
   const handles = new Set(list.map((it) => it.handle));
-  const picks = gf.fallbackPicks(list, 'a small gift for the beach', 35, '');
+  const picks = gf.fallbackPicks(list, 'a small gift for the beach', 50, '');
   assert.ok(picks.length >= 3 && picks.length <= 6);
   assert.equal(picks[0].town, 'Wrightsville Beach');
   for (const p of picks) {
     assert.ok(handles.has(p.handle));
-    assert.ok(p.price <= 35);
+    assert.ok(p.price <= 50);
     assert.match(p.url, /^https:\/\/shorelist\.myshopify\.com\/products\/[a-z0-9-]+\?utm_source=shorelist\.net&utm_medium=gift-finder&utm_campaign=wrighty&utm_content=/);
     assert.equal(gf.cleanWhy(p.why), p.why);
     assert.doesNotMatch(p.why, /[\u2013\u2014]/);
@@ -42,12 +42,12 @@ test('the model cannot add a handle or break the budget', () => {
     picks: [
       { handle: 'not-a-real-product', why: 'Invented just now' },
       { handle: cap.handle, why: 'A handsome cap' },
-      { handle: 'wrightsville-beach-can-cooler', why: 'For the boat bag' },
+      { handle: 'daymark-cuffed-beanie-wrightsville-beach', why: 'For a cold morning' },
     ],
-  }, allowed, 25, 'him');
-  assert.deepEqual(picks.map((p) => p.handle), ['wrightsville-beach-can-cooler']);
-  assert.equal(picks[0].price, 12);
-  assert.equal(picks[0].why, 'For the boat bag');
+  }, allowed, 45, 'him');
+  assert.deepEqual(picks.map((p) => p.handle), ['daymark-cuffed-beanie-wrightsville-beach']);
+  assert.equal(picks[0].price, 41);
+  assert.equal(picks[0].why, 'For a cold morning');
 });
 
 test('a why line with a price or a dash is replaced', () => {
@@ -69,7 +69,7 @@ test('handler uses the fallback when no model key is set', async () => {
     const res = await gf.handler({
       httpMethod: 'POST',
       headers: { origin: 'https://shorelist.net', 'x-nf-client-connection-ip': '203.0.113.45' },
-      body: JSON.stringify({ q: 'gift for the home', budget: 'u35', who: 'home' }),
+      body: JSON.stringify({ q: 'gift for the home', budget: 'u50', who: 'home' }),
     });
     assert.equal(res.statusCode, 200);
     const body = JSON.parse(res.body);
@@ -79,7 +79,7 @@ test('handler uses the fallback when no model key is set', async () => {
     assert.ok(body.picks.length >= 3 && body.picks.length <= 6);
     assert.match(body.say, /^Wrighty here\./);
     assert.match(body.picks[0].why, /for the home/);
-    for (const p of body.picks) assert.ok(p.price <= 35);
+    for (const p of body.picks) assert.ok(p.price <= 50);
   } finally {
     if (prevSkip == null) delete process.env.GIFT_FINDER_SKIP_LIVE;
     else process.env.GIFT_FINDER_SKIP_LIVE = prevSkip;

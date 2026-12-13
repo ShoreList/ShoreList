@@ -209,7 +209,7 @@ const giftFaq = [
  ],
  [
   "Are there Wilmington NC gifts under $25?",
-  "Yes. The gifts under $25 section lists the current ones, from 3 inch vinyl stickers and can coolers to the gold fish bottle opener, each at its live shop price. The PDF guides at $14 and art print files at $12 also need no shipping."
+  "The PDF guides are $14 each and the art print files are $12 each, and both download after checkout. Apparel and gear in the shop start above $25."
  ],
  [
   "Will a gift arrive in time for the holidays?",
@@ -225,26 +225,26 @@ const giftFaq = [
  ]
 ];
 const sections = [
-  { id: 'lead', h: 'Start here', p: 'Eight pieces from the shop, in the order we are featuring them: the Sloop crewneck and cap, the Blue Crab crewneck, the Kure Beach lifeguard crewneck, the Airlie Oak framed print, and the Wrightsville varsity hoodie, tee and signature crewneck. Sizing help is on the <a href="/size-guide">size guide</a>.',
-    ids: ['the-sloop-embroidered-crewneck-wrightsville-beach', 'the-sloop-corduroy-cap-wrightsville-beach', 'the-blue-crab-embroidered-crewneck-kure-beach', 'kure-beach-lifeguard-stand-embroidered-crewneck-sweatshirt', 'airlie-oak-framed-art-print-wrightsville-beach-and-wilmington', 'wrightsville-beach-hoodie-varsity', 'wrightsville-beach-tee-varsity', 'wrightsville-beach-signature-crewneck'] },
-  { id: 'hats', h: 'Beanies and caps', p: 'Smaller than a sweatshirt, and the same stitched icon. The Sloop cap is in the list above. Check each product page for sizing.',
-    ids: ['the-sloop-cuffed-beanie-wrightsville-beach', 'the-blue-crab-cuffed-beanie-kure-beach', 'the-blue-crab-corduroy-cap-kure-beach'] },
+  { id: 'lead', h: 'Start here', p: 'Five pieces from the shop, in the order we are featuring them: the Sloop crewneck, the Blue Crab crewneck, the Airlie Oak framed print, and the Wrightsville varsity hoodie and tee. Sizing help is on the <a href="/size-guide">size guide</a>.',
+    ids: ['the-sloop-embroidered-crewneck-wrightsville-beach', 'the-blue-crab-embroidered-crewneck-kure-beach', 'airlie-oak-framed-art-print-wrightsville-beach-and-wilmington', 'wrightsville-beach-hoodie-varsity', 'wrightsville-beach-tee-varsity'] },
+  { id: 'hats', h: 'Beanies and caps', p: 'Smaller than a sweatshirt, and the same stitched icon. Check each product page for sizing.',
+    ids: ['the-blue-crab-cuffed-beanie-kure-beach', 'the-blue-crab-corduroy-cap-kure-beach'] },
   // By person: written around who the gift is for, never by gender. Gear and Home picks come from shop-beach-house.json.
-  { id: 'beach-day', short: 'Beach day regular', h: 'For the beach day regular', group: 'person', p: 'For the friend who is on the sand by nine and in the water by ten: a towel that dries fast, a snorkel set for the sound side, a dry bag that floats, and a tumbler that keeps ice through a long afternoon.',
-    ids: ['ciragan-turkish-towel-neutral-cotton-linen', 'surf-poncho-changing-robe-lightweight-turkish-towel', 'adventure-set', 'waterproof-floating-backpack-dry-bag-desert-sage', 'sea-oats-carolina-coast-insulated-stainless-tumbler-20-oz', 'blue-crab-carolina-coast-insulated-stainless-water-bottle-20-oz'] },
-  { id: 'host', short: 'Beach house host', h: 'For the host with the beach house', group: 'person', p: 'For whoever has the porch everyone ends up on: a throw for cool evenings, a pillow, a rope basket for the towels, and a fish bottle opener for the bar cart.',
-    ids: ['handwoven-alpaca-throw-blanket-lustrous-blue-nawi-collection', 'chios-throw-pillow-cover-16-x-24', 'navy-blue-gray-seafoam-five-stripe-rope-basket', 'antique-gold-aluminum-fish-bottle-opener', 'wrightsville-beach-sloop-printed-tea-towel', 'airlie-oak-wilmington-throw-pillow'] },
-  { id: 'missing', short: 'Misses the coast', h: 'For someone who misses the coast', group: 'person', p: 'For the person who moved away, or only gets here once a summer. Something for the wall, the mantel or the morning coffee that carries a town they love.',
-    ids: ['wrightsville-beach-sea-oats-framed-art-print', 'kure-beach-sea-turtle-framed-art-print', 'wrightsville-ornament-2026', 'airlie-oak-wilmington-ceramic-ornament', 'wrightsville-beach-sloop-printed-mug', 'kure-beach-lifeguard-stand-printed-mug'] },
+  { id: 'beach-day', short: 'Beach day regular', h: 'For the beach day regular', group: 'person', p: 'For the friend who is on the sand by nine and in the water by ten: a towel that dries fast, a poncho for changing on the beach, and a tumbler that keeps ice through a long afternoon.',
+    ids: ['ciragan-turkish-towel-neutral-cotton-linen', 'surf-poncho-changing-robe-lightweight-turkish-towel', 'sea-oats-carolina-coast-insulated-stainless-tumbler-20-oz', 'blue-crab-carolina-coast-insulated-stainless-water-bottle-20-oz'] },
+  { id: 'host', short: 'Beach house host', h: 'For the host with the beach house', group: 'person', p: 'For whoever has the porch everyone ends up on: a rope basket for the towels, and the Airlie Oak throw pillow.',
+    ids: ['navy-blue-gray-seafoam-five-stripe-rope-basket', 'airlie-oak-wilmington-throw-pillow'] },
+  { id: 'missing', short: 'Misses the coast', h: 'For someone who misses the coast', group: 'person', p: 'For the person who moved away, or only gets here once a summer. A framed print for the wall that carries a town they love.',
+    ids: ['wrightsville-beach-sea-oats-framed-art-print', 'kure-beach-sea-turtle-framed-art-print'] },
   // By price: bands follow the live price, so a piece that moves price moves band (see PRICE_BANDS below).
-  { id: 'under-25', h: 'Under $25', group: 'price', band: [0, 25], p: 'Stocking stuffers and add-ons that still feel like the coast.',
-    ids: ['sea-oats-carolina-coast-kiss-cut-vinyl-sticker-3-inch', 'blue-crab-carolina-coast-kiss-cut-vinyl-sticker-3-inch', 'carolina-beach-can-cooler', 'wrightsville-can-cooler', 'wrightsville-beach-sloop-can-cooler-sleeve', 'extra-large-canvas-tote'] },
+  { id: 'under-25', h: 'Under $25', group: 'price', band: [0, 25], p: 'Small add-ons that still feel like the coast. The PDF guides and art print files, farther down, need no shipping.',
+    ids: [] },
   { id: 'under-50', h: '$25 to $50', group: 'price', band: [25, 50], p: 'The sweet spot for a coworker, a host or a Secret Santa.',
-    ids: ['carolina-beach-lifeguard-stand-printed-mug', 'airlie-oak-wilmington-tea-towel', 'daymark-cuffed-beanie-wrightsville-beach', 'the-pelican-corduroy-cap-carolina-beach', 'kure-beach-sea-turtle-printed-canvas-tote', 'brown-pelican-carolina-coast-printed-garment-dyed-tee'] },
-  { id: 'under-100', h: '$50 to $100', group: 'price', band: [50, 100], p: 'A crewneck they will wear every winter, a framed print, or a proper snorkel set.',
-    ids: ['the-pelican-embroidered-crewneck-carolina-beach', 'wilmington-varsity-crewneck', 'carolina-beach-brown-pelican-framed-art-print', 'kure-beach-sea-turtle-printed-crewneck-sweatshirt', 'banks-channel-sunset-sail-crewneck', 'coastal-blue-silk-velvet-ikat-throw-pillow-cover-16-x-24'] },
-  { id: 'over-100', h: '$100 and up', group: 'price', band: [100, Infinity], p: 'The big gift under the tree: handwoven throws, a lamp and serious water gear.',
-    ids: ['handwoven-alpaca-throw-blanket-copper-navy-camilo-kallpa-collection', 'blue-floral-jacquard-woven-throw-blanket-reversible-cotton-throw-made-in-usa-addy-delft', 'contemporary-rattan-table-lamp-with-linen-shade-natural-matte-black-white', 'explorer-set', 'balance-point-handwoven-straw-sisal-basket-tote-bag', 'urchin-sage-tufted-pillow'] },
+    ids: ['daymark-cuffed-beanie-wrightsville-beach', 'the-pelican-corduroy-cap-carolina-beach', 'kure-beach-sea-turtle-printed-canvas-tote', 'brown-pelican-carolina-coast-printed-garment-dyed-tee'] },
+  { id: 'under-100', h: '$50 to $100', group: 'price', band: [50, 100], p: 'A crewneck they will wear every winter, or a framed print.',
+    ids: ['the-pelican-embroidered-crewneck-carolina-beach', 'carolina-beach-brown-pelican-framed-art-print', 'kure-beach-sea-turtle-printed-crewneck-sweatshirt', 'banks-channel-sunset-sail-crewneck'] },
+  { id: 'over-100', h: '$100 and up', group: 'price', band: [100, Infinity], p: 'The bigger gifts still in the shop.',
+    ids: [] },
 ];
 // Gear and Home pieces for the guide: catalog card fields, with a short line written for the card (the shop data's meta runs long).
 const houseLine = {
@@ -341,7 +341,7 @@ const TOWN_COPY = {
     title: 'Wilmington NC Souvenirs and Beach Gear | ShoreList',
     desc: 'Wilmington NC souvenirs from the ShoreList Shop: Airlie Oak art print, tote, tee, mug, ornament and pillow, a live oak crewneck and a beach towel.',
     h1: 'Wilmington NC souvenirs and <em>beach gear</em>',
-    lede: 'These Wilmington NC souvenirs and gifts belong to the whole coast rather than one beach: the Airlie Oak line, a painterly Wilmington live oak on a framed art print, tote, tee, mug, ceramic ornament, zip pouch, throw pillow and tea towel, plus printed garment-dyed tees, an embroidered live oak crewneck and the Carolina Coast terry beach towel. Everything is made to order.',
+    lede: 'These Wilmington NC souvenirs and gifts belong to the whole coast rather than one beach: the Airlie Oak on a framed art print, tote, tee and throw pillow, plus printed garment-dyed tees. Everything is made to order.',
     about: 'Pieces for the whole coast live here. For a single beach, start with Wrightsville Beach, Carolina Beach or Kure Beach.',
     q: ['Where do the beach towel and tote ship from?', 'Everything is made to order by our print partners. Shipping method, cost and the estimate for your address are shown at checkout.'] },
 };
@@ -536,7 +536,7 @@ ${g.rooms.map((r) => {
 <p class="tp-note">Picked by ShoreList. Every piece here comes from an independent maker or supplier and ships directly from them. Open a piece to see its maker, photos and options, then add it to the same bag as your ShoreList Originals. Prices are before shipping and tax. Free US shipping on orders of $75 or more, on any shipping rate up to $25.</p>
 ${showUnder ? `<p class="bh-none" id="bhUnderNote" role="status" hidden>Showing the ${nUnder} pieces under $${under}. Press Under $${under} again to see everything.</p>` : ''}
 ${roomHtml}
-<section class="gg-sec" id="more" aria-labelledby="bh-more-h"><h2 id="bh-more-h">From ShoreList Originals</h2><p>Our own printed mugs, tea towels and throw pillows, with the Wrightsville sloop, the lifeguard stand and the Airlie Oak, are made to order in the <a href="/shop?collection=shore-gear#results">ShoreList Originals store</a>. Framed coastal prints are on the <a href="/prints">art prints page</a>, and gifts by budget are in the <a href="/gift-guide">gift guide</a>.</p></section>
+<section class="gg-sec" id="more" aria-labelledby="bh-more-h"><h2 id="bh-more-h">From ShoreList Originals</h2><p>Our own crewnecks, tees, totes and the Airlie Oak throw pillow are made to order in the <a href="/shop">ShoreList shop</a>. Framed coastal prints are on the <a href="/prints">art prints page</a>, and gifts by budget are in the <a href="/gift-guide">gift guide</a>.</p></section>
 <section class="tp-faq" id="faq"><h2>Gear and Home questions</h2>${houseFaq.map(([q, a]) => `<h3>${q}</h3><p>${a}</p>`).join('')}</section>${underScript}`;
   // No availability in the structured data: stock is the maker's and is not verified here. offerCount is the real number
   // of variants on the listing.
@@ -553,7 +553,7 @@ ${roomHtml}
   out['shop/home-decor.html'] = page({
     slug: 'shop/home-decor',
     title: 'Beach House Decor and Coastal Home Decor | ShoreList',
-    desc: 'Beach house decor and beach gear for Wilmington and Wrightsville Beach from ShoreList Gear and Home: alpaca throws, pillows, Turkish towels and beach totes.',
+    desc: 'Beach house decor and beach gear for Wilmington and Wrightsville Beach from ShoreList Gear and Home: Turkish towels, a surf poncho and a rope basket.',
     eye: 'Gear and Home',
     h1: 'Beach house decor, <em>picked by ShoreList</em>',
     lede: `Gear and Home is the second ShoreList store: unbranded coastal home decor and beach gear from independent makers and suppliers, picked by ShoreList for a house near the water and the days on the sand, in Wilmington, Wrightsville Beach or farther up the coast. ${houseItems.length} pieces in ${groupList}.`,

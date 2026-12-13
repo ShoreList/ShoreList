@@ -262,6 +262,644 @@
   status = 301
   force = true
 
+# Products that are DRAFT on Shopify as of 2026-12-12. The public product URL returns 404.
+
+[[redirects]]
+  from = "/shop/products/the-sloop-corduroy-cap-wrightsville-beach"
+  to = "/shop/wrightsville-beach"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/the-sloop-corduroy-cap-wrightsville-beach.html"
+  to = "/shop/wrightsville-beach"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/kure-beach-lifeguard-stand-embroidered-crewneck-sweatshirt"
+  to = "/shop/kure-beach"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/kure-beach-lifeguard-stand-embroidered-crewneck-sweatshirt.html"
+  to = "/shop/kure-beach"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/wrightsville-beach-signature-crewneck"
+  to = "/shop/wrightsville-beach"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/wrightsville-beach-signature-crewneck.html"
+  to = "/shop/wrightsville-beach"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/carolina-beach-lifeguard-stand-printed-throw-pillow"
+  to = "/shop/carolina-beach"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/carolina-beach-lifeguard-stand-printed-throw-pillow.html"
+  to = "/shop/carolina-beach"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/carolina-beach-lifeguard-stand-printed-zip-pouch"
+  to = "/shop/carolina-beach"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/carolina-beach-lifeguard-stand-printed-zip-pouch.html"
+  to = "/shop/carolina-beach"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/kure-beach-lifeguard-stand-printed-canvas-tote-bag"
+  to = "/shop/kure-beach"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/kure-beach-lifeguard-stand-printed-canvas-tote-bag.html"
+  to = "/shop/kure-beach"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/kure-beach-lifeguard-stand-printed-throw-pillow"
+  to = "/shop/kure-beach"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/kure-beach-lifeguard-stand-printed-throw-pillow.html"
+  to = "/shop/kure-beach"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/kure-beach-lifeguard-stand-printed-zip-pouch"
+  to = "/shop/kure-beach"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/kure-beach-lifeguard-stand-printed-zip-pouch.html"
+  to = "/shop/kure-beach"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/airlie-oak-wilmington-all-over-print-zip-pouch"
+  to = "/shop/wilmington"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/airlie-oak-wilmington-all-over-print-zip-pouch.html"
+  to = "/shop/wilmington"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/the-lifeguard-stand-bucket-hat-carolina-beach"
+  to = "/shop/carolina-beach"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/the-lifeguard-stand-bucket-hat-carolina-beach.html"
+  to = "/shop/carolina-beach"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/the-lifeguard-stand-canvas-tote-carolina-beach"
+  to = "/shop/carolina-beach"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/the-lifeguard-stand-canvas-tote-carolina-beach.html"
+  to = "/shop/carolina-beach"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/the-lifeguard-stand-bucket-hat-kure-beach"
+  to = "/shop/kure-beach"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/the-lifeguard-stand-bucket-hat-kure-beach.html"
+  to = "/shop/kure-beach"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/the-lifeguard-stand-canvas-tote-kure-beach"
+  to = "/shop/kure-beach"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/the-lifeguard-stand-canvas-tote-kure-beach.html"
+  to = "/shop/kure-beach"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/camellia-carolina-coast-kiss-cut-vinyl-sticker-3-inch"
+  to = "/shop/wilmington"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/camellia-carolina-coast-kiss-cut-vinyl-sticker-3-inch.html"
+  to = "/shop/wilmington"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/blue-crab-carolina-coast-kiss-cut-vinyl-sticker-3-inch"
+  to = "/shop/kure-beach"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/blue-crab-carolina-coast-kiss-cut-vinyl-sticker-3-inch.html"
+  to = "/shop/kure-beach"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/sea-oats-carolina-coast-kiss-cut-vinyl-sticker-3-inch"
+  to = "/shop/wrightsville-beach"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/sea-oats-carolina-coast-kiss-cut-vinyl-sticker-3-inch.html"
+  to = "/shop/wrightsville-beach"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/wrightsville-beach-varsity-crewneck"
+  to = "/shop/wrightsville-beach"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/wrightsville-beach-varsity-crewneck.html"
+  to = "/shop/wrightsville-beach"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/carolina-beach-varsity-crewneck"
+  to = "/shop/carolina-beach"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/carolina-beach-varsity-crewneck.html"
+  to = "/shop/carolina-beach"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/kure-beach-varsity-crewneck"
+  to = "/shop/kure-beach"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/kure-beach-varsity-crewneck.html"
+  to = "/shop/kure-beach"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/wilmington-varsity-crewneck"
+  to = "/shop/wilmington"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/wilmington-varsity-crewneck.html"
+  to = "/shop/wilmington"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/ilm-crewneck"
+  to = "/shop/wilmington"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/ilm-crewneck.html"
+  to = "/shop/wilmington"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/the-sloop-cuffed-beanie-wrightsville-beach"
+  to = "/shop/wrightsville-beach"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/the-sloop-cuffed-beanie-wrightsville-beach.html"
+  to = "/shop/wrightsville-beach"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/the-lifeguard-stand-rope-cap-carolina-beach"
+  to = "/shop/carolina-beach"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/the-lifeguard-stand-rope-cap-carolina-beach.html"
+  to = "/shop/carolina-beach"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/the-lifeguard-stand-rope-cap-kure-beach"
+  to = "/shop/kure-beach"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/the-lifeguard-stand-rope-cap-kure-beach.html"
+  to = "/shop/kure-beach"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/wrightsville-beach-sloop-printed-mug"
+  to = "/shop/wrightsville-beach"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/wrightsville-beach-sloop-printed-mug.html"
+  to = "/shop/wrightsville-beach"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/wrightsville-beach-sloop-printed-tea-towel"
+  to = "/shop/wrightsville-beach"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/wrightsville-beach-sloop-printed-tea-towel.html"
+  to = "/shop/wrightsville-beach"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/wrightsville-beach-sloop-can-cooler-sleeve"
+  to = "/shop/wrightsville-beach"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/wrightsville-beach-sloop-can-cooler-sleeve.html"
+  to = "/shop/wrightsville-beach"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/carolina-beach-lifeguard-stand-printed-mug"
+  to = "/shop/carolina-beach"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/carolina-beach-lifeguard-stand-printed-mug.html"
+  to = "/shop/carolina-beach"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/kure-beach-lifeguard-stand-printed-mug"
+  to = "/shop/kure-beach"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/kure-beach-lifeguard-stand-printed-mug.html"
+  to = "/shop/kure-beach"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/airlie-oak-wilmington-printed-mug"
+  to = "/shop/wilmington"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/airlie-oak-wilmington-printed-mug.html"
+  to = "/shop/wilmington"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/airlie-oak-wilmington-ceramic-ornament"
+  to = "/shop/wilmington"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/airlie-oak-wilmington-ceramic-ornament.html"
+  to = "/shop/wilmington"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/airlie-oak-wilmington-tea-towel"
+  to = "/shop/wilmington"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/airlie-oak-wilmington-tea-towel.html"
+  to = "/shop/wilmington"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/wrightsville-beach-can-cooler"
+  to = "/shop/wrightsville-beach"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/wrightsville-beach-can-cooler.html"
+  to = "/shop/wrightsville-beach"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/carolina-beach-can-cooler"
+  to = "/shop/carolina-beach"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/carolina-beach-can-cooler.html"
+  to = "/shop/carolina-beach"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/kure-beach-can-cooler"
+  to = "/shop/kure-beach"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/kure-beach-can-cooler.html"
+  to = "/shop/kure-beach"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/wrightsville-beach-christmas-ornament-2026"
+  to = "/shop/wrightsville-beach"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/wrightsville-beach-christmas-ornament-2026.html"
+  to = "/shop/wrightsville-beach"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/wrightsville-beach-scallop-shell-printed-mug"
+  to = "/shop/wrightsville-beach"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/wrightsville-beach-scallop-shell-printed-mug.html"
+  to = "/shop/wrightsville-beach"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/handwoven-alpaca-throw-blanket-lustrous-blue-nawi-collection"
+  to = "/shop/home-decor"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/handwoven-alpaca-throw-blanket-lustrous-blue-nawi-collection.html"
+  to = "/shop/home-decor"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/handwoven-alpaca-throw-blanket-copper-navy-camilo-kallpa-collection"
+  to = "/shop/home-decor"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/handwoven-alpaca-throw-blanket-copper-navy-camilo-kallpa-collection.html"
+  to = "/shop/home-decor"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/coastal-blue-silk-velvet-ikat-throw-pillow-cover-16-x-24"
+  to = "/shop/home-decor"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/coastal-blue-silk-velvet-ikat-throw-pillow-cover-16-x-24.html"
+  to = "/shop/home-decor"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/chios-throw-pillow-cover-16-x-24"
+  to = "/shop/home-decor"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/chios-throw-pillow-cover-16-x-24.html"
+  to = "/shop/home-decor"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/urchin-sage-tufted-pillow"
+  to = "/shop/home-decor"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/urchin-sage-tufted-pillow.html"
+  to = "/shop/home-decor"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/blue-floral-jacquard-woven-throw-blanket-reversible-cotton-throw-made-in-usa-addy-delft"
+  to = "/shop/home-decor"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/blue-floral-jacquard-woven-throw-blanket-reversible-cotton-throw-made-in-usa-addy-delft.html"
+  to = "/shop/home-decor"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/neutral-herringbone-jacquard-woven-throw-blanket-reversible-cotton-throw-made-in-usa-henry-stone"
+  to = "/shop/home-decor"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/neutral-herringbone-jacquard-woven-throw-blanket-reversible-cotton-throw-made-in-usa-henry-stone.html"
+  to = "/shop/home-decor"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/contemporary-rattan-table-lamp-with-linen-shade-natural-matte-black-white"
+  to = "/shop/home-decor"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/contemporary-rattan-table-lamp-with-linen-shade-natural-matte-black-white.html"
+  to = "/shop/home-decor"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/handwoven-storage-basket-savar-basket-with-handle-l"
+  to = "/shop/home-decor"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/handwoven-storage-basket-savar-basket-with-handle-l.html"
+  to = "/shop/home-decor"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/extra-large-canvas-tote"
+  to = "/shop/home-decor"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/extra-large-canvas-tote.html"
+  to = "/shop/home-decor"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/balance-point-handwoven-straw-sisal-basket-tote-bag"
+  to = "/shop/home-decor"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/balance-point-handwoven-straw-sisal-basket-tote-bag.html"
+  to = "/shop/home-decor"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/adventure-set"
+  to = "/shop/home-decor"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/adventure-set.html"
+  to = "/shop/home-decor"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/explorer-set"
+  to = "/shop/home-decor"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/explorer-set.html"
+  to = "/shop/home-decor"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/waterproof-floating-backpack-dry-bag-desert-sage"
+  to = "/shop/home-decor"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/waterproof-floating-backpack-dry-bag-desert-sage.html"
+  to = "/shop/home-decor"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/antique-gold-aluminum-fish-bottle-opener"
+  to = "/shop/home-decor"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/antique-gold-aluminum-fish-bottle-opener.html"
+  to = "/shop/home-decor"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/camp-coast"
+  to = "/shop/home-decor"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/camp-coast.html"
+  to = "/shop/home-decor"
+  status = 301
+  force = true
+
 # Internal build tooling, docs and repo metadata are not part of the public site. Nothing the pages load lives here.
 [[redirects]]
   from = "/tools/*"
@@ -343,9 +981,12 @@
   force = true
 
 [[redirects]]
+  # force: a guides/ article directory must not turn /guides into /guides/.
+  # This URL is the paid PDF shop.
   from = "/guides"
   to = "/guides.html"
   status = 200
+  force = true
 
 [[redirects]]
   from = "/prints"
