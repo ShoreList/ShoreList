@@ -83,6 +83,7 @@ ${lds}
 <link rel="stylesheet" href="/luxe.css"/>
 <link rel="stylesheet" href="/tokens.css"/>
 <link rel="stylesheet" href="/store-pages.css"/>${head}
+<script src="/site-header.js" data-sl-src="/site-header.js" defer></script>
 <script data-idle="/luxe.js"></script>
 </head>
 <body class="ev-page">

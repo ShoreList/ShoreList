@@ -15,6 +15,12 @@
       break;
     }
     if (!nav) return;
+    if (nav.classList.contains('shop-mini')) {
+      // Collection pages bind their own Search and Bag controls. Keep those nodes
+      // and their listeners; add the shared directory beside them.
+      window.ShoreNavigation.mount(nav);
+      return;
+    }
     if (nav.classList.contains('sl-hdr')) {
       // The shop owns its Bag, Search and contextual collection navigation.
       if (nav.querySelector('.sl-directory')) window.ShoreNavigation.mount(nav);

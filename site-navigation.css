@@ -23,12 +23,15 @@
 .sl-directory .sl-directory-panel a[aria-current="page"]{font-weight:500;text-decoration:underline;text-underline-offset:3px}
 .lx-nav>.sl-directory{margin-left:0}
 .lx-nav>.lx-links{margin-left:auto}
+.lx-nav:has(.sl-directory[open]){z-index:100}
 nav.sl-hdr.sl-directory-header>.sl-links{margin-left:auto}
 nav.sl-hdr.sl-directory-header>.sl-directory{margin-left:0}
 nav.sl-hdr.shop-nav.sl-directory-header{gap:12px}
 nav.sl-hdr.shop-nav.sl-directory-header>.sl-links{margin-left:auto;margin-right:8px}
 nav.sl-hdr.shop-nav.sl-directory-header>.sl-tools{margin-left:0}
 .gnav.sl-directory-header>.gnav-links{margin-left:auto}
+.ev-nav.shop-mini.sl-directory-header>.nav-right{margin-left:auto}
+.ev-nav.shop-mini.sl-directory-header .sl-bag{min-height:44px}
 @media(max-width:1120px){
   nav.sl-hdr.sl-directory-header>.sl-links{display:none}
 }
@@ -42,6 +45,11 @@ nav.sl-hdr.shop-nav.sl-directory-header>.sl-tools{margin-left:0}
   nav.sl-hdr.shop-nav.sl-directory-header>.sl-tools{margin-left:auto;gap:0}
   nav.sl-hdr.shop-nav.sl-directory-header>.sl-tools button{padding:0 9px}
   nav.sl-hdr.shop-nav.sl-directory-header .sl-srch span{display:none}
+  nav.sl-hdr.shop-nav.sl-directory-header .sl-directory-panel{max-height:calc(100vh - 140px);max-height:calc(100dvh - 140px)}
+  .ev-nav.shop-mini.sl-directory-header{gap:8px;padding-left:12px;padding-right:12px}
+  .ev-nav.shop-mini.sl-directory-header>.nav-right{gap:4px}
+  .ev-nav.shop-mini.sl-directory-header>.nav-right>a{display:none}
+  .ev-nav.shop-mini.sl-directory-header .sl-srch span{display:none}
   .sl-directory>.sl-directory-toggle{min-width:78px;padding:0 12px}
 }
 @media(max-width:420px){

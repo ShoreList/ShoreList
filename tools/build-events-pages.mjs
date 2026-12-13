@@ -683,6 +683,7 @@ ${ogTags(SHARE.bridge)}
 <link rel="stylesheet" href="/luxe.css"/>
 <link rel="stylesheet" href="/tokens.css"/>
 <link rel="stylesheet" href="/tours.css"/>
+<script src="/site-header.js" defer></script>
 <script type="application/ld+json">${JSON.stringify(ldWeekend).replace(/</g, '\\u003c')}</script>
 <script type="application/ld+json">${JSON.stringify(crumbs).replace(/</g, '\\u003c')}</script>
 </head>
