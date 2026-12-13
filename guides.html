@@ -69,6 +69,14 @@ window.addEventListener('load',function(){
 .gd-note{margin-top:26px;padding:16px 18px;border-left:4px solid var(--ev-red);background:rgba(14,31,51,.05);border-radius:0 10px 10px 0;color:var(--ev-ink);line-height:1.55}
 .gd-err{margin-top:16px;color:var(--ev-red);font-weight:500;min-height:1.2em}
 .gd-faq h3{font-size:1.05rem;margin:18px 0 4px;color:var(--ev-navy)}.gd-faq p{margin:0;line-height:1.55;color:var(--ev-ink)}
+.gd-pick{margin:0 0 28px;padding:18px 18px 16px;border:1px solid rgba(14,31,51,.16);background:#F4F1EA}
+.gd-pick h2{margin:0 0 6px}
+.gd-pick>p{margin:0 0 12px;max-width:62ch;line-height:1.55}
+.gd-pick ul{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:1fr;gap:2px}
+@media(min-width:700px){.gd-pick ul{grid-template-columns:1fr 1fr}}
+.gd-pick label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.gd-pick input{width:18px;height:18px;flex:none}
+.gd-pick .gd-btn:disabled{opacity:.45;cursor:not-allowed}
 .gd-local{margin-top:clamp(28px,4vw,44px)}
 .gd-local h2{margin:0 0 8px}
 .gd-local p{margin:0;max-width:62ch;line-height:1.55}
@@ -101,6 +109,12 @@ window.addEventListener('load',function(){
 <div class="gd-try"><h2>Try it free</h2><p>Five real pages from our guides, with the rules and parking tables as they appear in the full PDFs. Free download, no sign-up. Every fact is dated November 21, 2026 and sourced to an official page.</p><div class="gd-prev"><img src="/img/guides/preview-1.webp" width="680" height="880" alt="Sample page: three beaches, three sets of rules" loading="lazy" decoding="async"/><img src="/img/guides/preview-2.webp" width="680" height="880" alt="Sample page: parking, side by side" loading="lazy" decoding="async"/><img src="/img/guides/preview-3.webp" width="680" height="880" alt="Sample page: when the sand is open to dogs" loading="lazy" decoding="async"/></div><a class="gd-free" href="/free/shorelist-free-sampler.pdf" download>Download the free sampler (PDF, 7 pages)</a><p style="margin:18px 0 8px"><strong>Also free:</strong> the Wilmington Trip Printables, with beach-day and cooler-season packing lists, a three-day planner with a rain-backup box, a budget sheet and a before-you-go checklist. Print at actual size.</p><a class="gd-free" href="/free/wilmington-trip-printables.pdf" download>Download the printables (PDF, 7 pages)</a></div>
 <h2>Choose a guide</h2>
 <p>$14 each, or the original four for $39 (that is $17 less than buying them one by one). Prices are before 7% North Carolina sales tax, which is added at checkout. Each guide is a 16 to 21 page PDF on US letter paper, the November 2026 edition. These are digital downloads: nothing ships.</p>
+<section class="gd-pick" aria-labelledby="pick3-h">
+<h2 id="pick3-h">Pick any 3 guides for $35</h2>
+<p>Tick three of the $14 guides. $35 instead of $42, before 7% North Carolina sales tax, which is added at checkout.</p>
+<ul id="pick3-list"></ul>
+<button type="button" class="gd-btn" id="pick3-buy" disabled>Buy 3 guides for $35</button>
+</section>
 <div class="gd-grid">
 <article class="gd-card" id="guide-beach-day-field-guide"><div class="gd-gal" role="group" aria-label="Guide images, swipe for more"><img src="/img/guides/beach-day-field-guide.webp" width="720" height="960" alt="Cover of The Beach Day Field Guide, a ShoreList PDF guide" loading="lazy" decoding="async"/><img src="/img/guides/lb/beach-day-field-guide-tablet.webp" width="1080" height="1440" alt="Tablet showing The Beach Day Field Guide, a ShoreList PDF guide and sample pages" loading="lazy" decoding="async"/><img src="/img/guides/lb/beach-day-field-guide-phone.webp" width="1080" height="1440" alt="Phone showing a page from The Beach Day Field Guide, a ShoreList PDF guide" loading="lazy" decoding="async"/></div><span class="gd-hint" aria-hidden="true">3 views &rsaquo;</span><div class="gd-body"><h3>The Beach Day Field Guide</h3><p>Parking, tides, rip currents, flags, rules and a packing list for Wrightsville, Carolina and Kure Beach.</p><p class="gd-meta">16-page PDF &middot; US letter &middot; November 2026 edition</p><div class="gd-buy"><span class="gd-price">$14</span><button type="button" class="gd-btn" data-product="beach-day-field-guide">Buy for $14</button></div></div></article>
 <article class="gd-card" id="guide-wilmington-in-three-days"><div class="gd-gal" role="group" aria-label="Guide images, swipe for more"><img src="/img/guides/wilmington-in-three-days.webp" width="720" height="960" alt="Cover of Wilmington in Three Days, a ShoreList PDF guide" loading="lazy" decoding="async"/><img src="/img/guides/lb/wilmington-in-three-days-tablet.webp" width="1080" height="1440" alt="Tablet showing Wilmington in Three Days, a ShoreList PDF guide and sample pages" loading="lazy" decoding="async"/><img src="/img/guides/lb/wilmington-in-three-days-phone.webp" width="1080" height="1440" alt="Phone showing a page from Wilmington in Three Days, a ShoreList PDF guide" loading="lazy" decoding="async"/></div><span class="gd-hint" aria-hidden="true">3 views &rsaquo;</span><div class="gd-body"><h3>Wilmington in Three Days</h3><p>A downtown day on foot, a day on Wrightsville Beach and a day on Pleasure Island, with hours, tickets and backup plans.</p><p class="gd-meta">16-page PDF &middot; US letter &middot; November 2026 edition</p><div class="gd-buy"><span class="gd-price">$14</span><button type="button" class="gd-btn" data-product="wilmington-in-three-days">Buy for $14</button></div></div></article>
@@ -145,19 +159,45 @@ window.addEventListener('load',function(){
 (function(){
   var err=document.getElementById('gd-err');
   function reset(b){b.disabled=false;b.textContent=b.getAttribute('data-label');}
+  function start(body,b){
+    err.textContent='';b.disabled=true;b.textContent='One moment...';
+    fetch('/.netlify/functions/create-guide-checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+      .then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d};});})
+      .then(function(x){
+        if(x.ok&&x.d&&typeof x.d.url==='string'&&/^https:\/\/checkout\.stripe\.com\//.test(x.d.url)){window.location.href=x.d.url;return;}
+        err.textContent=(x.d&&x.d.error)||'Checkout could not be started. Please try again.';reset(b);
+      })
+      .catch(function(){err.textContent='Checkout could not be started. Check your connection and try again.';reset(b);});
+  }
   document.querySelectorAll('.gd-btn[data-product]').forEach(function(b){
     b.setAttribute('data-label',b.textContent);
     b.addEventListener('click',function(){
-      err.textContent='';b.disabled=true;b.textContent='One moment...';
-      fetch('/.netlify/functions/create-guide-checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({product:b.getAttribute('data-product'),attrib:window.ShoreAttrib?window.ShoreAttrib.get():undefined})})
-        .then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d};});})
-        .then(function(x){
-          if(x.ok&&x.d&&typeof x.d.url==='string'&&/^https:\/\/checkout\.stripe\.com\//.test(x.d.url)){window.location.href=x.d.url;return;}
-          err.textContent=(x.d&&x.d.error)||'Checkout could not be started. Please try again.';reset(b);
-        })
-        .catch(function(){err.textContent='Checkout could not be started. Check your connection and try again.';reset(b);});
+      start({product:b.getAttribute('data-product'),attrib:window.ShoreAttrib?window.ShoreAttrib.get():undefined},b);
     });
   });
+  var pickList=document.getElementById('pick3-list'),pickBuy=document.getElementById('pick3-buy');
+  if(pickList&&pickBuy){
+    [].slice.call(document.querySelectorAll('.gd-card[id^="guide-"]')).forEach(function(card){
+      var name=(card.querySelector('h3')||{}).textContent||'';
+      var li=document.createElement('li'),lab=document.createElement('label'),box=document.createElement('input');
+      box.type='checkbox';box.value=card.id.replace(/^guide-/,'');
+      lab.appendChild(box);lab.appendChild(document.createTextNode(' '+name));
+      li.appendChild(lab);pickList.appendChild(li);
+    });
+    function chosen(){return [].slice.call(pickList.querySelectorAll('input:checked')).map(function(b){return b.value;});}
+    function sync(){
+      var n=chosen().length;
+      [].slice.call(pickList.querySelectorAll('input')).forEach(function(b){b.disabled=!b.checked&&n>=3;});
+      pickBuy.disabled=n!==3;
+    }
+    pickList.addEventListener('change',sync);
+    pickBuy.setAttribute('data-label',pickBuy.textContent);
+    pickBuy.addEventListener('click',function(){
+      var ids=chosen();
+      if(ids.length!==3)return;
+      start({bundle:ids,attrib:window.ShoreAttrib?window.ShoreAttrib.get():undefined},pickBuy);
+    });
+  }
 })();
 </script>
 <script data-idle="/attrib.js"></script>

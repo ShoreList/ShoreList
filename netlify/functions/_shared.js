@@ -308,6 +308,23 @@ function getGuideProduct(id) {
   const g = getGuide(id);
   return g ? { title: g.title, cents: g.cents, ids: [id] } : null;
 }
+// Any 3 of the $14 guides. Price is fixed here. Print posters are not in this set.
+const GUIDE_PICK3 = { cents: 3500, count: 3 };
+function guidePickPool() {
+  return Object.keys(GUIDES).filter((id) => GUIDES[id].kind !== 'print');
+}
+function getGuidePick(ids) {
+  if (!Array.isArray(ids) || ids.length !== GUIDE_PICK3.count) return null;
+  const chosen = [];
+  for (const id of ids) {
+    if (typeof id !== 'string' || chosen.includes(id)) return null;
+    const g = getGuide(id);
+    if (!g || g.kind === 'print') return null;
+    chosen.push(id);
+  }
+  const names = chosen.map((id) => getGuide(id).title);
+  return { title: 'Any 3 ShoreList guides', cents: GUIDE_PICK3.cents, ids: chosen, description: names.join(', ') };
+}
 
 // ---------- Booking-source attribution (first touch, captured by attrib.js) ----------
 // Allowlist + length caps + sanitize. No personal data: campaign tags, a landing path and a referrer host only.
@@ -389,7 +406,7 @@ module.exports = {
   getBlobStore, setBlobStoreFactory, blobUpdate, rateLimitDurable, aiDailyCap, aiDailyCheck, AI_CAP_BODY,
   reserveSlot, releaseSlot,
   cleanAttrib, attribMetadata, attribSummary,
-  GUIDES, GUIDE_BUNDLE, getGuide, getGuideProduct, SESSION_ID_RE, paidGuideSession,
+  GUIDES, GUIDE_BUNDLE, GUIDE_PICK3, guidePickPool, getGuide, getGuideProduct, getGuidePick, SESSION_ID_RE, paidGuideSession,
 };
 
 // Netlify publishes every file in this folder as a function; this one has nothing to serve.
