@@ -48,8 +48,11 @@
   img.alt = '';
   img.decoding = 'async';
   fig.appendChild(img);
-  btn.appendChild(ring);
   btn.appendChild(fig);
+  var launch = d.createElement('div');
+  launch.className = 'cpal-launch';
+  launch.appendChild(ring);
+  launch.appendChild(btn);
 
   var panel = d.createElement('section');
   panel.className = 'cpal-panel';
@@ -103,7 +106,7 @@
   send.textContent = 'Ask';
   form.appendChild(input); form.appendChild(mic); form.appendChild(send);
   panel.appendChild(head); panel.appendChild(log); panel.appendChild(chips); panel.appendChild(form);
-  root.appendChild(btn); root.appendChild(panel);
+  root.appendChild(launch); root.appendChild(panel);
   d.body.appendChild(root);
 
   var Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -282,12 +285,46 @@
     log.appendChild(box);
     log.scrollTop = log.scrollHeight;
   }
-  function telemetry() {
-    if (window.ShoreDeck && window.ShoreDeck.telemetry) return window.ShoreDeck.telemetry();
-    return {};
+  function cellText(k) {
+    var hud = d.querySelector('.hero-hud');
+    var b = hud && hud.querySelector('[data-hud="' + k + '"]');
+    var v = b ? b.textContent.replace(/\s+/g, ' ').trim() : '';
+    if (!v || v.indexOf('--') === 0) return '';
+    return v;
   }
-  function localAnswer(q, voiceMode) {
-    if (window.CoastalKnowledge) return window.CoastalKnowledge.answer(q, { voiceMode: voiceMode, telemetry: telemetry() });
+  function liveFromHud() {
+    var hud = d.querySelector('.hero-hud');
+    var verdict = hud && hud.querySelector('[data-hud="verdict"]');
+    var summary = verdict ? verdict.textContent.replace(/\s+/g, ' ').trim() : '';
+    if (summary === 'Reading the live beach feed.') summary = '';
+    return { air: cellText('air'), water: cellText('water'), surf: cellText('surf'), tide: cellText('tide'), summary: summary };
+  }
+  function liveFromWx(x) {
+    if (!x || x.temp == null) return liveFromHud();
+    function tm(ms) {
+      try { return new Date(ms).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' }); }
+      catch (e) { return ''; }
+    }
+    var next = x.tide && x.tide.next;
+    var tide = next && next.t ? ((x.tide.rising ? 'High ' : 'Low ') + tm(next.t)) : '';
+    return {
+      air: Math.round(x.temp) + '\u00b0F',
+      water: x.waterF != null ? Math.round(x.waterF) + '\u00b0F' : '',
+      surf: x.waveFt != null ? x.waveFt.toFixed(1) + ' ft' : '',
+      tide: tide,
+      summary: ''
+    };
+  }
+  function gatherLive() {
+    var hud = liveFromHud();
+    if (hud.air || hud.surf || hud.tide || hud.water) return Promise.resolve(hud);
+    if (window.ShoreWX && window.ShoreWX.get) {
+      return window.ShoreWX.get(0).then(liveFromWx).catch(function () { return hud; });
+    }
+    return Promise.resolve(hud);
+  }
+  function localAnswer(q, voiceMode, live) {
+    if (window.CoastalKnowledge) return window.CoastalKnowledge.answer(q, { voiceMode: voiceMode, telemetry: live, live: live });
     return { reply: 'The guide pages are at ShoreList. Start with the beaches, the events list, or the shop.', speak: 'Start with the beaches, the events list, or the shop.', cards: [], note: 'Answers use ShoreList pages and the live beach report.', source: 'listings' };
   }
   function ask(q, fromVoice) {
@@ -298,11 +335,13 @@
     addMsg(q, 'me');
     input.value = '';
     pop();
-    var body = JSON.stringify({ q: q, pal: pal().name, voiceMode: voiceMode, telemetry: telemetry() });
-    fetch('/.netlify/functions/coastal-pal', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body })
-      .then(function (r) { if (!r.ok) throw new Error('status'); return r.json(); })
-      .then(function (data) { show(data, voiceMode); })
-      .catch(function () { show(localAnswer(q, voiceMode), voiceMode); });
+    gatherLive().then(function (live) {
+      var body = JSON.stringify({ q: q, pal: pal().name, voiceMode: voiceMode, telemetry: live, live: live });
+      fetch('/.netlify/functions/coastal-pal', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body })
+        .then(function (r) { if (!r.ok) throw new Error('status'); return r.json(); })
+        .then(function (data) { show(data, voiceMode); })
+        .catch(function () { show(localAnswer(q, voiceMode, live), voiceMode); });
+    });
   }
   function show(data, voiceMode) {
     data = data || {};

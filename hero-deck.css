@@ -39,6 +39,8 @@ h2.deck-kicker{margin:0;font:500 11px/1 'DM Mono',ui-monospace,monospace;letter-
 .float-card p,.float-card a{font-size:.8rem;line-height:1.35;color:rgba(244,241,234,.88)}
 .float-card a{color:#D9C7A3}
 .float-copy{min-width:0}
+.float-shop{flex-wrap:wrap;align-items:flex-start}
+.hero-static .float-shop .hero-credit{position:static;right:auto;bottom:auto;flex:1 0 100%;margin:8px 0 0;padding-top:6px;border-top:1px solid rgba(244,241,234,.16);text-align:left;pointer-events:none;line-height:1.35}
 .kicker{margin:0 0 3px;font:500 10px/1 'DM Mono',ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#9FC3B8}
 .deck-answers{display:flex;flex-direction:column;gap:8px}
 .deck-answers[hidden]{display:none}
@@ -61,9 +63,12 @@ h2.deck-kicker{margin:0;font:500 11px/1 'DM Mono',ui-monospace,monospace;letter-
   .hero-dock{grid-template-columns:repeat(3,minmax(0,1fr))}
   .hero-dock a{border-bottom:1px solid rgba(244,241,234,.08)}
 }
+@media(max-width:640px){
+  .deck-map{height:248px;margin-bottom:8px}
+}
 @media(max-width:420px){
   .deck-floats{grid-template-columns:1fr}
-  .deck-map{height:260px}
+  .deck-map{height:268px;padding-bottom:64px;box-sizing:border-box}
   .pin span{font-size:9px}
 }
 @media(prefers-reduced-motion:reduce){

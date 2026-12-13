@@ -7,7 +7,7 @@
   else root.CoastalKnowledge = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   var PRODUCTS = {
-    sloop: { id: 'the-sloop-embroidered-crewneck-wrightsville-beach', name: 'Wrightsville Beach Crewneck, Sloop Embroidery', price: 72, from: true, alt: 'Studio photo of the Wrightsville Beach Crewneck, Sloop Embroidery.', img: 'https://cdn.shopify.com/s/files/1/0686/5213/8580/files/180126218099143496_2048.jpg?v=1795318122' },
+    sloop: { id: 'the-sloop-embroidered-crewneck-wrightsville-beach', name: 'Wrightsville Beach Crewneck, Sloop Embroidery', price: 72, from: true, alt: 'Studio photo of the Wrightsville Beach Crewneck, Sloop Embroidery.', img: 'https://cdn.shopify.com/s/files/1/0686/5213/8580/files/180126218099143496_2048_1200x.jpg?v=1795318122' },
     crab: { id: 'the-blue-crab-embroidered-crewneck-kure-beach', name: 'Kure Beach Blue Crab Embroidered Crewneck', price: 72, from: true, alt: 'Studio photo of the Kure Beach Blue Crab Embroidered Crewneck.', img: 'https://cdn.shopify.com/s/files/1/0686/5213/8580/files/17367446352125890490_2048.jpg?v=1795668925' },
     oak: { id: 'airlie-oak-framed-art-print-wrightsville-beach-and-wilmington', name: 'Airlie Oak Art Print, Wilmington NC', price: 84, from: true, alt: 'Studio photo of the Airlie Oak Art Print, Wilmington NC.', img: 'https://cdn.shopify.com/s/files/1/0686/5213/8580/files/18372799870615515575_2048.jpg' },
     guard: { id: 'carolina-beach-lifeguard-stand-embroidered-crewneck-sweatshirt', name: 'Carolina Beach Lifeguard Stand Embroidered Crewneck Sweatshirt', price: 72, from: true, alt: 'Studio photo of the Carolina Beach Lifeguard Stand Embroidered Crewneck Sweatshirt.', img: 'https://cdn.shopify.com/s/files/1/0686/5213/8580/files/13000623743151575142_2048.jpg' },
@@ -24,7 +24,9 @@
   };
 
   function thumb(url) {
-    return String(url || '').replace(/(\.[a-z0-9]+)(\?.*)?$/i, '_640x.webp$2');
+    var s = String(url || '');
+    if (/_\d+x\./i.test(s)) return s;
+    return s.replace(/(\.[a-z0-9]+)(\?.*)?$/i, '_640x.webp$2');
   }
   function money(n, from) {
     if (n == null || n === '') return '';
@@ -72,7 +74,8 @@
     if (has(/masonboro/)) return 'masonboro';
     if (has(/\bkure\b/)) return 'kure';
     if (has(/carolina beach|boardwalk/)) return 'carolina';
-    if (has(/wrightsville|\bsurf\b|\bbeach\b/)) return 'beach';
+    if (has(/\b(tide|tides|weather|forecast)\b/) || has(/water temp|water temperature/) || (has(/\bsurf\b/) && !has(/lesson|school|class/)) || has(/\bwater\b/)) return 'conditions';
+    if (has(/wrightsville|\bbeach\b/)) return 'beach';
     if (has(/downtown|riverwalk/)) return 'downtown';
     return 'general';
   }
@@ -89,7 +92,8 @@
     var name = item && item.name ? item.name : snap.name;
     var price = item && item.price != null ? item.price : snap.price;
     var from = item ? !!item.from : snap.from;
-    var img = thumb((item && (item.img || item.studio)) || snap.img);
+    var src = snap.img && /_\d+x\./i.test(snap.img) ? snap.img : ((item && (item.img || item.studio)) || snap.img);
+    var img = thumb(src);
     var alt = (item && item.alt) || snap.alt;
     var label = money(price, from);
     return { kind: 'shop', title: name, text: label + ' in the ShoreList shop.', url: '/shop/products/' + (item && item.id ? item.id : snap.id), img: img, alt: alt, price: label };
@@ -110,6 +114,24 @@
     if (t.tide) bits.push('tide ' + clean(t.tide));
     if (!bits.length) return '';
     return 'The Wrightsville reading on this page is ' + bits.join(', ') + '. That is an estimate, not a lifeguard flag.';
+  }
+  function deg(v) {
+    var s = clean(v);
+    if (!s) return '';
+    if (/°\s*f$/i.test(s)) return s.replace(/\s+/g, '');
+    if (/°/.test(s)) return s.replace(/\s+/g, '') + 'F';
+    return s;
+  }
+  function formatLive(raw) {
+    if (!raw) return '';
+    var air = deg(raw.air), water = deg(raw.water), surf = clean(raw.surf), tide = clean(raw.tide);
+    if (!air && !water && !surf && !tide) return '';
+    var bits = [];
+    if (air) bits.push('air ' + air);
+    if (water) bits.push('water ' + water);
+    if (surf) bits.push('surf ' + surf);
+    if (tide) bits.push('next tide ' + tide);
+    return 'Right now at Wrightsville Beach: ' + bits.join(', ') + '. That reading is an estimate, not a lifeguard flag.';
   }
 
   function historyAnswer(q) {
@@ -218,7 +240,17 @@
   function answer(q, ctx) {
     ctx = ctx || {};
     var intent = intentOf(q);
+    var liveObj = ctx.live || ctx.telemetry;
+    var measured = formatLive(liveObj);
     var p = intent === 'history' ? historyAnswer(q) : intent === 'day' ? dayAnswer() : pack(intent);
+    if (intent === 'conditions') {
+      p = {
+        lead: measured || 'The live air, water, surf and tide show on the beach report when the feed answers. This guide will not invent those numbers.',
+        spot: placeCard({ title: 'Live beach report', text: 'Air, water, surf and the next tide. The flag line is an estimate, not a lifeguard flag.', url: '/wilmington-weather' }),
+        exp: expCard('Wrightsville Beach', 'The closest ocean beach. Obey the flags posted on the sand.', '/wrightsville-beach'),
+        shop: 'sloop'
+      };
+    }
     var shop = productCard(p.shop, ctx.catalog);
     var cards = p.cards ? p.cards.map(function (c) { return c || shop; }) : [p.spot, p.exp, shop];
     if (intent === 'day' && cards.length === 4) cards[3] = shop;
@@ -247,5 +279,5 @@
     return urls;
   }
 
-  return { PRODUCTS: PRODUCTS, SPOTS: SPOTS, thumb: thumb, money: money, clean: clean, stripSpeak: stripSpeak, twoSentences: twoSentences, intentOf: intentOf, answer: answer, allowUrls: allowUrls, productCard: productCard };
+  return { PRODUCTS: PRODUCTS, SPOTS: SPOTS, thumb: thumb, money: money, clean: clean, stripSpeak: stripSpeak, twoSentences: twoSentences, formatLive: formatLive, intentOf: intentOf, answer: answer, allowUrls: allowUrls, productCard: productCard };
 });
