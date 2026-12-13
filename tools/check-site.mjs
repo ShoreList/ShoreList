@@ -104,11 +104,11 @@ if (fs.existsSync('shop.html')) {
     walkP(j);
   }
 }
-// Beach guide merch strips: prices and product links must match shop-catalog.json (regenerate: node tools/build-shop-static.mjs)
+// Guide merch strips: prices and product links must match shop-catalog.json (regenerate: node tools/build-shop-static.mjs)
 {
   const byMerch = new Map((cat.items || []).map((i) => [i.id, i]));
   const moneyM = (i) => `${i.from === true ? 'From ' : ''}$${Number.isInteger(i.price) ? i.price : Number(i.price).toFixed(2)}`;
-  for (const f of ['beaches.html', 'masonboro-island.html', 'carolina-beach-boardwalk.html']) {
+  for (const f of ['beaches.html', 'masonboro-island.html', 'carolina-beach-boardwalk.html', 'things-to-do/sailboat-rides.html', 'things-to-do/paddleboard.html', 'things-to-do/beach-chairs.html', 'things-to-do/beach-picnics.html', 'things-to-do/fishing-charters.html']) {
     const h = fs.readFileSync(f, 'utf8');
     const region = h.match(/<!--SHOP-STATIC:beach-merch-[a-z0-9-]+-->([\s\S]*?)<!--\/SHOP-STATIC:beach-merch-[a-z0-9-]+-->/);
     if (!region || !region[1].includes('class="bms-card"')) bad(`${f}: beach merch strip is missing (run node tools/build-shop-static.mjs)`);
