@@ -6,6 +6,8 @@ Format: newest first. Each future entry: date, PR or action, what changed, evide
 
 ## 2026-12-13
 
+- Printables: each free 4 x 6 card on the index names the matching $14 PDF guide, and the page ends with a line to pick any 3 guides for $35. `sw.js` is `sl-v466-2026-12-13`. Rollback: revert this commit and bump `sw.js`.
+
 - Guides: pick any 3 of the $14 PDFs for $35. The price is set on the server. The success page lists a download for each of the three files. `sw.js` is `sl-v465-2026-12-13`. Rollback: revert this commit and bump `sw.js`.
 
 - Shop: Book 1, Pirate History of Wilmington and the Cape Fear Coast, is on /shop in the Books collection at $13.99. It is the live Shopify digital book (EPUB and 6x9 PDF, four gallery images on the Shopify CDN). Download after checkout. Nothing ships. The cover illustration is AI-generated, and the text was researched and written with AI assistance and checked against the cited sources. `sw.js` is `sl-v464-2026-12-13`. Rollback: revert this commit and bump `sw.js`.
