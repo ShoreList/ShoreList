@@ -58,10 +58,10 @@
     name.addEventListener('keydown', event => {
       if (event.key === 'Enter') { event.preventDefault(); create(); }
     });
-    for (const field of [dest, channel, name]) {
-      field.addEventListener('input', reset);
-      field.addEventListener('change', reset);
-    }
+    // Text input already emits input for edits. Its deferred change on blur must
+    // not erase a link generated with Enter when the user reaches Copy.
+    name.addEventListener('input', reset);
+    for (const field of [dest, channel]) field.addEventListener('change', reset);
     copy.addEventListener('click', async () => {
       const value = output.value;
       if (result.hidden || !value) return;

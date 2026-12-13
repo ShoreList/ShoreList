@@ -28,6 +28,7 @@ test('no form submission or storage; accessible controls generate, clear and han
   fields.generate.callbacks.click();
   assert.equal(fields.result.hidden,false);
   assert.match(fields.url.value,/utm_campaign=harbor-market$/);
+  assert.equal(fields.name.callbacks.change, undefined, 'blur must not erase Enter-generated output');
   await fields.copy.callbacks.click();
   assert.equal(fields.url.selected,true);
   assert.match(fields.status.textContent,/Link selected/);
