@@ -97,7 +97,7 @@
    "alt": "Studio photo of the Wrightsville Beach Crewneck, Sloop Embroidery.",
    "meta": "A little sloop under sail stitched on the chest, with WB for Wrightsville Beach beneath it.",
    "cta": "Choose color and size",
-   "price": 68,
+   "price": 72,
    "from": true,
    "scenes": [
     "beach"
@@ -136,7 +136,7 @@
    "alt": "Studio photo of the Kure Beach Blue Crab Embroidered Crewneck.",
    "meta": "An Atlantic blue crab stitched small on the chest of a crewneck, in white or chalky mint.",
    "cta": "Choose size",
-   "price": 68,
+   "price": 72,
    "from": true,
    "scenes": [
     "beach"
@@ -252,7 +252,7 @@
    "alt": "Studio mockup of the Wrightsville Beach Blue Crab Embroidered Crewneck in white, with a small blue crab and WB on the chest.",
    "meta": "An Atlantic blue crab stitched small on the chest of a crewneck, with WB under it, in white or chalky mint.",
    "cta": "Choose size",
-   "price": 68,
+   "price": 72,
    "from": true,
    "scenes": [
     "beach"
@@ -296,7 +296,7 @@
    "alt": "Studio photo of the Carolina Beach Lifeguard Stand Embroidered Crewneck Sweatshirt.",
    "meta": "A small lifeguard stand with a red flag and the town name Carolina Beach, embroidered on the chest of a white crewneck sweatshirt.",
    "cta": "Choose size",
-   "price": 68,
+   "price": 72,
    "scenes": [
     "beach"
    ],
@@ -336,7 +336,7 @@
    "alt": "Studio mockup of the Carolina Beach Blue Crab Embroidered Crewneck in white, with a small blue crab and CB on the chest.",
    "meta": "An Atlantic blue crab stitched small on the chest of a crewneck, with CB under it, in white or chalky mint.",
    "cta": "Choose size",
-   "price": 68,
+   "price": 72,
    "from": true,
    "scenes": [
     "beach"
@@ -380,7 +380,7 @@
    "alt": "Studio photo of the Carolina Beach Pelican Embroidered Crewneck.",
    "meta": "A brown pelican stitched small on the chest in white, chestnut and gold thread, quiet on a blue jean crewneck.",
    "cta": "Choose color and size",
-   "price": 68,
+   "price": 72,
    "scenes": [
     "beach",
     "boardwalk"
@@ -502,7 +502,7 @@
    "alt": "Studio photo of the Carolina Beach Lifeguard Stand Printed Garment-Dyed Tee.",
    "meta": "A lifeguard stand on the Carolina Beach shoreline, printed in deep navy with a small red flag and the town name in full, on a relaxed ivory garment-dyed tee.",
    "cta": "Choose size",
-   "price": 42,
+   "price": 48,
    "scenes": [
     "beach"
    ],
@@ -544,7 +544,7 @@
    "alt": "Studio photo of the Carolina Coast T-Shirt, Brown Pelican, by ShoreList.",
    "meta": "A relaxed garment-dyed tee printed with a lifelike painted brown pelican on a wooden piling, a Carolina Beach coast favorite. Made to order.",
    "cta": "Choose size",
-   "price": 42,
+   "price": 48,
    "scenes": [
     "beach"
    ],
@@ -585,7 +585,7 @@
    "alt": "Studio photo of the Kure Beach Lifeguard Stand Printed Garment-Dyed Tee.",
    "meta": "A navy lifeguard stand with a small red flag over the words Kure Beach, printed on a soft ivory garment-dyed tee.",
    "cta": "Choose size",
-   "price": 42,
+   "price": 48,
    "scenes": [
     "beach"
    ],
@@ -704,7 +704,7 @@
    "alt": "Studio photo of the Wilmington NC T-Shirt, Airlie Oak, by ShoreList.",
    "meta": "A relaxed garment-dyed tee printed with a painterly illustration of the Airlie Oak, the roughly 500 year old Southern live oak at Airlie Gardens in Wilmington NC, with Spanish moss and blush azaleas. Made to order.",
    "cta": "Choose size",
-   "price": 42,
+   "price": 48,
    "scenes": [
     "beach"
    ],
@@ -745,7 +745,7 @@
    "alt": "Studio photo of the Azalea Wilmington Printed Garment-Dyed Tee.",
    "meta": "A relaxed garment-dyed tee printed with a lifelike painted branch of pink azaleas, the spring bloom Wilmington NC is known for. Made to order.",
    "cta": "Choose size",
-   "price": 42,
+   "price": 48,
    "scenes": [
     "beach"
    ],
@@ -786,7 +786,7 @@
    "alt": "Studio photo of the Blue Crab Carolina Coast Printed Garment-Dyed Tee.",
    "meta": "A relaxed garment-dyed tee printed with a lifelike painted Atlantic blue crab, a Carolina coast classic. Made to order.",
    "cta": "Choose size",
-   "price": 42,
+   "price": 48,
    "scenes": [
     "beach"
    ],
@@ -827,7 +827,7 @@
    "alt": "Studio photo of the Sea Oats Carolina Coast Printed Garment-Dyed Tee.",
    "meta": "A relaxed garment-dyed tee printed with a lifelike painted clump of sea oats, the grass that holds the Carolina dunes together. Made to order.",
    "cta": "Choose size",
-   "price": 42,
+   "price": 48,
    "scenes": [
     "beach"
    ],
@@ -868,7 +868,7 @@
    "alt": "Studio photo of the Camellia Wilmington Printed Garment-Dyed Tee.",
    "meta": "A relaxed garment-dyed tee printed with a lifelike painted red camellia branch, bloom and glossy leaves, a Wilmington NC garden favorite. Made to order.",
    "cta": "Choose size",
-   "price": 42,
+   "price": 48,
    "scenes": [
     "beach"
    ],
@@ -926,7 +926,8 @@
      "Print",
      "Airlie Oak illustration on the front and back, not embroidered"
     ]
-   ]
+   ],
+   "from": true
   },
   {
    "id": "carolina-beach-scallop-shell-printed-crewneck-sweatshirt",
@@ -1066,7 +1067,7 @@
    "alt": "Cream canvas tote with a small navy megalodon tooth print and Carolina Beach lettering below it",
    "meta": "A detailed megalodon tooth illustration with the town name Carolina Beach, printed on a heavy cotton canvas tote for towels, books and shells.",
    "cta": "Choose color",
-   "price": 48,
+   "price": 56,
    "scenes": [
     "beach"
    ],
@@ -1147,7 +1148,7 @@
    "alt": "Studio photo of the Kure Beach Scallop Shell Printed Canvas Tote Bag.",
    "meta": "A natural cotton canvas tote printed with one hand-inked navy and coral scallop shell. A Kure Beach tote for beach days and market trips.",
    "cta": "Shop tote bags",
-   "price": 36,
+   "price": 38,
    "scenes": [
     "beach"
    ],
@@ -1185,7 +1186,7 @@
    "alt": "Cream canvas tote with a small blue crab embroidered centered on the front",
    "meta": "An Atlantic blue crab, claws up, machine embroidered on a heavy 320 gsm cotton canvas tote for Kure Beach days.",
    "cta": "Choose color",
-   "price": 48,
+   "price": 56,
    "scenes": [
     "beach"
    ],
@@ -1307,7 +1308,7 @@
    "alt": "Mockup of the white Kure Beach Sea Turtle tee with a small printed chest design",
    "meta": "A detailed sea turtle illustration with the town name Kure Beach, printed on the chest of a heavyweight garment-dyed cotton tee.",
    "cta": "Choose size",
-   "price": 42,
+   "price": 48,
    "scenes": [
     "beach"
    ],
@@ -1347,7 +1348,7 @@
    "alt": "Studio photo of the Kure Beach Sanderling Printed Garment-Dyed Tee.",
    "meta": "A relaxed ivory garment-dyed tee printed with a painterly sanderling running the wave edge on a Kure Beach sand flat. Made to order.",
    "cta": "Choose size",
-   "price": 44,
+   "price": 48,
    "scenes": [
     "beach"
    ],
@@ -1389,7 +1390,7 @@
    "alt": "Cream canvas tote with a small sea turtle print and Kure Beach lettering below it",
    "meta": "A detailed sea turtle illustration with the town name Kure Beach, printed on a heavy cotton canvas tote for towels, books and shells.",
    "cta": "Choose color",
-   "price": 48,
+   "price": 56,
    "scenes": [
     "beach"
    ],
@@ -1468,7 +1469,7 @@
    "alt": "Studio photo of the Wrightsville Beach Scallop Shell Printed Garment-Dyed Tee.",
    "meta": "A hand-inked navy and coral scallop shell printed on the chest of a relaxed ivory garment-dyed tee. A Wrightsville Beach tee for beach days on the Carolina coast.",
    "cta": "Choose size",
-   "price": 42,
+   "price": 48,
    "scenes": [
     "beach"
    ],
@@ -1510,7 +1511,7 @@
    "alt": "Folded ivory Wrightsville Beach tee by ShoreList with the painted oystercatcher print",
    "meta": "A relaxed ivory garment-dyed tee printed with a painterly American oystercatcher on a Wrightsville Beach sand flat. Made to order.",
    "cta": "Choose size",
-   "price": 44,
+   "price": 48,
    "scenes": [
     "beach"
    ],
@@ -1603,7 +1604,7 @@
    "alt": "White garment-dyed tee printed with a Wrightsville Beach sailfish illustration, ShoreList",
    "meta": "A detailed sailfish illustration with the town name Wrightsville Beach, printed on the chest of a heavyweight garment-dyed cotton tee.",
    "cta": "Choose size",
-   "price": 42,
+   "price": 48,
    "scenes": [
     "beach"
    ],
@@ -1643,7 +1644,7 @@
    "alt": "Cream canvas tote with a small sailfish print and Wrightsville Beach lettering below it",
    "meta": "A detailed sailfish illustration with the town name Wrightsville Beach, printed on a heavy cotton canvas tote for towels, books and shells.",
    "cta": "Choose color",
-   "price": 48,
+   "price": 56,
    "scenes": [
     "beach"
    ],
@@ -1684,7 +1685,7 @@
    "alt": "Studio photo of the Wilmington NC T-Shirt, Wild Venus Flytrap, by ShoreList.",
    "meta": "A relaxed garment-dyed tee printed with a small lifelike painted illustration of a wild Venus flytrap, a Cape Fear region native. Made to order.",
    "cta": "Choose size",
-   "price": 42,
+   "price": 48,
    "scenes": [
     "beach"
    ],
@@ -1884,7 +1885,7 @@
    "alt": "Ivory tee with a large, centered illustration of a fossil megalodon tooth on the upper chest",
    "meta": "A relaxed garment-dyed tee printed with a lifelike painted illustration of a fossil megalodon tooth, a Carolina Beach favorite. An illustration only, no real tooth is included. Made to order.",
    "cta": "Choose size",
-   "price": 42,
+   "price": 48,
    "scenes": [
     "beach"
    ],
@@ -2298,7 +2299,7 @@
    "alt": "Studio photo of the Daymark Blue Crab Crewneck.",
    "meta": "A small navy blue crab with red claw tips at the left chest of a soft white garment-dyed crewneck. Made for Kure Beach and Carolina Beach days.",
    "cta": "Choose size",
-   "price": 68,
+   "price": 72,
    "scenes": [
     "beach"
    ],
