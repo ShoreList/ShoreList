@@ -6,6 +6,8 @@ Format: newest first. Each future entry: date, PR or action, what changed, evide
 
 ## 2026-12-13
 
+- Things to do: sailboat rides, paddleboard, beach chairs, beach picnics, and fishing charters each gain a three-card ShoreList collection strip. Cards, prices, and images come from shop-catalog.json. Each strip links the collection and says free US shipping on orders of $75 or more. `sw.js` is `sl-v461-2026-12-13`. Rollback: revert this commit and bump `sw.js`.
+
 - Homepage: the live beach bar fills air, water, surf, tide, and the verdict as soon as the Wrightsville feed returns, and the chart label reads ATLANTIC OCEAN in full. Masonboro's name sits off the island stroke. `sw.js` is `sl-v460-2026-12-13`. Rollback: revert this commit and bump `sw.js`.
 
 - Shop pairs: three live 10% discounts are on the product pages. The Kure Beach blue crab beanie with the framed print is $112.50 instead of $125. The rope cap with the canvas tote is $92.70 instead of $103. The corduroy cap with the framed print is $119.70 instead of $133. On the three hats the pair sits above the buy button. The print and tote pages keep their existing pairs and add these. `sw.js` is `sl-v459-2026-12-13`. Rollback: revert this commit and bump `sw.js`.

@@ -6,6 +6,11 @@ Legend: P0 launch-critical (do before 5 PM Thu), P1 this week, P2 soon, P3 hygie
 
 - Owner: Grok/feat/beach-merch-strip. Shop the beach collection merch strip on beaches.html, masonboro-island.html, and carolina-beach-boardwalk.html.
 
+### T-25 Things-to-do collection merch strips
+- Owner: Grok/cursor/things-to-do-merch-strips-4b60
+- Files: `things-to-do/sailboat-rides.html`, `things-to-do/paddleboard.html`, `things-to-do/beach-chairs.html`, `things-to-do/beach-picnics.html`, `things-to-do/fishing-charters.html`, `tools/build-shop-static.mjs`, `tools/build-seo-pages.mjs`, `tools/check-site.mjs`, `sw.js`, `CHANGELOG.md`.
+- Do: a three-card ShoreList collection strip on each of those five pages, the same SHOP-STATIC beach-merch pattern as beaches.html, masonboro-island.html, and carolina-beach-boardwalk.html. Prices and images come from shop-catalog.json. The SEO page generator keeps the strip marker. check-site enforces price and link parity on all eight pages.
+
 ### T-hosted-by Candlelight subtitle
 - Owner: Grok/cursor/hosted-by-operator-4b3e. The candlelight card subtitle changes from "Led by Amanda Leese" to "Hosted by Wilmington Walking Tours". Not checkout or Stripe.
 

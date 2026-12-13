@@ -89,6 +89,36 @@ const crumbs = (items) => ({ '@context': 'https://schema.org', '@type': 'Breadcr
 
 fs.mkdirSync('things-to-do', { recursive: true });
 
+// Things-to-do merch strips. tools/build-shop-static.mjs fills the marker.
+// Regenerating a category page has to keep that marker, or the next static build cannot find it.
+const GUIDE_MERCH = {
+  'sailboat-rides': { shelf: 'ttd-sailboat', hid: 'bms-ttd-sail', heading: 'Shop the Wrightsville Beach Collection' },
+  'paddleboard': { shelf: 'ttd-paddleboard', hid: 'bms-ttd-paddle', heading: 'Shop the Wrightsville Beach Collection' },
+  'beach-chairs': { shelf: 'ttd-beach-chairs', hid: 'bms-ttd-chairs', heading: 'Shop the Beach Collections' },
+  'beach-picnics': { shelf: 'ttd-beach-picnics', hid: 'bms-ttd-picnics', heading: 'Shop the Beach Collections' },
+  'fishing-charters': { shelf: 'ttd-fishing', hid: 'bms-ttd-fishing', heading: 'Shop the Beach Collections' },
+};
+function withGuideMerch(slug, html) {
+  const spec = GUIDE_MERCH[slug];
+  if (!spec) return html;
+  const file = `things-to-do/${slug}.html`;
+  const prev = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
+  const marker = `beach-merch-${spec.shelf}`;
+  const found = prev.match(new RegExp(`<section class="bms"[\\s\\S]*?<!--SHOP-STATIC:${marker}-->[\\s\\S]*?<!--/SHOP-STATIC:${marker}-->[\\s\\S]*?</section>`));
+  const section = found ? found[0] : `<section class="bms" aria-labelledby="${spec.hid}">
+  <div class="bms-in">
+    <p class="bms-eye">The shop</p>
+    <h2 id="${spec.hid}">${esc(spec.heading)}</h2>
+    <!--SHOP-STATIC:${marker}-->
+<!--/SHOP-STATIC:${marker}-->
+  </div>
+</section>`;
+  if (!html.includes('</main>')) throw new Error('guide merch: </main> missing on ' + slug);
+  html = html.replace('</main>', section + '\n</main>');
+  if (!html.includes('/shop-analytics.js')) html = html.replace('</body>', '<script src="/shop-analytics.js" data-ga-id="G-EN91RH3PZV" defer></script>\n</body>');
+  return html;
+}
+
 // ---------- category pages ----------
 // Named local places for each category (copy and sources in tools/seo-places.mjs).
 const placesHtml = (slug) => {
@@ -192,7 +222,7 @@ ${liveHtml}
       .replaceAll('&display=swap', '&display=optional')
       .replace('</head>', `<link rel="preload" as="image" imagesrcset="${heroSet(slug)}" imagesizes="100vw" fetchpriority="high"/>\n</head>`));
   }
-  fs.writeFileSync(`things-to-do/${slug}.html`, withCredit(h, slug));
+  fs.writeFileSync(`things-to-do/${slug}.html`, withGuideMerch(slug, withCredit(h, slug)));
 }
 
 // ---------- shell for hub + guide (template without the booking app) ----------
