@@ -6,6 +6,8 @@ Format: newest first. Each future entry: date, PR or action, what changed, evide
 
 ## 2026-12-13
 
+- FAQ: add a Shopify CDN preconnection and viewport-specific responsive preloads for the existing hero photo. Visible copy, image candidates and layout are unchanged. `sw.js` is `sl-v478-2026-12-13`. The source-only candidate's CI passed at `fff7685`; final integration and production checks are recorded in PR #627. No measured revenue lift is claimed. Rollback: revert this release commit and increment `sw.js` again.
+
 - Guides: Wilmington Holidays 2026 leads the Choose a guide grid through January 1, 2027 Eastern, with one line above its price. After that the grid order and the line return to normal. The card anchor is unchanged. `sw.js` is `sl-v477-2026-12-13`. Rollback: revert this commit and bump `sw.js`.
 
 - Guides and shop: cinematic guide hero with a visual 3-for-$35 picker, one slim shop announcement bar, editorial product cards, and trip rails. The shop hero keeps the Books button from the books storefront, and the gift card section keeps its line to the $14 guides and the $35 pack. `/downtown-wilmington` and `/surf-report` redirect with 301. `sw.js` is `sl-v476-2026-12-13`. Rollback: revert this commit and bump `sw.js`.

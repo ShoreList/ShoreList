@@ -2,6 +2,12 @@
 
 Rules: `AGENTS.md`. Each task is independently testable. "Files" lists the only files the task may touch; two agents never hold overlapping files at once. Claim a task by adding `Owner: <agent>/<branch>` on your branch's copy. "Impact" is ESTIMATE or HYPOTHESIS unless stated. Launch: Thu 2026-11-26 5 PM ET.
 
+### ATL-REL-627 FAQ hero resource discovery
+- Owner: ChatGPT/fix/faq-critical-image-discovery. Serialized release integration under the owner's December 13 continuation authorization; preserve the work and holds in PRs #557, #508 and #620.
+- Files: `wilmington-nc-faq.html`; release bookkeeping in `sw.js`, `CODEX_TASKS.md`, `CHANGELOG.md` and generated `sitemap.xml`.
+- Scope: begin the existing responsive hero image request in the document head, preserving the visible image, copy and layout. No new services, dependencies, pricing or commercial claims.
+- Acceptance: current-main comparison, responsive image selection and single-request checks, mobile/desktop and accessibility review, unchanged baseline attribution failures documented, CI, independent exact-revision review and live parity after merge. Production status remains unverified until read-back.
+
 ### T-book-1 Ingest Book 1, Pirate History
 - Owner: Grok/cursor/book-1-pirate-history-14d4. Live on shorelist.myshopify.com as pirate-history-wilmington-cape-fear, $13.99, digital EPUB and PDF, four gallery images. Ingested with `--allow-no-lookbook` into the Books collection on /shop. Not a physical made-to-order piece.
 
