@@ -6,6 +6,8 @@ Format: newest first. Each future entry: date, PR or action, what changed, evide
 
 ## 2026-12-13
 
+- Homepage: the launchpad is cinematic glass over real photography, shop tabs show one panel, and the search pill and coastal pal clear the dock. `sw.js` is `sl-v471-2026-12-13`. Rollback: revert this commit and bump `sw.js`.
+
 - Shop: /shop/books is the Books storefront. Book 1, Pirate History of Wilmington and the Cape Fear Coast, is the digital edition at $13.99 (EPUB and a 6x9 PDF, download after checkout). Paperback editions are described as in production, with no price, ISBN, or buy button. The shop nav, hero, and Books tile link here. `sw.js` is `sl-v470-2026-12-13`. Rollback: revert this commit and bump `sw.js`.
 
 - Shop: the seven framed art prints each add one gift line under the set or pair block, linking the matching $14 PDF guide. The free guide lines stay. `sw.js` is `sl-v469-2026-12-13`. Rollback: revert this commit and bump `sw.js`.

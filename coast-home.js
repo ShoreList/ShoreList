@@ -19,10 +19,10 @@
     card: { title: 'ShoreList Gift Card', price: '$25, $50, $100 or $200', href: '/shop#gift-card', img: '/img/shop/shorelist-gift-card-960-98a92fb2.webp', alt: 'The ShoreList Gift Card, waves under a peach and lavender sky', shop: 1 }
   };
   var GUIDE = {
-    beach: { title: 'The Beach Day Field Guide', price: '$14 instant PDF', href: '/guides#guide-beach-day-field-guide', img: '/img/guides/beach-day-field-guide.webp', alt: 'Cover of The Beach Day Field Guide' },
-    water: { title: 'On the Water: Wilmington', price: '$14 instant PDF', href: '/guides#guide-on-the-water-wilmington', img: '/img/guides/on-the-water-wilmington.webp', alt: 'Cover of On the Water: Wilmington' },
-    days: { title: 'Wilmington in Three Days', price: '$14 instant PDF', href: '/guides#guide-wilmington-in-three-days', img: '/img/guides/wilmington-in-three-days.webp', alt: 'Cover of Wilmington in Three Days' },
-    kids: { title: 'Wilmington with Kids', price: '$14 instant PDF', href: '/guides#guide-wilmington-with-kids', img: '/img/guides/wilmington-with-kids.webp', alt: 'Cover of Wilmington with Kids' }
+    beach: { title: 'The Beach Day Field Guide', price: '$14 instant PDF', href: '/guides#guide-beach-day-field-guide', img: '/img/guides/beach-day-field-guide.webp', alt: 'Cover of The Beach Day Field Guide', guide: 1 },
+    water: { title: 'On the Water: Wilmington', price: '$14 instant PDF', href: '/guides#guide-on-the-water-wilmington', img: '/img/guides/on-the-water-wilmington.webp', alt: 'Cover of On the Water: Wilmington', guide: 1 },
+    days: { title: 'Wilmington in Three Days', price: '$14 instant PDF', href: '/guides#guide-wilmington-in-three-days', img: '/img/guides/wilmington-in-three-days.webp', alt: 'Cover of Wilmington in Three Days', guide: 1 },
+    kids: { title: 'Wilmington with Kids', price: '$14 instant PDF', href: '/guides#guide-wilmington-with-kids', img: '/img/guides/wilmington-with-kids.webp', alt: 'Cover of Wilmington with Kids', guide: 1 }
   };
 
   function cold() { return air == null || air < 65; }
@@ -34,7 +34,7 @@
   }
   function card(item) {
     var a = d.createElement('a');
-    a.className = 'plan-card' + (item.shop ? ' shop' : '');
+    a.className = 'plan-card' + (item.shop ? ' shop' : '') + (item.guide ? ' guide' : '');
     a.href = item.href;
     var img = d.createElement('img');
     img.src = item.img;
@@ -42,15 +42,24 @@
     img.width = 640;
     img.height = 400;
     img.decoding = 'async';
-    var span = d.createElement('span');
+    var body = d.createElement('span');
+    body.className = 'plan-body';
+    var kicker = d.createElement('span');
+    kicker.className = 'plan-k';
+    kicker.textContent = item.guide ? 'Field guide' : (item.shop ? 'The shop' : 'Experience');
     var b = d.createElement('b');
     b.textContent = item.title;
     var em = d.createElement('em');
-    em.textContent = item.price || item.text || item.cta;
-    span.appendChild(b);
-    span.appendChild(em);
+    em.textContent = item.price || item.text || '';
+    var cta = d.createElement('span');
+    cta.className = 'plan-cta';
+    cta.textContent = item.guide ? 'Get $14 Guide' : (item.shop ? 'Shop Piece' : 'Book Experience');
+    body.appendChild(kicker);
+    body.appendChild(b);
+    body.appendChild(em);
+    body.appendChild(cta);
     a.appendChild(img);
-    a.appendChild(span);
+    a.appendChild(body);
     return a;
   }
   function render() {
