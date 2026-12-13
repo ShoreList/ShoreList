@@ -52,7 +52,8 @@
 .si-note-card .si-overline{color:#2b6259}
 .si-note-card h2{margin:0 0 6px;font:400 clamp(1.66rem,4vw,2.45rem)/1.08 var(--display)}
 .si-note-card p:not(.si-overline){max-width:49ch;margin:0;font-size:.94rem}
-.si-note-card .si-byline{margin:0 0 8px;font-size:.85rem;font-weight:500;color:#2b6259}
+.si-note-card p+p:not(.si-byline){margin-top:.65em}
+.si-note-card p.si-byline{margin:0 0 8px;font-size:.85rem;font-weight:500;color:#2b6259}
 .si-note-card a{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:2px;font-size:.86rem;font-weight:500;text-underline-offset:4px}
 .si-footer{background:var(--deep);color:var(--sail);padding:6px 0}
 .si-footer-row{flex-wrap:wrap}
