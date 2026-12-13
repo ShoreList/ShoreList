@@ -64,6 +64,17 @@ function fixture(options = {}) {
   return { elements, document: doc, window: win, requests, motion, submit, cards, links, intersect: entries => intersectionCallback(entries) };
 }
 
+test('Paid guide tile shows its original cover without dimming, cropping, or changing offer', () => {
+  const css = fs.readFileSync(path.join(root, 'luxury-home.css'), 'utf8');
+  const coverRule = /\.tile-pdf \.tile-photo\{inset:0 0 auto auto;[^}]+\}/;
+  const inline = html.match(coverRule)?.[0];
+  assert.ok(inline);
+  assert.equal(css.match(coverRule)?.[0], inline);
+  assert.match(inline, /object-fit:contain/);
+  assert.doesNotMatch(inline, /brightness/);
+  assert.match(html, /class="launch-tile tile-pdf" href="\/guides">[\s\S]{0,450}<img class="tile-photo" src="\/img\/guides\/beach-day-field-guide\.webp"[^>]+>[\s\S]{0,500}\$14 Field Guides[\s\S]{0,80}3 Guides for \$35/);
+});
+
 const routes = [
   ['Promote my Wilmington business', '/business'],
   ['How do I advertise on ShoreList?', '/advertise'],

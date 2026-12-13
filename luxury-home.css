@@ -84,8 +84,24 @@ body:has(.band:focus-within,.lx-foot:focus-within) .cpal-launch:not(:focus-withi
 .tile-surf .app-ico{background:linear-gradient(145deg,#0a3038,#9FC3B8)}
 .tile-gift .app-ico{background:linear-gradient(145deg,#0E1F33,#2a4a68)}
 .tile-night .app-ico{background:linear-gradient(160deg,#071422,#243e5c)}
-.tile-pdf .tile-photo{object-position:center bottom;filter:brightness(.15)}
-.tile-pdf .tile-glass{background:rgba(14,31,51,.94)}
+.launch-intro{margin:8px 0 18px;color:#374657;font-size:1rem;line-height:1.45}
+.launch-tile::after{content:"";position:absolute;inset:16px 16px auto auto;width:32px;height:32px;border-radius:50%;background-color:#122538;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F4F1EA' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14m-6-6 6 6-6 6'/%3E%3C/svg%3E");background-size:17px;background-position:center;background-repeat:no-repeat;border:1px solid rgba(244,241,234,.45);pointer-events:none}
+.launch-tile:focus-visible{outline:3px solid #17665e;outline-offset:4px}
+.launch-tile.tile-surf::after,.launch-tile.tile-pdf::after{content:none}
+.tile-pdf{display:flex;background:radial-gradient(ellipse at 90% 5%,#355c6f 0%,#19364b 53%,#0e1f33 100%)}
+.tile-pdf .tile-glass{position:relative;inset:auto;flex:1;min-width:0;display:grid;grid-template-rows:minmax(54px,1fr) auto;gap:8px;background:none}
+.tile-pdf .tile-top{position:relative;align-items:start;min-height:54px}
+.tile-pdf .tile-photo{inset:0 0 auto auto;width:calc(100% - 56px);height:100%;object-fit:contain;object-position:top right;transform:none;filter:drop-shadow(0 5px 8px rgba(4,17,28,.48))}
+.launch-tile.tile-pdf:hover .tile-photo{transform:none}
+@media(min-width:701px) and (max-width:880px){
+  .tile-pdf .tile-glass{padding:12px}
+  .tile-pdf .app-ico{width:33px;height:33px;border-radius:10px}
+  .tile-pdf .app-ico svg{width:20px;height:20px}
+  .tile-pdf .tile-photo{width:calc(100% - 39px)}
+  .tile-pdf .tile-copy{padding:6px}
+  .tile-pdf .tile-copy b{font-size:1.13rem;line-height:1.13}
+  .tile-pdf .launch-badge{padding:3px 5px;font-size:.69rem;letter-spacing:0}
+}
 .tile-pdf .tile-copy{background:rgba(14,31,51,.96)}
 .tile-pdf .app-ico{background:linear-gradient(145deg,#F4F1EA,#e4dccb)}
 .tile-pdf .app-ico svg{stroke:#0E1F33}
@@ -97,7 +113,8 @@ body:has(.band:focus-within,.lx-foot:focus-within) .cpal-launch:not(:focus-withi
 .launch-badge{display:inline-flex;margin-top:8px;padding:4px 10px;border-radius:999px;background:rgba(217,199,163,.22);color:#F4F1EA;font-size:.75rem;letter-spacing:.03em}
 .tile-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .live-beacon{display:inline-flex;align-items:center;gap:8px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#9FC3B8}
-.live-beacon::before{content:"";width:8px;height:8px;border-radius:50%;background:#9FC3B8;box-shadow:0 0 0 4px rgba(159,195,184,.28)}
+.live-beacon::before{content:"";width:8px;height:8px;border-radius:50%;background:#BAC4C4;box-shadow:0 0 0 3px rgba(186,196,196,.25)}
+.live-beacon[data-loaded]::before{background:#9FC3B8;box-shadow:0 0 0 4px rgba(159,195,184,.28)}
 .telem{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;width:100%}
 .telem > span{min-width:0}
 .telem b{display:block;font-family:'Libre Caslon Display',Georgia,serif;font-weight:400;font-size:1.35rem;color:#F4F1EA;white-space:nowrap}
