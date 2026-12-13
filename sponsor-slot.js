@@ -2,25 +2,62 @@
    clearly labeled sponsor card, only while a sponsor in /sponsors.json is
    active for that slot. With no active sponsor nothing on the page changes.
    Every link gets rel="sponsored", and links to other sites get UTM tags so the
-   business sees the visits in its own analytics. Add ?sl-sponsor-preview=<id> to a page URL to show a
+   business sees the visits in its own analytics, except in preview mode. Add ?sl-sponsor-preview=<id> to a page URL to show a
    sponsor before its start date (for the business to approve). */
 (function () {
   'use strict';
   var d = document, w = window;
   var data = null, waiting = [];
-  function track(n, p) { try { if (typeof w.gtag === 'function') w.gtag('event', n, p || {}); } catch (e) {} }
+  function previewKeys() { return new URLSearchParams(location.search).getAll('sl-sponsor-preview'); }
+  function reportable() { return location.protocol === 'https:' && location.hostname === 'shorelist.net' && previewKeys().length === 0; }
+  function track(n, p) { try { if (reportable() && typeof w.gtag === 'function') w.gtag('event', n, p || {}); } catch (e) {} }
+  // Count a viewport impression once per sponsor and slot per page, not on DOM insertion.
+  // This is a visibility signal, not a duration-qualified ad viewability metric.
+  var viewed = Object.create(null);
+  function watchView(box, s, slot) {
+    if (!reportable() || typeof w.IntersectionObserver !== 'function') return;
+    var key = JSON.stringify([s.id, slot]), observer, connected = box.isConnected;
+    if (viewed[key]) return;
+    function stop() {
+      if (observer) observer.disconnect();
+      d.removeEventListener('visibilitychange', onVisibility);
+    }
+    function onVisibility() {
+      if (viewed[key] || !reportable() || (connected && !box.isConnected)) { stop(); return; }
+      if (d.visibilityState !== 'visible') return;
+      // A card already in the viewport while the tab was hidden needs a fresh sample.
+      observer.takeRecords();
+      observer.unobserve(box);
+      observer.observe(box);
+    }
+    try {
+      observer = new w.IntersectionObserver(function (entries) {
+        if (viewed[key] || !reportable() || (connected && !box.isConnected)) { stop(); return; }
+        if (!box.isConnected) return;
+        connected = true;
+        if (d.visibilityState !== 'visible') return;
+        for (var i = 0; i < entries.length; i++) {
+          var e = entries[i];
+          if (e.target !== box || !e.isIntersecting || e.intersectionRatio < 0.5 ||
+              !e.boundingClientRect.width || !e.boundingClientRect.height) continue;
+          viewed[key] = true;
+          stop();
+          track('sponsor_view', { sponsor: s.id, slot: slot, view_definition: 'viewport_50_v1' });
+          return;
+        }
+      }, { threshold: 0.5 });
+      d.addEventListener('visibilitychange', onVisibility);
+      observer.observe(box);
+    } catch (e) { stop(); } // Missing or blocked observation must not invent an impression.
+  }
   function today() {
     try { return new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' }); }
     catch (e) { return new Date(Date.now() - 5 * 3600000).toISOString().slice(0, 10); }
   }
-  function previewId() {
-    var m = /[?&]sl-sponsor-preview=([a-z0-9-]{1,60})/.exec(location.search);
-    return m ? m[1] : '';
-  }
   function safeUrl(u) { return /^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(\/|$)/i.test(String(u || '')); }
   function tagged(u, id, slot) {
     var x = new URL(u);
-    if (x.hostname.replace(/^www\./, '') === location.hostname.replace(/^www\./, '')) return x.toString();
+    if (!reportable() || x.hostname.replace(/^www\./, '') === location.hostname.replace(/^www\./, '')) return x.toString();
     x.searchParams.set('utm_source', 'shorelist.net');
     x.searchParams.set('utm_medium', 'sponsored');
     x.searchParams.set('utm_campaign', id);
@@ -28,11 +65,13 @@
     return x.toString();
   }
   function pick(slot) {
-    var list = (data && data.sponsors) || [], t = today(), pv = previewId();
+    var list = (data && data.sponsors) || [], t = today(), keys = previewKeys();
+    var pv = keys.length === 1 && /^[a-z0-9-]{1,60}$/.test(keys[0]) ? keys[0] : '';
+    if (keys.length && !pv) return null;
     for (var i = 0; i < list.length; i++) {
       var s = list[i];
       if (!s || !s.id || !s.name || !safeUrl(s.url) || !s.slots || s.slots.indexOf(slot) < 0) continue;
-      if (pv && s.id === pv) return { s: s, preview: true };
+      if (keys.length) { if (s.id === pv) return { s: s, preview: true }; continue; }
       if (!s.preview && s.start && s.end && s.start <= t && t <= s.end) return { s: s, preview: false };
     }
     return null;
@@ -81,12 +120,13 @@
     if (s.line) txt.appendChild(el('span', 'sl-sp-l', s.line));
     frag.appendChild(txt);
     var a = el('a', 'sl-sp-a', s.cta || 'Visit');
-    a.href = tagged(s.url, s.id, slot);
+    var testPage = preview || !reportable();
+    a.href = testPage ? s.url : tagged(s.url, s.id, slot);
     var external = new URL(s.url).hostname.replace(/^www\./, '') !== location.hostname.replace(/^www\./, '');
     a.rel = 'sponsored noopener';
     if (external) a.target = '_blank';
     a.setAttribute('aria-label', (s.cta || 'Visit') + ': ' + s.name + (external ? ' (opens in a new tab)' : ''));
-    a.addEventListener('click', function () { track('sponsor_click', { sponsor: s.id, slot: slot }); });
+    a.addEventListener('click', function () { if (!testPage) track('sponsor_click', { sponsor: s.id, slot: slot }); });
     frag.appendChild(a);
     return { frag: frag, img: img };
   }
@@ -101,7 +141,7 @@
     if (tag !== 'ASIDE' && tag !== 'ARTICLE' && tag !== 'SECTION') box.setAttribute('role', 'note');
     box.setAttribute('aria-label', 'Sponsored: ' + s.name);
     box.hidden = false;
-    if (!hit.preview) track('sponsor_view', { sponsor: s.id, slot: slot });
+    if (!hit.preview) watchView(box, s, slot);
   }
   var pending = [], listening = false;
   function check() {
