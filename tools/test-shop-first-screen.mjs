@@ -39,6 +39,18 @@ try{
     assert.match(m.productHref||'',/^\/shop\/products\//,'featured product has a real item path');
     assert.match(m.headline,/Coastal apparel and gifts/,'headline clearly communicates the shop');
     console.log('PASS '+width+'px '+JSON.stringify(m));
+    // PR-only evidence: exact viewport screenshot from the same Chromium QA run.
+    // Never logs a screenshot on the main-branch CI run.
+    if (process.env.GITHUB_EVENT_NAME === 'pull_request' && (width === 390 || width === 1440)) {
+      await page.evaluate(async () => { await document.fonts.ready; });
+      await page.waitForFunction(() => {
+        const image = document.querySelector('.hero-start-grid .card img');
+        return !!image && image.complete && image.naturalWidth > 0;
+      }, { timeout: 10000 }).catch(() => {});
+      const jpeg = await page.screenshot({type:'jpeg',quality:38,fullPage:false});
+      console.log('SHOP_SCREEN_' + width + '_BEGIN' + Buffer.from(jpeg).toString('base64') + 'SHOP_SCREEN_' + width + '_END');
+    }
+
     await page.close();
   }
 }finally{if(browser)await browser.close();await new Promise(ok=>server.close(ok));}
