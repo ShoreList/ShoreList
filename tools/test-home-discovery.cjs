@@ -8,6 +8,7 @@ const vm = require('node:vm');
 const root = path.join(__dirname, '..');
 const knowledge = require(path.join(root, 'coastal-knowledge.js'));
 const source = fs.readFileSync(path.join(root, 'hero-deck.js'), 'utf8');
+const discoverySource = fs.readFileSync(path.join(root, 'home-discovery.js'), 'utf8');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const checks = [];
 function test(name, fn) {
@@ -44,8 +45,19 @@ function fixture(options = {}) {
   doc = { body: new Element('body'), activeElement: null, listeners: {}, getElementById: id => elements[id] || null, querySelector: () => null, querySelectorAll: () => [], createElement: tag => new Element(tag), createTextNode: text => ({ textContent: text }), addEventListener(name, fn) { this.listeners[name] = fn; } };
   const win = { document: doc, CoastalKnowledge: options.knowledge || knowledge, matchMedia: () => ({ matches: !!options.reduce }) };
   if (options.observer) win.IntersectionObserver = class { constructor(callback) { intersectionCallback = callback; } observe() {} };
-  const context = { window: win, document: doc, matchMedia: win.matchMedia, Date, Intl, console, setTimeout() {}, fetch(url) { requests.push(url); return Promise.resolve({ ok: true, json: () => Promise.resolve({ events: [] }) }); } };
-  vm.runInNewContext(source, context, { filename: 'hero-deck.js' });
+  const context = { window: win, document: doc, matchMedia: win.matchMedia, Date, Intl, console, setTimeout() {}, clearTimeout() {}, fetch(url) { requests.push(url); return Promise.resolve({ ok: true, json: () => Promise.resolve({ events: [] }) }); } };
+  const realm = vm.createContext(context);
+  doc.head = new Element('head');
+  doc.head.appendChild = function (child) {
+    this.children.push(child); child.parentNode = this;
+    if (child.src === '/home-discovery.js') vm.runInContext(discoverySource, realm, { filename: 'home-discovery.js' });
+    if (child.onload) child.onload();
+    return child;
+  };
+  vm.runInContext(source, realm, { filename: 'hero-deck.js' });
+  // Route contracts exercise the actual module after simulated first-party
+  // asset loads. The separate loader suite covers timing and failure paths.
+  elements['deck-q'].listeners.focus();
   function submit(q) { elements['deck-q'].value = q; elements['deck-ask'].listeners.submit({ preventDefault() {} }); }
   function cards() { return elements['deck-results'].children; }
   function links() { return cards().flatMap(x => x.children.filter(y => y.tagName === 'a').map(y => y.href)); }
@@ -144,7 +156,7 @@ test('Repeated queries replace old results and cancel prior animation', () => {
   const f = fixture(); f.submit('parking'); f.submit('my business');
   assert.equal(f.cards().length, 3); assert.ok(!f.links().includes('/wilmington-nc-parking')); assert.equal(f.motion.cancelled, 1);
 });
-test('No extra network or tracking route added by a search', () => {
+test('Loaded search sends no query to a network or tracking route', () => {
   const f = fixture(); const before = [...f.requests]; f.submit('How do I advertise?'); assert.deepEqual(f.requests, before);
 });
 test('No-observer fallback leaves reading content free of the closed launcher', () => {
@@ -178,5 +190,5 @@ test('Existing product imagery and shared knowledge engine remain external to th
   assert.match(html, /id="deck-status" role="status" aria-live="polite" aria-atomic="true"/);
 });
 const failed = checks.filter(x => !x.pass);
-console.log(JSON.stringify({ suite: 'home-discovery', method: 'actual runtime in isolated DOM-model fixture; full browser review separate', network: 'mocked existing event-feed read only', passed: checks.length - failed.length, failed: failed.length, checks }, null, 2));
+console.log(JSON.stringify({ suite: 'home-discovery', method: 'actual runtime in isolated DOM-model fixture; full browser review separate', network: 'mocked existing event-feed read; search module and CSS simulated locally, no query requests', passed: checks.length - failed.length, failed: failed.length, checks }, null, 2));
 process.exitCode = failed.length ? 1 : 0;

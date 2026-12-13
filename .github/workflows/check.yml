@@ -39,6 +39,7 @@ jobs:
       - run: node tools/test-guide-holiday.mjs
       - run: node --test tools/test-coastal-pal.cjs
       - run: node tools/test-home-discovery.cjs
+      - run: node tools/test-home-discovery-loader.cjs
       - run: node --test tools/test-app-today.cjs
       - run: node --test tools/test-app-api.cjs
       - run: node tools/build-app-places.mjs --check
