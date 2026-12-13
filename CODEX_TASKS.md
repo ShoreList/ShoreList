@@ -9,6 +9,7 @@ Rules: `AGENTS.md`. Each task is independently testable. "Files" lists the only 
 - Discovery: correct the two search/digest summaries and align their existing `sitemap-business.xml` dates with the page commit. The primary sitemap and every other sitemap entry are preserved. No claim that search engines will index or rank them.
 - Visual correction: the independent browser review reproduced closed-mascot overlap on the mobile privacy note. The two pages now opt into the existing enquiry observer with a page-local guard; closed/unfocused launchers clear the form while opened or keyboard-focused assistants remain available. Shared scripts/styles are unchanged. This revision requires fresh scoped review.
 - Contrast correction: the logo page alone adds a navy base beneath its existing hero gradient after independent mobile glyph measurements failed. Final rendered contrast passes at 320/390/1280 while preserving the photograph, credit and layout. Final exact-source performance, CI and live verification still gate release.
+- Final integration: preserve the complete PR #632 homepage and attribution-fixture release at `7137857`; advance cache from its v485 to v486. Legacy pages and all served dependencies retain their reviewed bytes. Root alone merges after the final identity, CI and independent review receipt.
 - Acceptance: exact-source independent review at least 95/100 overall and 90/category; native and enhanced form recovery without live provider submissions, mobile/keyboard/contrast checks, matched performance, required CI and verified live source parity. No new service promise, account, provider, payment or pricing change. Customer demand and revenue lift remain UNKNOWN.
 
 
@@ -302,3 +303,6 @@ As a worker finishes, record the result and assign the next unblocked task in pr
 
 ### T-spotlight-sponsor-correction-20261213
 - Owner: ChatGPT/root, existing #555. Own sponsor-slot.js, sponsored fallback copy on Events, Weekly and Shore Picks, house preview data, and sponsor regression tests. Shared cache, events page and release records coordinated with #557/#508 after Field Guides. No active sponsor, new sale, account or external communications.
+
+### T-mobile-first-actions-20261213
+- Owner: ChatGPT/root. Bounded, owner-authorized mobile homepage correction: surface the existing shopping and visit buttons before optional tools, preserve supported routes and search, and expose the booking anchor below the header. Shared markup and cache coordination: #557 comment 7678130266; the larger draft remains held. Require independent exact review and production readback.

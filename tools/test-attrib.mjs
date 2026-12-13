@@ -13,10 +13,16 @@ const t = (name, fn) => tests.push([name, fn]);
 let calls = [];
 global.fetch = async (url, o = {}) => { calls.push({ url: String(url), o }); const body = String(url).includes('checkout/sessions?') ? { data: [], has_more: false } : String(url).includes('checkout/sessions') ? { url: 'https://checkout.stripe.com/x' } : { id: 'e1' }; return { ok: true, status: 200, json: async () => body }; };
 const SITE = 'https://shorelist.net';
-const ymd = (d) => d.toISOString().slice(0, 10);
-const nyToday = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date());
-let date = ''; for (let i = 1; i < 800; i++) { const d = new Date(nyToday + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + i); if (d.getUTCDay() !== 2) { date = ymd(d); break; } }
-const slot = (date.slice(5) >= '03-15' && date.slice(5) <= '11-14') ? '9:00 AM' : '11:30 AM';
+// Pick a slot from the current published operator schedule, not an old seasonal guess.
+const today = S.todayNY();
+const tour = S.getTour('wwt-original');
+let date, slot;
+for (let i = 1; i <= S.BOOKING_HORIZON_DAYS && !slot; i++) {
+  const d = S.addDays(today, i);
+  const t = S.slotsFor(tour, d).find((candidate) => S.checkDateSlot(tour, d, candidate) === '');
+  if (t) { date = d; slot = t; }
+}
+assert(slot, 'wwt-original has no eligible future slot; refresh the audit fixture or check the public schedule');
 const post = (data) => ({ httpMethod: 'POST', headers: { origin: SITE, 'x-nf-client-connection-ip': '203.0.113.' + Math.floor(Math.random() * 200) }, body: JSON.stringify(data) });
 const fresh = (f) => { for (const k of Object.keys(require.cache)) if (k.includes('/netlify/functions/')) delete require.cache[k]; return require('../netlify/functions/' + f).handler; };
 const stripeBody = () => new URLSearchParams(calls.find((c) => c.o.method === 'POST' && c.url === 'https://api.stripe.com/v1/checkout/sessions').o.body);
@@ -82,6 +88,15 @@ t('pages: checkout starters load attrib.js and send it', () => {
   const r = (f) => fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8');
   assert(/attrib\.js[\s\S]*category-app\.js/.test(r('category.html'))); assert(r('guides.html').includes('/attrib.js')); assert(r('index.html').includes('/attrib.js'));
   assert(r('category-app.js').includes('attrib:window.ShoreAttrib')); assert(r('guides.html').includes('attrib:window.ShoreAttrib'));
-  for (const f of fs.readdirSync(new URL('../things-to-do/', import.meta.url)).filter((x) => x.endsWith('.html'))) assert(r('things-to-do/' + f).includes('/attrib.js'), f);
+  for (const f of fs.readdirSync(new URL('../things-to-do/', import.meta.url)).filter((x) => x.endsWith('.html'))) {
+    const page = r('things-to-do/' + f);
+    if (f === 'sunset-cruises.html') {
+      // This editorial page currently sends visitors to the operator, not ShoreList checkout.
+      assert(page.includes('href="https://capefearriverboats.com/'), f + ': missing operator website');
+      assert(!/create-checkout|category-app\.js|book-tour\.js/.test(page), f + ': native checkout would require the analytics script');
+    } else {
+      assert(page.includes('/attrib.js'), f);
+    }
+  }
 });
 (async () => { for (const [name, fn] of tests) { const q = [console.log, console.error, console.warn]; console.error = console.warn = () => {}; try { await fn(); n++; console.error = q[1]; console.warn = q[2]; console.log('ok  ' + name); } catch (e) { console.error = q[1]; console.warn = q[2]; console.log('FAIL ' + name + '\n  ' + (e && e.stack || e)); process.exitCode = 1; } } console.log(`\n${n}/${tests.length} passed`); })();
