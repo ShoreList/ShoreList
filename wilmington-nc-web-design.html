@@ -42,8 +42,12 @@ window.addEventListener('load',function(){
 <link rel="stylesheet" href="/business.css"/>
 <script data-idle="/luxe.js"></script>
 <link rel="stylesheet" href="/tokens.css"/>
+<style>
+.sl-legacy-enquiry.sb-enquiry-in-view .cpal-launch:not(:focus-within):not(:has([aria-expanded="true"])),
+.sl-legacy-enquiry:has(#start:focus-within) .cpal-launch:not(:focus-within):not(:has([aria-expanded="true"])){opacity:0;pointer-events:none}
+</style>
 </head>
-<body class="ev-page">
+<body class="ev-page sl-business sl-legacy-enquiry">
 <a class="skip-link" href="#main">Skip to content</a>
 <nav class="ev-nav" aria-label="Primary"><a class="nav-logo" href="/" aria-label="ShoreList home">Shore<span>List</span></a><div class="nav-right"><a href="/events">Events</a><a href="/things-to-do">Things to Do</a><a href="/business">For Business</a><a class="nav-book" href="/things-to-do">Book Experiences</a></div></nav>
 <main id="main">
