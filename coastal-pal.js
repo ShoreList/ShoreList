@@ -1,4 +1,4 @@
-/* Coastal pal: eight Wilmington guides, one per visit, with voice and Talk Live. */
+/* Coastal pal: eight Wilmington guides, live voice, and a conversation that remembers this visit. */
 (function () {
   if (window.__shorePal) return;
   window.__shorePal = 1;
@@ -19,7 +19,8 @@
     { id: 'stingray', name: 'Stingray', home: 'shallow sandbars and the sound', greet: 'I glide the shallow sandbars. Ask me where to wade, eat, or wander.', pitch: 0.9, rate: 0.96 },
     { id: 'crab', name: 'Blue Crab', home: 'Kure Beach and Carolina Beach marshes', greet: 'Kure and the marshes are home. Crabbing, beaches, or a gift?', pitch: 1.15, rate: 1.08 }
   ];
-  var CHIPS = ['Best beach right now', 'Where to eat nearby', 'Tours & things to do', 'Find a Wilmington gift', 'Wilmington History', 'Build My Day'];
+  var CHIPS = ['Best beach right now', 'Build my Wilmington day', 'Tours & boat trips', 'Find a coastal gift', 'Local history', 'Ask me anything'];
+  var TTS = 'https://coastal-pal-ai.shorelist-ai.workers.dev/tts';
   var KEY = 'sl-coastal-pal';
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var idx = 0;
@@ -37,9 +38,6 @@
   btn.className = 'cpal-btn';
   btn.setAttribute('aria-expanded', 'false');
   btn.setAttribute('aria-controls', 'cpal-panel');
-  var ring = d.createElement('span');
-  ring.className = 'cpal-ring';
-  ring.setAttribute('aria-hidden', 'true');
   var fig = d.createElement('span');
   fig.className = 'cpal-fig';
   var img = d.createElement('img');
@@ -51,7 +49,6 @@
   btn.appendChild(fig);
   var launch = d.createElement('div');
   launch.className = 'cpal-launch';
-  launch.appendChild(ring);
   launch.appendChild(btn);
 
   var panel = d.createElement('section');
@@ -66,15 +63,25 @@
   h.id = 'cpal-name';
   var home = d.createElement('p');
   home.className = 'cpal-home';
+  var status = d.createElement('p');
+  status.className = 'cpal-status';
+  status.textContent = 'Live AI \u00b7 Wilmington & World';
+  var wave = d.createElement('span');
+  wave.className = 'cpal-wave';
+  wave.setAttribute('aria-hidden', 'true');
+  for (var wi = 0; wi < 4; wi++) wave.appendChild(d.createElement('i'));
   function mk(cls, label) { var b = d.createElement('button'); b.type = 'button'; b.className = cls; b.textContent = label; return b; }
   var swap = mk('cpal-swap', 'Swap guide');
   var voiceBtn = mk('cpal-voice', 'Voice off');
   voiceBtn.setAttribute('aria-pressed', 'false');
   var liveBtn = mk('cpal-live', 'Talk Live');
   liveBtn.setAttribute('aria-pressed', 'false');
+  var newChat = mk('cpal-new', 'New chat');
+  newChat.setAttribute('aria-label', 'Start a new chat');
   var closer = mk('cpal-x', 'Close');
   closer.setAttribute('aria-label', 'Close the coastal pal');
-  head.appendChild(h); head.appendChild(home); head.appendChild(swap); head.appendChild(voiceBtn); head.appendChild(liveBtn); head.appendChild(closer);
+  head.appendChild(h); head.appendChild(home); head.appendChild(status); head.appendChild(wave);
+  head.appendChild(swap); head.appendChild(voiceBtn); head.appendChild(liveBtn); head.appendChild(newChat); head.appendChild(closer);
 
   var log = d.createElement('div');
   log.className = 'cpal-log';
@@ -94,7 +101,7 @@
   input.type = 'text';
   input.maxLength = 400;
   input.setAttribute('aria-label', 'Ask the coastal pal');
-  input.placeholder = 'Ask about Wilmington';
+  input.placeholder = 'Ask about Wilmington, the beaches, or anything...';
   input.autocomplete = 'off';
   var mic = d.createElement('button');
   mic.type = 'button';
@@ -111,15 +118,12 @@
 
   var Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
   var rec = null, hearing = false, speaking = false, talk = false, voiceOn = false, timer = 0, gen = 0, greeted = false;
+  var history = [], thinkEl = null, askCtrl = null, reqGen = 0, ttsCtrl = null, audioEl = null, audioReady = false;
   if (!Rec) {
     mic.disabled = true;
     mic.title = 'Voice input needs a browser with speech recognition.';
     liveBtn.disabled = true;
     liveBtn.title = 'Talk Live needs a browser with speech recognition.';
-  }
-  if (!window.speechSynthesis) {
-    voiceBtn.disabled = true;
-    voiceBtn.title = 'This browser has no speech playback.';
   }
 
   function pal() { return PALS[idx]; }
@@ -146,6 +150,13 @@
   function syncVoice() { voiceBtn.setAttribute('aria-pressed', voiceOn ? 'true' : 'false'); if (!speaking) voiceBtn.textContent = voiceOn ? 'Voice on' : 'Voice off'; }
   function syncTalk() { liveBtn.setAttribute('aria-pressed', talk ? 'true' : 'false'); liveBtn.textContent = talk ? 'Stop live' : 'Talk Live'; }
 
+  function pushHist(role, content) {
+    var text = String(content || '').replace(/\s+/g, ' ').trim().slice(0, 500);
+    if (!text || (role !== 'user' && role !== 'assistant')) return;
+    history.push({ role: role, content: text });
+    if (history.length > 8) history = history.slice(history.length - 8);
+  }
+
   function pickVoice(p) {
     if (!window.speechSynthesis) return null;
     var list = [];
@@ -159,62 +170,140 @@
     try { window.speechSynthesis.onvoiceschanged = function () { pickVoice(pal()); }; } catch (e) {}
   }
 
-  function stopSpeech() {
+  function unlockAudio() {
+    try {
+      if (!audioEl) audioEl = new Audio();
+      if (audioReady) return;
+      var raw = atob('UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=');
+      var bytes = new Uint8Array(raw.length);
+      for (var bi = 0; bi < raw.length; bi++) bytes[bi] = raw.charCodeAt(bi);
+      var url = URL.createObjectURL(new Blob([bytes], { type: 'audio/wav' }));
+      audioEl._silent = url;
+      audioEl.src = url;
+      var played = audioEl.play();
+      audioReady = true;
+      if (played && played.then) {
+        played.then(function () {
+          try { if (audioEl && !audioEl._url) audioEl.pause(); } catch (e) {}
+        }).catch(function () {});
+      }
+    } catch (e) {}
+  }
+  function stopAudio() {
+    if (ttsCtrl) { try { ttsCtrl.abort(); } catch (e) {} ttsCtrl = null; }
+    if (audioEl) {
+      try { audioEl.pause(); } catch (e2) {}
+      if (audioEl._url) { try { URL.revokeObjectURL(audioEl._url); } catch (e3) {} audioEl._url = ''; }
+    }
+    try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e4) {}
+  }
+  function stopSpeech(opts) {
     gen += 1;
     speaking = false;
     clearTimeout(timer);
+    stopAudio();
     setSpeak(false);
-    try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
     syncVoice();
+    if (!(opts && opts.silent)) afterSpeak();
   }
   function stopListen() {
     hearing = false;
     setListen(false);
     try { if (rec) rec.abort(); } catch (e) {}
   }
+  function abortAsk() {
+    reqGen += 1;
+    if (askCtrl) { try { askCtrl.abort(); } catch (e) {} askCtrl = null; }
+    if (thinkEl && thinkEl.parentNode) thinkEl.parentNode.removeChild(thinkEl);
+    thinkEl = null;
+  }
   function interrupt() {
     var was = talk;
     talk = false;
     syncTalk();
     stopListen();
-    stopSpeech();
+    abortAsk();
+    stopSpeech({ silent: true });
     return was;
   }
   function afterSpeak() {
     if (talk && !hearing) startListen();
   }
-  function speak(text) {
-    if (!voiceOn || !window.speechSynthesis) { afterSpeak(); return; }
-    var K = window.CoastalKnowledge;
-    var say = K && K.twoSentences ? K.twoSentences(text) : String(text || '');
-    if (!say) { afterSpeak(); return; }
-    clearTimeout(timer);
-    gen += 1;
-    var mine = gen;
-    try { window.speechSynthesis.cancel(); } catch (e) {}
+  function finishSpeak(mine) {
+    if (mine !== gen) return;
+    speaking = false;
+    setSpeak(false);
+    syncVoice();
+    afterSpeak();
+  }
+  function fallbackSpeak(say, mine) {
+    if (mine !== gen) return;
+    if (!window.speechSynthesis) { finishSpeak(mine); return; }
     var u;
-    try { u = new SpeechSynthesisUtterance(say); } catch (e) { afterSpeak(); return; }
+    try { u = new SpeechSynthesisUtterance(say); } catch (e) { finishSpeak(mine); return; }
     var p = pal();
     u.pitch = p.pitch;
     u.rate = p.rate;
     var v = pickVoice(p);
     if (v) u.voice = v;
-    function done() {
-      if (mine !== gen) return;
-      speaking = false;
-      setSpeak(false);
-      syncVoice();
-      afterSpeak();
-    }
+    function done() { finishSpeak(mine); }
     u.onend = done;
     u.onerror = done;
-    speaking = true;
-    setSpeak(true);
     timer = setTimeout(done, Math.min(8000, Math.max(900, say.length * 50)));
     setTimeout(function () {
       if (mine !== gen) return;
       try { window.speechSynthesis.speak(u); } catch (e) { done(); }
     }, 60);
+  }
+  function speak(text) {
+    if (!voiceOn) { afterSpeak(); return; }
+    var K = window.CoastalKnowledge;
+    var say = K && K.twoSentences ? K.twoSentences(text) : String(text || '');
+    say = String(say || '').slice(0, 420);
+    if (!say) { afterSpeak(); return; }
+    gen += 1;
+    var mine = gen;
+    clearTimeout(timer);
+    stopAudio();
+    speaking = true;
+    setSpeak(true);
+    if (!audioEl) audioEl = new Audio();
+    ttsCtrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var ctrl = ttsCtrl;
+    fetch(TTS, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text: say, pal: pal().id }),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (r) {
+      if (mine !== gen) return null;
+      if (!r.ok) throw new Error('tts');
+      return r.blob();
+    }).then(function (blob) {
+      if (mine !== gen || !blob) return;
+      if (!blob.size) throw new Error('tts empty');
+      var url = URL.createObjectURL(blob);
+      var audio = audioEl || new Audio();
+      audioEl = audio;
+      if (audio._url) { try { URL.revokeObjectURL(audio._url); } catch (e) {} }
+      audio._url = url;
+      audio.preload = 'auto';
+      audio.onended = function () {
+        if (audio._url) { try { URL.revokeObjectURL(audio._url); } catch (e) {} audio._url = ''; }
+        finishSpeak(mine);
+      };
+      audio.onerror = function () {
+        if (audio._url) { try { URL.revokeObjectURL(audio._url); } catch (e) {} audio._url = ''; }
+        finishSpeak(mine);
+      };
+      audio.src = url;
+      var played = audio.play();
+      if (played && played.catch) played.catch(function () { if (mine === gen) finishSpeak(mine); });
+    }).catch(function (err) {
+      if (mine !== gen) return;
+      if (err && err.name === 'AbortError') return;
+      fallbackSpeak(say, mine);
+    });
   }
 
   function ensureRec() {
@@ -257,6 +346,23 @@
     var p = d.createElement('p');
     p.className = 'cpal-msg ' + who;
     p.textContent = text;
+    log.appendChild(p);
+    log.scrollTop = log.scrollHeight;
+    return p;
+  }
+  function addThinking() {
+    var p = d.createElement('p');
+    p.className = 'cpal-msg bot cpal-think';
+    p.setAttribute('role', 'status');
+    p.setAttribute('aria-label', 'Thinking');
+    var label = d.createElement('span');
+    label.textContent = 'Thinking';
+    var dots = d.createElement('span');
+    dots.className = 'cpal-dots';
+    dots.setAttribute('aria-hidden', 'true');
+    for (var i = 0; i < 3; i++) dots.appendChild(d.createElement('i'));
+    p.appendChild(label);
+    p.appendChild(dots);
     log.appendChild(p);
     log.scrollTop = log.scrollHeight;
     return p;
@@ -327,30 +433,66 @@
     if (window.CoastalKnowledge) return window.CoastalKnowledge.answer(q, { voiceMode: voiceMode, telemetry: live, live: live });
     return { reply: 'The guide pages are at ShoreList. Start with the beaches, the events list, or the shop.', speak: 'Start with the beaches, the events list, or the shop.', cards: [], note: 'Answers use ShoreList pages and the live beach report.', source: 'listings' };
   }
+  function show(data, voiceMode) {
+    data = data || {};
+    var reply = data.reply || 'I can open the beaches, the events list, or the shop.';
+    var bubble = thinkEl;
+    thinkEl = null;
+    askCtrl = null;
+    if (bubble && bubble.parentNode) {
+      bubble.className = 'cpal-msg bot';
+      bubble.removeAttribute('role');
+      bubble.removeAttribute('aria-label');
+      bubble.textContent = reply;
+    } else addMsg(reply, 'bot');
+    pushHist('assistant', reply);
+    addCards(data.cards, data.note);
+    log.scrollTop = log.scrollHeight;
+    pop();
+    if (voiceMode || voiceOn) speak(data.speak || reply);
+    else if (talk) afterSpeak();
+  }
   function ask(q, fromVoice) {
     q = String(q || '').replace(/\s+/g, ' ').trim().slice(0, 400);
     if (q.length < 2) return;
     if (fromVoice) { voiceOn = true; syncVoice(); }
     var voiceMode = !!(fromVoice || voiceOn || talk);
+    stopListen();
+    stopSpeech({ silent: true });
+    abortAsk();
+    if (voiceMode) unlockAudio();
+    var prior = history.slice(-8);
+    pushHist('user', q);
     addMsg(q, 'me');
     input.value = '';
     pop();
+    var mine = ++reqGen;
+    thinkEl = addThinking();
+    askCtrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var ctrl = askCtrl;
     gatherLive().then(function (live) {
-      var body = JSON.stringify({ q: q, pal: pal().name, voiceMode: voiceMode, telemetry: live, live: live });
-      fetch('/.netlify/functions/coastal-pal', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body })
-        .then(function (r) { if (!r.ok) throw new Error('status'); return r.json(); })
-        .then(function (data) { show(data, voiceMode); })
-        .catch(function () { show(localAnswer(q, voiceMode, live), voiceMode); });
+      if (mine !== reqGen) return;
+      var body = JSON.stringify({ q: q, pal: pal().name, palId: pal().id, voiceMode: voiceMode, telemetry: live, live: live, history: prior });
+      return fetch('/.netlify/functions/coastal-pal', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: body,
+        signal: ctrl ? ctrl.signal : undefined
+      }).then(function (r) {
+        if (!r.ok) throw new Error('status');
+        return r.json();
+      }).then(function (data) {
+        if (mine !== reqGen) return;
+        show(data, voiceMode);
+      }).catch(function (err) {
+        if (mine !== reqGen) return;
+        if (err && err.name === 'AbortError') return;
+        show(localAnswer(q, voiceMode, live), voiceMode);
+      });
+    }).catch(function () {
+      if (mine !== reqGen) return;
+      show(localAnswer(q, voiceMode, null), voiceMode);
     });
-  }
-  function show(data, voiceMode) {
-    data = data || {};
-    var reply = data.reply || 'I can open the beaches, the events list, or the shop.';
-    addMsg(reply, 'bot');
-    addCards(data.cards, data.note);
-    pop();
-    if (voiceMode || voiceOn) speak(data.speak || reply);
-    else if (talk) afterSpeak();
   }
 
   function openPanel() {
@@ -365,13 +507,27 @@
     btn.setAttribute('aria-expanded', 'false');
     btn.focus();
   }
+  function resetChat() {
+    talk = false;
+    syncTalk();
+    stopListen();
+    abortAsk();
+    stopSpeech({ silent: true });
+    history = [];
+    log.textContent = '';
+    thinkEl = null;
+    greeted = true;
+    addMsg(pal().greet, 'bot');
+    input.focus();
+  }
   btn.addEventListener('click', function () {
     pop();
-    if (!panel.hidden && (speaking || hearing || talk)) { interrupt(); return; }
+    if (!panel.hidden && (speaking || hearing || talk || askCtrl || ttsCtrl)) { interrupt(); return; }
     if (panel.hidden) openPanel();
     else closePanel();
   });
   closer.addEventListener('click', closePanel);
+  newChat.addEventListener('click', resetChat);
   swap.addEventListener('click', function () {
     idx = (idx + 1) % PALS.length;
     try { sessionStorage.setItem(KEY, String(idx)); } catch (e) {}
@@ -379,31 +535,58 @@
     greeted = true;
     addMsg(pal().greet, 'bot');
     pop();
-    if (voiceOn) speak(pal().greet);
+    if (voiceOn) { unlockAudio(); speak(pal().greet); }
   });
   voiceBtn.addEventListener('click', function () {
-    if (speaking) { stopSpeech(); return; }
+    if (speaking || ttsCtrl) { stopSpeech({ silent: true }); return; }
     voiceOn = !voiceOn;
     syncVoice();
-    if (!voiceOn) stopSpeech();
+    if (voiceOn) unlockAudio();
+    else stopSpeech({ silent: true });
   });
   liveBtn.addEventListener('click', function () {
     if (!Rec) return;
-    if (talk || speaking || hearing) { interrupt(); return; }
+    if (speaking || ttsCtrl) {
+      stopSpeech({ silent: true });
+      talk = true;
+      voiceOn = true;
+      syncTalk();
+      syncVoice();
+      unlockAudio();
+      startListen();
+      return;
+    }
+    if (talk || hearing) { interrupt(); return; }
     talk = true;
     voiceOn = true;
     syncTalk();
     syncVoice();
+    unlockAudio();
     startListen();
   });
   mic.addEventListener('click', function () {
     if (!Rec) return;
+    if (speaking || ttsCtrl) {
+      stopSpeech({ silent: true });
+      voiceOn = true;
+      syncVoice();
+      unlockAudio();
+      startListen();
+      return;
+    }
     if (hearing) { stopListen(); return; }
     voiceOn = true;
     syncVoice();
+    unlockAudio();
     startListen();
   });
-  form.addEventListener('submit', function (e) { e.preventDefault(); ask(input.value, false); });
+  input.addEventListener('input', function () {
+    if (speaking || ttsCtrl) stopSpeech({ silent: true });
+  });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    ask(input.value, false);
+  });
   d.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && !panel.hidden) closePanel();
   });
