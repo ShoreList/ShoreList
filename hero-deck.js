@@ -3,7 +3,7 @@
   if (window.__heroDeck) return;
   window.__heroDeck = 1;
   var d = document;
-  var deck = d.getElementById('hero-deck');
+  var deck = d.getElementById('coast-map') || d.getElementById('hero-deck');
   if (!deck || !window.CoastalKnowledge) return;
   var K = window.CoastalKnowledge;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -179,7 +179,7 @@
     var q = input && input.value.trim();
     if (q) showAsk(q);
   });
-  deck.addEventListener('click', function (e) {
+  d.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('[data-deck]');
     if (!a) return;
     e.preventDefault();
