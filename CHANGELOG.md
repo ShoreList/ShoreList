@@ -6,6 +6,7 @@ Format: newest first. Each future entry: date, PR or action, what changed, evide
 
 ## 2026-12-13
 
+- Shop: the page no longer crashes when the old featured grid is missing, so the shelves and filters render. Quick View does not show an empty image before it opens. The Wikimedia Women's, Men's, Unisex and Accessories banners are gone, so the shop opens on the ShoreList hero. Homepage category tiles use the 640px photo instead of the 1920px file. Local guide source links wrap, so the pages do not scroll sideways on a phone. `sw.js` is `sl-v450-2026-12-13`. Rollback: revert this commit and bump `sw.js`.
 - Guide: crabbing near Kure Beach and Carolina Beach, from the NC Division of Marine Fisheries recreational crabbing guide dated January 6, 2025. Size, daily limits, the March closure south of the Highway 58 bridge, and which gear needs no license. The shop close names the 12% Kure Beach Blue Crab Gift Set and the 10% blue crab pairs from shop-sets.json, with no prices on the page. `sw.js` is `sl-v449-2026-12-13`. Rollback: revert this commit and bump `sw.js`.
 
 - Shop sets: 13 live 10% pair discounts now show on the product pages (pelican print, tee, beanie and crewneck; Kure blue crab print, tote, dad hat and crewneck; scallop sweatshirt, tote and tee). Each page lists the other piece and the pair total. The 15% Pelican Layers Set and the 12% Kure Beach Blue Crab Gift Set stay as they are. Caps are not in these pairs. `sw.js` is `sl-v448-2026-12-13`. Rollback: revert this commit and bump `sw.js`.
