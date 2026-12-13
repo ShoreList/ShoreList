@@ -6,6 +6,8 @@ Format: newest first. Each future entry: date, PR or action, what changed, evide
 
 ## 2026-12-13
 
+- Homepage: the map is gone. Under the hero, a coastal launchpad, a 30-second day and gift matcher, and a shop with real prices. `sw.js` is `sl-v467-2026-12-13`. Rollback: revert this commit and bump `sw.js`.
+
 - Printables: each free 4 x 6 card on the index names the matching $14 PDF guide, and the page ends with a line to pick any 3 guides for $35. `sw.js` is `sl-v466-2026-12-13`. Rollback: revert this commit and bump `sw.js`.
 
 - Guides: pick any 3 of the $14 PDFs for $35. The price is set on the server. The success page lists a download for each of the three files. `sw.js` is `sl-v465-2026-12-13`. Rollback: revert this commit and bump `sw.js`.

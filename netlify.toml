@@ -1067,6 +1067,12 @@
   force = true
 
 [[redirects]]
+  from = "/experiences"
+  to = "/things-to-do"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/guide/things-to-do"
   to = "/things-to-do"
   status = 301
