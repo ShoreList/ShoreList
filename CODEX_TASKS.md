@@ -325,3 +325,9 @@ As a worker finishes, record the result and assign the next unblocked task in pr
 
 ### T-shore-intelligence-workbench-20261213
 - Owner: ChatGPT/root. RJ explicitly requested real technology, coastal photography, comparative mobile audit, and deployment. Upgrade only the existing Shore Intelligence route and its independent tests: verified ShoreList photo, reduced-transparency fallback, calculated beach daylight and local-only campaign URL builder. No pricing, purchase, account, attribution code, vendor, or unrelated homepage edits. Keep prior live build until independent review, formal CI and public readback pass.
+
+### T-shore-intelligence-cinematic-navigation-20261213
+- Owner: ChatGPT/root. Use RJ’s phone screenshot to improve cinematic ocean visibility, glass readability and direct site navigation without altering business and daylight behavior. Add links to existing Shop, Field Guides and Local Experiences, no price, payment, analytics or ad changes. Require exact mobile first action, independent visual, CI and post-deploy verification.
+
+### T-wilmington-holidays-buyer-fidelity-20261213
+- Owner: ChatGPT/root with separate visual review. Replace the stale November cover and interior mockups at /guides#guide-wilmington-holidays-2026 with a lossless rendering of page 1 of the unchanged private PDF. Correct guide details and the existing Christmas guide link; price, PDF and checkout behavior remain unchanged. Do not restore inaccurate previews; if a display regression requires rollback, preserve the accurate text with no preview until corrected. Recheck after deployment. A separate editorial-art upgrade stays open pending authorized Higgsfield access.
