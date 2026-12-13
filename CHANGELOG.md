@@ -6,6 +6,8 @@ Format: newest first. Each future entry: date, PR or action, what changed, evide
 
 ## 2026-12-13
 
+- Shore Intelligence: add a coastal decision console and note from ShoreList founder RJ Brideau. Link visitors to existing conditions, events and planning tools with clear limitations. The console itself has no signup, paid API or account dependency. Add contextual discovery and sitemap entry. Service worker v487. Rollback: revert and advance the cache version.
+
 - Legacy logo enquiry contrast: the separate review measured insufficient mobile hero text contrast. A 72-byte page-local navy base under the existing gradient corrects that page only, retaining the photograph, credit, copy and layout. Final rendered checks pass on both enquiry pages at 320, 390 and 1280 widths; the logo's 320px conservative headline/body minima are 5.301:1 and 7.035:1. Final performance, CI and live parity remain required before release.
 
 - Legacy enquiry final visual correction: separate review reproduced the closed assistant mascot covering mobile privacy text. A small style guard inside only the two revised pages uses the existing form-visibility observer to keep closed/unfocused launchers clear of the enquiry. Opened and keyboard-focused assistants remain available. No shared script, style request, form field, copy or CTA is changed. The 42 enquiry regressions, site and keyword checks still pass; renewed exact-revision browser/performance evidence is required before release.
