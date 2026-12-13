@@ -286,3 +286,6 @@ As a worker finishes, record the result and assign the next unblocked task in pr
 
 ### T-homepage-matcher-navigation-20261213
 - Owner: ChatGPT/root on fix/homepage-matcher-navigation-20261213. RJ requests removal of the off-brand homepage matcher and complete header/menu reachability. Claim index.html, coast-home.js, site-header.js, shared directory assets/generator, shop.html, guide templates/assets, the two Spotlight HTML entry pages, business-offers.css and release bookkeeping; shared overlaps with held PR557/508 coordinated in PR comments and canonical Notion. Preserve shop controls, dedicated planner and unrelated work. Independent exact-revision review and CI required before deployment.
+
+### T-field-guide-picker-20261213
+- Owner: ChatGPT/root. The owner flagged the paid guides on iPhone and requested scored, tested deployment and visual post-release review. Own guides.html and the narrow cache/release entries coordinated in #557 and #508. Preserve every current guide, asset, payment path and price.

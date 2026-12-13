@@ -7,6 +7,7 @@ import { pathToFileURL } from 'node:url';
 const PAGES = [
   ['index.html', ['luxury-home.css', 'site-navigation.css']],
   ['shop.html', ['scene.css', 'fixes.css', 'luxe.css', 'shop.css', 'tokens.css', 'site-navigation.css']],
+  ['guides.html', ['events.css', 'luxe.css', 'tokens.css', 'site-navigation.css']],
   ['events.html', ['events.css', 'scene.css', 'luxe.css', 'tokens.css']],
   ['things-to-do/ghost-tours.html', ['category.css', 'fixes.css', 'scene.css', 'luxe.css', 'tokens.css']],
 ];
