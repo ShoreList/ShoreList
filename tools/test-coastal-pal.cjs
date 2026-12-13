@@ -25,7 +25,8 @@ test('voice answers stay two sentences, with a real shop card', () => {
   assert.ok(sentences.length >= 1 && sentences.length <= 2);
   assert.equal(a.cards.length, 3);
   assert.equal(a.cards[2].kind, 'shop');
-  assert.match(a.cards[2].img, /_640x\.webp/);
+  assert.match(a.cards[2].img, /180126218099143496_2048_1200x\.jpg/);
+  assert.doesNotMatch(a.cards[2].img, /_640x\.webp/);
   assert.match(a.cards[2].price, /\$72/);
   assert.equal(a.cards[2].url, '/shop/products/the-sloop-embroidered-crewneck-wrightsville-beach');
   assert.doesNotMatch(JSON.stringify(a), /Cape Fear coast/i);
@@ -54,6 +55,18 @@ test('history and build my day stay sourced and honest', () => {
   assert.equal(day.cards[3].kind, 'shop');
   assert.doesNotMatch(JSON.stringify([fisher, ship, wb, coup, day]), /Cape Fear coast/i);
   assert.doesNotMatch(JSON.stringify([fisher, ship, wb, coup, day]), /\u2013|\u2014/);
+});
+
+test('tide and surf questions use the live reading', () => {
+  const live = { air: '52°', water: '59°', surf: '1.2 ft', tide: 'Low 3:15 AM', summary: 'Fair afternoon.' };
+  const a = knowledge.answer('what is the tide right now', { catalog, live: live });
+  assert.equal(a.intent, 'conditions');
+  assert.match(a.reply, /Right now at Wrightsville Beach: air 52°F, water 59°F, surf 1.2 ft, next tide Low 3:15 AM/);
+  assert.match(a.reply, /not a lifeguard flag/);
+  assert.doesNotMatch(a.reply, /closest ocean beach/);
+  assert.doesNotMatch(a.reply, /The Wrightsville reading on this page/);
+  const empty = knowledge.answer('what is the surf', { catalog, live: {} });
+  assert.match(empty.reply, /will not invent/);
 });
 
 test('kids, date, rain and crab prompts keep real paths', () => {

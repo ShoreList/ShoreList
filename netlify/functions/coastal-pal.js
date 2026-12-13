@@ -40,10 +40,11 @@ function clip(s, n) {
 function telemetry(raw) {
   const t = raw && typeof raw === 'object' ? raw : {};
   return {
-    air: clip(t.air, 24),
-    water: clip(t.water, 24),
-    surf: clip(t.surf, 24),
+    air: clip(t.air, 32),
+    water: clip(t.water, 32),
+    surf: clip(t.surf, 32),
     tide: clip(t.tide, 48),
+    summary: clip(t.summary, 180),
     spot: clip(t.spot, 40)
   };
 }
@@ -103,6 +104,7 @@ function systemPrompt(voiceMode) {
     'Never invent breaking news, hours, or a sold-out claim. Point seasonal questions at the events guide.',
     'For Build My Day, return four cards: Morning, Afternoon, Evening, and one shop product, using allowlist URLs only.',
     'For a history question, tell a short accurate story and include a card for the real landmark or guide.',
+    'If the question is about tide, surf, water temperature, or weather, answer with the live reading numbers exactly as supplied. Do not replace them with a generic beach introduction, and do not invent a number that is not in that reading.',
     'Do not claim to be ShoreList staff, and do not call yourself a general internet model.',
     voiceMode
       ? 'voiceMode is true. The reply must be exactly two short spoken sentences. No markdown. No URLs. Put links only in cards.'
@@ -222,7 +224,7 @@ exports.handler = async function (event) {
   if (q.length < 2) return respond(400, { error: 'Ask a question' });
   const voiceMode = !!(input && input.voiceMode);
   const pal = clip(input && input.pal, 40);
-  const tele = telemetry(input && input.telemetry);
+  const tele = telemetry(input && (input.live || input.telemetry));
 
   const rl = rateLimit('coastal-pal:' + clientIp(event), RATE.max, RATE.windowMs);
   if (!rl.ok) {
@@ -230,7 +232,7 @@ exports.handler = async function (event) {
   }
 
   const catalog = readJson('shop-catalog.json');
-  const local = knowledge.answer(q, { voiceMode: voiceMode, telemetry: tele, catalog: catalog });
+  const local = knowledge.answer(q, { voiceMode: voiceMode, telemetry: tele, live: tele, catalog: catalog });
   const allow = knowledge.allowUrls(catalog);
 
   if (!modelReady()) return respond(200, local);
@@ -245,7 +247,7 @@ exports.handler = async function (event) {
     'Character: ' + (pal || 'Coastal pal') + '.',
     'voiceMode: ' + (voiceMode ? 'true' : 'false') + '.',
     'Question: ' + q,
-    'Live reading from the visitor page, use only if present: ' + [tele.air && ('air ' + tele.air), tele.water && ('water ' + tele.water), tele.surf && ('surf ' + tele.surf), tele.tide && ('tide ' + tele.tide), tele.spot && ('spot ' + tele.spot)].filter(Boolean).join(', '),
+    'Live reading from the visitor page. If the question is about tide, surf, water, or weather, start with these figures and do not change them: ' + [tele.air && ('air ' + tele.air), tele.water && ('water ' + tele.water), tele.surf && ('surf ' + tele.surf), tele.tide && ('next tide ' + tele.tide), tele.summary && ('summary ' + tele.summary)].filter(Boolean).join(', '),
     'Allowlist:',
     allowlistText(allow)
   ].join('\n');
@@ -254,8 +256,11 @@ exports.handler = async function (event) {
     const hit = await callModel(user, voiceMode);
     const parsed = hit && hit.json;
     if (!parsed || typeof parsed.reply !== 'string' || !parsed.reply.trim()) return respond(200, local);
-    const reply = voiceMode ? knowledge.twoSentences(parsed.reply) : knowledge.clean(parsed.reply).slice(0, 700);
+    let reply = voiceMode ? knowledge.twoSentences(parsed.reply) : knowledge.clean(parsed.reply).slice(0, 700);
     if (!reply) return respond(200, local);
+    if (local.intent === 'conditions' && /Right now at Wrightsville Beach:/.test(local.reply)) {
+      reply = voiceMode ? knowledge.twoSentences(local.reply) : local.reply;
+    }
     return respond(200, {
       reply: reply,
       speak: knowledge.twoSentences(reply),

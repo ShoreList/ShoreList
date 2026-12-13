@@ -1,9 +1,10 @@
 /* Coastal pal. Fixed guide, portraits in /assets/coastal-pals/. */
 .cpal{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:90;font-family:'DM Sans',system-ui,sans-serif;color:#0E1F33}
-.cpal-btn{position:relative;width:76px;height:76px;padding:0;border:0;border-radius:50%;background:#0E1F33;cursor:pointer;box-shadow:0 12px 28px rgba(0,0,0,.28)}
+.cpal-launch{position:relative;width:76px;height:76px}
+.cpal-btn{position:relative;width:76px;height:76px;padding:0;border:0;border-radius:50%;overflow:hidden;background:#0E1F33;cursor:pointer;box-shadow:0 12px 28px rgba(0,0,0,.28)}
 .cpal-ring{position:absolute;inset:-5px;border-radius:50%;border:2px solid #9FC3B8;box-shadow:0 0 0 4px rgba(159,195,184,.25);pointer-events:none}
 .cpal-fig{width:76px;height:76px;border-radius:50%;overflow:hidden;animation:cpalFloat 3.6s ease-in-out infinite}
-.cpal-fig img{width:100%;height:100%;object-fit:cover;display:block;transform-style:preserve-3d;transition:transform .12s linear}
+.cpal-fig img{width:100%;height:100%;object-fit:cover;border-radius:50%;overflow:hidden;display:block;transition:transform .12s linear}
 .cpal.is-pop .cpal-fig{animation:cpalPop .45s ease}
 .cpal.is-flip .cpal-fig img{transform:rotateY(90deg);transition:transform .22s ease}
 .cpal.is-listen .cpal-ring{animation:cpalListen 1s ease-in-out infinite;border-color:#B5362F}
@@ -39,6 +40,11 @@ body:has(.cpal) .slg-panel{left:16px;right:auto}
 @keyframes cpalPop{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:scale(1)}}
 @keyframes cpalListen{0%,100%{box-shadow:0 0 0 3px rgba(181,54,47,.25)}50%{box-shadow:0 0 0 8px rgba(159,195,184,.45)}}
 @keyframes cpalSpeak{0%,100%{box-shadow:0 0 0 3px rgba(159,195,184,.3)}50%{box-shadow:0 0 0 9px rgba(159,195,184,.55)}}
+@media(max-width:640px){
+  .cpal{right:12px;bottom:12px}
+  .cpal-launch,.cpal-btn,.cpal-fig{width:58px;height:58px}
+  .cpal-panel{bottom:82px}
+}
 @media(max-width:480px){
   .cpal-panel{left:12px;right:12px;width:auto}
 }
