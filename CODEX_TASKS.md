@@ -309,3 +309,6 @@ As a worker finishes, record the result and assign the next unblocked task in pr
 
 ### T-shore-intelligence-20261213
 - Owner: ChatGPT/root. RJ requested a Shore Intelligence public page with a founder narrative. Build a browser-native visitor decision tool without new services or billing. Only new route assets, two additive contextual links, sitemap and release bookkeeping. No other ventures on this property. Preserve the homepage #632 and all unrelated offers, providers and workflows. Require exact independent QA, mobile performance and verified production readback.
+
+### T-shore-intelligence-workbench-20261213
+- Owner: ChatGPT/root. RJ explicitly requested real technology, coastal photography, comparative mobile audit, and deployment. Upgrade only the existing Shore Intelligence route and its independent tests: verified ShoreList photo, reduced-transparency fallback, calculated beach daylight and local-only campaign URL builder. No pricing, purchase, account, attribution code, vendor, or unrelated homepage edits. Keep prior live build until independent review, formal CI and public readback pass.

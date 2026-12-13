@@ -17,8 +17,20 @@ test('native route choices require no script, subscription or tracking', () => {
     assert(panel?.includes('Sources:'));
     assert.deepEqual([...panel.matchAll(/href="([^"]+)"/g)].map(m => m[1]), actions[id]);
   }
-  assert(!/<(?:iframe|form)\b|<script(?! type="application\/ld\+json")|<link[^>]+(?:href="https?:\/\/(?!shorelist\.net\/))/i.test(html));
+  assert(!/<iframe\b|<link[^>]+(?:href="https?:\/\/(?!shorelist\.net\/))/i.test(html));
+  const scripts=[...html.matchAll(/<script(?! type="application\/ld\+json")[^>]*>/g)].map(m=>m[0]);
+  assert(scripts.includes('<script src="/shore-intelligence-daylight.js" defer>'));
+  assert(scripts.every(t=>t==='<script src="/shore-intelligence-daylight.js" defer>' || t==='<script src="/shore-intelligence-campaign.js" defer>'));
   assert(!/https?:\/\//i.test(css));
+});
+
+test('daylight starts offline and the visual is a credited local asset', () => {
+  assert(html.includes('data-si-daylight-controls hidden'));
+  assert(html.includes('data-si-daylight-result hidden'));
+  assert(html.includes('not observed conditions, tides, or a swimming advisory'));
+  assert(html.includes('Coastal photography by ShoreList'));
+  for (const src of [...html.matchAll(/(?:src|srcset)="(\/img\/[^"]+)"/g)].flatMap(m=>m[1].split(/, +/).map(p=>p.split(' ')[0]))) assert(existsSync(new URL('..' + src, import.meta.url)), src);
+  assert(css.includes('prefers-reduced-transparency:reduce'));
 });
 
 test('destinations are real ShoreList pages and founder narrative stays in scope', () => {

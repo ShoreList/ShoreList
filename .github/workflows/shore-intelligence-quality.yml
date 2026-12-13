@@ -4,6 +4,10 @@ on:
     paths:
       - shore-intelligence.html
       - shore-intelligence.css
+      - shore-intelligence-daylight.js
+      - shore-intelligence-campaign.js
+      - tools/test-shore-intelligence-daylight.cjs
+      - tools/test-shore-intelligence-campaign.cjs
       - tools/test-shore-intelligence.mjs
       - tools/lighthouse-shore-intelligence.mjs
       - .github/workflows/shore-intelligence-quality.yml
@@ -16,7 +20,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node --test tools/test-shore-intelligence.mjs
+      - run: node --test tools/test-shore-intelligence.mjs tools/test-shore-intelligence-daylight.cjs tools/test-shore-intelligence-campaign.cjs
       - run: node tools/lighthouse-shore-intelligence.mjs
         env:
           SHORE_INTELLIGENCE_ARTIFACTS: artifacts/shore-intelligence
