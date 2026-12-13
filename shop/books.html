@@ -119,7 +119,7 @@ window.addEventListener('load',function(){
 .bk-more a{display:inline-flex;align-items:center;min-height:44px;color:#0E1F33;font:500 .78rem 'DM Sans',system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:800px){
   .bk-feature{grid-template-columns:1fr}
-  .bk-grid{grid-template-columns:1fr}
+  .bk-grid{grid-template-columns:minmax(0,1fr)}
   .bk-facts div{grid-template-columns:1fr;gap:4px}
 }
 @media(max-width:640px){
@@ -129,14 +129,12 @@ window.addEventListener('load',function(){
 @media(min-width:641px) and (max-width:800px){
   .bk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media(max-width:760px){
-  .ev-nav.shop-mini .nav-right a[href="/shop/books"]{display:inline-flex;align-items:center;min-height:44px}
-}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .bk-buy,.bk-detail{transition:none}
 }
 </style>
+<script src="/site-header.js" data-sl-src="/site-header.js" defer></script>
 <script data-idle="/luxe.js"></script>
 </head>
 <body class="ev-page">

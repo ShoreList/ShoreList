@@ -5,8 +5,8 @@
 import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
 const PAGES = [
-  ['index.html', ['luxury-home.css']],
-  ['shop.html', ['scene.css', 'fixes.css', 'luxe.css', 'shop.css', 'tokens.css']],
+  ['index.html', ['luxury-home.css', 'site-navigation.css']],
+  ['shop.html', ['scene.css', 'fixes.css', 'luxe.css', 'shop.css', 'tokens.css', 'site-navigation.css']],
   ['events.html', ['events.css', 'scene.css', 'luxe.css', 'tokens.css']],
   ['things-to-do/ghost-tours.html', ['category.css', 'fixes.css', 'scene.css', 'luxe.css', 'tokens.css']],
 ];
@@ -25,7 +25,8 @@ export function inlinePageCss(page, html) {
   if (end < start) throw new Error(`${page}: missing CSS end marker`);
   const css = order.map((file) => fs.readFileSync(file, 'utf8').trim()).join('\n');
   if (/<\/style/i.test(css)) throw new Error('a stylesheet contains </style>; cannot inline');
-  return html.slice(0, start) + START + '<style id="home-css">\n' + css + '\n</style>' + html.slice(end);
+  const navigationMarker = order.includes('site-navigation.css') ? ' data-site-navigation-styles' : '';
+  return html.slice(0, start) + START + '<style id="home-css"' + navigationMarker + '>\n' + css + '\n</style>' + html.slice(end);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

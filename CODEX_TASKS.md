@@ -283,3 +283,6 @@ Closed as superseded with branches and history preserved: signup privacy [#330](
 | Product photos | The Sanderling merchant has two usable Ivory reference angles for the broken extra slots. The front maps to all four available Ivory sizes. | Confirm actual studio provenance and document the exact Higgsfield pair before any gallery release. [Pending photo evidence](docs/shop-photo-review.json) |
 
 As a worker finishes, record the result and assign the next unblocked task in priority order. Keep ownership disjoint and carry forward actual evidence. Recount only production additions at the deadline and report any shortfall.
+
+### T-homepage-matcher-navigation-20261213
+- Owner: ChatGPT/root on fix/homepage-matcher-navigation-20261213. RJ requests removal of the off-brand homepage matcher and complete header/menu reachability. Claim index.html, coast-home.js, site-header.js, shared directory assets/generator, shop.html, guide templates/assets, the two Spotlight HTML entry pages, business-offers.css and release bookkeeping; shared overlaps with held PR557/508 coordinated in PR comments and canonical Notion. Preserve shop controls, dedicated planner and unrelated work. Independent exact-revision review and CI required before deployment.
