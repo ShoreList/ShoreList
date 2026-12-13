@@ -2,7 +2,7 @@
 // The browser sends one product id. Price, name and the guides included come
 // from GUIDES in _shared.js. No date, slot, seat or hold logic: quantity is 1.
 
-const { corsHeaders, originAllowed, clientIp, rateLimitDurable, getGuideProduct, getGuide, attribMetadata } = require('./_shared.js');
+const { corsHeaders, originAllowed, clientIp, rateLimitDurable, getGuideProduct, getGuidePick, getGuide, attribMetadata } = require('./_shared.js');
 
 exports.handler = async (event) => {
   const headers = corsHeaders(event, { 'Cache-Control': 'no-store' });
@@ -25,9 +25,17 @@ exports.handler = async (event) => {
   try { data = JSON.parse(String(event.body || '').slice(0, 2000)); } catch { return bad('Invalid request body'); }
   if (!data || typeof data !== 'object' || Array.isArray(data)) return bad('Invalid request body');
 
-  // Only the product id is read. Any price, amount, name or file sent by the browser is ignored.
-  const product = getGuideProduct(data.product);
-  if (!product) return bad('Unknown guide. Please refresh and try again.');
+  // Only a product id, or exactly 3 guide ids, is read. Any price the browser sends is ignored.
+  let product = null;
+  let printItem = false;
+  if (Object.prototype.hasOwnProperty.call(data, 'bundle')) {
+    product = getGuidePick(data.bundle);
+    if (!product) return bad('Choose exactly 3 guides.');
+  } else {
+    product = getGuideProduct(data.product);
+    if (!product) return bad('Unknown guide. Please refresh and try again.');
+    printItem = !!(getGuide(data.product) && getGuide(data.product).kind === 'print');
+  }
 
   const siteUrl = (process.env.URL || 'https://shorelist.net').replace(/\/+$/, '');
   const p = new URLSearchParams();
@@ -35,8 +43,7 @@ exports.handler = async (event) => {
   p.set('payment_method_types[0]', 'card');
   p.set('line_items[0][price_data][currency]', 'usd');
   p.set('line_items[0][price_data][product_data][name]', product.title);
-  const printItem = getGuide(data.product) && getGuide(data.product).kind === 'print';
-  p.set('line_items[0][price_data][product_data][description]', printItem ? 'Print-ready PDF poster, 18x24 and 24x36 in. Digital product: nothing ships.' : 'PDF download, November 2026 edition. Digital product: nothing ships.');
+  p.set('line_items[0][price_data][product_data][description]', printItem ? 'Print-ready PDF poster, 18x24 and 24x36 in. Digital product: nothing ships.' : (product.description || 'PDF download, November 2026 edition. Digital product: nothing ships.'));
   p.set('line_items[0][price_data][unit_amount]', String(product.cents));
   p.set('line_items[0][quantity]', '1');
   // NC sales tax on digital books and publications: 7% (4.75% state + 2.25% New Hanover County).
@@ -48,7 +55,7 @@ exports.handler = async (event) => {
   p.set('success_url', `${siteUrl}/guide-success.html?session_id={CHECKOUT_SESSION_ID}`);
   p.set('cancel_url', printItem ? `${siteUrl}/prints` : `${siteUrl}/guides`);
   p.set('metadata[kind]', 'guide');
-  p.set('metadata[product]', data.product);
+  p.set('metadata[product]', data.bundle ? 'guide-pick-3' : data.product);
   p.set('metadata[guideIds]', product.ids.join(','));
   p.set('metadata[taxCents]', String(taxCents));
   Object.entries(attribMetadata(data.attrib)).forEach(([k, v]) => p.set(`metadata[${k}]`, v)); // booking source (allowlisted, capped, sanitized)
