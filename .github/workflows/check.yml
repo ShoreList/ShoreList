@@ -20,6 +20,9 @@ jobs:
       - run: node --test tools/test-waitlist-signups.mjs
       - run: node --test tools/test-weekly-signup.cjs
       - run: node --test tools/test-business-inquiry.cjs
+      - run: node --test tools/test-locals-signup.cjs
+      - run: node --test tools/test-why-shorelist.cjs
+      - run: node --test tools/test-build-llms-scoped.cjs
       - run: node tools/test-product-pages.mjs
       - run: node tools/test-goods-checkout.cjs
       - run: node --test tools/test-sync-supplier-orders.mjs

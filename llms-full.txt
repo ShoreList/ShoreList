@@ -94,8 +94,8 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Carolina Beach boardwalk: Boardwalk notes from the Carolina Beach and Pleasure Island guides https://shorelist.net/carolina-beach-boardwalk
 - Kure Beach: Quiet beach town and Fort Fisher https://shorelist.net/kure-beach
 - List your business: Join ShoreList as a local operator https://shorelist.net/join
-- ShoreList for Business: Marketing, ads, websites, logos and merch for Wilmington businesses, with posted prices https://shorelist.net/business
-- Advertise on ShoreList: Labeled sponsored spots for Wilmington businesses, from $49 https://shorelist.net/advertise
+- ShoreList Spotlight: Enquire about the $199 pilot for five customer-supplied finished-video placements, with dates and scope agreed before payment https://shorelist.net/business
+- Advertise on ShoreList: Five agreed sponsored video placements for $199. Supply finished videos; enquire before booking. No automatic renewal https://shorelist.net/advertise
 - Wilmington web design: Fast, mobile first websites for local businesses, from $1,450 https://shorelist.net/wilmington-nc-web-design
 - Wilmington logo design: Logo refreshes, brand kits and merch launches for local businesses https://shorelist.net/wilmington-nc-logo-design
 - Join the waitlist: Get updates when new experiences go live https://shorelist.net/waitlist
@@ -226,6 +226,7 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Ciragan Turkish Towel in Cotton and Linen: Gear and Home · $47.99 https://shorelist.net/shop/products/ciragan-turkish-towel-neutral-cotton-linen.html
 - Surf Changing Poncho in Turkish Cotton: Gear and Home · $54.99 https://shorelist.net/shop/products/surf-poncho-changing-robe-lightweight-turkish-towel.html
 - Ahlat Pinstripe Turkish Towel in Cotton and Linen: Gear and Home · $22.5 https://shorelist.net/shop/products/ahlat-cotton-linen-towel.html
+- Why ShoreList: Compare the Spotlight pilot with five sourced marketing options, including publisher placements, account management and paid advertising https://shorelist.net/why-shorelist
 
 ## Guides and answers by activity
 

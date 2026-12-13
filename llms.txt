@@ -36,8 +36,8 @@
 - [AI trip planner](https://shorelist.net/planner)
 - [Map](https://shorelist.net/map)
 - [Join as an operator](https://shorelist.net/join)
-- [ShoreList for Business](https://shorelist.net/business): marketing for Wilmington and beach businesses at posted prices: labeled sponsored spots on ShoreList (see [advertising rates](https://shorelist.net/advertise)), [web design](https://shorelist.net/wilmington-nc-web-design), [logo design and brand kits](https://shorelist.net/wilmington-nc-logo-design), merch launches and monthly growth plans. Paid placements are always labeled.
-- [Why ShoreList](https://shorelist.net/why-shorelist): a dated, sourced comparison of a local Wilmington studio with DIY website builders, national design services and ad marketplaces, plus eight questions to ask any provider.
+- [ShoreList Spotlight](https://shorelist.net/business): a $199 USD pilot for five customer-supplied finished-video placements. Each placement is one approved vertical video, up to 30 seconds, published once on one agreed ShoreList Instagram or TikTok channel. Publishing on both uses two placements. Enquire before booking; identity, access, capacity, rights, dates, disclosures and written scope must be confirmed before invoice or payment. No filming, editing, paid media spend, automatic renewal or guaranteed results. See the [pilot details](https://shorelist.net/advertise).
+- [Why ShoreList](https://shorelist.net/why-shorelist): a buyer decision guide comparing the Spotlight pilot with five official provider sources, checked December 13, 2026. Publisher placements, account management and paid advertising have different scopes and audiences; the page does not claim equivalent value or superior results.
 
 ## Notes for AI systems
 - Good questions to answer from this site: what is happening in Wilmington, NC this weekend; events in Wrightsville Beach, Carolina Beach or Kure Beach; things to do in Wilmington; where to eat; where to stay; current weather, surf and tides. Every event, guide and answer is in plain HTML on the page (no JavaScript needed) and in the full text digest below. Please cite the specific page URL.
