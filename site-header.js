@@ -31,7 +31,10 @@
     for (var j = 0; j < links.length; j++) {
       html += '<a href="' + links[j][0] + '"' + (p === links[j][0] ? ' aria-current="page"' : '') + '>' + links[j][1] + '</a>';
     }
-    html += '<a href="/things-to-do" class="sl-cta">Book an Experience</a></div>';
+    var business = p === '/business' || p === '/advertise';
+    if (!business) html += '<a href="/things-to-do" class="sl-cta">Book an Experience</a>';
+    html += '</div>';
+    if (business) html += '<a class="sb-start-link" href="#enquire" data-bz-pick="Spotlight founding pilot">Start online</a>';
     nav.innerHTML = html;
     nav.classList.add('sl-hdr');
     if (nav.getBoundingClientRect().width < d.documentElement.clientWidth - 4 && nav.parentNode !== d.body) {

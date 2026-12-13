@@ -9,6 +9,8 @@
 .sl-business .ev-nav .nav-logo span{color:#9fc3b8}
 .sl-business .ev-nav .nav-logo small{font-family:var(--sl-font-ui);font-size:.73rem;letter-spacing:.04em;margin-left:14px;border-left:1px solid #9fc3b8;padding-left:14px;color:#f4f1ea}
 .sl-business .ev-nav .nav-right a{font-size:.76rem;letter-spacing:.04em;color:#f4f1ea;text-transform:none}
+.sl-business .ev-nav .sb-start-link{display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:44px;padding:0 13px;margin-left:auto;border:1px solid #9fc3b8;border-radius:2px;color:#f4f1ea;text-decoration:none;font-size:.85rem;font-weight:500;white-space:nowrap}
+.sl-business .ev-nav .sb-start-link:hover,.sl-business .ev-nav .sb-start-link:focus-visible{background:#9fc3b8;color:#0e1f33}
 .sl-business .sb-hero{background:#0e1f33;color:#f4f1ea;padding:56px clamp(20px,4vw,48px) 60px}
 .sl-business .sb-hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(30px,5vw,76px);align-items:center}
 .sl-business .sb-kicker{font-family:var(--sl-font-mono);font-size:.73rem;font-weight:500;letter-spacing:.13em;line-height:1.6;text-transform:uppercase;margin:0 0 16px;color:#275a56}
@@ -90,3 +92,9 @@
 @media print{.sl-business .ev-nav,.sl-business .ev-foot,.sl-business .sb-hero-photo,.sl-business .sb-actions,.sl-business #start{display:none}.sl-business .sb-section,.sl-business .sb-hero{padding:24px 0;color:#000;background:#fff}.sl-business .sb-pilot-grid,.sl-business .sb-split,.sl-business .sb-faq-layout,.sl-business .sb-definition{display:block}.sl-business .sb-pilot-card{break-inside:avoid;margin:20px 0;box-shadow:none}.sl-business .sb-kicker,.sl-business .sb-scope p{color:#000}.sl-business a{color:#000}.sl-business .sb-process-steps{display:block}.sl-business .sb-process-steps li{margin:18px 0}}
 /* Avoid the independently reproduced cross-document transition abort. */
 @view-transition{navigation:none}
+
+@media(max-width:380px){
+  .sl-business nav.ev-nav.sl-hdr{gap:6px}
+  .sl-business nav.ev-nav.sl-hdr .sl-logo{font-size:1.4rem}
+  .sl-business nav.ev-nav.sl-hdr .sb-start-link{padding-inline:8px;font-size:.8rem}
+}
