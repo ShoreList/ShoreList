@@ -68,7 +68,9 @@ a{color:inherit}
 .lux-hud .hud-cell{display:flex;flex-direction:column;gap:2px;padding:6px 14px;border-left:1px solid rgba(244,241,234,.16)}
 .lux-hud .hud-cell small{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(244,241,234,.7)}
 .lux-hud .hud-cell b{font-weight:500;font-size:1rem}
-.lux-hud .hud-verdict{flex:1 0 100%;padding:4px 14px 8px;color:#9FC3B8;font-size:.86rem}
+.lux-hud .hud-verdict{flex:1 0 100%;min-height:2.7em;padding:4px 14px 8px;color:#9FC3B8;font-size:.86rem}
+.lux-hud .hud-tide b{display:inline-block;min-width:6.6em}
+.cc-fab,.cc,.snd{display:none!important}
 .lux-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .lux-cta a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:999px;text-decoration:none;font-weight:500}
 .btn-shop{background:#F4F1EA;color:#0E1F33}
@@ -104,6 +106,7 @@ a{color:inherit}
 .pin.is-on i{background:#F4F1EA;box-shadow:0 0 0 7px rgba(217,199,163,.4)}
 .pin span{display:block;text-shadow:0 1px 6px #0A1624;white-space:nowrap}
 .pin.lab-w span{transform:translateX(-70%)}
+.pin[data-spot="masonboro"] span{transform:translate(-118%, -1.6em)}
 .spot{padding:22px;border-radius:22px;background:rgba(244,241,234,.06);border:1px solid rgba(159,195,184,.28)}
 .spot h3,.night h3,.guide-card h3,.xp h3,.merch h3{margin:6px 0;font-family:'Libre Caslon Display',Georgia,serif;font-weight:400;font-size:1.7rem}
 .spot p,.night p{line-height:1.5;color:rgba(244,241,234,.86)}
@@ -375,6 +378,7 @@ document.getElementById('nav-mob').addEventListener('click',toggleNav);
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeNav();});
 </script>
 <script src="/coastal-knowledge.js" defer></script>
+<script src="/beachwx.js" defer></script>
 <script src="/hero-deck.js" defer></script>
 <script src="/coastal-pal.js" defer></script>
 <script src="/guide-boot.js" defer data-widgets="1" data-after="/luxe.js,/shore-plus.js,/sound.js,/today.js,/home.js,/beachwx.js,/attrib.js"></script>

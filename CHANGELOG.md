@@ -6,6 +6,8 @@ Format: newest first. Each future entry: date, PR or action, what changed, evide
 
 ## 2026-12-13
 
+- Homepage: the live beach bar fills air, water, surf, tide, and the verdict as soon as the Wrightsville feed returns, and the chart label reads ATLANTIC OCEAN in full. Masonboro's name sits off the island stroke. `sw.js` is `sl-v460-2026-12-13`. Rollback: revert this commit and bump `sw.js`.
+
 - Shop pairs: three live 10% discounts are on the product pages. The Kure Beach blue crab beanie with the framed print is $112.50 instead of $125. The rope cap with the canvas tote is $92.70 instead of $103. The corduroy cap with the framed print is $119.70 instead of $133. On the three hats the pair sits above the buy button. The print and tote pages keep their existing pairs and add these. `sw.js` is `sl-v459-2026-12-13`. Rollback: revert this commit and bump `sw.js`.
 
 - Homepage: full-bleed golden-hour pier, a real coastline chart of Wilmington and the beaches, tour and shop paths on sailcloth, and a floating coastal pal with a transparent portrait. `sw.js` is `sl-v458-2026-12-13`. Rollback: revert this commit and bump `sw.js`.
