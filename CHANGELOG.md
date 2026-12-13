@@ -6,6 +6,8 @@ Format: newest first. Each future entry: date, PR or action, what changed, evide
 
 ## 2026-12-13
 
+- Release bundle: five local guides (shark tooth hunting, Kure Beach sea turtle nesting, Wrightsville Beach sea oats and dunes, Masonboro Island, Airlie Gardens and the Airlie Oak) with a free 4 x 6 card PDF on each page, plus a `/printables/` hub of the four cards. The shop mobile hero uses the existing AVIF of the Wrightsville shoreline and no longer preloads that banner. The Christmas banner is date-aware: through December 8 it keeps the order-by line, December 9 through 25 it points to the ShoreList Gift Card, and after December 25 it hides. 53 products that are DRAFT on Shopify are off the shop, the sitemap and the llms feed, with 106 redirects to the town or Gear and Home collection. Gift sets match the four live Shopify automatic discounts: Wrightsville Beach Day Kit, Kure Beach Sea Turtle Set, Airlie Oak Wilmington Set, and Carolina Beach Megalodon Set. The Lifeguard sets are not listed. `tools/check-shopify-handles.mjs` fails CI if a shop page, sitemap URL, or set handle is not a live Shopify product. `sw.js` is `sl-v440-2026-12-13`. Rollback: revert the squash commit and bump `sw.js`.
+
 - Shop: Carolina Beach Megalodon Tooth Framed Art Print gallery, thumbnails and share image now use the 18 photos currently on the Shopify product, after Printify replaced the old media. Collection cards on the Carolina Beach and coastal home pages use the new lead photo. Built with `node tools/build-product-pages.mjs carolina-beach-megalodon-tooth-framed-art-print`. `sw.js` is `sl-v439-2026-12-13`. Rollback: revert the squash commit and bump `sw.js`.
 
 ## 2026-12-11
