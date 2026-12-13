@@ -13,6 +13,10 @@
     s.setAttribute('data-sl-src', src);
     document.body.appendChild(s);
   }
+  if (!document.querySelector('script[src="/coastal-pal.js"],script[data-sl-src="/coastal-pal.js"]')) {
+    add('/coastal-knowledge.js');
+    add('/coastal-pal.js');
+  }
   function enableGuideCss() {
     var links = document.querySelectorAll('link[href="/shore-guide.css"]');
     for (var i = 0; i < links.length; i++) if (links[i].media === 'print') links[i].media = 'all';

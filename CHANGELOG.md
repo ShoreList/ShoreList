@@ -6,6 +6,8 @@ Format: newest first. Each future entry: date, PR or action, what changed, evide
 
 ## 2026-12-13
 
+- Homepage hero: Wilmington Right Now deck (live verdict, coast pins, tonight, shop, Ask ShoreList) and a coastal pal with eight guides, voice, Talk Live, Wilmington history, and Build My Day. The pal calls a model only when `OPENAI_API_KEY`, `XAI_API_KEY`, or `ANTHROPIC_API_KEY` is set, and otherwise answers from ShoreList pages. `sw.js` is `sl-v455-2026-12-13`. Rollback: revert this commit and bump `sw.js`.
+
 - Guides: Kure Beach, Carolina Beach and Pleasure Island each link the crabbing guide once from their things-to-do area. The sea turtle guide links it back. The explore index already listed it, so that page is unchanged. `sw.js` is `sl-v454-2026-12-13`. Rollback: revert this commit and bump `sw.js`.
 
 - Shop: the Kure Beach collection has one text tile beside the blue crab pieces, linking the free crabbing rules card and the crabbing guide. No new image, and no price or set change. `sw.js` is `sl-v453-2026-12-13`. Rollback: revert this commit and bump `sw.js`.
