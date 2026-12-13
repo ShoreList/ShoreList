@@ -1,5 +1,41 @@
 {
-  "note": "Gift sets are paused as of 2026-12-13. Each of the five sets included a product that is DRAFT on Shopify, so a shopper cannot complete it. The Shopify automatic discounts are unchanged and still require every original piece. Do not list a set here until those products are active again.",
+  "note": "The list mirrors the live Shopify automatic discounts as of 2026-12-13. Each set is 10% off when every piece in it is in the order. Kure Beach Lifeguard Set is expired, and there is no Carolina Beach Lifeguard Set discount.",
   "percent": 10,
-  "sets": []
+  "sets": [
+    {
+      "id": "wrightsville-beach-day-kit",
+      "name": "Wrightsville Beach Day Kit",
+      "handles": [
+        "wrightsville-beach-sailfish-printed-garment-dyed-tee",
+        "wrightsville-beach-sailfish-printed-canvas-tote"
+      ]
+    },
+    {
+      "id": "kure-beach-sea-turtle-set",
+      "name": "Kure Beach Sea Turtle Set",
+      "handles": [
+        "kure-beach-sea-turtle-printed-garment-dyed-tee",
+        "kure-beach-sea-turtle-printed-canvas-tote"
+      ]
+    },
+    {
+      "id": "airlie-oak-wilmington-set",
+      "name": "Airlie Oak Wilmington Set",
+      "handles": [
+        "airlie-oak-wilmington-all-over-print-tote-bag",
+        "airlie-oak-wilmington-printed-garment-dyed-tee",
+        "airlie-oak-framed-art-print-wrightsville-beach-and-wilmington",
+        "airlie-oak-wilmington-throw-pillow"
+      ]
+    },
+    {
+      "id": "carolina-beach-megalodon-set",
+      "name": "Carolina Beach Megalodon Set",
+      "handles": [
+        "the-pelican-cuffed-beanie-carolina-beach",
+        "carolina-beach-megalodon-tooth-printed-crewneck-sweatshirt",
+        "carolina-beach-megalodon-tooth-illustration-printed-garment-dyed-tee"
+      ]
+    }
+  ]
 }

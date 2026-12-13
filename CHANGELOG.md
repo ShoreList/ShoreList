@@ -6,7 +6,7 @@ Format: newest first. Each future entry: date, PR or action, what changed, evide
 
 ## 2026-12-13
 
-- Shop: removed 53 products that are DRAFT on Shopify (the public `/products/<handle>.js` URL returns 404). Cards, quick views, set offers and collection entries are gone. Each old product URL 301s to its town collection, or to `/shop/home-decor` for Gear and Home. The five gift sets are paused because each one included a draft piece. `tools/check-shopify-handles.mjs` fails CI if a shop page or sitemap URL points at a handle Shopify does not serve. `sw.js` is `sl-v443-2026-12-13`. Rollback: revert the squash commit and bump `sw.js`.
+- Shop: removed 53 products that are DRAFT on Shopify (the public `/products/<handle>.js` URL returns 404). Cards, quick views and collection entries are gone. Each old product URL 301s to its town collection, or to `/shop/home-decor` for Gear and Home. Gift sets now match the four live Shopify automatic discounts as of 2026-12-13: Wrightsville Beach Day Kit, Kure Beach Sea Turtle Set, Airlie Oak Wilmington Set, and Carolina Beach Megalodon Set. The Lifeguard sets are not listed. `tools/check-shopify-handles.mjs` fails CI if a shop page, sitemap URL, or set handle is not a live Shopify product. `sw.js` is `sl-v444-2026-12-13`. Rollback: revert the squash commit and bump `sw.js`.
 
 ## 2026-12-11
 
