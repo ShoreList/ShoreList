@@ -1,0 +1,44 @@
+// Browser regression for the ShoreList shop's first-screen merchandise path.
+// Run: node tools/test-shop-first-screen.mjs (uses Puppeteer installed by site-check)
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+const root=process.cwd();
+const MIME={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.json':'application/json','.avif':'image/avif','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.woff2':'font/woff2'};
+const server=http.createServer((req,res)=>{
+  let u=decodeURIComponent(req.url.split('?')[0]);
+  if(u.endsWith('/'))u+='index.html';
+  if(u==='/shop')u='/shop.html';
+  const p=path.resolve(root,'.'+u);
+  if(!p.startsWith(root+path.sep)||!fs.existsSync(p)||!fs.statSync(p).isFile()){res.writeHead(404);res.end('not found');return;}
+  res.writeHead(200,{'Content-Type':MIME[path.extname(p)]||'application/octet-stream'});
+  res.end(fs.readFileSync(p));
+}).listen(0);
+await new Promise(ok=>server.once('listening',ok));
+let browser;
+try{
+  const puppeteer=(await import('puppeteer')).default;
+  browser=await puppeteer.launch({headless:true,args:['--no-sandbox','--disable-gpu','--disable-dev-shm-usage']});
+  for(const width of [320,390,1440]){
+    const page=await browser.newPage();
+    await page.setViewport({width,height:900,deviceScaleFactor:1});
+    await page.goto('http://127.0.0.1:'+server.address().port+'/shop.html',{waitUntil:'domcontentloaded',timeout:60000});
+    await page.waitForSelector('.hero-start-grid .card',{timeout:15000});
+    const m=await page.evaluate(()=>{
+      const rect=sel=>{const el=document.querySelector(sel),r=el?.getBoundingClientRect();return r?{x:r.left,y:r.top,w:r.width,h:r.height}:null};
+      const hero=rect('.hero-img'),feature=rect('.hero-start-grid .card'),photo=rect('.hero-start-grid .card .ph img'),shopLink=document.querySelector('#heroShop');
+      return {hero,feature,photo,width:document.documentElement.scrollWidth,viewport:innerWidth,heroHref:shopLink?.getAttribute('href'),productHref:document.querySelector('.hero-start-grid .card a[href^="/shop/products/"]')?.getAttribute('href'),headline:document.querySelector('.hero h1')?.textContent.trim()};
+    });
+    assert.ok(m.hero&&m.feature&&m.photo,'shop hero and first real product present');
+    assert.ok(m.hero.h <= (width>=900?440:155),'hero is compact, not fullscreen');
+    assert.ok(m.feature.y < (width>=900?1000:1350),'first product is reachable near the opening');
+    assert.ok(m.photo.w>=95&&m.photo.h>=140,'product photo is readable');
+    assert.ok(m.width<=m.viewport+2,'no horizontal overflow');
+    assert.equal(m.heroHref,'#featured','main CTA points at real products');
+    assert.match(m.productHref||'',/^\/shop\/products\//,'featured product has a real item path');
+    assert.match(m.headline,/Coastal apparel and gifts/,'headline clearly communicates the shop');
+    console.log('PASS '+width+'px '+JSON.stringify(m));
+    await page.close();
+  }
+}finally{if(browser)await browser.close();await new Promise(ok=>server.close(ok));}
