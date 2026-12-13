@@ -6,7 +6,19 @@ Format: newest first. Each future entry: date, PR or action, what changed, evide
 
 ## 2026-12-13
 
-- Shop: /shop/books is served from shop/books.html so the address returns 200. The directory index had answered with a 301 to /shop/books/. `sw.js` is `sl-v473-2026-12-13`. Rollback: revert this commit and bump `sw.js`.
+- Books (PR #620 continuation): the existing storefront moves from `shop/books/index.html` to `shop/books.html` so the canonical clean route can return 200 directly. Four gallery radio controls now have meaningful accessible names. Product copy, artwork, price and checkout targets are unchanged. Independent exact-source evidence: 75/75 browser assertions; three paired mobile runs per version keep performance at 100 and improve accessibility from 95 to 100, CLS unchanged. `sw.js` is `sl-v479-2026-12-13`. This is a route/accessibility correction; paid delivery and conversion lift remain UNKNOWN. Rollback: revert this release and bump `sw.js`.
+
+- Shore Report: correct signup requests to use native POST and explicit opt-in, recover from duplicate or stalled submissions, and distinguish a received request from a confirmed newsletter subscription. The shared analytics listener skips this managed form; its own event records accepted requests without personal data. The mobile signup area has a solid navy surface and uses a smaller rendition of the existing licensed hero photo. Unverified external subscription destinations are replaced with the existing guides and request paths. `sw.js` is `sl-v478-2026-12-13`; a dedicated 17-case regression test is added to CI. No provider/account change or confirmed newsletter delivery is claimed. Rollback: revert this release commit and increment `sw.js` again.
+
+- Guides: Wilmington Holidays 2026 leads the Choose a guide grid through January 1, 2027 Eastern, with one line above its price. After that the grid order and the line return to normal. The card anchor is unchanged. `sw.js` is `sl-v477-2026-12-13`. Rollback: revert this commit and bump `sw.js`.
+
+- Guides and shop: cinematic guide hero with a visual 3-for-$35 picker, one slim shop announcement bar, editorial product cards, and trip rails. The shop hero keeps the Books button from the books storefront, and the gift card section keeps its line to the $14 guides and the $35 pack. `/downtown-wilmington` and `/surf-report` redirect with 301. `sw.js` is `sl-v476-2026-12-13`. Rollback: revert this commit and bump `sw.js`.
+
+- Guides: the Questions section is also FAQPage markup, the page description names the $35 three-guide pack, and each $14 guide's offer URL points at its card. `sw.js` is `sl-v475-2026-12-13`. Rollback: revert this commit and bump `sw.js`.
+
+- Shop: the gift card section ends with one line to the $14 PDF guides and the $35 three-guide pack. `sw.js` is `sl-v474-2026-12-13`. Rollback: revert this commit and bump `sw.js`.
+
+- Homepage: the search control and coastal pal stay in a clear lane beside the tiles, the field-guide tile hides the cover title, the surf tile fits air, surf, and water, and the matcher intro is sailcloth on navy. `sw.js` is `sl-v473-2026-12-13`. Rollback: revert this commit and bump `sw.js`.
 
 - Coastal pal: with no paid model key, questions go to ShoreList's Workers AI guide, with the last eight turns and a pal id. World questions stay general. Wilmington, beach, shop, and tour questions still add ShoreList cards, and shop cards keep the Shopify studio image and catalog price. Voice uses the Deepgram Aura-2 endpoint, with browser speech only if that call fails. The portrait still clears the homepage dock. `sw.js` is `sl-v472-2026-12-13`. Evidence: `node --test tools/test-coastal-pal.cjs` exit 0 (16 pass); `node tools/check-site.mjs` exit 0; `node tools/check-keywords.mjs` exit 0; `node tools/thin-content-gate.mjs --site . --entities tools/local-entities.json --warn-only` exit 0. Rollback: revert this commit and bump `sw.js`.
 

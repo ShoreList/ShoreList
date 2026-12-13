@@ -18,6 +18,7 @@ jobs:
       - run: node tools/check-shopify-prices.mjs
       - run: node tools/test-operators.mjs
       - run: node --test tools/test-waitlist-signups.mjs
+      - run: node --test tools/test-weekly-signup.cjs
       - run: node tools/test-product-pages.mjs
       - run: node tools/test-goods-checkout.cjs
       - run: node --test tools/test-sync-supplier-orders.mjs
@@ -30,6 +31,7 @@ jobs:
       - run: node --test tools/test-guide.cjs
       - run: node tools/test-guide-pick.mjs
       - run: node tools/test-guide-rush.mjs
+      - run: node tools/test-guide-holiday.mjs
       - run: node --test tools/test-coastal-pal.cjs
       - run: node --test tools/test-app-today.cjs
       - run: node --test tools/test-app-api.cjs
