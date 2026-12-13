@@ -54,7 +54,7 @@
     script.addEventListener('error', function () { d.documentElement.classList.add('sl-nohdr'); }, { once: true });
   }
 
-  if (!d.querySelector('link[href="/site-navigation.css"]')) {
+  if (!d.querySelector('link[href="/site-navigation.css"],style[data-site-navigation-styles]')) {
     var style = d.createElement('link');
     style.rel = 'stylesheet';
     style.href = '/site-navigation.css';

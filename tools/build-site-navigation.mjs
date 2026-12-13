@@ -57,7 +57,10 @@ for (const file of templates) {
   const expectedContext = file === 'index.html' ? 'home' : file === 'shop.html' ? 'shop' : 'guide';
   if (matches[0][1] !== expectedContext) failures.push(file + ': expected ' + expectedContext + ' navigation context');
   const after = before.replace(marker, (_, context) => renderSiteNavigation(context));
-  if (!before.includes('href="/site-navigation.css"') || !before.includes('src="/site-navigation.js"')) {
+  const inlineStyles = ['index.html', 'shop.html'].includes(file)
+    && /<style\b[^>]*data-site-navigation-styles/.test(before)
+    && before.includes(fs.readFileSync(path.join(root, 'site-navigation.css'), 'utf8').trim());
+  if ((!before.includes('href="/site-navigation.css"') && !inlineStyles) || !before.includes('src="/site-navigation.js"')) {
     failures.push(file + ': missing immediate navigation assets');
   }
   if (/<button\b[^>]*\bclass="[^"]*\b(?:sl-burger|gnav-toggle)\b/.test(before)) {

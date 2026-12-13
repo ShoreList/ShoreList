@@ -22,7 +22,7 @@
 <link rel="preload" as="font" type="font/woff2" href="/fonts/libre-caslon-display-400-latin.woff2" crossorigin/>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/dm-sans-400-latin.woff2" crossorigin/>
 <style id="home-fonts">@font-face{font-family:"DM Sans";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/dm-sans-400-latin.woff2") format("woff2")}@font-face{font-family:"DM Sans";font-style:normal;font-weight:500;font-display:swap;src:url("/fonts/dm-sans-500-latin.woff2") format("woff2")}@font-face{font-family:"Libre Caslon Display";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/libre-caslon-display-400-latin.woff2") format("woff2")}</style>
-<!--HOME-CSS:start--><style id="home-css">
+<!--HOME-CSS:start--><style id="home-css" data-site-navigation-styles>
 /* ShoreList homepage: editorial coast, chart, shop, guides. */
 :root{--navy:#0E1F33;--ink:#0B1828;--sail:#F4F1EA;--sand:#D9C7A3;--glass:#9FC3B8;--teak:#8A5A3B}
 *{box-sizing:border-box}
@@ -211,6 +211,66 @@ a{color:inherit}
   .xp,.merch,.guide-card,.launch-tile,.tile-photo,.merch img{transition:none}
   .live-beacon::before{animation:none}
 }
+/* A native, nonmodal directory shared by the four ShoreList header families. */
+.sl-directory{flex:0 0 auto;margin-left:0;color:#F4F1EA;font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+.sl-directory>.sl-directory-toggle{display:flex;align-items:center;justify-content:center;gap:10px;box-sizing:border-box;min-width:86px;min-height:44px;padding:0 14px;border:1px solid rgba(244,241,234,.55);border-radius:2px;background:#0E1F33;color:#F4F1EA;font:500 14px/1.2 "DM Sans",system-ui,sans-serif;letter-spacing:.03em;cursor:pointer;list-style:none;white-space:nowrap}
+.sl-directory>.sl-directory-toggle::-webkit-details-marker{display:none}
+.sl-directory>.sl-directory-toggle svg{flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.sl-directory[open]>.sl-directory-toggle{border-color:#F4F1EA;background:#F4F1EA;color:#0E1F33}
+.sl-directory[open]>.sl-directory-toggle svg{transform:rotate(180deg)}
+.sl-directory>.sl-directory-toggle:hover{border-color:#F4F1EA}
+.sl-directory>.sl-directory-toggle:focus-visible{outline:3px solid #D9C7A3;outline-offset:3px}
+.sl-directory .sl-directory-panel{position:absolute;top:calc(100% + 8px);right:clamp(16px,3.2vw,40px);z-index:1002;box-sizing:border-box;width:min(960px,calc(100vw - 32px));max-height:min(680px,calc(100vh - 112px));max-height:min(680px,calc(100dvh - 112px));overflow-y:auto;overscroll-behavior:contain;padding:24px;background:#F4F1EA;color:#0E1F33;border:1px solid #D9C7A3;border-radius:3px;box-shadow:0 18px 45px rgba(0,0,0,.22);text-align:left;scrollbar-gutter:stable}
+.sl-directory:not([open])>.sl-directory-panel{display:none}
+.sl-directory .sl-directory-kicker{margin:0 0 22px;padding:0 0 16px;border-bottom:1px solid #D9C7A3;color:#3D5366;font-size:12px;font-weight:500;line-height:1.5;letter-spacing:.12em;text-transform:uppercase}
+.sl-directory .sl-directory-groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;gap:24px 20px}
+.sl-directory .sl-directory-group{min-width:0;margin:0;padding:0}
+.sl-directory .sl-directory-group h2{margin:0 0 8px;padding:0 10px;color:#0E1F33;font-family:"Libre Caslon Display",Georgia,serif;font-size:23px;font-weight:400;line-height:1.2;letter-spacing:0;text-transform:none}
+.sl-directory .sl-directory-group ul{list-style:none;margin:0;padding:0}
+.sl-directory .sl-directory-group li{margin:0;padding:0}
+.sl-directory .sl-directory-group li.sl-directory-extra{margin-top:8px;padding-top:8px;border-top:1px solid #D9C7A3}
+.sl-directory .sl-directory-panel a{display:flex;align-items:center;box-sizing:border-box;min-height:44px;min-width:44px;padding:8px 10px;color:#0E1F33;background:transparent;border:0;border-radius:2px;text-decoration:none;font-size:14px;font-weight:400;line-height:1.35;letter-spacing:0;text-transform:none;white-space:normal;overflow-wrap:anywhere}
+.sl-directory .sl-directory-panel a::after{display:none}
+.sl-directory .sl-directory-panel a:hover,.sl-directory .sl-directory-panel a:focus-visible{color:#0E1F33;background:#E5DED0;text-decoration:underline;text-underline-offset:3px}
+.sl-directory .sl-directory-panel a:focus-visible{outline:2px solid #0E1F33;outline-offset:-2px}
+.sl-directory .sl-directory-panel a[aria-current="page"]{font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.lx-nav>.sl-directory{margin-left:0}
+.lx-nav>.lx-links{margin-left:auto}
+.lx-nav:has(.sl-directory[open]){z-index:100}
+nav.sl-hdr.sl-directory-header>.sl-links{margin-left:auto}
+nav.sl-hdr.sl-directory-header>.sl-directory{margin-left:0}
+nav.sl-hdr.shop-nav.sl-directory-header{gap:12px}
+nav.sl-hdr.shop-nav.sl-directory-header>.sl-links{margin-left:auto;margin-right:8px}
+nav.sl-hdr.shop-nav.sl-directory-header>.sl-tools{margin-left:0}
+.gnav.sl-directory-header>.gnav-links{margin-left:auto}
+.ev-nav.shop-mini.sl-directory-header>.nav-right{margin-left:auto}
+.ev-nav.shop-mini.sl-directory-header .sl-bag{min-height:44px}
+@media(max-width:1120px){
+  nav.sl-hdr.sl-directory-header>.sl-links{display:none}
+}
+@media(max-width:760px){
+  .sl-directory .sl-directory-panel{right:12px;width:calc(100vw - 24px);padding:20px 16px;max-height:calc(100vh - 112px);max-height:calc(100dvh - 112px)}
+  .sl-directory .sl-directory-groups{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}
+  .sl-directory .sl-directory-group h2{font-size:22px}
+  .gnav.sl-directory-header>.gnav-links{display:none}
+  nav.sl-hdr.shop-nav.sl-directory-header{gap:8px;padding-right:12px!important;padding-left:12px!important}
+  nav.sl-hdr.shop-nav.sl-directory-header>.sl-logo{font-size:1.5rem}
+  nav.sl-hdr.shop-nav.sl-directory-header>.sl-tools{margin-left:auto;gap:0}
+  nav.sl-hdr.shop-nav.sl-directory-header>.sl-tools button{padding:0 9px}
+  nav.sl-hdr.shop-nav.sl-directory-header .sl-srch span{display:none}
+  nav.sl-hdr.shop-nav.sl-directory-header .sl-directory-panel{max-height:calc(100vh - 140px);max-height:calc(100dvh - 140px)}
+  .ev-nav.shop-mini.sl-directory-header{gap:8px;padding-left:12px;padding-right:12px}
+  .ev-nav.shop-mini.sl-directory-header>.nav-right{gap:4px}
+  .ev-nav.shop-mini.sl-directory-header>.nav-right>a{display:none}
+  .ev-nav.shop-mini.sl-directory-header .sl-srch span{display:none}
+  .sl-directory>.sl-directory-toggle{min-width:78px;padding:0 12px}
+}
+@media(max-width:420px){
+  .sl-directory .sl-directory-groups{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  .sl-directory *{scroll-behavior:auto;transition:none}
+}
 </style><!--HOME-CSS:end-->
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"ShoreList","alternateName":"ShoreList Wilmington","url":"https://shorelist.net/","inLanguage":"en-US","description":"Things to do, events, weather and local experiences in Wilmington, NC and the beaches.","publisher":{"@id":"https://shorelist.net/#org"}}
@@ -220,7 +280,6 @@ a{color:inherit}
 </script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is ShoreList?","acceptedAnswer":{"@type":"Answer","text":"ShoreList is a hyperlocal experience booking platform for Wilmington, built specifically for the Wilmington & the Beaches area. We connect visitors and locals with locally-owned operators offering everything from ghost tours and surf lessons to kayak tours, film location experiences, and coastal nature walks. ShoreList lists Wilmington-area operators only."}},{"@type":"Question","name":"Is ShoreList live?","acceptedAnswer":{"@type":"Answer","text":"Yes. ShoreList is live, and some experiences can be booked today: walking tours in downtown Wilmington and Carolina Beach, with secure checkout. Other experiences, including the ghost walk, film location tours, surf lessons and nature walks, are listed as coming soon and cannot be booked yet. You can join the waitlist to hear when one opens."}},{"@type":"Question","name":"Is there a cost to book an experience?","acceptedAnswer":{"@type":"Answer","text":"You pay the full price at booking: no surprises, no hidden fees, no second charge later. Secure checkout through Stripe takes under 60 seconds. Your booking is instantly confirmed and the operator is notified. You will never be charged anything beyond the price shown at checkout."}},{"@type":"Question","name":"Are the operators verified?","acceptedAnswer":{"@type":"Answer","text":"Every operator signs the ShoreList operator listing agreement before going live. As a condition of listing, operators certify that they carry commercial general liability insurance of at least $1,000,000 per occurrence and $2,000,000 aggregate, and they must provide a current certificate of insurance on request. Operators are responsible for holding the licenses and permits their business needs in North Carolina. ShoreList lists Wilmington-area operators only."}},{"@type":"Question","name":"What types of experiences are available?","acceptedAnswer":{"@type":"Answer","text":"ShoreList has guide pages for 23 categories of local coastal experiences, including ghost and history tours, surf lessons, film and TV location tours, kayak and paddleboard tours, sunset sails, fishing charters, nature walks (including wild Venus flytraps), e-bike rentals, beach photography and wildlife tours. Walking tours can be booked on ShoreList today. Other categories are listed as coming soon, with a waitlist. ShoreList lists Wilmington-area operators only: no national chains."}},{"@type":"Question","name":"What is your cancellation policy?","acceptedAnswer":{"@type":"Answer","text":"Cancel at least 24 hours before your experience and you receive a full refund, no questions asked. Cancellations made less than 24 hours before the experience are non-refundable. Weather-related cancellations, including operator-initiated cancellations due to unsafe conditions, always receive a full refund. All refunds are processed through Stripe and typically appear within 5 to 10 business days."}},{"@type":"Question","name":"What is there to do in Wilmington this weekend?","acceptedAnswer":{"@type":"Answer","text":"The weekend list is on the events page for this weekend. It is updated from official calendars for Wilmington, Wrightsville Beach, Carolina Beach and Kure Beach. Confirm the time on the listing before you go."}},{"@type":"Question","name":"Which beaches are near Wilmington?","acceptedAnswer":{"@type":"Answer","text":"ShoreList does not rank the beaches. Wrightsville Beach is the closest, about 20 minutes east of downtown. Carolina Beach is about 30 minutes south, and Kure Beach is just past it on the same island."}},{"@type":"Question","name":"Do you have to pay to park at the beach?","acceptedAnswer":{"@type":"Answer","text":"Often, yes. Wrightsville Beach, Carolina Beach and Kure Beach each set their own paid parking seasons, hours and rates, usually paid by app or kiosk. Check the town website before you go, and arrive early on summer weekends."}},{"@type":"Question","name":"Is shop shipping free?","acceptedAnswer":{"@type":"Answer","text":"Free US shipping on shop orders of $75 or more, Gear and Home pieces included, applied automatically at checkout to any shipping rate up to $25. Below $75, the shipping cost for your address is shown at checkout before you pay."}}]}</script>
 
-<link rel="stylesheet" href="/site-navigation.css">
 <script src="/site-navigation.js" defer></script>
 </head>
 <body>
