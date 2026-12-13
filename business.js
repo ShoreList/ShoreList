@@ -1,33 +1,114 @@
-/* ShoreList for Business: inquiry form on /business, /advertise and the studio pages.
-   Posts to the same Formspree inbox as the old advertiser form, with its own subject line. */
-(function(){
+/* ShoreList business enquiries. Form-service acceptance is not a booking or inbox receipt. */
+(function () {
   'use strict';
-  var d=document;
-  function track(n,p){try{if(typeof gtag==='function')gtag('event',n,p||{})}catch(e){}}
-  d.addEventListener('click',function(e){
-    var a=e.target.closest&&e.target.closest('[data-bz-pick]');if(!a)return;
-    var s=d.querySelector('[data-bz-form] select[name="service"]');if(s)s.value=a.getAttribute('data-bz-pick');
+  var d = document, ENDPOINT = 'https://formspree.io/f/xeevzzqd', TIMEOUT = 15000;
+  function track(name, values) {
+    try { if (location.origin === 'https://shorelist.net' && typeof gtag === 'function') gtag('event', name, values || {}); } catch (ignored) {}
+  }
+  function choose(field, value) {
+    if (!field) return false;
+    if (field.options) {
+      for (var i = 0; i < field.options.length; i++) if (field.options[i].value === value) { field.value = value; return true; }
+      return false;
+    }
+    return field.type === 'hidden' && field.defaultValue === value;
+  }
+  d.addEventListener('click', function (event) {
+    var link = event.target.closest && event.target.closest('[data-bz-pick]');
+    if (!link) return;
+    var form = d.querySelector('[data-bz-form]');
+    if (!form || form.getAttribute('aria-busy') === 'true') return;
+    var service = link.getAttribute('data-bz-pick');
+    if (choose(form.elements.service, service)) {
+      track('business_offer_select', { service: service });
+      var first = form.querySelector('input[name="name"]');
+      if (first) setTimeout(function () { first.focus(); }, 0);
+    }
   });
-  var forms=d.querySelectorAll('[data-bz-form]');
-  Array.prototype.forEach.call(forms,function(f){
-    var m=f.querySelector('.bz-msg'),b=f.querySelector('button[type="submit"]'),busy=false;
-    f.addEventListener('submit',function(e){
-      e.preventDefault();if(busy)return;
-      var v=function(n){var el=f.elements[n];return el?String(el.value).trim():''};
-      var email=v('email'),name=v('name'),biz=v('business');
-      var bizReq=f.elements.business&&f.elements.business.required;
-      if(!name||(bizReq&&!biz)||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){m.textContent=bizReq?'Please add your name, business name and a valid email.':'Please add your name and a valid email.';return}
-      if(v('_gotcha')){m.textContent='Thank you. We will be in touch soon.';f.reset();return}
-      var label=b.textContent;busy=true;b.disabled=true;b.textContent='Sending...';m.textContent='';
-      var data={name:name,business:biz,email:email,phone:v('phone'),service:v('service'),budget:v('budget'),message:v('message'),
-        list:'Business inquiry',source:location.pathname,_subject:'ShoreList business inquiry: '+v('service')+' ('+(biz||name)+')'};
-      fetch('https://formspree.io/f/xeevzzqd',{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify(data)})
-        .then(function(r){if(!r.ok)throw 0;
-          m.textContent='Thank you. We got it and will reply within two business days.';
-          track('generate_lead',{form:'business_inquiry',service:data.service,page:location.pathname});
-          f.reset();b.textContent='Sent';})
-        .catch(function(){m.textContent='That did not send. Please email rj@shorelist.net and we will reply.';b.disabled=false;b.textContent=label;})
-        .then(function(){busy=false;});
+  var enquiryRegion = d.body.classList.contains('sl-business') ? d.getElementById('start') : null;
+  if (enquiryRegion && typeof IntersectionObserver === 'function') {
+    new IntersectionObserver(function (entries) {
+      d.body.classList.toggle('sb-enquiry-in-view', entries[0].isIntersecting);
+    }).observe(enquiryRegion);
+  }
+  Array.prototype.forEach.call(d.querySelectorAll('[data-bz-form]'), function (form) {
+    var status = form.querySelector('.bz-msg'), button = form.querySelector('button[type="submit"]');
+    if (!status || !button || !form.elements.name || !form.elements.email) return;
+    var pending = null, sent = false, label = button.textContent;
+    var fixedService = form.elements.service && form.elements.service.type === 'hidden' ? form.elements.service.value : null;
+    form.setAttribute('method', 'post');
+    form.setAttribute('action', ENDPOINT);
+    form.setAttribute('data-sl-lead-managed', 'true');
+    status.setAttribute('tabindex', '-1');
+    status.setAttribute('aria-atomic', 'true');
+    /* Keep the HTML form's native POST and validation if enhancement is unavailable. */
+    if (typeof fetch !== 'function' || typeof AbortController !== 'function') { form.noValidate = false; return; }
+    form.noValidate = true;
+    function say(text, focus) { status.textContent = text; if (focus) status.focus(); }
+    function finish(attempt, accepted, text) {
+      if (pending !== attempt) return;
+      clearTimeout(attempt.timer);
+      pending = null;
+      form.removeAttribute('aria-busy');
+      attempt.fields.forEach(function (item) { item.field[item.property] = item.before; });
+      button.disabled = accepted;
+      button.textContent = accepted ? 'Enquiry submitted' : label;
+      if (accepted) {
+        sent = true;
+        form.reset();
+        track('business_enquiry_request_accepted', { form: 'business_inquiry', service: attempt.service, page: location.pathname });
+      }
+      say(text, true);
+    }
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      if (pending || sent) return;
+      var value = function (name) { var field = form.elements[name]; return field ? String(field.value).trim() : ''; };
+      var name = value('name'), email = value('email'), business = value('business'), message = value('message');
+      ['name', 'email', 'business', 'message'].forEach(function (name) { if (form.elements[name]) form.elements[name].removeAttribute('aria-invalid'); });
+      var invalid = !name || name.length > 100 ? 'name' : !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || email.length > 254 || (form.elements.email.validity && form.elements.email.validity.typeMismatch) ? 'email' : business.length > 150 || (form.elements.business && form.elements.business.required && !business) ? 'business' : message.length > 2000 ? 'message' : null;
+      if (invalid) {
+        var messages = { name: 'Please add your name using 100 characters or fewer.', email: 'Please add a valid email address.', business: 'Please check your business name. It can contain up to 150 characters.', message: 'Please shorten your message to 2,000 characters or fewer.' };
+        form.elements[invalid].setAttribute('aria-invalid', 'true');
+        say(messages[invalid], false);
+        form.elements[invalid].focus();
+        return;
+      }
+      if (value('_gotcha')) { say('This request was not submitted. Please email rj@shorelist.net if you need help.', true); return; }
+      var service = value('service'), serviceField = form.elements.service;
+      if (!serviceField || (fixedService !== null && service !== fixedService) || !choose(serviceField, service)) { say('Please check the requested service and try again.', true); return; }
+      var attempt = { service: service, controller: new AbortController(), timer: null, fields: [] };
+      var data = { name: name, email: email, business: business, phone: value('phone'), service: service, budget: value('budget'), message: message, list: 'Business inquiry', source: location.pathname, _subject: 'ShoreList business inquiry: ' + service };
+      pending = attempt;
+      button.disabled = true;
+      button.textContent = 'Sending enquiry...';
+      form.setAttribute('aria-busy', 'true');
+      Array.prototype.forEach.call(form.querySelectorAll('input:not([type="hidden"]), textarea, select'), function (field) {
+        var property = field.tagName === 'SELECT' || field.type === 'checkbox' || field.type === 'radio' ? 'disabled' : 'readOnly';
+        attempt.fields.push({ field: field, property: property, before: field[property] });
+        field[property] = true;
+      });
+      say('Sending your enquiry...', false);
+      attempt.timer = setTimeout(function () {
+        finish(attempt, false, 'We could not confirm submission in time. Your enquiry may have arrived. Your details are still here. Please email rj@shorelist.net to check before sending again.');
+        attempt.controller.abort();
+      }, TIMEOUT);
+      try {
+        fetch(ENDPOINT, { method: 'POST', headers: { Accept: 'application/json', 'Content-Type': 'application/json' }, body: JSON.stringify(data), signal: attempt.controller.signal, redirect: 'error' }).then(function (response) {
+          if (pending !== attempt) return;
+          if (response.ok) {
+            finish(attempt, true, 'Your enquiry reached our form service. We still need to review and confirm the details with you. No order, reservation, payment or subscription was created. If you do not hear back, email rj@shorelist.net.');
+          } else if (response.status === 429) {
+            finish(attempt, false, 'Requests are temporarily limited. Please wait before trying again. Your details are still here, or you can email rj@shorelist.net.');
+          } else {
+            finish(attempt, false, 'We could not confirm submission. Your enquiry may have arrived. Your details are still here. Please email rj@shorelist.net to check before sending again.');
+          }
+        }).catch(function () {
+          finish(attempt, false, 'We could not confirm submission. Check your connection. Your enquiry may have arrived, and your details are still here. Please email rj@shorelist.net to check before sending again.');
+        });
+      } catch (ignored) {
+        finish(attempt, false, 'We could not send your enquiry. Your details are still here. Please try again or email rj@shorelist.net.');
+      }
     });
   });
 })();

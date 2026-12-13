@@ -2,6 +2,14 @@
 
 Rules: `AGENTS.md`. Each task is independently testable. "Files" lists the only files the task may touch; two agents never hold overlapping files at once. Claim a task by adding `Owner: <agent>/<branch>` on your branch's copy. "Impact" is ESTIMATE or HYPOTHESIS unless stated. Launch: Thu 2026-11-26 5 PM ET.
 
+### ATL-BIZ-PILOT Defined Spotlight enquiry offer (PR #617 continuation)
+- Owner: ChatGPT/fix/spotlight-pilot-root-integration, preserving PR #617's short written intake and regression-test intent under the owner's engineering delegation.
+- Files: `business.html`, `advertise.html`, `business-offers.css`, `business.js`, `tools/test-business-inquiry.cjs`; one CI test step, the two truthful offer keyword entries, generated sitemap dates, cache version and additive release records.
+- Scope: the approved one-business $199 pilot for five customer-supplied finished-video placements. One video on one agreed Instagram or TikTok channel counts as one placement; publishing on both uses two. No filming, editing, automatic renewal or audience/results guarantee. Enquiry only; identity, access, capacity, rights, dates, accepted scope and payment readiness must be confirmed before invoice/payment. Existing signed agreements stay unchanged.
+- Measurement: these two entry pages configure and load GA only on the canonical production origin, keeping hosted-preview QA out of production analytics. Actual inline-script tests preserve production lazy-load and deduplication behavior.
+- Acceptance: independent exact-revision review at least 95 overall and 90 per applicable category; baseline defect reproduction, 24 regression tests, mobile/keyboard/contrast review, no misleading confirmation or duplicated lead events, CI, hosted parity and verified production. Commercial lift remains UNKNOWN.
+- Next: prove the authorized internal enquiry receipt and pilot operating readiness, then measure genuine customer interest. The legacy Why ShoreList comparison and separate website/logo offers require their own truthful-scope review. Never add unsupported services merely to pass an outdated keyword check.
+
 ### ATL-001 Reliable Shore Report signup requests
 - Owner: ChatGPT/fix/weekly-signup-receipt-reliability, continuing the earlier private weekly-receipt draft. Root serializes the narrow shared-file integration under the owner's December 13 continuation authorization; preserve unrelated PR work and release holds.
 - Files: `weekly.html`, `weekly-signup.js`, `shore-plus.js`, `tools/test-weekly-signup.cjs`; one test step in `.github/workflows/check.yml`; cache version, additive release records and generated sitemap dates.
