@@ -57,6 +57,26 @@ for (const [handle, local] of Object.entries(variants)) {
   }
 }
 
+function walk(dir, out = []) {
+  for (const name of fs.readdirSync(dir)) {
+    if (name === 'node_modules' || name === '.git' || name === 'tools') continue;
+    const full = path.join(dir, name);
+    if (fs.statSync(full).isDirectory()) walk(full, out);
+    else if (name.endsWith('.html')) out.push(full);
+  }
+  return out;
+}
+for (const file of walk(root)) {
+  const html = fs.readFileSync(file, 'utf8');
+  for (const anchor of html.matchAll(/<a\b[^>]*href="[^"]*\/shop\/products\/([a-z0-9-]+)"[^>]*>([\s\S]*?)<\/a>/g)) {
+    const product = byHandle.get(anchor[1]);
+    const shown = anchor[2].match(/<span class="(?:gg-price|price)">([^<]+)<\/span>/);
+    if (!product || !shown) continue;
+    const want = labelOf(liveRange(product));
+    if (shown[1] !== want) bad(path.relative(root, file) + ' card ' + anchor[1] + ' shows ' + shown[1] + ', Shopify ' + want);
+  }
+}
+
 const sets = JSON.parse(fs.readFileSync(path.join(root, 'shop-sets.json'), 'utf8'));
 const cat = JSON.parse(fs.readFileSync(path.join(root, 'shop-catalog.json'), 'utf8'));
 const house = JSON.parse(fs.readFileSync(path.join(root, 'shop-beach-house.json'), 'utf8'));
@@ -68,7 +88,8 @@ for (const set of sets.sets || []) {
     continue;
   }
   const sum = parts.reduce((a, p) => a + liveRange(p).min, 0);
-  const off = sum * (100 - (sets.percent || 0)) / 100;
+  const pct = set.percent != null ? set.percent : (sets.percent || 0);
+  const off = sum * (100 - pct) / 100;
   const sentence = `$${money(off)} instead of $${money(sum)}`;
   for (const id of set.handles) {
     const file = path.join(root, 'shop', 'products', id + '.html');

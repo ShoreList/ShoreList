@@ -25,7 +25,7 @@ const sets = setsFile.sets || [];
 const setPct = setsFile.percent || 10;
 {
   const cart = fs.readFileSync(path.join(root, 'shop-cart.js'), 'utf8');
-  const want = 'var SETS = ' + JSON.stringify(sets.map((x) => [x.name, x.handles])) + ';';
+  const want = 'var SETS = ' + JSON.stringify(sets.map((x) => [x.name, x.handles, Number(x.percent || setPct)])) + ';';
   if (!cart.includes(want)) throw new Error('shop-cart.js SETS is out of step with shop-sets.json. Expected: ' + want);
 }
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -152,8 +152,11 @@ function page(i) {
   const set = sets.find((x) => x.handles.includes(handle));
   const setItems = set ? set.handles.filter((h) => h !== handle).map((h) => items.find((x) => handleOf(x.url) === h)).filter(Boolean) : [];
   const setFull = set ? set.handles.map((h) => items.find((x) => handleOf(x.url) === h)).filter(Boolean) : [];
+  const pct = set ? Number(set.percent || setPct) : setPct;
+  const setCents = setFull.reduce((a, x) => a + Math.round(Number(x.price) * 100), 0);
+  const setSale = Math.round(setCents * (100 - pct) / 100) / 100;
   const setHtml = set && setItems.length === set.handles.length - 1
-    ? `<h2 class="pp-h" id="set">Complete the ${esc(set.name)}, ${setPct}% off</h2><p class="pp-set">Buy all ${setFull.length} pieces together and ${setPct}% comes off them automatically at checkout: $${money(setFull.reduce((a, x) => a + Number(x.price), 0) * (100 - setPct) / 100)} instead of $${money(setFull.reduce((a, x) => a + Number(x.price), 0))} before shipping and tax.</p><ul class="pp-rel">${setItems.map((x) => `<li><a href="/shop/products/${handleOf(x.url)}"><img src="${esc(x.img)}" alt="${esc(plain(x.alt || x.name))}" width="160" height="200" loading="lazy" decoding="async"/><span>${esc(plain(x.name))}</span><b>${x.from ? 'From $' : '$'}${money(Number(x.price))}</b></a></li>`).join('')}</ul>`
+    ? `<h2 class="pp-h" id="set">Complete the ${esc(set.name)}, ${pct}% off</h2><p class="pp-set">Buy all ${setFull.length} pieces together and ${pct}% comes off them automatically at checkout: $${money(setSale)} instead of $${money(setCents / 100)} before shipping and tax.</p><ul class="pp-rel">${setItems.map((x) => `<li><a href="/shop/products/${handleOf(x.url)}"><img src="${esc(x.img)}" alt="${esc(plain(x.alt || x.name))}" width="160" height="200" loading="lazy" decoding="async"/><span>${esc(plain(x.name))}</span><b>${x.from ? 'From $' : '$'}${money(Number(x.price))}</b></a></li>`).join('')}</ul>`
     : '';
   const book = variants[handle];
   const rows = Array.isArray(book?.variants) ? book.variants : [];
@@ -185,7 +188,7 @@ function page(i) {
   // Delivery panel under the button: what it costs to ship, when it leaves, the Christmas order-by date and returns, before checkout.
   // Sources: free US shipping on $75+ is the Shopify automatic discount (shipping-returns.html, FREE_SHIP in shop-cart.js);
   // 2 to 7 business days is the print partner's stated production window (shipping-returns.html).
-  // Through Dec 8 Eastern the row keeps the December 8 order-by line. Dec 9 through Dec 25 it points to the gift card. After Dec 25 shop-promo.js sets data-xmas="off" and the row hides.
+  // The December 8 order-by date has passed. Through Dec 25 the row points to the gift card. After Dec 25 shop-promo.js sets data-xmas="off" and the row hides.
   const FREE_SHIP = 75;
   const maker = makerOf(i);
   const shipRows = [
@@ -193,7 +196,7 @@ function page(i) {
     i.house
       ? ['Ships', `Directly from ${maker ? esc(maker) : 'its maker'}, on the maker's own schedule. Checks out in the same bag as ShoreList Originals.`]
       : ['Production', 'Made to order, just for you. Most orders ship within 2 to 7 business days, then transit. The delivery estimate for your address shows at checkout.'],
-    ...(i.house ? [] : [['Christmas', '<span class="xmas-order">For Christmas delivery, we recommend ordering by December 8 (US standard shipping). Arrival is not guaranteed.</span><span class="xmas-card">Past the Christmas order-by date? Give the <a href="https://shorelist.myshopify.com/products/shorelist-gift-card">ShoreList Gift Card</a>. It arrives by email, with no shipping wait.</span>', 'pp-xmas']]),
+    ...(i.house ? [] : [['Christmas', 'Past the Christmas order-by date? Give the <a href="https://shorelist.myshopify.com/products/shorelist-gift-card">ShoreList Gift Card</a>. It arrives by email, with no shipping wait. Free US shipping on orders of $75 or more.', 'pp-xmas']]),
     ...(wear ? [['Fit', '<a href="/size-guide">Size guide</a>. Between sizes? Email <a href="mailto:rj@shorelist.net">rj@shorelist.net</a> with your usual size.']] : []),
     i.house
       ? ['Returns', 'Returns depend on the maker, so please contact ShoreList first. <a href="/shipping-returns#beach-house">Details</a>']
@@ -355,7 +358,7 @@ const smPath = path.join(root, 'sitemap.xml');
 let sm = fs.readFileSync(smPath, 'utf8');
 const block = [...items, ...house].map((i) => {
   const handle = handleOf(i.url);
-  return `  <url><loc>${SITE}/shop/products/${handle}</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>`;
+  return `  <url><loc>${SITE}/shop/products/${handle}</loc><lastmod>${todayNY}</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>`;
 }).join('\n');
 const wrapped = `  <!-- product-pages:start -->\n${block}\n  <!-- product-pages:end -->`;
 if (sm.includes('<!-- product-pages:start -->')) {

@@ -69,3 +69,19 @@ if (broken.length) {
   process.exit(1);
 }
 console.log(`ok: ${list.length} shop handles return 200 from Shopify`);
+const { loadProducts, priceProblems } = await import('./check-price-parity.mjs');
+const products = await loadProducts();
+const book = JSON.parse(fs.readFileSync(path.join(root, 'shop-variants.json'), 'utf8'));
+const cat = JSON.parse(fs.readFileSync(path.join(root, 'shop-catalog.json'), 'utf8'));
+const house = JSON.parse(fs.readFileSync(path.join(root, 'shop-beach-house.json'), 'utf8'));
+const priced = [
+  ...(cat.items || []).filter((it) => /myshopify\.com\/products\//.test(it.url || '')),
+  ...(house.items || []).filter((it) => /myshopify\.com\/products\//.test(it.url || '')).map((it) => ({ ...it, house: true })),
+];
+const priceFails = priceProblems({ products, book, items: priced });
+if (priceFails.length) {
+  for (const line of priceFails) console.error(line);
+  console.error(`${priceFails.length} price parity problem${priceFails.length === 1 ? '' : 's'}`);
+  process.exit(1);
+}
+console.log(`ok: ${priced.length} shop cards match live Shopify prices`);

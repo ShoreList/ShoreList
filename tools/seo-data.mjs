@@ -284,12 +284,14 @@ export const CATS = {
   'jet-ski-rentals': {
     h1: 'Jet Ski Rentals near Wilmington, NC',
     title: 'Jet Ski Rentals in Carolina Beach & Wrightsville Beach, NC',
-    desc: 'Jet ski rentals near Wilmington, NC at Carolina Beach and Wrightsville Beach. What you need to know before you ride, and rentals on ShoreList.',
+    desc: 'Jet ski rentals near Wilmington, NC at Carolina Beach and Wrightsville Beach: state age and boater education rules, no-wake zones and the night ban.',
     intro: 'Jet skis are the fastest way to see the waterways behind the islands. Rentals usually launch on the sound side and run along the Intracoastal Waterway, with guided tours available for riders who want to see more.',
     where: 'Carolina Beach and Wrightsville Beach.',
     faq: [
-      ['Do I need a boating license to rent a jet ski in North Carolina?', 'North Carolina requires boater education for younger operators and sets a minimum age for personal watercraft. Rental companies explain the current requirements and provide a safety briefing.'],
-      ['Where can you ride a jet ski near Wilmington?', 'Mostly in the Intracoastal Waterway and the sounds behind the islands, within the area set by the rental company. Watch for no-wake zones.'],
+      ['Do I need a boating license to rent a jet ski in North Carolina?', 'North Carolina has no boating license. Instead, the NC Wildlife Resources Commission says anyone born on or after January 1, 1988 must complete an approved boating education course before operating a vessel with a motor of 10 horsepower or more. Jet ski operators 14 and older need that certificate on board unless an adult 18 or older who meets the requirement rides with them.'],
+      ['How old do you have to be to drive a jet ski in North Carolina?', 'No one under 14 may operate a personal watercraft in North Carolina. Riders who are 14 or 15 need an adult 18 or older aboard, or proof of age and a boating safety certificate with them. Ask the rental company about its own age limit too.'],
+      ['Can you ride a jet ski at night in North Carolina?', 'No. State rules say no one can operate a personal watercraft on state waters between sunset and sunrise.'],
+      ['Where can you ride a jet ski near Wilmington?', 'Mostly in the Intracoastal Waterway and the sounds behind the islands, within the area set by the rental company. Slow to no-wake speed within 100 feet of docks, swimmers, anchored boats and paddlers.'],
     ],
     related: ['paddleboard', 'kayak-tours', 'fishing-charters'],
   },

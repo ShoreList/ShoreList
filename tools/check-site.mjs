@@ -214,7 +214,8 @@ try { const { execFileSync } = await import('node:child_process'); execFileSync(
       if (/Buy the set together and save/.test(html)) bad(file + ': set line present but that set is not in shop-sets.json');
       continue;
     }
-    if (!html.includes(`Buy the set together and save ${setsFile.percent}%.`)) bad(file + ': set line does not match shop-sets.json');
+    const pct = set.percent || setsFile.percent;
+    if (!html.includes(`Buy the set together and save ${pct}%.`)) bad(file + ': set line does not match shop-sets.json');
     for (const handle of set.handles) {
       if (!html.includes('/shop/products/' + handle)) bad(file + ': set piece missing ' + handle);
     }
