@@ -68,6 +68,8 @@ function photoReviewIssues(item, review = {}) {
 test('the storefront has no untracked photo-pair gaps', () => {
   assert.equal(pendingIds.size, pending.length, 'pending items are unique');
   for (const item of records) {
+    // A digital book uses the merchant gallery. It is not a print lookbook pair.
+    if (item.digital === true && !asset(item.lookbook)) continue;
     if (!photoPairValid(item)) assert.ok(pendingIds.has(item.id), item.id + ' is missing an approved pair');
   }
 });
@@ -237,6 +239,7 @@ test('changed storefront media must ship as an approved complete pair', { skip: 
   for (const item of records) {
     const old = prior.get(item.id);
     if (old && JSON.stringify(photoFields(old)) === JSON.stringify(photoFields(item))) continue;
+    if (item.digital === true && !asset(item.lookbook)) continue;
     if (studioFirstHold(item)) continue;
     if (old && STUDIO_FRONT_CORRECTIONS.has(item.id) && onlyStudioChanged(item, old)) continue;
     assert.deepEqual(photoReviewIssues(item, reviews[item.id]), [], item.id + ' needs a reviewed photo pair');

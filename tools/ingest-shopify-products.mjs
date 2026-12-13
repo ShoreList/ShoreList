@@ -118,7 +118,14 @@ for (const s of plan.shelves || []) {
   }
   shelfIds.add(s.id);
 }
-if (WRITE) for (const c of plan.collections || []) if (!collIds.has(c.id)) { cat.collections.push(c); collIds.add(c.id); }
+for (const c of plan.collections || []) {
+  clean(`collection ${c.id} name`, c.name); clean(`collection ${c.id} blurb`, c.blurb);
+  if (!/^[a-z0-9-]+$/.test(c.id || '')) fail(`collection id ${c.id}`);
+  if (collIds.has(c.id)) continue;
+  console.log(`+ collection ${c.id} (${c.name})`);
+  if (WRITE) cat.collections.push(c);
+  collIds.add(c.id);
+}
 
 // ---- items
 const added = [], removed = [];
@@ -163,12 +170,31 @@ for (const e of BEACH_ONLY ? [] : plan.items || []) {
   if (look) item.lookbook = sized(look.file, 1920);
   if (Array.isArray(e.facts) && e.facts.length) item.facts = e.facts;
   if (e.blank) item.blank = e.blank;
-  for (const u of [item.img, item.studio, item.lookbook]) if (u && !CDN.test(u)) fail(`${L}: image url off CDN ${u}`);
+  if (e.digital === true) item.digital = true;
+  if (e.about) { clean(`${L} about`, e.about); item.about = e.about; }
+  if (Array.isArray(e.gallery) && e.gallery.length) {
+    const byFile = new Map(p.images.map((m) => [m.file, m]));
+    const gallery = [];
+    for (const g of e.gallery) {
+      const m = byFile.get(g.file);
+      if (!m) { fail(`${L}: gallery photo ${g.file} is not on the listing`); continue; }
+      clean(`${L} gallery alt ${g.file}`, g.alt);
+      if (/whop/i.test(`${g.file} ${g.alt}`)) fail(`${L}: whop in gallery ${g.file}`);
+      gallery.push({ src: raw(m.file), alt: g.alt, styled: false });
+    }
+    if (gallery.length !== e.gallery.length) fail(`${L}: gallery has ${gallery.length} of ${e.gallery.length} photos`);
+    item.gallery = gallery;
+  }
+  for (const u of [item.img, item.studio, item.lookbook, ...(item.gallery || []).map((g) => g.src)]) {
+    if (u && !CDN.test(u)) fail(`${L}: image url off CDN ${u}`);
+    if (u && /whop/i.test(u)) fail(`${L}: whop in image url ${u}`);
+  }
+  if (/whop/i.test([item.name, item.alt, item.meta, item.cta, item.about].filter(Boolean).join(' '))) fail(`${L}: whop in copy`);
   if (!look && !item.studio) console.log(`  note ${e.handle}: only one mockup, no studio image`);
 
   const unavailable = p.variants.filter((v) => !v.available).length;
   console.log(`+ ${e.handle} -> ${e.shelf}  $${lo}${item.from ? ' (from)' : ''}  ${p.variants.length} variants (${unavailable} unavailable)  ${look ? 'lookbook+' : ''}${mock.length} mockups  variant ids ${p.variants[0].id}..${p.variants[p.variants.length - 1].id}`);
-  added.push({ item, replaces: e.replaces || [], reason: e.reason });
+  added.push({ item, replaces: e.replaces || [], reason: e.reason, variants: p.variants, optionList: p.optionList || [] });
 }
 
 // ---- Beach House (supplier home decor)
@@ -307,7 +333,32 @@ if (WRITE) {
     let last = -1; cat.items.forEach((x, k) => { if (x.shelf === a.item.shelf) last = k; });
     if (last >= 0) cat.items.splice(last + 1, 0, a.item); else cat.items.push(a.item);
   }
-  if (bh) {
+  if (added.some((a) => a.variants)) {
+    const book = JSON.parse(fs.readFileSync(VAR_FILE, 'utf8'));
+    for (const a of added) {
+      if (!a.variants) continue;
+      const vars = a.variants;
+      const names = (a.optionList || []).map((o) => o.name);
+      const options = names.length
+        ? names.map((name, idx) => ({ name, values: [...new Set(vars.map((v) => v.options[idx]).filter(Boolean))] }))
+        : [{ name: 'Title', values: ['Default Title'] }];
+      const lead = (a.item.gallery && a.item.gallery[0] && a.item.gallery[0].src) || '';
+      book[a.item.id] = {
+        options,
+        variants: vars.map((v) => ({
+          id: v.id,
+          title: v.title,
+          options: v.options.length ? v.options : ['Default Title'],
+          price: v.price,
+          available: !!v.available,
+          image: v.image ? raw(v.image) : lead,
+        })),
+      };
+    }
+    fs.writeFileSync(VAR_FILE, JSON.stringify(book));
+  }
+  // A single-handle catalog run must not rewrite Gear and Home or its variant book.
+  if (bh && (!only || house.length)) {
     const order = new Map((bh.items || []).map((e, k) => [e.handle, k]));
     const merged = new Map((houseBook.items || []).map((x) => [x.id, x]));
     for (const it of house) merged.set(it.id, it);

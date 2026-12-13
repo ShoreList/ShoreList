@@ -23,6 +23,7 @@ const BLOCKS = [
   { id: 'shore-gear', cover: 'airlie-oak-wilmington-all-over-print-tote-bag', line: 'Totes, mugs, pillows and can coolers for the boat and the beach.' },
   { id: 'coastal-christmas', cover: 'airlie-oak-framed-art-print-wrightsville-beach-and-wilmington', line: 'A framed print and coastal gifts for a Carolina Christmas.' },
   { id: 'landmarks', cover: 'airlie-oak-framed-art-print-wrightsville-beach-and-wilmington', line: 'A framed print of Wrightsville Beach and Wilmington.' },
+  { id: 'books', cover: 'pirate-history-wilmington-cape-fear', line: 'Digital books. EPUB and PDF, ready after checkout.' },
 ];
 const money = (i) => (i.from === true ? 'From ' : '') + '$' + (Number.isInteger(i.price) ? i.price : i.price.toFixed(2));
 const first = (i) => i.studio || i.img;

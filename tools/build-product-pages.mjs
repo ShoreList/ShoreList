@@ -106,11 +106,20 @@ function page(i) {
     returnFees: 'https://schema.org/FreeReturn',
     merchantReturnLink: `${SITE}/shipping-returns${i.house ? '#beach-house' : '#returns'}`,
   };
-  Object.assign(offer, {
-    priceValidUntil: addDays(todayNY, 30),
-    shippingDetails: shipPolicy,
-    hasMerchantReturnPolicy: returnPolicy,
-  });
+  offer.priceValidUntil = addDays(todayNY, 30);
+  if (i.digital) {
+    offer.hasMerchantReturnPolicy = {
+      '@type': 'MerchantReturnPolicy',
+      applicableCountry: 'US',
+      returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+      merchantReturnDays: 14,
+      returnFees: 'https://schema.org/FreeReturn',
+      merchantReturnLink: `${SITE}/shipping-returns#returns`,
+    };
+  } else {
+    offer.shippingDetails = shipPolicy;
+    offer.hasMerchantReturnPolicy = returnPolicy;
+  }
   if (skuRow) offer.sku = String(skuRow.id);
   const ld = {
     '@context': 'https://schema.org',
@@ -213,7 +222,13 @@ function page(i) {
   // The December 8 order-by date has passed. Through Dec 25 the row points to the gift card. After Dec 25 shop-promo.js sets data-xmas="off" and the row hides.
   const FREE_SHIP = 75;
   const maker = makerOf(i);
-  const shipRows = [
+  const shipRows = i.digital
+    ? [
+      ['Format', 'EPUB ebook for phones, tablets and e-readers, plus a print-ready 6x9 PDF (102 pages).'],
+      ['Delivery', 'Digital download after checkout. Nothing ships.'],
+      ['Returns', 'If a file is broken or not as described, email <a href="mailto:rj@shorelist.net">rj@shorelist.net</a> within 14 days and we will fix it or refund it.'],
+    ]
+    : [
     ['Shipping', price >= FREE_SHIP ? 'Ships free in the US: at $75 or more, this piece covers the free shipping minimum on its own.' : `Free US shipping on orders of $75 or more, applied at checkout. Below that, the cost for your address shows at checkout.`],
     i.house
       ? ['Ships', `Directly from ${maker ? esc(maker) : 'its maker'}, on the maker's own schedule. Checks out in the same bag as ShoreList Originals.`]
@@ -228,12 +243,13 @@ function page(i) {
   const same = (a, b) => String(a || '').split('?')[0].replace(/_\d+x(\.\w+)$/, '$1') === String(b || '').split('?')[0].replace(/_\d+x(\.\w+)$/, '$1');
   const pics = [];
   const addPic = (src, alt, styled, look) => { if (src && /^https:\/\//.test(src) && !deadImages.some((id) => src.includes('/files/' + id)) && !pics.some((x) => same(x.src, src))) pics.push({ src, alt, styled, ...(look && look.fit === 'cover' ? { fit: 'cover', pos: look.pos || '50% 50%' } : {}) }); };
+  const galleryAlt = (src) => { const g = (Array.isArray(i.gallery) ? i.gallery : []).find((x) => x && x.src && same(x.src, src)); return g && g.alt; };
   // Lookbook first (PH1), matching the shop card rule: a distinct img wins, otherwise the lookbook leads.
   const imgIsStudio = !i.img || same(i.img, i.studio || i.img);
   if (i.lookbook && imgIsStudio) addPic(i.lookbook, 'Lookbook image of the ' + plain(i.name), true);
-  addPic(i.img, i.alt || i.name, false, i.house ? i : null);
+  addPic(i.img, galleryAlt(i.img) || i.alt || i.name, false, i.house ? i : null);
   addPic(i.lookbook, 'Lookbook image of the ' + plain(i.name), true);
-  addPic(i.studio, i.alt || i.name, false);
+  addPic(i.studio, galleryAlt(i.studio) || i.alt || i.name, false);
   (Array.isArray(i.gallery) ? i.gallery : []).forEach((g) => g && addPic(g.src, g.alt || i.name, g.styled !== false, i.house ? g : null));
   const colorOpt = book && Array.isArray(book.options) ? book.options.findIndex((o) => /colou?r/i.test(o.name || '')) : -1;
   if (!i.house) rows.forEach((v) => addPic(v.image, plain(i.name) + (colorOpt >= 0 && v.options ? ', ' + v.options[colorOpt] : ''), false));
@@ -241,11 +257,13 @@ function page(i) {
   const thumbHtml = pics.length > 1
     ? `<div class="pp-th" role="group" aria-label="Photos">${pics.map((p, k) => `<button type="button" aria-pressed="${k === 0}" data-src="${esc(sized(p.src, 1200))}" data-alt="${esc(plain(p.alt))}"${i.house ? ` data-fit="${p.fit === 'cover' ? 'cover' : 'contain'}" data-pos="${esc(p.pos || '50% 50%')}"` : ''} aria-label="Photo ${k + 1} of ${pics.length}"><img src="${esc(sized(p.src, 160))}" alt=""${i.house ? lookAttr(p) : ''} width="64" height="80" loading="lazy" decoding="async"/></button>`).join('')}</div>`
     : '';
-  const aiNote = pics.some((p) => p.styled) ? '<p class="pp-ai">Lookbook image created with AI from the real product photo. The other photos show the actual product.</p>' : '';
-  const designText = designEssay({ name: i.name, townName, townBlurb: TOWN[0], facts, house: !!i.house, maker: makerOf(i), about: i.about });
+  const aiNote = pics.some((p) => p.styled)
+    ? '<p class="pp-ai">Lookbook image created with AI from the real product photo. The other photos show the actual product.</p>'
+    : (i.digital ? '<p class="pp-ai">Cover illustration is AI-generated. The text was researched and written with AI assistance and checked against the cited sources.</p>' : '');
+  const designText = designEssay({ name: i.name, townName, townBlurb: TOWN[0], facts, house: !!i.house, maker: makerOf(i), about: i.about, digital: !!i.digital });
   const designWords = designWordCount(designText);
   // Gear and Home pieces with their own `about` copy are held to 90 words of specific text rather than padded to 150.
-  const designMin = i.house && i.about ? 90 : 150;
+  const designMin = (i.house && i.about) || i.digital ? 90 : 150;
   if (designWords < designMin || designWords > 250) throw new Error(handle + ' design words ' + designWords);
   return `<!DOCTYPE html>
 <html lang="en">
@@ -312,7 +330,7 @@ ${factHtml}
 </div>
 </div>
 <section class="pp-more">
-<h2 class="pp-h">${i.house ? 'About this piece' : 'About the design'}</h2>
+<h2 class="pp-h">${i.house ? 'About this piece' : i.digital ? 'About this book' : 'About the design'}</h2>
 <p>${esc(designText)}</p>
 <h2 class="pp-h">About ${i.house ? 'Gear and Home' : esc(townName)}</h2>
 <p>${esc(TOWN[0])} <a href="${TOWN[1]}">${esc(TOWN[2])}</a>.</p>
@@ -373,6 +391,15 @@ if (!only) for (const name of fs.readdirSync(dir)) {
 }
 
 if (only) {
+  const onePath = path.join(root, 'sitemap.xml');
+  let oneSm = fs.readFileSync(onePath, 'utf8');
+  const loc = `${SITE}/shop/products/${only}`;
+  const line = `  <url><loc>${loc}</loc><lastmod>${todayNY}</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>\n`;
+  if (!oneSm.includes(`<loc>${loc}</loc>`)) {
+    if (!oneSm.includes('  <!-- product-pages:end -->')) throw new Error('sitemap is missing the product-pages block');
+    oneSm = oneSm.replace('  <!-- product-pages:end -->', line + '  <!-- product-pages:end -->');
+    fs.writeFileSync(onePath, oneSm);
+  }
   console.log('product page', only);
   process.exit(0);
 }
