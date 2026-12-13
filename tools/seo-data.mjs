@@ -210,13 +210,14 @@ export const CATS = {
   'fat-bike-rentals': {
     h1: 'Fat Bike Rentals near Wilmington, NC',
     title: 'Fat Tire Beach Bike Rentals near Wilmington, NC',
-    desc: 'Fat tire bike rentals for riding the sand near Wilmington, NC. Wide tires built for the beach. Find rentals on ShoreList.',
+    desc: 'Fat tire bike rentals near Wilmington, NC: when bikes are allowed on Wrightsville Beach sand, the best tide to ride, and Pleasure Island trails.',
     intro: 'Fat bikes have wide, low-pressure tires that roll over sand that would stop a normal bike. Riding is easiest at low tide, on the firm sand near the water.',
     where: 'Carolina Beach, Kure Beach and Wrightsville Beach.',
     faq: [
-      ['When is the best time to ride a bike on the beach?', 'Within a couple of hours of low tide, when there is a wide band of hard-packed sand. ShoreList shows the tide for each beach.'],
-      ['Is parking free at the beach?', 'Often, yes. Wrightsville Beach, Carolina Beach and Kure Beach each set their own paid parking seasons, hours and rates, usually paid by app or kiosk. Check the town website before you go and arrive early on summer weekends. Ask the rental shop where to park and where to start your ride.'],
-      ['Are bikes allowed on the beach?', 'Rules vary by town and season. Ask the rental shop which stretches are open to bikes.'],
+      ['Are bikes allowed on the beach at Wrightsville Beach?', 'Yes, with limits. From April 1 to October 1 bikes are not allowed on the beach strand from 10 a.m. to 5 p.m. From October 1 to April 1 they can ride the strand at any time. Bikes with a throttle are not allowed on the strand.'],
+      ['When is the best time to ride a bike on the beach?', 'Within a couple of hours of low tide, when there is a wide band of hard-packed sand near the water. ShoreList shows the tide for each beach.'],
+      ['Can I ride a bike on the beach at Carolina Beach or Kure Beach?', 'Neither town lists a beach bike rule on its visitor pages, so ask the rental shop or the town before you ride on the sand. Inside Carolina Beach State Park, bikes are allowed only on the Fitness Trail off 7th Street.'],
+      ['Is parking free at the beach?', 'Wrightsville Beach, Carolina Beach and Kure Beach each set their own paid parking seasons, hours and rates, usually paid by app or kiosk. Check the town website before you go and ask the rental shop where to park and start your ride.'],
     ],
     related: ['bike-tours', 'ebike-rentals', 'beach-chairs'],
   },
