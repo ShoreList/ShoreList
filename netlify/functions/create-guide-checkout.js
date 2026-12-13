@@ -43,7 +43,11 @@ exports.handler = async (event) => {
   p.set('payment_method_types[0]', 'card');
   p.set('line_items[0][price_data][currency]', 'usd');
   p.set('line_items[0][price_data][product_data][name]', product.title);
-  p.set('line_items[0][price_data][product_data][description]', printItem ? 'Print-ready PDF poster, 18x24 and 24x36 in. Digital product: nothing ships.' : (product.description || 'PDF download, November 2026 edition. Digital product: nothing ships.'));
+  const isHolidayGuide = product.ids.length === 1 && product.ids[0] === 'wilmington-holidays-2026';
+  const pdfDescription = isHolidayGuide
+    ? '15-page PDF download, December 2026 edition. Covers December 7, 2026 through January 1, 2027. Digital product: nothing ships.'
+    : 'PDF download, November 2026 edition. Digital product: nothing ships.';
+  p.set('line_items[0][price_data][product_data][description]', printItem ? 'Print-ready PDF poster, 18x24 and 24x36 in. Digital product: nothing ships.' : (product.description || pdfDescription));
   p.set('line_items[0][price_data][unit_amount]', String(product.cents));
   p.set('line_items[0][quantity]', '1');
   // NC sales tax on digital books and publications: 7% (4.75% state + 2.25% New Hanover County).
