@@ -298,11 +298,13 @@ export const CATS = {
   'golf-cart-rentals': {
     h1: 'Golf Cart Rentals near Wilmington, NC',
     title: 'Golf Cart Rentals in Carolina Beach & Kure Beach, NC',
-    desc: 'Golf cart rentals for Carolina Beach and Kure Beach, NC. The easy way to get around Pleasure Island. Find rentals on ShoreList.',
+    desc: 'Golf cart rentals in Carolina Beach and Kure Beach, NC: why rental carts must be street legal, license and road rules, and the Carolina Beach permit change.',
     intro: 'On Pleasure Island, home to Carolina Beach and Kure Beach, street-legal golf carts are a favorite way to get around. They make short trips to the beach access, the boardwalk and dinner easy, and they are simpler to park than a car.',
     where: 'Carolina Beach and Kure Beach.',
     faq: [
-      ['Are golf carts street legal in Carolina Beach?', 'Registered, street-legal carts are allowed on town roads with lower speed limits. The driver needs a valid driver\'s license, and rental companies explain where carts can and cannot go.'],
+      ['Are golf carts street legal in Carolina Beach?', 'Rental carts there need to be street legal low speed vehicles, registered and insured like a car. Carolina Beach stopped issuing new golf cart permits on July 1, 2023, and only carts that already held one can renew.'],
+      ['Do I need a driver\'s license to drive a rental golf cart?', 'Yes. A street legal low speed vehicle is a registered motor vehicle, so the driver needs a valid driver\'s license. Kure Beach says the driver must be licensed and of legal age, and rental companies can set a higher minimum age.'],
+      ['Which roads can a golf cart use on Pleasure Island?', 'North Carolina allows low speed vehicles on roads posted at 35 mph or less. They can cross a faster road at an intersection but cannot drive along it, so ask the rental company for a route.'],
       ['Can I park a golf cart at the beach access?', 'Carts must use legal parking spaces and paid parking rules still apply in season. Check the town\'s current parking rules.'],
     ],
     related: ['ebike-rentals', 'scooter-rentals', 'walking-tours'],
