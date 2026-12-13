@@ -6,6 +6,8 @@ Format: newest first. Each future entry: date, PR or action, what changed, evide
 
 ## 2026-12-13
 
+- Shop: the Kure Beach collection has one text tile beside the blue crab pieces, linking the free crabbing rules card and the crabbing guide. No new image, and no price or set change. `sw.js` is `sl-v453-2026-12-13`. Rollback: revert this commit and bump `sw.js`.
+
 - Shop: blue crab product pages link the Kure Beach crabbing guide with one line, "Going crabbing at Kure Beach? Read the rules first." The same design-to-guide map also links megalodon, sea turtle, Airlie Oak and sea oats pages to the guide they already use, and it does not add a second line. Prices and set blocks are unchanged. `sw.js` is `sl-v452-2026-12-13`. Rollback: revert this commit and bump `sw.js`.
 
 - Printable: a free 4 x 6 Kure Beach and Carolina Beach crabbing rules card, using the same NC Division of Marine Fisheries facts as the crabbing guide. The guide links the PDF. No prices on the card. `sw.js` is `sl-v451-2026-12-13`. Rollback: revert this commit and bump `sw.js`.
