@@ -4,6 +4,10 @@ Source: `git log origin/main` (308 non-automated commits as of 2026-11-25; the r
 
 Format: newest first. Each future entry: date, PR or action, what changed, evidence (command/exit code), rollback.
 
+## 2026-12-13
+
+- Guide: visiting Masonboro Island, at /guides/masonboro-island-visitor-guide. Linked from the guides hub. /guides still serves the paid PDF shop. The shop link is the Shopify collection loggerhead-sea-turtle-set, which returns 200. `sw.js` is `sl-v437-2026-12-13`. Rollback: revert the squash commit and bump `sw.js`.
+
 ## 2026-12-11
 
 - Gear and Home product pages: each of the 20 pieces now has its own "About this piece" paragraph (about 100 to 120 words), written from the maker's own Shopify description: materials, size, origin, care and how it suits a house near the water, with local places named only where the use is real. It replaces a padded block that repeated the "About Gear and Home" store paragraph word for word, then repeated the Details list and shipping filler to reach 150 words. Source: `about` in `shop-beach-house.json`. The 150-word floor stays for Originals; Gear and Home pieces with their own copy are held to 90. Thin-content gate: 0 product flags before and after. Only the 20 Gear and Home pages are committed (the other pages differ only by the rolling priceValidUntil date). `sw.js` is `sl-v433-2026-12-11`.
