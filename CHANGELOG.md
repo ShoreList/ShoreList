@@ -6,6 +6,8 @@ Format: newest first. Each future entry: date, PR or action, what changed, evide
 
 ## 2026-12-13
 
+- Business: give general project enquiries and the one-time $199 Spotlight pilot separate paths from the first screen. Replace generic portfolio links with three clearly labeled examples of ShoreList’s own tools and pages. Keep the photographed service directory, existing pilot terms and enquiry transport unchanged. No client or conversion claim. Rollback: revert and verify the public page and its enquiry destinations.
+
 - Shore Intelligence design: open up the real coast photo, simplify the beach/events/visit controls, and add one-tap Shop plus Field Guides and Local Experiences links. Preserve calculated daylight and campaign tools unchanged. No cached shell changes; worker unchanged. Rollback: revert and verify served HTML and CSS.
 - Wilmington Holidays guide: show the actual December PDF cover and correct the coverage dates and 15-page count on the guide shelf, product metadata and Christmas guide link. No new artwork, payment or price changes. Revert this change only if needed and retain an accurate guide notice.
 
