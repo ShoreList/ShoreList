@@ -539,19 +539,98 @@
     if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 2500 }); else setTimeout(go, 1200);
   }
 
-  /* sitewide signup: one slim email form above the footer on pages that have no email field */
-  // The homepage ships this band in its HTML (it works without JS); other pages get it built below.
+  /* Sitewide email requests. Formspree receipt is not proof of newsletter enrollment. */
   function wireLead(s) {
-    var f = s.querySelector('form'), i = s.querySelector('input'), m = s.querySelector('.msg'), busy = false;
+    var f = s.querySelector('form');
+    var i = f && f.querySelector('input[type="email"]'), m = s.querySelector('.msg');
+    var b = f && f.querySelector('button[type="submit"]');
+    if (!f || !i || !m || !b || f.getAttribute('data-sl-lead-wired') === 'true') return;
+    f.setAttribute('data-sl-lead-wired', 'true');
+    f.setAttribute('data-sl-lead-managed', 'true');
+    f.setAttribute('action', 'https://formspree.io/f/xeevzzqd');
+    f.setAttribute('method', 'post');
+    f.noValidate = false;
+    i.setAttribute('name', 'email'); i.setAttribute('maxlength', '254'); i.required = true;
+    m.id = 'slLeadMsg'; m.setAttribute('role', 'status'); m.setAttribute('aria-live', 'polite');
+    m.setAttribute('aria-atomic', 'true'); m.setAttribute('tabindex', '-1');
+    var consent = f.querySelector('input[name="consent"]');
+    if (!consent) {
+      var opt = document.createElement('label'); opt.className = 'sl-lead-consent';
+      opt.innerHTML = '<input type="checkbox" name="consent" value="locals-list-v1" required><span>Yes, I want local updates by email.</span>';
+      f.insertBefore(opt, b); consent = opt.querySelector('input');
+    }
+    consent.required = true;
+    var note = s.querySelector('.sl-lead-note');
+    if (!note) {
+      note = document.createElement('p'); note.className = 'sl-lead-note';
+      note.innerHTML = 'This sends a request to ShoreList through Formspree. Email updates begin only after your subscription is confirmed. <a href="/legal">Privacy information</a>.';
+      f.appendChild(note);
+    }
+    note.id = 'slLeadNote';
+    i.setAttribute('aria-describedby', 'slLeadNote slLeadMsg');
+    consent.setAttribute('aria-describedby', 'slLeadNote slLeadMsg');
+    var metadata = { list: 'Locals list', source: location.pathname, _subject: 'ShoreList locals list signup request' };
+    Object.keys(metadata).forEach(function (name) {
+      var field = f.querySelector('input[name="' + name + '"]');
+      if (!field) { field = document.createElement('input'); field.type = 'hidden'; field.name = name; f.appendChild(field); }
+      field.value = metadata[name];
+    });
+    if (typeof IntersectionObserver === 'function') {
+      new IntersectionObserver(function (entries) {
+        document.body.classList.toggle('sl-lead-in-view', entries[0].isIntersecting);
+      }).observe(f);
+    }
+    /* Without these APIs the visible, consent-required native POST stays usable. */
+    if (typeof fetch !== 'function' || typeof AbortController !== 'function') return;
+    var pending = null, accepted = Object.create(null), idleLabel = b.textContent;
+    function say(text, focus) { m.textContent = text; if (focus) m.focus(); }
+    function finish(attempt, text, received) {
+      if (pending !== attempt) return;
+      clearTimeout(attempt.timer); pending = null;
+      b.disabled = attempt.buttonDisabled; b.textContent = idleLabel;
+      i.readOnly = attempt.emailReadOnly; consent.disabled = attempt.consentDisabled;
+      f.removeAttribute('aria-busy');
+      if (received) {
+        accepted[attempt.key] = true; f.reset();
+        if (location.origin === 'https://shorelist.net') track('locals_signup_request_accepted', { form: 'locals_list_request' });
+      }
+      say(text, true);
+    }
+    f.noValidate = true;
     f.addEventListener('submit', function (e) {
-      e.preventDefault(); if (busy) return;
+      e.preventDefault(); if (pending) return;
       var v = (i.value || '').trim();
-      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) { m.textContent = 'Please enter a valid email address.'; i.focus(); return; }
-      busy = true; m.textContent = 'Adding you to the list.';
-      fetch('https://formspree.io/f/xeevzzqd', { method: 'POST', headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' }, body: JSON.stringify({ email: v, list: 'Locals list', source: location.pathname, _subject: 'ShoreList locals list signup' }) })
-        .then(function (r) { if (!r.ok) throw new Error('bad'); m.textContent = 'You’re on the list. Talk soon.'; f.reset(); })
-        .catch(function () { m.textContent = 'That didn’t go through. Please try again in a moment.'; })
-        .then(function () { busy = false; });
+      i.value = v; i.removeAttribute('aria-invalid'); consent.removeAttribute('aria-invalid');
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v) || v.length > 254 || (i.validity && !i.validity.valid)) {
+        i.setAttribute('aria-invalid', 'true'); say('Please enter a valid email address.', false); i.focus(); return;
+      }
+      if (!consent.checked) {
+        consent.setAttribute('aria-invalid', 'true'); say('Please confirm that you want local updates by email.', false); consent.focus(); return;
+      }
+      var key = v.toLowerCase();
+      if (accepted[key]) { say('Your request was already received on this page. Your subscription is not confirmed yet.', true); return; }
+      var attempt = { key: key, controller: new AbortController(), timer: null, buttonDisabled: b.disabled, emailReadOnly: i.readOnly, consentDisabled: consent.disabled };
+      pending = attempt; b.disabled = true; b.textContent = 'Sending request...';
+      i.readOnly = true; consent.disabled = true; f.setAttribute('aria-busy', 'true');
+      say('Sending your request...', false);
+      attempt.timer = setTimeout(function () {
+        finish(attempt, 'We could not confirm receipt in time. Your request may have arrived. Your email is still here if you want to try again.', false);
+        attempt.controller.abort();
+      }, 15000);
+      try {
+        fetch(f.action, {
+          method: 'POST', headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: v, consent: 'locals-list-v1', list: metadata.list, source: metadata.source, _subject: metadata._subject }),
+          signal: attempt.controller.signal, redirect: 'error'
+        }).then(function (r) {
+          if (pending !== attempt) return;
+          if (r.ok) finish(attempt, 'Your request was received. Your subscription is not confirmed yet.', true);
+          else if (r.status === 429) finish(attempt, 'Requests are temporarily limited. Please wait a little before trying again. Your email is still here.', false);
+          else finish(attempt, 'We could not confirm receipt. Your request may have arrived. Your email is still here if you want to try again.', false);
+        }).catch(function () {
+          finish(attempt, 'We could not confirm receipt. Check your connection before trying again. Your request may have arrived, and your email is still here.', false);
+        });
+      } catch (ignored) { finish(attempt, 'We could not send your request. Your email is still here. Please try again.', false); }
     });
   }
   function leadBar() {
@@ -572,22 +651,25 @@
     if (!foot) return;
     var st = document.createElement('style');
     st.textContent = '.sl-lead{position:relative;isolation:isolate;scroll-margin-top:96px;overflow:hidden;background:var(--sl-sand,#D9C7A3);color:#0E1F33;min-height:clamp(440px,38vw,580px);padding:64px 24px;text-align:center;font-family:"DM Sans",system-ui,sans-serif}' +
-      '.sl-lead picture,.sl-lead .bg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}.sl-lead .bg{object-fit:cover;object-position:50% 100%}' +
+      '.sl-lead picture,.sl-lead .bg{position:absolute;inset:0;width:100%;height:100%;z-index:-2}.sl-lead .bg{object-fit:cover;object-position:50% 100%}.sl-lead::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:rgba(244,241,234,.86)}' +
       '.sl-lead h2{font-family:"Libre Caslon Display",Georgia,serif;font-weight:400;font-size:clamp(28px,3.5vw,44px);line-height:1.12;letter-spacing:-.01em;text-wrap:balance;margin:0 0 12px;color:#0E1F33}' +
-      '.sl-lead p{margin:0 auto 24px;max-width:44ch;color:#0E1F33;line-height:1.55;text-wrap:pretty}.sl-lead button:focus-visible,.sl-lead input:focus-visible{outline:2px solid #0E1F33;outline-offset:3px}' +
-      '.sl-lead form{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;max-width:520px;margin:0 auto}' +
-      '.sl-lead input{flex:1;min-width:220px;min-height:48px;padding:12px 16px;border-radius:2px;border:1px solid rgba(14,31,51,.55);background:rgba(244,241,234,.92);color:#0E1F33;font:inherit}' +
-      '.sl-lead input::placeholder{color:rgba(14,31,51,.62)}.sl-lead input:focus{outline:2px solid #0E1F33;outline-offset:2px}' +
+      '.sl-lead p{margin:0 auto 24px;max-width:44ch;color:#0E1F33;line-height:1.55;text-wrap:pretty}.sl-lead button:focus-visible,.sl-lead input:focus-visible,.sl-lead a:focus-visible,.sl-lead .msg:focus{outline:2px solid #0E1F33;outline-offset:3px}' +
+      '.sl-lead form{display:flex;flex-direction:column;gap:12px;max-width:460px;margin:0 auto}' +
+      '.sl-lead input[type=email]{width:100%;min-width:0;min-height:48px;box-sizing:border-box;padding:12px 16px;border-radius:2px;border:1px solid rgba(14,31,51,.55);background:rgba(244,241,234,.92);color:#0E1F33;font:inherit}' +
+      '.sl-lead input::placeholder{color:#3C5263}.sl-lead input:focus{outline:2px solid #0E1F33;outline-offset:2px}' +
+      '.sl-lead .sl-lead-consent{display:flex;align-items:center;gap:12px;min-height:44px;text-align:left;font-size:15px;line-height:1.5;cursor:pointer}.sl-lead input[type=checkbox]{flex:0 0 22px;box-sizing:border-box;min-width:22px;width:22px;min-height:22px;height:22px;margin:0;padding:0;accent-color:#0E1F33}' +
       '.sl-lead button{border:1px solid #0E1F33;border-radius:2px;background:#0E1F33;color:#F4F1EA;font:500 15px "DM Sans",system-ui,sans-serif;letter-spacing:.02em;min-height:48px;padding:12px 24px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}.sl-lead button:hover{background:var(--sl-aqua,#85CED1);border-color:var(--sl-aqua,#85CED1);color:#0E1F33}' +
       '.sl-lead .msg{flex-basis:100%;min-height:1.4em;margin:8px 0 0;color:#0E1F33;font-weight:500;font-size:13px}' +
+      '.sl-lead .sl-lead-note{font-size:13px;margin:0;max-width:none;text-align:left}.sl-lead .sl-lead-note a{color:#0E1F33;text-decoration:underline;text-underline-offset:3px}.sl-lead button:disabled{cursor:wait;opacity:.8}' +
       '.sl-lead .cr{position:absolute;right:12px;bottom:12px;margin:0;padding:4px 8px;border-radius:2px;background:rgba(14,31,51,.72);font:400 .75rem var(--sl-font-mono,"DM Mono",ui-monospace,"SFMono-Regular",Menlo,monospace);letter-spacing:.04em;color:#F4F1EA}' +
       '@media(min-width:769px){.sl-lead{padding:96px 24px}}@media(max-width:520px){.sl-lead form{flex-direction:column;align-items:stretch}.sl-lead input{min-width:0}.sl-lead button{width:100%}}' +
+      '@media(max-width:640px){body.sl-lead-in-view .cpal:has(.cpal-btn[aria-expanded="false"]):not(:focus-within){opacity:0;pointer-events:none}}' +
       '.sl-lead .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}';
     document.head.appendChild(st);
-    var s = document.createElement('section'); s.className = 'sl-lead'; s.id = 'locals-list'; s.setAttribute('aria-label', 'Email signup');
+    var s = document.createElement('section'); s.className = 'sl-lead'; s.id = 'locals-list'; s.setAttribute('aria-label', 'Request local updates');
     var pic = '<picture><source media="(max-width:640px)" type="image/avif" srcset="/img/coast/sunset-gulls-tall-480.avif 480w, /img/coast/sunset-gulls-tall-768.avif 768w, /img/coast/sunset-gulls-tall-1080.avif 1080w" sizes="100vw"><source media="(max-width:640px)" type="image/webp" srcset="/img/coast/sunset-gulls-tall-480.webp 480w, /img/coast/sunset-gulls-tall-768.webp 768w, /img/coast/sunset-gulls-tall-1080.webp 1080w" sizes="100vw"><source type="image/avif" srcset="/img/coast/sunset-gulls-wide-768.avif 768w, /img/coast/sunset-gulls-wide-1200.avif 1200w, /img/coast/sunset-gulls-wide-1512.avif 1512w" sizes="100vw"><img class="bg" src="/img/coast/sunset-gulls-wide-1200.webp" srcset="/img/coast/sunset-gulls-wide-768.webp 768w, /img/coast/sunset-gulls-wide-1200.webp 1200w, /img/coast/sunset-gulls-wide-1512.webp 1512w" sizes="100vw" width="1512" height="640" alt="" loading="lazy" decoding="async"></picture>';
-    s.innerHTML = pic + '<h2>Get the locals’ list</h2><p>One email when new tours, events and shop drops go live around Wilmington and the beaches. Unsubscribe any time.</p>' +
-      '<form id="slLead" novalidate><label class="sr" for="slLeadEmail">Email address</label><input id="slLeadEmail" type="email" name="email" inputmode="email" autocomplete="email" placeholder="you@email.com" required/><button type="submit">Sign me up</button><p class="msg" role="status" aria-live="polite"></p></form><p class="cr">Photo: RJ Brideau, ShoreList</p>';
+    s.innerHTML = pic + '<h2>Get local updates</h2><p>Request news about tours, events and shop drops around Wilmington and the beaches.</p>' +
+      '<form id="slLead" action="https://formspree.io/f/xeevzzqd" method="post" data-sl-lead-managed="true"><label class="sr" for="slLeadEmail">Email address</label><input id="slLeadEmail" type="email" name="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="you@email.com" required/><button type="submit">Request updates</button><p class="msg" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></p></form><p class="cr">Photo: RJ Brideau, ShoreList</p>';
     var surf = document.querySelector('.sl-surf');
     foot.parentNode.insertBefore(s, surf || foot);
     wireLead(s);
@@ -648,7 +730,7 @@
     }).observe(document.body, { childList: true, subtree: true });
   }
 
-  function init() { build(); load(); leadBar(); ambient(); scheduleFix(); }
+  function init() { build(); if (typeof fetch === 'function') load(); leadBar(); ambient(); scheduleFix(); }
   // Search button, install prompt, newsletter strip and click tracking are not needed for first paint: build them when the browser is idle (at most 2.5 s after the page is ready).
   function later() { (window.requestIdleCallback || function (f) { return setTimeout(f, 800); })(init, { timeout: 2500 }); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', later); else later();

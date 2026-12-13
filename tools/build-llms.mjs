@@ -1,6 +1,133 @@
 // Builds llms-full.txt (plain-text digest of the site for AI crawlers and assistants).
 import fs from 'node:fs';
+import path from 'node:path';
+import { randomUUID } from 'node:crypto';
 import { CATS } from './seo-data.mjs';
+
+// Scoped copy corrections must not regenerate unrelated guide, event or legal text.
+// Matching is intentionally limited to requested URLs: the full digest legitimately
+// contains multiple non-page tour rows that share a category URL.
+const args = process.argv.slice(2);
+if (args.length) {
+  try {
+    if (args.length !== 1 || !args[0].startsWith('--page-urls=')) {
+      throw new Error('Usage: node tools/build-llms.mjs [--page-urls=/business,/advertise,/why-shorelist]');
+    }
+    const urls = args[0].slice('--page-urls='.length).split(',');
+    if (urls.some(url => !/^\/(?:[a-z0-9][a-z0-9._~-]*(?:\/[a-z0-9][a-z0-9._~-]*)*)?$/.test(url))) {
+      throw new Error('--page-urls must contain nonempty, canonical root-relative paths without queries, fragments or whitespace');
+    }
+    if (new Set(urls).size !== urls.length) throw new Error('--page-urls contains a duplicate URL');
+
+    const index = JSON.parse(fs.readFileSync('search-index.json', 'utf8'));
+    if (!index || !Array.isArray(index.items)) throw new Error('search-index.json must contain an items array');
+    const pages = urls.map(url => {
+      const matches = index.items.filter(item => item && item.url === url);
+      if (!matches.length) throw new Error('Unknown page URL in search-index.json: ' + url);
+      if (matches.length !== 1) throw new Error('Duplicate requested URL in search-index.json: ' + url);
+      const item = matches[0];
+      if (item.t !== 'page') throw new Error('Requested URL is not a page entry: ' + url);
+      if (typeof item.title !== 'string' || !item.title.trim() || /[\u0000-\u001f\u007f\u2028\u2029]/.test(item.title)) {
+        throw new Error('Page title must be nonempty single-line text: ' + url);
+      }
+      if ((item.sub != null && typeof item.sub !== 'string') || /[\u0000-\u0008\u000e-\u001f\u007f]/.test(item.sub || '')) {
+        throw new Error('Page summary must be text without control characters: ' + url);
+      }
+      return { url, line: `- ${item.title}: ${String(item.sub || '').replace(/\s+/g, ' ')} https://shorelist.net${url}` };
+    });
+
+    const destination = path.resolve('llms-full.txt');
+    const original = fs.readFileSync(destination);
+    const lines = [];
+    // Byte offsets allow unselected text, mixed line endings and even unrelated
+    // non-UTF-8 bytes to survive exactly; only selected entry text is encoded anew.
+    for (let start = 0; start < original.length;) {
+      const lf = original.indexOf(10, start);
+      const end = lf < 0 ? original.length : lf + 1;
+      const contentEnd = lf < 0 ? end : (lf > start && original[lf - 1] === 13 ? lf - 1 : lf);
+      lines.push({ start, end, contentEnd, text: original.subarray(start, contentEnd).toString('utf8'), eol: original.subarray(contentEnd, end) });
+      start = end;
+    }
+    const startHeading = '## Experiences and pages';
+    const endHeading = '## Guides and answers by activity';
+    function boundary(heading) {
+      const matches = lines.map((line, index) => ({ line, index })).filter(entry => entry.line.text.trim() === heading);
+      if (matches.length !== 1) throw new Error('Expected exactly one section boundary: ' + heading);
+      if (matches[0].line.text !== heading) throw new Error('Malformed section boundary: ' + heading);
+      return matches[0].index;
+    }
+    const first = boundary(startHeading);
+    const last = boundary(endHeading);
+    if (last <= first) throw new Error('Experiences and pages section boundaries are out of order');
+    const section = lines.slice(first + 1, last);
+    if (section.some(line => /^\s*##(?:\s|$)/.test(line.text))) {
+      throw new Error('Unexpected section boundary inside Experiences and pages');
+    }
+
+    const edits = [];
+    const missing = [];
+    for (const page of pages) {
+      const absolute = 'https://shorelist.net' + page.url;
+      const occurrences = [];
+      for (const line of section) {
+        // The final URL identifies the generated entry; a summary can legitimately
+        // mention another page without turning that reference into a duplicate row.
+        const matches = Array.from(line.text.matchAll(/https:\/\/shorelist\.net\/[^\s]*/g));
+        const url = matches.length ? matches[matches.length - 1][0] : '';
+        if (url === absolute || url === absolute + '/' || url.startsWith(absolute + '?') || url.startsWith(absolute + '#')) {
+          occurrences.push({ line, url });
+        }
+      }
+      if (occurrences.length > 1) throw new Error('Duplicate requested URL in existing digest section: ' + page.url);
+      if (!occurrences.length) { missing.push(page.line); continue; }
+      const occurrence = occurrences[0], line = occurrence.line;
+      const trailing = (line.text.match(/[ \t]*$/) || [''])[0];
+      if (occurrence.url !== absolute || !line.text.startsWith('- ') || !line.text.endsWith(absolute + trailing)) {
+        throw new Error('Malformed existing digest entry for requested URL: ' + page.url);
+      }
+      const replacement = Buffer.from(page.line + trailing, 'utf8');
+      if (!original.subarray(line.start, line.contentEnd).equals(replacement)) {
+        edits.push({ start: line.start, end: line.contentEnd, replacement });
+      }
+    }
+    if (missing.length) {
+      let insertion = last;
+      while (insertion > first + 1 && !lines[insertion - 1].text.trim()) insertion--;
+      const eol = lines[first].eol.toString('ascii');
+      if (eol !== '\n' && eol !== '\r\n') throw new Error('Unsupported section line ending');
+      edits.push({ start: lines[insertion].start, end: lines[insertion].start, replacement: Buffer.from(missing.join(eol) + eol, 'utf8') });
+    }
+    edits.sort((a, b) => a.start - b.start);
+    const parts = [];
+    let cursor = 0;
+    for (const edit of edits) {
+      if (edit.start < cursor) throw new Error('Overlapping scoped digest edits');
+      parts.push(original.subarray(cursor, edit.start), edit.replacement);
+      cursor = edit.end;
+    }
+    parts.push(original.subarray(cursor));
+    const updated = Buffer.concat(parts);
+    if (updated.equals(original)) {
+      console.log('llms-full.txt scoped pages: no changes');
+    } else {
+      // Validate everything before writing; rename a complete same-directory file
+      // so a validation, write or rename failure cannot truncate the current digest.
+      const temporary = destination + '.' + randomUUID() + '.tmp';
+      try {
+        fs.writeFileSync(temporary, updated, { flag: 'wx', mode: fs.statSync(destination).mode & 0o777 });
+        fs.renameSync(temporary, destination);
+      } finally {
+        fs.rmSync(temporary, { force: true });
+      }
+      console.log('llms-full.txt scoped pages:', urls.join(', '), '(' + missing.length + ' added)');
+    }
+    process.exit(0);
+  } catch (error) {
+    console.error('build-llms:', error.message);
+    process.exit(1);
+  }
+}
+
 const idx = JSON.parse(fs.readFileSync('search-index.json', 'utf8')).items || [];
 const cat = JSON.parse(fs.readFileSync('shop-catalog.json', 'utf8')).items || [];
 const L = [];
