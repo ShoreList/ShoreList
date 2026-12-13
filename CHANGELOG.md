@@ -6,6 +6,8 @@ Format: newest first. Each future entry: date, PR or action, what changed, evide
 
 ## 2026-12-13
 
+- Shop: the seven framed art prints each add one gift line under the set or pair block, linking the matching $14 PDF guide. The free guide lines stay. `sw.js` is `sl-v469-2026-12-13`. Rollback: revert this commit and bump `sw.js`.
+
 - Guides and printables: a last-minute gift line shows through December 24, 2026 Eastern, then hides. It links the $35 three-guide pack. `sw.js` is `sl-v468-2026-12-13`. Rollback: revert this commit and bump `sw.js`.
 
 - Homepage: the map is gone. Under the hero, a coastal launchpad, a 30-second day and gift matcher, and a shop with real prices. `sw.js` is `sl-v467-2026-12-13`. Rollback: revert this commit and bump `sw.js`.
