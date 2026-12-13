@@ -1,5 +1,7 @@
 import { answer } from './ask.js';
 import { LIST_SEGMENTS, EXPLORE_SEGMENTS, ranked, groupedForDo, bookable, matchPlaces, ratingText, categoryLabel, count } from './places.js';
+import { toursById, dateStrip, firstOpenDate, openSlots, longDate, money, moneyExact, meetLine, mapsUrl, checkDetails, MAX_PARTY } from './booking.js';
+import { canSignIn, signIn } from './auth.js';
 
 const SITE = 'https://shorelist.net';
 const FEED = `${SITE}/.netlify/functions/app-today`;
@@ -25,7 +27,8 @@ const store = {
   },
 };
 
-const state = { market: 'wilmington-nc', town: '', feed: null, index: null, places: [], saved: [], exploreSeg: 'do', listSeg: 'beaches', tripsSeg: 'upcoming' };
+const state = { market: 'wilmington-nc', town: '', feed: null, index: null, places: [], saved: [], exploreSeg: 'do', listSeg: 'beaches', tripsSeg: 'upcoming', tours: new Map(), mine: {}, guest: {} };
+const platform = cap && cap.getPlatform ? cap.getPlatform() : 'web';
 
 function open(url) {
   const abs = url.startsWith('http') ? url : SITE + url;
@@ -69,6 +72,11 @@ async function loadPlaces() {
   state.places = j?.places || [];
 }
 
+async function loadTours() {
+  // The same public tour table the website's booking widget reads; the server re-checks everything at checkout.
+  state.tours = toursById(await getJSON(`${SITE}/operators-public.json`, 'data/operators-public.json'));
+}
+
 async function loadIndex() {
   // Fresh listings from the site, with a copy bundled in the app for first launch offline.
   state.index = await getJSON(`${SITE}/search-index.json`, 'data/search-index.json');
@@ -79,7 +87,8 @@ const bookmark = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v1
 function isSaved(url) { return state.saved.some((s) => s.url === url); }
 function card(it) {
   const pressed = isSaved(it.url);
-  return `<li class="card"><a href="${esc(it.url)}" data-open><span class="t">${esc(it.title)}</span>${it.sub ? `<span class="s">${esc(it.sub)}</span>` : ''}</a>
+  const link = it.place ? `data-place="${esc(it.place)}"` : 'data-open';
+  return `<li class="card"><a href="${esc(it.url)}" ${link}><span class="t">${esc(it.title)}</span>${it.sub ? `<span class="s">${esc(it.sub)}</span>` : ''}</a>
   <button class="save" data-save='${esc(JSON.stringify({ title: it.title, sub: it.sub || '', url: it.url }))}' aria-pressed="${pressed}" aria-label="${pressed ? 'Remove from' : 'Add to'} saved">${bookmark}</button></li>`;
 }
 function eventItem(e) { return { title: e.title, sub: [e.venue || e.area, e.schedule].filter(Boolean).join(' · '), url: e.url }; }
@@ -109,7 +118,7 @@ function renderTodayPlaces() {
   $('#todayRanks').innerHTML = top.rows.slice(0, 3).map((p, i) => rankRow(p, top.reviewed ? i + 1 : 0)).join('');
   $('#todayList3').hidden = !top.rows.length;
   const b = bookable(state.places, 3);
-  $('#bookList').innerHTML = b.map((p) => card({ title: p.name, sub: [p.area, p.bookable.length > 1 ? `${p.bookable.length} tours` : p.bookable[0].name].join(' · '), url: p.url || SITE })).join('');
+  $('#bookList').innerHTML = b.map((p) => card({ title: p.name, sub: [p.area, p.bookable.length > 1 ? `${p.bookable.length} tours` : p.bookable[0].name].join(' · '), url: p.url || SITE, place: p.id })).join('');
   $('#todayBook').hidden = !b.length;
 }
 
@@ -119,12 +128,12 @@ function placeRow(p, withKind = false) {
   const area = p.area && p.area !== p.name ? p.area : '';
   const eyebrow = [area, withKind ? categoryLabel(p.categories?.[0]) : ''].filter(Boolean).join(' · ');
   const line = p.bookable?.length ? 'Book on ShoreList' : '';
-  return `<li class="prow"><a href="${esc(p.url || p.website || SITE)}" data-open>
+  return `<li class="prow"><a href="${esc(p.url || p.website || SITE)}" data-place="${esc(p.id)}">
     ${eyebrow ? `<span class="e">${esc(eyebrow)}</span>` : ''}<span class="t">${esc(p.name)}</span>${line ? `<span class="s">${esc(line)}</span>` : ''}</a></li>`;
 }
 function rankRow(p, n) {
   const area = p.area && p.area !== p.name ? p.area : '';
-  return `<li class="rrow"><a href="${esc(p.url || p.website || SITE)}" data-open>
+  return `<li class="rrow"><a href="${esc(p.url || p.website || SITE)}" data-place="${esc(p.id)}">
     ${n ? `<span class="n" aria-label="Number ${n}">${n}</span>` : ''}<span class="b">${area ? `<span class="e">${esc(area)}</span>` : ''}<span class="t">${esc(p.name)}</span></span>
     <span class="r">${esc(ratingText(p))}</span></a></li>`;
 }
@@ -176,6 +185,256 @@ function renderSaved() {
   $('#savedEmpty').hidden = state.saved.length > 0;
 }
 
+// ---------- place detail, booking and reviews ----------
+// One detail view over the tabs, with a back stack. Each screen re-renders from state, so
+// Back always returns to what the person last saw.
+const stack = [];
+let currentTab = 'today';
+const stars = (n) => '★'.repeat(n) + '☆'.repeat(5 - n);
+function placeById(id) { return state.places.find((p) => p.id === id); }
+function kindLabel(p) {
+  if (p.kind === 'beach') return 'Beach';
+  if (p.kind === 'landmark') return 'Landmark';
+  return categoryLabel(p.categories?.[0]) || 'Experience';
+}
+function showDetail(screen) {
+  stack.push(screen);
+  drawDetail();
+}
+function replaceDetail(screen) {
+  stack.pop();
+  showDetail(screen);
+}
+function drawDetail() {
+  const top = stack[stack.length - 1];
+  const d = $('#detail');
+  if (!top) { d.hidden = true; d.innerHTML = ''; go(currentTab); return; }
+  document.querySelectorAll('.pane[data-tab]').forEach((p) => { p.hidden = true; });
+  d.hidden = false;
+  d.innerHTML = `<button type="button" class="back" data-back><span aria-hidden="true">‹</span> Back</button>` + top.render();
+  top.after?.();
+  $('#view').focus({ preventScroll: true });
+  window.scrollTo(0, 0);
+}
+function back() {
+  if (!stack.length) return false;
+  stack.pop();
+  drawDetail();
+  return true;
+}
+
+// Place detail: eyebrow, Caslon name, rating, actions, tours to book, reviews.
+function placeScreen(id) {
+  const scr = { id, reviews: null, error: '' };
+  scr.render = () => {
+    const p = placeById(id);
+    if (!p) return `<p class="note">${state.places.length ? 'This place is no longer listed.' : 'Loading.'}</p>`;
+    const area = p.area && p.area !== p.name ? p.area : '';
+    const mine = state.mine[id];
+    const n = count(p);
+    const site = p.url || p.website;
+    const tours = (p.bookable || []).map((b) => ({ b, t: state.tours.get(b.id) }));
+    const reviewBtn = mine ? 'Edit review' : n ? 'Write a review' : 'Be the first to review';
+    return `<p class="eyebrow">${esc([kindLabel(p), area].filter(Boolean).join(' · '))}</p>
+      <h1>${esc(p.name)}</h1>
+      <p class="rating">${n ? `<span aria-label="${Number(p.rating.average).toFixed(1)} out of 5 stars">${esc(ratingText(p))}</span>` : 'No reviews yet'}</p>
+      ${p.blurb && !tours.length ? `<p class="lede">${esc(p.blurb)}</p>` : ''}
+      <div class="acts">
+        <button type="button" data-href="${esc(mapsUrl(p, platform))}">Directions</button>
+        ${site ? `<button type="button" data-href="${esc(site)}">${p.url ? 'On ShoreList' : 'Website'}</button>` : ''}
+        <button type="button" data-save='${esc(JSON.stringify({ title: p.name, sub: area || kindLabel(p), url: site || SITE, place: p.id }))}' aria-pressed="${isSaved(site || SITE)}">${isSaved(site || SITE) ? 'Saved' : 'Save'}</button>
+      </div>
+      ${tours.length ? `<h2>Book</h2><ul class="trows">${tours.map(({ b, t }) => `<li><button type="button" data-tour="${esc(b.id)}" data-from="${esc(p.id)}">
+        <span class="t">${esc(t?.business || b.name)}</span><span class="s">${t ? `${esc(money(t.priceCents))} ${esc(t.priceLabel || '')}` : 'Book on shorelist.net'}</span></button></li>`).join('')}</ul>` : ''}
+      <h2>Reviews</h2>
+      ${scr.flash ? `<p class="ok" role="status">${esc(scr.flash)}</p>` : ''}
+      ${mine ? `<div class="mine"><p class="k">${mine.status === 'pending' ? 'Being checked' : 'Your review'}</p>
+        <p class="stars" aria-label="${mine.rating} out of 5 stars">${stars(mine.rating)}</p><p>${esc(mine.text)}</p>
+        ${mine.status === 'pending' ? '<p class="note">Held for a quick check before it shows. Only you can see it until then.</p>' : ''}</div>` : ''}
+      ${scr.reviews == null ? `<p class="note">${scr.error ? esc(scr.error) : 'Loading reviews.'}</p>`
+        : scr.reviews.length ? `<ul class="revs">${scr.reviews.filter((r) => r.id !== mine?.id).map((r) => reviewRow(r, p)).join('')}</ul>`
+        : mine ? '' : '<p class="note">No reviews yet.</p>'}
+      <button type="button" class="more" data-review="${esc(p.id)}">${reviewBtn}</button>`;
+  };
+  scr.after = () => {
+    if (scr.loading || scr.reviews != null) return;
+    scr.loading = true;
+    getJSON(`${API}/places/${encodeURIComponent(id)}?city=${encodeURIComponent(state.market)}`).then((j) => {
+      scr.loading = false;
+      if (j?.place) { const i = state.places.findIndex((x) => x.id === id); if (i >= 0) state.places[i] = Object.assign({}, state.places[i], j.place); }
+      if (j?.reviews) scr.reviews = j.reviews;
+      else scr.error = navigator.onLine === false ? "You're offline. Reviews load when you're back online." : 'Reviews could not load just now.';
+      if (stack[stack.length - 1] === scr) drawDetail();
+    });
+  };
+  return scr;
+}
+
+function reviewRow(r, p) {
+  const when = new Date(r.at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  return `<li class="rev"><p class="stars" aria-label="${r.rating} out of 5 stars">${stars(r.rating)}</p>
+    <p class="meta">${esc(when)}${r.edited ? ' · Edited' : ''}${r.verifiedVisit && p.bookable?.length ? ' · Verified visit' : ''}</p>
+    <p>${esc(r.text)}</p>
+    <button type="button" class="link" data-report="${esc(r.id)}" data-place-id="${esc(p.id)}">Report</button></li>`;
+}
+
+// Sign in once per session; the ID token goes in the Authorization header.
+let token = null;
+async function ensureToken() {
+  if (token) return token;
+  if (!canSignIn()) return null;
+  token = await signIn();
+  return token;
+}
+async function postJSON(path, body, auth) {
+  const headers = { 'content-type': 'application/json', accept: 'application/json' };
+  if (auth) headers.authorization = `Bearer ${auth}`;
+  try {
+    const r = await fetch(`${API}/${path}`, { method: 'POST', headers, body: JSON.stringify(body) });
+    let j = {};
+    try { j = await r.json(); } catch { j = {}; }
+    return { status: r.status, body: j };
+  } catch {
+    return { status: 0, body: { error: navigator.onLine === false ? "You're offline. Try again when you're back online." : 'That did not go through. Please try again.' } };
+  }
+}
+
+// Review: stars and a few sentences. The service's own sentence is shown for every outcome.
+function reviewScreen(id) {
+  const p = placeById(id);
+  const mine = state.mine[id];
+  const scr = { rating: mine?.rating || 0, text: mine?.text || '', msg: '', busy: false };
+  scr.render = () => `<p class="eyebrow">${esc(p.name)}</p><h1>${mine ? 'Edit review' : 'Your review'}</h1>
+    <form id="revForm" class="form">
+      <fieldset class="starpick"><legend>Your rating</legend>
+        ${[1, 2, 3, 4, 5].map((n) => `<label><input type="radio" name="rating" value="${n}"${scr.rating === n ? ' checked' : ''}><span aria-hidden="true">${n <= scr.rating ? '★' : '☆'}</span><span class="sr">${n} ${n === 1 ? 'star' : 'stars'}</span></label>`).join('')}
+      </fieldset>
+      <label for="revText">What should people know?</label>
+      <textarea id="revText" maxlength="2000" rows="6">${esc(scr.text)}</textarea>
+      <p class="note"><span id="revCount">${scr.text.length}/2000</span> · At least 20 characters.</p>
+      <p class="err" role="alert">${esc(scr.msg)}</p>
+      <button type="submit" class="primary"${scr.busy ? ' disabled' : ''}>${scr.busy ? 'Posting' : 'Post review'}</button>
+    </form>`;
+  scr.after = () => {
+    $('#revText').addEventListener('input', (e) => { scr.text = e.target.value; $('#revCount').textContent = `${scr.text.length}/2000`; });
+    $('#revForm').addEventListener('change', (e) => { if (e.target.name === 'rating') { scr.rating = +e.target.value; scr.text = $('#revText').value; drawDetail(); } });
+    $('#revForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      scr.text = $('#revText').value;
+      if (!scr.rating) { scr.msg = 'Pick a rating from 1 to 5 stars.'; return drawDetail(); }
+      if (scr.text.trim().length < 20) { scr.msg = 'Tell people a little more (at least 20 characters).'; return drawDetail(); }
+      scr.busy = true; scr.msg = ''; drawDetail();
+      let auth;
+      try { auth = await ensureToken(); } catch { auth = null; }
+      if (!auth) { scr.busy = false; scr.msg = 'Sign in to post your review. Your words are kept.'; return drawDetail(); }
+      const r = await postJSON('reviews', { city: state.market, placeId: id, rating: scr.rating, text: scr.text.trim() }, auth);
+      scr.busy = false;
+      if (r.status === 201 || r.status === 202) {
+        state.mine[id] = { id: r.body.review?.id, rating: scr.rating, text: scr.text.trim(), status: r.body.status || (r.status === 202 ? 'pending' : 'live') };
+        await store.set('myReviews', JSON.stringify(state.mine));
+        tap();
+        stack.pop();
+        const top = stack[stack.length - 1];
+        if (top) { top.reviews = null; top.flash = r.body.message; }
+        return drawDetail();
+      }
+      if (r.status === 401) token = null;
+      scr.msg = r.status === 503 ? 'Reviews are paused for now.' : r.body.error || 'That did not go through. Please try again.';
+      drawDetail();
+    });
+  };
+  return scr;
+}
+function signInNeeded() {
+  return { render: () => `<h1>Sign in to review</h1><p class="lede">${platform === 'android'
+    ? 'Writing reviews on Android opens with Google sign-in, coming soon. Reading them works now.'
+    : 'Reviews are written in the ShoreList app on iPhone, with Sign in with Apple.'}</p>` };
+}
+
+// Booking 1: date, time and guests.
+function bookScreen(tourId, placeId) {
+  const t = state.tours.get(tourId);
+  const scr = { date: '', slot: '', party: 2 };
+  if (!t) return { render: () => `<h1>Book on ShoreList</h1><p class="lede">This tour books on shorelist.net for now.</p><button type="button" class="more" data-href="${esc(placeById(placeId)?.url || SITE)}">Open on ShoreList</button>` };
+  scr.date = firstOpenDate(t.schedule);
+  scr.render = () => {
+    const days = dateStrip(t.schedule);
+    const slots = scr.date ? openSlots(t.schedule, scr.date) : [];
+    if (!slots.includes(scr.slot)) scr.slot = slots.length === 1 ? slots[0] : '';
+    const later = scr.date && !days.some((d) => d.date === scr.date);
+    const p = placeById(placeId);
+    return `<p class="eyebrow">${esc([categoryLabel(p?.categories?.[0]), t.operator].filter(Boolean).join(' · '))}</p>
+      <h1>${esc(t.business)}</h1>
+      ${t.title ? `<p class="lede">${esc(t.title)}</p>` : ''}
+      ${t.tags?.length ? `<p class="facts">${esc(t.tags.join(' · '))}</p>` : ''}
+      <p class="price">${esc(money(t.priceCents))} <span>${esc(t.priceLabel || '')}</span></p>
+      <h2>Date</h2>
+      <div class="strip" role="radiogroup" aria-label="Date">${days.map((d) => `<button type="button" role="radio" data-date="${d.date}" aria-checked="${d.date === scr.date}"${d.slots.length ? '' : ' disabled'} aria-label="${esc(longDate(d.date))}${d.slots.length ? '' : ', no tours'}">
+        <span class="dw">${d.dow}</span><span class="dn">${d.day}</span><span class="dm">${d.slots.length ? d.mon : 'No tours'}</span></button>`).join('')}</div>
+      ${later ? `<p class="note">Next open date: ${esc(longDate(scr.date))}.</p>` : ''}
+      ${!scr.date ? '<p class="note">No open dates in the next two months. New dates are added as the guide sets them.</p>' : `
+      <h2>Time</h2>
+      <ul class="slots" role="radiogroup" aria-label="Time">${slots.map((s) => `<li><button type="button" role="radio" data-slot="${esc(s)}" aria-checked="${s === scr.slot}">${esc(s)}</button></li>`).join('')}</ul>
+      <h2>Guests</h2>
+      <div class="stepper"><button type="button" data-party="-1" aria-label="One fewer guest"${scr.party <= 1 ? ' disabled' : ''}>−</button><span aria-live="polite">${scr.party} ${scr.party === 1 ? 'guest' : 'guests'}</span><button type="button" data-party="1" aria-label="One more guest"${scr.party >= MAX_PARTY ? ' disabled' : ''}>+</button></div>
+      <div class="bar"><p>${scr.party} × ${esc(money(t.priceCents))}, before tax <b>${esc(moneyExact(t.priceCents * scr.party))}</b></p>
+      <button type="button" class="primary" data-continue${scr.slot ? '' : ' disabled'}>${scr.slot ? 'Continue' : 'Choose a time'}</button></div>`}`;
+  };
+  scr.pick = (k, v) => { if (k === 'date') { scr.date = v; scr.slot = ''; } if (k === 'slot') scr.slot = v; if (k === 'party') scr.party = Math.min(MAX_PARTY, Math.max(1, scr.party + v)); drawDetail(); };
+  scr.next = () => showDetail(detailsScreen(t, scr.date, scr.slot, scr.party));
+  return scr;
+}
+
+// Booking 2: your details, then Stripe's secure page. The app never sends a price.
+function detailsScreen(t, date, slot, party) {
+  const g = state.guest;
+  const scr = { msg: '', busy: false };
+  const meet = meetLine(t.note);
+  scr.render = () => `<p class="eyebrow">${esc(t.business)}</p><h1>Your details</h1>
+    <p class="lede">${esc(longDate(date))} at ${esc(slot)} · ${party} ${party === 1 ? 'guest' : 'guests'}</p>
+    ${meet ? `<p class="note">${esc(meet)}.</p>` : ''}
+    <form id="guestForm" class="form" autocomplete="on">
+      <label for="gName">Full name</label><input id="gName" name="name" autocomplete="name" value="${esc(g.name || '')}" required>
+      <label for="gEmail">Email</label><input id="gEmail" name="email" type="email" autocomplete="email" inputmode="email" value="${esc(g.email || '')}" required>
+      <label for="gPhone">Phone (optional)</label><input id="gPhone" name="phone" type="tel" autocomplete="tel" value="${esc(g.phone || '')}">
+      <p class="sum">${party} × ${esc(money(t.priceCents))}, before tax <b>${esc(moneyExact(t.priceCents * party))}</b></p>
+      <p class="note">Tax and the total show on the secure checkout page before you pay.</p>
+      ${t.note ? `<h2>Before you book</h2><p class="small">${esc(t.note)}</p>` : ''}
+      <p class="err" role="alert">${esc(scr.msg)}</p>
+      <button type="submit" class="primary"${scr.busy ? ' disabled' : ''}>${scr.busy ? 'Opening checkout' : 'Continue to secure checkout'}</button>
+      <p class="note center">Apple Pay, Google Pay or card on Stripe's secure page</p>
+    </form>`;
+  scr.after = () => $('#guestForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const v = { name: $('#gName').value.trim(), email: $('#gEmail').value.trim(), phone: $('#gPhone').value.trim() };
+    state.guest = v;
+    store.set('guest', JSON.stringify(v));
+    scr.msg = checkDetails(v);
+    if (scr.msg) return drawDetail();
+    scr.busy = true; drawDetail();
+    const plat = platform === 'ios' || platform === 'android' ? platform : 'app';
+    const r = await postJSON('book', { city: state.market, tourId: t.id, date, timeSlot: slot, partySize: party, guestName: v.name, guestEmail: v.email, guestPhone: v.phone, platform: plat });
+    scr.busy = false;
+    if (r.status === 200 && r.body.url) {
+      tap();
+      open(r.body.url);
+      return replaceDetail(openedScreen(t, date, slot, party, r.body.url));
+    }
+    scr.msg = r.status === 409 ? 'Booking opens soon in this city.' : r.body.error || 'Checkout could not be started. Please try again.';
+    drawDetail();
+  });
+  return scr;
+}
+
+// Booking 3 until the booking lookup exists: checkout is open; Stripe sends the receipt.
+function openedScreen(t, date, slot, party, url) {
+  return { render: () => `<p class="eyebrow">${esc(t.business)}</p><h1>Finish on the secure page.</h1>
+    <p class="lede">${esc(longDate(date))} at ${esc(slot)} · ${party} ${party === 1 ? 'guest' : 'guests'}</p>
+    <p>The receipt comes by email from Stripe once you pay.</p>
+    <button type="button" class="primary" data-href="${esc(url)}">Open checkout again</button>
+    <button type="button" class="more" data-done>Done</button>` };
+}
+
 // ---------- tabs ----------
 // Today, Explore, The List, Trips, and Search or ask. On iOS the system tab bar
 // (ShoreNav) owns selection and tells the page; elsewhere the Material bar does.
@@ -183,7 +442,12 @@ const TABS = ['today', 'explore', 'list', 'trips', 'search'];
 let nativeTabs = false;
 function go(tab, fromNative = false) {
   if (!TABS.includes(tab)) tab = 'today';
-  document.querySelectorAll('.pane').forEach((p) => { p.hidden = p.dataset.tab !== tab; });
+  currentTab = tab;
+  stack.length = 0;
+  const d = $('#detail');
+  d.hidden = true;
+  d.innerHTML = '';
+  document.querySelectorAll('.pane[data-tab]').forEach((p) => { p.hidden = p.dataset.tab !== tab; });
   document.querySelectorAll('.tabs [data-go]').forEach((b) => {
     if (b.dataset.go === tab) b.setAttribute('aria-current', 'page');
     else b.removeAttribute('aria-current');
@@ -262,6 +526,34 @@ function fillPlaces() {
 document.addEventListener('click', async (e) => {
   const a = e.target.closest('[data-open]');
   if (a) { e.preventDefault(); tap(); return open(a.getAttribute('href')); }
+  const pl = e.target.closest('[data-place]');
+  if (pl) { e.preventDefault(); tap(); return showDetail(placeScreen(pl.dataset.place)); }
+  if (e.target.closest('[data-back]')) { tap(); return back(); }
+  if (e.target.closest('[data-done]')) { tap(); stack.length = 0; return drawDetail(); }
+  const tr = e.target.closest('[data-tour]');
+  if (tr) { tap(); return showDetail(bookScreen(tr.dataset.tour, tr.dataset.from)); }
+  const top = stack[stack.length - 1];
+  const bd = e.target.closest('[data-date]');
+  if (bd && top?.pick) { tap(); return top.pick('date', bd.dataset.date); }
+  const bs = e.target.closest('[data-slot]');
+  if (bs && top?.pick) { tap(); return top.pick('slot', bs.dataset.slot); }
+  const bp = e.target.closest('[data-party]');
+  if (bp && top?.pick) { tap(); return top.pick('party', +bp.dataset.party); }
+  if (e.target.closest('[data-continue]') && top?.next) { tap(); return top.next(); }
+  const rv = e.target.closest('[data-review]');
+  if (rv) { tap(); return showDetail(canSignIn() ? reviewScreen(rv.dataset.review) : signInNeeded()); }
+  const rp = e.target.closest('[data-report]');
+  if (rp) {
+    tap();
+    if (!canSignIn()) { rp.textContent = 'Sign in on iPhone to report'; rp.disabled = true; return; }
+    let auth;
+    try { auth = await ensureToken(); } catch { auth = null; }
+    if (!auth) return;
+    const r = await postJSON(`reviews/${encodeURIComponent(rp.dataset.report)}/report`, { city: state.market, placeId: rp.dataset.placeId }, auth);
+    rp.textContent = r.status === 202 ? 'Reported. Thank you.' : r.body.error || 'That did not go through.';
+    rp.disabled = true;
+    return;
+  }
   const s = e.target.closest('[data-save]');
   if (s) {
     tap();
@@ -270,6 +562,7 @@ document.addEventListener('click', async (e) => {
     await store.set('saved', JSON.stringify(state.saved));
     document.querySelectorAll('[data-save]').forEach((b) => { const u = JSON.parse(b.dataset.save).url; b.setAttribute('aria-pressed', String(isSaved(u))); });
     if (!$('[data-tab=trips]').hidden) renderSaved();
+    if (stack.length) drawDetail();
     return;
   }
   const h = e.target.closest('[data-href]');
@@ -307,7 +600,8 @@ $('#placeSheet').addEventListener('close', async () => {
   renderTodayPlaces();
 });
 
-// Deep links from widgets, the watch and Siri: shorelist://ask?q=..., shorelist://today
+// Deep links from widgets, the watch and Siri: shorelist://ask?q=..., shorelist://today,
+// shorelist://place?id=..., shorelist://book?tour=...&place=...
 function route(url) {
   try {
     const u = new URL(url);
@@ -315,11 +609,17 @@ function route(url) {
     const alias = { ask: 'search', saved: 'trips' };
     const tab = alias[where] || where;
     if (tab === 'search') { go('search'); if (u.searchParams.get('q')) ask(u.searchParams.get('q')); }
+    else if (tab === 'place' && u.searchParams.get('id')) { stack.length = 0; showDetail(placeScreen(u.searchParams.get('id'))); }
+    else if (tab === 'book' && u.searchParams.get('tour')) {
+      stack.length = 0;
+      (state.tours.size ? Promise.resolve() : loadTours()).then(() => showDetail(bookScreen(u.searchParams.get('tour'), u.searchParams.get('place') || '')));
+    }
     else if (TABS.includes(tab)) go(tab);
   } catch { /* ignore malformed links */ }
 }
 if (P.App) {
   P.App.addListener('appUrlOpen', (d) => route(d.url));
+  P.App.addListener('backButton', () => { if (!back() && currentTab !== 'today') go('today'); });
   P.App.addListener('resume', () => { pendingAsk(); loadFeed().then(renderToday); });
 }
 
@@ -347,11 +647,14 @@ async function pendingAsk() {
   state.market = (await store.get('market')) || state.market;
   state.town = (await store.get('town')) || '';
   try { state.saved = JSON.parse((await store.get('saved')) || '[]'); } catch { state.saved = []; }
+  try { state.mine = JSON.parse((await store.get('myReviews')) || '{}'); } catch { state.mine = {}; }
+  try { state.guest = JSON.parse((await store.get('guest')) || '{}'); } catch { state.guest = {}; }
   const cached = await store.get('feedCache');
   if (cached) { try { state.feed = JSON.parse(cached); renderToday(); } catch { /* stale cache */ } }
-  await Promise.all([loadFeed(), loadIndex(), loadPlaces()]);
+  await Promise.all([loadFeed(), loadIndex(), loadPlaces(), loadTours()]);
   renderToday();
   renderTodayPlaces();
+  if (stack.length) drawDetail();
   const cur = TABS.find((t) => !$(`[data-tab=${t}]`).hidden);
   if (cur === 'explore') renderExplore();
   if (cur === 'list') renderList();

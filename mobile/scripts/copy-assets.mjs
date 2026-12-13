@@ -10,6 +10,8 @@ for (const f of ['libre-caslon-display-400-latin.woff2', 'dm-sans-400-latin.woff
 cpSync(`${root}search-index.json`, `${www}data/search-index.json`);
 // Places for Explore and The List; the live API adds ratings.
 cpSync(`${root}data/places/wilmington-nc.json`, `${www}data/places-wilmington-nc.json`);
+// Tours, prices and schedules for booking: the same public file the website's booking widget reads.
+cpSync(`${root}operators-public.json`, `${www}data/operators-public.json`);
 // Capacitor's own JS: it adds registerPlugin to the native bridge, so the page
 // can reach Preferences, Haptics, speech, widgets and the system tab bar.
 mkdirSync(`${www}vendor`, { recursive: true });
