@@ -44,7 +44,7 @@ body.shop nav.sl-hdr{position:sticky;top:0;z-index:60}
 nav.sl-hdr .sl-tools button{min-height:44px;min-width:44px;padding:0 12px;border:0;background:none;color:#F4F1EA;font:500 .76rem var(--sans);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
 nav.sl-hdr .sl-tools button:hover{opacity:.8}
 nav.sl-hdr .sl-tools svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-/* seven shop links: below 1241 px they fold into the burger so Search and Bag always stay in view */
+/* eight shop links: below 1241 px they fold into the burger so Search and Bag always stay in view */
 nav.sl-hdr.shop-nav .sl-tools{flex:none}nav.sl-hdr.shop-nav .sl-tools button{white-space:nowrap}
 @media (min-width:921px) and (max-width:1240px){
  nav.sl-hdr.shop-nav .sl-burger{display:block}
@@ -65,7 +65,7 @@ nav.sl-hdr.shop-nav .sl-tools{flex:none}nav.sl-hdr.shop-nav .sl-tools button{whi
 .hero-txt{padding:48px var(--gut) 36px}
 .hero h1{font-family:var(--serif);font-size:clamp(2.5rem,9.5vw,3.4rem);margin:16px 0 18px;max-width:14ch}
 .hero p.lead{font-family:system-ui,sans-serif;font-size:1.0625rem;max-width:44ch}
-.hero-cta{margin-top:28px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:28px}
 .hero-img{aspect-ratio:4/5;max-height:80vh;overflow:hidden;background:var(--sand)}
 .hero-img img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
 a.hero-img{display:block;color:inherit;text-decoration:none}

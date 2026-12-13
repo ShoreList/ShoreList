@@ -7,6 +7,11 @@ Rules: `AGENTS.md`. Each task is independently testable. "Files" lists the only 
 
 Legend: P0 launch-critical (do before 5 PM Thu), P1 this week, P2 soon, P3 hygiene. Approval column: **none** (engineering, merge per AGENTS rule 1), **owner** (needs RJ), **authorized** (reversible Shopify copy/SEO/merchandising).
 
+### T-books Dedicated Books storefront at /shop/books
+- Owner: Grok/cursor/shop-books-storefront-cd04
+- Files: `shop/books/index.html`, `shop.html`, `tools/build-shop-static.mjs`, `tools/build-search-index.mjs`, `sitemap.xml`, `search-index.json`, `sw.js`, `CHANGELOG.md`, `CODEX_TASKS.md`.
+- Do: coastal Books page for digital editions and paperback editions in production. Book 1 is the live $13.99 EPUB and 6x9 PDF. No invented paperback price, ISBN, or buy button.
+
 - Owner: Grok/feat/beach-merch-strip. Shop the beach collection merch strip on beaches.html, masonboro-island.html, and carolina-beach-boardwalk.html.
 
 ### T-25 Things-to-do collection merch strips
