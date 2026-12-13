@@ -13,6 +13,9 @@ const PAGES = [
   ['/shop.html', { performance: 90, accessibility: 98, 'best-practices': 90, seo: 100 }],
   ['/events.html', { performance: 90, accessibility: 98, 'best-practices': 90, seo: 100 }],
   ['/things-to-do/ghost-tours.html', { performance: 90, accessibility: 95, 'best-practices': 90, seo: 100 }],
+  ['/where-to-stay.html', { performance: 90, accessibility: 95, 'best-practices': 90, seo: 100 }],
+  ['/wilmington-nc-faq.html', { performance: 90, accessibility: 95, 'best-practices': 90, seo: 100 }],
+  ['/wilmington-weather.html', { performance: 90, accessibility: 95, 'best-practices': 90, seo: 100 }],
 ];
 const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json', '.txt': 'text/plain' };
 const csp = (fs.readFileSync('_headers', 'utf8').match(/Content-Security-Policy: (.*)/) || [])[1];
@@ -54,6 +57,11 @@ for (const [p, floors] of PAGES) {
     const lcpPhases = lcpDetails[1]?.items?.map(({ phase, timing }) => [phase, Math.round(timing)]);
     const slowTasks = j.audits['long-tasks']?.details?.items?.slice(0, 3).map(({ url, duration }) => [url, Math.round(duration)]);
     console.log('Performance details', JSON.stringify({ candidate, image, lcpPhases, slowTasks }));
+  }
+  if (got.accessibility < floors.accessibility) {
+    const ids = (j.categories.accessibility.auditRefs || []).map((r) => r.id);
+    const failed = ids.filter((id) => j.audits[id] && j.audits[id].score === 0).map((id) => [id, (j.audits[id].details?.items || []).slice(0, 3).map((it) => it.node?.selector || '')]);
+    console.log('Accessibility details', JSON.stringify(failed));
   }
   for (const [k, min] of Object.entries(floors)) if (got[k] < min) fails.push(`${p}: ${k} ${got[k]} is under the floor of ${min}`);
 }
