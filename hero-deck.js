@@ -61,7 +61,9 @@
     live = x;
     function telem(k, v) { var el = d.querySelector('[data-telem="' + k + '"]'); if (el && v) el.textContent = v; }
     telem('air', Math.round(x.temp) + '\u00b0');
-    telem('water', x.waterF != null ? Math.round(x.waterF) + '\u00b0' : '');
+    telem('water', x.waterF != null ? (est ? '~' : '') + Math.round(x.waterF) + '\u00b0' : '');
+    var launchPlace = d.querySelector('[data-telem-place]');
+    if (launchPlace) launchPlace.setAttribute('data-loaded', '');
     telem('surf', x.waveFt != null ? x.waveFt.toFixed(1) + ' ft' : '');
     try { d.dispatchEvent(new CustomEvent('shore:hud', { detail: { air: Math.round(x.temp) } })); } catch (e) {}
   }
