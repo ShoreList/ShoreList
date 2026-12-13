@@ -1193,6 +1193,18 @@
   status = 302
 
 [[redirects]]
+  from = "/downtown-wilmington"
+  to = "/downtown"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/surf-report"
+  to = "/surf"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/downtown"
   to = "/downtown.html"
   status = 200

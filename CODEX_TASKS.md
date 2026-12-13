@@ -2,10 +2,35 @@
 
 Rules: `AGENTS.md`. Each task is independently testable. "Files" lists the only files the task may touch; two agents never hold overlapping files at once. Claim a task by adding `Owner: <agent>/<branch>` on your branch's copy. "Impact" is ESTIMATE or HYPOTHESIS unless stated. Launch: Thu 2026-11-26 5 PM ET.
 
+### ATL-BIZ-PILOT Defined Spotlight enquiry offer (PR #617 continuation)
+- Owner: ChatGPT/fix/spotlight-pilot-root-integration, preserving PR #617's short written intake and regression-test intent under the owner's engineering delegation.
+- Files: `business.html`, `advertise.html`, `business-offers.css`, `business.js`, `tools/test-business-inquiry.cjs`; one CI test step, the two truthful offer keyword entries, generated sitemap dates, cache version and additive release records.
+- Scope: the approved one-business $199 pilot for five customer-supplied finished-video placements. One video on one agreed Instagram or TikTok channel counts as one placement; publishing on both uses two. No filming, editing, automatic renewal or audience/results guarantee. Enquiry only; identity, access, capacity, rights, dates, accepted scope and payment readiness must be confirmed before invoice/payment. Existing signed agreements stay unchanged.
+- Acceptance: independent exact-revision review at least 95 overall and 90 per applicable category; baseline defect reproduction, 18 regression tests, mobile/keyboard/contrast review, no misleading confirmation or duplicated lead events, CI, hosted parity and verified production. Commercial lift remains UNKNOWN.
+- Next: prove the authorized internal enquiry receipt and pilot operating readiness, then measure genuine customer interest. The legacy Why ShoreList comparison and separate website/logo offers require their own truthful-scope review. Never add unsupported services merely to pass an outdated keyword check.
+
+### ATL-001 Reliable Shore Report signup requests
+- Owner: ChatGPT/fix/weekly-signup-receipt-reliability, continuing the earlier private weekly-receipt draft. Root serializes the narrow shared-file integration under the owner's December 13 continuation authorization; preserve unrelated PR work and release holds.
+- Files: `weekly.html`, `weekly-signup.js`, `shore-plus.js`, `tools/test-weekly-signup.cjs`; one test step in `.github/workflows/check.yml`; cache version, additive release records and generated sitemap dates.
+- Scope: native POST, explicit email opt-in, request receipt without a subscription claim, duplicate/timeout/late-response recovery, accepted-request analytics without personal data, accessible signup text and a smaller rendition of the existing licensed mobile photo. No provider, account, subscription or pricing change.
+- Acceptance: reproduce baseline defects, dedicated 17-case tests, actual shared capture-listener check, mobile/keyboard/contrast review, matched performance evidence, independent exact-revision review, CI and fresh production parity. Newsletter enrollment and welcome delivery remain unverified.
+
 ### T-book-1 Ingest Book 1, Pirate History
 - Owner: Grok/cursor/book-1-pirate-history-14d4. Live on shorelist.myshopify.com as pirate-history-wilmington-cape-fear, $13.99, digital EPUB and PDF, four gallery images. Ingested with `--allow-no-lookbook` into the Books collection on /shop. Not a physical made-to-order piece.
 
 Legend: P0 launch-critical (do before 5 PM Thu), P1 this week, P2 soon, P3 hygiene. Approval column: **none** (engineering, merge per AGENTS rule 1), **owner** (needs RJ), **authorized** (reversible Shopify copy/SEO/merchandising).
+
+### T-books Dedicated Books storefront at /shop/books
+- Owner: Grok/cursor/shop-books-storefront-cd04
+- Files: `shop/books.html`, `shop.html`, `tools/build-shop-static.mjs`, `tools/build-search-index.mjs`, `sitemap.xml`, `search-index.json`, `sw.js`, `CHANGELOG.md`, `CODEX_TASKS.md`.
+- Do: coastal Books page for digital editions and paperback editions in production. Book 1 is the live $13.99 EPUB and 6x9 PDF. No invented paperback price, ISBN, or buy button.
+
+### T-books-route Accessible canonical Books route (PR #620 continuation)
+- Owner: ChatGPT/fix/books-route-root-integration, continuing Grok/cursor/shop-books-direct-200-cd04 under the owner's engineering takeover.
+- Files: `shop/books.html` (renamed from `shop/books/index.html`), `sw.js`, `sitemap.xml`, `CODEX_TASKS.md`, `CHANGELOG.md`.
+- Do: serve `/shop/books` directly and give all four existing gallery radio controls accessible names. Preserve the existing product, price, artwork, checkout targets and all preceding newsletter fixes.
+- Evidence: independent source review 97/100; 75/75 browser assertions across 320/390/1280 with JavaScript on and off; three matched mobile runs per version retain performance 100 and improve accessibility 95 to 100. Final integration, CI and hosted/production parity are required before release. Revenue and paid delivery remain UNKNOWN.
+- Impact: HYPOTHESIS, fewer accessibility and navigation obstacles on the existing book purchase path. No new book publication or catalog change.
 
 - Owner: Grok/feat/beach-merch-strip. Shop the beach collection merch strip on beaches.html, masonboro-island.html, and carolina-beach-boardwalk.html.
 

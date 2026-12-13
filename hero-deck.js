@@ -59,12 +59,10 @@
     });
     hud.classList.add('is-live');
     live = x;
-    var surfBadge = d.querySelector('[data-launch="surf"]');
-    if (surfBadge) {
-      var bits = [Math.round(x.temp) + '\u00b0'];
-      if (x.waveFt != null) bits.push(x.waveFt.toFixed(1) + ' ft');
-      surfBadge.textContent = bits.join(' \u00b7 ');
-    }
+    function telem(k, v) { var el = d.querySelector('[data-telem="' + k + '"]'); if (el && v) el.textContent = v; }
+    telem('air', Math.round(x.temp) + '\u00b0');
+    telem('water', x.waterF != null ? Math.round(x.waterF) + '\u00b0' : '');
+    telem('surf', x.waveFt != null ? x.waveFt.toFixed(1) + ' ft' : '');
     try { d.dispatchEvent(new CustomEvent('shore:hud', { detail: { air: Math.round(x.temp) } })); } catch (e) {}
   }
   function verdictFor(x) {

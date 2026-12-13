@@ -59,7 +59,7 @@
   function intentOf(q) {
     var s = String(q || '').toLowerCase();
     var has = function (re) { return re.test(s); };
-    if (has(/build my day|plan my day|day in wilmington|build a day/)) return 'day';
+    if (has(/build my day|plan my day|day in wilmington|build a day|build my wilmington day/)) return 'day';
     if (has(/\bhistory\b|historic|fort fisher|battleship|uss north|1898|gullah|geechee|lumina|cornwallis|moores creek|blockade|screen gems|hollywood|airlie|greenfield/)) return 'history';
     if (has(/\b(kid|kids|child|children|family|families)\b/)) return 'kids';
     if (has(/\b(date|romantic|dinner|anniversary)\b/) || has(/date night/)) return 'date';
