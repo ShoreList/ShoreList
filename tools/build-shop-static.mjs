@@ -20,7 +20,7 @@ let html = fs.readFileSync('shop.html', 'utf8');
 const BLOCKS = [
   { id: 'local-icons', cover: 'the-pelican-embroidered-crewneck-carolina-beach', line: 'One small mark per beach town, on crewnecks, tees and caps.' },
   { id: 'shore-gear', cover: 'airlie-oak-wilmington-all-over-print-tote-bag', line: 'Totes, mugs, pillows and can coolers for the boat and the beach.' },
-  { id: 'coastal-christmas', cover: 'airlie-oak-wilmington-ceramic-ornament', line: 'Ornaments and gifts for a Carolina Christmas.' },
+  { id: 'coastal-christmas', cover: 'airlie-oak-framed-art-print-wrightsville-beach-and-wilmington', line: 'A framed print and coastal gifts for a Carolina Christmas.' },
   { id: 'landmarks', cover: 'airlie-oak-framed-art-print-wrightsville-beach-and-wilmington', line: 'A framed print of Wrightsville Beach and Wilmington.' },
 ];
 const money = (i) => (i.from === true ? 'From ' : '') + '$' + (Number.isInteger(i.price) ? i.price : i.price.toFixed(2));
@@ -38,7 +38,7 @@ const collections = BLOCKS.filter((b) => cat.collections.some((c) => c.id === b.
 // ShoreList. Shown as its own section on /shop after the Originals, never as an Originals collection tile.
 const house = Array.isArray(houseBook.items) ? houseBook.items : [];
 const houseById = new Map(house.map((i) => [i.id, i]));
-const HOUSE_BAND = ['handwoven-alpaca-throw-blanket-copper-navy-camilo-kallpa-collection', 'coastal-blue-silk-velvet-ikat-throw-pillow-cover-16-x-24', 'ciragan-turkish-towel-neutral-cotton-linen', 'adventure-set'];
+const HOUSE_BAND = ['ciragan-turkish-towel-neutral-cotton-linen', 'ahlat-cotton-linen-towel', 'surf-poncho-changing-robe-lightweight-turkish-towel', 'navy-blue-gray-seafoam-five-stripe-rope-basket'];
 const houseHandle = (u) => (String(u || '').match(/\/products\/([a-z0-9-]+)/i) || [])[1] || '';
 const houseRooms = (houseBook.rooms || []).filter((r) => house.some((i) => i.room === r.id));
 // a group shows only when it has pieces
@@ -55,12 +55,7 @@ const shopifyCollections = [
 collections.push(...shopifyCollections);
 
 const WB_FEAT = (cat.startHere || []).filter((id) => byId.get(id) && !retired.has(id));
-const FIRST_SCREEN = [
-  'sea-oats-carolina-coast-kiss-cut-vinyl-sticker-3-inch',
-  'wrightsville-can-cooler',
-  'wrightsville-ornament-2026',
-  'airlie-oak-wilmington-all-over-print-zip-pouch',
-];
+const FIRST_SCREEN = [];
 const start = (cat.startHere || []).map((id) => byId.get(id)).filter((i) => i && !retired.has(i.id)).slice(0, 9);
 const firstScreen = FIRST_SCREEN.map((id) => byId.get(id)).filter((i) => i && !retired.has(i.id)).slice(0, 4);
 const wbFeat = WB_FEAT.map((id) => byId.get(id)).filter((i) => i && !retired.has(i.id));
@@ -112,7 +107,7 @@ const catLinks = liveCategories().map((c) => `<a href="/shop/${esc(c.id)}">${esc
 if (html.includes('<!--SHOP-STATIC:cats-->')) put('cats', catLinks ? `<nav class="shop-cats" aria-label="Shop by category"><span>Shop by</span>${catLinks}</nav>` : '');
 put('collections', `<div class="cblocks" id="cblocks">${collections.join('')}</div>`);
 put('wbfeat', wbCards.join('\n'));
-put('cards', cards.join('\n'));
+put('cards', cards.length ? `<div class="hero-start-h"><h2 id="featH">Gifts under $35</h2><a class="tlink" href="#results" id="featAll">Shop everything</a></div>\n<div class="grid hero-start-grid" id="featGrid">\n${cards.join('\n')}\n</div>` : '');
 if (html.includes('<!--SHOP-STATIC:beachhouse-->')) put('beachhouse', houseBand);
 put('lcp', lcp);
 // The ShoreList Gift Card band and its styles (tools/gift-card.mjs, shared with the Christmas and Gear and Gifts pages).
