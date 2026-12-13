@@ -28,7 +28,7 @@ test('daylight starts offline and the visual is a credited local asset', () => {
   assert(html.includes('data-si-daylight-controls hidden'));
   assert(html.includes('data-si-daylight-result hidden'));
   assert(html.includes('not observed conditions, tides, or a swimming advisory'));
-  assert(html.includes('Coastal photography by ShoreList'));
+  assert(html.includes('ShoreList photography'));
   for (const src of [...html.matchAll(/(?:src|srcset)="(\/img\/[^"]+)"/g)].flatMap(m=>m[1].split(/, +/).map(p=>p.split(' ')[0]))) assert(existsSync(new URL('..' + src, import.meta.url)), src);
   assert(css.includes('prefers-reduced-transparency:reduce'));
 });
@@ -39,6 +39,13 @@ test('destinations are real ShoreList pages and founder narrative stays in scope
   }
   assert(html.includes('RJ Brideau, founder of ShoreList'));
   assert(!/late to ai|taskbot market/i.test(html));
+});
+
+test('one-tap Shop and an accessible continuation shelf expose real on-site routes', () => {
+  assert(html.includes('class="si-source-link si-nav-shop" href="/shop">Shop'));
+  const discover = html.split('aria-label="More ShoreList destinations"')[1]?.split('</nav>')[0];
+  assert.deepEqual([...discover.matchAll(/href="([^"]+)"/g)].map(m=>m[1]), ['/shop','/guides','/things-to-do']);
+  for (const link of ['/shop','/guides','/things-to-do']) assert(existsSync(new URL('..'+link+'.html',import.meta.url)) || existsSync(new URL('..'+link+'/index.html',import.meta.url)), link);
 });
 
 test('discoverable canonical, sitemap and publisher metadata agree', () => {

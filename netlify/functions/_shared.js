@@ -280,7 +280,7 @@ const GUIDES = {
   'wilmington-in-three-days': { title: 'Wilmington in Three Days', cents: 1400, file: 'wilmington-in-three-days.pdf', pages: 16 },
   'wilmington-with-kids':     { title: 'Wilmington with Kids', cents: 1400, file: 'wilmington-with-kids.pdf', pages: 17 },
   'winter-in-wilmington':     { title: 'Winter in Wilmington', cents: 1400, file: 'winter-in-wilmington.pdf', pages: 16 },
-  'wilmington-holidays-2026': { title: "Wilmington Holidays 2026", cents: 1400, file: 'wilmington-holidays-2026.pdf', pages: 17 },
+  'wilmington-holidays-2026': { title: "Wilmington Holidays 2026", cents: 1400, file: 'wilmington-holidays-2026.pdf', pages: 15 },
   'dog-friendly-wilmington': { title: "Dog-Friendly Wilmington", cents: 1400, file: 'dog-friendly-wilmington.pdf', pages: 21 },
   'free-and-low-cost-wilmington': { title: "Free & Low-Cost Wilmington", cents: 1400, file: 'free-and-low-cost-wilmington.pdf', pages: 17 },
   'day-trips-from-wilmington': { title: "Day Trips from Wilmington", cents: 1400, file: 'day-trips-from-wilmington.pdf', pages: 20 },
