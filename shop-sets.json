@@ -1,5 +1,5 @@
 {
-  "note": "The list mirrors the live Shopify automatic discounts as of 2026-12-13. A set's percent is the discount when every piece is in the order. Sets without their own percent use the file percent. Kure Beach Lifeguard Set is expired. Carolina Beach Lifeguard Stand Weekender is the lifeguard tee and the dad hat, not the old rope cap and mug set. Thirteen more rows are the live 2-item 10% pair discounts. They do not replace the 15% Pelican Layers Set or the 12% Kure Beach Blue Crab Gift Set.",
+  "note": "The list mirrors the live Shopify automatic discounts as of 2026-12-13. A set's percent is the discount when every piece is in the order. Sets without their own percent use the file percent. Kure Beach Lifeguard Set is expired. Carolina Beach Lifeguard Stand Weekender is the lifeguard tee and the dad hat, not the old rope cap and mug set. Sixteen more rows are the live 2-item 10% pair discounts. They do not replace the 15% Pelican Layers Set or the 12% Kure Beach Blue Crab Gift Set.",
   "percent": 10,
   "sets": [
     {
@@ -188,6 +188,33 @@
       "handles": [
         "kure-beach-scallop-shell-printed-canvas-tote-bag",
         "wrightsville-beach-scallop-shell-printed-garment-dyed-tee"
+      ]
+    },
+    {
+      "id": "blue-crab-print-beanie",
+      "name": "Blue Crab Print and Beanie",
+      "pair": true,
+      "handles": [
+        "kure-beach-blue-crab-framed-art-print",
+        "the-blue-crab-cuffed-beanie-kure-beach"
+      ]
+    },
+    {
+      "id": "blue-crab-tote-rope-cap",
+      "name": "Blue Crab Tote and Rope Cap",
+      "pair": true,
+      "handles": [
+        "the-blue-crab-canvas-tote-kure-beach",
+        "the-blue-crab-rope-cap-kure-beach"
+      ]
+    },
+    {
+      "id": "blue-crab-print-corduroy-cap",
+      "name": "Blue Crab Print and Corduroy Cap",
+      "pair": true,
+      "handles": [
+        "kure-beach-blue-crab-framed-art-print",
+        "the-blue-crab-corduroy-cap-kure-beach"
       ]
     }
   ]

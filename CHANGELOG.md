@@ -6,6 +6,8 @@ Format: newest first. Each future entry: date, PR or action, what changed, evide
 
 ## 2026-12-13
 
+- Shop pairs: three live 10% discounts are on the product pages. The Kure Beach blue crab beanie with the framed print is $112.50 instead of $125. The rope cap with the canvas tote is $92.70 instead of $103. The corduroy cap with the framed print is $119.70 instead of $133. On the three hats the pair sits above the buy button. The print and tote pages keep their existing pairs and add these. `sw.js` is `sl-v459-2026-12-13`. Rollback: revert this commit and bump `sw.js`.
+
 - Homepage: full-bleed golden-hour pier, a real coastline chart of Wilmington and the beaches, tour and shop paths on sailcloth, and a floating coastal pal with a transparent portrait. `sw.js` is `sl-v458-2026-12-13`. Rollback: revert this commit and bump `sw.js`.
 
 - Shop: on the two hats that have a live 10% pair, that pair block now sits above the buy button. The Kure Beach blue crab dad hat pairs with the print and the tote. The Carolina Beach pelican beanie pairs with the print and the tee. The other eight hats have no pair, so those pages are unchanged. Prices and the pair totals are the same. `sw.js` is `sl-v457-2026-12-13`. Rollback: revert this commit and bump `sw.js`.
