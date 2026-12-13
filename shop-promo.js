@@ -10,7 +10,8 @@
     { id: 'cm', code: 'SHORECYBER15',
       start: Date.UTC(2026, 10, 30, 5, 0, 0), end: Date.UTC(2026, 11, 1, 4, 59, 0) },
     /* Christmas order-by note. Not a sale. It must stay LAST so a sale above always wins.
-       It starts the instant Cyber Monday ends and hides at Dec 8, 12:00 AM EST. */
+       It starts the instant Cyber Monday ends and hides at Dec 8, 12:00 AM EST.
+       The gift card note is separate (data-xmas) and runs through Dec 25. */
     { id: 'xmas', code: 'xmas',
       start: Date.UTC(2026, 11, 1, 4, 59, 0), end: Date.UTC(2026, 11, 8, 5, 0, 0) }
   ];
@@ -36,8 +37,14 @@
       if (now < sale.start) next = Math.min(next, sale.start);
       else if (now < sale.end) next = Math.min(next, sale.end);
     }
+    var bounds = [Date.UTC(2026, 11, 1, 4, 59, 0), Date.UTC(2026, 11, 9, 5, 0, 0), Date.UTC(2026, 11, 26, 5, 0, 0)];
+    for (var b = 0; b < bounds.length; b++) if (now < bounds[b]) next = Math.min(next, bounds[b]);
+    var notice = 'off';
+    if (now >= bounds[0] && now < bounds[1]) notice = 'order';
+    else if (now >= bounds[1] && now < bounds[2]) notice = 'card';
     var code = codeAt(now);
     if (root.getAttribute('data-sale') !== code) root.setAttribute('data-sale', code);
+    if (root.getAttribute('data-xmas') !== notice) root.setAttribute('data-xmas', notice);
     if (Number.isFinite(next)) timer = setTimeout(refresh, Math.min(next - now, 2147483647));
   }
 
