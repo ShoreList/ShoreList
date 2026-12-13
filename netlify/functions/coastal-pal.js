@@ -1,14 +1,17 @@
-// Coastal pal. Uses a fast model only when OPENAI_API_KEY, XAI_API_KEY or
-// ANTHROPIC_API_KEY is set. Otherwise answers from ShoreList pages and the
-// shop catalog. The browser never sees a key.
+// Coastal pal. Uses OpenAI, xAI, or Anthropic when that key is set.
+// Otherwise calls ShoreList's Cloudflare Workers AI guide. The browser never sees a key.
+// If that call fails or times out, the reply falls back to ShoreList pages.
 const fs = require('fs');
 const path = require('path');
 const { corsHeaders, originAllowed, requestOrigin, clientIp, rateLimit, aiDailyCheck } = require('./_shared.js');
 const knowledge = require('../../coastal-knowledge.js');
 
-const MAX_BODY = 6000;
+const MAX_BODY = 14000;
 const MAX_Q = 400;
 const RATE = { max: 20, windowMs: 60000 };
+const WORKERS_CHAT = 'https://coastal-pal-ai.shorelist-ai.workers.dev/chat';
+const PAL_IDS = { alligator: 1, shark: 1, pelican: 1, eagle: 1, fish: 1, heron: 1, stingray: 1, crab: 1 };
+const KEY_PAGES = ['/guide', '/planner', '/beaches', '/shop', '/wrightsville-beach', '/carolina-beach', '/kure-beach', '/downtown', '/wilmington-weather', '/events', '/events/this-weekend', '/shore-picks', '/things-to-do', '/pleasure-island', '/masonboro-island', '/wilmington-nc-parking', '/cams'];
 
 function readJson(name) {
   const dirs = [path.join(__dirname, '..', '..'), __dirname, process.env.LAMBDA_TASK_ROOT || '/var/task', process.cwd()];
@@ -47,6 +50,32 @@ function telemetry(raw) {
     summary: clip(t.summary, 180),
     spot: clip(t.spot, 40)
   };
+}
+
+function palIdOf(input) {
+  const id = clip(input && input.palId, 24).toLowerCase();
+  if (PAL_IDS[id]) return id;
+  const legacy = clip(input && input.pal, 24).toLowerCase();
+  if (PAL_IDS[legacy]) return legacy;
+  return '';
+}
+
+function clipHistory(raw, q) {
+  const turns = [];
+  const list = Array.isArray(raw) ? raw : [];
+  for (let i = 0; i < list.length; i++) {
+    const t = list[i];
+    if (!t || typeof t !== 'object') continue;
+    const role = t.role === 'user' || t.role === 'assistant' ? t.role : '';
+    if (!role) continue;
+    const content = clip(knowledge.clean(t.content), 500);
+    if (!content) continue;
+    turns.push({ role: role, content: content });
+  }
+  const out = turns.slice(-8);
+  const current = clip(q, 500);
+  if (current && out.length && out[out.length - 1].role === 'user' && out[out.length - 1].content === current) out.pop();
+  return out;
 }
 
 function normalizeUrl(u) {
@@ -88,15 +117,50 @@ function filterCards(cards, allow, localCards) {
   return out.slice(0, 4);
 }
 
+function appendLocal(cards, localCards) {
+  const seen = {};
+  const out = (cards || []).slice();
+  out.forEach(function (c) { if (c && c.url) seen[c.url] = 1; });
+  (localCards || []).forEach(function (c) {
+    if (!c || !c.url || out.length >= 4 || seen[c.url]) return;
+    seen[c.url] = 1;
+    out.push(c);
+  });
+  return out.slice(0, 4);
+}
+
+function allowUrlList(allow) {
+  const keys = Object.keys(allow || {}).filter(function (u) { return u.charAt(0) === '/' && u.indexOf('#') === -1; });
+  function rank(u) {
+    const i = KEY_PAGES.indexOf(u);
+    if (i !== -1) return i;
+    if (u.indexOf('/shop/products/') === 0) return 1000;
+    if (u.indexOf('/things-to-do/') === 0 || u.indexOf('/guides/') === 0) return 2000;
+    return 3000;
+  }
+  keys.sort(function (a, b) {
+    const d = rank(a) - rank(b);
+    if (d) return d;
+    return a < b ? -1 : a > b ? 1 : 0;
+  });
+  return keys.slice(0, 180);
+}
+
 function allowlistText(allow) {
-  return Object.keys(allow).filter(function (u) { return u.indexOf('#') === -1; }).slice(0, 80).map(function (u) { return '- ' + u; }).join('\n');
+  return allowUrlList(allow).slice(0, 80).map(function (u) { return '- ' + u; }).join('\n');
+}
+
+function localTopic(intent) {
+  return !!intent && intent !== 'general';
 }
 
 function systemPrompt(voiceMode) {
   return [
     'You are a ShoreList coastal guide for Wilmington, North Carolina, and Wrightsville Beach, Carolina Beach and Kure Beach.',
-    'Speak as the named character: warm, brief, and specific, like a local on the dock.',
-    'Use only URLs from the allowlist. Never invent a business, a price, a review, a booking count, or a weather number.',
+    'You are also a careful general assistant. Answer world knowledge questions clearly: places, history, science, and practical facts. For a question that is not about Wilmington, the beaches, tours, dining, or the ShoreList shop, do not attach local cards or a local pitch.',
+    'When the question is about Wilmington and the beaches, stay specific, like a local on the dock, and use only URLs from the allowlist.',
+    'Use the earlier messages. Stay consistent with what you and the visitor already said.',
+    'Never invent a business, a price, a review, a booking count, or a weather number.',
     'If a live reading is included, repeat those figures as an estimate and say they are not a lifeguard flag.',
     'Never join the geographic name Cape Fear to the word Coast. Say Wilmington and the beaches. The river and the battleship may be named. Do not invent a nickname the site does not use.',
     'Never use an em dash or an en dash.',
@@ -105,12 +169,12 @@ function systemPrompt(voiceMode) {
     'For Build My Day, return four cards: Morning, Afternoon, Evening, and one shop product, using allowlist URLs only.',
     'For a history question, tell a short accurate story and include a card for the real landmark or guide.',
     'If the question is about tide, surf, water temperature, or weather, answer with the live reading numbers exactly as supplied. Do not replace them with a generic beach introduction, and do not invent a number that is not in that reading.',
-    'Do not claim to be ShoreList staff, and do not call yourself a general internet model.',
+    'Do not claim to be ShoreList staff.',
     voiceMode
       ? 'voiceMode is true. The reply must be exactly two short spoken sentences. No markdown. No URLs. Put links only in cards.'
-      : 'Keep the reply to four short sentences or fewer. No markdown headings.',
+      : 'Keep a Wilmington answer to four short sentences or fewer. A general world answer may use up to six short sentences. No markdown headings.',
     'Return JSON only, with this shape: {"reply":"...","cards":[{"title":"...","url":"..."}]}',
-    'cards should be three items, or four for Build My Day: places, guides, and one shop product from the allowlist.'
+    'For a Wilmington question, cards should be three items, or four for Build My Day: places, guides, and one shop product from the allowlist. For a general world question, return an empty cards array.'
   ].join(' ');
 }
 
@@ -138,49 +202,68 @@ function parseModelJson(text) {
   try { return JSON.parse(raw.slice(start, end + 1)); } catch (e) { return null; }
 }
 
-async function callOpenAICompat(key, model, url, user, voiceMode) {
+function chatTurns(history, user) {
+  const msgs = (history || []).map(function (h) { return { role: h.role, content: h.content }; });
+  msgs.push({ role: 'user', content: user });
+  return msgs;
+}
+
+async function callOpenAICompat(key, model, url, user, voiceMode, history) {
   const res = await postJson(url, {
     'Content-Type': 'application/json',
     'Authorization': 'Bearer ' + key
   }, {
     model: model,
     temperature: 0.3,
-    max_tokens: voiceMode ? 160 : 480,
-    messages: [
-      { role: 'system', content: systemPrompt(voiceMode) },
-      { role: 'user', content: user }
-    ]
+    max_tokens: voiceMode ? 180 : 640,
+    messages: [{ role: 'system', content: systemPrompt(voiceMode) }].concat(chatTurns(history, user))
   }, 7000);
   return { status: res.status, model: model, json: parseModelJson(messageText(res.text)) };
 }
 
-async function callAnthropic(key, user, voiceMode) {
+async function callAnthropic(key, user, voiceMode, history) {
   const res = await postJson('https://api.anthropic.com/v1/messages', {
     'Content-Type': 'application/json',
     'x-api-key': key,
     'anthropic-version': '2023-06-01'
   }, {
     model: 'claude-3-5-haiku-latest',
-    max_tokens: voiceMode ? 160 : 480,
+    max_tokens: voiceMode ? 180 : 640,
     temperature: 0.3,
     system: systemPrompt(voiceMode),
-    messages: [{ role: 'user', content: user }]
+    messages: chatTurns(history, user)
   }, 7000);
   return { status: res.status, model: 'claude-3-5-haiku-latest', json: parseModelJson(messageText(res.text)) };
 }
 
-async function callModel(user, voiceMode) {
+async function callModel(user, voiceMode, history) {
   const openai = process.env.OPENAI_API_KEY;
   const xai = process.env.XAI_API_KEY;
   const anth = process.env.ANTHROPIC_API_KEY;
-  if (openai) return callOpenAICompat(openai, 'gpt-4o-mini', 'https://api.openai.com/v1/chat/completions', user, voiceMode);
+  if (openai) return callOpenAICompat(openai, 'gpt-4o-mini', 'https://api.openai.com/v1/chat/completions', user, voiceMode, history);
   if (xai) {
-    const first = await callOpenAICompat(xai, 'grok-3-mini-fast', 'https://api.x.ai/v1/chat/completions', user, voiceMode);
+    const first = await callOpenAICompat(xai, 'grok-3-mini-fast', 'https://api.x.ai/v1/chat/completions', user, voiceMode, history);
     if (first.json || (first.status !== 400 && first.status !== 404)) return first;
-    return callOpenAICompat(xai, 'grok-3-fast', 'https://api.x.ai/v1/chat/completions', user, voiceMode);
+    return callOpenAICompat(xai, 'grok-3-fast', 'https://api.x.ai/v1/chat/completions', user, voiceMode, history);
   }
-  if (anth) return callAnthropic(anth, user, voiceMode);
+  if (anth) return callAnthropic(anth, user, voiceMode, history);
   return null;
+}
+
+async function callWorkers(q, palId, voiceMode, tele, history, allowUrls) {
+  const res = await postJson(WORKERS_CHAT, {
+    'Content-Type': 'application/json',
+    'Origin': 'https://shorelist.net'
+  }, {
+    q: q,
+    pal: palId,
+    voiceMode: !!voiceMode,
+    live: tele,
+    history: history,
+    allowUrls: allowUrls
+  }, 12000);
+  if (res.status < 200 || res.status >= 300) throw new Error('workers status ' + res.status);
+  try { return JSON.parse(res.text); } catch (e) { throw new Error('workers json'); }
 }
 
 function enrichShop(cards, catalog) {
@@ -199,6 +282,44 @@ function enrichShop(cards, catalog) {
     c.alt = item.alt || c.alt;
     return c;
   });
+}
+
+function workersOk(parsed) {
+  if (!parsed || typeof parsed.reply !== 'string') return false;
+  const reply = parsed.reply.trim();
+  if (reply.length < 2) return false;
+  if (/\[object Object\]/.test(reply)) return false;
+  return true;
+}
+
+function shapeAnswer(parsed, local, allow, catalog, voiceMode, source, model, tele, history) {
+  if (!parsed || typeof parsed.reply !== 'string' || !parsed.reply.trim()) return null;
+  let reply = voiceMode ? knowledge.twoSentences(parsed.speak || parsed.reply) : knowledge.clean(parsed.reply).slice(0, 900);
+  if (!reply || /\[object Object\]/.test(reply)) return null;
+  const measured = local.intent === 'conditions' && /Right now at Wrightsville Beach:/.test(local.reply);
+  const figures = [tele && tele.air, tele && tele.water, tele && tele.surf, tele && tele.tide].filter(Boolean);
+  const quoted = figures.some(function (f) { return reply.indexOf(f) !== -1; });
+  const continued = history && history.length;
+  if (measured && (!quoted || !continued)) reply = voiceMode ? knowledge.twoSentences(local.reply) : local.reply;
+  else if (measured && quoted && !/lifeguard flag/.test(reply)) {
+    const note = ' That reading is an estimate, not a lifeguard flag.';
+    reply = voiceMode ? knowledge.twoSentences(reply + note) : knowledge.clean(reply + note).slice(0, 900);
+  }
+  let cards = enrichShop(filterCards(parsed.cards, allow, []), catalog);
+  if (localTopic(local.intent)) cards = appendLocal(cards, local.cards);
+  const speak = (measured && (!quoted || !continued)) ? knowledge.twoSentences(reply) : knowledge.twoSentences(parsed.speak || reply);
+  return {
+    reply: reply,
+    speak: speak,
+    cards: cards,
+    intent: local.intent,
+    voice: clip(parsed.voice, 48),
+    note: local.intent === 'general'
+      ? 'Live guide for Wilmington and general questions. Beach numbers, when shown, are estimates and not a lifeguard flag.'
+      : 'Guided by ShoreList pages. Live beach numbers are estimates, not a lifeguard flag.',
+    source: source,
+    model: clip(model, 80)
+  };
 }
 
 function modelReady() {
@@ -223,7 +344,9 @@ exports.handler = async function (event) {
   const q = clip(input && input.q, MAX_Q);
   if (q.length < 2) return respond(400, { error: 'Ask a question' });
   const voiceMode = !!(input && input.voiceMode);
-  const pal = clip(input && input.pal, 40);
+  const palName = clip(input && input.pal, 40);
+  const palId = palIdOf(input);
+  const history = clipHistory(input && input.history, q);
   const tele = telemetry(input && (input.live || input.telemetry));
 
   const rl = rateLimit('coastal-pal:' + clientIp(event), RATE.max, RATE.windowMs);
@@ -235,7 +358,17 @@ exports.handler = async function (event) {
   const local = knowledge.answer(q, { voiceMode: voiceMode, telemetry: tele, live: tele, catalog: catalog });
   const allow = knowledge.allowUrls(catalog);
 
-  if (!modelReady()) return respond(200, local);
+  if (!modelReady()) {
+    try {
+      const parsed = await callWorkers(q, palId, voiceMode, tele, history, allowUrlList(allow));
+      if (!workersOk(parsed)) return respond(200, local);
+      const body = shapeAnswer(parsed, local, allow, catalog, voiceMode, parsed && parsed.source ? parsed.source : 'workers-ai', parsed && parsed.model, tele, history);
+      if (!body) return respond(200, local);
+      return respond(200, body);
+    } catch (e) {
+      return respond(200, local);
+    }
+  }
 
   const cap = await aiDailyCheck(event);
   if (!cap.ok) {
@@ -244,7 +377,7 @@ exports.handler = async function (event) {
   }
 
   const user = [
-    'Character: ' + (pal || 'Coastal pal') + '.',
+    'Character: ' + (palName || palId || 'Coastal pal') + '.',
     'voiceMode: ' + (voiceMode ? 'true' : 'false') + '.',
     'Question: ' + q,
     'Live reading from the visitor page. If the question is about tide, surf, water, or weather, start with these figures and do not change them: ' + [tele.air && ('air ' + tele.air), tele.water && ('water ' + tele.water), tele.surf && ('surf ' + tele.surf), tele.tide && ('next tide ' + tele.tide), tele.summary && ('summary ' + tele.summary)].filter(Boolean).join(', '),
@@ -253,23 +386,10 @@ exports.handler = async function (event) {
   ].join('\n');
 
   try {
-    const hit = await callModel(user, voiceMode);
-    const parsed = hit && hit.json;
-    if (!parsed || typeof parsed.reply !== 'string' || !parsed.reply.trim()) return respond(200, local);
-    let reply = voiceMode ? knowledge.twoSentences(parsed.reply) : knowledge.clean(parsed.reply).slice(0, 700);
-    if (!reply) return respond(200, local);
-    if (local.intent === 'conditions' && /Right now at Wrightsville Beach:/.test(local.reply)) {
-      reply = voiceMode ? knowledge.twoSentences(local.reply) : local.reply;
-    }
-    return respond(200, {
-      reply: reply,
-      speak: knowledge.twoSentences(reply),
-      cards: enrichShop(filterCards(parsed.cards, allow, local.cards), catalog),
-      intent: local.intent,
-      note: 'Guided by ShoreList pages. Live beach numbers are estimates, not a lifeguard flag.',
-      source: 'model',
-      model: hit.model || ''
-    });
+    const hit = await callModel(user, voiceMode, history);
+    const body = shapeAnswer(hit && hit.json, local, allow, catalog, voiceMode, 'model', hit && hit.model, tele, history);
+    if (!body) return respond(200, local);
+    return respond(200, body);
   } catch (e) {
     return respond(200, local);
   }
@@ -278,3 +398,6 @@ exports.handler = async function (event) {
 exports.modelReady = modelReady;
 exports.normalizeUrl = normalizeUrl;
 exports.filterCards = filterCards;
+exports.clipHistory = clipHistory;
+exports.palIdOf = palIdOf;
+exports.allowUrlList = allowUrlList;
