@@ -18,6 +18,7 @@ jobs:
       - run: node tools/check-shopify-prices.mjs
       - run: node tools/test-operators.mjs
       - run: node --test tools/test-waitlist-signups.mjs
+      - run: node --test tools/test-weekly-signup.cjs
       - run: node tools/test-product-pages.mjs
       - run: node tools/test-goods-checkout.cjs
       - run: node --test tools/test-sync-supplier-orders.mjs

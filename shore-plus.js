@@ -41,7 +41,7 @@
     }
   }, true);
   document.addEventListener('submit', function (e) {
-    var f = e.target; if (!f || f.tagName !== 'FORM' || f.id === 'dropForm') return;
+    var f = e.target; if (!f || f.tagName !== 'FORM' || f.id === 'dropForm' || f.getAttribute('data-sl-lead-managed') === 'true') return;
     track('generate_lead', { form_id: f.id || f.getAttribute('name') || 'form', page_path: location.pathname });
   }, true);
   document.addEventListener('sl:shop-signup-complete', function (e) {

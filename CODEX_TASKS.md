@@ -2,6 +2,12 @@
 
 Rules: `AGENTS.md`. Each task is independently testable. "Files" lists the only files the task may touch; two agents never hold overlapping files at once. Claim a task by adding `Owner: <agent>/<branch>` on your branch's copy. "Impact" is ESTIMATE or HYPOTHESIS unless stated. Launch: Thu 2026-11-26 5 PM ET.
 
+### ATL-001 Reliable Shore Report signup requests
+- Owner: ChatGPT/fix/weekly-signup-receipt-reliability, continuing the earlier private weekly-receipt draft. Root serializes the narrow shared-file integration under the owner's December 13 continuation authorization; preserve unrelated PR work and release holds.
+- Files: `weekly.html`, `weekly-signup.js`, `shore-plus.js`, `tools/test-weekly-signup.cjs`; one test step in `.github/workflows/check.yml`; cache version, additive release records and generated sitemap dates.
+- Scope: native POST, explicit email opt-in, request receipt without a subscription claim, duplicate/timeout/late-response recovery, accepted-request analytics without personal data, accessible signup text and a smaller rendition of the existing licensed mobile photo. No provider, account, subscription or pricing change.
+- Acceptance: reproduce baseline defects, dedicated 17-case tests, actual shared capture-listener check, mobile/keyboard/contrast review, matched performance evidence, independent exact-revision review, CI and fresh production parity. Newsletter enrollment and welcome delivery remain unverified.
+
 ### T-book-1 Ingest Book 1, Pirate History
 - Owner: Grok/cursor/book-1-pirate-history-14d4. Live on shorelist.myshopify.com as pirate-history-wilmington-cape-fear, $13.99, digital EPUB and PDF, four gallery images. Ingested with `--allow-no-lookbook` into the Books collection on /shop. Not a physical made-to-order piece.
 
