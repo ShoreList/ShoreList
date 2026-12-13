@@ -194,5 +194,32 @@ try { const { execFileSync } = await import('node:child_process'); execFileSync(
   }
 }
 
+{
+  const setsFile = JSON.parse(fs.readFileSync('shop-sets.json', 'utf8'));
+  const bySet = new Map((setsFile.sets || []).map((s) => [s.id, s]));
+  const gift = 'Short on time before Christmas? The <a href="/shop#gift-card">ShoreList Gift Card</a> arrives by email, with no shipping wait.';
+  const guides = [
+    ['guide/shark-tooth-hunting-wilmington-nc.html', 'carolina-beach-megalodon-set'],
+    ['guides/kure-beach-sea-turtle-nesting.html', 'kure-beach-sea-turtle-set'],
+    ['guides/masonboro-island-visitor-guide.html', 'kure-beach-sea-turtle-set'],
+    ['guides/airlie-gardens-airlie-oak-wilmington-nc.html', 'airlie-oak-wilmington-set'],
+    ['guides/wrightsville-beach-sea-oats-dunes.html', null],
+  ];
+  for (const [file, setId] of guides) {
+    const html = fs.readFileSync(file, 'utf8');
+    if (!html.includes(gift)) bad(file + ': missing the ShoreList Gift Card line');
+    if (!html.includes("document.documentElement.setAttribute('data-xmas',x)")) bad(file + ': missing the gift card date switch');
+    const set = setId ? bySet.get(setId) : null;
+    if (!set) {
+      if (/Buy the set together and save/.test(html)) bad(file + ': set line present but that set is not in shop-sets.json');
+      continue;
+    }
+    if (!html.includes(`Buy the set together and save ${setsFile.percent}%.`)) bad(file + ': set line does not match shop-sets.json');
+    for (const handle of set.handles) {
+      if (!html.includes('/shop/products/' + handle)) bad(file + ': set piece missing ' + handle);
+    }
+  }
+}
+
 if (fails.length) { console.error(fails.join('\n')); process.exit(1); }
 console.log(`ok: ${pages.length} pages, ${cat.items.length} products`);
