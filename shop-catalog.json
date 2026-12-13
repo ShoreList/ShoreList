@@ -50,6 +50,12 @@
    "name": "Harbor Capsules",
    "blurb": "Themed capsule sets, made to order.",
    "art": "tide-line"
+  },
+  {
+   "id": "books",
+   "name": "Books",
+   "blurb": "Digital books from ShoreList. An EPUB and a print-ready PDF, ready after checkout.",
+   "art": "lighthouse"
   }
  ],
  "shelves": [
@@ -2312,6 +2318,68 @@
    "color": "White",
    "added": "2026-11-22",
    "from": true
+  },
+  {
+   "id": "pirate-history-wilmington-cape-fear",
+   "collection": "books",
+   "shelf": "wilmington",
+   "town": "wilmington",
+   "name": "Pirate History of Wilmington and the Cape Fear Coast",
+   "url": "https://shorelist.myshopify.com/products/pirate-history-wilmington-cape-fear",
+   "type": "books",
+   "added": "2026-12-13",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/03-cover-and-pages_1000x.jpg",
+   "alt": "Pirate History of Wilmington and the Cape Fear Coast by RJ Brideau, cover and interior pages",
+   "meta": "A digital history of the Cape Fear River before Wilmington was a city. EPUB and a print-ready 6x9 PDF. Download after checkout.",
+   "cta": "Add to cart",
+   "price": 13.99,
+   "scenes": [
+    "history"
+   ],
+   "store": "shopify",
+   "studio": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/00-cover-flat.png",
+   "facts": [
+    [
+     "Format",
+     "EPUB ebook and a print-ready 6x9 PDF, 102 pages"
+    ],
+    [
+     "Length",
+     "26,398 words in the manuscript, about 20,700 words of narrative"
+    ],
+    [
+     "Sources",
+     "467 numbered endnotes and a Credits and Sources section"
+    ],
+    [
+     "1718",
+     "Stede Bonnet was captured in the Cape Fear after a partnership with Blackbeard. Queen Anne's Revenge had grounded at Beaufort Inlet."
+    ]
+   ],
+   "digital": true,
+   "about": "Pirate History of Wilmington and the Cape Fear Coast is a digital book from ShoreList. In the fall of 1718, Stede Bonnet was captured near the mouth of the Cape Fear River. Wilmington was not chartered until 1740, so no pirate sailed into the city in 1718. Bonnet, a Barbados planter, bought his own sloop and paid a crew wages, then partnered with Blackbeard. On September 27, 1718, South Carolina sloops under Colonel William Rhett caught Bonnet in the Cape Fear. The prisoners went to Charleston for trial and the gallows. In September 1748, Spanish privateers seized Brunswick. One sloop blew up in the river, and a painting from the wreck later reached St. James Church in Wilmington. Later chapters separate legend from record, including buried treasure, where Bonnet was hanged, and where the battle was fought. The last chapter lists places you can still see the story, with addresses, hours and phone numbers checked as of December 13, 2026. Nine archival maps and engravings have sourced captions. There are 467 numbered endnotes and a Credits and Sources section. The manuscript is 26,398 words, about 20,700 of them narrative, and the 6x9 interior is 102 pages. You get an EPUB ebook and a print-ready 6x9 PDF. The cover illustration is AI-generated. The text was researched and written with AI assistance and checked against the cited sources. Both files download after checkout. If a file is broken or not as described, write within 14 days for a fix or a refund.",
+   "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/03-cover-and-pages.jpg",
+     "alt": "Pirate History of Wilmington and the Cape Fear Coast by RJ Brideau, cover and interior pages",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/00-cover-flat.png",
+     "alt": "Pirate History of Wilmington and the Cape Fear Coast book cover",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/01-book-hero-2880x1620.jpg",
+     "alt": "Pirate History of Wilmington and the Cape Fear Coast, EPUB and 6x9 PDF digital edition",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/02-inside-pages-2880x1620.jpg",
+     "alt": "Pirate History of Wilmington and the Cape Fear Coast, interior spread and archival map",
+     "styled": false
+    }
+   ]
   },
   {
    "id": "the-blue-crab-rope-cap-kure-beach",

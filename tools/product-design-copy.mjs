@@ -21,7 +21,7 @@ function words(s) {
   return plain(s).split(/\s+/).filter(Boolean).length;
 }
 
-export function designEssay({ name, townName, townBlurb, facts, house, maker, about }) {
+export function designEssay({ name, townName, townBlurb, facts, house, maker, about, digital }) {
   const n = plain(name);
   const key = /blue crab/i.test(n) ? 'crab'
     : /sea oat/i.test(n) ? 'oats'
@@ -39,6 +39,9 @@ export function designEssay({ name, townName, townBlurb, facts, house, maker, ab
   let text;
   if (key) {
     text = n + ' is a ShoreList piece for ' + townName + '. ' + ESSAY[key] + (factLine ? ' ' + factLine + '.' : '');
+  } else if (digital && about) {
+    // The listing's own description. A digital book is not made to order and does not ship.
+    return plain(about).replace(/\s+/g, ' ').trim();
   } else if (house && about) {
     // Piece-specific copy from the maker's own description (shop-beach-house.json `about`), not the store blurb.
     // The Details list already shows the facts, so they are not repeated here.

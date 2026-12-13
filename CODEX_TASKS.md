@@ -2,6 +2,9 @@
 
 Rules: `AGENTS.md`. Each task is independently testable. "Files" lists the only files the task may touch; two agents never hold overlapping files at once. Claim a task by adding `Owner: <agent>/<branch>` on your branch's copy. "Impact" is ESTIMATE or HYPOTHESIS unless stated. Launch: Thu 2026-11-26 5 PM ET.
 
+### T-book-1 Ingest Book 1, Pirate History
+- Owner: Grok/cursor/book-1-pirate-history-14d4. Live on shorelist.myshopify.com as pirate-history-wilmington-cape-fear, $13.99, digital EPUB and PDF, four gallery images. Ingested with `--allow-no-lookbook` into the Books collection on /shop. Not a physical made-to-order piece.
+
 Legend: P0 launch-critical (do before 5 PM Thu), P1 this week, P2 soon, P3 hygiene. Approval column: **none** (engineering, merge per AGENTS rule 1), **owner** (needs RJ), **authorized** (reversible Shopify copy/SEO/merchandising).
 
 - Owner: Grok/feat/beach-merch-strip. Shop the beach collection merch strip on beaches.html, masonboro-island.html, and carolina-beach-boardwalk.html.
