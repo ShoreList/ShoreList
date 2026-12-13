@@ -306,3 +306,6 @@ As a worker finishes, record the result and assign the next unblocked task in pr
 
 ### T-mobile-first-actions-20261213
 - Owner: ChatGPT/root. Bounded, owner-authorized mobile homepage correction: surface the existing shopping and visit buttons before optional tools, preserve supported routes and search, and expose the booking anchor below the header. Shared markup and cache coordination: #557 comment 7678130266; the larger draft remains held. Require independent exact review and production readback.
+
+### T-shore-intelligence-20261213
+- Owner: ChatGPT/root. RJ requested a Shore Intelligence public page with a founder narrative. Build a browser-native visitor decision tool without new services or billing. Only new route assets, two additive contextual links, sitemap and release bookkeeping. No other ventures on this property. Preserve the homepage #632 and all unrelated offers, providers and workflows. Require exact independent QA, mobile performance and verified production readback.
