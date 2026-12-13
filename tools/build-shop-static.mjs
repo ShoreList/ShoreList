@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Writes the crawlable, no-JavaScript parts of shop.html from shop-catalog.json:
+// Writes the crawlable, no-JavaScript parts of shop.html from shop-catalog.json,
+// and the beach-guide merch strips (<!--SHOP-STATIC:beach-merch-<shelf>-->):
 //   - collection blocks, the four first-screen "Gifts under $35" cards (FIRST_SCREEN below), and the Product/ItemList + FAQPage JSON-LD
 //   - the ShoreList Originals collection tiles (store one: branded, made to order, from shop-catalog.json)
 //   - the Gear and Home section (store two: unbranded supplier pieces from shop-beach-house.json, linking /shop/home-decor)
@@ -115,5 +116,33 @@ if (html.includes('<!--SHOP-STATIC:giftcard-->')) put('giftcard', giftCardBlock(
 html = html.replace(/(\/\*SHOP-STATIC:giftcss\*\/)[\s\S]*?(\/\*\/SHOP-STATIC:giftcss\*\/)/, (_, a, z) => `${a}\n${GIFT_CSS}\n${z}`);
 if (fs.existsSync('index.html')) { let ix = fs.readFileSync('index.html', 'utf8'); ix = ix.replace(/(<!--SHOP-STATIC:homeband-->)[\s\S]*?(<!--\/SHOP-STATIC:homeband-->)/, (_, a, z) => `${a}\n    ${homeBand}\n    ${z}`); if (process.argv.includes('--check')) { if (ix !== fs.readFileSync('index.html', 'utf8')) { console.error('index.html shop band is stale: run node tools/build-shop-static.mjs'); process.exit(1); } } else fs.writeFileSync('index.html', ix); }
 put('ld', `<script type="application/ld+json">${JSON.stringify(ld)}</script>`);
-if (process.argv.includes('--check')) { if (html !== fs.readFileSync('shop.html', 'utf8')) { console.error('shop.html static blocks are stale: run node tools/build-shop-static.mjs'); process.exit(1); } console.log('shop static blocks current'); }
+
+// Guide-page merch strips. Prices and images come only from shop-catalog.json.
+const BEACH_MERCH = [
+  { file: 'beaches.html', shelf: 'beaches', page: '/beaches', href: '/shop', cta: 'Shop the Beach Collections', ids: ['the-sloop-embroidered-crewneck-wrightsville-beach', 'carolina-beach-lifeguard-stand-embroidered-crewneck-sweatshirt', 'the-blue-crab-embroidered-crewneck-kure-beach'] },
+  { file: 'masonboro-island.html', shelf: 'wrightsville-beach', page: '/masonboro-island', href: '/shop/wrightsville-beach', cta: 'Shop the Wrightsville Beach Collection', ids: ['the-sloop-embroidered-crewneck-wrightsville-beach', 'daymark-corduroy-cap-wrightsville-beach', 'wrightsville-beach-scallop-shell-printed-garment-dyed-tee'] },
+  { file: 'carolina-beach-boardwalk.html', shelf: 'carolina-beach', page: '/carolina-beach-boardwalk', href: '/shop/carolina-beach', cta: 'Shop the Carolina Beach Collection', ids: ['carolina-beach-lifeguard-stand-embroidered-crewneck-sweatshirt', 'the-pelican-corduroy-cap-carolina-beach', 'carolina-beach-lifeguard-stand-printed-garment-dyed-tee'] },
+];
+const beachCard = (i, page) => `<li><a class="bms-card" href="/shop/products/${esc(i.id)}" data-sl-event="guide_merch_click" data-sl-page="${esc(page)}" data-sl-product="${esc(i.id)}"><span class="bms-ph"><img src="${esc(sized(i.img, 800))}" alt="${esc(i.alt || i.name)}" width="800" height="1000" loading="lazy" decoding="async"></span><span class="bms-meta"><span class="bms-name">${esc(i.name)}</span><span class="bms-price">${esc(money(i))}</span></span></a></li>`;
+const beachBlock = (spec) => {
+  const items = spec.ids.map((id) => {
+    const i = byId.get(id);
+    if (!i || retired.has(id)) throw new Error(`beach merch: ${id} is missing or retired in shop-catalog.json`);
+    if (!/^https:\/\/cdn\.shopify\.com\//.test(i.img || '')) throw new Error(`beach merch: ${id} has no Shopify CDN image`);
+    return i;
+  });
+  return `<ul class="bms-row">\n${items.map((i) => beachCard(i, spec.page)).join('\n')}\n</ul>\n<p class="bms-act"><a class="bms-cta" href="${esc(spec.href)}" data-sl-event="guide_merch_click" data-sl-page="${esc(spec.page)}">${esc(spec.cta)}</a></p>\n<p class="bms-ship">Free US shipping on orders of $75 or more.</p>`;
+};
+const checking = process.argv.includes('--check');
+for (const spec of BEACH_MERCH) {
+  const marker = `beach-merch-${spec.shelf}`;
+  const page = fs.readFileSync(spec.file, 'utf8');
+  const re = new RegExp(`(<!--SHOP-STATIC:${marker}-->)[\\s\\S]*?(<!--/SHOP-STATIC:${marker}-->)`);
+  if (!re.test(page)) { console.error(`${spec.file}: missing <!--SHOP-STATIC:${marker}-->`); process.exit(1); }
+  const next = page.replace(re, (_, a, z) => `${a}\n${beachBlock(spec)}\n${z}`);
+  if (checking) { if (next !== page) { console.error(`${spec.file} beach merch is stale: run node tools/build-shop-static.mjs`); process.exit(1); } }
+  else fs.writeFileSync(spec.file, next);
+}
+
+if (checking) { if (html !== fs.readFileSync('shop.html', 'utf8')) { console.error('shop.html static blocks are stale: run node tools/build-shop-static.mjs'); process.exit(1); } console.log('shop static blocks current'); }
 else { fs.writeFileSync('shop.html', html); console.log(`shop.html: ${collections.length} collection blocks, ${cards.length} cards, ${faq.length} FAQ entries`); }

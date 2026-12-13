@@ -104,6 +104,30 @@ if (fs.existsSync('shop.html')) {
     walkP(j);
   }
 }
+// Beach guide merch strips: prices and product links must match shop-catalog.json (regenerate: node tools/build-shop-static.mjs)
+{
+  const byMerch = new Map((cat.items || []).map((i) => [i.id, i]));
+  const moneyM = (i) => `${i.from === true ? 'From ' : ''}$${Number.isInteger(i.price) ? i.price : Number(i.price).toFixed(2)}`;
+  for (const f of ['beaches.html', 'masonboro-island.html', 'carolina-beach-boardwalk.html']) {
+    const h = fs.readFileSync(f, 'utf8');
+    const region = h.match(/<!--SHOP-STATIC:beach-merch-[a-z0-9-]+-->([\s\S]*?)<!--\/SHOP-STATIC:beach-merch-[a-z0-9-]+-->/);
+    if (!region || !region[1].includes('class="bms-card"')) bad(`${f}: beach merch strip is missing (run node tools/build-shop-static.mjs)`);
+    else {
+      const cards = [...region[1].matchAll(/<a class="bms-card" href="([^"]+)"[^>]*data-sl-product="([^"]+)"[\s\S]*?<span class="bms-price">([^<]*)<\/span>/g)];
+      if (cards.length !== 3) bad(`${f}: beach merch strip has ${cards.length} cards, expected 3`);
+      for (const m of cards) {
+        const it = byMerch.get(m[2]);
+        if (!it) bad(`${f}: beach merch ${m[2]} is not in shop-catalog.json`);
+        else {
+          if (m[1] !== `/shop/products/${it.id}`) bad(`${f}: beach merch ${it.id} link differs from /shop/products/${it.id}`);
+          if (m[3] !== moneyM(it)) bad(`${f}: beach merch ${it.id} price "${m[3]}" differs from catalog "${moneyM(it)}"`);
+          if (!/^https:\/\/cdn\.shopify\.com\//.test((region[1].match(new RegExp(`data-sl-product="${it.id}"[\\s\\S]*?<img src="([^"]+)"`)) || [])[1] || '')) bad(`${f}: beach merch ${it.id} image is not a Shopify CDN url`);
+        }
+      }
+      if (!region[1].includes('Free US shipping on orders of $75 or more.')) bad(`${f}: beach merch shipping line missing`);
+    }
+  }
+}
 for (const f of ['size-guide.html', 'shipping-returns.html', 'gift-guide.html']) {
   if (!fs.existsSync(f)) { bad(`${f}: missing`); continue; }
   const t = fs.readFileSync(f, 'utf8').replace(/<script[\s\S]*?<\/script>/g, '');
