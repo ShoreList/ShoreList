@@ -111,7 +111,9 @@
     if (pts.length < 4) return '';
     var vs = pts.map(function (p) { return p.v; }), mn = Math.min.apply(null, vs), mx = Math.max.apply(null, vs), W = 300, H = 70, pad = 8;
     function X(t) { return (t - from) / (to - from) * W; } function Y(v) { return H - pad - (v - mn) / (mx - mn || 1) * (H - pad * 2); }
-    var path = pts.map(function (p, i) { return (i ? 'L' : 'M') + X(p.t).toFixed(1) + ' ' + Y(p.v).toFixed(1); }).join(' ');
+    /* Smooth curve through the hourly points (Catmull-Rom as cubic Beziers), so the tide reads as one wave, not a polyline */
+    var P2 = pts.map(function (p) { return [X(p.t), Y(p.v)]; }), path = 'M' + P2[0][0].toFixed(1) + ' ' + P2[0][1].toFixed(1);
+    for (var q = 0; q < P2.length - 1; q++) { var p0 = P2[q - 1] || P2[q], p1 = P2[q], p2 = P2[q + 1], p3 = P2[q + 2] || p2; path += ' C' + (p1[0] + (p2[0] - p0[0]) / 6).toFixed(1) + ' ' + (p1[1] + (p2[1] - p0[1]) / 6).toFixed(1) + ' ' + (p2[0] - (p3[0] - p1[0]) / 6).toFixed(1) + ' ' + (p2[1] - (p3[1] - p1[1]) / 6).toFixed(1) + ' ' + p2[0].toFixed(1) + ' ' + p2[1].toFixed(1); }
     var area = path + ' L' + X(pts[pts.length - 1].t).toFixed(1) + ' ' + H + ' L' + X(pts[0].t).toFixed(1) + ' ' + H + ' Z';
     var nowX = X(d.now), lab = '';
     n.hilo.filter(function (p) { return p.t >= from && p.t <= to; }).forEach(function (p) { lab += '<text x="' + Math.min(W - 34, Math.max(34, X(p.t))).toFixed(0) + '" y="' + (p.type === 'H' ? Math.max(9, Y(p.v) - 4) : Math.min(H - 2, Y(p.v) + 11)).toFixed(0) + '" text-anchor="middle">' + (p.type === 'H' ? 'H ' : 'L ') + t12(p.t).replace(':00', '').replace(' ', '') + '</text>'; });

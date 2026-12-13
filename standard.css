@@ -398,3 +398,16 @@ body.sl-std .fq-wrap>.sl-toc a{flex:none;white-space:nowrap}
 body.sl-std.ev-page main .fq-wrap>.sl-toc a[aria-current]{color:#0E1F33!important;text-decoration-color:#0E1F33!important;text-decoration-thickness:2px}}
 body.sl-std .wx-sec .hr:first-child{background:rgba(217,199,163,.22);box-shadow:inset 0 2px 0 #0E1F33}
 body.sl-std .wx-sec .hr:first-child small{font-weight:500;letter-spacing:.04em}
+/* v27: outside review fixes. One sand band on weather, suggestions as plain rows, short day names on phone, larger hero temperature, quieter tide labels, contents fade on phone, hero eyebrow legible, no empty strip under the footer */
+body.sl-std{padding-bottom:env(safe-area-inset-bottom,0px)!important}
+body.sl-std .wx-sec.alt{background:#F4F1EA;border-top:1px solid rgba(14,31,51,.1)}
+body.sl-std .wx-sec.alt[aria-labelledby="bh"]{background:#D9C7A3;border-top:0}
+body.sl-std.ev-page main .wx-sec .sug{gap:0 40px;min-height:0}
+body.sl-std.ev-page main .wx-sec .sug a{background:none;border:0;border-top:1px solid rgba(14,31,51,.16);border-radius:0;padding:18px 0 20px}
+body.sl-std .wx-sec .day .ds{display:none}
+@media (max-width:640px){body.sl-std .wx-sec .day .dl{display:none}body.sl-std .wx-sec .day .ds{display:inline}body.sl-std .wx-sec .day{grid-template-columns:52px 26px minmax(0,1fr) 140px;gap:10px}body.sl-std .wx-sec .day .rg{grid-template-columns:3ch minmax(40px,1fr) 3ch;gap:8px}body.sl-std .wx-sec .day .bar{display:block}}
+body.sl-std .wx-hero .now .t{font-size:clamp(64px,9vw,96px)!important}
+@media (min-width:900px){body.sl-std .wx-sec .tide-svg text{font-size:5px}}
+body.sl-std .ev-hero .ev-eye{text-shadow:0 1px 14px rgba(14,31,51,.75),0 0 2px rgba(14,31,51,.5)}
+@media (max-width:899px){body.sl-std .fq-wrap>.sl-toc{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);padding-right:48px}}
+@media (max-width:420px){body.sl-std .wx-sec .day{grid-template-columns:44px 24px minmax(0,1fr) auto;gap:8px}body.sl-std .wx-sec .day .bar{display:none}body.sl-std .wx-sec .day .rg{grid-template-columns:auto auto}}

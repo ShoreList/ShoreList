@@ -26,11 +26,14 @@
     part: '<circle cx="8" cy="9" r="3"/><path d="M8 3v1.5M2.5 9H4M4.2 5.2l1 1M7 18h9a4 4 0 0 0 0-8 5 5 0 0 0-9.6 1.6A3.3 3.3 0 0 0 7 18z"/>',
     cloud: '<path d="M7 18h10a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.5 1.8A3.7 3.7 0 0 0 7 18z"/>',
     rain: '<path d="M7 15h10a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.5 1.8A3.7 3.7 0 0 0 7 15zM9 18l-1 3M13 18l-1 3M17 18l-1 3"/>',
-    storm: '<path d="M7 14h10a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.5 1.8A3.7 3.7 0 0 0 7 14zM13 15l-3 4h3l-2 3"/>'
+    storm: '<path d="M7 14h10a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.5 1.8A3.7 3.7 0 0 0 7 14zM13 15l-3 4h3l-2 3"/>',
+    moon: '<path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/>',
+    mpart: '<path d="M11.5 8.6A4 4 0 0 1 6.4 3.5a4 4 0 1 0 5.1 5.1zM7 19h9a4 4 0 0 0 0-8 5 5 0 0 0-9.6 1.6A3.3 3.3 0 0 0 7 19z"/>'
   };
   /* A drizzle or shower code with under a 20% rain chance reads as overcast, so the label never says rain when the odds say dry */
   function dry(c, p) { return p != null && p < 20 && ((c >= 51 && c <= 67) || (c >= 80 && c <= 82)) ? 3 : c; }
-  function icon(c) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICON[kind(c)] + '</svg>'; }
+  /* Clear and partly cloudy hours after dark get a moon, so the strip never shows a sun before sunrise */
+  function icon(c, night) { var k = kind(c); if (night && k === 'sun') k = 'moon'; else if (night && k === 'part') k = 'mpart'; return '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICON[k] + '</svg>'; }
   function hr12(iso) { var h = +iso.slice(11, 13); return (h % 12 || 12) + (h < 12 ? ' AM' : ' PM'); }
   function clock(iso) { var h = +iso.slice(11, 13), m = iso.slice(14, 16); return (h % 12 || 12) + ':' + m + (h < 12 ? ' AM' : ' PM'); }
   var DOW = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -38,7 +41,7 @@
   function url(p) {
     return 'https://api.open-meteo.com/v1/forecast?latitude=' + p.lat + '&longitude=' + p.lon +
       '&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,wind_gusts_10m,wind_direction_10m,precipitation,is_day' +
-      '&hourly=temperature_2m,precipitation_probability,weather_code' +
+      '&hourly=temperature_2m,precipitation_probability,weather_code,is_day' +
       '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset,uv_index_max' +
       '&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=America%2FNew_York&forecast_days=7';
   }
@@ -53,7 +56,7 @@
   }
 
   function suggest(c, rp) {
-    var t = c.temperature_2m, wind = c.wind_speed_10m, code = c.weather_code, wet = code >= 51 || (rp != null && rp >= 35), day = c.is_day, out = [];
+    var t = c.temperature_2m, wind = c.wind_speed_10m, code = c.weather_code, wet = code >= 51 || (rp != null && rp >= 35), day = c.is_day, out = [], hr = +String(c.time || '').slice(11, 13);
     function add(href, title, why) { out.push({ href: href, title: title, why: why }); }
     if (code >= 95) add('/things-to-do/museums', 'Head indoors', 'Thunderstorms nearby. Museums are the smart call.');
     if (wet) { add('/things-to-do/museums', 'Museums and history', 'A wet day is a good day for the Battleship, the railroad museum and galleries.'); add('/shore-picks', 'A long lunch', 'Rain passes faster over good food. See our Shore Picks.'); }
@@ -62,7 +65,9 @@
     if (!wet && day && wind >= 7 && wind <= 18 && t >= 58) add('/things-to-do/sailboat-rides', 'A sailboat ride', 'A steady ' + Math.round(wind) + ' mph breeze fills the sails.');
     if (!wet && day && t >= 48 && t <= 88) add('/things-to-do/bike-tours', 'Bike or walking tour', Math.round(t) + '°F and dry is ideal for exploring downtown.');
     if (!wet && day && wind < 13 && t >= 52) add('/things-to-do/kayak-tours', 'Kayak the marsh', 'Calm enough for the creeks and Masonboro.');
-    if (!wet && !day) add('/things-to-do/ghost-tours', 'Ghost walk tonight', 'A dry evening downtown is made for a ghost tour.');
+    /* Ghost tours run in the evening, so the pick shows only before 10 PM Wilmington time */
+    if (!wet && !day && hr >= 16 && hr < 22) add('/things-to-do/ghost-tours', 'Ghost walk tonight', 'A dry evening downtown is made for a ghost tour.');
+    if (!day && (hr >= 22 || hr < 5)) add('/planner', 'Plan tomorrow', 'Late now. Line up tomorrow\u2019s tours and tables tonight.');
     if (!wet && t < 50) add('/shore-picks', 'Cozy up downtown', 'Chilly out. Coffee, oysters and a warm table are close by.');
     add('/events', 'See what is on', 'Concerts, markets and festivals happening this week.');
     var seen = {}; return out.filter(function (o) { if (seen[o.title]) return false; seen[o.title] = 1; return true; }).slice(0, 4);
@@ -89,14 +94,15 @@
     for (var k = 0; k < h.time.length; k++) { if (h.time[k].slice(0, 13) >= nowKey) { start = k; break; } }
     var hh = '';
     for (var a = start; a < Math.min(start + 24, h.time.length); a++) {
-      hh += '<div class="hr"><small>' + (a === start ? 'Now' : hr12(h.time[a])) + '</small>' + icon(dry(h.weather_code[a], h.precipitation_probability[a])) + '<b>' + Math.round(h.temperature_2m[a]) + '&deg;</b><i>' + (h.precipitation_probability[a] == null ? '' : h.precipitation_probability[a] + '%') + '</i></div>';
+      hh += '<div class="hr"><small>' + (a === start ? 'Now' : hr12(h.time[a])) + '</small>' + icon(dry(h.weather_code[a], h.precipitation_probability[a]), h.is_day && h.is_day[a] === 0) + '<b>' + Math.round(h.temperature_2m[a]) + '&deg;</b><i>' + (h.precipitation_probability[a] == null ? '' : h.precipitation_probability[a] + '%') + '</i></div>';
     }
     $('wxHours').innerHTML = hh;
     var wLo = Math.min.apply(null, dly.temperature_2m_min), wHi = Math.max.apply(null, dly.temperature_2m_max), wSpan = (wHi - wLo) || 1;
     $('wxDays').innerHTML = dly.time.map(function (day, n) {
       var dt = new Date(day + 'T12:00:00'), lo = dly.temperature_2m_min[n], hi = dly.temperature_2m_max[n];
       var bar = '<span class="bar" aria-hidden="true"><i style="left:' + ((lo - wLo) / wSpan * 100).toFixed(1) + '%;width:' + Math.max(4, (hi - lo) / wSpan * 100).toFixed(1) + '%"></i></span>';
-      return '<div class="day"><span class="n">' + (n === 0 ? 'Today' : DOW[dt.getDay()]) + '</span>' + icon(dry(dly.weather_code[n], dly.precipitation_probability_max[n])) + '<span class="d">' + label(dry(dly.weather_code[n], dly.precipitation_probability_max[n])) + ' \u00b7 ' + (dly.precipitation_probability_max[n] == null ? 0 : dly.precipitation_probability_max[n]) + '%</span><span class="rg"><span class="lo"><span class="sl-sr">Low </span>' + Math.round(lo) + '&deg;</span>' + bar + '<span class="hi"><span class="sl-sr">High </span>' + Math.round(hi) + '&deg;</span></span></div>';
+      var dn = n === 0 ? 'Today' : DOW[dt.getDay()];
+      return '<div class="day"><span class="n"><span class="dl">' + dn + '</span><span class="ds">' + (n === 0 ? 'Today' : dn.slice(0, 3)) + '</span></span>' + icon(dry(dly.weather_code[n], dly.precipitation_probability_max[n])) + '<span class="d">' + label(dry(dly.weather_code[n], dly.precipitation_probability_max[n])) + ' \u00b7 ' + (dly.precipitation_probability_max[n] == null ? 0 : dly.precipitation_probability_max[n]) + '%</span><span class="rg"><span class="lo"><span class="sl-sr">Low </span>' + Math.round(lo) + '&deg;</span>' + bar + '<span class="hi"><span class="sl-sr">High </span>' + Math.round(hi) + '&deg;</span></span></div>';
     }).join('');
     $('wxSug').innerHTML = suggest(c, dly.precipitation_probability_max[0]).map(function (s) { return '<a href="' + s.href + '" data-sug="' + esc(s.title) + '"><b>' + esc(s.title) + '</b><span>' + esc(s.why) + '</span><i>See options</i></a>'; }).join('');
     var u = $('wxUpd'); if (u && !u.querySelector('time')) u.insertAdjacentHTML('afterbegin', '<time></time>');
