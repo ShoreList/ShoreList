@@ -166,32 +166,108 @@
 
   var form = d.getElementById('deck-ask');
   var input = d.getElementById('deck-q');
-  var results = d.getElementById('deck-results');
-  var answers = d.getElementById('deck-answers');
-  function card(c) {
-    var art = d.createElement('article');
-    art.className = 'res-card';
-    if (c.img) {
-      var img = d.createElement('img');
-      img.src = c.img; img.alt = c.alt || c.title; img.width = 320; img.height = 200; img.decoding = 'async';
-      art.appendChild(img);
-    }
-    var h = d.createElement('h3'); h.textContent = c.title; art.appendChild(h);
-    var p = d.createElement('p'); p.textContent = c.price ? (c.text) : c.text; art.appendChild(p);
-    var a = d.createElement('a'); a.href = c.url; a.textContent = c.kind === 'shop' ? 'View in the shop' : 'Open'; art.appendChild(a);
-    return art;
+  var status = d.getElementById('deck-status');
+  var submit = form && form.querySelector('button[type="submit"]');
+  var loading = null, ready = false, waiting = false, requestId = 0;
+
+  function say(message, visible) {
+    if (!status) return;
+    status.textContent = message;
+    status.classList.toggle('sr', !visible);
+  }
+  function busy(on) {
+    waiting = on;
+    if (form) form.setAttribute('aria-busy', on ? 'true' : 'false');
+    if (submit) submit.textContent = on ? 'Finding…' : 'Find';
+  }
+  function loadDiscovery() {
+    if (ready) return Promise.resolve(window.ShoreDiscovery);
+    if (loading) return loading;
+    var task = new Promise(function (resolve, reject) {
+      var css = d.createElement('link'), script = null;
+      var styled = false, coded = !!window.ShoreDiscovery, settled = false;
+      var timer = setTimeout(function () { finish(new Error('Search load timed out')); }, 8000);
+      function finish(error) {
+        if (settled || (!error && !(styled && coded))) return;
+        settled = true;
+        clearTimeout(timer);
+        css.onload = css.onerror = null;
+        if (script) script.onload = script.onerror = null;
+        if (error) {
+          if (css.parentNode) css.parentNode.removeChild(css);
+          if (script && script.parentNode) script.parentNode.removeChild(script);
+          reject(error);
+        } else {
+          ready = true;
+          resolve(window.ShoreDiscovery);
+        }
+      }
+      css.rel = 'stylesheet'; css.href = '/home-discovery.css';
+      css.onload = function () { styled = true; finish(); };
+      css.onerror = function () { finish(new Error('Search styles unavailable')); };
+      try {
+        d.head.appendChild(css);
+        if (!coded) {
+          script = d.createElement('script'); script.src = '/home-discovery.js'; script.async = true;
+          script.onload = function () {
+            coded = !!window.ShoreDiscovery;
+            finish(coded ? null : new Error('Search unavailable'));
+          };
+          script.onerror = function () { finish(new Error('Search unavailable')); };
+          d.head.appendChild(script);
+        }
+      } catch (error) { finish(error); }
+    });
+    loading = task;
+    task.catch(function () { if (loading === task) loading = null; });
+    return task;
   }
   function showAsk(q) {
-    var pack = K.answer(q, { voiceMode: false, telemetry: telemetry() });
-    if (!results || !answers) return;
-    results.textContent = '';
-    pack.cards.forEach(function (c) { results.appendChild(card(c)); });
-    answers.hidden = false;
-    deck.classList.add('is-ask');
-    if (!reduce) answers.style.animation = 'none';
-    var back = d.getElementById('deck-back');
-    if (back) back.focus();
+    var ticket = ++requestId;
+    q = String(q || '').trim().slice(0, 300);
+    if (!q) {
+      busy(false);
+      say('Enter a place, activity, gift or business question to find a starting point.', true);
+      if (input) input.focus();
+      return;
+    }
+    if (ready) { busy(false); say('', false); window.ShoreDiscovery.showAsk(q); return; }
+    busy(true);
+    say('Loading search. Your question stays on this page.', true);
+    loadDiscovery().then(function (api) {
+      if (ticket !== requestId) return;
+      busy(false); say('', false); api.showAsk(q);
+    }).catch(function () {
+      if (ticket !== requestId) return;
+      busy(false);
+      say('Search could not load. Try Find again, or ', true);
+      if (status) {
+        var link = d.createElement('a'); link.href = '/guide'; link.textContent = 'open local guides';
+        status.appendChild(link);
+        status.appendChild(d.createTextNode('.'));
+      }
+    });
   }
+  if (input) {
+    input.addEventListener('focus', function () { loadDiscovery().catch(function () {}); });
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && waiting) {
+        e.preventDefault(); e.stopPropagation(); ++requestId; busy(false);
+        say('Search cancelled. You can edit your question and try again.', true);
+      }
+    });
+  }
+  if (form) form.addEventListener('submit', function (e) {
+    e.preventDefault(); showAsk(input && input.value);
+  });
+  d.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-deck]');
+    if (!a) return;
+    e.preventDefault();
+    var q = a.getAttribute('data-deck');
+    if (input) input.value = q;
+    showAsk(q);
+  });
   function telemetry() {
     var hud = d.querySelector('.hero-hud');
     if (!hud || !hud.classList.contains('is-live')) return {};
@@ -203,25 +279,21 @@
     }
     return { air: t('air'), water: t('water'), surf: t('surf'), tide: t('tide') };
   }
-  if (form) form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var q = input && input.value.trim();
-    if (q) showAsk(q);
-  });
-  d.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('[data-deck]');
-    if (!a) return;
-    e.preventDefault();
-    var q = a.getAttribute('data-deck');
-    if (input) input.value = q;
-    showAsk(q);
-  });
-  var back = d.getElementById('deck-back');
-  if (back) back.addEventListener('click', function () {
-    deck.classList.remove('is-ask');
-    if (answers) answers.hidden = true;
-    var pin = deck.querySelector('.pin.is-on');
-    if (pin) pin.focus();
-  });
+  // Let content use the mobile screen. Quiet the closed assistant only while
+  // lower-page reading areas occupy the bottom of the viewport. Opened and
+  // keyboard-focused assistants stay available through the page-local CSS.
+  if (d.body && window.IntersectionObserver) {
+    var reading = [];
+    var observer = new window.IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var i = reading.indexOf(entry.target);
+        var visible = entry.isIntersecting && entry.intersectionRatio >= 0.01;
+        if (visible && i < 0) reading.push(entry.target);
+        else if (!visible && i >= 0) reading.splice(i, 1);
+      });
+      d.body.classList.toggle('home-reading', reading.length > 0);
+    }, { rootMargin: '-60% 0px 0px 0px', threshold: 0.01 });
+    [].forEach.call(d.querySelectorAll('.band,.lx-foot'), function (el) { observer.observe(el); });
+  } else if (d.body) d.body.classList.add('home-reading');
   window.ShoreDeck = { telemetry: telemetry, showAsk: showAsk };
 })();
