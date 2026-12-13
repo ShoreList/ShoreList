@@ -1061,6 +1061,12 @@
   path = "/category"
 
 [[redirects]]
+  from = "/guides/shark-tooth-hunting-wilmington-nc"
+  to = "/guide/shark-tooth-hunting-wilmington-nc"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/guide/things-to-do"
   to = "/things-to-do"
   status = 301
