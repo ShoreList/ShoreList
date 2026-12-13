@@ -138,11 +138,64 @@ test('preview origins emit no receipt event and the actual shared guard preserve
   const preview = init('business', { origin: 'http://localhost:3000' }); preview.fill(); preview.submit(); await tick(); assert.equal(preview.events.length, 0);
   const h = init(); h.fill(); h.submit(); await tick(); assert.equal(h.events.filter(e => e[1] === 'generate_lead').length, 0); h.captureUnmanaged(); assert.equal(h.events.filter(e => e[1] === 'generate_lead').length, 1);
 });
-for (const page of ['wilmington-nc-web-design', 'wilmington-nc-logo-design']) test(page + ': existing select defaults and exact valid CTA selection still work', async () => {
-  const h = init(page), original = h.elements.service.value; assert.equal(original, page.includes('web-') ? 'Starter Website' : 'Logo Refresh');
-  h.pick('not an offered service'); assert.equal(h.elements.service.value, original); h.pick('Not sure yet'); assert.equal(h.elements.service.value, 'Not sure yet'); h.pick(original);
-  h.events.length = 0; h.fill(); h.submit(); await tick(); assert.equal(JSON.parse(h.requests[0].body).service, original); assert.equal(h.events.filter(e => e[1] === 'generate_lead').length, 0);
-});
+for (const [page, service] of [
+  ['wilmington-nc-web-design', 'Website project enquiry'],
+  ['wilmington-nc-logo-design', 'Logo project enquiry']
+]) {
+  test(page + ': native POST, fixed service, consent separation and truthful scope', () => {
+    const html = readFileSync(join(root, page + '.html'), 'utf8'), form = formMarkup(page), tag = form.slice(0, form.indexOf('>') + 1);
+    assert.equal(attribute(tag, 'method'), 'post'); assert.equal(attribute(tag, 'action'), endpoint); assert.doesNotMatch(tag, /\bnovalidate\b/);
+    const required = [...form.matchAll(/<input\b[^>]*>/g)].filter(m => /\srequired(?:\s|\/?>)/.test(m[0])).map(m => attribute(m[0], 'name'));
+    assert.deepEqual(required, ['name', 'email']);
+    assert.match(form, new RegExp('name="service" value="' + service + '"')); assert.match(form, new RegExp('name="source" value="/' + page + '"'));
+    assert.match(form, /name="list" value="Business inquiry"/); assert.match(form, /data-sl-lead-managed="true"/); assert.match(form, /aria-atomic="true"/);
+    assert.doesNotMatch(form, /\bchecked\b|name="(?:consent|newsletter)"|<select\b/);
+    assert.doesNotMatch(html, /\$\d|hasOfferCatalog|Founding Client Program|data-bz-std|Creator Reel|Spotlight Story/);
+    assert.match(html, /Existing written agreements remain unchanged/);
+    assert.match(html, /href="\/business"/);
+  });
+  test(page + ': exact source/service, receipt-only success, no PII in URL or analytics', async () => {
+    const h = init(page); h.fill(); h.submit(); await tick();
+    assert.equal(h.requests.length, 1); const request = h.requests[0], payload = JSON.parse(request.body);
+    assert.equal(request.url, endpoint); assert.equal(request.method, 'POST'); assert.equal(request.redirect, 'error');
+    assert.equal(payload.source, '/' + page); assert.equal(payload.service, service); assert.equal(payload._subject, 'ShoreList business inquiry: ' + service);
+    assert.equal(payload.list, 'Business inquiry'); assert.equal(payload.email, 'fixture@example.invalid'); assert.equal(payload.message, '');
+    assert.match(h.message.textContent, /reached our form service/); assert.match(h.message.textContent, /No order, reservation, payment or subscription was created/);
+    assert.equal(h.button.disabled, true); assert.equal(h.elements.email.value, ''); assert.equal(h.focus(), 'status');
+    assert.deepEqual(h.events.map(e => e[1]), ['business_enquiry_request_accepted']);
+    assert.doesNotMatch(JSON.stringify(h.events), /fixture@example\.invalid|Synthetic QA/);
+    h.fill(); h.submit(); assert.equal(h.requests.length, 1);
+  });
+  test(page + ': invalid input, honeypot and fixed-service tampering never send', () => {
+    const h = init(page); h.submit(); assert.equal(h.focus(), 'name'); h.fill(); h.elements.email.value = 'invalid'; h.submit(); assert.equal(h.focus(), 'email');
+    h.fill(); h.elements._gotcha.value = 'bot'; h.submit(); assert.match(h.message.textContent, /not submitted/); h.elements._gotcha.value = '';
+    h.elements.service.value = h.elements.service.defaultValue = 'Unsupported service'; h.submit(); assert.match(h.message.textContent, /check the requested service/);
+    assert.equal(h.requests.length, 0); assert.equal(h.events.length, 0);
+  });
+  test(page + ': duplicate pending and timeout/late reply keep the uncertain state private', async () => {
+    const replies = []; const h = init(page, { fetcher: () => new Promise(resolve => replies.push(resolve)) }); h.fill(); h.submit(); h.submit();
+    assert.equal(h.requests.length, 1); assert.equal(h.elements.email.readOnly, true); assert.equal(h.attrs['aria-busy'], 'true'); h.expire();
+    assert.equal(h.requests[0].signal.aborted, true); assert.equal(h.elements.email.value, 'fixture@example.invalid'); assert.match(h.message.textContent, /in time/);
+    h.submit(); assert.equal(h.requests.length, 2); replies[0]({ ok: true, status: 200 }); await tick(); assert.equal(h.events.length, 0); assert.match(h.message.textContent, /Sending/);
+    replies[1]({ ok: true, status: 200 }); await tick(); assert.equal(h.events.length, 1); assert.match(h.message.textContent, /reached our form service/);
+  });
+  test(page + ': HTTP and offline rejection retain inputs with no lead event', async () => {
+    for (const fetcher of [() => Promise.resolve({ok:false,status:429}), () => Promise.resolve({ok:false,status:500}), () => Promise.reject(new Error('offline fixture'))]) {
+      const h = init(page, { fetcher }); h.fill(); h.elements.message.value = 'Synthetic details'; h.submit(); await tick();
+      assert.equal(h.elements.email.value, 'fixture@example.invalid'); assert.equal(h.elements.message.value, 'Synthetic details'); assert.equal(h.button.disabled, false);
+      assert.equal(h.elements.email.readOnly, false); assert.equal(h.events.length, 0); assert.equal(h.focus(), 'status');
+    }
+  });
+  test(page + ': missing enhancement leaves native POST and required validation', () => {
+    for (const setting of [{ noFetch: true }, { noAbort: true }]) {
+      const h = init(page, setting); assert.equal(h.submit(), 0); assert.equal(h.form.noValidate, false); assert.equal(h.attrs.method, 'post'); assert.equal(h.attrs.action, endpoint); assert.equal(h.button.disabled, false);
+    }
+  });
+  test(page + ': preview receipt never enters production analytics', async () => {
+    const h = init(page, { origin: 'https://deploy-preview-999--example.netlify.app' }); h.fill(); h.submit(); await tick();
+    assert.equal(h.requests.length, 1); assert.equal(h.events.length, 0); assert.match(h.message.textContent, /reached our form service/);
+  });
+}
 
 // Run the actual page analytics blocks: no substituted production-loader implementation.
 function analyticsFixture(page, origin, options = {}) {
@@ -172,7 +225,7 @@ function analyticsFixture(page, origin, options = {}) {
     flushIdle() { for (const callback of idle) callback(); }
   };
 }
-for (const page of ['business', 'advertise']) {
+for (const page of ['business', 'advertise', 'wilmington-nc-web-design', 'wilmington-nc-logo-design']) {
   test(page + ': actual inline analytics stay inactive on preview, localhost and other noncanonical origins', () => {
     for (const origin of ['https://deploy-preview-999--example.netlify.app', 'http://localhost:3000', 'http://127.0.0.1:8080', 'http://shorelist.net', 'https://shorelist.net.example.invalid']) {
       const h = analyticsFixture(page, origin); h.load(); h.pointer(); h.timer(); h.flushIdle();
