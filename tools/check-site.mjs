@@ -203,7 +203,7 @@ try { const { execFileSync } = await import('node:child_process'); execFileSync(
     ['guides/kure-beach-sea-turtle-nesting.html', 'kure-beach-sea-turtle-set'],
     ['guides/masonboro-island-visitor-guide.html', 'kure-beach-sea-turtle-set'],
     ['guides/airlie-gardens-airlie-oak-wilmington-nc.html', 'airlie-oak-wilmington-set'],
-    ['guides/wrightsville-beach-sea-oats-dunes.html', null],
+    ['guides/wrightsville-beach-sea-oats-dunes.html', 'carolina-coast-sea-oats-set'],
   ];
   for (const [file, setId] of guides) {
     const html = fs.readFileSync(file, 'utf8');
