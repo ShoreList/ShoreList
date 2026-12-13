@@ -183,12 +183,14 @@ export const CATS = {
   'ebike-rentals': {
     h1: 'E-Bike Rentals near Wilmington, NC',
     title: 'E-Bike Rentals in Wilmington & Wrightsville Beach, NC',
-    desc: 'Electric bike rentals near Wilmington, NC. Cover the beach towns and island neighborhoods without the effort. Find rentals on ShoreList.',
+    desc: 'E-bike rentals in Wilmington, Wrightsville Beach and Carolina Beach, NC: the new state e-bike classes, helmet rules, and where you can ride.',
     intro: 'An electric bike turns a hot, flat beach town into an easy afternoon. With pedal assist you can ride the length of the island, reach the quieter beach accesses and skip the hunt for parking.',
     where: 'Wrightsville Beach, Carolina Beach, Kure Beach and Wilmington.',
     faq: [
-      ['Do I need a license to ride an e-bike in North Carolina?', 'Standard pedal-assist e-bikes do not require a driver\'s license. Rental shops set their own minimum rider age, so check before you book.'],
-      ['Where can I ride an e-bike at the beach?', 'On streets and bike paths. Rules for riding on the sand and on boardwalks vary by town, so ask the rental shop what is allowed.'],
+      ['Do I need a license to ride an e-bike in North Carolina?', 'No. NCDOT says Class 1, 2 and 3 e-bikes need no license, registration, title or insurance, and the state sets no minimum rider age. Rental shops set their own minimum age, so check before you book.'],
+      ['Do I need a helmet on an e-bike?', 'Riders and passengers under 16 must wear a bike helmet on a Class 1 or 2 e-bike. On a Class 3 e-bike, anyone under 18 must wear one under the state law that took effect December 1, 2026. Towns can raise the age to 18 for every class.'],
+      ['Where can I ride an e-bike at the beach?', 'Statewide, e-bikes can use roads, bike lanes and shared use paths, but not interstates. Towns can limit them on sidewalks and paths and set speed limits, so ask the rental shop about local rules, the sand and any boardwalk.'],
+      ['Is Carolina Beach changing its e-bike rules?', 'Carolina Beach is gathering public input on possible e-bike rules, including where they can ride, helmets and speed limits. Its survey runs until January 15, 2027, so check the town\'s current rules before you ride there.'],
     ],
     related: ['bike-tours', 'golf-cart-rentals', 'scooter-rentals'],
   },
