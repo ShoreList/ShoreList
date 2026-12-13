@@ -226,10 +226,16 @@ body.shop .card .ph{box-shadow:inset 0 0 0 1px transparent;transition:box-shadow
 .gcard-btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 30px;border:1px solid #0E1F33;border-radius:2px;background:#0E1F33;color:#F4F1EA;font:500 .8rem 'DM Sans',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
 .gcard-btn:focus-visible{outline:2px solid #0E1F33;outline-offset:3px}
 /*/SHOP-STATIC:giftcss*/
+.xmas-spot{display:none;margin:12px clamp(16px,3.2vw,40px) 0;padding:16px 16px 14px;background:#0E1F33;color:#F4F1EA}
+html[data-xmas="card"] .xmas-spot{display:block}
+.xmas-spot p{margin:0 0 8px;max-width:46ch}
+.xmas-spot h2{margin:0 0 8px;font-family:"Libre Caslon Display",Georgia,serif;font-weight:400;font-size:clamp(1.5rem,3vw,2rem);color:#F4F1EA}
+.xmas-spot a{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border:1px solid #F4F1EA;color:#F4F1EA;text-decoration:none;letter-spacing:.08em;text-transform:uppercase;font:500 .78rem "DM Sans",system-ui,sans-serif}
 </style>
 </head>
 <body class="shop">
 <aside class="sl-sale" aria-label="Shop offer"><span data-code="xmas">For Christmas delivery, we recommend ordering by December 8 (US standard shipping). Arrival is not guaranteed.</span><span data-code="xmas-card">Past the Christmas order-by date? Give the <a href="#gift-card">ShoreList Gift Card</a>. It arrives by email, with no shipping wait.</span></aside>
+<aside class="xmas-spot" aria-label="Last-minute gift"><h2>Last-Minute Gift? Instant ShoreList Gift Card</h2><p>It arrives by email, with no shipping wait.</p><a href="https://shorelist.myshopify.com/products/shorelist-gift-card">Give a gift card</a></aside>
 <a class="skip" href="#main">Skip to content</a>
 <nav class="sl-hdr shop-nav" aria-label="Primary">
   <a href="/" class="sl-logo" aria-label="ShoreList home">ShoreList</a>

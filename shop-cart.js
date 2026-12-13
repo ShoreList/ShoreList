@@ -650,3 +650,26 @@
   window.ShoreBag = { open: openDrawer, count: count, addOut: addOut, addGoods: addGoods, mount: mount };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { mountAll(); }); else mountAll();
 })();
+/* Mobile product pages: a fixed buy bar only after the main button has scrolled away. It is out of flow, so it does not move the page. */
+(function () {
+  var cta = document.querySelector('.pp-buy a.nav-book.buy');
+  if (!cta || !window.matchMedia) return;
+  var mq = window.matchMedia('(max-width: 820px)');
+  var bar = document.createElement('a');
+  bar.className = 'pp-buybar';
+  bar.href = cta.getAttribute('href');
+  bar.rel = 'noopener';
+  bar.hidden = true;
+  var price = document.getElementById('ppPrice');
+  var p = price ? price.textContent.replace(/\s+/g, ' ').trim() : '';
+  bar.textContent = p ? ('View options, ' + p) : 'View options';
+  document.body.appendChild(bar);
+  function tick() {
+    if (!mq.matches) { bar.hidden = true; return; }
+    bar.hidden = cta.getBoundingClientRect().bottom > 8;
+  }
+  window.addEventListener('scroll', tick, { passive: true });
+  window.addEventListener('resize', tick);
+  if (mq.addEventListener) mq.addEventListener('change', tick);
+  tick();
+})();
