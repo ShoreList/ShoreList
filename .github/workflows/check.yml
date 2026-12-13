@@ -29,6 +29,7 @@ jobs:
       - run: node --test tools/test-gift-finder.cjs
       - run: node --test tools/test-guide.cjs
       - run: node tools/test-guide-pick.mjs
+      - run: node tools/test-guide-rush.mjs
       - run: node --test tools/test-app-today.cjs
       - run: node --test tools/test-app-api.cjs
       - run: node tools/build-app-places.mjs --check
