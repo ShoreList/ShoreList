@@ -1,0 +1,44 @@
+/* ShoreList's restrained ocean-glass control layer. No libraries, no fabricated product data.
+   Glass belongs on navigation and choices, never behind long-form reading copy. */
+body.shop{--sl-glass-dark:rgba(9,30,50,.88);--sl-glass-light:rgba(247,250,249,.88);--sl-glass-line:rgba(159,195,184,.45);--sl-glass-ink:#102b3b}
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))) {
+  body.shop nav.sl-hdr.shop-nav{background:var(--sl-glass-dark)!important;-webkit-backdrop-filter:blur(14px) saturate(1.2)!important;backdrop-filter:blur(14px) saturate(1.2)!important;border-bottom:1px solid rgba(217,199,163,.35)}
+  body.shop .sl-glass-finder .sl-glass-controls{background:var(--sl-glass-light);-webkit-backdrop-filter:blur(14px) saturate(1.12);backdrop-filter:blur(14px) saturate(1.12)}
+}
+body.shop nav.sl-hdr.shop-nav{position:sticky;top:0;z-index:1000;isolation:isolate}
+body.shop .shop-cats a,body.shop .hero-cta .sbtn.ghost{border-radius:12px;background:rgba(255,255,255,.64);border:1px solid rgba(14,31,51,.38);box-shadow:inset 0 1px rgba(255,255,255,.65);transition:background-color .2s ease,transform .2s ease,border-color .2s ease}
+body.shop .hero-cta .sbtn:not(.ghost){border-radius:12px;box-shadow:0 6px 18px rgba(14,31,51,.15)}
+body.shop .hero-cta .sbtn:hover,body.shop .shop-cats a:hover{transform:translateY(-2px);background:#e8f3f0}
+body.shop .hero-cta .sbtn:not(.ghost):hover{background:#0b3a4f;color:#fff}
+body.shop .shop-trust{max-width:60ch}
+body.shop .shop-welcome-inline{display:inline-flex;align-items:center;gap:6px;margin-top:8px;color:#0e1f33;text-underline-offset:4px;font:500 .82rem/1.45 var(--sl-font-ui,system-ui)}
+body.shop .shop-welcome-inline:focus-visible{outline:3px solid #1f6e73;outline-offset:3px}
+body.shop .hero-img{isolation:isolate}
+body.shop .hero-img::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(120deg,transparent 18%,rgba(255,255,255,.12) 50%,transparent 75%);background-size:230% 100%;opacity:.75;animation:slCoastalLight 16s ease-in-out infinite alternate}
+@keyframes slCoastalLight{from{background-position:100% 50%}to{background-position:0% 50%}}
+/* No new checkout gate: this finder uses only products that are already visibly listed. */
+body.shop .sl-glass-finder{margin:28px auto 20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);gap:clamp(16px,3vw,44px);align-items:center}
+body.shop .sl-glass-finder .sl-glass-intro{padding:22px 0}
+body.shop .sl-glass-finder .sl-glass-kicker{font:500 .69rem/1.3 var(--sl-font-mono,monospace);letter-spacing:.15em;text-transform:uppercase;color:#285d65;margin:0 0 10px}
+body.shop .sl-glass-finder h2{font:400 clamp(1.65rem,2.7vw,2.35rem)/1.14 var(--sl-font-display,Georgia,serif);margin:0 0 10px}
+body.shop .sl-glass-finder .sl-glass-intro p:last-child{font-size:.91rem;line-height:1.55;max-width:46ch;margin:0}
+body.shop .sl-glass-controls{border:1px solid var(--sl-glass-line);border-radius:22px;padding:18px;box-shadow:0 10px 32px -20px rgba(14,31,51,.3),inset 0 1px rgba(255,255,255,.9);background:#eff5f1}
+body.shop .sl-glass-choices{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+body.shop .sl-glass-choices button{border:1px solid rgba(14,31,51,.25);border-radius:24px;background:rgba(255,255,255,.83);color:#0e1f33;min-height:44px;padding:7px 14px;font:500 .8rem var(--sl-font-ui,system-ui);cursor:pointer;transition:background .22s ease,transform .22s ease,box-shadow .22s ease}
+body.shop .sl-glass-choices button[aria-pressed=true]{background:#0e1f33;color:#fff;border-color:#0e1f33;box-shadow:0 3px 9px rgba(14,31,51,.2)}
+body.shop .sl-glass-choices button:hover{transform:translateY(-1px)}
+body.shop .sl-glass-result{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding:15px 0 0;border-top:1px solid rgba(14,31,51,.16);min-height:64px}
+body.shop .sl-glass-result strong{display:block;font:500 .96rem/1.25 var(--sl-font-ui,system-ui);max-width:36ch}
+body.shop .sl-glass-result p{margin:4px 0 0;font-size:.81rem;line-height:1.3;color:#3d4d5c}
+body.shop .sl-glass-result a{display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:44px;padding:9px 14px;border-radius:12px;border:1px solid #0e1f33;background:#0e1f33;color:#fff;font:500 .78rem var(--sl-font-ui,system-ui);text-align:center;text-decoration:none}
+body.shop .sl-glass-result a:hover{background:#1d4d5c}
+body.shop #drops .wrap{max-width:1100px}
+body.shop #drops #dropForm{max-width:720px}
+body.shop #drops .sl-optin-consent{display:flex;flex-basis:100%;gap:10px;align-items:flex-start;max-width:650px;font-size:.84rem;line-height:1.5;color:#f4f1ea}
+body.shop #drops .sl-optin-consent input{flex:0 0 19px;width:19px;min-width:19px;min-height:19px;height:19px;margin:2px 0 0;accent-color:#9fc3b8}
+body.shop #drops .sl-optin-consent a{color:#f4f1ea;text-underline-offset:3px}
+body.shop #drops .dropmsg{min-height:1.3em}
+@media(max-width:820px){body.shop .sl-glass-finder{display:block;margin-top:20px}body.shop .sl-glass-finder .sl-glass-intro{padding:8px 0 14px}body.shop .sl-glass-controls{padding:14px;border-radius:16px}body.shop .sl-glass-result{flex-wrap:wrap}body.shop .sl-glass-result a{width:100%}body.shop .shop-cats a{border-radius:10px}}
+@media(hover:none){body.shop .hero-cta .sbtn:hover,body.shop .sl-glass-choices button:hover,body.shop .shop-cats a:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){body.shop .hero-img::after{animation:none;opacity:0}body.shop .sl-glass-choices button,body.shop .hero-cta .sbtn,body.shop .shop-cats a{transition:none;transform:none}}
+@media(prefers-reduced-transparency:reduce),(forced-colors:active){body.shop nav.sl-hdr.shop-nav{background:#0e1f33!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}body.shop .sl-glass-controls{background:#f4f1ea;-webkit-backdrop-filter:none;backdrop-filter:none}body.shop .hero-cta .sbtn.ghost,body.shop .shop-cats a{background:#fff;box-shadow:none}}
