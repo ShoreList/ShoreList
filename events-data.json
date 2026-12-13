@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12",
+ "updated": "2026-12-13",
  "events": [
   {
    "id": "rooted-in-memory-the-gullah-geechee-visi-2026-06-19",
@@ -73,31 +73,6 @@
    "tickets": "Tickets required",
    "verified": "https://www.thalian.org/?p=13713",
    "sched": "Fri and Sat 7:30 pm, Sun 2:00 pm; extra shows Sat Dec 12 2 pm, Thu Dec 17 7:30 pm, Sat Dec 19 2 pm"
-  },
-  {
-   "id": "holiday-movie-at-the-lake-a-christmas-st-2026-12-12",
-   "title": "Holiday Movie at the Lake: A Christmas Story",
-   "start": "2026-12-12",
-   "end": "2026-12-12",
-   "venue": "Carolina Beach Lake Park",
-   "area": "Carolina Beach",
-   "cat": "Family",
-   "url": "https://www.carolinabeach.gov/196/Recreation-Programs",
-   "source": "curated",
-   "time": "5:00 PM",
-   "verified": "https://www.carolinabeach.gov/196/Recreation-Programs"
-  },
-  {
-   "id": "kids-cam-minnie-evans-birthday-2026-12-12",
-   "title": "Kids@CAM: Minnie Evans Birthday",
-   "start": "2026-12-12",
-   "end": "2026-12-12",
-   "venue": "Cameron Art Museum",
-   "area": "Greater Wilmington",
-   "cat": "Family",
-   "url": "https://cameronartmuseum.org/event/kidscam-minnie-evans-birthday/",
-   "source": "curated",
-   "verified": "https://cameronartmuseum.org/events/"
   },
   {
    "id": "polar-express-reading-with-santa-2026-12-12",
