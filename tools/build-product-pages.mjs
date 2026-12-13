@@ -149,7 +149,8 @@ function page(i) {
     ? `<h2 class="pp-h">Pairs with</h2><ul class="pp-rel">${related.map((x) => `<li><a href="/shop/products/${handleOf(x.url)}"><img src="${esc(i.house ? sized(x.img, 320) : x.img)}" alt="${esc(plain(x.alt || x.name))}"${i.house ? lookAttr(x) : ''} width="160" height="200" loading="lazy" decoding="async"/><span>${esc(plain(x.name))}</span><b>${x.from ? 'From $' : '$'}${money(Number(x.price))}</b></a></li>`).join('')}</ul>`
     : '';
   // MN4: gift sets at a set discount (Shopify automatic discounts, see shop-sets.json).
-  const set = sets.find((x) => x.handles.includes(handle));
+  // Pair rows (pair: true) are the 2-item 10% discounts. They stay off the primary set so a 15% or 12% set is not replaced.
+  const set = sets.find((x) => !x.pair && x.handles.includes(handle));
   const setItems = set ? set.handles.filter((h) => h !== handle).map((h) => items.find((x) => handleOf(x.url) === h)).filter(Boolean) : [];
   const setFull = set ? set.handles.map((h) => items.find((x) => handleOf(x.url) === h)).filter(Boolean) : [];
   const pct = set ? Number(set.percent || setPct) : setPct;
@@ -157,6 +158,18 @@ function page(i) {
   const setSale = Math.round(setCents * (100 - pct) / 100) / 100;
   const setHtml = set && setItems.length === set.handles.length - 1
     ? `<h2 class="pp-h" id="set">Complete the ${esc(set.name)}, ${pct}% off</h2><p class="pp-set">Buy all ${setFull.length} pieces together and ${pct}% comes off them automatically at checkout: $${money(setSale)} instead of $${money(setCents / 100)} before shipping and tax.</p><ul class="pp-rel">${setItems.map((x) => `<li><a href="/shop/products/${handleOf(x.url)}"><img src="${esc(x.img)}" alt="${esc(plain(x.alt || x.name))}" width="160" height="200" loading="lazy" decoding="async"/><span>${esc(plain(x.name))}</span><b>${x.from ? 'From $' : '$'}${money(Number(x.price))}</b></a></li>`).join('')}</ul>`
+    : '';
+  const pairCards = sets.filter((x) => x.pair && x.handles.includes(handle)).map((pair) => {
+    const otherId = pair.handles.find((h) => h !== handle);
+    const other = items.find((x) => handleOf(x.url) === otherId);
+    const full = pair.handles.map((h) => items.find((x) => handleOf(x.url) === h));
+    if (!other || full.some((x) => !x)) return '';
+    const cents = full.reduce((a, x) => a + Math.round(Number(x.price) * 100), 0);
+    const sale = Math.round(cents * (100 - Number(pair.percent || setPct)) / 100) / 100;
+    return `<li><a href="/shop/products/${otherId}"><img src="${esc(other.img)}" alt="${esc(plain(other.alt || other.name))}" width="160" height="200" loading="lazy" decoding="async"/><span>${esc(plain(other.name))}</span><b>$${money(sale)} instead of $${money(cents / 100)}</b></a></li>`;
+  }).filter(Boolean);
+  const pairHtml = pairCards.length
+    ? `<h2 class="pp-h"${setHtml ? '' : ' id="set"'}>10% off with one other piece</h2><p class="pp-set">Add one of these and 10% comes off both pieces automatically at checkout.</p><ul class="pp-rel">${pairCards.join('')}</ul>`
     : '';
   const book = variants[handle];
   const rows = Array.isArray(book?.variants) ? book.variants : [];
@@ -294,7 +307,7 @@ ${factHtml}
 <p>${esc(designText)}</p>
 <h2 class="pp-h">About ${i.house ? 'Gear and Home' : esc(townName)}</h2>
 <p>${esc(TOWN[0])} <a href="${TOWN[1]}">${esc(TOWN[2])}</a>.</p>
-${setHtml ? setHtml + '\n' : ''}${relatedHtml}
+${setHtml ? setHtml + '\n' : ''}${pairHtml ? pairHtml + '\n' : ''}${relatedHtml}
 </section>
 </main>
 <footer class="ev-foot"><div>&copy; 2026 ShoreList LLC &middot; Wilmington, NC &amp; the Beaches</div><div><a href="/shop">Shop</a><a href="/gift-guide">Gift guide</a><a href="/shipping-returns">Shipping &amp; Returns</a><a href="/legal">Privacy &amp; Terms</a></div></footer>
