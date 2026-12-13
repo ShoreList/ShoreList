@@ -2,6 +2,7 @@
 // Run: node tools/build-guide-hubs.mjs
 import fs from 'node:fs';
 import path from 'node:path';
+import { renderGuideHeader, navigationAssets } from './site-navigation-data.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const DATA = path.join(ROOT, 'data', 'guide');
@@ -176,17 +177,7 @@ function creditFor(hub) {
 }
 
 function nav(current) {
-  const item = (href, label) => '<a href="' + href + '"' + (current === href ? ' aria-current="page"' : '') + '>' + label + '</a>';
-  return '<header class="gnav"><a class="gnav-logo" href="/">Shore<span>List</span></a>'
-    + '<button class="gnav-toggle" id="gnav-toggle" type="button" aria-expanded="false" aria-controls="gnav-links">Menu</button>'
-    + '<nav class="gnav-links" id="gnav-links" aria-label="Primary">'
-    + '<div class="gnav-drop">' + item('/guide', 'Explore')
-    + '<div class="gnav-panel">' + FEATURED.map(([id, label]) => item('/guide/' + id, label)).join('') + '</div></div>'
-    + '<div class="gnav-drop">' + item('/where-to-stay', 'Stay &amp; Play')
-    + '<div class="gnav-panel">' + item('/where-to-stay', 'Where to stay') + item('/things-to-do', 'Book experiences') + item('/planner', 'Plan a trip') + '</div></div>'
-    + item('/shop', 'Shop')
-    + item('/events', 'Events')
-    + '</nav></header>';
+  return renderGuideHeader(current);
 }
 
 function page(hub, entries) {
@@ -220,6 +211,7 @@ function page(hub, entries) {
     + '<meta name="theme-color" content="#0E1F33">\n'
     + '<link rel="icon" href="/apple-touch-icon.png">\n'
     + '<link rel="stylesheet" href="/guide/guide.css">\n'
+    + navigationAssets
     + '<script type="application/ld+json">' + JSON.stringify(ld) + '</script>\n'
     + '</head>\n<body>\n<a class="skip" href="#main">Skip to content</a>\n'
     + nav('/guide/' + hub) + '\n<main id="main">\n'
@@ -263,6 +255,7 @@ function indexPage(counts) {
     + '<meta name="theme-color" content="#0E1F33">\n'
     + '<link rel="icon" href="/apple-touch-icon.png">\n'
     + '<link rel="stylesheet" href="/guide/guide.css">\n'
+    + navigationAssets
     + '<script type="application/ld+json">' + JSON.stringify(ld) + '</script>\n'
     + '</head>\n<body>\n<a class="skip" href="#main">Skip to content</a>\n'
     + nav('/guide') + '\n<main id="main">\n'

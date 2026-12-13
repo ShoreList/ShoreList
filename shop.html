@@ -216,18 +216,101 @@ body.shop .card .ph{box-shadow:inset 0 0 0 1px transparent;transition:box-shadow
 .gcard-btn:focus-visible{outline:2px solid #0E1F33;outline-offset:3px}
 /*/SHOP-STATIC:giftcss*/
 </style>
+<link rel="stylesheet" href="/site-navigation.css">
+<script src="/site-navigation.js" defer></script>
 </head>
 <body class="shop">
 <aside class="sl-sale" aria-label="Shop offer"><span data-code="xmas-card">Instant gift card by email, no shipping wait. <a href="#gift-card">Send a gift card</a></span></aside>
 <a class="skip" href="#main">Skip to content</a>
-<nav class="sl-hdr shop-nav" aria-label="Primary">
+<nav class="sl-hdr shop-nav sl-directory-header" aria-label="Primary">
   <a href="/" class="sl-logo" aria-label="ShoreList home">ShoreList</a>
-  <div class="sl-links" id="sl-links">
-    <a href="/shop/wrightsville-beach">Wrightsville Beach</a><a href="/shop/carolina-beach">Carolina Beach</a><a href="/shop/kure-beach">Kure Beach</a><a href="/shop/wilmington">Wilmington</a><a href="/shop/books">Books</a><a href="/shop/home-decor">Gear and Home</a><a href="/gift-guide">Gifts</a><a href="/prints">Art prints</a>
-    <div class="mobile-social" role="group" aria-label="Follow ShoreList"><a href="#drops">Sign up for emails</a><a href="https://www.tiktok.com/@shorelist" target="_blank" rel="noopener noreferrer" aria-label="ShoreList on TikTok">TikTok</a><a href="https://www.instagram.com/shorelist" target="_blank" rel="noopener noreferrer" aria-label="ShoreList on Instagram">Instagram</a></div>
-  </div>
+  <div class="sl-links" id="sl-links"><a href="/shop" aria-current="page">Shop all</a><a href="/shop/books">Books</a><a href="/shop/home-decor">Gear and home</a></div>
   <div class="sl-tools"><button type="button" class="sl-srch" aria-label="Search ShoreList"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>Search</span></button><button type="button" class="sl-bag" aria-label="Open your bag">Bag</button></div>
-  <button type="button" class="sl-burger" aria-label="Open menu" aria-expanded="false" aria-controls="sl-links"><span></span><span></span><span></span></button>
+<!--SITE-NAVIGATION:shop-->
+<details class="sl-directory" data-site-navigation="shop">
+  <summary class="sl-directory-toggle"><span>Menu</span><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary>
+  <div class="sl-directory-panel" role="navigation" aria-label="All ShoreList sections">
+    <p class="sl-directory-kicker">Wilmington and its beaches</p>
+    <div class="sl-directory-groups">
+    <section class="sl-directory-group" data-nav-group="explore">
+      <h2>Explore</h2>
+      <ul>
+        <li><a href="/guide">Free local guides</a></li>
+        <li><a href="/beaches">Beaches</a></li>
+        <li><a href="/things-to-do">Things to do and bookings</a></li>
+        <li><a href="/shore-picks">Shore Picks</a></li>
+        <li><a href="/map">Local map</a></li>
+      </ul>
+    </section>
+    <section class="sl-directory-group" data-nav-group="plan">
+      <h2>Plan your visit</h2>
+      <ul>
+        <li><a href="/plan-your-trip">Start planning</a></li>
+        <li><a href="/planner">Trip planner</a></li>
+        <li><a href="/where-to-stay">Where to stay</a></li>
+        <li><a href="/wilmington-nc-parking">Parking</a></li>
+        <li><a href="/wilmington-nc-faq">Visitor questions</a></li>
+        <li><a href="/wilmington-weather">Weather</a></li>
+        <li><a href="/surf">Surf conditions</a></li>
+        <li><a href="/cams">Live cameras</a></li>
+      </ul>
+    </section>
+    <section class="sl-directory-group" data-nav-group="events">
+      <h2>Events</h2>
+      <ul>
+        <li><a href="/events">All events</a></li>
+        <li><a href="/this-weekend">Weekend picks</a></li>
+        <li><a href="/events/this-weekend">Weekend event calendar</a></li>
+        <li><a href="/events/by-month">Events by month</a></li>
+      </ul>
+    </section>
+    <section class="sl-directory-group" data-nav-group="shop">
+      <h2>Shop and read</h2>
+      <ul>
+        <li><a href="/shop">Shop all</a></li>
+        <li><a href="/guides">Paid field guides</a></li>
+        <li><a href="/shop/books">Books</a></li>
+        <li><a href="/shop/home-decor">Gear and home</a></li>
+        <li><a href="/gift-guide">Gift guide</a></li>
+        <li><a href="/prints">Art prints</a></li>
+        <li class="sl-directory-extra"><a href="/shop/wrightsville-beach">Wrightsville Beach collection</a></li>
+        <li><a href="/shop/carolina-beach">Carolina Beach collection</a></li>
+        <li><a href="/shop/kure-beach">Kure Beach collection</a></li>
+        <li><a href="/shop/wilmington">Wilmington collection</a></li>
+        <li><a href="/shop#gift-card">Gift cards</a></li>
+      </ul>
+    </section>
+    <section class="sl-directory-group" data-nav-group="business">
+      <h2>For businesses</h2>
+      <ul>
+        <li><a href="/business">Business spotlight</a></li>
+        <li><a href="/why-shorelist">Why ShoreList</a></li>
+        <li><a href="/advertise">Advertising</a></li>
+        <li><a href="/join">List an experience</a></li>
+      </ul>
+    </section>
+    <section class="sl-directory-group" data-nav-group="newsletter">
+      <h2>Stay in the loop</h2>
+      <ul>
+        <li><a href="/weekly">The Shore Report</a></li>
+        <li class="sl-directory-extra"><a href="/shop#drops">Shop emails</a></li>
+        <li><a href="https://www.tiktok.com/@shorelist" target="_blank" rel="noopener noreferrer">ShoreList on TikTok</a></li>
+        <li><a href="https://www.instagram.com/shorelist" target="_blank" rel="noopener noreferrer">ShoreList on Instagram</a></li>
+      </ul>
+    </section>
+    <section class="sl-directory-group" data-nav-group="help">
+      <h2>Help and trust</h2>
+      <ul>
+        <li><a href="/legal">Privacy and terms</a></li>
+        <li><a href="/shipping-returns">Shipping and returns</a></li>
+        <li><a href="/size-guide">Size guide</a></li>
+        <li><a href="/how-we-verify">How we verify</a></li>
+      </ul>
+    </section>
+    </div>
+  </div>
+</details>
+<!--/SITE-NAVIGATION:shop-->
 </nav>
 <header class="hero" id="top">
   <div class="hero-in">
@@ -1525,13 +1608,6 @@ body:not(.home):not(.pg-home) .dock{display:none!important}
   function startGrid(){load(false);}
   startGrid();
 })();
-</script>
-<script>
-(function(){var nav=document.querySelector('nav.shop-nav'),b=nav&&nav.querySelector('.sl-burger');if(!b)return;
-function setOpen(open){nav.classList.toggle('open',open);b.setAttribute('aria-expanded',String(open));b.setAttribute('aria-label',open?'Close menu':'Open menu');}
-b.addEventListener('click',function(){setOpen(!nav.classList.contains('open'));});
-nav.querySelector('a[href="#drops"]').addEventListener('click',function(){setOpen(false);});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){setOpen(false);b.focus();}});})();
 </script>
 <script src="/attrib.js" defer></script>
 <script src="/shop-cart.js" defer></script>
