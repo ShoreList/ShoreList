@@ -217,7 +217,6 @@ fs.writeFileSync('events.html', ev);
 
 // ---------- area and weekend pages ----------
 const CDN = 'https://cdn.shopify.com/s/files/1/0686/5213/8580/files/';
-const img = CDN + 'shorelist-wb5-golden_1200x630_crop_center.webp';
 const cc = (who, lic, licUrl, file) => 'Photo: ' + who + ', <a href="' + licUrl + '" target="_blank" rel="noopener license">' + lic + '</a>, via <a href="https://commons.wikimedia.org/wiki/File:' + file + '" target="_blank" rel="noopener">Wikimedia Commons</a>';
 const STYLED = 'Background is a styled scene, not a photo of a specific venue.';
 // Hero photos already used elsewhere on the site. shorelist-real-* are credited Wikimedia Commons photographs; shorelist-hero-* are styled scenes and say so.
@@ -230,10 +229,23 @@ const PHOTO = {
   kure: { file: 'shorelist-hero-kure', w: 1920, h: 1072, alt: '', credit: STYLED }
 };
 const AREA_PHOTO = { 'downtown-wilmington': 'riverwalk', 'wrightsville-beach': 'wrightsville', 'carolina-beach': 'carolina', 'kure-beach': 'kure', 'greater-wilmington': 'bridge' };
+// Share (Open Graph) images: real, credited Wikimedia Commons photographs cut to 1200x630 by the Shopify CDN.
+// Each page shares its own hero photo when that photo is real and large enough; otherwise the real photo for its area, credited under the hero.
+const SHARE = {
+  bridge: { file: 'shorelist-hero-riverwalk-bridge', alt: 'The Wilmington Riverwalk at sunset with the Cape Fear Memorial Bridge lit in the distance', credit: PHOTO.bridge.credit },
+  southend: { file: 'shorelist-hero-wb-southend', alt: 'The south end of Wrightsville Beach from the air, with surf along the point and Masonboro Inlet beyond', credit: cc('FOCIIS Photography', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/', 'Wrightsville_Beach_South_End.jpg') },
+  dunes: { file: 'shorelist-hero-cb-dunes', alt: 'A wooden walkway over the dunes to the ocean at Carolina Beach', credit: cc('Mx. Granger', 'CC0', 'https://creativecommons.org/publicdomain/zero/1.0/', 'Carolina_Beach_1.jpg') },
+  kure: { file: 'shorelist-hero-kure-dawn2', alt: 'Dawn over the ocean at Kure Beach, seen above the dunes and two beach walkways', credit: cc('Staniulis', 'CC0', 'https://creativecommons.org/publicdomain/zero/1.0/', 'Kure_Beach_(13_April_2025).jpg') }
+};
+const SHARE_OF = { bridge: 'bridge', riverwalk: 'bridge', bench: 'bridge', wrightsville: 'southend', carolina: 'dunes', kure: 'kure' };
+const shareOf = (photo) => SHARE[SHARE_OF[Object.keys(PHOTO).find((k) => PHOTO[k] === photo)] || 'bridge'];
+// hero credit line: the hero photo's credit, plus the share image's credit when the share image is a different photo
+const creditLine = (photo) => { const sh = shareOf(photo); return photo.credit + (sh.credit === photo.credit ? '' : ' &middot; ' + sh.credit.replace(/^Photo: /, 'Share image: ')); };
+const ogTags = (sh) => `<meta property="og:image" content="${CDN}${sh.file}_1200x630_crop_center.jpg"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:alt" content="${esc(sh.alt)}"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:image" content="${CDN}${sh.file}_1200x630_crop_center.jpg"/>`;
 const heroImg = (p) => `<img class="ev-hero-img" width="${p.w}" height="${p.h}" src="${CDN}${p.file}_1920x.webp" srcset="${CDN}${p.file}_1280x.webp 1280w, ${CDN}${p.file}_1920x.webp 1920w" sizes="100vw" alt="${esc(p.alt)}" fetchpriority="high" decoding="async"/>`;
 const onward = (links) => '<nav class="ev-on" aria-label="Plan the rest of your visit"><h2>Plan the rest of your visit</h2><ul>' + links.map(([href, label, sub]) => '<li><a href="' + href + '"><strong>' + esc(label) + '</strong><span>' + esc(sub) + '</span>' + ico('arrow') + '</a></li>').join('') + '</ul></nav>';
 // Shared document head, nav and footer for every /events/ page (identical markup for area, weekend and event pages).
-const headHtml = (path, title, desc, lds, robots) => `<!DOCTYPE html>
+const headHtml = (path, title, desc, lds, robots, share = SHARE.bridge) => `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8"/>
@@ -244,7 +256,7 @@ const headHtml = (path, title, desc, lds, robots) => `<!DOCTYPE html>
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}"/>
 <meta property="og:title" content="${esc(title)}"/><meta property="og:description" content="${esc(desc)}"/><meta property="og:type" content="website"/><meta property="og:url" content="${SITE}${path}"/>
-<meta property="og:image" content="${img}"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:image" content="${img}"/>
+${ogTags(share)}
 <link rel="icon" href="/favicon.ico"/><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"/>
 <script>document.documentElement.className+=' js'</script>
 <script>
@@ -275,7 +287,7 @@ function page({ path, title, desc, h1, lede, list, crumb, h2, intro, photo, link
     ld(list, title, path),
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['ShoreList', '/'], ['Events', '/events'], [crumb, path]].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + u })) },
   ];
-  return `${headHtml(path, title, desc, lds)}
+  return `${headHtml(path, title, desc, lds, '', shareOf(photo))}
 <link rel="stylesheet" href="/events.css"/>
 <link rel="stylesheet" href="/luxe.css"/>
 <link rel="stylesheet" href="/tokens.css"/>
@@ -294,7 +306,7 @@ ${NAV}
     <ul class="hero-facts"><li><b>${list.length}</b> ${list.length === 1 ? 'event listed' : 'events listed'}</li><li>Updated <b>${esc(shortAbbr(data.updated || today))}</b></li></ul>
     <div class="ev-jump"><a href="/events">All events</a>${AREAS.filter((a) => '/events/' + a.slug !== path).slice(0, 4).map((a) => `<a href="/events/${a.slug}">${esc(a.name)}</a>`).join('')}${path === '/events/this-weekend' ? '' : '<a href="/this-weekend">This weekend</a>'}<a href="/wilmington-christmas-events-2026">Christmas events</a><a href="/wilmington-new-years-eve-2026">New Year&#39;s Eve</a></div>
   </div>
-  <p class="hero-credit">${photo.credit}</p>
+  <p class="hero-credit">${creditLine(photo)}</p>
 </header>
 <section id="events-feed" aria-label="${esc(crumb)}">
 ${SPRITE}<div class="ef-in"><h2>${esc(h2)}</h2><p class="ef-sub">${esc(intro)}</p>
@@ -363,7 +375,7 @@ monthPages.forEach((m, i) => {
     '<p>' + (m.page ? '<a href="/events/' + m.slug + '">See all ' + m.list.length + ' events in ' + esc(m.name) + '</a>' : '<a href="/events">See every event on the main events calendar</a>') + '</p></section>').join('\n');
   const lds = [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['ShoreList', '/'], ['Events', '/events'], ['Events by month', path]].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + u })) }];
   const photo = PHOTO.bridge;
-  fs.writeFileSync('events/by-month.html', `${headHtml(path, title, desc, lds)}
+  fs.writeFileSync('events/by-month.html', `${headHtml(path, title, desc, lds, '', shareOf(photo))}
 <link rel="stylesheet" href="/events.css"/>
 <link rel="stylesheet" href="/luxe.css"/>
 <link rel="stylesheet" href="/tokens.css"/>
@@ -380,7 +392,7 @@ ${NAV}
     <p class="ev-lede">${all.length} upcoming events in Wilmington, Wrightsville Beach, Carolina Beach and Kure Beach${first ? ', from ' + first.name + (last !== first ? ' through ' + last.name : '') : ''}. Pick a month to plan around.</p>
     <div class="ev-jump"><a href="/events">All events</a><a href="/events/this-weekend">This weekend</a>${AREAS.slice(0, 3).map((a) => `<a href="/events/${a.slug}">${esc(a.name)}</a>`).join('')}<a href="/wilmington-christmas-events-2026">Christmas events</a><a href="/wilmington-new-years-eve-2026">New Year&#39;s Eve</a></div>
   </div>
-  <p class="hero-credit">${photo.credit}</p>
+  <p class="hero-credit">${creditLine(photo)}</p>
 </header>
 <section id="events-feed" aria-label="Events by month">
 ${SPRITE}<div class="ef-in hv">
@@ -500,7 +512,7 @@ function eventPage(e) {
   const lds = [eventLd(e), { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['ShoreList', '/'], ['Events', '/events'], [a.name + ' events', '/events/' + a.slug], [e.title, path]].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + u })) }];
   const more = all.filter((x) => x.area === e.area && x.id !== e.id && hasPage(x)).slice(0, 4);
   const links = [['/events/' + a.slug, a.name + ' events', 'All upcoming events in this area'], ['/events/this-weekend', 'This weekend', 'What else is on Friday to Sunday'], [a.guide, a.guide === '/things-to-do' ? 'Wilmington area guide' : a.name + ' guide', 'Things to do nearby'], ['/things-to-do', 'Things to do', 'Tours and experiences you can book'], ['/where-to-stay', 'Where to stay', 'Areas and places to base yourself'], ['/wilmington-weather', 'Weather', 'Forecast and beach report']];
-  return `${headHtml(path, title, metaOf(e), lds, indexable(e) ? '' : 'noindex,follow')}
+  return `${headHtml(path, title, metaOf(e), lds, indexable(e) ? '' : 'noindex,follow', shareOf(photo))}
 <link rel="stylesheet" href="/events.css"/>
 <link rel="stylesheet" href="/luxe.css"/>
 <link rel="stylesheet" href="/tokens.css"/>
@@ -517,7 +529,7 @@ ${NAV}
     <ul class="hero-facts"><li><time datetime="${esc(e.start)}">${esc(whenFull(e))}</time></li><li>${esc(e.venue)}, ${esc(city)}</li></ul>
     <div class="ev-jump"><a href="/events/${a.slug}">${esc(a.name)} events</a><a href="/events">All events</a><a href="/this-weekend">This weekend</a><a href="/wilmington-christmas-events-2026">Christmas events</a><a href="/wilmington-new-years-eve-2026">New Year&#39;s Eve</a></div>
   </div>
-  <p class="hero-credit">${photo.credit}</p>
+  <p class="hero-credit">${creditLine(photo)}</p>
 </header>
 <section id="events-feed" aria-label="Event details">
 <div class="ef-in">
@@ -560,7 +572,7 @@ for (const f of fs.readdirSync('events')) if (!keepFiles.has(f) && /\.(html|ics)
   const path = '/how-we-verify', title = 'How ShoreList Verifies Events in Wilmington, NC', desc = 'Where ShoreList event listings come from, how often they refresh, what verified means here, and how to send a correction.';
   const lds = [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['ShoreList', '/'], ['Events', '/events'], ['How we verify', path]].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + u })) }];
   const photo = PHOTO.bridge;
-  const html = `${headHtml(path, title, desc, lds)}
+  const html = `${headHtml(path, title, desc, lds, '', shareOf(photo))}
 <link rel="stylesheet" href="/events.css"/>
 <link rel="stylesheet" href="/luxe.css"/>
 <link rel="stylesheet" href="/tokens.css"/>
@@ -577,7 +589,7 @@ ${NAV}
     <p class="ev-lede">Where our event listings come from, how often they refresh, and what to do if something is wrong.</p>
     <div class="ev-jump"><a href="/events">All events</a><a href="/events/this-weekend">This weekend</a><a href="/wilmington-christmas-events-2026">Christmas events</a><a href="/wilmington-new-years-eve-2026">New Year&#39;s Eve</a></div>
   </div>
-  <p class="hero-credit">${photo.credit}</p>
+  <p class="hero-credit">${creditLine(photo)}</p>
 </header>
 <section id="events-feed" aria-label="How we verify events">
 <div class="ef-in hv">
@@ -664,6 +676,8 @@ ${FOOT}
 <link rel="canonical" href="${SITE}/this-weekend"/>
 <title>${esc(wtitle)}</title>
 <meta name="description" content="Friday to Sunday in Wilmington, NC and the beaches, ${esc(longD(f))} to ${esc(longD(s))}. Events from organizer pages, plus ShoreList tours with a date this weekend."/>
+<meta property="og:title" content="${esc(wtitle)}"/><meta property="og:description" content="Friday to Sunday in Wilmington, NC and the beaches, ${esc(longD(f))} to ${esc(longD(s))}. Events from organizer pages, plus ShoreList tours with a date this weekend."/><meta property="og:type" content="website"/><meta property="og:url" content="${SITE}/this-weekend"/>
+${ogTags(SHARE.bridge)}
 <link rel="icon" href="/favicon.ico"/>
 <link rel="stylesheet" href="/events.css"/>
 <link rel="stylesheet" href="/luxe.css"/>
@@ -686,6 +700,7 @@ ${FOOT}
 ${tourHtml}
 ${groupHtml || '<p>No Friday to Sunday listing is still ahead in the events file.</p>'}
 <p><a href="/events">All events</a> · <a href="/events/by-month">Events by month</a> · <a href="/weekly">The weekly Shore Report</a></p>
+<p><small>${SHARE.bridge.credit.replace(/^Photo: /, 'Share image: ')}</small></p>
 </div>
 </main>
 </body>

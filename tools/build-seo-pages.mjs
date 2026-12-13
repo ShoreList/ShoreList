@@ -425,7 +425,7 @@ const tripMain = `
 fs.writeFileSync('plan-your-trip.html', shell({
   url: '/plan-your-trip', title: 'Plan a Trip to Wilmington, NC & the Beaches | ShoreList',
   desc: 'Plan a trip to Wilmington, NC: when to go, where to stay, how far the beaches are, a three-day itinerary and answers to common questions, from a local guide.',
-  image: 'https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-wb4-golden_1200x630_crop_center.webp',
+  image: 'https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat2-sailboat-rides_1200x630_crop_center.jpg',
   lds: [
     { '@context': 'https://schema.org', '@type': 'Article', headline: 'Planning a Trip to Wilmington, NC and the Beaches', url: SITE + '/plan-your-trip', inLanguage: 'en-US', datePublished: '2026-11-20', dateModified: today, author: ORG, publisher: ORG, about: { '@type': 'TouristDestination', name: 'Wilmington, North Carolina' } },
     crumbs([['ShoreList', '/'], ['Plan Your Trip', '/plan-your-trip']]),
@@ -521,7 +521,7 @@ const parkMain = `
 fs.writeFileSync('wilmington-nc-parking.html', shell({
   url: '/wilmington-nc-parking', title: 'Parking in Wilmington, NC: Downtown Decks & Beach Lots',
   desc: 'Where to park in downtown Wilmington, NC and at Wrightsville, Carolina and Kure Beach: deck locations, meter hours and 2026 paid beach season dates, with sources.',
-  image: 'https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-wb4-golden_1200x630_crop_center.webp',
+  image: 'https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat2-golf-cart-rentals_1200x630_crop_center.jpg',
   lds: [
     { '@context': 'https://schema.org', '@type': 'Article', headline: 'Parking in Wilmington, NC and at the Beaches', url: SITE + '/wilmington-nc-parking', inLanguage: 'en-US', datePublished: PK_CHECKED, dateModified: PK_CHECKED, author: ORG, publisher: ORG, about: { '@type': 'TouristDestination', name: 'Wilmington, North Carolina' } },
     crumbs([['ShoreList', '/'], ['Plan Your Trip', '/plan-your-trip'], ['Parking in Wilmington, NC', '/wilmington-nc-parking']]),
