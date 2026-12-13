@@ -66,10 +66,12 @@ a{color:inherit}
 .lux-hud .hud-verdict{flex:1 0 100%;min-height:2.7em;padding:4px 14px 8px;color:#9FC3B8;font-size:.86rem}
 .lux-hud .hud-tide b{display:inline-block;min-width:6.6em}
 .cc-fab,.cc,.snd{display:none!important}
-.lux-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.lux-cta{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
 .lux-cta a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:999px;text-decoration:none;font-weight:500}
 .btn-shop{background:#F4F1EA;color:#0E1F33}
-.btn-plan{background:transparent;color:#F4F1EA;border:1px solid rgba(244,241,234,.55)}
+.btn-plan{background:#0E1F33;color:#F4F1EA;border:1px solid rgba(244,241,234,.55)}
+.lux-cta a:focus-visible{outline:2px solid #0E1F33;outline-offset:2px;box-shadow:0 0 0 2px #F4F1EA}
+#book{scroll-margin-top:52px}
 .lux-credit{margin:14px 0 0;font-size:.72rem;letter-spacing:.04em;color:rgba(244,241,234,.7)}
 .lux-answers{position:relative;z-index:2;max-width:760px;margin:12px 48px 0;padding-right:110px}
 .lux-answers[hidden]{display:none}
@@ -192,7 +194,8 @@ a{color:inherit}
   .lux-sub{font-size:1rem;margin-bottom:12px}
   .lux-eye{margin-bottom:8px}
   .lux-hud{margin-top:10px}
-  .lux-cta{margin-top:12px}
+  .lux-cta{margin-bottom:12px}
+  .lux-cta a{flex:1 1 auto;min-width:0;padding-inline:10px;text-align:center;font-size:.92rem;line-height:1.2}
   .lux-credit{margin-top:6px}
   .lux-answers{margin:8px 16px 0;padding-right:0}
   .lux-dock{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:auto;padding:6px 88px 10px 8px}
@@ -389,6 +392,10 @@ nav.sl-hdr.shop-nav.sl-directory-header>.sl-tools{margin-left:0}
     <p class="lux-eye">34.23&deg;N &middot; 77.94&deg;W &middot; Wilmington, NC</p>
     <h1>Wilmington &amp; the Beaches, Live.</h1>
     <p class="lux-sub">Real-time surf and tides, local tours, tonight's plans, and coastal goods.</p>
+    <div class="lux-cta">
+      <a class="btn-shop" href="/shop">Shop the Coast</a>
+      <a class="btn-plan" href="#book">Plan Your Visit</a>
+    </div>
     <form class="lux-ask" id="deck-ask" action="/planner" method="get">
       <label class="sr" for="deck-q">Ask ShoreList</label>
       <input id="deck-q" name="q" type="search" maxlength="300" placeholder="Ask Wilmington anything..." autocomplete="off"/>
@@ -409,10 +416,6 @@ nav.sl-hdr.shop-nav.sl-directory-header>.sl-tools{margin-left:0}
       <span class="hud-cell hud-tide"><small>Tide</small><b data-hud="tide">--</b></span>
       <span class="hud-verdict" data-hud="verdict">Reading the live beach feed.</span>
     </a>
-    <div class="lux-cta">
-      <a class="btn-shop" href="/shop">Shop the Coast</a>
-      <a class="btn-plan" href="#book">Plan Your Visit</a>
-    </div>
     <p class="lux-credit">Coastal scene prepared for ShoreList.</p>
   </div>
   <div class="lux-answers" id="deck-answers" hidden>

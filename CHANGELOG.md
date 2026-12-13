@@ -6,6 +6,8 @@ Format: newest first. Each future entry: date, PR or action, what changed, evide
 
 ## 2026-12-13
 
+- Mobile homepage: show the existing Shop the Coast and Plan Your Visit actions before search and conditions, keep both destinations, and stop the fixed navigation from hiding the booking section heading. No changes to checkout, ads, offers or imagery. Service worker v485. Rollback: revert and advance the cache version.
+
 - Sponsor disclosures and reporting: replace stale advertising copy on Events, the Shore Report and Shore Picks with a link that describes the existing social pilot. Keep all sponsor slots and entries; use exact preview matching, exclude preview/nonproduction tracking and count viewport samples once at 50 percent. No live sponsor or new paid offer. Tests cover date, visibility, preview and links, not receipt of production analytics. Service worker v484. Rollback: revert and advance the cache version.
 
 - Field Guides mobile picker: show the full cover at a compact size beside a readable title and topic; use a persistent selection count, keyboard-friendly controls, and inline checkout failure recovery. Keep the same guides, imagery, checkout provider, prices and tax behavior. Service worker v483. Release requires exact-revision visual, checkout-mock, CI and live parity checks. Rollback: revert this release and advance the service-worker version.
