@@ -6,6 +6,8 @@ Format: newest first. Each future entry: date, PR or action, what changed, evide
 
 ## 2026-12-13
 
+- Shore Intelligence workbench: distinguish visitor and business tasks, use an existing ShoreList coast photo and a restrained glass treatment, add click-to-load Eastern-time daylight calculations and a local campaign URL builder. No new provider, ad settings, signup, or order changes. Service worker v488. Rollback: revert and advance the cache version.
+
 - Shore Intelligence: add a coastal decision console and note from ShoreList founder RJ Brideau. Link visitors to existing conditions, events and planning tools with clear limitations. The console itself has no signup, paid API or account dependency. Add contextual discovery and sitemap entry. Service worker v487. Rollback: revert and advance the cache version.
 
 - Legacy logo enquiry contrast: the separate review measured insufficient mobile hero text contrast. A 72-byte page-local navy base under the existing gradient corrects that page only, retaining the photograph, credit, copy and layout. Final rendered checks pass on both enquiry pages at 320, 390 and 1280 widths; the logo's 320px conservative headline/body minima are 5.301:1 and 7.035:1. Final performance, CI and live parity remain required before release.
