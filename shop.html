@@ -62,19 +62,7 @@ nav.sl-hdr{display:flex;align-items:center;min-height:64px;padding:0 16px;backgr
   nav.sl-hdr .sl-burger span{display:block;height:2px;background:#D9C7A3;margin:5px 0}
 }
 nav.sl-hdr{justify-content:space-between}
-.dept-band{display:grid;gap:12px;padding:16px 20px 8px;background:#F4F1EA}
-.dept-card{position:relative;display:flex;align-items:flex-end;aspect-ratio:16/10;min-height:220px;overflow:hidden;color:#F4F1EA;background:#0E1F33}
-.dept-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
-.dept-womens img{object-position:center 42%}
-.dept-ground img{width:165%;height:165%;max-width:none;left:50%;right:auto;top:auto;bottom:-6%;transform:translateX(-50%);object-position:center 72%}
-.dept-veil{position:absolute;inset:0;background:linear-gradient(to top,rgba(14,31,51,.78),rgba(14,31,51,.12) 58%)}
-.dept-tx{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:22px 20px 18px;max-width:40rem}
-.dept-card h2{font-family:"Libre Caslon Display",Georgia,serif;font-weight:400;font-size:clamp(1.8rem,3vw,2.7rem);color:#F4F1EA;margin:0}
-.dept-card p{margin:0;max-width:46ch;font-size:.95rem;line-height:1.45}
-.dept-card .lbl{font:500 .78rem "DM Sans",system-ui,sans-serif;font-variant-caps:all-small-caps;letter-spacing:.16em}
-.dept-card .cred{font-size:.72rem;line-height:1.35;opacity:.85}
-.dept-card .sbtn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;margin-top:6px;padding:0 30px;border:1px solid #F4F1EA;border-radius:2px;background:transparent;color:#F4F1EA;font:500 .8rem "DM Sans",system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
-.dept-womens{aspect-ratio:16/9;min-height:260px}
+#qvi:not([src]){display:none}
 </style>
 
 <script>
@@ -188,9 +176,6 @@ body.shop figure.hero-img{position:relative;margin:0}
 body.shop .hero-img img{object-fit:cover;object-position:50% 60%}
 body.shop .hero-cr{position:absolute;left:0;right:0;bottom:0;margin:0;padding:32px 16px 12px;text-align:right;background:linear-gradient(to top,color-mix(in srgb,var(--sl-navy) 70%,transparent),transparent);color:var(--sl-sailcloth);font:400 12px/1.2 var(--sl-font-mono);letter-spacing:.02em}
 body.shop a.cblock[href="/prints"] img{object-fit:cover;object-position:50% 46%}
-.shop-depts{display:flex;flex-wrap:nowrap;overflow-x:auto;height:52px;align-items:center;gap:4px;padding:0 clamp(16px,3.2vw,40px);background:#172F45;border-bottom:1px solid rgba(216,198,167,.35)}
-.shop-depts a{display:inline-flex;align-items:center;flex:none;height:44px;padding:0 12px;color:#F5F0E6;text-decoration:none;font:500 .84rem/1 "Libre Caslon Text",Georgia,serif;font-variant-caps:all-small-caps;letter-spacing:.12em;text-transform:none;white-space:nowrap}
-.shop-depts a:hover,.shop-depts a:focus-visible{color:#D8C6A7}
 .shop-rule{display:flex;width:72px;height:6px;margin:28px 0 0}
 .shop-rule i{flex:1;display:block}
 .shop-rule i:nth-child(1){background:#0E1F33}
@@ -199,9 +184,6 @@ body.shop a.cblock[href="/prints"] img{object-fit:cover;object-position:50% 46%}
 body.shop .kicker,body.shop .store-kick{letter-spacing:.2em}
 body.shop .card .ph{box-shadow:inset 0 0 0 1px transparent;transition:box-shadow .35s ease}
 @media(hover:hover){body.shop .card:hover .ph{box-shadow:inset 0 0 0 1px #D9C7A3}}
-.shop-depts-note a{color:inherit;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
-.shop-depts-note{margin:0;min-height:2.9rem;padding:8px clamp(16px,3.2vw,40px) 10px;background:#F4F1EA;color:#0E1F33;font:400 .9rem/1.45 system-ui,sans-serif}
-@media(min-width:700px){.shop-depts-note{min-height:0}}
 @media(max-width:899px){
   body.shop .hero-in{display:flex;flex-direction:column}
   body.shop .hero-txt{order:1}
@@ -246,62 +228,6 @@ html[data-xmas="card"] .xmas-spot{display:block}
   <div class="sl-tools"><button type="button" class="sl-srch" aria-label="Search ShoreList"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>Search</span></button><button type="button" class="sl-bag" aria-label="Open your bag">Bag</button></div>
   <button type="button" class="sl-burger" aria-label="Open menu" aria-expanded="false" aria-controls="sl-links"><span></span><span></span><span></span></button>
 </nav>
-<nav class="shop-depts" aria-label="Shop collections">
-  <a href="#mens">Men's</a>
-  <a href="#womens">Women's</a>
-  <a href="#unisex">Unisex</a>
-  <a href="#accessories">Accessories</a>
-</nav>
-<p class="shop-depts-note">Every tee and crewneck comes in a relaxed unisex fit. <a href="/size-guide">Find your size</a></p>
-<section class="dept-band" aria-label="Men's, Women's, Unisex and Accessories">
-  <article class="dept-card dept-womens" id="womens">
-    <picture>
-      <source type="image/avif" srcset="/img/hero-mobile/wb-golden.avif">
-      <img src="/img/hero-mobile/wb-golden.webp" alt="The shoreline at Wrightsville Beach, with houses and people on the sand" width="960" height="638" fetchpriority="high">
-    </picture>
-    <div class="dept-veil" aria-hidden="true"></div>
-    <div class="dept-tx">
-      <p class="lbl">Apparel</p>
-      <h2>Women's</h2>
-      <p>Crewnecks and tees in a relaxed unisex fit, sized for every body on the beach.</p>
-      <a class="sbtn ghost" href="/shop?type=tops#results">Shop the crewnecks</a>
-      <p class="cred">Photo: NCSU16, CC BY-SA 3.0, via Wikimedia Commons.</p>
-    </div>
-  </article>
-  <article class="dept-card dept-ground" id="mens">
-    <img src="/img/hero-mobile/wb-banks.webp" alt="Banks Channel at Wrightsville Beach" width="960" height="720" loading="lazy" decoding="async">
-    <div class="dept-veil" aria-hidden="true"></div>
-    <div class="dept-tx">
-      <p class="lbl">Apparel</p>
-      <h2>Men's</h2>
-      <p>Crewnecks and tees with the town on the chest, in that same unisex cut.</p>
-      <a class="sbtn ghost" href="/shop?type=tops#results">Shop the crewnecks</a>
-      <p class="cred">Photo: Gerry Dincher, CC BY-SA 2.0, via Wikimedia Commons.</p>
-    </div>
-  </article>
-  <article class="dept-card dept-ground" id="unisex">
-    <img src="/img/hero-mobile/cb-dunes.webp" alt="Dunes and beach grass at Carolina Beach" width="960" height="720" loading="lazy" decoding="async">
-    <div class="dept-veil" aria-hidden="true"></div>
-    <div class="dept-tx">
-      <p class="lbl">Apparel</p>
-      <h2>Unisex</h2>
-      <p>Every tee and crewneck in the shop is one cut.</p>
-      <a class="sbtn ghost" href="/shop?type=tops#results">Shop the crewnecks</a>
-      <p class="cred">Photo: Mx. Granger, CC0, via Wikimedia Commons.</p>
-    </div>
-  </article>
-  <article class="dept-card dept-ground" id="accessories">
-    <img src="/img/hero-mobile/kure-dawn2.webp" alt="Boardwalks through the dunes at Kure Beach" width="960" height="720" loading="lazy" decoding="async">
-    <div class="dept-veil" aria-hidden="true"></div>
-    <div class="dept-tx">
-      <p class="lbl">Caps and beanies</p>
-      <h2>Accessories</h2>
-      <p>Caps and beanies from the same checked list.</p>
-      <a class="sbtn ghost" href="/shop?type=hats#results">Shop caps and beanies</a>
-      <p class="cred">Photo: Staniulis, CC0, via Wikimedia Commons.</p>
-    </div>
-  </article>
-</section>
 <!--HOME-CSS:start--><style id="home-css">
 /* Cinematic hero + widgets. Loaded after shorelist.css. */
 .hero.hero-cine{background:#0E1F33!important;color:#fff;min-height:100svh;padding-top:110px;overflow:hidden}
@@ -548,28 +474,28 @@ a[href*="seandaustin"]{text-decoration:underline!important;text-underline-offset
 .marquee-bar{background:#B5362F!important}
 
 /* ===== Photo tiles: real cinematic photography replaces icon circles ===== */
-[href$="/things-to-do/ghost-tours"],body[data-cat="ghost-tours"]{--ph:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-ghost-tours_1920x.webp);--phl:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-ghost-tours_1920x.webp)}
-[href$="/things-to-do/walking-tours"],body[data-cat="walking-tours"]{--ph:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-walking-tours_1920x.webp);--phl:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-walking-tours_1920x.webp)}
-[href$="/things-to-do/museums"],body[data-cat="museums"]{--ph:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-museums_1920x.webp);--phl:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-museums_1920x.webp)}
-[href$="/things-to-do/film-tours"],body[data-cat="film-tours"]{--ph:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-film-tours_1920x.webp);--phl:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-film-tours_1920x.webp)}
-[href$="/things-to-do/fishing-charters"],body[data-cat="fishing-charters"]{--ph:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-fishing-charters_1920x.webp);--phl:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-fishing-charters_1920x.webp)}
-[href$="/things-to-do/kayak-tours"],body[data-cat="kayak-tours"]{--ph:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-kayak-tours_1920x.webp);--phl:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-kayak-tours_1920x.webp)}
-[href$="/things-to-do/river-cruises"],body[data-cat="river-cruises"]{--ph:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-river-cruises-2_1920x.webp);--phl:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-river-cruises-2_1920x.webp)}
-[href$="/things-to-do/surf-lessons"],body[data-cat="surf-lessons"]{--ph:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-surf-lessons_1920x.webp);--phl:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-surf-lessons_1920x.webp)}
-[href$="/things-to-do/paddleboard"],body[data-cat="paddleboard"]{--ph:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-paddleboard_1920x.webp);--phl:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-paddleboard_1920x.webp)}
-[href$="/things-to-do/bike-tours"],body[data-cat="bike-tours"]{--ph:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-bike-tours_1920x.webp);--phl:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-bike-tours_1920x.webp)}
-[href$="/things-to-do/wildlife-tours"],body[data-cat="wildlife-tours"]{--ph:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-wildlife-tours_1920x.webp);--phl:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-wildlife-tours_1920x.webp)}
-[href$="/things-to-do/ebike-rentals"],body[data-cat="ebike-rentals"]{--ph:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-ebike-rentals_1920x.webp);--phl:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-ebike-rentals_1920x.webp)}
-[href$="/things-to-do/scooter-rentals"],body[data-cat="scooter-rentals"]{--ph:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-scooter-rentals_1920x.webp);--phl:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-scooter-rentals_1920x.webp)}
-[href$="/things-to-do/fat-bike-rentals"],body[data-cat="fat-bike-rentals"]{--ph:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-fat-bike-rentals_1920x.webp);--phl:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-fat-bike-rentals_1920x.webp)}
-[href$="/things-to-do/sailboat-rides"],body[data-cat="sailboat-rides"]{--ph:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-sailboat-rides_1920x.webp);--phl:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-sailboat-rides_1920x.webp)}
-[href$="/things-to-do/nature-walks"],body[data-cat="nature-walks"]{--ph:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-nature-walks_1920x.webp);--phl:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-nature-walks_1920x.webp)}
-[href$="/things-to-do/beach-photography"],body[data-cat="beach-photography"]{--ph:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-beach-photography_1920x.webp);--phl:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-beach-photography_1920x.webp)}
-[href$="/things-to-do/beach-picnics"],body[data-cat="beach-picnics"]{--ph:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-beach-picnics_1920x.webp);--phl:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-beach-picnics_1920x.webp)}
-[href$="/things-to-do/beach-chairs"],body[data-cat="beach-chairs"]{--ph:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-beach-chairs-2_1920x.webp);--phl:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-beach-chairs-2_1920x.webp)}
-[href$="/things-to-do/jet-ski-rentals"],body[data-cat="jet-ski-rentals"]{--ph:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-jet-ski-rentals_1920x.webp);--phl:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-jet-ski-rentals_1920x.webp)}
-[href$="/things-to-do/golf-cart-rentals"],body[data-cat="golf-cart-rentals"]{--ph:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-golf-cart-rentals_1920x.webp);--phl:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-golf-cart-rentals_1920x.webp)}
-[href$="/things-to-do/wellness"],body[data-cat="wellness"]{--ph:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-wellness-2_1920x.webp);--phl:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-wellness-2_1920x.webp)}
+[href$="/things-to-do/ghost-tours"],body[data-cat="ghost-tours"]{--ph:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-ghost-tours_640x.webp);--phl:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-ghost-tours_1920x.webp)}
+[href$="/things-to-do/walking-tours"],body[data-cat="walking-tours"]{--ph:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-walking-tours_640x.webp);--phl:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-walking-tours_1920x.webp)}
+[href$="/things-to-do/museums"],body[data-cat="museums"]{--ph:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-museums_640x.webp);--phl:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-museums_1920x.webp)}
+[href$="/things-to-do/film-tours"],body[data-cat="film-tours"]{--ph:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-film-tours_640x.webp);--phl:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-film-tours_1920x.webp)}
+[href$="/things-to-do/fishing-charters"],body[data-cat="fishing-charters"]{--ph:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-fishing-charters_640x.webp);--phl:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-fishing-charters_1920x.webp)}
+[href$="/things-to-do/kayak-tours"],body[data-cat="kayak-tours"]{--ph:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-kayak-tours_640x.webp);--phl:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-kayak-tours_1920x.webp)}
+[href$="/things-to-do/river-cruises"],body[data-cat="river-cruises"]{--ph:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-river-cruises-2_640x.webp);--phl:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-river-cruises-2_1920x.webp)}
+[href$="/things-to-do/surf-lessons"],body[data-cat="surf-lessons"]{--ph:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-surf-lessons_640x.webp);--phl:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-surf-lessons_1920x.webp)}
+[href$="/things-to-do/paddleboard"],body[data-cat="paddleboard"]{--ph:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-paddleboard_640x.webp);--phl:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-paddleboard_1920x.webp)}
+[href$="/things-to-do/bike-tours"],body[data-cat="bike-tours"]{--ph:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-bike-tours_640x.webp);--phl:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-bike-tours_1920x.webp)}
+[href$="/things-to-do/wildlife-tours"],body[data-cat="wildlife-tours"]{--ph:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-wildlife-tours_640x.webp);--phl:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-wildlife-tours_1920x.webp)}
+[href$="/things-to-do/ebike-rentals"],body[data-cat="ebike-rentals"]{--ph:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-ebike-rentals_640x.webp);--phl:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-ebike-rentals_1920x.webp)}
+[href$="/things-to-do/scooter-rentals"],body[data-cat="scooter-rentals"]{--ph:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-scooter-rentals_640x.webp);--phl:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-scooter-rentals_1920x.webp)}
+[href$="/things-to-do/fat-bike-rentals"],body[data-cat="fat-bike-rentals"]{--ph:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-fat-bike-rentals_640x.webp);--phl:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-fat-bike-rentals_1920x.webp)}
+[href$="/things-to-do/sailboat-rides"],body[data-cat="sailboat-rides"]{--ph:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-sailboat-rides_640x.webp);--phl:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-sailboat-rides_1920x.webp)}
+[href$="/things-to-do/nature-walks"],body[data-cat="nature-walks"]{--ph:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-nature-walks_640x.webp);--phl:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-nature-walks_1920x.webp)}
+[href$="/things-to-do/beach-photography"],body[data-cat="beach-photography"]{--ph:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-beach-photography_640x.webp);--phl:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-beach-photography_1920x.webp)}
+[href$="/things-to-do/beach-picnics"],body[data-cat="beach-picnics"]{--ph:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-beach-picnics_640x.webp);--phl:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-beach-picnics_1920x.webp)}
+[href$="/things-to-do/beach-chairs"],body[data-cat="beach-chairs"]{--ph:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-beach-chairs-2_640x.webp);--phl:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-beach-chairs-2_1920x.webp)}
+[href$="/things-to-do/jet-ski-rentals"],body[data-cat="jet-ski-rentals"]{--ph:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-jet-ski-rentals_640x.webp);--phl:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-jet-ski-rentals_1920x.webp)}
+[href$="/things-to-do/golf-cart-rentals"],body[data-cat="golf-cart-rentals"]{--ph:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-golf-cart-rentals_640x.webp);--phl:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-golf-cart-rentals_1920x.webp)}
+[href$="/things-to-do/wellness"],body[data-cat="wellness"]{--ph:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-wellness-2_640x.webp);--phl:url(https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-wellness-2_1920x.webp)}
 #explore .cats-grid{grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px}
 #explore .cats-grid .cat{position:relative;aspect-ratio:4/5;padding:0;border:0;border-radius:2px;overflow:hidden;background:#0E1F33 var(--ph) center/cover no-repeat;display:flex;align-items:flex-end;text-align:left;}
 #explore .cats-grid .cat:hover{background:#0E1F33 var(--ph) center/cover no-repeat;border:0;}
@@ -977,31 +903,10 @@ body.shop img.lx-in{animation:none}
 }
 /* Wide screens: give products the larger share of the hero and show them 4 across (photo stays pinned). */
 @media(min-width:1200px){.hero-in{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.hero-start-grid,.grid.hero-start-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 14px}}
-/* Fit banners. Real coast photographs, one line each. Women's is its own row. */
-.dept-band{display:grid;gap:12px;padding:16px var(--gut) 8px;background:var(--sail)}
-.dept-card{position:relative;display:flex;align-items:flex-end;aspect-ratio:16/10;min-height:220px;overflow:hidden;color:#F4F1EA;background:#0E1F33}
-.dept-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
-.dept-womens img{object-position:center 42%}
-.dept-ground img{width:165%;height:165%;max-width:none;left:50%;right:auto;top:auto;bottom:-6%;transform:translateX(-50%);object-position:center 72%}
-.dept-veil{position:absolute;inset:0;background:linear-gradient(to top,rgba(14,31,51,.78),rgba(14,31,51,.12) 58%)}
-.dept-tx{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:22px 20px 18px;max-width:40rem}
-.dept-card .lbl{font:500 .78rem var(--sans);font-variant-caps:all-small-caps;letter-spacing:.16em}
-.dept-card h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.8rem,3vw,2.7rem);color:#F4F1EA;margin:0}
-.dept-card p{margin:0;max-width:46ch;font-size:.95rem;line-height:1.45}
-.dept-card .cred{font-size:.72rem;line-height:1.35;opacity:.85}
-.dept-card .sbtn.ghost{margin-top:6px;border-color:#F4F1EA;color:#F4F1EA!important;background:transparent!important}
-.dept-card .sbtn.ghost:hover,.dept-card .sbtn.ghost:focus-visible{background:#F4F1EA!important;color:#0E1F33!important}
-.dept-womens{aspect-ratio:16/9;min-height:260px}
-@media(min-width:900px){
-  .dept-band{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-top:20px}
-  .dept-womens{grid-column:1/-1;aspect-ratio:21/7;min-height:280px}
-  .dept-card:not(.dept-womens){aspect-ratio:4/5;min-height:420px}
-}
 @media(hover:hover){
   .card:hover .ph{box-shadow:inset 0 0 0 1px #D9C7A3}
   .card:hover .ph img{transform:none}
 }
-#womens,#mens,#unisex,#accessories{scroll-margin-top:120px}
 /* ShoreList design tokens: the single source of truth for color and type. Linked last on every page.
    Palette: Harbor Navy, Sailcloth, Dune Sand, Sea Glass, Aqua Splash (accent, navy text only), Weathered Teak (optional).
    Type: Libre Caslon Display (headlines, wordmark), Libre Caslon Text (product names), DM Sans (UI, body), DM Mono (captions). */
@@ -1199,7 +1104,7 @@ body:not(.home):not(.pg-home) .dock{display:none!important}
 <!--/SHOP-STATIC:faq-->
   </div></section>
 </main>
-<dialog id="qv" aria-labelledby="qvn"><button class="qvx" type="button" id="qvx" aria-label="Close product details">Close</button><div class="qvg"><div class="qvm"><img id="qvi" alt="" width="600" height="750" decoding="async"/><div class="qvth" id="qvth" hidden></div></div><div class="qvt"><p class="k" id="qvk"></p><h3 id="qvn"></h3><div class="price" id="qvp"></div><p id="qvm"></p><div class="qvcta" id="qvcta"></div><dl class="pre" id="qvpre"></dl></div></div></dialog>
+<dialog id="qv" aria-labelledby="qvn"><button class="qvx" type="button" id="qvx" aria-label="Close product details">Close</button><div class="qvg"><div class="qvm"><img id="qvi" alt="" width="600" height="750" decoding="async" hidden><div class="qvth" id="qvth" hidden></div></div><div class="qvt"><p class="k" id="qvk"></p><h3 id="qvn"></h3><div class="price" id="qvp"></div><p id="qvm"></p><div class="qvcta" id="qvcta"></div><dl class="pre" id="qvpre"></dl></div></div></dialog>
 <footer class="sf">
   <div class="fl"><a href="/">Experiences</a><a href="/events">Events</a><a href="/prints">Art prints</a><a href="/shop/harbor-goods">Harbor Goods</a><a href="/shop/home-decor">Gear and Home</a><a href="/gift-guide">Gift guide</a><a href="/size-guide">Size guide</a><a href="/shipping-returns">Shipping</a><a href="/shipping-returns#returns">Returns</a><a href="mailto:rj@shorelist.net">Contact</a><a href="/waitlist?src=shop">Waitlist</a><a href="/legal">Privacy &amp; Terms</a><a href="https://www.instagram.com/shorelist" target="_blank" rel="noopener noreferrer" aria-label="ShoreList on Instagram">Instagram</a><a href="https://www.tiktok.com/@shorelist" target="_blank" rel="noopener noreferrer" aria-label="ShoreList on TikTok">TikTok</a><a href="https://shop.tiktok.com/us/store/shorelist/7494237132591040191" target="_blank" rel="noopener noreferrer" aria-label="ShoreList on TikTok Shop">TikTok Shop</a></div>
   <div class="fine">&copy; 2026 ShoreList LLC</div>
@@ -1211,6 +1116,7 @@ body:not(.home):not(.pg-home) .dock{display:none!important}
   'use strict';
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];});}
   function $(id){return document.getElementById(id);}
+  function on(id,ev,fn){var el=$(id);if(el)el.addEventListener(ev,fn);}
   var allowed=[];
   function safeUrl(u){var m=/^https:\/\/([a-z0-9.-]+)\//i.exec(u||'');if(!m)return '';var h=m[1].toLowerCase();if(!allowed.length)return u;return allowed.some(function(a){return h===a||h.slice(-a.length-1)==='.'+a;})?u:'';}
   var gear=null,gearBusy=false,gearFails=0;
@@ -1369,7 +1275,7 @@ body:not(.home):not(.pg-home) .dock{display:none!important}
     if(have.join('|')===list.map(function(i){return i.id;}).join('|'))return;
     grid.innerHTML=list.map(function(i,k){return cardHtml(i,k<eagerN);}).join('');
   }
-  function renderFeatured(){fillGrid('wbFeat',Array.isArray(data.startHere)?data.startHere:[],2);fillGrid('featGrid',FIRST_SCREEN,0);}
+  function renderFeatured(){fillGrid('wbFeat',Array.isArray(data.startHere)?data.startHere:[],2);if($('featGrid'))fillGrid('featGrid',FIRST_SCREEN,0);}
   function renderAll(){renderFeatured();render();paintChips();}
   function paintChips(){
     var live=liveItems().filter(function(i){return coll==='all'||i.collection===coll;}),out='';
@@ -1420,7 +1326,9 @@ body:not(.home):not(.pg-home) .dock{display:none!important}
       '<div><dt>Checkout</dt><dd>'+(out?'Opens '+esc(storeName(i))+' in a new tab and checks out there, separate from your bag.':'Goes in your bag. Shipping and tax are shown at checkout.')+'</dd></div>';
   }
   function setQvImg(src,alt,styled){
-    var im=$('qvi');im.src=src||'';im.alt=alt||'';
+    var im=$('qvi');if(!im)return;
+    if(src){im.hidden=false;im.src=src;im.alt=alt||'';}
+    else{im.hidden=true;im.removeAttribute('src');im.alt='';}
   }
   function openQv(id){
     var i=byId(id);if(!i)return;qvCur=id;
@@ -1480,13 +1388,13 @@ body:not(.home):not(.pg-home) .dock{display:none!important}
       var ak=c.hasAttribute('data-town')?'data-town':c.hasAttribute('data-motif')?'data-motif':'data-type';var again=$('chips').querySelector('.chip['+ak+'="'+c.getAttribute(ak)+'"]');if(again)again.focus({preventScroll:true});
       var r=$('shelves').getBoundingClientRect();if(r.top<0||r.top>window.innerHeight*.6)$('shelves').scrollIntoView({behavior:'auto',block:'start'});
     });
-    $('shelves').addEventListener('click',onGrid);$('featGrid').addEventListener('click',onGrid);$('wbFeat').addEventListener('click',onGrid);
+    on('shelves','click',onGrid);on('featGrid','click',onGrid);on('wbFeat','click',onGrid);
     $('townGrid').addEventListener('click',function(e){
       if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;
       var t=e.target.closest('[data-tile]');if(!t)return;e.preventDefault();setFilter(t.getAttribute('data-tile'),'all',true,'all','all');
     });
     $('collections').addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;var c=e.target.closest('[data-coll]');if(!c)return;e.preventDefault();setFilter('all','all',true,'all',c.getAttribute('data-coll'));});
-    $('featAll').addEventListener('click',function(e){e.preventDefault();setFilter('all','all',true,'all','all');});
+    on('featAll','click',function(e){e.preventDefault();setFilter('all','all',true,'all','all');});
     var heroImg=document.querySelector('a.hero-img[data-qv]');
     if(heroImg)heroImg.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();openQv(heroImg.getAttribute('data-qv'));});
     $('motifGrid').addEventListener('click',function(e){var m=e.target.closest('[data-motif-tile]');if(m){e.preventDefault();setFilter('all','all',true,m.getAttribute('data-motif-tile'),'all');return;}var dr=e.target.closest('[data-drop]');if(dr){e.preventDefault();$('drops').scrollIntoView({behavior:'smooth'});setTimeout(function(){$('dropEmail').focus({preventScroll:true});},350);}});

@@ -282,28 +282,7 @@ body.shop img.lx-in{animation:none}
 }
 /* Wide screens: give products the larger share of the hero and show them 4 across (photo stays pinned). */
 @media(min-width:1200px){.hero-in{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.hero-start-grid,.grid.hero-start-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 14px}}
-/* Fit banners. Real coast photographs, one line each. Women's is its own row. */
-.dept-band{display:grid;gap:12px;padding:16px var(--gut) 8px;background:var(--sail)}
-.dept-card{position:relative;display:flex;align-items:flex-end;aspect-ratio:16/10;min-height:220px;overflow:hidden;color:#F4F1EA;background:#0E1F33}
-.dept-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
-.dept-womens img{object-position:center 42%}
-.dept-ground img{width:165%;height:165%;max-width:none;left:50%;right:auto;top:auto;bottom:-6%;transform:translateX(-50%);object-position:center 72%}
-.dept-veil{position:absolute;inset:0;background:linear-gradient(to top,rgba(14,31,51,.78),rgba(14,31,51,.12) 58%)}
-.dept-tx{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:22px 20px 18px;max-width:40rem}
-.dept-card .lbl{font:500 .78rem var(--sans);font-variant-caps:all-small-caps;letter-spacing:.16em}
-.dept-card h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.8rem,3vw,2.7rem);color:#F4F1EA;margin:0}
-.dept-card p{margin:0;max-width:46ch;font-size:.95rem;line-height:1.45}
-.dept-card .cred{font-size:.72rem;line-height:1.35;opacity:.85}
-.dept-card .sbtn.ghost{margin-top:6px;border-color:#F4F1EA;color:#F4F1EA!important;background:transparent!important}
-.dept-card .sbtn.ghost:hover,.dept-card .sbtn.ghost:focus-visible{background:#F4F1EA!important;color:#0E1F33!important}
-.dept-womens{aspect-ratio:16/9;min-height:260px}
-@media(min-width:900px){
-  .dept-band{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-top:20px}
-  .dept-womens{grid-column:1/-1;aspect-ratio:21/7;min-height:280px}
-  .dept-card:not(.dept-womens){aspect-ratio:4/5;min-height:420px}
-}
 @media(hover:hover){
   .card:hover .ph{box-shadow:inset 0 0 0 1px #D9C7A3}
   .card:hover .ph img{transform:none}
 }
-#womens,#mens,#unisex,#accessories{scroll-margin-top:120px}

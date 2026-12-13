@@ -6,6 +6,8 @@ Format: newest first. Each future entry: date, PR or action, what changed, evide
 
 ## 2026-12-13
 
+- Shop: the page no longer crashes when the old featured grid is missing, so the shelves and filters render. Quick View does not show an empty image before it opens. The Wikimedia Women's, Men's, Unisex and Accessories banners are gone, so the shop opens on the ShoreList hero. Homepage category tiles use the 640px photo instead of the 1920px file. Local guide source links wrap, so the pages do not scroll sideways on a phone. `sw.js` is `sl-v449-2026-12-13`. Rollback: revert this commit and bump `sw.js`.
+
 - Shop sets: 13 live 10% pair discounts now show on the product pages (pelican print, tee, beanie and crewneck; Kure blue crab print, tote, dad hat and crewneck; scallop sweatshirt, tote and tee). Each page lists the other piece and the pair total. The 15% Pelican Layers Set and the 12% Kure Beach Blue Crab Gift Set stay as they are. Caps are not in these pairs. `sw.js` is `sl-v448-2026-12-13`. Rollback: revert this commit and bump `sw.js`.
 
 - Christmas and New Year's event pages: the gifts under $50 banner now names the pieces actually on that collection (tees, caps, beanies, a canvas tote and insulated drinkware) and drops the passed order-by dates and the supplier name. The gift card sentence shows from December 9 through December 25, the same date switch as the shop, and links to /shop#gift-card. `sw.js` is `sl-v447-2026-12-13`. Rollback: revert this commit and bump `sw.js`.
