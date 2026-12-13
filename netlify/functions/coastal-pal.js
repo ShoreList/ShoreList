@@ -29,7 +29,8 @@ function palOriginOk(event) {
     if (!u) continue;
     try { if (new URL(u).origin === o) return true; } catch (e) { /* skip */ }
   }
-  return host.endsWith('.netlify.app') && host.indexOf('shorelist') !== -1;
+  if (!host.endsWith('.netlify.app')) return false;
+  return host.indexOf('shorelist') !== -1 || host === 'stellular-yeot-4f4d8a.netlify.app' || host.endsWith('--stellular-yeot-4f4d8a.netlify.app');
 }
 
 function clip(s, n) {

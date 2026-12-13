@@ -74,6 +74,12 @@ function call(body, headers) {
   });
 }
 
+test('a Netlify preview for this site is allowed', async () => {
+  const res = await call({ q: 'best beach right now', voiceMode: true }, { origin: 'https://deploy-preview-601--stellular-yeot-4f4d8a.netlify.app' });
+  assert.equal(res.statusCode, 200);
+  assert.equal(JSON.parse(res.body).source, 'listings');
+});
+
 test('a foreign origin is refused', async () => {
   const res = await call({ q: 'beach please' }, { origin: 'https://example.com' });
   assert.equal(res.statusCode, 403);
