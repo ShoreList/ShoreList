@@ -2,6 +2,13 @@
 
 Rules: `AGENTS.md`. Each task is independently testable. "Files" lists the only files the task may touch; two agents never hold overlapping files at once. Claim a task by adding `Owner: <agent>/<branch>` on your branch's copy. "Impact" is ESTIMATE or HYPOTHESIS unless stated. Launch: Thu 2026-11-26 5 PM ET.
 
+### ATL-OCEAN-DISCOVERY-01 Readable coastal search and mobile navigation
+- Owner: ChatGPT/feat/ocean-discovery-20261213. Root owns homepage markup, existing hero search and release integration; the style author owns only luxury-home.css. A separate reviewer reproduces baseline failures and qualifies the exact candidate. Shared bookkeeping is coordinated with PR #634 and held PR #557/#508; their unrelated source remains untouched.
+- Files: index.html, luxury-home.css, hero-deck.js, tools/test-home-discovery.cjs and its additive CI step in .github/workflows/check.yml, inline home CSS generated through the existing tool, selected homepage sitemap date, cache and additive release records.
+- Scope: preserve the current photo and first-screen Shop/Plan actions while making ocean glass readable, improving cramped mobile cards, exposing clear local discovery results, restoring keyboard focus and routing business/operator/budget questions to relevant existing pages. No new provider, data collection, priced offer, AI model claim, generated local photograph, gift matcher or shared knowledge-engine rewrite.
+- Acceptance: actual baseline and candidate visitor tasks, readable controls and measured contrast at 320/390/1280, preserved navigation/shop/forms, reduced-motion and failure fallbacks, independent >=95 overall and >=90/category, no performance regression, final CI/preview and production parity before release. Revenue uplift remains HYPOTHESIS until observed.
+- Integration: preserve the complete Shore Intelligence release at main 7846dec and all its files; advance its cache v487 to v488. Homepage sitemap already carries the correct 2026-12-13 content date. Candidate source is committed for separate review; this line does not claim deployment or gate completion.
+
 ### ATL-LEGACY-ENQUIRY-01 Safe website and logo project enquiries
 - Owner: ChatGPT/fix/legacy-enquiry-privacy-20261213. Root integrates the existing prepared candidate and qualification delta from fresh main `fbf77ef`; the independent reviewer did not author either. Narrow shared metadata changes are coordinated with held PR #557 and #508, whose unrelated work remains held.
 - Files: `wilmington-nc-web-design.html`, `wilmington-nc-logo-design.html`, `tools/test-business-inquiry.cjs`; the two matching search source rows, regenerated search index and selected LLM entries, sitemap dates, cache version and additive release records.
