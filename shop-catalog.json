@@ -2,13 +2,10 @@
  "v": 1,
  "startHere": [
   "the-sloop-embroidered-crewneck-wrightsville-beach",
-  "the-sloop-corduroy-cap-wrightsville-beach",
   "the-blue-crab-embroidered-crewneck-kure-beach",
-  "kure-beach-lifeguard-stand-embroidered-crewneck-sweatshirt",
   "airlie-oak-framed-art-print-wrightsville-beach-and-wilmington",
   "wrightsville-beach-hoodie-varsity",
-  "wrightsville-beach-tee-varsity",
-  "wrightsville-beach-signature-crewneck"
+  "wrightsville-beach-tee-varsity"
  ],
  "note": "Only add an item here after it passes the shop gates: real supplier mockup of the exact colorway, lining/inside color checked, art at print resolution, product URL returns 200 signed out. Customer-facing fields (name, alt, meta, cta, collection blurbs, stores[].carries) must not name third-party blank brands; put those in the internal blank field. Run: node tools/check-shop-links.mjs",
  "collections": [
@@ -61,7 +58,7 @@
    "name": "Wrightsville Beach",
    "town": true,
    "tag": "Sloops, marinas and the sound",
-   "blurb": "The sloop is our Wrightsville Beach mark, stitched on a cap, beanie and crewneck and printed on a mug, tea towel and can cooler.",
+   "blurb": "The sloop is our Wrightsville Beach mark, stitched on a crewneck. Sailfish, sea oats, daymark and varsity pieces sit with it.",
    "cover": "the-sloop-embroidered-crewneck-wrightsville-beach"
   },
   {
@@ -69,7 +66,7 @@
    "name": "Carolina Beach",
    "town": true,
    "tag": "The lifeguard stand on the sand",
-   "blurb": "The lifeguard stand is our Carolina Beach mark, stitched small on a white crewneck and printed on a tee, mug, pouch and pillow, with a stitched pelican crewneck, cap and beanie and a can cooler.",
+   "blurb": "The lifeguard stand is our Carolina Beach mark, stitched on a white crewneck and printed on a tee, with a pelican crewneck, cap and beanie.",
    "cover": "carolina-beach-lifeguard-stand-embroidered-crewneck-sweatshirt"
   },
   {
@@ -77,15 +74,15 @@
    "name": "Kure Beach",
    "town": true,
    "tag": "The lifeguard stand at Kure",
-   "blurb": "The lifeguard stand is our Kure Beach mark, stitched small on a white crewneck and printed on a tee, tote, mug, pouch and pillow, with a stitched blue crab crewneck and a can cooler.",
-   "cover": "kure-beach-lifeguard-stand-embroidered-crewneck-sweatshirt"
+   "blurb": "The blue crab and the sea turtle are our Kure Beach marks, with a lifeguard stand tee and dad hats beside them.",
+   "cover": "the-blue-crab-embroidered-crewneck-kure-beach"
   },
   {
    "id": "wilmington",
    "name": "Wilmington and the Coast",
    "town": true,
    "tag": "For the whole coast",
-   "blurb": "Pieces that belong to the whole coast: the Airlie Oak framed print, tote, tee, mug, zip pouch, throw pillow, tea towel, ornament and the Carolina Coast beach towel.",
+   "blurb": "Pieces for the whole coast: the Airlie Oak framed print, tote, tee and throw pillow, and the Carolina Coast tees.",
    "cover": "airlie-oak-framed-art-print-wrightsville-beach-and-wilmington"
   }
  ],
@@ -130,45 +127,6 @@
    "studio": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/180126218099143496_2048.jpg?v=1795318122"
   },
   {
-   "id": "the-sloop-corduroy-cap-wrightsville-beach",
-   "collection": "local-icons",
-   "shelf": "wrightsville-beach",
-   "name": "Wrightsville Beach Hat, Sloop Corduroy Cap",
-   "url": "https://shorelist.myshopify.com/products/the-sloop-corduroy-cap-wrightsville-beach",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/7042525475132206278_2048.jpg?v=1795318073",
-   "alt": "Studio photo of the Wrightsville Beach Hat, Sloop Corduroy Cap.",
-   "meta": "A little sloop embroidered on the front of a corduroy cap, with WB stitched on the back.",
-   "cta": "Choose color",
-   "price": 46,
-   "scenes": [
-    "beach"
-   ],
-   "cut": "unisex",
-   "store": "shopify",
-   "facts": [
-    [
-     "Sizing",
-     "One size, adjustable strap with a brass buckle"
-    ],
-    [
-     "Fabric",
-     "Cotton corduroy, unstructured low profile, curved brim"
-    ],
-    [
-     "Embroidery",
-     "Real embroidery on the front and the back"
-    ]
-   ],
-   "studio": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/7042525475132206278_2048.jpg?v=1795318073",
-   "lookbook": "",
-   "town": "wrightsville-beach",
-   "type": "hats",
-   "color": "Navy",
-   "added": "2026-11-21",
-   "featured": true,
-   "motif": "boats-buoys"
-  },
-  {
    "id": "the-blue-crab-embroidered-crewneck-kure-beach",
    "collection": "local-icons",
    "shelf": "kure-beach",
@@ -206,54 +164,6 @@
    "added": "2026-11-21",
    "motif": "sea-life",
    "lookbook": ""
-  },
-  {
-   "id": "kure-beach-lifeguard-stand-embroidered-crewneck-sweatshirt",
-   "collection": "local-icons",
-   "shelf": "kure-beach",
-   "town": "kure-beach",
-   "name": "Kure Beach Lifeguard Stand Embroidered Crewneck Sweatshirt",
-   "url": "https://shorelist.myshopify.com/products/kure-beach-lifeguard-stand-embroidered-crewneck-sweatshirt",
-   "type": "tops",
-   "color": "White",
-   "added": "2026-11-23",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/5860568908472344756_2048.jpg",
-   "alt": "Studio photo of the Kure Beach Lifeguard Stand Embroidered Crewneck Sweatshirt.",
-   "meta": "A small lifeguard stand with a red flag and the town name Kure Beach, embroidered on the chest of a white crewneck sweatshirt.",
-   "cta": "Choose size",
-   "price": 68,
-   "from": true,
-   "scenes": [
-    "beach"
-   ],
-   "cut": "unisex",
-   "store": "shopify",
-   "studio": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/5860568908472344756_2048.jpg",
-   "lookbook": "",
-   "facts": [
-    [
-     "Sizing",
-     "Relaxed fit, sizes S to 3XL"
-    ],
-    [
-     "Fabric",
-     "9.5 oz garment-dyed, 80% ring-spun cotton and 20% polyester"
-    ],
-    [
-     "Embroidery",
-     "Lifeguard stand and town name stitched in navy and red thread, about 2.8 x 2.5 in"
-    ],
-    [
-     "Style",
-     "Classic crewneck with ribbed neck, cuffs and hem"
-    ],
-    [
-     "Care",
-     "Machine wash cold, tumble dry low, do not iron the embroidery"
-    ]
-   ],
-   "motif": "beach-scenes",
-   "featured": true
   },
   {
    "id": "wrightsville-beach-hoodie-varsity",
@@ -371,29 +281,6 @@
    "motif": "sea-life",
    "lookbook": "",
    "buy": "https://shorelist.myshopify.com/cart/48764381003860:1?utm_source=shorelist.net&utm_medium=shop&utm_campaign=buy-now"
-  },
-  {
-   "id": "wrightsville-beach-signature-crewneck",
-   "collection": "local-icons",
-   "name": "Wrightsville Beach Signature Crewneck",
-   "url": "https://shorelist.myshopify.com/products/wrightsville-beach-signature-crewneck",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/3739136137816494_2048.jpg",
-   "alt": "Studio photo of the Wrightsville Beach Signature Crewneck.",
-   "meta": "Signature Wrightsville Beach lettering with the small ShoreList pennant on a garment-dyed crewneck. Five colors.",
-   "cta": "Choose options",
-   "price": 78,
-   "scenes": [
-    "beach"
-   ],
-   "cut": "unisex",
-   "store": "shopify",
-   "buy": "https://shorelist.myshopify.com/cart/48574782668884:1?utm_source=shorelist.net&utm_medium=shop&utm_campaign=buy-now",
-   "studio": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/3739136137816494_2048.jpg",
-   "lookbook": "",
-   "shelf": "wrightsville-beach",
-   "town": "wrightsville-beach",
-   "type": "tops",
-   "added": "2026-11-27"
   },
   {
    "id": "carolina-beach-lifeguard-stand-embroidered-crewneck-sweatshirt",
@@ -602,90 +489,6 @@
    "lookbook": ""
   },
   {
-   "id": "carolina-beach-lifeguard-stand-printed-throw-pillow",
-   "collection": "local-icons",
-   "shelf": "carolina-beach",
-   "town": "carolina-beach",
-   "name": "Carolina Beach Lifeguard Stand Printed Throw Pillow",
-   "url": "https://shorelist.myshopify.com/products/carolina-beach-lifeguard-stand-printed-throw-pillow",
-   "type": "beach",
-   "color": "Ivory",
-   "added": "2026-11-23",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/12353768058891167259_2048.jpg?v=1795397785",
-   "alt": "Studio photo of the Carolina Beach Lifeguard Stand Printed Throw Pillow.",
-   "meta": "A printed square throw pillow with one navy lifeguard stand, a small red flag and the words Carolina Beach on ivory. For a Wilmington NC porch or beach house.",
-   "cta": "Shop home decor",
-   "price": 44,
-   "scenes": [
-    "beach"
-   ],
-   "cut": "unisex",
-   "store": "shopify",
-   "studio": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/12353768058891167259_2048.jpg?v=1795397785",
-   "lookbook": "",
-   "facts": [
-    [
-     "Size",
-     "16 x 16 in or 18 x 18 in"
-    ],
-    [
-     "Fabric",
-     "Polyester cover with insert"
-    ],
-    [
-     "Print",
-     "Navy lifeguard stand with a red flag and the town name, centered on the front"
-    ],
-    [
-     "Care",
-     "Spot clean or machine wash cold per the cover label"
-    ]
-   ],
-   "motif": "beach-scenes"
-  },
-  {
-   "id": "carolina-beach-lifeguard-stand-printed-zip-pouch",
-   "collection": "local-icons",
-   "shelf": "carolina-beach",
-   "town": "carolina-beach",
-   "name": "Carolina Beach Lifeguard Stand Printed Zip Pouch",
-   "url": "https://shorelist.myshopify.com/products/carolina-beach-lifeguard-stand-printed-zip-pouch",
-   "type": "beach",
-   "color": "Natural",
-   "added": "2026-11-23",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/15530950866645752954_2048.jpg?v=1795397602",
-   "alt": "Studio photo of the Carolina Beach Lifeguard Stand Printed Zip Pouch.",
-   "meta": "A printed cotton canvas zip pouch with a navy lifeguard stand, a small red flag and the words Carolina Beach on the front. Holds sunscreen, keys and phone for a beach day.",
-   "cta": "Shop pouches",
-   "price": 32,
-   "scenes": [
-    "beach"
-   ],
-   "cut": "unisex",
-   "store": "shopify",
-   "studio": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/15530950866645752954_2048.jpg?v=1795397602",
-   "lookbook": "",
-   "facts": [
-    [
-     "Size",
-     "About 8.3 x 7.8 in"
-    ],
-    [
-     "Fabric",
-     "Cotton canvas with a zipper and carry strap"
-    ],
-    [
-     "Print",
-     "Navy lifeguard stand with a red flag and the town name on the front"
-    ],
-    [
-     "Care",
-     "Spot clean"
-    ]
-   ],
-   "motif": "beach-scenes"
-  },
-  {
    "id": "carolina-beach-lifeguard-stand-printed-garment-dyed-tee",
    "collection": "local-icons",
    "shelf": "carolina-beach",
@@ -767,128 +570,6 @@
      "Ivory or White"
     ]
    ]
-  },
-  {
-   "id": "kure-beach-lifeguard-stand-printed-canvas-tote-bag",
-   "collection": "local-icons",
-   "shelf": "kure-beach",
-   "town": "kure-beach",
-   "name": "Kure Beach Lifeguard Stand Printed Canvas Tote Bag",
-   "url": "https://shorelist.myshopify.com/products/kure-beach-lifeguard-stand-printed-canvas-tote-bag",
-   "type": "beach",
-   "color": "Natural",
-   "added": "2026-11-23",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/4978189819285394626_2048.jpg?v=1795397485",
-   "alt": "Studio photo of the Kure Beach Lifeguard Stand Printed Canvas Tote Bag.",
-   "meta": "A natural cotton canvas tote printed with one navy lifeguard stand, a small red flag and the words Kure Beach. A Wilmington NC gift for beach days and market trips.",
-   "cta": "Shop tote bags",
-   "price": 36,
-   "scenes": [
-    "beach"
-   ],
-   "cut": "unisex",
-   "store": "shopify",
-   "studio": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/4978189819285394626_2048.jpg?v=1795397485",
-   "lookbook": "",
-   "facts": [
-    [
-     "Size",
-     "About 15 x 16 in"
-    ],
-    [
-     "Fabric",
-     "100% cotton canvas in natural"
-    ],
-    [
-     "Print",
-     "Navy lifeguard stand with a red flag and the town name on the front"
-    ]
-   ],
-   "motif": "beach-scenes"
-  },
-  {
-   "id": "kure-beach-lifeguard-stand-printed-throw-pillow",
-   "collection": "local-icons",
-   "shelf": "kure-beach",
-   "town": "kure-beach",
-   "name": "Kure Beach Lifeguard Stand Printed Throw Pillow",
-   "url": "https://shorelist.myshopify.com/products/kure-beach-lifeguard-stand-printed-throw-pillow",
-   "type": "beach",
-   "color": "Ivory",
-   "added": "2026-11-23",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/4443965749188829078_2048.jpg?v=1795397742",
-   "alt": "Studio photo of the Kure Beach Lifeguard Stand Printed Throw Pillow.",
-   "meta": "A printed square throw pillow with one navy lifeguard stand, a small red flag and the words Kure Beach on ivory. For a Wilmington NC porch or beach house.",
-   "cta": "Shop home decor",
-   "price": 44,
-   "scenes": [
-    "beach"
-   ],
-   "cut": "unisex",
-   "store": "shopify",
-   "studio": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/4443965749188829078_2048.jpg?v=1795397742",
-   "lookbook": "",
-   "facts": [
-    [
-     "Size",
-     "16 x 16 in or 18 x 18 in"
-    ],
-    [
-     "Fabric",
-     "Polyester cover with insert"
-    ],
-    [
-     "Print",
-     "Navy lifeguard stand with a red flag and the town name, centered on the front"
-    ],
-    [
-     "Care",
-     "Spot clean or machine wash cold per the cover label"
-    ]
-   ],
-   "motif": "beach-scenes"
-  },
-  {
-   "id": "kure-beach-lifeguard-stand-printed-zip-pouch",
-   "collection": "local-icons",
-   "shelf": "kure-beach",
-   "town": "kure-beach",
-   "name": "Kure Beach Lifeguard Stand Printed Zip Pouch",
-   "url": "https://shorelist.myshopify.com/products/kure-beach-lifeguard-stand-printed-zip-pouch",
-   "type": "beach",
-   "color": "Natural",
-   "added": "2026-11-23",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/1925704596928453072_2048.jpg?v=1795397442",
-   "alt": "Studio photo of the Kure Beach Lifeguard Stand Printed Zip Pouch.",
-   "meta": "A printed cotton canvas zip pouch with a navy lifeguard stand, a small red flag and the words Kure Beach on the front. Holds sunscreen, keys and phone for a beach day.",
-   "cta": "Shop pouches",
-   "price": 32,
-   "scenes": [
-    "beach"
-   ],
-   "cut": "unisex",
-   "store": "shopify",
-   "studio": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/1925704596928453072_2048.jpg?v=1795397442",
-   "lookbook": "",
-   "facts": [
-    [
-     "Size",
-     "About 8.3 x 7.8 in"
-    ],
-    [
-     "Fabric",
-     "Cotton canvas with a zipper and carry strap"
-    ],
-    [
-     "Print",
-     "Navy lifeguard stand with a red flag and the town name on the front"
-    ],
-    [
-     "Care",
-     "Spot clean"
-    ]
-   ],
-   "motif": "beach-scenes"
   },
   {
    "id": "kure-beach-lifeguard-stand-printed-garment-dyed-tee",
@@ -1215,44 +896,6 @@
    ]
   },
   {
-   "id": "airlie-oak-wilmington-all-over-print-zip-pouch",
-   "collection": "shore-gear",
-   "shelf": "wilmington",
-   "town": "wilmington",
-   "name": "Airlie Oak Wilmington All Over Print Zip Pouch",
-   "url": "https://shorelist.myshopify.com/products/airlie-oak-wilmington-all-over-print-zip-pouch",
-   "type": "beach",
-   "color": "Ivory",
-   "added": "2026-11-23",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/17996432865084604974_2048.jpg",
-   "alt": "Studio photo of the Airlie Oak Wilmington All Over Print Zip Pouch.",
-   "meta": "A printed zip pouch with a painterly illustration of the Airlie Oak, the roughly 500 year old Southern live oak at Airlie Gardens in Wilmington NC, on warm ivory. Two sizes, made to order.",
-   "cta": "Choose size",
-   "price": 34,
-   "from": true,
-   "scenes": [
-    "riverwalk"
-   ],
-   "cut": "unisex",
-   "store": "shopify",
-   "studio": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/17996432865084604974_2048.jpg",
-   "lookbook": "",
-   "facts": [
-    [
-     "Sizes",
-     "Small or Large"
-    ],
-    [
-     "Zipper",
-     "White zipper"
-    ],
-    [
-     "Print",
-     "Airlie Oak illustration on both sides, not embroidered"
-    ]
-   ]
-  },
-  {
    "id": "airlie-oak-wilmington-throw-pillow",
    "collection": "shore-gear",
    "shelf": "wilmington",
@@ -1326,87 +969,6 @@
     ]
    ],
    "motif": "sea-life"
-  },
-  {
-   "id": "the-lifeguard-stand-bucket-hat-carolina-beach",
-   "collection": "local-icons",
-   "shelf": "carolina-beach",
-   "town": "carolina-beach",
-   "name": "Carolina Beach Lifeguard Stand Bucket Hat",
-   "url": "https://shorelist.myshopify.com/products/the-lifeguard-stand-bucket-hat-carolina-beach",
-   "type": "hats",
-   "color": "White",
-   "added": "2026-11-23",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/7039749206102019615_2048_1000x.jpg",
-   "alt": "White cotton bucket hat with a navy embroidered Carolina Beach lifeguard stand, rendered mockup",
-   "meta": "The Carolina Beach lifeguard stand, flag up, machine embroidered in navy on a white cotton twill bucket hat.",
-   "cta": "Shop now",
-   "price": 44,
-   "scenes": [
-    "beach"
-   ],
-   "cut": "unisex",
-   "store": "shopify",
-   "facts": [
-    [
-     "Fit",
-     "Unstructured bucket, 3.75 in crown, 2.25 in brim, sewn eyelets, one size fits most"
-    ],
-    [
-     "Fabric",
-     "100% cotton twill"
-    ],
-    [
-     "Decoration",
-     "Machine embroidered navy front mark"
-    ],
-    [
-     "Colors",
-     "White"
-    ]
-   ],
-   "studio": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/7039749206102019615_2048_1000x.jpg"
-  },
-  {
-   "id": "the-lifeguard-stand-canvas-tote-carolina-beach",
-   "collection": "local-icons",
-   "shelf": "carolina-beach",
-   "town": "carolina-beach",
-   "name": "Carolina Beach Lifeguard Stand Canvas Tote",
-   "url": "https://shorelist.myshopify.com/products/the-lifeguard-stand-canvas-tote-carolina-beach",
-   "type": "bags",
-   "color": "Cream",
-   "added": "2026-11-23",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/3245672284682119365_2048_1000x.jpg?v=1795405115",
-   "alt": "Cream canvas tote with a small lifeguard stand embroidered centered on the front",
-   "meta": "The Carolina Beach lifeguard stand machine embroidered on a heavy 320 gsm cotton canvas tote for towels, books and shells.",
-   "cta": "Choose color",
-   "price": 48,
-   "scenes": [
-    "beach"
-   ],
-   "cut": "unisex",
-   "store": "shopify",
-   "studio": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/3245672284682119365_2048_1000x.jpg?v=1795405115",
-   "facts": [
-    [
-     "Size",
-     "About 16.5 x 16.5 in, reinforced shoulder straps, double-stitched seams"
-    ],
-    [
-     "Fabric",
-     "100% cotton canvas, 320 gsm"
-    ],
-    [
-     "Decoration",
-     "Machine embroidered front mark"
-    ],
-    [
-     "Colors",
-     "Cream, Bone"
-    ]
-   ],
-   "lookbook": ""
   },
   {
    "id": "the-lifeguard-stand-dad-hat-carolina-beach",
@@ -1610,46 +1172,6 @@
    "motif": "sea-life"
   },
   {
-   "id": "the-lifeguard-stand-bucket-hat-kure-beach",
-   "collection": "local-icons",
-   "shelf": "kure-beach",
-   "town": "kure-beach",
-   "name": "Kure Beach Lifeguard Stand Bucket Hat",
-   "url": "https://shorelist.myshopify.com/products/the-lifeguard-stand-bucket-hat-kure-beach",
-   "type": "hats",
-   "color": "White",
-   "added": "2026-11-23",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/2225867852724475080_2048_1000x.jpg",
-   "alt": "White cotton bucket hat with a navy embroidered Kure Beach lifeguard stand, rendered mockup",
-   "meta": "The Kure Beach lifeguard stand, flag up, machine embroidered in navy on a white cotton twill bucket hat.",
-   "cta": "Shop now",
-   "price": 44,
-   "scenes": [
-    "beach"
-   ],
-   "cut": "unisex",
-   "store": "shopify",
-   "facts": [
-    [
-     "Fit",
-     "Unstructured bucket, 3.75 in crown, 2.25 in brim, sewn eyelets, one size fits most"
-    ],
-    [
-     "Fabric",
-     "100% cotton twill"
-    ],
-    [
-     "Decoration",
-     "Machine embroidered navy front mark"
-    ],
-    [
-     "Colors",
-     "White"
-    ]
-   ],
-   "studio": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/2225867852724475080_2048_1000x.jpg"
-  },
-  {
    "id": "the-blue-crab-canvas-tote-kure-beach",
    "collection": "local-icons",
    "shelf": "kure-beach",
@@ -1727,47 +1249,6 @@
     [
      "Colors",
      "White, Stone, Khaki, Light Blue"
-    ]
-   ],
-   "lookbook": ""
-  },
-  {
-   "id": "the-lifeguard-stand-canvas-tote-kure-beach",
-   "collection": "local-icons",
-   "shelf": "kure-beach",
-   "town": "kure-beach",
-   "name": "Kure Beach Lifeguard Stand Canvas Tote",
-   "url": "https://shorelist.myshopify.com/products/the-lifeguard-stand-canvas-tote-kure-beach",
-   "type": "bags",
-   "color": "Cream",
-   "added": "2026-11-23",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/6462593349328086418_2048_1000x.jpg?v=1795406807",
-   "alt": "Cream canvas tote with a small lifeguard stand embroidered centered on the front",
-   "meta": "The Kure Beach lifeguard stand machine embroidered on a heavy 320 gsm cotton canvas tote for towels, books and shells.",
-   "cta": "Choose color",
-   "price": 48,
-   "scenes": [
-    "beach"
-   ],
-   "cut": "unisex",
-   "store": "shopify",
-   "studio": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/6462593349328086418_2048_1000x.jpg?v=1795406807",
-   "facts": [
-    [
-     "Size",
-     "About 16.5 x 16.5 in, reinforced shoulder straps, double-stitched seams"
-    ],
-    [
-     "Fabric",
-     "100% cotton canvas, 320 gsm"
-    ],
-    [
-     "Decoration",
-     "Machine embroidered front mark"
-    ],
-    [
-     "Colors",
-     "Cream, Bone"
     ]
    ],
    "lookbook": ""
@@ -2190,42 +1671,6 @@
    "lookbook": ""
   },
   {
-   "id": "camellia-carolina-coast-kiss-cut-vinyl-sticker-3-inch",
-   "collection": "local-icons",
-   "shelf": "wilmington",
-   "town": "wilmington",
-   "name": "Camellia Carolina Coast Kiss-Cut Vinyl Sticker, 3 inch",
-   "url": "https://shorelist.myshopify.com/products/camellia-carolina-coast-kiss-cut-vinyl-sticker-3-inch",
-   "type": "beach",
-   "added": "2026-11-23",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/15243950351917908964_1200.jpg",
-   "alt": "Studio photo of the Camellia Carolina Coast Kiss-Cut Vinyl Sticker, 3 inch.",
-   "meta": "A 3 x 3 in kiss-cut vinyl sticker with a lifelike painted camellia branch illustration. Made to order.",
-   "cta": "Add to bag",
-   "price": 6,
-   "scenes": [
-    "beach"
-   ],
-   "cut": "unisex",
-   "store": "shopify",
-   "studio": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/15243950351917908964_1200.jpg",
-   "lookbook": "",
-   "facts": [
-    [
-     "Size",
-     "3 x 3 in"
-    ],
-    [
-     "Type",
-     "Kiss-cut vinyl sticker"
-    ],
-    [
-     "Art",
-     "Camellia branch illustration"
-    ]
-   ]
-  },
-  {
    "id": "wild-venus-flytrap-cape-fear-printed-garment-dyed-tee",
    "collection": "local-icons",
    "shelf": "wilmington",
@@ -2489,42 +1934,6 @@
    ]
   },
   {
-   "id": "blue-crab-carolina-coast-kiss-cut-vinyl-sticker-3-inch",
-   "collection": "local-icons",
-   "shelf": "kure-beach",
-   "town": "kure-beach",
-   "name": "Blue Crab Carolina Coast Kiss-Cut Vinyl Sticker, 3 inch",
-   "url": "https://shorelist.myshopify.com/products/blue-crab-carolina-coast-kiss-cut-vinyl-sticker-3-inch",
-   "type": "beach",
-   "added": "2026-11-23",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/17544007515790696736_1200.jpg?v=1795451450",
-   "alt": "Studio photo of the Blue Crab Carolina Coast Kiss-Cut Vinyl Sticker, 3 inch.",
-   "meta": "A 3 x 3 in kiss-cut vinyl sticker with a lifelike painted blue crab illustration. Made to order.",
-   "cta": "Add to bag",
-   "price": 6,
-   "scenes": [
-    "beach"
-   ],
-   "cut": "unisex",
-   "store": "shopify",
-   "studio": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/17544007515790696736_1200.jpg?v=1795451450",
-   "lookbook": "",
-   "facts": [
-    [
-     "Size",
-     "3 x 3 in"
-    ],
-    [
-     "Type",
-     "Kiss-cut vinyl sticker"
-    ],
-    [
-     "Art",
-     "Blue crab illustration"
-    ]
-   ]
-  },
-  {
    "id": "wrightsville-beach-sailfish-framed-art-print",
    "collection": "local-icons",
    "shelf": "wrightsville-beach",
@@ -2638,42 +2047,6 @@
    ]
   },
   {
-   "id": "sea-oats-carolina-coast-kiss-cut-vinyl-sticker-3-inch",
-   "collection": "local-icons",
-   "shelf": "wrightsville-beach",
-   "town": "wrightsville-beach",
-   "name": "Sea Oats Carolina Coast Kiss-Cut Vinyl Sticker, 3 inch",
-   "url": "https://shorelist.myshopify.com/products/sea-oats-carolina-coast-kiss-cut-vinyl-sticker-3-inch",
-   "type": "beach",
-   "added": "2026-11-23",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/12106373145236340930_1200.jpg?v=1795451456",
-   "alt": "Studio photo of the Sea Oats Carolina Coast Kiss-Cut Vinyl Sticker, 3 inch.",
-   "meta": "A 3 x 3 in kiss-cut vinyl sticker with a lifelike painted sea oats illustration. Made to order.",
-   "cta": "Add to bag",
-   "price": 6,
-   "scenes": [
-    "beach"
-   ],
-   "cut": "unisex",
-   "store": "shopify",
-   "studio": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/12106373145236340930_1200.jpg?v=1795451456",
-   "lookbook": "",
-   "facts": [
-    [
-     "Size",
-     "3 x 3 in"
-    ],
-    [
-     "Type",
-     "Kiss-cut vinyl sticker"
-    ],
-    [
-     "Art",
-     "Sea oats illustration"
-    ]
-   ]
-  },
-  {
    "id": "banks-channel-sunset-sail-crewneck",
    "collection": "local-icons",
    "shelf": "wrightsville-beach",
@@ -2715,117 +2088,6 @@
    ]
   },
   {
-   "id": "wrightsville-beach-varsity-crewneck",
-   "collection": "local-icons",
-   "name": "Wrightsville Beach Sweatshirt, Varsity Crew",
-   "url": "https://shorelist.myshopify.com/products/wrightsville-beach-varsity-crewneck",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/8214280971553777558_2048.jpg",
-   "alt": "Studio photo of the Wrightsville Beach Sweatshirt, Varsity Crew.",
-   "meta": "WRIGHTSVILLE arched over BEACH in cream varsity lettering on a garment-dyed crewneck, with 1899, the year the town was incorporated.",
-   "cta": "Choose options",
-   "price": 78,
-   "scenes": [
-    "beach"
-   ],
-   "cut": "unisex",
-   "store": "shopify",
-   "buy": "https://shorelist.myshopify.com/cart/48572798926932:1?utm_source=shorelist.net&utm_medium=shop&utm_campaign=buy-now",
-   "studio": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/8214280971553777558_2048.jpg",
-   "lookbook": "",
-   "shelf": "wrightsville-beach",
-   "town": "wrightsville-beach",
-   "type": "tops"
-  },
-  {
-   "id": "carolina-beach-varsity-crewneck",
-   "collection": "local-icons",
-   "name": "Carolina Beach Varsity Crewneck",
-   "url": "https://shorelist.myshopify.com/products/carolina-beach-varsity-crewneck",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/5566712072049425719_2048.jpg?v=1795836452",
-   "alt": "Studio photo of the Carolina Beach Varsity Crewneck.",
-   "meta": "CAROLINA arched over BEACH in cream varsity lettering on a garment-dyed crewneck.",
-   "cta": "Choose options",
-   "price": 78,
-   "scenes": [
-    "boardwalk"
-   ],
-   "cut": "unisex",
-   "store": "shopify",
-   "buy": "https://shorelist.myshopify.com/cart/48572815081556:1?utm_source=shorelist.net&utm_medium=shop&utm_campaign=buy-now",
-   "studio": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/5566712072049425719_2048.jpg?v=1795836452",
-   "lookbook": "",
-   "shelf": "carolina-beach",
-   "town": "carolina-beach",
-   "type": "tops"
-  },
-  {
-   "id": "kure-beach-varsity-crewneck",
-   "collection": "local-icons",
-   "name": "Kure Beach Varsity Crewneck",
-   "url": "https://shorelist.myshopify.com/products/kure-beach-varsity-crewneck",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/15404441680492765180_2048.jpg",
-   "alt": "Studio photo of the Kure Beach Varsity Crewneck.",
-   "meta": "KURE BEACH arched over N.C. in cream varsity lettering on a garment-dyed crewneck, with Pleasure Island and 1947.",
-   "cta": "Choose options",
-   "price": 78,
-   "scenes": [
-    "beach"
-   ],
-   "cut": "unisex",
-   "store": "shopify",
-   "buy": "https://shorelist.myshopify.com/cart/48572825993300:1?utm_source=shorelist.net&utm_medium=shop&utm_campaign=buy-now",
-   "studio": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/15404441680492765180_2048.jpg",
-   "lookbook": "",
-   "shelf": "kure-beach",
-   "town": "kure-beach",
-   "type": "tops"
-  },
-  {
-   "id": "wilmington-varsity-crewneck",
-   "collection": "local-icons",
-   "name": "Wilmington Varsity Crewneck",
-   "url": "https://shorelist.myshopify.com/products/wilmington-varsity-crewneck",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/885599791757679174_2048.jpg",
-   "alt": "Studio photo of the Wilmington Varsity Crewneck.",
-   "meta": "WILMINGTON arched over N.C. in cream varsity lettering on a garment-dyed crewneck, with The Port City and 1739.",
-   "cta": "Choose options",
-   "price": 78,
-   "scenes": [
-    "riverwalk"
-   ],
-   "cut": "unisex",
-   "store": "shopify",
-   "buy": "https://shorelist.myshopify.com/cart/48572834250836:1?utm_source=shorelist.net&utm_medium=shop&utm_campaign=buy-now",
-   "studio": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/885599791757679174_2048.jpg",
-   "lookbook": "",
-   "shelf": "wilmington",
-   "town": "wilmington",
-   "type": "tops"
-  },
-  {
-   "id": "ilm-crewneck",
-   "collection": "local-icons",
-   "name": "ILM Crewneck",
-   "url": "https://shorelist.myshopify.com/products/ilm-crewneck",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/9446758540865204948_2048.jpg",
-   "alt": "Navy crewneck sweatshirt with cream ILM lettering and WILMINGTON · NORTH CAROLINA underneath",
-   "meta": "The airport code every local knows, set in a fine serif on a garment-dyed crewneck.",
-   "cta": "Choose options",
-   "price": 78,
-   "scenes": [
-    "riverwalk",
-    "harbor-night"
-   ],
-   "cut": "unisex",
-   "store": "shopify",
-   "buy": "https://shorelist.myshopify.com/cart/48572844408916:1?utm_source=shorelist.net&utm_medium=shop&utm_campaign=buy-now",
-   "studio": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/9446758540865204948_2048.jpg",
-   "lookbook": "",
-   "shelf": "wilmington",
-   "town": "wilmington",
-   "type": "tops"
-  },
-  {
    "id": "the-blue-crab-corduroy-cap-kure-beach",
    "collection": "local-icons",
    "shelf": "kure-beach",
@@ -2861,44 +2123,6 @@
    "color": "Navy Blue",
    "added": "2026-11-21",
    "lookbook": ""
-  },
-  {
-   "id": "the-sloop-cuffed-beanie-wrightsville-beach",
-   "collection": "local-icons",
-   "shelf": "wrightsville-beach",
-   "name": "Wrightsville Beach Beanie, Sloop Cuffed",
-   "url": "https://shorelist.myshopify.com/products/the-sloop-cuffed-beanie-wrightsville-beach",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/6062137644770390613_2048.jpg?v=1795318060",
-   "alt": "Studio photo of the Wrightsville Beach Beanie, Sloop Cuffed.",
-   "meta": "A little sloop and WB embroidered on the cuff of a classic knit beanie.",
-   "cta": "Choose color",
-   "price": 41,
-   "scenes": [
-    "beach"
-   ],
-   "cut": "unisex",
-   "store": "shopify",
-   "facts": [
-    [
-     "Sizing",
-     "One size"
-    ],
-    [
-     "Fabric",
-     "Soft acrylic knit with a fold-up cuff"
-    ],
-    [
-     "Embroidery",
-     "Icon and town letters on the cuff"
-    ]
-   ],
-   "studio": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/6062137644770390613_2048.jpg?v=1795318060",
-   "lookbook": "",
-   "town": "wrightsville-beach",
-   "type": "hats",
-   "color": "Navy",
-   "added": "2026-11-21",
-   "motif": "boats-buoys"
   },
   {
    "id": "daymark-cuffed-beanie-wrightsville-beach",
@@ -3036,566 +2260,6 @@
     ]
    ],
    "studio": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/11942122253093304092_2048_1000x.jpg"
-  },
-  {
-   "id": "the-lifeguard-stand-rope-cap-carolina-beach",
-   "collection": "local-icons",
-   "shelf": "carolina-beach",
-   "town": "carolina-beach",
-   "name": "Carolina Beach Lifeguard Stand Rope Cap",
-   "url": "https://shorelist.myshopify.com/products/the-lifeguard-stand-rope-cap-carolina-beach",
-   "type": "hats",
-   "color": "Ivory",
-   "added": "2026-11-23",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/15088731947567056959_2048.jpg",
-   "alt": "Ivory rope cap with an embroidered lifeguard stand, red flag and Carolina Beach lettering, rendered mockup",
-   "meta": "A Carolina Beach lifeguard stand with its small red flag, machine embroidered on a rope cap above the town name.",
-   "cta": "Choose color",
-   "price": 47,
-   "scenes": [
-    "beach",
-    "boardwalk"
-   ],
-   "cut": "unisex",
-   "store": "shopify",
-   "studio": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/15088731947567056959_2048.jpg",
-   "facts": [
-    [
-     "Fit",
-     "Semi-structured five-panel, high profile, plastic snapback, one size"
-    ],
-    [
-     "Fabric",
-     "Lightweight 100% polyester micro ripstop"
-    ],
-    [
-     "Colors",
-     "Ivory, Chambray, Peachy"
-    ]
-   ]
-  },
-  {
-   "id": "the-lifeguard-stand-rope-cap-kure-beach",
-   "collection": "local-icons",
-   "shelf": "kure-beach",
-   "town": "kure-beach",
-   "name": "Kure Beach Lifeguard Stand Rope Cap",
-   "url": "https://shorelist.myshopify.com/products/the-lifeguard-stand-rope-cap-kure-beach",
-   "type": "hats",
-   "color": "Ivory",
-   "added": "2026-11-23",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/11002461942969889786_2048_1000x.jpg",
-   "alt": "Ivory rope cap with an embroidered lifeguard stand, red flag and Kure Beach lettering, rendered mockup",
-   "meta": "A Kure Beach lifeguard stand with its small red flag, machine embroidered on a rope cap above the town name.",
-   "cta": "Choose color",
-   "price": 47,
-   "scenes": [
-    "beach"
-   ],
-   "cut": "unisex",
-   "store": "shopify",
-   "facts": [
-    [
-     "Fit",
-     "Semi-structured five-panel, high profile, plastic snapback, one size"
-    ],
-    [
-     "Fabric",
-     "Lightweight 100% polyester micro ripstop"
-    ],
-    [
-     "Colors",
-     "Ivory, Chambray, Peachy"
-    ]
-   ],
-   "studio": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/11002461942969889786_2048_1000x.jpg"
-  },
-  {
-   "id": "wrightsville-beach-sloop-printed-mug",
-   "collection": "shore-gear",
-   "shelf": "wrightsville-beach",
-   "town": "wrightsville-beach",
-   "name": "Wrightsville Beach Sloop Printed Mug",
-   "url": "https://shorelist.myshopify.com/products/wrightsville-beach-sloop-printed-mug",
-   "type": "beach",
-   "color": "White",
-   "added": "2026-11-23",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/5906329180415418302_2048.jpg?v=1795396815",
-   "alt": "Studio photo of the Wrightsville Beach Sloop Printed Mug.",
-   "meta": "A printed 11 oz white ceramic mug with a navy all-over pattern of little sloops on teal waves. Made to order.",
-   "cta": "Shop mugs",
-   "price": 31,
-   "scenes": [
-    "beach"
-   ],
-   "cut": "unisex",
-   "store": "shopify",
-   "studio": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/5906329180415418302_2048.jpg?v=1795396815",
-   "lookbook": "",
-   "facts": [
-    [
-     "Size",
-     "11 oz white ceramic mug"
-    ],
-    [
-     "Print",
-     "Sailboat pattern wrapped around the mug"
-    ],
-    [
-     "Care",
-     "Microwave and dishwasher safe"
-    ]
-   ],
-   "motif": "boats-buoys"
-  },
-  {
-   "id": "wrightsville-beach-sloop-printed-tea-towel",
-   "collection": "shore-gear",
-   "shelf": "wrightsville-beach",
-   "town": "wrightsville-beach",
-   "name": "Wrightsville Beach Sloop Printed Tea Towel",
-   "url": "https://shorelist.myshopify.com/products/wrightsville-beach-sloop-printed-tea-towel",
-   "type": "beach",
-   "color": "Teal",
-   "added": "2026-11-23",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/13002889693185505046_2048.jpg?v=1795397834",
-   "alt": "Studio photo of the Wrightsville Beach Sloop Printed Tea Towel.",
-   "meta": "A printed polyester tea towel with a navy all-over pattern of small sailboats on teal waves. A Wrightsville Beach kitchen gift made for the Carolina coast and Wilmington NC.",
-   "cta": "Shop kitchen linens",
-   "price": 39,
-   "scenes": [
-    "beach"
-   ],
-   "cut": "unisex",
-   "store": "shopify",
-   "studio": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/13002889693185505046_2048.jpg?v=1795397834",
-   "lookbook": "",
-   "facts": [
-    [
-     "Size",
-     "18 x 30 in"
-    ],
-    [
-     "Fabric",
-     "Polyester, one sided print, lightweight"
-    ],
-    [
-     "Print",
-     "Navy sloop pattern on teal waves, printed not embroidered"
-    ],
-    [
-     "Made",
-     "Made to order"
-    ]
-   ],
-   "motif": "boats-buoys"
-  },
-  {
-   "id": "wrightsville-beach-sloop-can-cooler-sleeve",
-   "collection": "shore-gear",
-   "shelf": "wrightsville-beach",
-   "town": "wrightsville-beach",
-   "name": "Wrightsville Beach Sloop Can Cooler Sleeve",
-   "url": "https://shorelist.myshopify.com/products/wrightsville-beach-sloop-can-cooler-sleeve",
-   "type": "coolers",
-   "color": "Navy",
-   "added": "2026-11-23",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/17349877194870767359_2048.jpg?v=1795376602",
-   "alt": "Studio photo of the Wrightsville Beach Sloop Can Cooler Sleeve.",
-   "meta": "A navy can cooler sleeve covered in little sloops, printed edge to edge. Keeps a regular can cool on the boat, the sand or the porch.",
-   "cta": "Shop can coolers",
-   "price": 14,
-   "scenes": [
-    "beach"
-   ],
-   "cut": "unisex",
-   "store": "shopify",
-   "studio": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/17349877194870767359_2048.jpg?v=1795376602",
-   "lookbook": "",
-   "facts": [
-    [
-     "Size",
-     "Fits a regular can, about 3.5 x 4.3 in"
-    ],
-    [
-     "Materials",
-     "Polyester outside, soft foam liner inside"
-    ],
-    [
-     "Print",
-     "Sailboat pattern printed edge to edge"
-    ]
-   ],
-   "motif": "boats-buoys"
-  },
-  {
-   "id": "carolina-beach-lifeguard-stand-printed-mug",
-   "collection": "local-icons",
-   "shelf": "carolina-beach",
-   "town": "carolina-beach",
-   "name": "Carolina Beach Lifeguard Stand Printed Mug",
-   "url": "https://shorelist.myshopify.com/products/carolina-beach-lifeguard-stand-printed-mug",
-   "type": "beach",
-   "color": "Ivory",
-   "added": "2026-11-23",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/3438836625257813204_2048.jpg?v=1795397560",
-   "alt": "Studio photo of the Carolina Beach Lifeguard Stand Printed Mug.",
-   "meta": "A printed 11 oz white ceramic mug with one navy lifeguard stand, a small red flag and the words Carolina Beach on an ivory field. Made to order.",
-   "cta": "Shop mugs",
-   "price": 31,
-   "scenes": [
-    "beach"
-   ],
-   "cut": "unisex",
-   "store": "shopify",
-   "studio": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/3438836625257813204_2048.jpg?v=1795397560",
-   "lookbook": "",
-   "facts": [
-    [
-     "Size",
-     "11 oz white ceramic mug"
-    ],
-    [
-     "Print",
-     "Navy lifeguard stand with a red flag and the town name, one centered design on an ivory field"
-    ],
-    [
-     "Care",
-     "Microwave and dishwasher safe per the supplier"
-    ]
-   ],
-   "motif": "beach-scenes"
-  },
-  {
-   "id": "kure-beach-lifeguard-stand-printed-mug",
-   "collection": "local-icons",
-   "shelf": "kure-beach",
-   "town": "kure-beach",
-   "name": "Kure Beach Lifeguard Stand Printed Mug",
-   "url": "https://shorelist.myshopify.com/products/kure-beach-lifeguard-stand-printed-mug",
-   "type": "beach",
-   "color": "Ivory",
-   "added": "2026-11-23",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/15581314161783206053_2048.jpg?v=1795397399",
-   "alt": "Studio photo of the Kure Beach Lifeguard Stand Printed Mug.",
-   "meta": "A printed 11 oz white ceramic mug with one navy lifeguard stand, a small red flag and the words Kure Beach on an ivory field. Made to order.",
-   "cta": "Shop mugs",
-   "price": 31,
-   "scenes": [
-    "beach"
-   ],
-   "cut": "unisex",
-   "store": "shopify",
-   "studio": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/15581314161783206053_2048.jpg?v=1795397399",
-   "lookbook": "",
-   "facts": [
-    [
-     "Size",
-     "11 oz white ceramic mug"
-    ],
-    [
-     "Print",
-     "Navy lifeguard stand with a red flag and the town name, one centered design on an ivory field"
-    ],
-    [
-     "Care",
-     "Microwave and dishwasher safe per the supplier"
-    ]
-   ],
-   "motif": "beach-scenes"
-  },
-  {
-   "id": "airlie-oak-wilmington-printed-mug",
-   "collection": "shore-gear",
-   "shelf": "wilmington",
-   "town": "wilmington",
-   "name": "Airlie Oak Wilmington Printed Mug",
-   "url": "https://shorelist.myshopify.com/products/airlie-oak-wilmington-printed-mug",
-   "type": "beach",
-   "color": "Ivory",
-   "added": "2026-11-23",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/17705579613895622135_2048.jpg",
-   "alt": "Studio photo of the Airlie Oak Wilmington Printed Mug.",
-   "meta": "A printed 11 oz ceramic mug with a painterly illustration of the Airlie Oak, the roughly 500 year old Southern live oak at Airlie Gardens in Wilmington NC, with Spanish moss and blush azaleas. Made to order.",
-   "cta": "Shop mugs",
-   "price": 31,
-   "scenes": [
-    "beach"
-   ],
-   "cut": "unisex",
-   "store": "shopify",
-   "studio": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/17705579613895622135_2048.jpg",
-   "lookbook": "",
-   "facts": [
-    [
-     "Size",
-     "11 oz ceramic mug"
-    ],
-    [
-     "Print",
-     "Airlie Oak illustration on the front of the mug"
-    ],
-    [
-     "Care",
-     "Microwave and dishwasher safe"
-    ]
-   ]
-  },
-  {
-   "id": "airlie-oak-wilmington-ceramic-ornament",
-   "collection": "coastal-christmas",
-   "shelf": "wilmington",
-   "town": "wilmington",
-   "name": "Airlie Oak Wilmington Ceramic Ornament",
-   "url": "https://shorelist.myshopify.com/products/airlie-oak-wilmington-ceramic-ornament",
-   "type": "ornaments",
-   "color": "Ivory",
-   "added": "2026-11-23",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/14053065159852629044_2048.jpg",
-   "alt": "Studio photo of the Airlie Oak Wilmington Ceramic Ornament.",
-   "meta": "A round ceramic Christmas ornament with a painterly illustration of the Airlie Oak, the roughly 500 year old Southern live oak at Airlie Gardens in Wilmington NC. A Wilmington NC gift, made to order.",
-   "cta": "Shop Christmas",
-   "price": 32,
-   "scenes": [
-    "riverwalk"
-   ],
-   "cut": "unisex",
-   "store": "shopify",
-   "studio": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/14053065159852629044_2048.jpg",
-   "lookbook": "",
-   "facts": [
-    [
-     "Shape",
-     "Round glossy ceramic with a gold hanging cord"
-    ],
-    [
-     "Print",
-     "Airlie Oak illustration on the front"
-    ]
-   ]
-  },
-  {
-   "id": "airlie-oak-wilmington-tea-towel",
-   "collection": "shore-gear",
-   "shelf": "wilmington",
-   "town": "wilmington",
-   "name": "Airlie Oak Wilmington Tea Towel",
-   "url": "https://shorelist.myshopify.com/products/airlie-oak-wilmington-tea-towel",
-   "type": "beach",
-   "color": "Ivory",
-   "added": "2026-11-23",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/18186560907249845613_2048.jpg",
-   "alt": "Studio photo of the Airlie Oak Wilmington Tea Towel.",
-   "meta": "A printed kitchen tea towel with a painterly illustration of the Airlie Oak, the roughly 500 year old Southern live oak at Airlie Gardens in Wilmington NC, on warm ivory. Made to order.",
-   "cta": "Shop home decor",
-   "price": 39,
-   "scenes": [
-    "riverwalk"
-   ],
-   "cut": "unisex",
-   "store": "shopify",
-   "studio": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/18186560907249845613_2048.jpg",
-   "lookbook": "",
-   "facts": [
-    [
-     "Size",
-     "18 x 30 in"
-    ],
-    [
-     "Print",
-     "Airlie Oak illustration printed on the towel, not embroidered"
-    ]
-   ]
-  },
-  {
-   "id": "wrightsville-can-cooler",
-   "collection": "shore-gear",
-   "shelf": "wrightsville-beach",
-   "name": "Wrightsville Beach Can Cooler",
-   "url": "https://shorelist.myshopify.com/products/wrightsville-beach-can-cooler",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/16675080237515692816_2048.jpg?v=1795234262",
-   "alt": "Studio photo of the Wrightsville Beach Can Cooler.",
-   "meta": "Navy foam-lined can cooler with the town name, printed on both sides. Folds flat for the beach bag.",
-   "cta": "Shop drinkware",
-   "price": 12,
-   "scenes": [
-    "beach"
-   ],
-   "cut": "unisex",
-   "store": "shopify",
-   "buy": "https://shorelist.myshopify.com/cart/48571208204372:1?utm_source=shorelist.net&utm_medium=shop&utm_campaign=buy-now",
-   "facts": [
-    [
-     "Size",
-     "Fits a 12 oz can and folds flat"
-    ],
-    [
-     "Materials",
-     "Polyester outside, foam liner inside"
-    ],
-    [
-     "Print",
-     "Printed on both sides"
-    ]
-   ],
-   "studio": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/16675080237515692816_2048.jpg?v=1795234262",
-   "lookbook": "",
-   "town": "wrightsville-beach",
-   "type": "coolers",
-   "color": "Navy",
-   "added": "2026-11-20"
-  },
-  {
-   "id": "carolina-beach-can-cooler",
-   "collection": "shore-gear",
-   "shelf": "carolina-beach",
-   "name": "Carolina Beach Can Cooler",
-   "url": "https://shorelist.myshopify.com/products/carolina-beach-can-cooler",
-   "img": "https://shorelist.myshopify.com/cdn/shop/files/18309295045651903048_2048.jpg",
-   "alt": "Studio photo of the Carolina Beach Can Cooler.",
-   "meta": "Navy foam-lined can cooler with the town name, printed on both sides. Folds flat for the beach bag.",
-   "cta": "Shop drinkware",
-   "price": 12,
-   "scenes": [
-    "beach"
-   ],
-   "cut": "unisex",
-   "store": "shopify",
-   "buy": "https://shorelist.myshopify.com/cart/48571212169300:1?utm_source=shorelist.net&utm_medium=shop&utm_campaign=buy-now",
-   "facts": [
-    [
-     "Size",
-     "Fits a 12 oz can and folds flat"
-    ],
-    [
-     "Materials",
-     "Polyester outside, foam liner inside"
-    ],
-    [
-     "Print",
-     "Printed on both sides"
-    ]
-   ],
-   "studio": "https://shorelist.myshopify.com/cdn/shop/files/18309295045651903048_2048.jpg",
-   "lookbook": "",
-   "town": "carolina-beach",
-   "type": "coolers",
-   "color": "Navy",
-   "added": "2026-11-20"
-  },
-  {
-   "id": "kure-beach-can-cooler",
-   "collection": "shore-gear",
-   "shelf": "kure-beach",
-   "name": "Kure Beach Can Cooler",
-   "url": "https://shorelist.myshopify.com/products/kure-beach-can-cooler",
-   "img": "https://shorelist.myshopify.com/cdn/shop/files/5200674536494590319_2048.jpg",
-   "alt": "Studio photo of the Kure Beach Can Cooler.",
-   "meta": "Navy foam-lined can cooler with the town name, printed on both sides. Folds flat for the beach bag.",
-   "cta": "Shop drinkware",
-   "price": 12,
-   "scenes": [
-    "beach"
-   ],
-   "cut": "unisex",
-   "store": "shopify",
-   "buy": "https://shorelist.myshopify.com/cart/48571216855124:1?utm_source=shorelist.net&utm_medium=shop&utm_campaign=buy-now",
-   "facts": [
-    [
-     "Size",
-     "Fits a 12 oz can and folds flat"
-    ],
-    [
-     "Materials",
-     "Polyester outside, foam liner inside"
-    ],
-    [
-     "Print",
-     "Printed on both sides"
-    ]
-   ],
-   "studio": "https://shorelist.myshopify.com/cdn/shop/files/5200674536494590319_2048.jpg",
-   "lookbook": "",
-   "town": "kure-beach",
-   "type": "coolers",
-   "color": "Navy",
-   "added": "2026-11-20"
-  },
-  {
-   "id": "wrightsville-ornament-2026",
-   "collection": "coastal-christmas",
-   "shelf": "wrightsville-beach",
-   "name": "Wrightsville Beach Christmas Ornament 2026",
-   "url": "https://shorelist.myshopify.com/products/wrightsville-beach-christmas-ornament-2026",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/5725671387617568149_2048.jpg?v=1795235170",
-   "alt": "Studio photo of the Wrightsville Beach Christmas Ornament 2026.",
-   "meta": "Dated ceramic keepsake: a sloop under a striped Carolina sunset, lettered Wrightsville Beach, Christmas 2026. ShoreList illustration.",
-   "cta": "Shop Christmas",
-   "price": 32,
-   "scenes": [
-    "beach"
-   ],
-   "cut": "unisex",
-   "store": "shopify",
-   "buy": "https://shorelist.myshopify.com/cart/48571263025236:1?utm_source=shorelist.net&utm_medium=shop&utm_campaign=buy-now",
-   "facts": [
-    [
-     "Size",
-     "About 2.9 in across, glossy ceramic"
-    ],
-    [
-     "Print",
-     "One side, with a gold hanging cord"
-    ],
-    [
-     "Lettering",
-     "Wrightsville Beach, Christmas 2026"
-    ]
-   ],
-   "studio": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/5725671387617568149_2048.jpg?v=1795235170",
-   "lookbook": "",
-   "town": "wrightsville-beach",
-   "type": "ornaments",
-   "added": "2026-11-20",
-   "motif": "boats-buoys"
-  },
-  {
-   "id": "wrightsville-beach-scallop-shell-printed-mug",
-   "collection": "shore-gear",
-   "shelf": "wrightsville-beach",
-   "town": "wrightsville-beach",
-   "name": "Wrightsville Beach Scallop Shell Printed Mug",
-   "url": "https://shorelist.myshopify.com/products/wrightsville-beach-scallop-shell-printed-mug",
-   "type": "beach",
-   "color": "White",
-   "added": "2026-11-23",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/2582597852983607060_2048.jpg?v=1795404278",
-   "alt": "Studio photo of the Wrightsville Beach Scallop Shell Printed Mug.",
-   "meta": "A printed 11 oz white ceramic mug with one hand-inked navy and coral scallop shell. Made to order.",
-   "cta": "Shop mugs",
-   "price": 31,
-   "scenes": [
-    "beach"
-   ],
-   "cut": "unisex",
-   "store": "shopify",
-   "studio": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/2582597852983607060_2048.jpg?v=1795404278",
-   "lookbook": "",
-   "facts": [
-    [
-     "Size",
-     "11 oz white ceramic mug"
-    ],
-    [
-     "Print",
-     "Scallop shell drawing on one side of the mug"
-    ],
-    [
-     "Care",
-     "Microwave and dishwasher safe"
-    ]
-   ],
-   "motif": "sea-life"
   }
  ],
  "harborGoods_note": "ShoreList Harbor Goods. These pieces check out on shorelist-shop.fourthwall.com and are not in items[], so the shop page and the bag never treat them as Shopify lines. price is the lowest USD amount on the public Fourthwall product page, rechecked 2026-11-28. from is true when larger sizes cost more. An earlier read of the pickleball tee showed $46. The same page then showed $52, which is the price on the card. cut is unisex across Harbor Goods. dept is apparel on the tees and crewneck, and bags on the market tote.",
@@ -3786,7 +2450,44 @@
    "the-live-oak-corduroy-cap-wilmington": "live oak embroidery is a flat green blob on a stub trunk; set to DRAFT in Shopify 2026-11-27, redraw before relisting",
    "the-live-oak-cuffed-beanie-wilmington": "live oak embroidery is a flat green blob on a stub trunk; set to DRAFT in Shopify 2026-11-27, redraw before relisting",
    "wrightsville-beach-sloop-printed-canvas-tote-bag": "sloop print sails have no mast, boom or jib and the repeat is random; set to DRAFT in Shopify 2026-11-27, replace with a correctly rigged sloop",
-   "wrightsville-beach-sloop-printed-zip-pouch": "sloop print sails have no mast, boom or jib and the repeat is random; set to DRAFT in Shopify 2026-11-27, replace with a correctly rigged sloop"
+   "wrightsville-beach-sloop-printed-zip-pouch": "sloop print sails have no mast, boom or jib and the repeat is random; set to DRAFT in Shopify 2026-11-27, replace with a correctly rigged sloop",
+   "the-sloop-corduroy-cap-wrightsville-beach": "DRAFT on Shopify as of 2026-12-12. The public product URL returns 404, so it is off the shop until it is active again.",
+   "kure-beach-lifeguard-stand-embroidered-crewneck-sweatshirt": "DRAFT on Shopify as of 2026-12-12. The public product URL returns 404, so it is off the shop until it is active again.",
+   "wrightsville-beach-signature-crewneck": "DRAFT on Shopify as of 2026-12-12. The public product URL returns 404, so it is off the shop until it is active again.",
+   "carolina-beach-lifeguard-stand-printed-throw-pillow": "DRAFT on Shopify as of 2026-12-12. The public product URL returns 404, so it is off the shop until it is active again.",
+   "carolina-beach-lifeguard-stand-printed-zip-pouch": "DRAFT on Shopify as of 2026-12-12. The public product URL returns 404, so it is off the shop until it is active again.",
+   "kure-beach-lifeguard-stand-printed-canvas-tote-bag": "DRAFT on Shopify as of 2026-12-12. The public product URL returns 404, so it is off the shop until it is active again.",
+   "kure-beach-lifeguard-stand-printed-throw-pillow": "DRAFT on Shopify as of 2026-12-12. The public product URL returns 404, so it is off the shop until it is active again.",
+   "kure-beach-lifeguard-stand-printed-zip-pouch": "DRAFT on Shopify as of 2026-12-12. The public product URL returns 404, so it is off the shop until it is active again.",
+   "airlie-oak-wilmington-all-over-print-zip-pouch": "DRAFT on Shopify as of 2026-12-12. The public product URL returns 404, so it is off the shop until it is active again.",
+   "the-lifeguard-stand-bucket-hat-carolina-beach": "DRAFT on Shopify as of 2026-12-12. The public product URL returns 404, so it is off the shop until it is active again.",
+   "the-lifeguard-stand-canvas-tote-carolina-beach": "DRAFT on Shopify as of 2026-12-12. The public product URL returns 404, so it is off the shop until it is active again.",
+   "the-lifeguard-stand-bucket-hat-kure-beach": "DRAFT on Shopify as of 2026-12-12. The public product URL returns 404, so it is off the shop until it is active again.",
+   "the-lifeguard-stand-canvas-tote-kure-beach": "DRAFT on Shopify as of 2026-12-12. The public product URL returns 404, so it is off the shop until it is active again.",
+   "camellia-carolina-coast-kiss-cut-vinyl-sticker-3-inch": "DRAFT on Shopify as of 2026-12-12. The public product URL returns 404, so it is off the shop until it is active again.",
+   "blue-crab-carolina-coast-kiss-cut-vinyl-sticker-3-inch": "DRAFT on Shopify as of 2026-12-12. The public product URL returns 404, so it is off the shop until it is active again.",
+   "sea-oats-carolina-coast-kiss-cut-vinyl-sticker-3-inch": "DRAFT on Shopify as of 2026-12-12. The public product URL returns 404, so it is off the shop until it is active again.",
+   "wrightsville-beach-varsity-crewneck": "DRAFT on Shopify as of 2026-12-12. The public product URL returns 404, so it is off the shop until it is active again.",
+   "carolina-beach-varsity-crewneck": "DRAFT on Shopify as of 2026-12-12. The public product URL returns 404, so it is off the shop until it is active again.",
+   "kure-beach-varsity-crewneck": "DRAFT on Shopify as of 2026-12-12. The public product URL returns 404, so it is off the shop until it is active again.",
+   "wilmington-varsity-crewneck": "DRAFT on Shopify as of 2026-12-12. The public product URL returns 404, so it is off the shop until it is active again.",
+   "ilm-crewneck": "DRAFT on Shopify as of 2026-12-12. The public product URL returns 404, so it is off the shop until it is active again.",
+   "the-sloop-cuffed-beanie-wrightsville-beach": "DRAFT on Shopify as of 2026-12-12. The public product URL returns 404, so it is off the shop until it is active again.",
+   "the-lifeguard-stand-rope-cap-carolina-beach": "DRAFT on Shopify as of 2026-12-12. The public product URL returns 404, so it is off the shop until it is active again.",
+   "the-lifeguard-stand-rope-cap-kure-beach": "DRAFT on Shopify as of 2026-12-12. The public product URL returns 404, so it is off the shop until it is active again.",
+   "wrightsville-beach-sloop-printed-mug": "DRAFT on Shopify as of 2026-12-12. The public product URL returns 404, so it is off the shop until it is active again.",
+   "wrightsville-beach-sloop-printed-tea-towel": "DRAFT on Shopify as of 2026-12-12. The public product URL returns 404, so it is off the shop until it is active again.",
+   "wrightsville-beach-sloop-can-cooler-sleeve": "DRAFT on Shopify as of 2026-12-12. The public product URL returns 404, so it is off the shop until it is active again.",
+   "carolina-beach-lifeguard-stand-printed-mug": "DRAFT on Shopify as of 2026-12-12. The public product URL returns 404, so it is off the shop until it is active again.",
+   "kure-beach-lifeguard-stand-printed-mug": "DRAFT on Shopify as of 2026-12-12. The public product URL returns 404, so it is off the shop until it is active again.",
+   "airlie-oak-wilmington-printed-mug": "DRAFT on Shopify as of 2026-12-12. The public product URL returns 404, so it is off the shop until it is active again.",
+   "airlie-oak-wilmington-ceramic-ornament": "DRAFT on Shopify as of 2026-12-12. The public product URL returns 404, so it is off the shop until it is active again.",
+   "airlie-oak-wilmington-tea-towel": "DRAFT on Shopify as of 2026-12-12. The public product URL returns 404, so it is off the shop until it is active again.",
+   "wrightsville-can-cooler": "DRAFT on Shopify as of 2026-12-12. The public product URL returns 404, so it is off the shop until it is active again.",
+   "carolina-beach-can-cooler": "DRAFT on Shopify as of 2026-12-12. The public product URL returns 404, so it is off the shop until it is active again.",
+   "kure-beach-can-cooler": "DRAFT on Shopify as of 2026-12-12. The public product URL returns 404, so it is off the shop until it is active again.",
+   "wrightsville-ornament-2026": "DRAFT on Shopify as of 2026-12-12. The public product URL returns 404, so it is off the shop until it is active again.",
+   "wrightsville-beach-scallop-shell-printed-mug": "DRAFT on Shopify as of 2026-12-12. The public product URL returns 404, so it is off the shop until it is active again."
   },
   "archive": {
    "the-rope-line-crewneck-wrightsville-beach": {
