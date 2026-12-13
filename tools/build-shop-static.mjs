@@ -34,7 +34,12 @@ const collections = BLOCKS.filter((b) => cat.collections.some((c) => c.id === b.
   .map((b, k) => {
     const c = cat.collections.find((x) => x.id === b.id), cv = byId.get(b.cover) || cat.items.find((i) => i.collection === b.id);
     const img = cv && (cv.lookbook || cv.img);
-    return `<a class="cblock${k === 0 ? ' wide' : ''}" href="/shop?collection=${esc(b.id)}#results" data-coll="${esc(b.id)}"><div class="cp">${img ? `<img src="${esc(img.replace(/_1920x(\.\w+)$/, k === 0 ? '_1280x$1' : '_960x$1'))}" alt="" loading="lazy" decoding="async" width="1200" height="${k === 0 ? 514 : 900}"/>` : ''}</div><h3>${esc(c.name)}</h3><p>${esc(b.line)}</p><span class="go">View the collection</span></a>`;
+    // Books has its own storefront. Leave data-coll off so the shop click handler does not trap the link.
+    const booksPage = b.id === 'books';
+    const href = booksPage ? '/shop/books' : `/shop?collection=${esc(b.id)}#results`;
+    const coll = booksPage ? '' : ` data-coll="${esc(b.id)}"`;
+    const go = booksPage ? 'Shop the books' : 'View the collection';
+    return `<a class="cblock${k === 0 ? ' wide' : ''}" href="${href}"${coll}><div class="cp">${img ? `<img src="${esc(img.replace(/_1920x(\.\w+)$/, k === 0 ? '_1280x$1' : '_960x$1'))}" alt="" loading="lazy" decoding="async" width="1200" height="${k === 0 ? 514 : 900}"/>` : ''}</div><h3>${esc(c.name)}</h3><p>${esc(b.line)}</p><span class="go">${go}</span></a>`;
   });
 // Gear and Home (store two): unbranded supplier pieces kept out of items[] (see tools/ingest-shopify-products.mjs), picked by
 // ShoreList. Shown as its own section on /shop after the Originals, never as an Originals collection tile.
