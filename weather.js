@@ -45,7 +45,9 @@
   function load(i) {
     var m = mem[i] || store('slwx' + i);
     if (m && Date.now() - m.at < TTL) { mem[i] = m; return Promise.resolve(m.data); }
-    return fetch(url(P[i])).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (data) {
+    /* One quiet retry before the page says the weather is not loading: the free API drops the odd request. */
+    function get(again) { return fetch(url(P[i])).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(function (e) { if (again) throw e; return new Promise(function (ok) { setTimeout(ok, 1200); }).then(function () { return get(1); }); }); }
+    return get().then(function (data) {
       mem[i] = { at: Date.now(), data: data }; store('slwx' + i, mem[i]); return data;
     });
   }

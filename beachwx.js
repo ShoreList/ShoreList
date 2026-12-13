@@ -12,7 +12,8 @@
   ];
   var STATION = '8658163', TTL = 10 * 60 * 1000, cache = {}, noaa = null, noaaAt = 0;
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
-  function j(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
+  /* One quiet retry: the free weather APIs drop the odd request, and a second try a moment later almost always lands. */
+  function j(u, again) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(function (e) { if (again) throw e; return new Promise(function (ok) { setTimeout(ok, 1200); }).then(function () { return j(u, 1); }); }); }
   function ymd(d) { var p = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d).replace(/-/g, ''); return p; }
   function parseNoaa(s) { var m = String(s).match(/(\d+)-(\d+)-(\d+) (\d+):(\d+)/); return m ? new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]).getTime() : NaN; } // station-local, same wall clock as NY
   function nyNowMs() { var p = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour12: false, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).formatToParts(new Date()), o = {}; p.forEach(function (x) { o[x.type] = x.value; }); return new Date(+o.year, +o.month - 1, +o.day, +o.hour % 24, +o.minute).getTime(); }
@@ -91,7 +92,9 @@
     var g = mo >= 5 && mo <= 9 ? ' Swim near a lifeguard stand.' : ' Most lifeguards are off duty outside summer, so never swim alone.';
     if (lv === 'red') return ['Stay out of the water today (' + why + '). Keep to the sand.', 'Not a swim day here (' + why + '). A walk along the strand is the better plan.', 'Rough at Kure today (' + why + '). Watch from the pier or the sand.'][i];
     if (lv === 'yellow') return ['Swim with care today (' + why + ') and stay close to shore.', 'Some caution here (' + why + '). Keep to waist depth.', 'Mixed at Kure (' + why + '). Shallow water only.'][i] + g;
+    if (cold && d.waveFt == null) return ['Wind ' + w + ' mph and the water is ' + wf + '. Wetsuit weather, or a beach walk.', 'A cold ' + wf + ' in the water today. Good for a long walk on the strand.', 'Water at ' + wf + ' today. A fine day for the pier and the sand.'][i];
     if (cold) return ['Surf ' + ft + ' and wind ' + w + ' mph, but the water is ' + wf + '. Wetsuit weather, or a beach walk.', 'Quiet water at ' + ft + ', and a cold ' + wf + '. Good for a long walk on the strand.', 'Calm at ' + ft + ' with ' + wf + ' water. A fine day for the pier and the sand.'][i];
+    if (d.waveFt == null) return ['Light wind at ' + w + ' mph today.', 'Gentle conditions and ' + w + ' mph wind.', 'Calm conditions, with the pier close by.'][i] + g;
     return ['Easy surf at ' + ft + ', a good swim day.', 'Gentle conditions at ' + ft + ' and ' + w + ' mph wind.', 'Calm water at ' + ft + ', with the pier close by.'][i] + g;
   }
   var reports = {};
