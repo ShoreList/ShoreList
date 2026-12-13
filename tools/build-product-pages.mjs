@@ -15,6 +15,7 @@ function addDays(iso, n) {
   return x.toISOString().slice(0, 10);
 }
 const root = path.join(import.meta.dirname, '..');
+const designGuides = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, 'design-guides.json'), 'utf8'));
 const cat = JSON.parse(fs.readFileSync(path.join(root, 'shop-catalog.json'), 'utf8'));
 const houseBook = JSON.parse(fs.readFileSync(path.join(root, 'shop-beach-house.json'), 'utf8'));
 const variantPath = path.join(root, 'shop-variants.json');
@@ -171,6 +172,12 @@ function page(i) {
   const pairHtml = pairCards.length
     ? `<h2 class="pp-h"${setHtml ? '' : ' id="set"'}>10% off with one other piece</h2><p class="pp-set">Add one of these and 10% comes off both pieces automatically at checkout.</p><ul class="pp-rel">${pairCards.join('')}</ul>`
     : '';
+  // One line per design, from tools/design-guides.json. First match wins. Skip if that guide link is already on the page.
+  const designBlob = handle + ' ' + (i.name || '');
+  const designHit = designGuides.find((g) => new RegExp(g.match, 'i').test(designBlob));
+  const guideHtml = designHit && !String(setHtml + pairHtml).includes(designHit.href)
+    ? `<p class="pp-guide">${esc(designHit.before)}<a href="${esc(designHit.href)}">${esc(designHit.link)}</a></p>`
+    : '';
   const book = variants[handle];
   const rows = Array.isArray(book?.variants) ? book.variants : [];
   const onlyVariant = rows.length === 1 ? rows[0] : null;
@@ -307,7 +314,7 @@ ${factHtml}
 <p>${esc(designText)}</p>
 <h2 class="pp-h">About ${i.house ? 'Gear and Home' : esc(townName)}</h2>
 <p>${esc(TOWN[0])} <a href="${TOWN[1]}">${esc(TOWN[2])}</a>.</p>
-${setHtml ? setHtml + '\n' : ''}${pairHtml ? pairHtml + '\n' : ''}${relatedHtml}
+${setHtml ? setHtml + '\n' : ''}${pairHtml ? pairHtml + '\n' : ''}${guideHtml ? guideHtml + '\n' : ''}${relatedHtml}
 </section>
 </main>
 <footer class="ev-foot"><div>&copy; 2026 ShoreList LLC &middot; Wilmington, NC &amp; the Beaches</div><div><a href="/shop">Shop</a><a href="/gift-guide">Gift guide</a><a href="/shipping-returns">Shipping &amp; Returns</a><a href="/legal">Privacy &amp; Terms</a></div></footer>

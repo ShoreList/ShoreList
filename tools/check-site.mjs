@@ -222,5 +222,23 @@ try { const { execFileSync } = await import('node:child_process'); execFileSync(
   }
 }
 
+{
+  const maps = JSON.parse(fs.readFileSync('tools/design-guides.json', 'utf8'));
+  for (const item of cat.items) {
+    const handle = String(item.url || '').split('/').filter(Boolean).pop();
+    if (!handle) continue;
+    const hit = maps.find((g) => new RegExp(g.match, 'i').test(handle + ' ' + (item.name || '')));
+    if (!hit) continue;
+    const file = 'shop/products/' + handle + '.html';
+    const guideFile = hit.href.replace(/^\//, '');
+    if (!fs.existsSync(guideFile + '.html') && !fs.existsSync(guideFile + '/index.html')) bad(file + ': design guide missing ' + hit.href);
+    const html = fs.readFileSync(file, 'utf8');
+    const line = '<p class="pp-guide">' + hit.before + '<a href="' + hit.href + '">' + hit.link + '</a></p>';
+    const n = html.split(line).length - 1;
+    if (n !== 1) bad(file + ': ' + hit.id + ' guide line appears ' + n + ' times');
+    if (/[–—]/.test(line)) bad(file + ': design guide line has an em or en dash');
+  }
+}
+
 if (fails.length) { console.error(fails.join('\n')); process.exit(1); }
 console.log(`ok: ${pages.length} pages, ${cat.items.length} products`);
