@@ -6,6 +6,8 @@ Format: newest first. Each future entry: date, PR or action, what changed, evide
 
 ## 2026-12-13
 
+- Shop: blue crab product pages link the Kure Beach crabbing guide with one line, "Going crabbing at Kure Beach? Read the rules first." The same design-to-guide map also links megalodon, sea turtle, Airlie Oak and sea oats pages to the guide they already use, and it does not add a second line. Prices and set blocks are unchanged. `sw.js` is `sl-v452-2026-12-13`. Rollback: revert this commit and bump `sw.js`.
+
 - Printable: a free 4 x 6 Kure Beach and Carolina Beach crabbing rules card, using the same NC Division of Marine Fisheries facts as the crabbing guide. The guide links the PDF. No prices on the card. `sw.js` is `sl-v451-2026-12-13`. Rollback: revert this commit and bump `sw.js`.
 
 - Shop: the page no longer crashes when the old featured grid is missing, so the shelves and filters render. Quick View does not show an empty image before it opens. The Wikimedia Women's, Men's, Unisex and Accessories banners are gone, so the shop opens on the ShoreList hero. Homepage category tiles use the 640px photo instead of the 1920px file. Local guide source links wrap, so the pages do not scroll sideways on a phone. `sw.js` is `sl-v450-2026-12-13`. Rollback: revert this commit and bump `sw.js`.

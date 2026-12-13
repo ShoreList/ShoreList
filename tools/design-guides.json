@@ -1,0 +1,37 @@
+[
+  {
+    "id": "blue-crab",
+    "match": "blue[- ]crab",
+    "href": "/guides/crabbing-kure-beach-carolina-beach-nc",
+    "before": "Going crabbing at Kure Beach? ",
+    "link": "Read the rules first."
+  },
+  {
+    "id": "megalodon",
+    "match": "megalodon|shark[- ]tooth",
+    "href": "/guide/shark-tooth-hunting-wilmington-nc",
+    "before": "Looking for shark teeth? ",
+    "link": "Read the field guide first."
+  },
+  {
+    "id": "sea-turtle",
+    "match": "sea[- ]turtle",
+    "href": "/guides/kure-beach-sea-turtle-nesting",
+    "before": "Sea turtles nest at Kure Beach. ",
+    "link": "Read the nesting rules first."
+  },
+  {
+    "id": "airlie-oak",
+    "match": "airlie",
+    "href": "/guides/airlie-gardens-airlie-oak-wilmington-nc",
+    "before": "Planning a visit to Airlie Gardens? ",
+    "link": "Read the visitor guide first."
+  },
+  {
+    "id": "sea-oats",
+    "match": "sea[- ]oats",
+    "href": "/guides/wrightsville-beach-sea-oats-dunes",
+    "before": "On the dunes at Wrightsville Beach? ",
+    "link": "Read the sea oat rules first."
+  }
+]
