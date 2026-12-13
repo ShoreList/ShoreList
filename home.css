@@ -85,16 +85,86 @@ body.home .cc-fab,body.home .cc{display:none!important}
 .hx-tile .d.live{color:#9FC3B8;font-weight:500}
 @media(hover:hover){.hx-tile:hover{transform:translateY(-4px);background:rgba(244,241,234,.15);border-color:rgba(255,155,123,.7)}}
 
-.tn-grid{display:grid;grid-template-columns:1fr;gap:22px;min-height:280px}
-@media(min-width:800px){.tn-grid{grid-template-columns:1fr 1fr}}
-.tn-grid h3{font-family:Georgia,serif;font-weight:400;font-size:1.35rem;margin:0 0 10px}
-.tn-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
-.tn-skel{display:block;height:72px;border-radius:8px;background:rgba(14,31,51,.06)}
-.tn-card{display:block;padding:12px 14px;border:1px solid rgba(14,31,51,.12);border-radius:10px;background:#fff;text-decoration:none;color:#0E1F33}
-.tn-card b{display:block;font-weight:500}
-.tn-card span{display:block;font-size:.84rem;opacity:.8}
-.tn-note{margin:0;font-size:.95rem}
-#tonight-rails .sbtn{min-height:44px}
+/* ---------- tonight and this weekend: a navy evening panel beside an editorial weekend list ----------
+   Design standard: type 44 / 22 / 17 / 13 only, spacing 4-8-12-16-24-32, one primary action, stacked rows on phones. */
+#tonight-rails,#this-week{padding-top:96px;padding-bottom:96px}
+#tonight-rails .hx-more,#this-week .hx-more{min-height:44px;padding:0;border:0;background:none;color:var(--sl-aqua-ink);font-size:17px;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;transition:text-decoration-color .25s}
+@media(hover:hover){#tonight-rails .hx-more:hover,#this-week .hx-more:hover{text-decoration-color:currentColor}}
+.tn-grid{display:grid;grid-template-columns:1fr;gap:32px;align-items:start}
+@media(min-width:880px){.tn-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:stretch}}
+.tn-grid h3{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0;font-family:var(--sl-font-text);font-weight:400;font-size:22px;line-height:1.2;letter-spacing:-.01em}
+.tn-date{font:500 13px/1 var(--sl-font-mono);letter-spacing:.12em;text-transform:uppercase;opacity:.72}
+.tn-list{list-style:none;margin:0;padding:0}
+.tn-skel{display:block;height:76px;border-top:1px solid rgba(14,31,51,.1);background:linear-gradient(90deg,transparent,rgba(14,31,51,.045),transparent)}
+.tn-row{display:grid;grid-template-columns:96px minmax(0,1fr) 16px;align-items:center;gap:16px;padding:16px 4px;text-decoration:none;color:inherit;border-top:1px solid rgba(14,31,51,.12);transition:background .25s var(--hease)}
+.tn-when{display:flex;flex-direction:column;gap:4px;font-family:var(--sl-font-mono);font-variant-numeric:tabular-nums;line-height:1}
+.tn-when b{font-weight:500;font-size:17px;letter-spacing:.02em}
+.tn-when small{font-size:13px;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+.tn-what{display:flex;flex-direction:column;gap:4px;min-width:0;transition:transform .25s var(--hease)}
+.tn-what small{font:500 13px/1.3 var(--sl-font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--sl-aqua-ink)}
+.tn-what b{font-family:var(--sl-font-text);font-weight:400;font-size:17px;line-height:1.3}
+.tn-what>span{font-size:13px;line-height:1.4;opacity:.78}
+.tn-go{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.45;transition:transform .25s var(--hease),opacity .25s}
+.tn-row:focus-visible{outline:2px solid var(--hn);outline-offset:2px}
+@media(hover:hover){.tn-row:hover{background:rgba(14,31,51,.035)}.tn-row:hover .tn-what{transform:translateX(4px)}.tn-row:hover .tn-go{opacity:1;transform:translateX(4px)}}
+.tn-note{margin:0;padding:16px 4px;border-top:1px solid rgba(14,31,51,.12);font-size:17px;line-height:1.5}
+.tn-week h3{padding:0 4px 16px}
+.tn-week .tn-list{border-bottom:1px solid rgba(14,31,51,.12)}
+/* evening panel: photo on wide screens so both columns end on one line */
+.tn-night{position:relative;display:flex;flex-direction:column;gap:8px;padding:0 0 24px;border-radius:2px;color:var(--hs);background:var(--hn);overflow:hidden}
+.tn-night>*:not(.tn-ph){margin-left:24px;margin-right:24px}
+.tn-ph{display:none}
+@media(min-width:880px){.tn-ph{display:block;aspect-ratio:16/6;overflow:hidden;margin:0 0 16px}.tn-ph img{width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 60%;display:block}}
+@media(min-width:880px){.tn-ph{position:relative;flex:1 1 auto;aspect-ratio:auto;min-height:180px}.tn-ph picture{position:absolute;inset:0}.tn-night .tn-plan{margin-top:0}}
+.tn-night-top{display:flex;align-items:flex-end;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;padding:24px 0 16px}
+@media(min-width:880px){.tn-night-top{padding-top:0}}
+.tn-night h3{color:var(--hs)}
+.tn-night .tn-date{color:var(--hd);opacity:1}
+.tn-sun{display:inline-flex;align-items:center;gap:8px;margin:0;font:500 13px/1 var(--sl-font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--sl-aqua)}
+.tn-sun[hidden]{display:none}
+.tn-sun svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+.tn-night .tn-row,.tn-night .tn-note,.tn-night .tn-skel{border-top-color:rgba(244,241,234,.14)}
+.tn-night .tn-skel{background:linear-gradient(90deg,transparent,rgba(244,241,234,.05),transparent)}
+.tn-night .tn-when b{font-family:var(--sl-font-text);font-weight:400;font-size:22px;letter-spacing:-.01em}
+.tn-night .tn-when small{color:var(--hd);opacity:1}
+.tn-night .tn-what small{color:var(--sl-aqua)}
+.tn-night .tn-what>span{opacity:.82}
+.tn-night .tn-row:focus-visible{outline-color:var(--hs)}
+@media(hover:hover){.tn-night .tn-row:hover{background:rgba(244,241,234,.05)}}
+.tn-night .tn-note{color:rgba(244,241,234,.86)}
+/* the one primary action in the section: sand on navy */
+.tn-plan{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:auto;min-height:48px;padding:0 24px;border:1px solid var(--hs);border-radius:2px;background:var(--hs);color:var(--hn);font:500 15px/1 var(--sl-font-ui);text-decoration:none;transition:background .25s var(--hease),border-color .25s}
+.tn-night .tn-list{margin-bottom:24px}
+.tn-plan svg{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s var(--hease)}
+.tn-plan:focus-visible{outline:2px solid var(--hs);outline-offset:3px}
+@media(hover:hover){.tn-plan:hover{background:var(--hd);border-color:var(--hd)}.tn-plan:hover svg{transform:translateX(4px)}}
+.tn-foot{margin:24px 0 0;max-width:920px;font-size:13px;line-height:1.55;color:rgba(14,31,51,.72)}
+.tn-foot a{color:var(--hn);font-weight:500;text-decoration:underline;text-decoration-color:rgba(14,31,51,.3);text-underline-offset:3px}
+.tn-foot a:hover{text-decoration-color:currentColor}
+.tn-note a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+/* phones: no two-column text; the time sits on one line above the title */
+@media(max-width:640px){
+ #tonight-rails,#this-week{padding-top:64px;padding-bottom:64px;padding-left:20px;padding-right:20px}
+ .tn-night>*:not(.tn-ph){margin-left:16px;margin-right:16px}
+ .tn-row{grid-template-columns:minmax(0,1fr) 16px;gap:8px 12px;padding:16px 4px}
+ .tn-when{grid-column:1;flex-direction:row;align-items:baseline;gap:8px}
+ .tn-what{grid-column:1}
+ .tn-go{grid-column:2;grid-row:1/span 2}
+ .tn-what b{font-size:17px}
+}
+/* Coming up: the same rows as the weekend list, two columns on desktop, read down each column */
+.tn-up{border-bottom:1px solid rgba(14,31,51,.12)}
+.tn-up .tn-skel{height:97px}
+@media(min-width:880px){.tn-up{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,auto);grid-auto-flow:column;column-gap:32px}}
+.tn-areas{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;margin:24px 0 0}
+.tn-areas span{font:500 13px/1.3 var(--sl-font-mono);letter-spacing:.12em;text-transform:uppercase;color:rgba(14,31,51,.72)}
+.tn-areas a{display:inline-flex;align-items:center;min-height:44px;font-size:17px;color:var(--sl-aqua-ink);text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;transition:text-decoration-color .25s}
+@media(hover:hover){.tn-areas a:hover{text-decoration-color:currentColor}}
+.tn-areas a:focus-visible{outline:2px solid var(--hn);outline-offset:2px}
+.tn-areas+.tn-foot{margin-top:16px}
+.tn-foot{text-wrap:pretty}
+@media(max-width:640px){.tn-areas{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.tn-areas span{grid-column:1/-1;margin-bottom:4px}}
+@media(prefers-reduced-motion:reduce){.tn-row,.tn-what,.tn-go,.tn-plan,.tn-plan svg{transition:none}}
 /* ---------- beach report frame (cards are drawn by beachwx.js) ---------- */
 .hx-beach{background:linear-gradient(180deg,#F4F1EA 0%,#F4F1EA 100%);padding-top:60px}
 .hx-beach .bw{min-height:660px}
@@ -513,3 +583,20 @@ html::after{content:none!important;animation:none!important}
 body.home .sl-sky{display:none!important}:root{--hred:#0E1F33;--coral:#0E1F33}.hx-eye,.sec-label{color:var(--sl-aqua-ink,#1F6E73)}.hx-h em,.sec-title em{color:inherit}.hx-badge{background:rgba(14,31,51,.05);border-color:rgba(14,31,51,.22)}.cat:hover{background:rgba(133,206,209,.18)}@media(hover:hover){a.hx-ev:hover{border-color:rgba(14,31,51,.4)}}.hx-ev-fail a{color:#B5362F}
 /* Live cam: picture left, title, reading and credits beside it on wide screens; navy links. */
 .hx-cam a{color:#0E1F33;text-decoration:underline;text-underline-offset:3px}.hx-cam .cam-close{min-height:48px}.hx-cam .cam-wx:empty{display:none}@media(min-width:1025px){.hx-cam{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);column-gap:48px;grid-template-rows:auto auto auto 1fr;max-width:none}.hx-cam .cam-frame{grid-column:1;grid-row:1/span 4}.hx-cam>:not(.cam-frame){grid-column:2}.hx-cam h3{margin-top:0}}@media(max-width:960px){.hx-beach .hx-cam{margin-left:18px;margin-right:18px;max-width:none}}
+#tonight-rails,#this-week{scroll-margin-top:72px}
+/* Tonight and this weekend headers match Plan your visit (standard sections 1 and 5: no red outside errors, no coloured headline words) */
+#tonight-rails .hx-eye,#this-week .hx-eye{gap:0;font:500 13px/1.3 var(--sl-font-mono);letter-spacing:.12em;color:var(--sl-aqua-ink)}
+#tonight-rails .hx-eye::before,#this-week .hx-eye::before{content:none}
+#tonight-rails .hx-h em,#this-week .hx-h em{color:inherit}
+@media(hover:hover){#tonight-rails .hx-more:hover,#this-week .hx-more:hover{border-color:var(--sl-aqua-ink)}}
+@media(max-width:640px){#tonight-rails .hx-head .hx-more,#this-week .hx-head .hx-more{width:auto;justify-content:flex-start}}
+/* one headline and lede size for Plan your visit, Tonight and Coming up */
+#tonight-rails .hx-h,#this-week .hx-h{font-size:clamp(28px,3.5vw,44px);line-height:1.1;letter-spacing:-.01em}
+#tonight-rails .hx-sub,#this-week .hx-sub{font-size:17px;line-height:1.55;color:rgba(14,31,51,.78)}
+/* Plan your visit: every card is a photo card (Dec 13). Crops tuned per photo so the subject clears the title. */
+.hx-plan .pv-e .pv-ph img{object-position:64% 55%}
+.hx-plan .pv-f .pv-ph img{object-position:50% 60%}
+.hx-plan .pv-g .pv-ph img{object-position:36% 50%}
+.hx-plan .pv-h .pv-ph img{object-position:50% 30%}
+@media(max-width:768px){.hx-plan .pv-f .pv-card{min-height:180px}.hx-plan .pv-e .pv-card,.hx-plan .pv-g .pv-card,.hx-plan .pv-h .pv-card{min-height:200px}}
+@media(max-width:359px){.hx-plan .pv-e .pv-card,.hx-plan .pv-f .pv-card,.hx-plan .pv-g .pv-card,.hx-plan .pv-h .pv-card{min-height:200px}}
