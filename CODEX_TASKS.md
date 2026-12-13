@@ -292,3 +292,6 @@ As a worker finishes, record the result and assign the next unblocked task in pr
 
 ### T-spotlight-sponsor-correction-20261213
 - Owner: ChatGPT/root, existing #555. Own sponsor-slot.js, sponsored fallback copy on Events, Weekly and Shore Picks, house preview data, and sponsor regression tests. Shared cache, events page and release records coordinated with #557/#508 after Field Guides. No active sponsor, new sale, account or external communications.
+
+### T-mobile-first-actions-20261213
+- Owner: ChatGPT/root. Bounded, owner-authorized mobile homepage correction: surface the existing shopping and visit buttons before optional tools, preserve supported routes and search, and expose the booking anchor below the header. Shared markup and cache coordination: #557 comment 7678130266; the larger draft remains held. Require independent exact review and production readback.
