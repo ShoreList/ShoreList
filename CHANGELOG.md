@@ -6,6 +6,8 @@ Format: newest first. Each future entry: date, PR or action, what changed, evide
 
 ## 2026-12-13
 
+- Guides: the Questions section is also FAQPage markup, the page description names the $35 three-guide pack, and each $14 guide's offer URL points at its card. `sw.js` is `sl-v475-2026-12-13`. Rollback: revert this commit and bump `sw.js`.
+
 - Shop: the gift card section ends with one line to the $14 PDF guides and the $35 three-guide pack. `sw.js` is `sl-v474-2026-12-13`. Rollback: revert this commit and bump `sw.js`.
 
 - Homepage: the search control and coastal pal stay in a clear lane beside the tiles, the field-guide tile hides the cover title, the surf tile fits air, surf, and water, and the matcher intro is sailcloth on navy. `sw.js` is `sl-v473-2026-12-13`. Rollback: revert this commit and bump `sw.js`.
