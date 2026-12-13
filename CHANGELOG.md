@@ -4,6 +4,10 @@ Source: `git log origin/main` (308 non-automated commits as of 2026-11-25; the r
 
 Format: newest first. Each future entry: date, PR or action, what changed, evidence (command/exit code), rollback.
 
+## 2026-12-13
+
+- Shop: the Christmas order-by line is date-aware. Through Dec 8 Eastern it stays "For Christmas delivery, we recommend ordering by December 8 (US standard shipping)." From Dec 9 through Dec 25 it points to the ShoreList Gift Card, which arrives by email. After Dec 25 the notice is hidden. The HTML shipped on Dec 13 already shows the gift card line. The same rule is on the product shipping panel and /shop/christmas. `sw.js` is `sl-v442-2026-12-13`. Rollback: revert the squash commit and bump `sw.js`.
+
 ## 2026-12-11
 
 - Gear and Home product pages: each of the 20 pieces now has its own "About this piece" paragraph (about 100 to 120 words), written from the maker's own Shopify description: materials, size, origin, care and how it suits a house near the water, with local places named only where the use is real. It replaces a padded block that repeated the "About Gear and Home" store paragraph word for word, then repeated the Details list and shipping filler to reach 150 words. Source: `about` in `shop-beach-house.json`. The 150-word floor stays for Originals; Gear and Home pieces with their own copy are held to 90. Thin-content gate: 0 product flags before and after. Only the 20 Gear and Home pages are committed (the other pages differ only by the rolling priceValidUntil date). `sw.js` is `sl-v433-2026-12-11`.

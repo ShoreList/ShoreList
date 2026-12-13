@@ -184,8 +184,8 @@ function page(i) {
   const wear = /\b(crewneck|tee|t-shirt|hoodie|sweatshirt|cap|hat|beanie)\b/i.test(i.name || '');
   // Delivery panel under the button: what it costs to ship, when it leaves, the Christmas order-by date and returns, before checkout.
   // Sources: free US shipping on $75+ is the Shopify automatic discount (shipping-returns.html, FREE_SHIP in shop-cart.js);
-  // 2 to 7 business days is the print partner's stated production window (shipping-returns.html); Dec 8 is HOLIDAY below,
-  // the same line as the gift guide. The Christmas row hides after Dec 8 through shop-promo.js (data-sale leaves 'xmas').
+  // 2 to 7 business days is the print partner's stated production window (shipping-returns.html).
+  // Through Dec 8 Eastern the row keeps the December 8 order-by line. Dec 9 through Dec 25 it points to the gift card. After Dec 25 shop-promo.js sets data-xmas="off" and the row hides.
   const FREE_SHIP = 75;
   const maker = makerOf(i);
   const shipRows = [
@@ -193,7 +193,7 @@ function page(i) {
     i.house
       ? ['Ships', `Directly from ${maker ? esc(maker) : 'its maker'}, on the maker's own schedule. Checks out in the same bag as ShoreList Originals.`]
       : ['Production', 'Made to order, just for you. Most orders ship within 2 to 7 business days, then transit. The delivery estimate for your address shows at checkout.'],
-    ...(i.house ? [] : [['Christmas', 'For Christmas delivery, we recommend ordering by December 8 (US standard shipping). Arrival is not guaranteed.', 'pp-xmas']]),
+    ...(i.house ? [] : [['Christmas', '<span class="xmas-order">For Christmas delivery, we recommend ordering by December 8 (US standard shipping). Arrival is not guaranteed.</span><span class="xmas-card">Past the Christmas order-by date? Give the <a href="https://shorelist.myshopify.com/products/shorelist-gift-card">ShoreList Gift Card</a>. It arrives by email, with no shipping wait.</span>', 'pp-xmas']]),
     ...(wear ? [['Fit', '<a href="/size-guide">Size guide</a>. Between sizes? Email <a href="mailto:rj@shorelist.net">rj@shorelist.net</a> with your usual size.']] : []),
     i.house
       ? ['Returns', 'Returns depend on the maker, so please contact ShoreList first. <a href="/shipping-returns#beach-house">Details</a>']
