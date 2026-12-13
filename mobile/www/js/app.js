@@ -633,6 +633,7 @@ async function pendingAsk() {
 }
 
 // ---------- start ----------
+let launchOpen = '';
 (async () => {
   if (P.ShoreNav) {
     try {
@@ -640,6 +641,7 @@ async function pendingAsk() {
       nativeTabs = true;
       document.documentElement.dataset.tabs = 'native';
       if (r?.tab && r.tab !== 'today') go(r.tab, true);
+      if (r?.open) launchOpen = r.open;
     } catch (e) { console.info('ShoreNav unavailable:', e?.message || e); /* the Material bar stays */ }
   } else {
     console.info('ShoreNav not registered; native =', native);
@@ -659,6 +661,7 @@ async function pendingAsk() {
   if (cur === 'explore') renderExplore();
   if (cur === 'list') renderList();
   if (P.App) { const l = await P.App.getLaunchUrl(); if (l && l.url) route(l.url); }
+  if (launchOpen) route(launchOpen);
   pendingAsk();
   document.documentElement.dataset.native = String(native);
 })();

@@ -88,12 +88,11 @@ jobs:
             sleep 8
             xcrun simctl io "$DEVICE" screenshot "shots/$tab-dark.png"
           done
-          # Place detail and booking, opened by deep link the way widgets and Siri open them.
+          # Place detail and booking, opened through the same deep-link router widgets and Siri use.
+          # Launched with -ShoreOpen so the system "Open in" prompt doesn't cover the screen.
           shoot_url() {
-            xcrun simctl launch --terminate-running-process "$DEVICE" net.shorelist.app
-            sleep 8
-            xcrun simctl openurl "$DEVICE" "shorelist://$1"
-            sleep 6
+            xcrun simctl launch --terminate-running-process "$DEVICE" net.shorelist.app -ShoreOpen "shorelist://$1"
+            sleep 10
             xcrun simctl io "$DEVICE" screenshot "shots/$2.png"
           }
           shoot_url "place?id=wilmington-walking-tours" place-tour-dark
