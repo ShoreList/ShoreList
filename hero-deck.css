@@ -9,7 +9,7 @@
 .hero-static .hud-verdict{flex:1 0 100%;min-height:36px;padding:8px 14px 10px;border-top:1px solid rgba(244,241,234,.14);font:500 .82rem/1.35 'DM Sans',system-ui,sans-serif;letter-spacing:.01em;text-transform:none;color:#9FC3B8}
 .hero-static .hero-credit{position:absolute;z-index:4;right:14px;bottom:84px;margin:0;pointer-events:none;font-size:10px;letter-spacing:.04em;color:rgba(244,241,234,.78);text-shadow:0 1px 6px #0E1F33}
 .hero-deck{min-width:0;display:flex;flex-direction:column;gap:10px}
-.deck-kicker{margin:0;font:500 11px/1 'DM Mono',ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:#D9C7A3}
+h2.deck-kicker{margin:0;font:500 11px/1 'DM Mono',ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:#D9C7A3}
 .deck-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .deck-ask{position:relative;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .deck-ask input{flex:1 1 180px;min-width:0;min-height:48px;padding:0 14px;border:1px solid rgba(244,241,234,.35);background:rgba(14,31,51,.5);color:#F4F1EA;font:500 .95rem 'DM Sans',system-ui,sans-serif}
