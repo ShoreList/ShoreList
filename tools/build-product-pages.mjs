@@ -214,7 +214,7 @@ function page(i) {
   if (!i.house) rows.forEach((v) => addPic(v.image, plain(i.name) + (colorOpt >= 0 && v.options ? ', ' + v.options[colorOpt] : ''), false));
   if (!pics.length) pics.push({ src: i.img, alt: i.alt || i.name, styled: false });
   const thumbHtml = pics.length > 1
-    ? `<div class="pp-th" role="group" aria-label="Photos">${pics.slice(0, 8).map((p, k) => `<button type="button" aria-pressed="${k === 0}" data-src="${esc(sized(p.src, 1200))}" data-alt="${esc(plain(p.alt))}"${i.house ? ` data-fit="${p.fit === 'cover' ? 'cover' : 'contain'}" data-pos="${esc(p.pos || '50% 50%')}"` : ''} aria-label="Photo ${k + 1} of ${Math.min(pics.length, 8)}"><img src="${esc(sized(p.src, 160))}" alt=""${i.house ? lookAttr(p) : ''} width="64" height="80" loading="lazy" decoding="async"/></button>`).join('')}</div>`
+    ? `<div class="pp-th" role="group" aria-label="Photos">${pics.map((p, k) => `<button type="button" aria-pressed="${k === 0}" data-src="${esc(sized(p.src, 1200))}" data-alt="${esc(plain(p.alt))}"${i.house ? ` data-fit="${p.fit === 'cover' ? 'cover' : 'contain'}" data-pos="${esc(p.pos || '50% 50%')}"` : ''} aria-label="Photo ${k + 1} of ${pics.length}"><img src="${esc(sized(p.src, 160))}" alt=""${i.house ? lookAttr(p) : ''} width="64" height="80" loading="lazy" decoding="async"/></button>`).join('')}</div>`
     : '';
   const aiNote = pics.some((p) => p.styled) ? '<p class="pp-ai">Lookbook image created with AI from the real product photo. The other photos show the actual product.</p>' : '';
   const designText = designEssay({ name: i.name, townName, townBlurb: TOWN[0], facts, house: !!i.house, maker: makerOf(i), about: i.about });
@@ -332,16 +332,25 @@ ${setHtml ? setHtml + '\n' : ''}${relatedHtml}
 `;
 }
 
+const only = process.argv[2];
+let wrote = 0;
 for (const i of [...items, ...house]) {
   const handle = handleOf(i.url);
+  if (only && handle !== only) continue;
   const file = path.join(dir, handle + '.html');
   fs.writeFileSync(file, page(i));
   keep.add(handle + '.html');
+  wrote += 1;
 }
-for (const name of fs.readdirSync(dir)) {
+if (only && !wrote) throw new Error('no product page for ' + only);
+if (!only) for (const name of fs.readdirSync(dir)) {
   if (name.endsWith('.html') && !keep.has(name)) fs.unlinkSync(path.join(dir, name));
 }
 
+if (only) {
+  console.log('product page', only);
+  process.exit(0);
+}
 const smPath = path.join(root, 'sitemap.xml');
 let sm = fs.readFileSync(smPath, 'utf8');
 const block = [...items, ...house].map((i) => {
