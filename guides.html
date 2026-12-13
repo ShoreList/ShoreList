@@ -51,9 +51,9 @@ window.addEventListener('load',function(){
 .gd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:clamp(18px,2.4vw,28px);margin-top:26px}
 .gd-card{background:#fff;border:1px solid var(--ev-line);border-radius:2px;overflow:hidden;display:flex;flex-direction:column;scroll-margin-top:88px}
 .gd-card{position:relative}.gd-hint{position:absolute;top:10px;right:10px;background:rgba(14,31,51,.78);color:#F4F1EA;font:700 .72rem "DM Sans",system-ui,sans-serif;letter-spacing:.04em;padding:5px 10px;border-radius:2px;pointer-events:none}.gd-gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:thin}.gd-gal img{flex:0 0 100%;scroll-snap-align:start}
-.gd-card img{display:block;width:100%;height:auto;aspect-ratio:3/4;background:var(--ev-navy)}
+.gd-card img{display:block;width:100%;height:auto;aspect-ratio:5/4;object-fit:contain;box-sizing:border-box;padding:14px;background:#e9e5da}
 .gd-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
-.gd-body h3{font-family:'Libre Caslon Display',Georgia,serif;font-size:1.3rem;line-height:1.15;color:var(--ev-navy);margin:0}
+.gd-body h3{font-family:'Libre Caslon Display',Georgia,serif;font-size:1.45rem;line-height:1.15;color:var(--ev-navy);margin:0}
 .gd-body p{margin:0;color:var(--ev-ink);font-size:.96rem;line-height:1.5}
 .gd-body .gd-meta{color:var(--ev-mute);font-size:.82rem}
 .gd-buy{margin-top:auto;padding-top:10px;display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -93,26 +93,33 @@ html[data-rush="off"] .gd-rush{display:none}
 html[data-holiday="off"] #guide-wilmington-holidays-2026{order:0}
 html[data-holiday="off"] .gd-season{display:none}
 .gd-pick>p{margin:0 0 14px;max-width:62ch;line-height:1.55}
-.gd-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@media(min-width:760px){.gd-tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
-@media(min-width:1100px){.gd-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.gd-tile{position:relative;display:flex;flex-direction:column;padding:0;border:1px solid rgba(14,31,51,.12);background:#F4F1EA;color:#0E1F33;text-align:left;cursor:pointer;min-height:44px;overflow:hidden;transition:transform .15s ease,box-shadow .15s ease}
-.gd-tile img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:#0E1F33}
-.gd-tile-n{display:block;padding:10px 12px 12px;font:500 .92rem/1.25 "DM Sans",system-ui,sans-serif}
-.gd-check{position:absolute;top:10px;right:10px;width:28px;height:28px;border-radius:50%;background:#D9C7A3;color:#0E1F33;display:none;align-items:center;justify-content:center;font:700 16px/1 "DM Sans",system-ui,sans-serif}
-.gd-tile[aria-pressed="true"]{box-shadow:0 0 0 2px #D9C7A3,0 12px 28px rgba(14,31,51,.28)}
-.gd-tile[aria-pressed="true"] .gd-check{display:flex}
-.gd-tile:focus-visible{outline:3px solid #0E1F33;outline-offset:2px}
-.gd-tile:active{transform:scale(.98)}
-.gd-tile:disabled{opacity:.45;cursor:not-allowed}
-.gd-prog{position:sticky;top:64px;z-index:20;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 12px;margin:0 0 14px;padding:10px 12px;background:rgba(14,31,51,.94);color:#F4F1EA;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-.gd-prog-tx{flex:1;min-width:12rem}
-.gd-prog-tx{font:500 .92rem/1.3 "DM Sans",system-ui,sans-serif}
-.gd-prog .gd-btn{background:#F4F1EA;color:#0E1F33;min-height:44px}
-.gd-prog .gd-btn:disabled{opacity:.45;cursor:not-allowed}
+#pick3,#pick3-h,#guides-grid{scroll-margin-top:var(--ev-hdr)}
+#pick3-h,#guides-grid{padding-top:12px}
+.gd-tiles{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+@media(min-width:640px){.gd-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+@media(min-width:1080px){.gd-tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
+.gd-tile{display:grid;grid-template-columns:auto clamp(47px,14vw,66px) minmax(0,1fr);align-items:center;gap:clamp(7px,2.4vw,14px);padding:10px;border:1px solid #b8b9ac;border-radius:3px;background:#fffdf8;color:#0e1f33;text-align:left;cursor:pointer;min-width:0;min-height:86px;scroll-margin-top:150px;scroll-margin-bottom:78px}
+.gd-tile img{width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;display:block;border-radius:1px}
+.gd-tile-copy{display:flex;min-width:0;flex-direction:column;gap:4px}
+.gd-tile-n{font:400 clamp(1.05rem,4.3vw,1.34rem)/1.08 "Libre Caslon Display",Georgia,serif;overflow-wrap:anywhere}
+.gd-tile-topic{font:500 .75rem/1.35 "DM Sans",system-ui,sans-serif;color:#385669}
+.gd-check{display:grid;place-items:center;width:29px;height:29px;border:1px solid #78978d;border-radius:50%;background:#edf1e8;color:#0e1f33;font:500 1.25rem/1 "DM Sans",system-ui,sans-serif}
+.gd-tile[aria-pressed="true"]{border-color:#37645b;background:#e5eee8;box-shadow:inset 0 0 0 1px #37645b}
+.gd-tile[aria-pressed="true"] .gd-check{background:#0e1f33;border-color:#0e1f33;color:#fff;font-size:.95rem}
+.gd-tile:focus-visible{outline:3px solid #0e1f33;outline-offset:2px}
+@media(hover:hover){.gd-tile:not(:disabled):hover{border-color:#37645b;background:#edf3e9}}
+.gd-tile:disabled{opacity:.66;cursor:not-allowed}
+.gd-prog{position:sticky;top:var(--ev-hdr);z-index:20;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px 10px;margin:0 0 14px;padding:10px 12px;border-radius:3px;background:#0e1f33;color:#f4f1ea}
+.gd-prog[hidden],.gd-tiles[hidden]{display:none}
+.gd-prog-tx{margin:0;font:500 .92rem/1.2 "DM Sans",system-ui,sans-serif}
+.gd-prog-detail{margin:3px 0 0;font:400 .72rem/1.2 "DM Sans",system-ui,sans-serif;color:#d7e0da}
+.gd-prog .gd-btn{background:#9fc3b8;color:#0e1f33;min-height:44px;padding:0 12px;white-space:nowrap}
+.gd-prog .gd-btn:disabled{background:#22394d;color:#e7eee8;border:1px solid #78978d;opacity:1;cursor:not-allowed}
+.gd-prog .gd-btn:focus-visible{outline-color:#f4f1ea}
+.gd-prog .gd-pick-error{grid-column:1/-1;margin:0;color:#f7d3c6;font:500 .8rem/1.35 "DM Sans",system-ui,sans-serif}
+.gd-pick-error:empty{display:none}
 .gd-meter{position:absolute;left:0;right:0;top:0;height:3px;background:rgba(244,241,234,.2)}
-.gd-meter i{display:block;height:100%;width:0;background:#D9C7A3}
-@media(prefers-reduced-motion:reduce){.gd-tile,.gd-meter i{transition:none}.gd-tile:active{transform:none}}
+.gd-meter i{display:block;height:100%;width:0;background:#9fc3b8}
 .gd-local{margin-top:clamp(28px,4vw,44px)}
 .gd-local h2{margin:0 0 8px}
 .gd-local p{margin:0;max-width:62ch;line-height:1.55}
@@ -159,17 +166,19 @@ html[data-holiday="off"] .gd-season{display:none}
 <section id="events-feed" aria-label="PDF guides">
 <div class="ef-in">
 <p class="gd-rush"><a href="#pick3-h">Last-minute gift? These guides download instantly, so they arrive in time. Pick any 3 for $35.</a></p>
-<section class="gd-pick" aria-labelledby="pick3-h">
-<h2 id="pick3-h">Pick any 3 guides for $35</h2>
-<p>Tap three of the $14 guides. $35 instead of $42, before 7% North Carolina sales tax, which is added at checkout.</p>
-<div class="gd-prog" id="pick3-bar">
+<section class="gd-pick" id="pick3" aria-labelledby="pick3-h">
+<h2 id="pick3-h" tabindex="-1">Pick any 3 guides for $35</h2>
+<p>Choose three guides to build your own pack. Save $7 compared with buying them separately. All prices are before 7% North Carolina sales tax.</p>
+<div class="gd-prog" id="pick3-bar" hidden>
   <span class="gd-meter" aria-hidden="true"><i id="pick3-fill"></i></span>
-  <p class="gd-prog-tx" id="pick3-status" aria-live="polite">Choose 3 guides</p>
+  <div><p class="gd-prog-tx" id="pick3-status" role="status" aria-atomic="true">0 of 3 selected</p><p class="gd-prog-detail">PDF downloads</p></div>
   <button type="button" class="gd-btn" id="pick3-buy" disabled>Checkout $35</button>
+  <p class="gd-pick-error" id="pick3-error" role="alert"></p>
 </div>
-<div class="gd-tiles" id="pick3-list" role="group" aria-label="Choose 3 guides"></div>
+<div class="gd-tiles" id="pick3-list" role="group" aria-label="Choose 3 guides" hidden></div>
+<noscript><p>Enable JavaScript to choose your three guides and check out. You can still browse the guide details below.</p></noscript>
 </section>
-<h2 id="guides-grid">Choose a guide</h2>
+<h2 id="guides-grid" tabindex="-1">Choose a guide</h2>
 <p>$14 each, or the original four for $39 (that is $17 less than buying them one by one). Prices are before 7% North Carolina sales tax, which is added at checkout. Each guide is a 16 to 21 page PDF on US letter paper, the November 2026 edition. These are digital downloads: nothing ships.</p>
 <div class="gd-grid">
 <article class="gd-card" id="guide-beach-day-field-guide"><div class="gd-gal" role="group" aria-label="Guide images, swipe for more"><img src="/img/guides/beach-day-field-guide.webp" width="720" height="960" alt="Cover of The Beach Day Field Guide, a ShoreList PDF guide" loading="lazy" decoding="async"/><img src="/img/guides/lb/beach-day-field-guide-tablet.webp" width="1080" height="1440" alt="Tablet showing The Beach Day Field Guide, a ShoreList PDF guide and sample pages" loading="lazy" decoding="async"/><img src="/img/guides/lb/beach-day-field-guide-phone.webp" width="1080" height="1440" alt="Phone showing a page from The Beach Day Field Guide, a ShoreList PDF guide" loading="lazy" decoding="async"/></div><span class="gd-hint" aria-hidden="true">3 views &rsaquo;</span><div class="gd-body"><h3>The Beach Day Field Guide</h3><p>Parking, tides, rip currents, flags, rules and a packing list for Wrightsville, Carolina and Kure Beach.</p><p class="gd-meta">16-page PDF &middot; US letter &middot; November 2026 edition</p><div class="gd-buy"><span class="gd-price">$14</span><button type="button" class="gd-btn" data-product="beach-day-field-guide">Buy for $14</button></div></div></article>
@@ -225,15 +234,17 @@ html[data-holiday="off"] .gd-season{display:none}
 (function(){
   var err=document.getElementById('gd-err');
   function reset(b){b.disabled=false;b.textContent=b.getAttribute('data-label');}
-  function start(body,b){
-    err.textContent='';b.disabled=true;b.textContent='One moment...';
+  function start(body,b,note,settled){
+    note=note||err;
+    function fail(message){note.textContent=message;reset(b);if(settled)settled();}
+    note.textContent='';b.disabled=true;b.textContent='One moment...';
     fetch('/.netlify/functions/create-guide-checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
       .then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d};});})
       .then(function(x){
         if(x.ok&&x.d&&typeof x.d.url==='string'&&/^https:\/\/checkout\.stripe\.com\//.test(x.d.url)){window.location.href=x.d.url;return;}
-        err.textContent=(x.d&&x.d.error)||'Checkout could not be started. Please try again.';reset(b);
+        fail((x.d&&x.d.error)||'Checkout could not be started. Please try again.');
       })
-      .catch(function(){err.textContent='Checkout could not be started. Check your connection and try again.';reset(b);});
+      .catch(function(){fail('Checkout could not be started. Check your connection and try again.');});
   }
   document.querySelectorAll('.gd-btn[data-product]').forEach(function(b){
     b.setAttribute('data-label',b.textContent);
@@ -243,6 +254,20 @@ html[data-holiday="off"] .gd-season{display:none}
   });
   var pickList=document.getElementById('pick3-list'),pickBuy=document.getElementById('pick3-buy'),pickStatus=document.getElementById('pick3-status'),pickFill=document.getElementById('pick3-fill');
   if(pickList&&pickBuy){
+    var pickBar=document.getElementById('pick3-bar'),pickError=document.getElementById('pick3-error'),pickBusy=false;
+    var topics={
+      'beach-day-field-guide':'Parking, tides & safety',
+      'wilmington-in-three-days':'A three-day itinerary',
+      'wilmington-with-kids':'Museums & playgrounds',
+      'winter-in-wilmington':'Off-season coastal days',
+      'wilmington-holidays-2026':'Parades & holiday lights',
+      'dog-friendly-wilmington':'Beaches, parks & patios',
+      'free-and-low-cost-wilmington':'Parks, museums & free days',
+      'day-trips-from-wilmington':'Ferries & nearby towns',
+      'on-the-water-wilmington':'Paddling, fishing & surf',
+      'rainy-day-wilmington':'Indoor plans for wet days',
+      'wilmington-on-screen':'Film & TV locations'
+    };
     [].slice.call(document.querySelectorAll('.gd-card[id^="guide-"]')).forEach(function(card){
       var id=card.id.replace(/^guide-/,'');
       var name=(card.querySelector('h3')||{}).textContent||'Guide';
@@ -252,16 +277,16 @@ html[data-holiday="off"] .gd-season{display:none}
       if(srcImg&&srcImg.getAttribute('src')){
         var img=document.createElement('img');
         img.src=srcImg.getAttribute('src');
-        img.alt=srcImg.getAttribute('alt')||name;
+        img.alt='';
         img.width=240;img.height=320;img.decoding='async';img.loading='lazy';
         btn.appendChild(img);
       }
-      var mark=document.createElement('span');
-      mark.className='gd-check';mark.setAttribute('aria-hidden','true');mark.textContent='\u2713';
-      btn.appendChild(mark);
-      var cap=document.createElement('span');
+      var copy=document.createElement('span'),cap=document.createElement('span'),topic=document.createElement('span'),mark=document.createElement('span');
+      copy.className='gd-tile-copy';
       cap.className='gd-tile-n';cap.textContent=name;
-      btn.appendChild(cap);
+      topic.className='gd-tile-topic';topic.textContent=topics[id]||'ShoreList field guide';
+      mark.className='gd-check';mark.setAttribute('aria-hidden','true');mark.textContent='+';
+      copy.appendChild(cap);copy.appendChild(topic);btn.appendChild(copy);btn.insertBefore(mark,btn.firstChild);
       pickList.appendChild(btn);
     });
     function chosen(){return [].slice.call(pickList.querySelectorAll('[aria-pressed="true"]')).map(function(b){return b.dataset.id;});}
@@ -269,11 +294,11 @@ html[data-holiday="off"] .gd-season{display:none}
       var n=chosen().length;
       [].slice.call(pickList.querySelectorAll('.gd-tile')).forEach(function(b){
         var on=b.getAttribute('aria-pressed')==='true';
-        b.disabled=!on&&n>=3;
+        b.disabled=pickBusy||(!on&&n>=3);
+        b.querySelector('.gd-check').textContent=on?'\u2713':'+';
       });
-      pickBuy.disabled=n!==3;
-      var msg=n===0?'Choose 3 guides':n===1?'1 of 3 selected':n===2?'2 of 3 selected':'3 of 3 selected \u00b7 Save $7 \u00b7 Checkout $35';
-      if(pickStatus)pickStatus.textContent=msg;
+      pickBuy.disabled=pickBusy||n!==3;
+      if(pickStatus&&pickStatus.textContent!==n+' of 3 selected')pickStatus.textContent=n+' of 3 selected';
       if(pickFill)pickFill.style.width=Math.round(n/3*100)+'%';
     }
     pickList.addEventListener('click',function(e){
@@ -282,10 +307,13 @@ html[data-holiday="off"] .gd-season{display:none}
       sync();
     });
     pickBuy.setAttribute('data-label','Checkout $35');
+    pickList.hidden=false;
+    if(pickBar)pickBar.hidden=false;
     pickBuy.addEventListener('click',function(){
       var ids=chosen();
-      if(ids.length!==3)return;
-      start({bundle:ids,attrib:window.ShoreAttrib?window.ShoreAttrib.get():undefined},pickBuy);
+      if(pickBusy||ids.length!==3)return;
+      pickBusy=true;sync();
+      start({bundle:ids,attrib:window.ShoreAttrib?window.ShoreAttrib.get():undefined},pickBuy,pickError,function(){pickBusy=false;sync();pickBuy.focus();});
     });
   }
 })();
