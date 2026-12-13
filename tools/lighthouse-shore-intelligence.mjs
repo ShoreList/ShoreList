@@ -6,8 +6,8 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 const run = promisify(execFile);
 const root = process.cwd();
-const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.woff2': 'font/woff2', '.ico': 'image/x-icon' };
-const paths = new Set(['/shore-intelligence.html', '/shore-intelligence.css', '/favicon.ico', '/fonts/dm-sans-400-latin.woff2', '/fonts/dm-sans-500-latin.woff2', '/fonts/libre-caslon-display-400-latin.woff2']);
+const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.woff2': 'font/woff2', '.ico': 'image/x-icon', '.avif': 'image/avif', '.webp': 'image/webp', '.js': 'text/javascript; charset=utf-8' };
+const paths = new Set(['/shore-intelligence.html', '/shore-intelligence.css', '/favicon.ico', '/shore-intelligence-daylight.js', '/shore-intelligence-campaign.js', '/img/shop/shorelist-photo-shore-800-86efc71a.avif', '/img/shop/shorelist-photo-shore-1133-526435c5.avif', '/img/shop/shorelist-photo-shore-800-a04ec452.webp', '/img/shop/shorelist-photo-shore-1133-47c0b555.webp', '/fonts/dm-sans-400-latin.woff2', '/fonts/dm-sans-500-latin.woff2', '/fonts/libre-caslon-display-400-latin.woff2']);
 const server = http.createServer((req, res) => {
   const pathname = new URL(req.url, 'http://localhost').pathname;
   if (!paths.has(pathname)) { res.writeHead(404); res.end(); return; }
