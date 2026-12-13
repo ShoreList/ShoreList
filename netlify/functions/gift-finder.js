@@ -262,26 +262,6 @@ const SYSTEM = [
 
 function aiOff() { return /^(0|false|no|off)$/i.test(String(process.env.GIFT_FINDER_AI || '').trim()); }
 
-async function callAnthropic(key, user) {
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 8000);
-  try {
-    const r = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01' },
-      signal: ctrl.signal,
-      body: JSON.stringify({
-        model: process.env.GIFT_FINDER_MODEL || process.env.SHOP_BOT_MODEL || process.env.PLANNER_MODEL || 'claude-sonnet-4-5',
-        max_tokens: 420,
-        system: SYSTEM,
-        messages: [{ role: 'user', content: user }],
-      }),
-    });
-    if (!r.ok) throw new Error('upstream ' + r.status);
-    const d = await r.json();
-    return { source: 'anthropic', text: (d.content || []).map((x) => x.text || '').join('') };
-  } finally { clearTimeout(timer); }
-}
 async function callWorkers(account, token, user) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 8000);
@@ -342,10 +322,10 @@ exports.handler = async (event) => {
   });
   if (!items.length) return pack([], 'fallback', sayNone());
 
-  const key = process.env.ANTHROPIC_API_KEY;
+  // Paid model APIs are off by rule. Only the free Cloudflare Workers AI tier can re-rank, when configured.
   const cfAccount = process.env.CLOUDFLARE_ACCOUNT_ID;
   const cfToken = process.env.CLOUDFLARE_API_TOKEN;
-  const canModel = !aiOff() && (key || (cfAccount && cfToken));
+  const canModel = !aiOff() && cfAccount && cfToken;
   if (!canModel) return pack(fallback, 'fallback', sayOk());
   if (!(await aiDailyCheck(event)).ok) return pack(fallback, 'fallback', sayOk());
 
@@ -360,7 +340,7 @@ exports.handler = async (event) => {
     '\nBudget cap: ' + (budget ? ('$' + budget) : 'none') + '. For: ' + (who || 'anyone') +
     '.\nPieces (handle | title | town | kind | price | tags):\n' + lines;
   try {
-    const model = key ? await callAnthropic(key, ask) : await callWorkers(cfAccount, cfToken, ask);
+    const model = await callWorkers(cfAccount, cfToken, ask);
     let picks = validatePicks(parseModel(model.text), allowed, budget, who);
     const parsed = parseModel(model.text);
     const say = parsed && parsed.say;

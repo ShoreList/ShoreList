@@ -1,11 +1,11 @@
 // Sitewide guide. Wrighty, Shelby and Captain Cape share this function.
 // Persona, path rules and town data come from data/market.json.
-// Answers are built only from search-index.json. A missing model key uses that
-// retrieval directly. The model may not add prices, hours or pages that are
-// not in the retrieved lines.
+// Answers are rules-based: built only from search-index.json and the guide pages,
+// with no AI model and no paid API. modelSay and cleanSay stay as guards for any
+// text that is ever added later.
 const fs = require('fs');
 const path = require('path');
-const { corsHeaders, originAllowed, clientIp, rateLimitDurable, aiDailyCheck } = require('./_shared.js');
+const { corsHeaders, originAllowed, clientIp, rateLimitDurable } = require('./_shared.js');
 
 const MAX_BODY = 4000;
 const RATE = { max: 12, windowMs: 60000 };
@@ -239,16 +239,6 @@ function cleanSay(say, allowedText) {
   return t;
 }
 
-const SYSTEM = [
-  'You are a ShoreList guide in Wilmington, North Carolina.',
-  'Answer in one or two sentences using ONLY the supplied page lines.',
-  'If the lines do not say it, say you are not sure. Never invent hours, prices, events, reviews or stock.',
-  'Do not add a second joke. No emoji. No dash punctuation. Never say Cape Fear coast.',
-  'Reply with JSON only: {"say":"the answer"}',
-].join(' ');
-
-function aiOff() { return /^(0|false|no|off)$/i.test(String(process.env.GUIDE_AI || '').trim()); }
-
 function modelSay(text, lines, character, links) {
   const raw = String(text || '').replace(/```json|```/g, '').trim();
   const a = raw.indexOf('{'), c = raw.lastIndexOf('}');
@@ -259,45 +249,6 @@ function modelSay(text, lines, character, links) {
     } catch (e) {}
   }
   return guardSay(cleanSay(raw, lines), links, character);
-}
-
-async function callModel(user) {
-  const key = process.env.ANTHROPIC_API_KEY;
-  const account = process.env.CLOUDFLARE_ACCOUNT_ID;
-  const token = process.env.CLOUDFLARE_API_TOKEN;
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 8000);
-  try {
-    if (account && token) {
-      const r = await fetch('https://api.cloudflare.com/client/v4/accounts/' + encodeURIComponent(account) + '/ai/run/@cf/meta/llama-3.1-8b-instruct', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json', authorization: 'Bearer ' + token },
-        signal: ctrl.signal,
-        body: JSON.stringify({ max_tokens: 280, messages: [{ role: 'system', content: SYSTEM }, { role: 'user', content: user }] }),
-      });
-      if (!r.ok) throw new Error('upstream ' + r.status);
-      const d = await r.json();
-      const result = d && d.result || {};
-      return { source: 'workers-ai', text: result.response || '' };
-    }
-    if (key) {
-      const r = await fetch('https://api.anthropic.com/v1/messages', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01' },
-        signal: ctrl.signal,
-        body: JSON.stringify({
-          model: process.env.GUIDE_MODEL || process.env.PLANNER_MODEL || 'claude-sonnet-4-5',
-          max_tokens: 280,
-          system: SYSTEM,
-          messages: [{ role: 'user', content: user }],
-        }),
-      });
-      if (!r.ok) throw new Error('upstream ' + r.status);
-      const d = await r.json();
-      return { source: 'anthropic', text: (d.content || []).map((x) => x.text || '').join('') };
-    }
-    throw new Error('no model');
-  } finally { clearTimeout(timer); }
 }
 
 exports.handler = async (event) => {
@@ -328,20 +279,8 @@ exports.handler = async (event) => {
     links: base.links,
     asked: base.asked,
   });
-  const key = process.env.ANTHROPIC_API_KEY;
-  const canModel = !aiOff() && (key || (process.env.CLOUDFLARE_ACCOUNT_ID && process.env.CLOUDFLARE_API_TOKEN));
-  if (!canModel) return pack('fallback', base.say, 'not_configured');
-  if (!(await aiDailyCheck(event)).ok) return pack('fallback');
-  const lines = guideHits(q).map((h) => h.doc.body).concat(base.links.map((l) => [l.title, l.url, l.sub].filter(Boolean).join(' | '))).join('\n');
-  try {
-    const model = await callModel('Character: ' + character.name + '\nQuestion: ' + JSON.stringify(q) + '\nPages:\n' + lines);
-    const say = modelSay(model.text, lines, character, base.links);
-    if (!say) return pack('fallback', base.say, 'empty_model');
-    return pack(model.source, say);
-  } catch (e) {
-    console.error('guide', e && e.message);
-    return pack('fallback', base.say, 'model_error');
-  }
+  // Rules-based only: answers come from ShoreList's own guide pages, with no AI model or paid API.
+  return pack('fallback', base.say, 'rules');
 };
 
 exports.characterFor = characterFor;
