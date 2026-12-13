@@ -1,5 +1,5 @@
 /* Coastal pal. Fixed guide, portraits in /assets/coastal-pals/. */
-.cpal{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:90;font-family:'DM Sans',system-ui,sans-serif;color:#0E1F33}
+.cpal{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:108px;z-index:90;font-family:'DM Sans',system-ui,sans-serif;color:#0E1F33}
 .cpal-launch{position:relative;width:88px;height:88px}
 .cpal-launch::after{content:"Ask a local";position:absolute;right:calc(100% + 12px);top:50%;transform:translateY(-50%);padding:8px 12px;border-radius:999px;background:rgba(14,31,51,.72);color:#F4F1EA;font:500 .78rem/1 'DM Sans',system-ui,sans-serif;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s}
 .cpal-launch:hover::after,.cpal-launch:focus-within::after{opacity:1}
@@ -12,7 +12,7 @@
 .cpal.is-listen .cpal-ring{animation:cpalListen 1s ease-in-out infinite;border-color:#B5362F}
 .cpal.is-speak .cpal-ring{animation:cpalSpeak 1.1s ease-in-out infinite;border-color:#9FC3B8}
 .cpal.is-speak .cpal-fig{animation:cpalPop 1.1s ease-in-out infinite}
-.cpal-panel{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:118px;width:min(400px,calc(100vw - 24px));max-height:min(560px,calc(100dvh - 150px));display:flex;flex-direction:column;background:#F4F1EA;color:#0E1F33;border:1px solid rgba(14,31,51,.08);border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(8,18,32,.28);z-index:91}
+.cpal-panel{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:208px;width:min(400px,calc(100vw - 24px));max-height:min(520px,calc(100dvh - 230px));display:flex;flex-direction:column;background:#F4F1EA;color:#0E1F33;border:1px solid rgba(14,31,51,.08);border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(8,18,32,.28);z-index:91}
 .cpal-panel[hidden]{display:none}
 .cpal-head{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:10px 12px;background:#0E1F33;color:#F4F1EA}
 .cpal-head h2{margin:0;flex:1 1 120px;font:400 1.15rem 'Libre Caslon Display',Georgia,serif}
@@ -46,9 +46,9 @@ body:has(.cpal) .slg-panel{left:16px;right:auto}
   .cpal-launch::after{display:none}
 }
 @media(max-width:640px){
-  .cpal{right:12px;bottom:146px}
+  .cpal{right:12px;bottom:12px}
   .cpal-launch,.cpal-btn,.cpal-fig,.cpal-fig img{width:68px;height:68px}
-  .cpal-panel{bottom:226px}
+  .cpal-panel{bottom:92px}
 }
 @media(max-width:480px){
   .cpal-panel{left:12px;right:12px;width:auto}
