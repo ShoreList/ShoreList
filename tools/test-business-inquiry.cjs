@@ -35,7 +35,7 @@ function init(page = 'business', settings = {}) {
     elements.service = field('service', (options.find(o => o.selected) || options[0]).value, 'select');
     elements.service.options = options;
   }
-  const button = { textContent: 'Send pilot enquiry', disabled: false };
+  const button = { textContent: (markup.match(/<button\b[^>]*type="submit"[^>]*>([^<]+)<\/button>/) || [null, 'Send enquiry'])[1], disabled: false };
   const message = { textContent: '', setAttribute() {}, focus() { focused = 'status'; } };
   const attrs = { method: attribute(tag, 'method'), action: attribute(tag, 'action'), 'data-sl-lead-managed': attribute(tag, 'data-sl-lead-managed') };
   const form = {
@@ -67,23 +67,28 @@ function init(page = 'business', settings = {}) {
   };
 }
 for (const page of ['business', 'advertise']) {
-  test(page + ': native POST, required fields, pilot selection and no marketing opt-in', () => {
+  test(page + ': native POST, required fields, valid service selection and no marketing opt-in', () => {
     const html = readFileSync(join(root, page + '.html'), 'utf8'), form = formMarkup(page), tag = form.slice(0, form.indexOf('>') + 1);
     assert.equal(attribute(tag, 'method'), 'post'); assert.equal(attribute(tag, 'action'), endpoint); assert.doesNotMatch(tag, /\bnovalidate\b/);
     const required = [...form.matchAll(/<input\b[^>]*>/g)].filter(m => /\srequired(?:\s|\/?>)/.test(m[0])).map(m => attribute(m[0], 'name'));
     assert.deepEqual(required, ['name', 'email']);
-    assert.match(form, /name="service" value="Spotlight founding pilot"/); assert.match(form, new RegExp('name="source" value="/' + page + '"'));
+    if (page === 'business') assert.match(form, /name="service" value="Spotlight founding pilot"/);
+    else { assert.match(form, /<select\b[^>]*name="service"/); assert.match(form, /value="Help choosing a service" selected/); assert.doesNotMatch(form, /type="hidden" name="service"/); }
+    assert.match(form, new RegExp('name="source" value="/' + page + '"'));
     assert.match(form, /name="list" value="Business inquiry"/); assert.match(form, /data-sl-lead-managed="true"/); assert.match(form, /aria-atomic="true"/);
     assert.doesNotMatch(form, /\bchecked\b|name="(?:consent|newsletter)"/); assert.match(form, /mailto:rj@shorelist\.net/);
-    const picks = [...html.matchAll(/data-bz-pick="([^"]+)"/g)].map(m => m[1]); assert.ok(picks.length); assert.ok(picks.every(value => value === 'Spotlight founding pilot'));
+    const picks = [...html.matchAll(/data-bz-pick="([^"]+)"/g)].map(m => m[1]); assert.ok(picks.length);
+    if (page === 'business') assert.ok(picks.every(value => value === 'Spotlight founding pilot'));
+    else { const options = init(page).elements.service.options.map(o => o.value); assert.ok(picks.every(value => options.includes(value))); }
     assert.doesNotMatch(html, /\$229|guaranteed views|auto-renew/i);
   });
   test(page + ': name/email-only acceptance is private and says enquiry, not booking or inbox receipt', async () => {
     const h = init(page); h.fill(); h.submit(); await tick();
     assert.equal(h.requests.length, 1); const request = h.requests[0], payload = JSON.parse(request.body);
     assert.equal(request.url, endpoint); assert.equal(request.method, 'POST'); assert.equal(request.redirect, 'error'); assert.equal(payload.source, '/' + page);
-    assert.equal(payload.service, 'Spotlight founding pilot'); assert.equal(payload.business, ''); assert.equal(payload.message, ''); assert.equal(payload.list, 'Business inquiry');
-    assert.equal(payload.email, 'fixture@example.invalid'); assert.equal(payload._subject, 'ShoreList business inquiry: Spotlight founding pilot');
+    const expectedService = page === 'business' ? 'Spotlight founding pilot' : 'Help choosing a service';
+    assert.equal(payload.service, expectedService); assert.equal(payload.business, ''); assert.equal(payload.message, ''); assert.equal(payload.list, 'Business inquiry');
+    assert.equal(payload.email, 'fixture@example.invalid'); assert.equal(payload._subject, 'ShoreList business inquiry: ' + expectedService);
     assert.match(h.message.textContent, /reached our form service/); assert.match(h.message.textContent, /No order, reservation, payment or subscription was created/); assert.doesNotMatch(h.message.textContent, /inbox|booked|reserved|two business days|We got it/);
     assert.equal(h.focus(), 'status'); assert.equal(h.button.disabled, true); assert.equal(h.elements.email.value, ''); assert.equal(h.elements.email.readOnly, false);
     assert.deepEqual(h.events.map(e => e[1]), ['business_enquiry_request_accepted']);
@@ -93,6 +98,45 @@ for (const page of ['business', 'advertise']) {
     for (const setting of [{ noFetch: true }, { noAbort: true }]) { const h = init(page, setting); assert.equal(h.submit(), 0); assert.equal(h.form.noValidate, false); assert.equal(h.attrs.method, 'post'); assert.equal(h.attrs.action, endpoint); assert.equal(h.button.disabled, false); }
   });
 }
+test('Advertise exposes thirteen distinct enquiries with native options and matching card actions', () => {
+  const html = readFileSync(join(root, 'advertise.html'), 'utf8');
+  const offers = [...html.matchAll(/data-marketing-offer="([^"]+)"/g)].map(m => m[1]);
+  assert.equal(offers.length, 13); assert.equal(new Set(offers).size, 13);
+  const options = init('advertise').elements.service.options.map(o => o.value);
+  assert.equal(new Set(options).size, 14);
+  for (const service of offers) { assert.ok(options.includes(service), service + ' is available without JavaScript'); assert.ok(html.includes('data-bz-pick="' + service + '"'), service + ' has a selecting action'); }
+  assert.match(html, /Send enquiry<\/button>/); assert.doesNotMatch(html, /Send pilot enquiry<\/button>/);
+  assert.match(html, /ShoreList advertising and business enquiry/);
+  assert.match(html, /No automatic renewal/); assert.match(html, /Written quote/);
+});
+test('every Advertise service action reaches the selected-service POST without a payment or PII event', async () => {
+  const services = init('advertise').elements.service.options.map(o => o.value);
+  for (const service of services) {
+    const h = init('advertise'); h.pick(service); assert.equal(h.elements.service.value, service); h.fill(); h.submit(); await tick();
+    assert.equal(h.requests.length, 1); const data = JSON.parse(h.requests[0].body);
+    assert.equal(data.service, service); assert.equal(data._subject, 'ShoreList business inquiry: ' + service);
+    assert.equal(data.source, '/advertise'); assert.equal(h.requests[0].method, 'POST');
+    assert.equal(h.requests[0].url, endpoint); assert.equal(h.button.textContent, 'Enquiry submitted');
+    assert.deepEqual(h.events.map(e => e[1]), ['business_offer_select', 'business_enquiry_request_accepted']);
+    assert.doesNotMatch(JSON.stringify(h.events), /fixture@example\.invalid|Synthetic QA/);
+  }
+});
+test('Advertise rejects an unknown service and ignores selection changes while a request is pending', async () => {
+  let resolve; const h = init('advertise', { fetcher: () => new Promise(r => { resolve = r; }) }); h.fill();
+  h.elements.service.value = 'Unlisted service'; h.submit(); assert.equal(h.requests.length, 0); assert.match(h.message.textContent, /check the requested service/);
+  h.pick('Instagram Story placement'); h.submit(); assert.equal(h.requests.length, 1); assert.equal(h.elements.service.disabled, true);
+  h.pick('Website improvement'); assert.equal(h.elements.service.value, 'Instagram Story placement'); assert.equal(JSON.parse(h.requests[0].body).service, 'Instagram Story placement');
+  resolve({ ok: false, status: 500 }); await tick(); assert.equal(h.elements.service.disabled, false); assert.equal(h.elements.service.value, 'Instagram Story placement');
+  assert.equal(h.button.textContent, 'Send enquiry'); assert.equal(h.events.filter(e => e[1] === 'business_enquiry_request_accepted').length, 0);
+});
+test('Advertise preserves selected-service, privacy and deliberate retry through timeout and late response', async () => {
+  const replies = []; const h = init('advertise', { fetcher: () => new Promise(resolve => replies.push(resolve)) });
+  h.fill(); h.pick('Website or landing page'); h.submit(); h.submit(); assert.equal(h.requests.length, 1); h.expire();
+  assert.equal(h.elements.service.value, 'Website or landing page'); assert.equal(h.elements.email.value, 'fixture@example.invalid'); assert.equal(h.elements.service.disabled, false);
+  h.pick('Content and social graphics'); h.submit(); assert.equal(h.requests.length, 2); assert.equal(JSON.parse(h.requests[1].body).service, 'Content and social graphics');
+  replies[0]({ ok: true, status: 200 }); await tick(); assert.equal(h.button.disabled, true); assert.equal(h.events.filter(e => e[1] === 'business_enquiry_request_accepted').length, 0);
+  replies[1]({ ok: true, status: 200 }); await tick(); assert.equal(h.events.filter(e => e[1] === 'business_enquiry_request_accepted').length, 1);
+});
 test('invalid name/email, native validity and field length focus the error and never send', () => {
   const h = init(); h.submit(); assert.equal(h.focus(), 'name'); h.elements.name.value = 'Synthetic QA';
   for (const email of ['invalid', 'wrong @example.invalid', 'a@b', 'a'.repeat(250) + '@example.invalid']) { h.elements.email.value = email; h.submit(); assert.equal(h.focus(), 'email'); assert.equal(h.elements.email.getAttribute('aria-invalid'), 'true'); }
