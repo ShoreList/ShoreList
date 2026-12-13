@@ -254,7 +254,7 @@
     var shop = productCard(p.shop, ctx.catalog);
     var cards = p.cards ? p.cards.map(function (c) { return c || shop; }) : [p.spot, p.exp, shop];
     if (intent === 'day' && cards.length === 4) cards[3] = shop;
-    var live = liveLine(ctx.telemetry);
+    var live = intent === 'conditions' ? '' : liveLine(ctx.telemetry);
     var lead = clean(p.lead);
     var reply = live ? (lead + ' ' + live) : lead;
     if (ctx.voiceMode) reply = twoSentences(live ? (lead + ' ' + live) : lead);

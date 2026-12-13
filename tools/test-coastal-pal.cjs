@@ -64,6 +64,7 @@ test('tide and surf questions use the live reading', () => {
   assert.match(a.reply, /Right now at Wrightsville Beach: air 52°F, water 59°F, surf 1.2 ft, next tide Low 3:15 AM/);
   assert.match(a.reply, /not a lifeguard flag/);
   assert.doesNotMatch(a.reply, /closest ocean beach/);
+  assert.doesNotMatch(a.reply, /The Wrightsville reading on this page/);
   const empty = knowledge.answer('what is the surf', { catalog, live: {} });
   assert.match(empty.reply, /will not invent/);
 });
