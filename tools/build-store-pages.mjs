@@ -201,7 +201,7 @@ const shipBody = `<ul class="tp-short">
 <p class="tp-src">Production and shipping notes come from the published help guidance of our print partners, read November 23, 2026.</p>`;
 
 // ----------------------------------------------------------------- gift guide
-const holidayDelivery = 'For Christmas delivery, we recommend ordering by December 8 (US standard shipping). Arrival is not guaranteed.';
+const holidayDelivery = 'Past the Christmas order-by date? Give the ShoreList Gift Card. It arrives by email, with no shipping wait.';
 const giftFaq = [
  [
   "What is a good gift from Wilmington NC?",

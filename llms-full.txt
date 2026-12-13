@@ -103,20 +103,17 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Gift finder: Ask Wrighty for ShoreList gifts under $25, $35 or $50 https://shorelist.net/gift-guide
 - Holiday gift guide: Wrightsville Beach holiday gifts under $25, $35 and $50 https://shorelist.net/gift-guide
 - Gear and Home: beach house decor picked by ShoreList: The second ShoreList store: unbranded throws, pillows, a rattan lamp, baskets, Turkish towels and beach totes from independent makers https://shorelist.net/shop/home-decor
-- Shop Christmas: 15 pieces: Coastal Christmas gifts from Wilmington NC and Wrightsville Beach: ornaments, embroidered crewnecks, beanies, framed prints and beach house throws https://shorelist.net/shop/christmas
-- Shop Azalea Festival: 9 pieces: Azalea Festival apparel and spring gifts for Wilmington NC: the Azalea and Camellia tees, and Airlie Oak tees, totes, mugs and prints from ShoreList https://shorelist.net/shop/azalea-festival
-- Shop Summer: 49 pieces: Summer beach apparel and gear for Wrightsville Beach, Carolina Beach and Kure Beach: garment-dyed tees, caps, totes, can coolers, Turkish towels and tumblers https://shorelist.net/shop/summer
-- Shop Gear and Gifts: 22 pieces: Beach gear and coastal gifts from Wilmington NC: snorkel sets, a floating dry backpack, can coolers, tumblers, mugs, zip pouches, stickers and a fish bottle opener https://shorelist.net/shop/gear-and-gifts
-- Shop Home Decor: 29 pieces: Coastal home decor for a Wilmington or Wrightsville Beach house: handwoven throws, pillows, a rattan lamp, rope baskets, framed prints, mugs and tea towels https://shorelist.net/shop/coastal-home-decor
-- Shop Winter Gear: 34 pieces: Winter coastal apparel from Wilmington NC: embroidered crewnecks, varsity hoodies, cuffed beanies, corduroy caps, alpaca throws and a surf poncho for cold water https://shorelist.net/shop/winter-gear
-- Shop Surf: 6 pieces: Surf and water gear for Wrightsville Beach and the Cape Fear coast: a surf poncho changing robe, a floating dry backpack, Cressi snorkel sets and a Turkish towel https://shorelist.net/shop/surf
-- Gifts under $50: Tees, caps, beanies, a tote and towels from Wilmington and Wrightsville Beach https://shorelist.net/shop/collections/gifts-under-50
+- Shop Christmas: 7 pieces: Coastal Christmas gifts from Wilmington NC and Wrightsville Beach: embroidered crewnecks, a beanie, framed prints and the Airlie Oak throw pillow https://shorelist.net/shop/christmas
+- Shop Azalea Festival: 5 pieces: Azalea Festival apparel and spring gifts for Wilmington NC: the Azalea and Camellia tees, and Airlie Oak tees, a tote and a framed print from ShoreList https://shorelist.net/shop/azalea-festival
+- Shop Summer: 30 pieces: Summer beach apparel and gear for Wrightsville Beach, Carolina Beach and Kure Beach: garment-dyed tees, caps, totes, can coolers, Turkish towels and tumblers https://shorelist.net/shop/summer
+- Shop Gear and Gifts: 3 pieces: Beach gear and coastal gifts from Wilmington NC: tumblers, a water bottle and a surf poncho https://shorelist.net/shop/gear-and-gifts
+- Shop Home Decor: 9 pieces: Coastal home decor for a Wilmington or Wrightsville Beach house: handwoven throws, pillows, a rattan lamp, rope baskets, framed prints, mugs and tea towels https://shorelist.net/shop/coastal-home-decor
+- Shop Winter Gear: 20 pieces: Winter coastal apparel from Wilmington NC: embroidered crewnecks, varsity hoodies, cuffed beanies, corduroy caps, alpaca throws and a surf poncho for cold water https://shorelist.net/shop/winter-gear
+- Shop Surf: 3 pieces: Surf and water gear for Wrightsville Beach and the Cape Fear coast: a surf poncho changing robe, a floating dry backpack, Cressi snorkel sets and a Turkish towel https://shorelist.net/shop/surf
+- Gifts under $50: Tees, caps, beanies, a tote and towels from Wilmington and Wrightsville Beach, priced under $50 https://shorelist.net/shop/collections/gifts-under-50
 - Rooted in Memory: The Gullah Geechee Vision of Jonathan Green: Greater Wilmington · Cameron Art Museum https://shorelist.net/events/rooted-in-memory-the-gullah-geechee-visi-2026-06-19.html
 - Enchanted Airlie: 5:30 PM · Greater Wilmington · Airlie Gardens https://shorelist.net/events/enchanted-airlie-2026-11-27.html
 - Cape Fear Festival of Trees: Greater Wilmington · Discovery Bay at Independence Mall https://shorelist.net/events/cape-fear-festival-of-trees-2026-12-08.html
-- Public Tour: 1:00 PM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10002078-1796821200-17968230-03d621d7-2026-12-09.html
-- CAM at the Movies: Always Looking: Titus Brooks Heagins: 7:30 PM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10002088-1797017400-17970246-80b9503a-2026-12-11.html
-- Colonial Wilmington and The Revolution Walking Tour: Downtown · Burgwin-Wright House and Gardens https://shorelist.net/events/colonial-wilmington-and-the-revolution-w-2026-12-11.html
 - Holiday Light Spectacular at the Wilmington Railroad Museum: 6:30 PM · Downtown · Wilmington Railroad Museum https://shorelist.net/events/holiday-light-spectacular-at-the-wilming-2026-12-11.html
 - Miracle on 34th Street (Thalian Association Community Theatre): 7:30 PM · Downtown · Thalian Hall Main Stage https://shorelist.net/events/miracle-on-34th-street-thalian-associati-2026-12-11.html
 - Holiday Movie at the Lake: A Christmas Story: 5:00 PM · Carolina Beach · Carolina Beach Lake Park https://shorelist.net/events/holiday-movie-at-the-lake-a-christmas-st-2026-12-12.html
@@ -125,13 +122,16 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - WCFA's The Nutcracker: Downtown · Wilson Center at Cape Fear Community College https://shorelist.net/events/wcfa-s-the-nutcracker-2026-12-12.html
 - Connections Monday: 10:30 AM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10002089-1797244200-17972514-e1ac30d3-2026-12-14.html
 - Gentle Yoga: 9:00 AM · Wilmington · NC https://shorelist.net/events/cameron-10002082-1797325200-17973288-ab11b695-2026-12-15.html
+- Live! at CAM Café: Laura McLean: 6:00 PM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10002362-1797444000-17974512-561ccc8d-2026-12-16.html
 - Public Tour: 1:00 PM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10002079-1797426000-17974278-3f18d405-2026-12-16.html
 - Leslie Odom, Jr.: The Christmas Tour: 7:30 PM · Downtown · Wilson Center at Cape Fear Community College https://shorelist.net/events/leslie-odom-jr-the-christmas-tour-2026-12-17.html
+- Live! at CAM Café: Roger Davis: 6:00 PM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10002363-1797530400-17975376-0b24e4cf-2026-12-17.html
 - Mary's Art Explorers: How the Grinch Stole Christmas: 10:00 AM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10000404-1797501600-17975052-00a4d178-2026-12-17.html
 - Kure Beach Holiday Whoobie Whatty: 6:00 PM · Kure Beach · Ocean Front Park and Pavilion https://shorelist.net/events/kure-beach-holiday-whoobie-whatty-2026-12-18.html
 - Holiday Story Time by the Sea: 11:00 AM · Kure Beach · Ocean Front Park and Pavilion https://shorelist.net/events/holiday-story-time-by-the-sea-2026-12-19.html
 - Home Alone in Concert (Wilmington Symphony Orchestra): 2:30 PM · Downtown · Wilson Center at Cape Fear Community College https://shorelist.net/events/home-alone-in-concert-wilmington-symphon-2026-12-19.html
 - Santa by the Sea: 5:00 PM · Carolina Beach · Carolina Beach Lake Park https://shorelist.net/events/santa-by-the-sea-2026-12-19.html
+- The Sounds of Christmas At CAM: 7:30 PM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10002361-1797708600-17977176-24ff4474-2026-12-19.html
 - Gentle Yoga: 9:00 AM · Wilmington · NC https://shorelist.net/events/cameron-10002083-1797930000-17979336-28bd7a9a-2026-12-22.html
 - Public Tour: 1:00 PM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10002080-1798030800-17980326-3d272df6-2026-12-23.html
 - Public Tour: 1:00 PM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10002081-1798635600-17986374-7c59b8fd-2026-12-30.html
@@ -141,13 +141,16 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Jazz at CAM: Le'Andra McPhatter: Greater Wilmington · Cameron Art Museum https://shorelist.net/events/jazz-at-cam-le-andra-mcphatter-2027-01-07.html
 - Tig Notaro: Downtown · Wilson Center at Cape Fear Community College https://shorelist.net/events/tig-notaro-2027-01-08.html
 - Floating Lantern Ceremony: 3:00 PM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10000905-1799593200-17996076-ee82be32-2027-01-10.html
-- CAM After Dark: Beyond the Lens of Storykeepers and Activists: 6:30 PM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10002356-1799951400-17999550-c8a64732-2027-01-14.html
+- With a Southern Accent: Book Launch and Tour: 5:00 PM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10002353-1799859600-17998704-707cf4f6-2027-01-13.html
 - CAM After Dark: Book Talk with Jean Strouse: 6:30 PM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10002352-1799951400-17999550-d44fc556-2027-01-14.html
 - Mary’s Art Explorers: Mixed: A Colorful Story: 10:00 AM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10002354-1799920800-17999244-b312ce08-2027-01-14.html
+- Fort Fisher's 162nd Anniversary Commemoration: 10:00 AM · Kure Beach · Fort Fisher State Historic Site https://shorelist.net/events/fort-fisher-tag-localist-com-2008-EventI-0b76446b-2027-01-16.html
 - Kids@CAM: Celebrating the Japanese New Year: 10:00 AM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10002355-1800093600-18001008-1684df60-2027-01-16.html
 - Wilmington Symphony Orchestra: Bernstein Chichester Psalms and Still Symphony No. 1: 7:30 PM · Downtown · Wilson Center at Cape Fear Community College https://shorelist.net/events/wilmington-symphony-orchestra-bernstein--2027-01-16.html
+- A Day of Remembrance: Celebrating Gullah Heritage: 2:00 PM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10002364-1800194400-18002016-f108cfdc-2027-01-17.html
 - Yoga at CAM with Wilmington Yoga Center: 9:00 AM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10002359-1800176400-18025992-57373e42-2027-01-17.html
 - Baz Luhrmann's Romeo + Juliet in Concert: Downtown · Wilson Center at Cape Fear Community College https://shorelist.net/events/baz-luhrmann-s-romeo-juliet-in-concert-2027-01-19.html
+- CAM After Dark: Beyond the Frame: 6:30 PM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10002356-1800556200-18005562-bcbef6c6-2027-01-21.html
 - A Beautiful Noise: The Neil Diamond Musical: Downtown · Wilson Center at Cape Fear Community College https://shorelist.net/events/a-beautiful-noise-the-neil-diamond-music-2027-01-22.html
 - Mary’s Art Explorers: Who Was Martin Luther King, Jr.?: 10:00 AM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10002358-1801130400-18011340-651e94ee-2027-01-28.html
 - 47th Annual North Carolina Jazz Festival: 7:30 PM · Downtown · Hotel Ballast https://shorelist.net/events/47th-annual-north-carolina-jazz-festival-2027-02-04.html
@@ -164,49 +167,49 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Jazz at CAM: Matt Booth Quartet: 7:00 PM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10001979-1804186800-18041940-b05befc5-2027-03-04.html
 - Hidden Battleship Tour: 11:00 AM · Greater Wilmington · Battleship North Carolina https://shorelist.net/events/battleship-tag-localist-com-2008-EventI-c6365b29-2027-03-20.html
 - Jazz at CAM: James Fernando Trio: 7:00 PM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10001980-1806606000-18066132-8a7b4380-2027-04-01.html
-- Wrightsville Beach Crewneck, Sloop Embroidery: wrightsville-beach · $68 https://shorelist.net/shop/products/the-sloop-embroidered-crewneck-wrightsville-beach.html
-- Kure Beach Blue Crab Embroidered Crewneck: kure-beach · $68 https://shorelist.net/shop/products/the-blue-crab-embroidered-crewneck-kure-beach.html
+- Wrightsville Beach Crewneck, Sloop Embroidery: wrightsville-beach · $72 https://shorelist.net/shop/products/the-sloop-embroidered-crewneck-wrightsville-beach.html
+- Kure Beach Blue Crab Embroidered Crewneck: kure-beach · $72 https://shorelist.net/shop/products/the-blue-crab-embroidered-crewneck-kure-beach.html
 - Wrightsville Beach Hoodie, Varsity Fleece: wrightsville-beach · $73 https://shorelist.net/shop/products/wrightsville-beach-hoodie-varsity.html
 - Wrightsville Beach T-Shirt, Varsity Tee: wrightsville-beach · $41 https://shorelist.net/shop/products/wrightsville-beach-tee-varsity.html
-- Wrightsville Beach Blue Crab Embroidered Crewneck: wrightsville-beach · $68 https://shorelist.net/shop/products/wrightsville-beach-blue-crab-embroidered-crewneck.html
-- Carolina Beach Lifeguard Stand Embroidered Crewneck Sweatshirt: carolina-beach · $68 https://shorelist.net/shop/products/carolina-beach-lifeguard-stand-embroidered-crewneck-sweatshirt.html
-- Carolina Beach Blue Crab Embroidered Crewneck: carolina-beach · $68 https://shorelist.net/shop/products/carolina-beach-blue-crab-embroidered-crewneck.html
-- Carolina Beach Pelican Embroidered Crewneck: carolina-beach · $68 https://shorelist.net/shop/products/the-pelican-embroidered-crewneck-carolina-beach.html
+- Wrightsville Beach Blue Crab Embroidered Crewneck: wrightsville-beach · $72 https://shorelist.net/shop/products/wrightsville-beach-blue-crab-embroidered-crewneck.html
+- Carolina Beach Lifeguard Stand Embroidered Crewneck Sweatshirt: carolina-beach · $72 https://shorelist.net/shop/products/carolina-beach-lifeguard-stand-embroidered-crewneck-sweatshirt.html
+- Carolina Beach Blue Crab Embroidered Crewneck: carolina-beach · $72 https://shorelist.net/shop/products/carolina-beach-blue-crab-embroidered-crewneck.html
+- Carolina Beach Pelican Embroidered Crewneck: carolina-beach · $72 https://shorelist.net/shop/products/the-pelican-embroidered-crewneck-carolina-beach.html
 - Carolina Beach Pelican Corduroy Cap: carolina-beach · $49 https://shorelist.net/shop/products/the-pelican-corduroy-cap-carolina-beach.html
 - Carolina Beach Pelican Cuffed Beanie: carolina-beach · $41 https://shorelist.net/shop/products/the-pelican-cuffed-beanie-carolina-beach.html
-- Carolina Beach Lifeguard Stand Printed Garment-Dyed Tee: carolina-beach · $42 https://shorelist.net/shop/products/carolina-beach-lifeguard-stand-printed-garment-dyed-tee.html
-- Carolina Coast T-Shirt, Brown Pelican: carolina-beach · $42 https://shorelist.net/shop/products/brown-pelican-carolina-coast-printed-garment-dyed-tee.html
-- Kure Beach Lifeguard Stand Printed Garment-Dyed Tee: kure-beach · $42 https://shorelist.net/shop/products/kure-beach-lifeguard-stand-printed-garment-dyed-tee.html
+- Carolina Beach Lifeguard Stand Printed Garment-Dyed Tee: carolina-beach · $48 https://shorelist.net/shop/products/carolina-beach-lifeguard-stand-printed-garment-dyed-tee.html
+- Carolina Coast T-Shirt, Brown Pelican: carolina-beach · $48 https://shorelist.net/shop/products/brown-pelican-carolina-coast-printed-garment-dyed-tee.html
+- Kure Beach Lifeguard Stand Printed Garment-Dyed Tee: kure-beach · $48 https://shorelist.net/shop/products/kure-beach-lifeguard-stand-printed-garment-dyed-tee.html
 - Airlie Oak Art Print, Wilmington NC: wilmington · $84 https://shorelist.net/shop/products/airlie-oak-framed-art-print-wrightsville-beach-and-wilmington.html
 - Airlie Oak Wilmington All Over Print Tote Bag: wilmington · $48 https://shorelist.net/shop/products/airlie-oak-wilmington-all-over-print-tote-bag.html
-- Wilmington NC T-Shirt, Airlie Oak: wilmington · $42 https://shorelist.net/shop/products/airlie-oak-wilmington-printed-garment-dyed-tee.html
-- Azalea Wilmington Printed Garment-Dyed Tee: wilmington · $42 https://shorelist.net/shop/products/azalea-wilmington-printed-garment-dyed-tee.html
-- Blue Crab Carolina Coast Printed Garment-Dyed Tee: wilmington · $42 https://shorelist.net/shop/products/blue-crab-carolina-coast-printed-garment-dyed-tee.html
-- Sea Oats Carolina Coast Printed Garment-Dyed Tee: wilmington · $42 https://shorelist.net/shop/products/sea-oats-carolina-coast-printed-garment-dyed-tee.html
-- Camellia Wilmington Printed Garment-Dyed Tee: wilmington · $42 https://shorelist.net/shop/products/camellia-wilmington-printed-garment-dyed-tee.html
+- Wilmington NC T-Shirt, Airlie Oak: wilmington · $48 https://shorelist.net/shop/products/airlie-oak-wilmington-printed-garment-dyed-tee.html
+- Azalea Wilmington Printed Garment-Dyed Tee: wilmington · $48 https://shorelist.net/shop/products/azalea-wilmington-printed-garment-dyed-tee.html
+- Blue Crab Carolina Coast Printed Garment-Dyed Tee: wilmington · $48 https://shorelist.net/shop/products/blue-crab-carolina-coast-printed-garment-dyed-tee.html
+- Sea Oats Carolina Coast Printed Garment-Dyed Tee: wilmington · $48 https://shorelist.net/shop/products/sea-oats-carolina-coast-printed-garment-dyed-tee.html
+- Camellia Wilmington Printed Garment-Dyed Tee: wilmington · $48 https://shorelist.net/shop/products/camellia-wilmington-printed-garment-dyed-tee.html
 - Airlie Oak Wilmington Throw Pillow: wilmington · $44 https://shorelist.net/shop/products/airlie-oak-wilmington-throw-pillow.html
 - Carolina Beach Scallop Shell Printed Crewneck Sweatshirt: carolina-beach · $88 https://shorelist.net/shop/products/carolina-beach-scallop-shell-printed-crewneck-sweatshirt.html
 - Carolina Beach Lifeguard Stand Dad Hat: carolina-beach · $47 https://shorelist.net/shop/products/the-lifeguard-stand-dad-hat-carolina-beach.html
 - Carolina Beach Megalodon Tooth Printed Crewneck Sweatshirt: carolina-beach · $88 https://shorelist.net/shop/products/carolina-beach-megalodon-tooth-printed-crewneck-sweatshirt.html
-- Carolina Beach Megalodon Tooth Printed Canvas Tote: carolina-beach · $48 https://shorelist.net/shop/products/carolina-beach-megalodon-tooth-printed-canvas-tote.html
+- Carolina Beach Megalodon Tooth Printed Canvas Tote: carolina-beach · $56 https://shorelist.net/shop/products/carolina-beach-megalodon-tooth-printed-canvas-tote.html
 - Kure Beach Blue Crab Dad Hat: kure-beach · $47 https://shorelist.net/shop/products/the-blue-crab-dad-hat-kure-beach.html
-- Kure Beach Scallop Shell Printed Canvas Tote Bag: kure-beach · $36 https://shorelist.net/shop/products/kure-beach-scallop-shell-printed-canvas-tote-bag.html
-- Kure Beach Blue Crab Canvas Tote: kure-beach · $48 https://shorelist.net/shop/products/the-blue-crab-canvas-tote-kure-beach.html
+- Kure Beach Scallop Shell Printed Canvas Tote Bag: kure-beach · $38 https://shorelist.net/shop/products/kure-beach-scallop-shell-printed-canvas-tote-bag.html
+- Kure Beach Blue Crab Canvas Tote: kure-beach · $56 https://shorelist.net/shop/products/the-blue-crab-canvas-tote-kure-beach.html
 - Kure Beach Lifeguard Stand Dad Hat: kure-beach · $47 https://shorelist.net/shop/products/the-lifeguard-stand-dad-hat-kure-beach.html
 - Kure Beach Sea Turtle Printed Crewneck Sweatshirt: kure-beach · $88 https://shorelist.net/shop/products/kure-beach-sea-turtle-printed-crewneck-sweatshirt.html
-- Kure Beach Sea Turtle Printed Garment-Dyed Tee: kure-beach · $42 https://shorelist.net/shop/products/kure-beach-sea-turtle-printed-garment-dyed-tee.html
-- Kure Beach Sanderling Printed Garment-Dyed Tee: kure-beach · $44 https://shorelist.net/shop/products/kure-beach-sanderling-printed-garment-dyed-tee.html
-- Kure Beach Sea Turtle Printed Canvas Tote: kure-beach · $48 https://shorelist.net/shop/products/kure-beach-sea-turtle-printed-canvas-tote.html
+- Kure Beach Sea Turtle Printed Garment-Dyed Tee: kure-beach · $48 https://shorelist.net/shop/products/kure-beach-sea-turtle-printed-garment-dyed-tee.html
+- Kure Beach Sanderling Printed Garment-Dyed Tee: kure-beach · $48 https://shorelist.net/shop/products/kure-beach-sanderling-printed-garment-dyed-tee.html
+- Kure Beach Sea Turtle Printed Canvas Tote: kure-beach · $56 https://shorelist.net/shop/products/kure-beach-sea-turtle-printed-canvas-tote.html
 - Wrightsville Beach Daymark Cap: wrightsville-beach · $49 https://shorelist.net/shop/products/daymark-corduroy-cap-wrightsville-beach.html
-- Wrightsville Beach Scallop Shell Printed Garment-Dyed Tee: wrightsville-beach · $42 https://shorelist.net/shop/products/wrightsville-beach-scallop-shell-printed-garment-dyed-tee.html
-- Wrightsville Beach Oystercatcher Printed Garment-Dyed Tee: wrightsville-beach · $44 https://shorelist.net/shop/products/wrightsville-beach-oystercatcher-printed-garment-dyed-tee.html
+- Wrightsville Beach Scallop Shell Printed Garment-Dyed Tee: wrightsville-beach · $48 https://shorelist.net/shop/products/wrightsville-beach-scallop-shell-printed-garment-dyed-tee.html
+- Wrightsville Beach Oystercatcher Printed Garment-Dyed Tee: wrightsville-beach · $48 https://shorelist.net/shop/products/wrightsville-beach-oystercatcher-printed-garment-dyed-tee.html
 - Wrightsville Beach Sweatshirt, Sailfish: wrightsville-beach · $88 https://shorelist.net/shop/products/wrightsville-beach-sailfish-printed-crewneck-sweatshirt.html
-- Wrightsville Beach Sailfish T-Shirt: wrightsville-beach · $42 https://shorelist.net/shop/products/wrightsville-beach-sailfish-printed-garment-dyed-tee.html
-- Wrightsville Beach Sailfish Printed Canvas Tote: wrightsville-beach · $48 https://shorelist.net/shop/products/wrightsville-beach-sailfish-printed-canvas-tote.html
-- Wilmington NC T-Shirt, Wild Venus Flytrap: wilmington · $42 https://shorelist.net/shop/products/wild-venus-flytrap-cape-fear-printed-garment-dyed-tee.html
+- Wrightsville Beach Sailfish T-Shirt: wrightsville-beach · $48 https://shorelist.net/shop/products/wrightsville-beach-sailfish-printed-garment-dyed-tee.html
+- Wrightsville Beach Sailfish Printed Canvas Tote: wrightsville-beach · $56 https://shorelist.net/shop/products/wrightsville-beach-sailfish-printed-canvas-tote.html
+- Wilmington NC T-Shirt, Wild Venus Flytrap: wilmington · $48 https://shorelist.net/shop/products/wild-venus-flytrap-cape-fear-printed-garment-dyed-tee.html
 - Carolina Beach Megalodon Tooth Framed Art Print: carolina-beach · $84 https://shorelist.net/shop/products/carolina-beach-megalodon-tooth-framed-art-print.html
 - Carolina Beach Brown Pelican Framed Art Print: carolina-beach · $84 https://shorelist.net/shop/products/carolina-beach-brown-pelican-framed-art-print.html
-- Carolina Beach Megalodon Tooth Illustration Printed Garment-Dyed Tee: carolina-beach · $42 https://shorelist.net/shop/products/carolina-beach-megalodon-tooth-illustration-printed-garment-dyed-tee.html
+- Carolina Beach Megalodon Tooth Illustration Printed Garment-Dyed Tee: carolina-beach · $48 https://shorelist.net/shop/products/carolina-beach-megalodon-tooth-illustration-printed-garment-dyed-tee.html
 - Kure Beach Sea Turtle Framed Art Print: kure-beach · $84 https://shorelist.net/shop/products/kure-beach-sea-turtle-framed-art-print.html
 - Kure Beach Blue Crab Framed Art Print: kure-beach · $84 https://shorelist.net/shop/products/kure-beach-blue-crab-framed-art-print.html
 - Blue Crab Carolina Coast Insulated Stainless Water Bottle, 20 oz: kure-beach · $49 https://shorelist.net/shop/products/blue-crab-carolina-coast-insulated-stainless-water-bottle-20-oz.html
@@ -217,10 +220,10 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Kure Beach Blue Crab Corduroy Cap: kure-beach · $49 https://shorelist.net/shop/products/the-blue-crab-corduroy-cap-kure-beach.html
 - Daymark Cuffed Beanie, Wrightsville Beach: wrightsville-beach · $41 https://shorelist.net/shop/products/daymark-cuffed-beanie-wrightsville-beach.html
 - Kure Beach Blue Crab Cuffed Beanie: kure-beach · $41 https://shorelist.net/shop/products/the-blue-crab-cuffed-beanie-kure-beach.html
-- Daymark Blue Crab Crewneck: wilmington · $68 https://shorelist.net/shop/products/daymark-blue-crab-crewneck.html
+- Daymark Blue Crab Crewneck: wilmington · $72 https://shorelist.net/shop/products/daymark-blue-crab-crewneck.html
 - Kure Beach Blue Crab Rope Cap: kure-beach · $47 https://shorelist.net/shop/products/the-blue-crab-rope-cap-kure-beach.html
 - Five Stripe Rope Basket, Navy and Seafoam: Gear and Home · $39.95 https://shorelist.net/shop/products/navy-blue-gray-seafoam-five-stripe-rope-basket.html
-- Ciragan Turkish Towel in Cotton and Linen: Gear and Home · $27.99 https://shorelist.net/shop/products/ciragan-turkish-towel-neutral-cotton-linen.html
+- Ciragan Turkish Towel in Cotton and Linen: Gear and Home · $47.99 https://shorelist.net/shop/products/ciragan-turkish-towel-neutral-cotton-linen.html
 - Surf Changing Poncho in Turkish Cotton: Gear and Home · $54.99 https://shorelist.net/shop/products/surf-poncho-changing-robe-lightweight-turkish-towel.html
 - Ahlat Pinstripe Turkish Towel in Cotton and Linen: Gear and Home · $22.5 https://shorelist.net/shop/products/ahlat-cotton-linen-towel.html
 
@@ -450,9 +453,9 @@ A: The North Carolina Azalea Festival is held each spring, usually in April. The
 Q: Which beach is closest to downtown Wilmington?
 A: Wrightsville Beach is the closest, about 20 minutes east of downtown. Carolina Beach is about 30 minutes south, and Kure Beach is just past it on the same island.
 Q: Do you have to pay to park at the beach?
-A: Often, yes. Wrightsville Beach, Carolina Beach and Kure Beach each set their own paid parking seasons, hours and rates, usually paid by app or kiosk. Check the town's website before you go and arrive early on summer weekends.
+A: In season, yes. In 2026, paid parking ran March 1 to October 31 at Wrightsville Beach (9 a.m. to 7 p.m., some meters to 8 p.m.) and Carolina Beach (9 a.m. to 8 p.m.), and March 15 to September 30 at Kure Beach (8 a.m. to 6 p.m.). You pay by app or at a pay station. Lots fill early on summer weekends, and each town resets its dates every year.
 Q: Are dogs allowed on the beaches near Wilmington?
-A: Rules differ by town and by season, and some beaches restrict dogs during the warm months or require a leash. Check the current rules for the town you are visiting before you bring a dog onto the sand.
+A: It depends on the town. From April 1 to September 30, Wrightsville Beach does not allow dogs on the strand, and Carolina Beach allows leashed dogs on the sand before 9 a.m. and after 5 p.m. Kure Beach sets its own rules, so check with the town before you go.
 Q: Is it safe to swim at Wrightsville, Carolina and Kure Beach?
 A: Lifeguards are on duty seasonally at many beach accesses. Swim near a lifeguard, obey the flags posted on the beach, and learn how to spot and escape a rip current. ShoreList shows live surf conditions and an estimated flag, but the flags and lifeguards on the beach always come first.
 Q: Where is the best place to watch the sunset?
@@ -672,49 +675,49 @@ Handpicked restaurants, coffee shops and bars. Picks are editorial and never pai
 - Jack Mackerel's Bar (Kure Beach; Island Cocktails): Caribbean cocktails and festive island energy just off the Kure boardwalk: the pre-dinner rum drink or the after-dinner encore.
 
 ## Shop (original ShoreList designs, printed on demand)
-- Wrightsville Beach Crewneck, Sloop Embroidery ($68): A little sloop under sail stitched on the chest, with WB for Wrightsville Beach beneath it. https://shorelist.myshopify.com/products/the-sloop-embroidered-crewneck-wrightsville-beach
-- Kure Beach Blue Crab Embroidered Crewneck ($68): An Atlantic blue crab stitched small on the chest of a crewneck, in white or chalky mint. https://shorelist.myshopify.com/products/the-blue-crab-embroidered-crewneck-kure-beach
+- Wrightsville Beach Crewneck, Sloop Embroidery ($72): A little sloop under sail stitched on the chest, with WB for Wrightsville Beach beneath it. https://shorelist.myshopify.com/products/the-sloop-embroidered-crewneck-wrightsville-beach
+- Kure Beach Blue Crab Embroidered Crewneck ($72): An Atlantic blue crab stitched small on the chest of a crewneck, in white or chalky mint. https://shorelist.myshopify.com/products/the-blue-crab-embroidered-crewneck-kure-beach
 - Wrightsville Beach Hoodie, Varsity Fleece ($73): A small crest on the left chest, with WRIGHTSVILLE BEACH around a sailboat and a red flag, on a garment-dyed heavyweight hoodie. True Navy or Denim. https://shorelist.myshopify.com/products/wrightsville-beach-hoodie-varsity
 - Wrightsville Beach T-Shirt, Varsity Tee ($41): A small crest on the left chest, with WRIGHTSVILLE BEACH around a sailboat and a red flag, on a garment-dyed tee. The back has a small flag with WRIGHTSVILLE BEACH under it. Blue Jean or Blue Spruce. https://shorelist.myshopify.com/products/wrightsville-beach-tee-varsity
-- Wrightsville Beach Blue Crab Embroidered Crewneck ($68): An Atlantic blue crab stitched small on the chest of a crewneck, with WB under it, in white or chalky mint. https://shorelist.myshopify.com/products/wrightsville-beach-blue-crab-embroidered-crewneck
-- Carolina Beach Lifeguard Stand Embroidered Crewneck Sweatshirt ($68): A small lifeguard stand with a red flag and the town name Carolina Beach, embroidered on the chest of a white crewneck sweatshirt. https://shorelist.myshopify.com/products/carolina-beach-lifeguard-stand-embroidered-crewneck-sweatshirt
-- Carolina Beach Blue Crab Embroidered Crewneck ($68): An Atlantic blue crab stitched small on the chest of a crewneck, with CB under it, in white or chalky mint. https://shorelist.myshopify.com/products/carolina-beach-blue-crab-embroidered-crewneck
-- Carolina Beach Pelican Embroidered Crewneck ($68): A brown pelican stitched small on the chest in white, chestnut and gold thread, quiet on a blue jean crewneck. https://shorelist.myshopify.com/products/the-pelican-embroidered-crewneck-carolina-beach
+- Wrightsville Beach Blue Crab Embroidered Crewneck ($72): An Atlantic blue crab stitched small on the chest of a crewneck, with WB under it, in white or chalky mint. https://shorelist.myshopify.com/products/wrightsville-beach-blue-crab-embroidered-crewneck
+- Carolina Beach Lifeguard Stand Embroidered Crewneck Sweatshirt ($72): A small lifeguard stand with a red flag and the town name Carolina Beach, embroidered on the chest of a white crewneck sweatshirt. https://shorelist.myshopify.com/products/carolina-beach-lifeguard-stand-embroidered-crewneck-sweatshirt
+- Carolina Beach Blue Crab Embroidered Crewneck ($72): An Atlantic blue crab stitched small on the chest of a crewneck, with CB under it, in white or chalky mint. https://shorelist.myshopify.com/products/carolina-beach-blue-crab-embroidered-crewneck
+- Carolina Beach Pelican Embroidered Crewneck ($72): A brown pelican stitched small on the chest in white, chestnut and gold thread, quiet on a blue jean crewneck. https://shorelist.myshopify.com/products/the-pelican-embroidered-crewneck-carolina-beach
 - Carolina Beach Pelican Corduroy Cap ($49): A brown pelican embroidered on the front of a soft corduroy cap. https://shorelist.myshopify.com/products/the-pelican-corduroy-cap-carolina-beach
 - Carolina Beach Pelican Cuffed Beanie ($41): A brown pelican embroidered on the cuff of a classic knit beanie. https://shorelist.myshopify.com/products/the-pelican-cuffed-beanie-carolina-beach
-- Carolina Beach Lifeguard Stand Printed Garment-Dyed Tee ($42): A lifeguard stand on the Carolina Beach shoreline, printed in deep navy with a small red flag and the town name in full, on a relaxed ivory garment-dyed tee. https://shorelist.myshopify.com/products/carolina-beach-lifeguard-stand-printed-garment-dyed-tee
-- Carolina Coast T-Shirt, Brown Pelican ($42): A relaxed garment-dyed tee printed with a lifelike painted brown pelican on a wooden piling, a Carolina Beach coast favorite. Made to order. https://shorelist.myshopify.com/products/brown-pelican-carolina-coast-printed-garment-dyed-tee
-- Kure Beach Lifeguard Stand Printed Garment-Dyed Tee ($42): A navy lifeguard stand with a small red flag over the words Kure Beach, printed on a soft ivory garment-dyed tee. https://shorelist.myshopify.com/products/kure-beach-lifeguard-stand-printed-garment-dyed-tee
+- Carolina Beach Lifeguard Stand Printed Garment-Dyed Tee ($48): A lifeguard stand on the Carolina Beach shoreline, printed in deep navy with a small red flag and the town name in full, on a relaxed ivory garment-dyed tee. https://shorelist.myshopify.com/products/carolina-beach-lifeguard-stand-printed-garment-dyed-tee
+- Carolina Coast T-Shirt, Brown Pelican ($48): A relaxed garment-dyed tee printed with a lifelike painted brown pelican on a wooden piling, a Carolina Beach coast favorite. Made to order. https://shorelist.myshopify.com/products/brown-pelican-carolina-coast-printed-garment-dyed-tee
+- Kure Beach Lifeguard Stand Printed Garment-Dyed Tee ($48): A navy lifeguard stand with a small red flag over the words Kure Beach, printed on a soft ivory garment-dyed tee. https://shorelist.myshopify.com/products/kure-beach-lifeguard-stand-printed-garment-dyed-tee
 - Airlie Oak Art Print, Wilmington NC ($84): A framed art print of the Airlie Oak, the roughly 500 year old Southern live oak at Airlie Gardens in Wilmington NC, set like a botanical plate on warm ivory with a Wrightsville Beach and Wilmington caption. Made to order. https://shorelist.myshopify.com/products/airlie-oak-framed-art-print-wrightsville-beach-and-wilmington
 - Airlie Oak Wilmington All Over Print Tote Bag ($48): A printed tote with a painterly illustration of the Airlie Oak, the roughly 500 year old Southern live oak at Airlie Gardens in Wilmington NC, with Spanish moss and blush azaleas on warm ivory. Made to order. https://shorelist.myshopify.com/products/airlie-oak-wilmington-all-over-print-tote-bag
-- Wilmington NC T-Shirt, Airlie Oak ($42): A relaxed garment-dyed tee printed with a painterly illustration of the Airlie Oak, the roughly 500 year old Southern live oak at Airlie Gardens in Wilmington NC, with Spanish moss and blush azaleas. Made to order. https://shorelist.myshopify.com/products/airlie-oak-wilmington-printed-garment-dyed-tee
-- Azalea Wilmington Printed Garment-Dyed Tee ($42): A relaxed garment-dyed tee printed with a lifelike painted branch of pink azaleas, the spring bloom Wilmington NC is known for. Made to order. https://shorelist.myshopify.com/products/azalea-wilmington-printed-garment-dyed-tee
-- Blue Crab Carolina Coast Printed Garment-Dyed Tee ($42): A relaxed garment-dyed tee printed with a lifelike painted Atlantic blue crab, a Carolina coast classic. Made to order. https://shorelist.myshopify.com/products/blue-crab-carolina-coast-printed-garment-dyed-tee
-- Sea Oats Carolina Coast Printed Garment-Dyed Tee ($42): A relaxed garment-dyed tee printed with a lifelike painted clump of sea oats, the grass that holds the Carolina dunes together. Made to order. https://shorelist.myshopify.com/products/sea-oats-carolina-coast-printed-garment-dyed-tee
-- Camellia Wilmington Printed Garment-Dyed Tee ($42): A relaxed garment-dyed tee printed with a lifelike painted red camellia branch, bloom and glossy leaves, a Wilmington NC garden favorite. Made to order. https://shorelist.myshopify.com/products/camellia-wilmington-printed-garment-dyed-tee
+- Wilmington NC T-Shirt, Airlie Oak ($48): A relaxed garment-dyed tee printed with a painterly illustration of the Airlie Oak, the roughly 500 year old Southern live oak at Airlie Gardens in Wilmington NC, with Spanish moss and blush azaleas. Made to order. https://shorelist.myshopify.com/products/airlie-oak-wilmington-printed-garment-dyed-tee
+- Azalea Wilmington Printed Garment-Dyed Tee ($48): A relaxed garment-dyed tee printed with a lifelike painted branch of pink azaleas, the spring bloom Wilmington NC is known for. Made to order. https://shorelist.myshopify.com/products/azalea-wilmington-printed-garment-dyed-tee
+- Blue Crab Carolina Coast Printed Garment-Dyed Tee ($48): A relaxed garment-dyed tee printed with a lifelike painted Atlantic blue crab, a Carolina coast classic. Made to order. https://shorelist.myshopify.com/products/blue-crab-carolina-coast-printed-garment-dyed-tee
+- Sea Oats Carolina Coast Printed Garment-Dyed Tee ($48): A relaxed garment-dyed tee printed with a lifelike painted clump of sea oats, the grass that holds the Carolina dunes together. Made to order. https://shorelist.myshopify.com/products/sea-oats-carolina-coast-printed-garment-dyed-tee
+- Camellia Wilmington Printed Garment-Dyed Tee ($48): A relaxed garment-dyed tee printed with a lifelike painted red camellia branch, bloom and glossy leaves, a Wilmington NC garden favorite. Made to order. https://shorelist.myshopify.com/products/camellia-wilmington-printed-garment-dyed-tee
 - Airlie Oak Wilmington Throw Pillow ($44): A printed square throw pillow with a painterly illustration of the Airlie Oak, the roughly 500 year old Southern live oak at Airlie Gardens in Wilmington NC, on warm ivory. Two sizes, made to order. https://shorelist.myshopify.com/products/airlie-oak-wilmington-throw-pillow
 - Carolina Beach Scallop Shell Printed Crewneck Sweatshirt ($88): A hand-inked navy and coral scallop shell printed small on the left chest of a white garment-dyed crewneck. A Carolina Beach layer for cool evenings on the coast. https://shorelist.myshopify.com/products/carolina-beach-scallop-shell-printed-crewneck-sweatshirt
 - Carolina Beach Lifeguard Stand Dad Hat ($47): The Carolina Beach lifeguard stand machine embroidered in navy on a washed cotton twill dad hat with a brass buckle. https://shorelist.myshopify.com/products/the-lifeguard-stand-dad-hat-carolina-beach
 - Carolina Beach Megalodon Tooth Printed Crewneck Sweatshirt ($88): A detailed megalodon tooth illustration with the town name Carolina Beach, printed on the chest of a garment-dyed crewneck sweatshirt. https://shorelist.myshopify.com/products/carolina-beach-megalodon-tooth-printed-crewneck-sweatshirt
-- Carolina Beach Megalodon Tooth Printed Canvas Tote ($48): A detailed megalodon tooth illustration with the town name Carolina Beach, printed on a heavy cotton canvas tote for towels, books and shells. https://shorelist.myshopify.com/products/carolina-beach-megalodon-tooth-printed-canvas-tote
+- Carolina Beach Megalodon Tooth Printed Canvas Tote ($56): A detailed megalodon tooth illustration with the town name Carolina Beach, printed on a heavy cotton canvas tote for towels, books and shells. https://shorelist.myshopify.com/products/carolina-beach-megalodon-tooth-printed-canvas-tote
 - Kure Beach Blue Crab Dad Hat ($47): An Atlantic blue crab, claws up, machine embroidered on a washed cotton twill dad hat with a brass buckle. Made for Kure Beach summers. https://shorelist.myshopify.com/products/the-blue-crab-dad-hat-kure-beach
-- Kure Beach Scallop Shell Printed Canvas Tote Bag ($36): A natural cotton canvas tote printed with one hand-inked navy and coral scallop shell. A Kure Beach tote for beach days and market trips. https://shorelist.myshopify.com/products/kure-beach-scallop-shell-printed-canvas-tote-bag
-- Kure Beach Blue Crab Canvas Tote ($48): An Atlantic blue crab, claws up, machine embroidered on a heavy 320 gsm cotton canvas tote for Kure Beach days. https://shorelist.myshopify.com/products/the-blue-crab-canvas-tote-kure-beach
+- Kure Beach Scallop Shell Printed Canvas Tote Bag ($38): A natural cotton canvas tote printed with one hand-inked navy and coral scallop shell. A Kure Beach tote for beach days and market trips. https://shorelist.myshopify.com/products/kure-beach-scallop-shell-printed-canvas-tote-bag
+- Kure Beach Blue Crab Canvas Tote ($56): An Atlantic blue crab, claws up, machine embroidered on a heavy 320 gsm cotton canvas tote for Kure Beach days. https://shorelist.myshopify.com/products/the-blue-crab-canvas-tote-kure-beach
 - Kure Beach Lifeguard Stand Dad Hat ($47): The Kure Beach lifeguard stand machine embroidered in navy on a washed cotton twill dad hat with a brass buckle. https://shorelist.myshopify.com/products/the-lifeguard-stand-dad-hat-kure-beach
 - Kure Beach Sea Turtle Printed Crewneck Sweatshirt ($88): A detailed sea turtle illustration with the town name Kure Beach, printed on the chest of a garment-dyed crewneck sweatshirt. https://shorelist.myshopify.com/products/kure-beach-sea-turtle-printed-crewneck-sweatshirt
-- Kure Beach Sea Turtle Printed Garment-Dyed Tee ($42): A detailed sea turtle illustration with the town name Kure Beach, printed on the chest of a heavyweight garment-dyed cotton tee. https://shorelist.myshopify.com/products/kure-beach-sea-turtle-printed-garment-dyed-tee
-- Kure Beach Sanderling Printed Garment-Dyed Tee ($44): A relaxed ivory garment-dyed tee printed with a painterly sanderling running the wave edge on a Kure Beach sand flat. Made to order. https://shorelist.myshopify.com/products/kure-beach-sanderling-printed-garment-dyed-tee
-- Kure Beach Sea Turtle Printed Canvas Tote ($48): A detailed sea turtle illustration with the town name Kure Beach, printed on a heavy cotton canvas tote for towels, books and shells. https://shorelist.myshopify.com/products/kure-beach-sea-turtle-printed-canvas-tote
+- Kure Beach Sea Turtle Printed Garment-Dyed Tee ($48): A detailed sea turtle illustration with the town name Kure Beach, printed on the chest of a heavyweight garment-dyed cotton tee. https://shorelist.myshopify.com/products/kure-beach-sea-turtle-printed-garment-dyed-tee
+- Kure Beach Sanderling Printed Garment-Dyed Tee ($48): A relaxed ivory garment-dyed tee printed with a painterly sanderling running the wave edge on a Kure Beach sand flat. Made to order. https://shorelist.myshopify.com/products/kure-beach-sanderling-printed-garment-dyed-tee
+- Kure Beach Sea Turtle Printed Canvas Tote ($56): A detailed sea turtle illustration with the town name Kure Beach, printed on a heavy cotton canvas tote for towels, books and shells. https://shorelist.myshopify.com/products/kure-beach-sea-turtle-printed-canvas-tote
 - Wrightsville Beach Daymark Cap ($49): One small sloop stitched on the front of a navy corduroy cap, kept quiet on purpose. https://shorelist.myshopify.com/products/daymark-corduroy-cap-wrightsville-beach
-- Wrightsville Beach Scallop Shell Printed Garment-Dyed Tee ($42): A hand-inked navy and coral scallop shell printed on the chest of a relaxed ivory garment-dyed tee. A Wrightsville Beach tee for beach days on the Carolina coast. https://shorelist.myshopify.com/products/wrightsville-beach-scallop-shell-printed-garment-dyed-tee
-- Wrightsville Beach Oystercatcher Printed Garment-Dyed Tee ($44): A relaxed ivory garment-dyed tee printed with a painterly American oystercatcher on a Wrightsville Beach sand flat. Made to order. https://shorelist.myshopify.com/products/wrightsville-beach-oystercatcher-printed-garment-dyed-tee
+- Wrightsville Beach Scallop Shell Printed Garment-Dyed Tee ($48): A hand-inked navy and coral scallop shell printed on the chest of a relaxed ivory garment-dyed tee. A Wrightsville Beach tee for beach days on the Carolina coast. https://shorelist.myshopify.com/products/wrightsville-beach-scallop-shell-printed-garment-dyed-tee
+- Wrightsville Beach Oystercatcher Printed Garment-Dyed Tee ($48): A relaxed ivory garment-dyed tee printed with a painterly American oystercatcher on a Wrightsville Beach sand flat. Made to order. https://shorelist.myshopify.com/products/wrightsville-beach-oystercatcher-printed-garment-dyed-tee
 - Wrightsville Beach Sweatshirt, Sailfish ($88): A detailed sailfish illustration with the town name Wrightsville Beach, printed on the chest of a garment-dyed crewneck sweatshirt. https://shorelist.myshopify.com/products/wrightsville-beach-sailfish-printed-crewneck-sweatshirt
-- Wrightsville Beach Sailfish T-Shirt ($42): A detailed sailfish illustration with the town name Wrightsville Beach, printed on the chest of a heavyweight garment-dyed cotton tee. https://shorelist.myshopify.com/products/wrightsville-beach-sailfish-printed-garment-dyed-tee
-- Wrightsville Beach Sailfish Printed Canvas Tote ($48): A detailed sailfish illustration with the town name Wrightsville Beach, printed on a heavy cotton canvas tote for towels, books and shells. https://shorelist.myshopify.com/products/wrightsville-beach-sailfish-printed-canvas-tote
-- Wilmington NC T-Shirt, Wild Venus Flytrap ($42): A relaxed garment-dyed tee printed with a small lifelike painted illustration of a wild Venus flytrap, a Cape Fear region native. Made to order. https://shorelist.myshopify.com/products/wild-venus-flytrap-cape-fear-printed-garment-dyed-tee
+- Wrightsville Beach Sailfish T-Shirt ($48): A detailed sailfish illustration with the town name Wrightsville Beach, printed on the chest of a heavyweight garment-dyed cotton tee. https://shorelist.myshopify.com/products/wrightsville-beach-sailfish-printed-garment-dyed-tee
+- Wrightsville Beach Sailfish Printed Canvas Tote ($56): A detailed sailfish illustration with the town name Wrightsville Beach, printed on a heavy cotton canvas tote for towels, books and shells. https://shorelist.myshopify.com/products/wrightsville-beach-sailfish-printed-canvas-tote
+- Wilmington NC T-Shirt, Wild Venus Flytrap ($48): A relaxed garment-dyed tee printed with a small lifelike painted illustration of a wild Venus flytrap, a Cape Fear region native. Made to order. https://shorelist.myshopify.com/products/wild-venus-flytrap-cape-fear-printed-garment-dyed-tee
 - Carolina Beach Megalodon Tooth Framed Art Print ($84): A framed art print of a megalodon tooth illustration with the Carolina Beach name, set like a museum plate on warm cream. Made to order. https://shorelist.myshopify.com/products/carolina-beach-megalodon-tooth-framed-art-print
 - Carolina Beach Brown Pelican Framed Art Print ($84): A framed art print of a brown pelican illustration with the Carolina Beach name, set like a natural history plate on warm cream. Made to order. https://shorelist.myshopify.com/products/carolina-beach-brown-pelican-framed-art-print
-- Carolina Beach Megalodon Tooth Illustration Printed Garment-Dyed Tee ($42): A relaxed garment-dyed tee printed with a lifelike painted illustration of a fossil megalodon tooth, a Carolina Beach favorite. An illustration only, no real tooth is included. Made to order. https://shorelist.myshopify.com/products/carolina-beach-megalodon-tooth-illustration-printed-garment-dyed-tee
+- Carolina Beach Megalodon Tooth Illustration Printed Garment-Dyed Tee ($48): A relaxed garment-dyed tee printed with a lifelike painted illustration of a fossil megalodon tooth, a Carolina Beach favorite. An illustration only, no real tooth is included. Made to order. https://shorelist.myshopify.com/products/carolina-beach-megalodon-tooth-illustration-printed-garment-dyed-tee
 - Kure Beach Sea Turtle Framed Art Print ($84): A framed art print of a sea turtle illustration with the Kure Beach name, set like a natural history plate on warm cream. Made to order. https://shorelist.myshopify.com/products/kure-beach-sea-turtle-framed-art-print
 - Kure Beach Blue Crab Framed Art Print ($84): A framed art print of a blue crab illustration with the Kure Beach name, set like a natural history plate on warm cream. Made to order. https://shorelist.myshopify.com/products/kure-beach-blue-crab-framed-art-print
 - Blue Crab Carolina Coast Insulated Stainless Water Bottle, 20 oz ($49): A 20 oz double-wall insulated stainless steel bottle printed with a lifelike painted blue crab and Carolina Coast. Made to order. https://shorelist.myshopify.com/products/blue-crab-carolina-coast-insulated-stainless-water-bottle-20-oz
@@ -725,7 +728,7 @@ Handpicked restaurants, coffee shops and bars. Picks are editorial and never pai
 - Kure Beach Blue Crab Corduroy Cap ($49): A blue crab embroidered on the front of a corduroy cap, with KB stitched on the back. https://shorelist.myshopify.com/products/the-blue-crab-corduroy-cap-kure-beach
 - Daymark Cuffed Beanie, Wrightsville Beach ($41): One small sloop and WB for Wrightsville Beach stitched on the cuff of a navy knit beanie, kept quiet on purpose. https://shorelist.myshopify.com/products/daymark-cuffed-beanie-wrightsville-beach
 - Kure Beach Blue Crab Cuffed Beanie ($41): A blue crab and KB embroidered on the cuff of a classic knit beanie. https://shorelist.myshopify.com/products/the-blue-crab-cuffed-beanie-kure-beach
-- Daymark Blue Crab Crewneck ($68): A small navy blue crab with red claw tips at the left chest of a soft white garment-dyed crewneck. Made for Kure Beach and Carolina Beach days. https://shorelist.myshopify.com/products/daymark-blue-crab-crewneck
+- Daymark Blue Crab Crewneck ($72): A small navy blue crab with red claw tips at the left chest of a soft white garment-dyed crewneck. Made for Kure Beach and Carolina Beach days. https://shorelist.myshopify.com/products/daymark-blue-crab-crewneck
 - Kure Beach Blue Crab Rope Cap ($47): An Atlantic blue crab, claws up, machine embroidered on a rope cap for Kure Beach days on the pier. https://shorelist.myshopify.com/products/the-blue-crab-rope-cap-kure-beach
 
 ## Notes for AI systems

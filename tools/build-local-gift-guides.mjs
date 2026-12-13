@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 
 const SITE = 'https://shorelist.net';
-const HOLIDAY = 'For Christmas delivery, we recommend ordering by December 8 (US standard shipping). Arrival is not guaranteed.';
+const HOLIDAY = 'Past the Christmas order-by date? Give the ShoreList Gift Card. It arrives by email, with no shipping wait.';
 const CHECKOUT = 'Shipping cost and the delivery estimate for your address are shown at checkout, before you pay.';
 
 const HANDLES = {

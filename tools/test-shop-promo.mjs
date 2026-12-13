@@ -9,7 +9,7 @@ import { runInNewContext } from 'node:vm';
 const script = readFileSync(new URL('../shop-promo.js', import.meta.url), 'utf8');
 const home = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const shop = readFileSync(new URL('../shop.html', import.meta.url), 'utf8');
-const holidayDelivery = 'For Christmas delivery, we recommend ordering by December 8 (US standard shipping). Arrival is not guaranteed.';
+const holidayDelivery = 'Past the Christmas order-by date? Give the ShoreList Gift Card. It arrives by email, with no shipping wait.';
 
 function render(instant) {
   let now = instant;
@@ -111,7 +111,10 @@ test('the Christmas note is the code only after Cyber Monday and through Dec 7',
 test('the expired Black Friday and Cyber Monday banners are gone from the HTML', () => {
   assert.doesNotMatch(home, /Black Friday: 15% off|Cyber Monday: 15% off/);
   assert.doesNotMatch(shop, /Black Friday: 15% off|Cyber Monday: 15% off/);
-  assert.ok(shop.includes(holidayDelivery));
+  assert.ok(!shop.includes('ordering by December 8'));
+  assert.ok(!shop.includes('order by December 8'));
+  assert.ok(shop.includes('ShoreList Gift Card'));
+  assert.ok(shop.includes('no shipping wait'));
   assert.ok(!shop.includes('Order by Dec 8 for Christmas delivery (US standard shipping).'));
   assert.match(shop, /data-orderby/);
   assert.match(shop, /Date\.UTC\(2026,11,9,5,0,0\)/);
