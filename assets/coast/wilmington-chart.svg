@@ -63,5 +63,5 @@
 <path fill="none" stroke="#0C2236" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" d="M 3408.0 -1707.6 L 3321.7 -1699.4 L 3289.4 -1703.3 L 3263.1 -1711.6 L 3210.0 -1748.0 L 3192.4 -1747.1 L 3181.0 -1740.4 L 3176.6 -1735.1 L 3167.1 -1694.6 L 3002.0 -1575.0 L 2911.2 -1526.5 L 2888.9 -1486.0 L 2634.5 -1230.8 L 2532.6 -1173.9 L 2510.0 -1147.4 L 2384.6 -1187.2 L 2359.1 -1165.2 L 2356.0 -1105.7 L 2315.6 -1029.5 L 2025.5 -919.7 L 1829.1 -815.6 L 1672.6 -646.6 L 1547.7 -590.2 L 1343.2 -420.1 L 1145.1 -278.4 L 1138.6 -268.6 L 1117.4 -216.0 L 1050.8 -159.5 L 929.1 22.4 L 794.3 203.8 L 726.2 286.2 L 700.7 362.4 L 583.7 552.5 L 526.7 719.6 L 464.1 954.1"/>
 <path fill="none" stroke="#0C2236" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" d="M 464.1 954.1 L 410.6 975.3 L 362.6 985.5 L 337.4 997.5 L 287.5 1103.7"/>
 <text x="53.6" y="388.8" fill="#9FC3B8" fill-opacity="0.75" font-family="DM Sans, system-ui, sans-serif" font-size="15" letter-spacing="3.2">CAPE FEAR RIVER</text>
-<text x="875.0" y="777.2" fill="#9FC3B8" fill-opacity="0.62" font-family="DM Sans, system-ui, sans-serif" font-size="15" letter-spacing="3.4">ATLANTIC OCEAN</text>
+<text x="960" y="748" text-anchor="end" fill="#9FC3B8" fill-opacity="0.62" font-family="DM Sans, system-ui, sans-serif" font-size="14" letter-spacing="2.2">ATLANTIC OCEAN</text>
 </svg>

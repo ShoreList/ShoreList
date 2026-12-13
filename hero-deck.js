@@ -36,6 +36,30 @@
     if (h < 20) return 'Evening';
     return 'Tonight';
   }
+  function tideClock(ms) {
+    try { return new Date(ms).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' }); }
+    catch (e) { return ''; }
+  }
+  function paintHud(x) {
+    if (!x || x.temp == null) return;
+    var hud = d.querySelector('.hero-hud');
+    if (!hud) return;
+    var est = x.waterSrc === 'model estimate';
+    var next = x.tide && x.tide.next;
+    var fields = {
+      air: Math.round(x.temp) + '\u00b0',
+      water: x.waterF != null ? (est ? '~' : '') + Math.round(x.waterF) + '\u00b0' : '',
+      surf: x.waveFt != null ? x.waveFt.toFixed(1) + ' ft' : '',
+      tide: next ? (x.tide.rising ? 'High ' : 'Low ') + tideClock(next.t) : '',
+      verdict: verdictFor(x)
+    };
+    Object.keys(fields).forEach(function (k) {
+      var b = hud.querySelector('[data-hud="' + k + '"]');
+      if (b && fields[k]) b.textContent = fields[k];
+    });
+    hud.classList.add('is-live');
+    live = x;
+  }
   function verdictFor(x) {
     if (!x || x.temp == null) return 'Reading the live beach feed.';
     var code = x.code || 0, ft = x.waveFt, temp = x.temp;
@@ -82,9 +106,7 @@
       if (token !== spotGen) return;
       live = x;
       if (spotText) spotText.textContent = s.vibe + ' ' + lineFrom(x, s.id === 'masonboro' || s.id === 'downtown');
-      if (verdict && s.id === 'wrightsville') verdict.textContent = verdictFor(x);
-      var hud = d.querySelector('.hero-hud');
-      if (hud && s.id === 'wrightsville') hud.classList.add('is-live');
+      if (s.wx === 0) paintHud(x);
     }).catch(function () { if (spotText) spotText.textContent = s.vibe; });
   }
   deck.addEventListener('click', function (e) {
@@ -99,7 +121,7 @@
   paintSpot('wrightsville');
   (function wait(n) {
     if (window.ShoreWX && window.ShoreWX.get) {
-      window.ShoreWX.get(0).then(function (x) { live = x; if (verdict) verdict.textContent = verdictFor(x); var hud = d.querySelector('.hero-hud'); if (hud) hud.classList.add('is-live'); paintSpot(deck.querySelector('.pin.is-on') ? deck.querySelector('.pin.is-on').getAttribute('data-spot') : 'wrightsville'); }).catch(function () {});
+      window.ShoreWX.get(0).then(function (x) { paintHud(x); paintSpot(deck.querySelector('.pin.is-on') ? deck.querySelector('.pin.is-on').getAttribute('data-spot') : 'wrightsville'); }).catch(function () {});
     } else if (n < 40) setTimeout(function () { wait(n + 1); }, 400);
   })(0);
 

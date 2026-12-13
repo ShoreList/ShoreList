@@ -79,6 +79,7 @@ a{color:inherit}
 .pin.is-on i{background:#F4F1EA;box-shadow:0 0 0 7px rgba(217,199,163,.4)}
 .pin span{display:block;text-shadow:0 1px 6px #0A1624;white-space:nowrap}
 .pin.lab-w span{transform:translateX(-70%)}
+.pin[data-spot="masonboro"] span{transform:translate(-118%, -1.6em)}
 .spot{padding:22px;border-radius:22px;background:rgba(244,241,234,.06);border:1px solid rgba(159,195,184,.28)}
 .spot h3,.night h3,.guide-card h3,.xp h3,.merch h3{margin:6px 0;font-family:'Libre Caslon Display',Georgia,serif;font-weight:400;font-size:1.7rem}
 .spot p,.night p{line-height:1.5;color:rgba(244,241,234,.86)}

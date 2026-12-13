@@ -5,7 +5,7 @@
 (function () {
   var started = false;
   function add(src) {
-    if (document.querySelector('script[data-sl-src="' + src + '"]')) return;
+    if (document.querySelector('script[data-sl-src="' + src + '"],script[src="' + src + '"]')) return;
     var s = document.createElement('script');
     s.src = src;
     s.async = false;
