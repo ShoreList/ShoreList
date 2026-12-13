@@ -1707,7 +1707,7 @@ nav.sl-hdr.shop-nav.sl-directory-header>.sl-tools{margin-left:0}
   var f=document.getElementById('dropForm');if(!f)return;
   var m=document.getElementById('dropMsg'),input=document.getElementById('dropEmail'),consent=document.getElementById('dropConsent');
   var submit=f.querySelector('button[type="submit"]'),busy=false,timeout=0;
-  function validEmail(v){return /^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(v);}
+  function validEmail(v){return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);}
   f.addEventListener('submit',function(e){
     e.preventDefault();if(busy)return;
     var email=(input.value||'').trim();
