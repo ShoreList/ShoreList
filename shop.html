@@ -217,6 +217,56 @@ body.shop .card .ph{box-shadow:inset 0 0 0 1px transparent;transition:box-shadow
 /*/SHOP-STATIC:giftcss*/
 </style>
 <script src="/site-navigation.js" defer></script>
+<!-- SHOP FIRST-SCREEN EDIT: scoped enhancement; retains all product/checkout mechanics -->
+<style id="shop-first-screen-edit">
+/* Make real featured products visible without an empty full-screen photo. */
+@media (min-width:900px){
+ body.shop .hero-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);grid-template-areas:"txt img" "start start";min-height:0!important;align-items:stretch}
+ body.shop .hero-txt{grid-area:txt;padding:30px clamp(28px,4.8vw,72px) 26px max(28px,calc((100vw - 1280px)/2 + 28px));justify-content:center;min-height:0}
+ body.shop .hero-txt .kicker{margin:0 0 10px}
+ body.shop .hero h1{font-size:clamp(2.45rem,3.4vw,3.6rem);line-height:1.07;max-width:16ch;margin:8px 0 12px}
+ body.shop .hero-txt .lead{font-size:clamp(.94rem,1.04vw,1.03rem);line-height:1.52;max-width:43ch}
+ body.shop .hero-cta{margin:17px 0 0;gap:8px}
+ body.shop .hero-cta .sbtn{min-height:46px;padding:0 18px}
+ body.shop .hero-img{grid-area:img;position:relative!important;top:auto!important;align-self:stretch!important;height:clamp(355px,29vw,425px)!important;min-height:0!important;max-height:425px!important;overflow:hidden}
+ body.shop .hero-img img{width:100%;height:100%;object-fit:cover;object-position:50% 42%}
+ body.shop .hero-start{grid-area:start;padding:18px var(--gut,24px) 20px!important;max-width:1280px;width:100%;box-sizing:border-box;margin:0 auto}
+ body.shop .shop-stores{margin-top:0}
+ body.shop .shop-cats{margin-top:8px}
+ body.shop .shop-front-delivery{margin:9px 0 0}
+ body.shop .hero-start-h{margin:16px 0 16px;padding:0 0 10px}
+ body.shop .hero-start-h h2{font-size:clamp(1.6rem,2vw,2.1rem)}
+ body.shop .hero-start-grid,body.shop .grid.hero-start-grid{gap:24px 16px}
+ body.shop .hero-start-grid .card .ph{aspect-ratio:4/4.3}
+}
+/* On phones keep the first real product in reach, with no floating overlaid controls. */
+@media (max-width:899px){
+ body.shop .hero h1{max-width:20ch}
+ body.shop .hero-txt{padding:18px max(18px,var(--gut,20px)) 10px}
+ body.shop .hero-txt .lead{max-width:43ch}
+ body.shop .hero-cta{gap:8px;margin:14px 0 0}
+ body.shop .hero-cta .sbtn{min-height:46px}
+ body.shop .hero-img{height:148px!important;min-height:148px!important;max-height:148px!important}
+ body.shop .hero-img img{object-position:50% 42%}
+ body.shop .hero-start{margin-top:8px;padding-bottom:18px}
+ body.shop .shop-stores{margin-top:8px}
+ body.shop .shop-cats{margin-top:9px}
+ body.shop .hero-start-h{margin:10px 0 12px}
+ body.shop .hero-start-grid .card .ph{aspect-ratio:4/4.4}
+}
+body.shop .shop-stores a{transition:background-color .2s ease,padding-left .2s ease;border-radius:2px}
+body.shop .shop-stores a:hover{background:#e6efeb;padding-left:8px}
+body.shop .shop-cats a{transition:background-color .2s ease,border-color .2s ease}
+body.shop .shop-cats a:hover{background:#e6efeb;border-color:#0e1f33}
+body.shop .hero-start-h .tlink{min-height:44px;display:inline-flex;align-items:center}
+body.shop .hero-start-grid .card{border:1px solid rgba(14,31,51,.12)}
+body.shop .hero-start-grid .card .ph:focus-visible,
+body.shop .hero-start-grid .card a:focus-visible{outline:3px solid #1f6e73;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){
+ body.shop .shop-stores a,body.shop .shop-cats a{transition:none}
+}
+</style>
+<!-- /SHOP FIRST-SCREEN EDIT -->
 </head>
 <body class="shop">
 <aside class="sl-sale" aria-label="Shop offer"><span data-code="xmas-card">Instant gift card by email, no shipping wait. <a href="#gift-card">Send a gift card</a></span></aside>
@@ -315,9 +365,9 @@ body.shop .card .ph{box-shadow:inset 0 0 0 1px transparent;transition:box-shadow
   <div class="hero-in">
     <div class="hero-txt">
       <p class="kicker">The ShoreList Shop</p>
-      <h1>Wilmington and Wrightsville Beach apparel and gifts</h1>
-      <p class="lead">Goods from Wilmington&rsquo;s coast. Two stores, one bag: ShoreList Originals, made to order with our beach towns on them, and Gear and Home for the house and the beach.</p>
-      <div class="hero-cta"><a class="sbtn" href="#featured" id="heroShop">Shop Bestsellers</a><a class="sbtn ghost" href="#gift-card">Send a Gift Card</a><a class="sbtn ghost" href="/shop/books">Shop Books</a></div>
+      <h1>Coastal apparel and gifts from Wilmington</h1>
+      <p class="lead">Thoughtful goods inspired by Wilmington and Wrightsville Beach. Explore our made-to-order Originals and handpicked Gear and Home for life by the coast.</p>
+      <div class="hero-cta"><a class="sbtn" href="#featured" id="heroShop">Shop featured pieces</a><a class="sbtn ghost" href="#gift-card">Send a Gift Card</a><a class="sbtn ghost" href="/shop/books">Shop Books</a></div>
       <p class="shop-trust">Free Shipping $75+ <span aria-hidden="true">&middot;</span> 10% Off Coastal Pairs <span aria-hidden="true">&middot;</span> Instant Gift Cards</p>
     </div>
     <figure class="hero-img"><picture><source type="image/avif" srcset="/img/shop/shorelist-photo-shore-800-86efc71a.avif 800w, /img/shop/shorelist-photo-shore-1133-526435c5.avif 1133w" sizes="(min-width:900px) 43vw, 100vw"><img src="/img/shop/shorelist-photo-shore-1133-47c0b555.webp" srcset="/img/shop/shorelist-photo-shore-800-a04ec452.webp 800w, /img/shop/shorelist-photo-shore-1133-47c0b555.webp 1133w" sizes="(min-width:900px) 43vw, 100vw" alt="Waves breaking under a peach and lavender sky, with seabirds overhead" width="1600" height="1000" fetchpriority="high" loading="eager" decoding="sync"></picture><figcaption class="hero-cr">Photo: ShoreList, all rights reserved</figcaption></figure>
@@ -327,7 +377,7 @@ body.shop .card .ph{box-shadow:inset 0 0 0 1px transparent;transition:box-shadow
 <nav class="shop-cats" aria-label="Shop by category"><span>Shop by</span><a href="/shop/christmas">Christmas</a><a href="/shop/azalea-festival">Azalea Fest</a><a href="/shop/summer">Summer</a><a href="/shop/gear-and-gifts">Gear and Gifts</a><a href="/shop/coastal-home-decor">Home Decor</a><a href="/shop/winter-gear">Winter Gear</a><a href="/shop/surf">Surf</a></nav>
 <!--/SHOP-STATIC:cats-->
       <p class="shop-front-delivery">Free US shipping on orders of $75 or more, Gear and Home included. Originals are made to order. Tax and the delivery estimate are shown at checkout.</p>
-      <div class="hero-start-h"><h2 id="wbFeatH">Start here</h2><a class="tlink" href="#results">Shop everything</a></div>
+      <div class="hero-start-h"><h2 id="wbFeatH">The coastal edit</h2><a class="tlink" href="#results">Shop everything</a></div>
       <div class="grid hero-start-grid" id="wbFeat">
 <!--SHOP-STATIC:wbfeat-->
 <article class="card"><div class="ph" data-qv="the-sloop-embroidered-crewneck-wrightsville-beach"><img class="p1" src="/shop-art/sloop-crewneck-480-1795318122.jpg" alt="Studio photo of the Wrightsville Beach Crewneck, Sloop Embroidery." fetchpriority="low" loading="lazy" decoding="async" width="800" height="1000"/></div><div class="bd"><h3><a href="/shop/products/the-sloop-embroidered-crewneck-wrightsville-beach" data-qv="the-sloop-embroidered-crewneck-wrightsville-beach" aria-haspopup="dialog">Wrightsville Beach Crewneck</a></h3><div class="row"><span class="price">From $72</span></div><p class="made-note">A little sloop under sail stitched on the chest, with WB for Wrightsville Beach beneath it.</p></div></article>
