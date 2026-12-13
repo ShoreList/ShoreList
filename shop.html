@@ -317,7 +317,7 @@ body.shop .card .ph{box-shadow:inset 0 0 0 1px transparent;transition:box-shadow
     <div class="hero-txt">
       <p class="kicker">The ShoreList Shop</p>
       <h1>Coastal apparel and gifts from Wilmington</h1>
-      <p class="lead">Thoughtful goods inspired by Wilmington and Wrightsville Beach. Explore our made-to-order Originals and handpicked Gear and Home for life by the coast.</p>
+      <p class="lead">Wilmington-inspired apparel, coastal gifts and home essentials. Shop made-to-order Originals or handpicked Gear and Home.</p>
       <div class="hero-cta"><a class="sbtn" href="#featured" id="heroShop">Shop featured pieces</a><a class="sbtn ghost" href="#gift-card">Send a Gift Card</a><a class="sbtn ghost" href="/shop/books">Shop Books</a></div>
       <p class="shop-trust">Free Shipping $75+ <span aria-hidden="true">&middot;</span> 10% Off Coastal Pairs <span aria-hidden="true">&middot;</span> Instant Gift Cards</p>
     </div>
@@ -1708,7 +1708,7 @@ fetch(f.action,{method:'POST',headers:{'Accept':'application/json','Content-Type
  body.shop .hero-txt .lead{font-size:clamp(.94rem,1.04vw,1.03rem);line-height:1.52;max-width:43ch}
  body.shop .hero-cta{margin:17px 0 0;gap:8px}
  body.shop .hero-cta .sbtn{min-height:46px;padding:0 18px}
- body.shop .hero-img{grid-area:img;position:relative!important;top:auto!important;align-self:stretch!important;height:clamp(355px,29vw,425px)!important;min-height:0!important;max-height:425px!important;overflow:hidden}
+ body.shop .hero-img{grid-area:img;position:relative!important;top:auto!important;align-self:stretch!important;height:clamp(315px,26vw,380px)!important;min-height:0!important;max-height:380px!important;overflow:hidden}
  body.shop .hero-img img{width:100%;height:100%;object-fit:cover;object-position:50% 42%}
  body.shop .hero-start{grid-area:start;padding:18px var(--gut,24px) 20px!important;max-width:1280px;width:100%;box-sizing:border-box;margin:0 auto}
  body.shop .shop-stores{margin-top:0}
@@ -1726,12 +1726,15 @@ fetch(f.action,{method:'POST',headers:{'Accept':'application/json','Content-Type
  body.shop .hero-txt .lead{max-width:43ch}
  body.shop .hero-cta{gap:8px;margin:14px 0 0}
  body.shop .hero-cta .sbtn{min-height:46px}
- body.shop .hero-img{height:148px!important;min-height:148px!important;max-height:148px!important}
+ body.shop .hero-img{height:112px!important;min-height:112px!important;max-height:112px!important}
  body.shop .hero-img img{object-position:50% 42%}
  body.shop .hero-start{margin-top:8px;padding-bottom:18px}
  body.shop .shop-stores{margin-top:8px}
- body.shop .shop-cats{margin-top:9px}
- body.shop .hero-start-h{margin:10px 0 12px}
+ body.shop .shop-stores span{display:none}
+ body.shop .shop-stores a{padding:9px 0}
+ body.shop .shop-cats{margin-top:7px}
+ body.shop .shop-front-delivery{display:none}
+ body.shop .hero-start-h{margin:9px 0 10px}
  body.shop .hero-start-grid .card .ph{aspect-ratio:4/4.4}
 }
 body.shop .shop-stores a{transition:background-color .2s ease,padding-left .2s ease;border-radius:2px}
@@ -1742,6 +1745,8 @@ body.shop .hero-start-h .tlink{min-height:44px;display:inline-flex;align-items:c
 body.shop .hero-start-grid .card{border:1px solid rgba(14,31,51,.12)}
 body.shop .hero-start-grid .card .ph:focus-visible,
 body.shop .hero-start-grid .card a:focus-visible{outline:3px solid #1f6e73;outline-offset:2px}
+/* The local guide mascot remains on ShoreList exploration pages; do not overlay it on merchandise. */
+body.shop .cpal{display:none!important}
 @media(prefers-reduced-motion:reduce){
  body.shop .shop-stores a,body.shop .shop-cats a{transition:none}
 }
