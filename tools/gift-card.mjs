@@ -22,7 +22,8 @@ export function giftCardBlock({ h = 2 } = {}) {
 <div class="gcard-tx"><p class="gcard-eye">Delivered by email</p><h${h} id="gcardH">The ShoreList Gift Card</h${h}>
 <p>A gift from the Wilmington NC coast with no shipping wait. Choose $25, $50, $100 or $200, and the card is emailed to you right after checkout, ready to forward or print, so it can be bought right up to Christmas.</p>
 <div class="gcard-pick" data-slbag-pick data-handle="${GIFT_HANDLE}" data-name="ShoreList Gift Card" data-img="${IMG.src}"><a class="gcard-btn" href="https://shorelist.myshopify.com/products/${GIFT_HANDLE}">Choose an amount</a></div>
-<p class="gcard-note">Checks out in the same bag as the rest of your order. Good on anything in the ShoreList shop, not on tour bookings or paid guides.</p></div>
+<p class="gcard-note">Checks out in the same bag as the rest of your order. Good on anything in the ShoreList shop, not on tour bookings or paid guides.</p>
+<p class="gcard-guides"><a href="/guides">Want something smaller? Send a $14 printable Wilmington guide that downloads instantly</a>, or <a href="/guides#pick3-h">pick any 3 for $35</a>.</p></div>
 </div></section>`;
 }
 
@@ -40,6 +41,8 @@ export const GIFT_CSS = `.gcard{margin:56px 0 8px;padding:40px 0 16px;border-top
 .gcard .gcard-tx h2{font:400 clamp(1.7rem,3vw,2.2rem)/1.1 'Libre Caslon Display',Georgia,serif;margin:0 0 12px!important;font-size:clamp(1.7rem,3vw,2.2rem)!important}
 .gcard-tx>p{max-width:54ch;margin:0 0 18px;font:400 1rem/1.6 'DM Sans',system-ui,sans-serif}
 .gcard-tx .gcard-note{font-size:.85rem;margin:6px 0 0;opacity:.8}
+.gcard-tx .gcard-guides{max-width:54ch;margin:14px 0 0;font:400 .92rem/1.5 'DM Sans',system-ui,sans-serif}
+.gcard-tx .gcard-guides a{color:#0E1F33;text-underline-offset:3px}
 .gcard .gcard-tx .slbag-msg:empty{min-height:0;margin:0}
 .gcard-pick{max-width:440px}
 .gcard-btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 30px;border:1px solid #0E1F33;border-radius:2px;background:#0E1F33;color:#F4F1EA;font:500 .8rem 'DM Sans',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none}

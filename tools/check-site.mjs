@@ -265,6 +265,19 @@ try { const { execFileSync } = await import('node:child_process'); execFileSync(
 }
 
 {
+  const shop = fs.readFileSync('shop.html', 'utf8');
+  const start = shop.indexOf('id="gift-card"');
+  const end = shop.indexOf('<!--/SHOP-STATIC:giftcard-->', start);
+  const block = start >= 0 && end > start ? shop.slice(start, end) : '';
+  const line = '<p class="gcard-guides"><a href="/guides">Want something smaller? Send a $14 printable Wilmington guide that downloads instantly</a>, or <a href="/guides#pick3-h">pick any 3 for $35</a>.</p>';
+  if (block.split(line).length - 1 !== 1) bad('shop.html: gift guide line appears ' + (block.split(line).length - 1) + ' times inside #gift-card');
+  if (/[–—]/.test(line)) bad('shop.html: gift guide line has an em or en dash');
+  const guides = fs.readFileSync('guides.html', 'utf8');
+  if (!guides.includes('id="pick3-h"')) bad('shop.html: /guides#pick3-h does not resolve');
+  if (shop.split('class="gcard-guides"').length - 1 !== 1) bad('shop.html: gift guide line appears outside #gift-card');
+}
+
+{
   const gifts = JSON.parse(fs.readFileSync('tools/print-gift-guides.json', 'utf8'));
   const guidesPage = fs.readFileSync('guides.html', 'utf8');
   const wanted = new Set();
