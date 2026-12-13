@@ -185,6 +185,14 @@
       route('ShoreList Shop', 'Compare the listed goods, prices and options.', '/shop', 'shop')
     ] };
   }
+  function indoorOptions(q) {
+    var family = /\b(?:kid|kids|child|children|family|families)\b/.test(q);
+    return { intent: 'rain', cards: [
+      route('Museums and visitor details', 'Compare visitor information and check which parts of a visit are indoors.', '/things-to-do/museums'),
+      family ? route('Kids and families', 'Check the family guide for age suitability and current visitor details.', '/guide/kids-families') :
+        route('Plan your visit', 'Build your plan after checking opening information and travel time.', '/planner')
+    ] };
+  }
   function discovery(q) {
     var s = q.toLowerCase();
     if (/\boperator\b|\b(?:list|submit|add|sell)\b.{0,40}\b(?:tour|tours|experience|experiences|activity|activities)\b/.test(s)) {
@@ -207,6 +215,7 @@
         route('Gift cards', 'See the amounts currently offered in the shop.', '/shop#gift-card', 'shop')
       ] };
     }
+    if (/\bindoor(?:s)?\b/.test(s) || (/\brain(?:y|ing)?\b/.test(s) && /\b(?:day|kids?|children|famil(?:y|ies)|things|activities|ideas|plans?|do)\b/.test(s))) return indoorOptions(s);
     var tourRoutes = [
       [/\b(?:ghost|haunted)\b/, 'Ghost tours', '/things-to-do/ghost-tours'],
       [/\b(?:cruise|cruises)\b/, 'River cruises', '/things-to-do/river-cruises'],
@@ -222,6 +231,7 @@
     }
     var pack = K.answer(q, { voiceMode: false, telemetry: telemetry() });
     if (!pack || !Array.isArray(pack.cards)) return fallback();
+    if (pack.intent === 'rain') return indoorOptions(s);
     // Keep the shared answer engine intact. A weather or parking question does
     // not need an unrelated product recommendation in this navigation panel.
     pack.cards = pack.cards.filter(function (c) { return c && (c.kind !== 'shop' || pack.intent === 'shop'); });
@@ -307,6 +317,7 @@
     } catch (e) {}
     if (answerTitle) answerTitle.focus();
     else if (d.getElementById('deck-back')) d.getElementById('deck-back').focus();
+    if (answers.scrollIntoView) answers.scrollIntoView({ block: 'start', behavior: 'instant' });
   }
   function telemetry() {
     var hud = d.querySelector('.hero-hud');
@@ -357,11 +368,12 @@
     var observer = new window.IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         var i = reading.indexOf(entry.target);
-        if (entry.isIntersecting && i < 0) reading.push(entry.target);
-        else if (!entry.isIntersecting && i >= 0) reading.splice(i, 1);
+        var visible = entry.isIntersecting && entry.intersectionRatio >= 0.01;
+        if (visible && i < 0) reading.push(entry.target);
+        else if (!visible && i >= 0) reading.splice(i, 1);
       });
       d.body.classList.toggle('home-reading', reading.length > 0);
-    }, { rootMargin: '-60% 0px 0px 0px', threshold: 0 });
+    }, { rootMargin: '-60% 0px 0px 0px', threshold: 0.01 });
     [].forEach.call(d.querySelectorAll('.band,.lx-foot'), function (el) { observer.observe(el); });
   } else if (d.body) d.body.classList.add('home-reading');
   window.ShoreDeck = { telemetry: telemetry, showAsk: showAsk };

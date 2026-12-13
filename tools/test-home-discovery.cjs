@@ -31,6 +31,7 @@ function fixture(options = {}) {
     querySelector(selector) { return this === elements['deck-ask'] && selector === 'button[type="submit"]' ? elements.submit : null; }
     querySelectorAll() { return []; }
     focus() { doc.activeElement = this; }
+    scrollIntoView(settings) { this.scrollSettings = settings; }
     animate() { motion.calls++; if (options.animationThrows) throw new Error('fixture animation failure'); return { cancel() { motion.cancelled++; } }; }
   }
   const motion = { calls: 0, cancelled: 0 };
@@ -39,14 +40,16 @@ function fixture(options = {}) {
   elements['deck-answers'].hidden = true;
   elements.submit.setAttribute('aria-expanded', 'false');
   const requests = [];
+  let intersectionCallback;
   doc = { body: new Element('body'), activeElement: null, listeners: {}, getElementById: id => elements[id] || null, querySelector: () => null, querySelectorAll: () => [], createElement: tag => new Element(tag), createTextNode: text => ({ textContent: text }), addEventListener(name, fn) { this.listeners[name] = fn; } };
   const win = { document: doc, CoastalKnowledge: options.knowledge || knowledge, matchMedia: () => ({ matches: !!options.reduce }) };
+  if (options.observer) win.IntersectionObserver = class { constructor(callback) { intersectionCallback = callback; } observe() {} };
   const context = { window: win, document: doc, matchMedia: win.matchMedia, Date, Intl, console, setTimeout() {}, fetch(url) { requests.push(url); return Promise.resolve({ ok: true, json: () => Promise.resolve({ events: [] }) }); } };
   vm.runInNewContext(source, context, { filename: 'hero-deck.js' });
   function submit(q) { elements['deck-q'].value = q; elements['deck-ask'].listeners.submit({ preventDefault() {} }); }
   function cards() { return elements['deck-results'].children; }
   function links() { return cards().flatMap(x => x.children.filter(y => y.tagName === 'a').map(y => y.href)); }
-  return { elements, document: doc, window: win, requests, motion, submit, cards, links };
+  return { elements, document: doc, window: win, requests, motion, submit, cards, links, intersect: entries => intersectionCallback(entries) };
 }
 
 const routes = [
@@ -63,6 +66,8 @@ const routes = [
   ['Beach parking', '/wilmington-nc-parking'],
   ['Water temperature and tides', '/wilmington-weather'],
   ['Indoor things on a rainy day', '/things-to-do/museums'],
+  ['Rainy day ideas for kids', '/things-to-do/museums'],
+  ['Indoor activities for families', '/guide/kids-families'],
   ['Kids activities', '/guide/kids-families'],
   ['Where can I shop?', '/shop']
 ];
@@ -83,6 +88,11 @@ test('Budget question never recommends the snapshot $72 product as a budget matc
 });
 test('Weather result omits unrelated product upsell', () => {
   const f = fixture(); f.submit('Weather and surf'); assert.ok(f.links().every(x => !x.startsWith('/shop')));
+});
+test('Rainy-day family choices avoid recommending an outdoor walk', () => {
+  const f = fixture(); f.submit('What can we do with kids on a rainy day?');
+  assert.deepEqual(f.links(), ['/things-to-do/museums', '/guide/kids-families']);
+  assert.ok(!f.links().some(x => /nature-walks|ghost-tours/.test(x)));
 });
 test('Product results link to the merchant without promising a stale snapshot price', () => {
   const f = fixture(); f.submit('Shop for a crewneck');
@@ -139,6 +149,20 @@ test('No extra network or tracking route added by a search', () => {
 });
 test('No-observer fallback leaves reading content free of the closed launcher', () => {
   const f = fixture(); assert.equal(f.document.body.classList.contains('home-reading'), true);
+});
+test('Zero-area viewport contact does not hide the guide; actual reading visibility does', () => {
+  const f = fixture({ observer: true }); const target = {};
+  f.intersect([{ target, isIntersecting: true, intersectionRatio: 0 }]);
+  assert.equal(f.document.body.classList.contains('home-reading'), false);
+  f.intersect([{ target, isIntersecting: true, intersectionRatio: 0.02 }]);
+  assert.equal(f.document.body.classList.contains('home-reading'), true);
+  f.intersect([{ target, isIntersecting: true, intersectionRatio: 0 }]);
+  assert.equal(f.document.body.classList.contains('home-reading'), false);
+});
+test('Requested results move into reading position without animated scrolling', () => {
+  const f = fixture({ reduce: true }); f.submit('parking');
+  assert.equal(f.elements['deck-answers'].scrollSettings.block, 'start');
+  assert.equal(f.elements['deck-answers'].scrollSettings.behavior, 'instant');
 });
 test('Native fallback, real suggestion links and revenue CTAs remain', () => {
   assert.match(html, /id="deck-ask" action="\/planner" method="get"/);
