@@ -290,6 +290,7 @@ const giftPerson = live.filter((s) => s.group === 'person').map(secHtml).join('\
 const giftPrice = live.filter((s) => s.group === 'price').map(secHtml).join('\n');
 const giftFaqHtml = `<section class="tp-faq" id="faq"><h2>Gift questions</h2>${giftFaq.map(([q, a]) => `<h3>${q}</h3><p>${a}</p>`).join('')}</section>`;
 const giftBody = `<p class="order-by">${holidayDelivery}</p>
+<p class="gg-jump-row"><a href="https://shorelist.myshopify.com/products/shorelist-gift-card">Choose a digital gift card</a></p>
 <p class="made-note">Free US shipping on orders $75+, applied automatically at checkout.</p>
 <p>Prices and links come straight from the shop, so what you see here is what you pay before shipping and tax. ShoreList Originals are made to order, and Gear and Home pieces ship directly from their makers. Shipping and delivery estimates for your address are shown at checkout, and the <a href="/shipping-returns">shipping and returns page</a> covers the rest.</p>
 ${giftJump}
