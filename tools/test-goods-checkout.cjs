@@ -746,6 +746,11 @@ test('wiring: no real supplier or Stripe URL is ever called by these tests (fetc
   mockFetch(() => ({ body: {} })); assert.strictEqual(typeof global.fetch, 'function'); await global.fetch('https://api.printify.com/x'); assert.strictEqual(calls.length, 1);
 });
 
+test('product pages: header Search loader passes its own tests (tools/test-product-search-loader.cjs)', () => {
+  try { require('child_process').execFileSync(process.execPath, [path.join(__dirname, 'test-product-search-loader.cjs')], { stdio: 'pipe' }); }
+  catch (e) { throw new Error('product Search loader tests failed:\n' + String(e.stdout || '') + String(e.stderr || '')); }
+});
+
 (async () => {
   let pass = 0, fail = 0;
   for (const [name, fn] of tests) {

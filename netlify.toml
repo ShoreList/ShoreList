@@ -1376,3 +1376,10 @@
   from = "/wilmington-railroad-museum"
   to = "/wilmington-railroad-museum.html"
   status = 200
+
+# Universal links: iOS fetches this to open shorelist.net tour and beach pages in the ShoreList app.
+[[headers]]
+  for = "/.well-known/apple-app-site-association"
+  [headers.values]
+    Content-Type = "application/json"
+    Cache-Control = "public, max-age=3600"

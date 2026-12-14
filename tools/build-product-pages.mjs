@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { designEssay, designWordCount } from './product-design-copy.mjs';
+import { tidySizes } from './tidy-sizes.mjs';
 
 const SITE = 'https://shorelist.net';
 const todayNY = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
@@ -79,7 +80,7 @@ function page(i) {
   };
   const docTitle = SHORT_TITLE[handle] || plain(seo.seoTitle || `${i.name} | ShoreList Shop`);
   if (SHORT_TITLE[handle] && docTitle.length > 60) throw new Error(handle + ' title ' + docTitle.length);
-  const metaText = plain(stripPrice(seo.seoDescription || i.meta || i.name));
+  const metaText = plain(tidySizes(stripPrice(seo.seoDescription || i.meta || i.name)));
   const canon = `${SITE}/shop/products/${handle}`;
   const price = Number(i.price);
   const from = !!i.from;
@@ -355,20 +356,34 @@ ${setHtml ? setHtml + '\n' : ''}${pairAboveButton ? '' : (pairHtml ? pairHtml + 
 <script src="/shop-cart.js" defer></script>
 <script src="/shop-promo.js" defer></script>
 <script>
+/* Header Search. shore-plus.js is loaded on the first tap. If the shopper moves on while it loads
+   (opens the bag or a picker, focuses or taps something else, or presses Escape), the pending Search
+   is dropped, so it never opens over them or sends them away. A script that failed is fetched fresh
+   on the next tap. Same rules as the shop page header in shop-cart.js. */
 (function(){
   var b=document.querySelector('.shop-mini .sl-srch');if(!b)return;
-  function idle(){b.removeAttribute('aria-busy');}
-  function open(){idle();window.ShorePlus.open('shop');}
-  function add(src,cb){var s=document.querySelector('script[data-sl-src="'+src+'"]');if(!s){s=document.createElement('script');s.src=src;s.async=false;s.setAttribute('data-sl-src',src);document.body.appendChild(s);}if(cb){s.addEventListener('load',cb);s.addEventListener('error',fail);}}
-  var t=0;function fail(){clearTimeout(t);if(b.getAttribute('aria-busy')!=='true')return;idle();location.href='/shop';}
-  window.addEventListener('pageshow',function(e){if(e.persisted){clearTimeout(t);idle();}});
+  var w=0,t=0,MV=['focusin','keydown','click'];
+  var live=document.createElement('span');live.setAttribute('role','status');live.setAttribute('aria-live','polite');
+  live.style.cssText='position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap';
+  b.parentNode.insertBefore(live,b.nextSibling);
+  function ready(){return !!(window.ShorePlus&&window.ShorePlus.open);}
+  function onBtn(x){return x===b||!!(x&&b.contains&&b.contains(x));}
+  function moved(e){if(e.type==='keydown'?e.key==='Escape':!onBtn(e.target))idle();}
+  function idle(){if(w||t)MV.forEach(function(n){document.removeEventListener(n,moved,true);});clearInterval(w);clearTimeout(t);w=t=0;b.removeAttribute('aria-busy');live.textContent='';}
+  function wanted(){if(document.querySelector('dialog[open]'))return false;var a=document.activeElement;return !a||a===document.body||a===document.documentElement||a===b;}
+  function watch(s){if(s.getAttribute('data-sl-watch')==='1')return;s.setAttribute('data-sl-watch','1');s.addEventListener('error',function(){s.setAttribute('data-sl-failed','1');});}
+  function add(src){var s=document.querySelector('script[data-sl-src="'+src+'"],script[src="'+src+'"]');if(s&&s.getAttribute('data-sl-failed')!=='1'){watch(s);return s;}if(s){s.removeEventListener('error',fail);if(s.parentNode)s.parentNode.removeChild(s);}s=document.createElement('script');s.src=src;s.async=false;s.setAttribute('data-sl-src',src);watch(s);document.body.appendChild(s);return s;}
+  function fail(){if(!w&&!t)return;var go=wanted();idle();if(!ready()){var s=document.querySelector('script[data-sl-src="/shore-plus.js"],script[src="/shore-plus.js"]');if(s)s.setAttribute('data-sl-failed','1');}if(go)location.href='/shop';}
+  window.addEventListener('pageshow',function(e){if(e.persisted)idle();});
   b.addEventListener('click',function(){
-    if(window.ShorePlus&&window.ShorePlus.open){open();return;}
-    if(b.getAttribute('aria-busy')==='true')return;
-    b.setAttribute('aria-busy','true');
+    if(ready()){idle();window.ShorePlus.open('shop');return;}
+    if(w)return;
+    b.setAttribute('aria-busy','true');live.textContent='Loading search';
     if(!window.ShoreFront)add('/front-door.js');
-    add('/shore-plus.js',function(){if(b.getAttribute('aria-busy')!=='true')return;clearTimeout(t);if(window.ShorePlus&&window.ShorePlus.open)open();else fail();});
+    add('/shore-plus.js').addEventListener('error',fail);
+    w=setInterval(function(){if(!ready())return;var go=wanted();idle();if(go)window.ShorePlus.open('shop');},100);
     t=setTimeout(fail,10000);
+    MV.forEach(function(n){document.addEventListener(n,moved,true);});
   });
 })();
 </script>

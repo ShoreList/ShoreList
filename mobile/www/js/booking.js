@@ -188,3 +188,24 @@ export function calendarEvent(trip, tour, place) {
     notes: [guests, 'Booked on ShoreList.', meetingNote(tour?.note)].filter(Boolean).join(' '),
   };
 }
+
+// Universal links: shorelist.net tour and beach pages open the same screens in the app.
+const TOUR_PAGES = {
+  'history-architecture-walking-tour': 'wwt-original', 'historic-happy-hour-tour': 'wwt-happyhour',
+  'speakeasy-walking-tour': 'wwt-speakeasy', 'holiday-victorians-by-candlelight': 'wwt-candlelight',
+  'carolina-beach-mural-tour': 'cbt-mural', 'carolina-beach-dive-bar-tour': 'cbt-divebar',
+};
+const BEACH_PAGES = ['wrightsville-beach', 'carolina-beach', 'kure-beach'];
+export function webLink(url) {
+  const u = new URL(url);
+  if (!/^(www\.)?shorelist\.net$/.test(u.host)) return url;
+  const path = u.pathname.replace(/\.html$/, '').replace(/\/+$/, '');
+  const tour = /^\/tours\/([a-z0-9-]+)$/.exec(path);
+  if (tour && TOUR_PAGES[tour[1]]) {
+    const id = TOUR_PAGES[tour[1]];
+    return `shorelist://book?tour=${id}&place=${id.startsWith('cbt-') ? 'carolina-beach-tours' : 'wilmington-walking-tours'}`;
+  }
+  const beach = path.slice(1);
+  if (BEACH_PAGES.includes(beach)) return `shorelist://place?id=${beach}`;
+  return 'shorelist://today';
+}
