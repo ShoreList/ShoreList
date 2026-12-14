@@ -875,7 +875,7 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
   }
   /* Try the next seven days with the same picks and open the first one that makes a real day. */
   /* A plan that cannot be built says why, and offers the one change that makes it work. */
-  var FIX={'area-rain':['Plan downtown instead',function(){press('area','downtown');}],'winter-morning':['Plan the afternoon instead',function(){press('part','the afternoon and evening');}],'free-rain':['Include paid stops',function(){press('budget','any');}],'walk-rain':['Plan with a car',function(){press('move','car');}]};
+  var FIX={'area-rain':['Plan downtown instead',function(){press('area','downtown');}],'winter-morning':['Plan the afternoon instead',function(){press('part','the afternoon and evening');}],'free-rain':['Include paid stops',function(){press('budget','any');}],'walk-rain':['Plan with a car',function(){press('move','car');}],'walk-isle':['Plan with a car',function(){press('move','car');}]};
   function nextDay(from,btn){
     btn.disabled=true; btn.textContent='Checking the next few days'; $('result-status').textContent='Checking the next few days.';
     var i=0, step=function(){
