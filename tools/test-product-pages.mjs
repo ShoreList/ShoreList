@@ -33,6 +33,10 @@ for (const i of items) {
   const canon = `https://shorelist.net/shop/products/${handle}`;
   if (!h.includes(`<link rel="canonical" href="${canon}"/>`)) bad(`${handle}: canonical is not ${canon}`);
   if (/rel="canonical" href="https:\/\/shorelist\.myshopify\.com/.test(h)) bad(`${handle}: canonical points at Shopify`);
+  // Search results show this line: sizes read like the picker (S to 3XL), never lowercase codes or a repeated capacity.
+  const desc = (h.match(/<meta name="description" content="([^"]*)"/) || [])[1] ?? '';
+  if (/\bsizes?\s+(?:xs|s|m|l|xl|[2-5]xl)\b/.test(desc)) bad(`${handle}: page description lists sizes in lowercase`);
+  if (/\bsizes?\s+\d+\s?oz\b/i.test(desc)) bad(`${handle}: page description repeats the capacity as a size`);
   if (!sm.includes(`<loc>${canon}</loc>`)) bad(`${handle}: missing from sitemap`);
   const cta = h.match(/<a class="nav-book[^"]*" href="([^"]+)"[^>]*>([^<]+)<\/a>/);
   if (!h.includes(`data-slbag-pick data-handle="${handle}"`)) bad(`${handle}: no on-site color and size picker`);
