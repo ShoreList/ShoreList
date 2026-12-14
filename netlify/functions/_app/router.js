@@ -83,7 +83,7 @@ async function route(req, storeFor) {
       const p = byId.get(parts[1]);
       if (!p) return json(404, { error: 'Place not found.' });
       const [ranked] = R.rank([p], stats);
-      return json(200, { place: ranked, reviews: await R.placeReviews(store, city.id, p.id, 20) });
+      return json(200, { place: ranked, reviews: await R.placeReviews(store, city.id, p.id, 20, R.hideSet(q.hide)) });
     }
     let rows = list;
     if (q.kind) rows = rows.filter((p) => p.kind === q.kind);
