@@ -207,7 +207,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   --glass-sheen:linear-gradient(180deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,.08) 38%,rgba(255,255,255,0) 60%);
   --glass-blur:saturate(180%) blur(22px);
   --ground-a:rgba(244,241,234,.80);--ease:cubic-bezier(.2,.9,.25,1.15);
-  --field-1:rgba(133,206,209,.42);--field-2:rgba(217,199,163,.55);--field-3:rgba(133,206,209,.26)}
+  --field-1:rgba(133,206,209,.55);--field-2:rgba(217,199,163,.50);--field-3:rgba(133,206,209,.38)}
 @media (prefers-color-scheme:dark){:root{
   --glass:rgba(38,62,90,.42);--glass-hi:rgba(46,72,102,.62);--glass-tint:rgba(133,206,209,.24);
   --glass-edge:rgba(255,255,255,.20);--glass-rim:rgba(255,255,255,.08);--glass-press:rgba(133,206,209,.14);
@@ -284,7 +284,8 @@ body::before{content:'';position:fixed;inset:-12%;z-index:-1;pointer-events:none
 
 /* Booking: date and time tiles */
 .strip{gap:8px;padding-top:4px;padding-bottom:12px}
-.strip button{width:66px;min-height:80px;border-radius:20px}
+.strip button{width:72px;min-height:80px;border-radius:20px}
+.strip .dm{white-space:nowrap}
 .slots button{border-radius:16px;min-height:50px;display:grid;place-items:center}
 .strip [aria-checked=true],.slots [aria-checked=true]{border:1px solid transparent;background-color:var(--glass-hi);
   background-image:linear-gradient(180deg,var(--glass-tint),var(--glass-tint));
@@ -320,6 +321,11 @@ body::before{content:'';position:fixed;inset:-12%;z-index:-1;pointer-events:none
 .tabs .ind{width:56px;height:30px}
 .tabs [aria-current=page]{background-image:linear-gradient(180deg,var(--glass-tint),var(--glass-tint))}
 .tabs [aria-current=page] .ind{background:transparent;color:var(--text)}
+
+/* iPad and wide screens: a slightly wider column, with the header lined up to it. */
+@media (min-width:768px){
+  main{max-width:760px}
+  .top{padding-left:max(20px,calc((100vw - 760px)/2 + 20px));padding-right:max(20px,calc((100vw - 760px)/2 + 20px))}}
 
 /* When the system asks for less transparency, or the material isn't supported, glass turns solid. */
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root{--glass:var(--raised);--glass-hi:var(--raised)}}
