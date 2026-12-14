@@ -197,3 +197,72 @@
  .si-cinema .si-modes label{min-height:60px;flex-direction:row;justify-content:flex-start;padding:8px 13px;gap:8px;font-size:.9rem}
  .si-cinema .si-panel{padding:12px 10px}
 }
+
+/* Ocean Chrome phase 2, Shore Intelligence only. Keep data and reading surfaces intact. */
+.si .si-mast {
+  background-image: linear-gradient(117deg, #163c50, #102d44 53%, #0e1f33);
+}
+.si .si-mast-nav .si-nav-shop,
+.si .si-cinema .si-modes label {
+  background: linear-gradient(170deg, #285568, #17384c);
+  border: 1px solid #79aeb3;
+}
+.si .si-mast-nav .si-nav-shop { color: #f4f1ea; }
+.si .si-cinema .si-modes label { box-shadow: inset 0 1px 0 #dff8f245; }
+.si .si-cinema :is(
+  #si-beach:checked ~ .si-modes label[for="si-beach"],
+  #si-events:checked ~ .si-modes label[for="si-events"],
+  #si-visit:checked ~ .si-modes label[for="si-visit"]
+) {
+  background: #b9dede;
+  border-color: #b9dede;
+  color: #0e1f33;
+  box-shadow: inset 0 1px #f3fffa, 0 3px 9px #000e1933;
+}
+.si .si-cinema .si-modes label:active { border-color: #f4f1ea; }
+@media (any-hover: hover) and (any-pointer: fine) {
+  .si .si-mast-nav .si-nav-shop:hover,
+  .si .si-cinema .si-modes label:hover {
+    border-color: #b9dede;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .si .si-cinema .si-modes label svg {
+    transition: transform 150ms ease-out;
+  }
+  .si .si-cinema .si-modes label:hover svg {
+    transform: translateY(-2px);
+  }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  .si .si-mast,
+  .si .si-mast-nav .si-nav-shop,
+  .si .si-cinema .si-modes label {
+    background: #0e1f33;
+  }
+  .si .si-mast-nav .si-nav-shop,
+  .si .si-cinema .si-modes label {
+    border-color: #f4f1ea;
+    box-shadow: none;
+  }
+  .si .si-cinema :is(
+    #si-beach:checked ~ .si-modes label[for="si-beach"],
+    #si-events:checked ~ .si-modes label[for="si-events"],
+    #si-visit:checked ~ .si-modes label[for="si-visit"]
+  ) {
+    background: #f4f1ea;
+    border-color: #f4f1ea;
+    color: #0e1f33;
+    box-shadow: none;
+  }
+}
+@media (forced-colors: active) {
+  .si .si-cinema :is(
+    #si-beach:checked ~ .si-modes label[for="si-beach"],
+    #si-events:checked ~ .si-modes label[for="si-events"],
+    #si-visit:checked ~ .si-modes label[for="si-visit"]
+  ) {
+    outline: 2px solid Highlight;
+    outline-offset: -3px;
+  }
+}
