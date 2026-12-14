@@ -78,18 +78,40 @@ for (const i of items) {
   }
 }
 if (/<loc>https:\/\/shorelist\.myshopify\.com/.test(sm)) bad('sitemap lists a Shopify product URL');
-// A size range written in the facts must match the sizes Shopify sells (shop-variants.json).
+// A size range anywhere we describe a product (catalog facts, SEO text, the built page, collection cards)
+// must match the sizes Shopify lists for it (shop-variants.json), and no copy may call a listed size unavailable.
 const SIZE_ORDER = ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL', '5XL'];
+const SIZE = '(XS|S|M|L|XL|[2-5]XL)';
+const rangeRe = new RegExp(`\\bsizes? ${SIZE} to ${SIZE}\\b`, 'gi');
+const notOfferedRe = /not (?:yet )?(?:offered|available)/i;
+const seoBook = JSON.parse(fs.readFileSync('tools/shop-seo.json', 'utf8')).products ?? {};
+const collectionCards = fs.readdirSync('shop/collections')
+  .filter((f) => f.endsWith('.html'))
+  .map((f) => [f, fs.readFileSync(`shop/collections/${f}`, 'utf8')]);
+const sizesFor = (handle) => SIZE_ORDER.filter((z) => (variantBook[handle]?.variants ?? []).some((v) => (v.options ?? []).includes(z)));
+const checkSizes = (handle, where, text, sizes) => {
+  if (!sizes.length) return;
+  const s = String(text);
+  for (const m of s.matchAll(rangeRe)) {
+    const [lo, hi] = [m[1].toUpperCase(), m[2].toUpperCase()];
+    if (lo !== sizes[0] || hi !== sizes[sizes.length - 1]) bad(`${handle}: ${where} says sizes ${lo} to ${hi}, Shopify lists ${sizes[0]} to ${sizes[sizes.length - 1]}`);
+  }
+  for (const sentence of s.split(/(?<=[.!?)])\s+/)) {
+    if (!notOfferedRe.test(sentence)) continue;
+    const named = (sentence.match(new RegExp(`\\b${SIZE}\\b`, 'g')) ?? []).map((z) => z.toUpperCase());
+    if (named.some((z) => sizes.includes(z))) bad(`${handle}: ${where} calls a size unavailable that Shopify lists`);
+  }
+};
 for (const i of items) {
   const handle = handleOf(i.url);
-  const sold = SIZE_ORDER.filter((z) => (variantBook[handle]?.variants ?? []).some((v) => v.available && v.options.includes(z)));
-  for (const [, text] of i.facts ?? []) {
-    const m = String(text).match(/sizes (XS|S|M|L|XL|[2-5]XL) to (XS|S|M|L|XL|[2-5]XL)/);
-    if (m && sold.length && (m[1] !== sold[0] || m[2] !== sold[sold.length - 1])) bad(`${handle}: facts say sizes ${m[1]} to ${m[2]}, Shopify sells ${sold[0]} to ${sold[sold.length - 1]}`);
-    if (/not offered yet/i.test(text)) {
-      const named = String(text).match(/\b(XS|S|M|L|XL|[2-5]XL)\b/g) ?? [];
-      if (named.some((z) => /not offered/.test(text) && sold.includes(z) && new RegExp('\\(' + '.*\\b' + z + '\\b.*not offered').test(text))) bad(`${handle}: facts say a size is not offered that Shopify sells`);
-    }
+  const sizes = sizesFor(handle);
+  for (const [, text] of i.facts ?? []) checkSizes(handle, 'catalog facts', text, sizes);
+  if (seoBook[handle]) checkSizes(handle, 'shop-seo.json', seoBook[handle].seoDescription ?? '', sizes);
+  const page = `shop/products/${handle}.html`;
+  if (fs.existsSync(page)) checkSizes(handle, 'product page', fs.readFileSync(page, 'utf8'), sizes);
+  for (const [f, html] of collectionCards) {
+    const card = html.match(new RegExp(`<a href="/shop/products/${handle}"[\\s\\S]*?</a>`, 'g')) ?? [];
+    for (const c of card) checkSizes(handle, `collection ${f}`, c, sizes);
   }
 }
 // One-tap gift set: every piece of a full set with colors and sizes gets the button, and its data matches shop-sets.json.
