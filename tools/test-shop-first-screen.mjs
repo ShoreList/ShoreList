@@ -66,7 +66,7 @@ try{
     if(width===390){
       const marketing=await page.evaluate(async ()=>{
         const form=document.querySelector('#dropForm'),email=document.querySelector('#dropEmail'),consent=document.querySelector('#dropConsent'),status=document.querySelector('#dropMsg');
-        const prev=window.fetch,requests=[];
+        const prev=window.fetch,requests=[];let tracked=0;form.addEventListener('sl:shop-signup-complete',()=>{tracked++;});
         window.fetch=(url,options)=>{if(String(url).includes('formspree.io')){requests.push({url:String(url),options});return Promise.resolve({ok:true});}return prev(url,options);};
         email.value='test@example.invalid';
         let invalidBefore=form.checkValidity();
@@ -74,7 +74,7 @@ try{
         form.requestSubmit();
         await new Promise(resolve=>setTimeout(resolve,25));
         const state={invalidBefore,count:requests.length,request:requests[0]?JSON.parse(requests[0].options.body):null,
-          status:status.textContent.trim(),cleared:email.value==='',checkboxReset:!consent.checked};
+          status:status.textContent.trim(),tracked,cleared:email.value==='',checkboxReset:!consent.checked};
         window.fetch=prev;return state;
       });
       assert.equal(marketing.invalidBefore,false,'no marketing signup without explicit opt-in');
@@ -83,6 +83,7 @@ try{
       assert.equal(marketing.request.source,'/shop.html','shop source is recorded');
       assert.match(marketing.status,/Request received/,'do not falsely claim Shopify email enrollment');
       assert.ok(marketing.cleared&&marketing.checkboxReset,'successful request clears personal input');
+      assert.equal(marketing.tracked,1,'shore-plus generate_lead listener still receives sl:shop-signup-complete');
       console.log('MARKETING_PASS '+JSON.stringify({count:marketing.count,explicitConsent:true,honestCopy:true}));
     }
     await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
