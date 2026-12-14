@@ -1,1 +1,1 @@
-{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/shop*","/*.json","/*.xml","/*.txt","/netlify/*","/*?*"]}}]},"eager":false,"eagerness":"moderate"}]}
+{"prerender":[{"where":{"and":[{"href_matches":{"pathname":"/*","search":""}},{"not":{"href_matches":["/shop*","/*.json","/*.xml","/*.txt","/netlify/*"]}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"and":[{"href_matches":{"pathname":"/shop/products/*","search":""}},{"not":{"selector_matches":"[data-qv], a.buy"}}]},"eagerness":"moderate"}]}
