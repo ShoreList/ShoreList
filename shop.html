@@ -229,7 +229,7 @@ body.shop #top .hero-img .hero-cr{z-index:1;bottom:0;padding:8px 12px;background
 body.shop #top .shop-coast-copy{grid-area:coast;position:relative;z-index:2;align-self:center;justify-self:start;box-sizing:border-box;width:min(34rem,100% - 2 * var(--coast-inset));margin:24px var(--coast-inset);padding:clamp(18px,2.6vw,34px);border:1px solid #b7d2da;border-radius:22px;background:#172a3f;color:#f4f1ea;box-shadow:inset 0 1px rgba(244,241,234,.2);--coast-inset:clamp(18px,6vw,82px)}
 @supports (backdrop-filter:blur(6px)){body.shop #top .shop-coast-copy{background:#0e1f33d9;backdrop-filter:blur(6px)}}
 body.shop #top .shop-coast-copy .kicker{margin:0 0 10px;color:#d9c7a3;font-size:.73rem;line-height:1.4;letter-spacing:.12em}
-body.shop #top .shop-coast-copy h1{color:#f4f1ea;font-size:clamp(2.1rem,5.3vw,4.5rem);line-height:.99;margin:0;max-width:15ch}
+body.shop #top .shop-coast-copy h1{color:#f4f1ea;font-size:clamp(2.1rem,5.3vw,4.5rem);line-height:.99;margin:0;max-width:100%}
 body.shop #top .shop-coast-copy .lead{margin:12px 0 0;max-width:33ch;color:#f4f1ea;font-size:clamp(.9rem,1.4vw,1.06rem);line-height:1.44}
 body.shop #top .shop-coast-copy .hero-cta{display:flex;margin:15px 0 0}
 body.shop #top #heroShop{color:#0e1f33!important;background:#f4f1ea!important;border:1px solid #f4f1ea!important;border-radius:100px;min-height:46px;letter-spacing:.04em;padding:0 16px;text-align:center}
@@ -240,10 +240,14 @@ body.shop #top .shop-coast-utilities .shop-trust{margin:0;color:#0e1f33}
 body.shop #top .shop-coast-utilities .sbtn,body.shop #top .shop-coast-utilities .shop-welcome-inline{min-height:44px;display:inline-flex;align-items:center;margin:0;padding:0;color:#0e1f33;border:0;background:transparent;letter-spacing:normal;text-transform:none;text-decoration:underline;text-underline-offset:3px;font-size:.85rem;line-height:1.2}
 body.shop #top #featured{grid-area:start;scroll-margin-top:100px}
 @media (min-width:900px){body.shop #top .hero-in{grid-template-rows:minmax(405px,auto) auto auto}}
-@media (max-width:599px){
- body.shop #top .hero-img.shop-coast-image{margin:0}
- body.shop #top .shop-coast-copy{--coast-inset:14px;margin:93px var(--coast-inset) 36px;border-radius:16px;padding:15px}
- body.shop #top .shop-coast-image img{top:auto;bottom:0;height:194%;object-position:56% 62%}
+@media (max-width:899px){
+ body.shop #top .hero-in{grid-template-areas:"coast" "copy" "start" "utilities"}
+ body.shop #top .hero-img.shop-coast-image{height:148px!important;min-height:148px!important;max-height:148px!important;margin:0}
+ body.shop #top .shop-coast-image img{object-position:50% 81%}
+ body.shop #top .hero-img .hero-cr{left:auto;right:0;bottom:auto;top:0;padding:5px 8px;font-size:.66rem;background:#0e1f33}
+ body.shop #top .shop-coast-copy{grid-area:copy;--coast-inset:14px;margin:-12px var(--coast-inset) 6px;border-radius:16px;padding:13px 15px 14px;align-self:start}
+ body.shop #top .shop-coast-copy h1{font-size:clamp(1.76rem,7.4vw,2rem);max-width:16ch}
+ body.shop #top .shop-coast-copy .kicker{margin-bottom:6px}
  body.shop #top .shop-coast-copy .lead{margin-top:9px}
  body.shop #top .shop-coast-copy .hero-cta{margin-top:12px}
  body.shop #top #featured .hero-start-h:first-of-type{order:0}
@@ -353,8 +357,8 @@ body.shop #top #featured{grid-area:start;scroll-margin-top:100px}
   <div class="hero-in">
     <div class="hero-txt shop-coast-copy">
       <p class="kicker">ShoreList Originals · Wilmington, NC</p>
-      <h1>Goods from Wilmington's coast.</h1>
-      <p class="lead">Embroidered fleece, caps and gifts from the Carolina coast.</p>
+      <h1>Coastal apparel and gifts</h1>
+      <p class="lead">Embroidered fleece, caps and keepsakes from Wilmington, NC.</p>
       <div class="hero-cta"><a class="sbtn" href="#featured" id="heroShop">Shop the coastal edit</a></div>
     </div>
     <figure class="hero-img shop-coast-image"><picture><source type="image/avif" srcset="/img/shop/shorelist-photo-shore-800-86efc71a.avif 800w, /img/shop/shorelist-photo-shore-1133-526435c5.avif 1133w" sizes="100vw"><img src="/img/shop/shorelist-photo-shore-1133-47c0b555.webp" srcset="/img/shop/shorelist-photo-shore-800-a04ec452.webp 800w, /img/shop/shorelist-photo-shore-1133-47c0b555.webp 1133w" sizes="100vw" alt="Waves breaking under a peach and lavender sky, with seabirds overhead" width="1600" height="1000" fetchpriority="high" loading="eager" decoding="sync"></picture><figcaption class="hero-cr">Photo: ShoreList, all rights reserved</figcaption></figure>
