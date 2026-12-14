@@ -97,9 +97,8 @@
     if (ft == null) { risk = 'Unknown'; ripSrc = 'no surf data'; gaps.push('surf'); why.unshift('Surf data unavailable'); }
     if (g == null) { gaps.push('wind'); why.push('Wind data unavailable'); }
     if (d.code == null) { gaps.push('weather'); why.push('Weather reading unavailable'); }
-    /* From November to April cold water is the main hazard, so a missing water reading counts as a gap */
-    var mo = +new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', month: 'numeric' }).format(new Date());
-    if (d.waterF == null && (mo >= 11 || mo <= 4)) { gaps.push('water'); why.push('Water temperature unavailable'); }
+    /* Fail closed all year: a missing water reading counts as a gap, so the flag never shows green without it */
+    if (d.waterF == null) { gaps.push('water'); why.push('Water temperature unavailable'); }
     if (gaps.length && lvl < 1) lvl = 1;
     var R = { Low: 0, Moderate: 1, High: 2 };
     if (d.srf && R[d.srf] != null && (risk === 'Unknown' || R[d.srf] >= R[risk])) { risk = d.srf; ripSrc = 'NWS surf zone forecast'; }
@@ -136,8 +135,8 @@
     var mr = j('https://marine-api.open-meteo.com/v1/marine?latitude=' + b.sea[0] + '&longitude=' + b.sea[1] + '&current=wave_height,wave_period,wave_direction,sea_surface_temperature' + tz).catch(function () { return {}; });
     return Promise.all([wx, mr, loadNoaa(), loadAlerts(), loadSrf()]).then(function (r) {
       var c0 = r[0].current || {}, m = r[1].current || {}, n = r[2], now = nyNowMs();
-      /* The same 3 hour rule for wind, and for the NOAA water reading (an old one falls back to the labeled model value) */
-      if (!c0.time || Math.abs(now - nyIso(c0.time)) > 3 * 3600000) { c0 = { temperature_2m: c0.temperature_2m, apparent_temperature: c0.apparent_temperature, weather_code: c0.weather_code, uv_index: c0.uv_index }; }
+      /* The same 3 hour rule for the air reading (an old one shows n/a and counts as missing), and for the NOAA water reading (an old one falls back to the labeled model value) */
+      if (!c0.time || Math.abs(now - nyIso(c0.time)) > 3 * 3600000) c0 = {};
       if (n && (n.waterAt == null || !(Math.abs(now - n.waterAt) <= 3 * 3600000))) n = Object.assign({}, n, { waterF: null });
       /* Fail closed: a marine reading more than 3 hours from now is stale, so it counts as missing */
       if (!m.time || Math.abs(now - nyIso(m.time)) > 3 * 3600000 || typeof m.wave_height !== 'number') m = {};
@@ -153,12 +152,14 @@
   function template(d) {
     var lv = d.flag.level, i = Math.max(0, B.indexOf(d.beach)), ft = d.waveFt != null ? d.waveFt.toFixed(1) + ' ft' : 'low surf';
     var why = d.flag.alert ? 'a National Weather Service ' + d.flag.alert + ' is in effect' : (function (x) { return x.charAt(0).toLowerCase() + x.slice(1); })(d.flag.why[0] || ''), cold = d.waterF != null && d.waterF < 65, w = Math.round(d.wind || 0), wf = d.waterF != null ? Math.round(d.waterF) + '\u00b0F' : '';
-    var mo = +new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', month: 'numeric' }).format(new Date());
-    var g = mo >= 5 && mo <= 9 ? ' Swim near a lifeguard stand.' : ' Most lifeguards are off duty outside summer, so never swim alone.';
+    var g = ' Swim only near a staffed lifeguard stand, and never alone.';
+    /* After dark no lifeguards are on the stands, so the text never invites a swim at night */
+    var dark = d.sunrise && d.sunset && (d.now < nyIso(d.sunrise) || d.now > nyIso(d.sunset));
     var cw = cold && wf ? ' The water is ' + wf + ', so wear a wetsuit if you go in.' : '';
     if (d.flag.incomplete && lv !== 'red') return 'Some live readings are missing right now, so this is not a full estimate. Go by the flags posted on the beach and the National Weather Service Wilmington beach forecast.';
     if (d.alertsChecked === false && lv !== 'red' && d.flag.why.length === 1) return 'Official National Weather Service alerts could not be checked just now, so this is not a full estimate. Go by the flags posted on the beach.';
     if (lv === 'red') return ['Stay out of the water today (' + why + '). Keep to the sand.', 'Not a swim day here (' + why + '). A walk along the strand is the better plan.', 'Rough at Kure today (' + why + '). Watch from the pier or the sand.'][i] + (cold && wf ? ' The water is ' + wf + ' as well.' : '');
+    if (dark) return ['It is dark at Wrightsville Beach now and no lifeguards are on duty, so stay out of the water until morning.', 'It is dark at Carolina Beach now and no lifeguards are on duty, so stay out of the water until morning.', 'It is dark at Kure Beach now and no lifeguards are on duty, so stay out of the water until morning.'][i] + (cold && wf ? ' The water is ' + wf + '.' : '');
     /* Below 60°F the water itself is the hazard, so the yellow text says so instead of inviting a swim */
     var cwhy = /^cold water/.test(why) ? '' : ' (' + why + ')';
     if (lv === 'yellow' && d.waterF != null && d.waterF < 60) return ['The water is ' + wf + ', too cold to swim without a wetsuit' + cwhy + '. A beach walk is the better plan.', 'At ' + wf + ' the water is too cold for a swim without a wetsuit' + cwhy + '. Good for a walk on the strand.', 'Water at ' + wf + ' is too cold for a swim without a wetsuit' + cwhy + '. The pier and the sand are the plan.'][i];
@@ -204,7 +205,7 @@
       '<div class="bwf">' + flagHtml(d) + '<div><b class="fl-' + d.flag.level + '">' + esc(d.flag.label) + '</b><span>' + esc(d.flag.meaning) + ' (estimate)</span><ul>' + d.flag.why.filter(function (x) { return x !== skip; }).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div></div>' +
       '<p class="ai" data-ai>' + esc(template(d)) + '</p>' +
       '<dl class="bwg"><div><dt>Air</dt><dd>' + (d.temp != null ? Math.round(d.temp) + '&deg;F' : 'n/a') + '<small>' + esc(wxWord(d.code)) + '</small></dd></div>' +
-      '<div><dt>Water</dt><dd>' + (d.waterF != null ? Math.round(d.waterF) + '&deg;F' : 'n/a') + '<small' + (d.waterSrc === 'model estimate' ? ' class="est"' : '') + '>' + (d.waterSrc === 'model estimate' ? 'model estimate' : 'NOAA pier' + (d.noaa && d.noaa.waterAt ? ', ' + t12(d.noaa.waterAt) : '')) + '</small></dd></div>' +
+      '<div><dt>Water</dt><dd>' + (d.waterF != null ? Math.round(d.waterF) + '&deg;F' : 'n/a') + '<small' + (d.waterSrc === 'model estimate' ? ' class="est"' : '') + '>' + (d.waterSrc === 'model estimate' ? 'model estimate' : (d.beach.id === 'wrightsville' ? 'NOAA pier' : 'Wrightsville pier') + (d.noaa && d.noaa.waterAt ? ', ' + t12(d.noaa.waterAt) : '')) + '</small></dd></div>' +
       '<div><dt>Surf</dt><dd>' + (d.waveFt != null ? d.waveFt.toFixed(1) + ' ft' : 'n/a') + '<small>' + esc(d.surf) + '</small></dd></div>' +
       '<div><dt>Wind</dt><dd>' + (d.wind != null ? Math.round(d.wind) + ' mph' : 'n/a') + '<small>' + esc(compass(d.windDir)) + (d.gust ? ', gusts ' + Math.round(d.gust) : '') + '</small></dd></div>' +
       '<div><dt>Rip risk</dt><dd>' + esc(d.flag.rip) + '<small>' + esc(d.flag.ripSrc || 'estimated') + '</small></dd></div>' +

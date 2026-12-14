@@ -24,7 +24,8 @@
             var p = f.properties || {};
             if (!p.event) return;
             var had = byEvent[p.event];
-            if (!had || endOf(p) > endOf(had)) byEvent[p.event] = p;
+            if (!had || endOf(p) > endOf(had)) { if (had && had.areaDesc) p = Object.assign({}, p, { areaDesc: had.areaDesc + '; ' + (p.areaDesc || '') }); byEvent[p.event] = p; }
+            else if (p.areaDesc) had.areaDesc = (had.areaDesc ? had.areaDesc + '; ' : '') + p.areaDesc;
           });
         });
     }
@@ -60,7 +61,10 @@
             when = 'in effect until ' + new Date(end).toLocaleString('en-US', { timeZone: 'America/New_York', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' ET.';
           } catch (e) { when = ''; }
         }
-        li.appendChild(document.createTextNode(when || p.headline || p.areaDesc || ''));
+        li.appendChild(document.createTextNode(when || p.headline || ''));
+        /* Say where it applies, so an inland alert isn't read as a beach one */
+        var areas = (p.areaDesc || '').split(';').map(function (x) { return x.trim(); }).filter(function (x, k, all) { return x && all.indexOf(x) === k; });
+        if (areas.length) { var ar = document.createElement('small'); ar.className = 'wx-al-area'; ar.textContent = 'Area: ' + areas.slice(0, 4).join(', ') + (areas.length > 4 ? ' and ' + (areas.length - 4) + ' more' : '') + '.'; li.appendChild(ar); }
         ul.appendChild(li);
       });
       box.appendChild(ul);
@@ -96,7 +100,7 @@
     /* The reading line sits just below where a jump link lands a heading (scroll padding plus scroll margin), so tapping a link marks that link. */
     var pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0, mar = 0;
     watch.forEach(function (w) { mar = Math.max(mar, parseFloat(getComputedStyle(w.el).scrollMarginTop) || 0); });
-    var line = Math.min(pad + mar + 16, window.innerHeight * 0.45), best = null, bt = -Infinity;
+    var line = Math.min(pad + mar + 16, window.innerHeight * 0.6), best = null, bt = -Infinity;
     watch.forEach(function (w) { var top = w.el.getBoundingClientRect().top, bottom = w.end.getBoundingClientRect().bottom; if (top <= line && bottom > line && top > bt) { bt = top; best = w; } });
     var id = best ? best.a.getAttribute('href') : null;
     if (id === curId) return; curId = id;
