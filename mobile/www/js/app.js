@@ -1,6 +1,6 @@
 import { answer } from './ask.js';
 import { LIST_SEGMENTS, EXPLORE_SEGMENTS, ranked, groupedForDo, bookable, matchPlaces, ratingText, categoryLabel, count } from './places.js';
-import { toursById, dateStrip, firstOpenDate, openSlots, longDate, money, moneyExact, meetLine, mapsUrl, checkDetails, MAX_PARTY, sessionFromUrl, upsertTrip, tidyTrips, upcomingTrips, meetingNote, calendarEvent } from './booking.js';
+import { toursById, dateStrip, firstOpenDate, openSlots, longDate, money, moneyExact, meetLine, mapsUrl, checkDetails, MAX_PARTY, sessionFromUrl, upsertTrip, tidyTrips, upcomingTrips, meetingNote, calendarEvent, webLink } from './booking.js';
 import { canSignIn, signIn } from './auth.js';
 
 const SITE = 'https://shorelist.net';
@@ -866,7 +866,7 @@ $('#placeSheet').addEventListener('close', async () => {
 // shorelist://place?id=...(&report=reviewId), shorelist://book?tour=...&place=..., shorelist://trip?session=..., shorelist://you
 function route(url) {
   try {
-    const u = new URL(url);
+    const u = new URL(/^https?:/.test(url) ? webLink(url) : url);
     const where = u.host || u.pathname.replace(/^\/+/, '');
     const alias = { ask: 'search', saved: 'trips' };
     const tab = alias[where] || where;
