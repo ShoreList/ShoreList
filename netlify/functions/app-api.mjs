@@ -6,6 +6,8 @@
 //   POST ask {q, city}                  concierge answer, matched from ShoreList's own listings (rules-based, labelled "Not AI")
 //   POST reviews {city, placeId, rating, text}           needs a Sign in with Apple or Google ID token
 //   POST reviews/:id/report {city, placeId}              needs a token
+//   GET  me                             the member's own reviews, live or held (token)
+//   POST me/delete {confirm:'delete'}   deletes their reviews, booking links and account record (token)
 //   GET  availability?city&tourId&year&month             delegates to get-availability
 //   POST book {city, tourId, date, timeSlot, partySize, guestName, guestEmail, guestPhone, notes, platform}
 //        delegates to create-checkout, so price, capacity, holds and Stripe stay in one place

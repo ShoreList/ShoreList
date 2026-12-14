@@ -187,6 +187,59 @@ async function moderate(ctx) {
   return { status: 200, body: { ok: true, status: found.status } };
 }
 
+// ---------- The member's own account ----------
+const splitRef = (ref) => { const i = ref.indexOf('/'); return [ref.slice(0, i), ref.slice(i + 1)]; };
+
+// Their own reviews, live or held for a person, newest first. Used by the app's You screen and "Edit review".
+async function mine(store, uid) {
+  const a = await getJSON(store, userKey(uid), null);
+  const out = [];
+  for (const [ref, id] of Object.entries((a && a.reviews) || {})) {
+    const [city, placeId] = splitRef(ref);
+    const d = await getJSON(store, placeKey(city, placeId), { reviews: [] });
+    const r = d.reviews.find((x) => x.id === id && x.user === uid);
+    if (!r || r.status === 'removed') continue;
+    out.push({ city, placeId, status: r.status === 'held' ? 'pending' : 'live', review: publicReview(r) });
+  }
+  return out.sort((x, y) => (x.review.at < y.review.at ? 1 : -1));
+}
+
+// Delete account (App Store rule 5.1.1(v)): every review they wrote, its duplicate-text marker, its place in the
+// moderation queue, their booking links and their account record. A banned account keeps only its ban, under the
+// same salted hash, so deleting cannot be used to post again. Reports they made on other people's reviews hold only
+// that salted hash and stay, so a held review is not released by its reporter leaving.
+async function deleteAccount(ctx) {
+  const { store, blobUpdate, user, now } = ctx;
+  const a = await getJSON(store, userKey(user.id), null);
+  let removed = 0;
+  for (const ref of Object.keys((a && a.reviews) || {})) {
+    const [city, placeId] = splitRef(ref);
+    let gone = [];
+    const doc = await update(store, placeKey(city, placeId), (cur) => {
+      if (!cur) return undefined;
+      gone = cur.reviews.filter((r) => r.user === user.id);
+      if (!gone.length) return undefined;
+      cur.reviews = cur.reviews.filter((r) => r.user !== user.id);
+      return cur;
+    }, blobUpdate);
+    if (!gone.length) continue;
+    removed += gone.filter((r) => r.status !== 'removed').length;
+    const ids = new Set(gone.map((r) => r.id));
+    for (const r of gone) {
+      if (!r.hash) continue;
+      const k = 'hash/' + city + '/' + r.hash;
+      const h = await getJSON(store, k, null);
+      if (h && h.user === user.id) await store.delete(k);
+    }
+    await update(store, 'queue/' + city, (cur) => (cur && cur.some((x) => ids.has(x.id)) ? cur.filter((x) => !ids.has(x.id)) : undefined), blobUpdate);
+    await refreshStats(store, blobUpdate, city, placeId, doc, now);
+  }
+  await store.delete('booked/' + user.id);
+  if (a && a.banned) await update(store, userKey(user.id), () => ({ banned: true, first: a.first, deletedAt: now }), blobUpdate);
+  else if (a) await store.delete(userKey(user.id));
+  return { status: 200, body: { ok: true, removed, message: 'Your account and reviews are deleted.' } };
+}
+
 async function placeReviews(store, city, placeId, limit) {
   const d = await getJSON(store, placeKey(city, placeId), { reviews: [] });
   return d.reviews.filter((r) => r.status === 'live').sort((a, b) => b.at - a.at).slice(0, limit || 20).map(publicReview);
@@ -194,4 +247,4 @@ async function placeReviews(store, city, placeId, limit) {
 async function cityStats(store, city) { return getJSON(store, 'stats/' + city, {}); }
 async function queue(store, city) { return getJSON(store, 'queue/' + city, []); }
 
-module.exports = { STORE, LIMITS, screenText, weightFor, rank, summary, score, cityMean, placeStats, submit, report, moderate, placeReviews, cityStats, queue, publicPlace, textHash };
+module.exports = { STORE, LIMITS, screenText, weightFor, rank, summary, score, cityMean, placeStats, submit, report, moderate, placeReviews, cityStats, queue, publicPlace, textHash, mine, deleteAccount };

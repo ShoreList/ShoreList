@@ -175,6 +175,24 @@ async function route(req, storeFor) {
     }
   }
 
+  // ---- The member's own account: their reviews, and delete account ----
+  if (parts[0] === 'me' && ((method === 'GET' && parts.length === 1) || (method === 'POST' && parts.length === 2 && parts[1] === 'delete'))) {
+    if (!A.configured()) return json(503, { error: 'Accounts open when app sign-in is set up.' });
+    const v = await A.verify(req.headers.get('authorization'));
+    if (!v.ok) return json(401, { error: 'Please sign in again.' });
+    if (method === 'GET') {
+      const slowM = await limited(ev, 'app-me:' + v.user.id, 120, DAY);
+      if (slowM) return slowM;
+      return json(200, { reviews: await R.mine(store, v.user.id) });
+    }
+    const b = await readBody(req);
+    if (!b || b.confirm !== 'delete') return json(400, { error: 'Confirm to delete your account.' });
+    const slowD = await limited(ev, 'app-delete:' + v.user.id, 5, DAY);
+    if (slowD) return slowD;
+    const r = await R.deleteAccount({ store, blobUpdate: S.blobUpdate, user: v.user, now });
+    return json(r.status, r.body);
+  }
+
   // ---- Owner moderation ----
   if (parts[0] === 'admin') {
     const pass = process.env.DASHBOARD_PASSWORD;
