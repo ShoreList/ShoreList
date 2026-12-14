@@ -153,3 +153,6 @@
 
 /* Unified site header lives in /site-header.js. Load it here when nothing has yet. */
 (function(){var d=document,p=location.pathname;if(p==='/'||p==='/index.html'||d.querySelector('script[data-sl-src="/site-header.js"]'))return;var s=d.createElement('script');s.src='/site-header.js';s.setAttribute('data-sl-src','/site-header.js');(d.head||d.body).appendChild(s);})();
+
+/* Rotating top photos with a slow zoom (/photo-rotator.js decides which pages). Loads after the page has. */
+(function(){var w=window,d=document;function go(){if(!d.querySelector('.hero-photo,.ev-hero-img')||d.querySelector('script[data-sl-src="/photo-rotator.js"]'))return;var s=d.createElement('script');s.src='/photo-rotator.js';s.async=true;s.setAttribute('data-sl-src','/photo-rotator.js');d.head.appendChild(s);}function idle(){(w.requestIdleCallback||function(f){setTimeout(f,1200);})(go,{timeout:4000});}if(d.readyState==='complete')idle();else w.addEventListener('load',idle);})();
