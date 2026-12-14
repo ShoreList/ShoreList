@@ -821,6 +821,7 @@
   bar.hidden = true;
   var price = document.getElementById('ppPrice');
   document.body.appendChild(bar);
+  document.body.classList.add('pp-barpad');
   function picker() { return document.querySelector('.pp-buy .slbag-inl'); }
   function goBtn(pk) { return pk && pk.querySelector('.slbag-go[data-add]'); }
   function priceText() { return price ? price.textContent.replace(/\s+/g, ' ').trim() : ''; }
@@ -839,19 +840,29 @@
   }
   bar.addEventListener('click', function () {
     var pk = picker(), go = goBtn(pk);
-    if (!go) { window.location.assign(cta.href); return; }
+    if (!go) {
+      /* Picker still loading: bring the buy area into view rather than leave ShoreList. Otherwise use the page's own
+         link, so its click handlers (attribution) still run; assign() is only the last resort. */
+      var hold = cta.isConnected && cta.closest ? cta.closest('[data-slbag-pick]') : null;
+      if (hold) { hold.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'center' }); cta.focus({ preventScroll: true }); return; }
+      if (cta.isConnected) { cta.click(); return; }
+      window.location.assign(cta.href); return;
+    }
     if (!go.disabled) { go.click(); return; }
     pk.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'center' });
     var groups = pk.querySelectorAll('[role="group"]'), next = null;
     for (var i = 0; i < groups.length && !next; i++) {
       if (!groups[i].querySelector('.slbag-opt[aria-pressed="true"]')) next = groups[i].querySelector('.slbag-opt:not([disabled])');
     }
+    if (!next) next = pk.querySelector('.slbag-opt:not([disabled])');
     if (next) next.focus({ preventScroll: true });
   });
-  window.addEventListener('scroll', tick, { passive: true });
-  window.addEventListener('resize', tick);
-  document.addEventListener('slbagvariant', function () { setTimeout(tick, 0); });
-  document.addEventListener('click', function () { setTimeout(tick, 0); });
+  var queued = false;
+  function soon() { if (queued) return; queued = true; requestAnimationFrame(function () { queued = false; tick(); }); }
+  window.addEventListener('scroll', soon, { passive: true });
+  window.addEventListener('resize', soon);
+  document.addEventListener('slbagvariant', soon);
+  document.addEventListener('click', soon);
   if (mq.addEventListener) mq.addEventListener('change', tick);
   tick();
 })();
