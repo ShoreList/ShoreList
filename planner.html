@@ -152,6 +152,7 @@ nav.sl-hdr .sl-links a.sl-cta{margin-left:8px;color:#F4F1EA;border:1px solid rgb
 .pl-map figcaption{font-size:var(--s-s);color:var(--muted);margin-top:12px;max-width:52ch}
 @media(min-width:1024px){.pl-body{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:56px;align-items:start}.pl-body .pl-days{grid-column:1;grid-row:1}.pl-map{grid-column:2;grid-row:1;position:sticky;top:96px;margin:0}}
 .pl-day time{font-family:var(--f-m);font-size:var(--s-s);letter-spacing:.06em;text-transform:uppercase;padding-top:8px}
+.pl-day time .to{display:block;margin-top:6px;color:var(--muted)}
 .pl-day h3{font-family:var(--f-u);font-weight:500;font-size:var(--s-h3);line-height:1.25;margin-bottom:8px}
 .pl-day p{color:var(--muted);max-width:62ch}
 .pl-meta{font-family:var(--f-m);font-size:var(--s-s);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
@@ -211,6 +212,7 @@ footer.pl-foot a:hover{color:var(--sl-aqua)}
   .pl-day{grid-template-columns:1fr;gap:8px;padding:24px 0}
   .pl-day time{padding-top:0;display:flex;align-items:baseline;gap:12px}
   .pl-day .n{display:inline;margin:0;font-size:32px}
+  .pl-day time .to{margin-top:0}
   .pl-res-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;width:100%;justify-items:start;text-align:left}
 }
 @media(pointer:coarse){.pl-sky a{width:32px;height:32px;top:0;margin-left:-16px}.pl-sky a::after{left:9px;top:9px}.pl-sky a b{top:31px}}
@@ -477,7 +479,7 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
         <button class="pl-link" type="button" id="btn-reset">Start over</button>
       </div>
     </div>
-    <p id="result-status" role="status" aria-live="polite" style="position:absolute;left:-9999px"></p>
+    <p id="result-status" class="vh" role="status" aria-live="polite"></p>
     <div id="result-content"></div>
     <div class="pl-go" id="pl-go" hidden>
       <h3>Before you go</h3>
@@ -805,7 +807,7 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
     if(w>=1&&w<=4)d.setUTCDate(d.getUTCDate()+(5-w)); var e=new Date(d); e.setUTCDate(d.getUTCDate()+(d.getUTCDay()===0?0:7-d.getUTCDay())); return [f(d),f(e)];})(), wkA=wkNY[0], wkB=wkNY[1];
   function render(plan,mode){
     var h='', credits=[], srcs=[], thin=mode==='ok'&&(plan.thin||plan.late); NUM={};
-    thinShown=thin||!!(plan&&plan.date&&wkA&&(plan.date<wkA||plan.date>wkB)); $('tile-ev').textContent=thinShown||!evTile?'Events':evTile; var offWk=!!(plan&&plan.date&&wkA&&(plan.date<wkA||plan.date>wkB)); $('tile-ev-a').href=offWk?'/events/by-month#mo-'+['january','february','march','april','may','june','july','august','september','october','november','december'][+plan.date.slice(5,7)-1]+'-'+plan.date.slice(0,4):'/events/this-weekend'; $('tile-ev-b').textContent=offWk?'See what is on around your date':'See what is on this weekend'; $('tile-ev-u').innerHTML=offWk?'Events by month &rarr;':'This weekend &rarr;';
+    thinShown=thin||!!(plan&&plan.date&&wkA&&(plan.date<wkA||plan.date>wkB)); $('tile-ev').textContent=thinShown||!evTile?'Events':evTile; var offWk=!!(plan&&plan.date&&wkA&&(plan.date<wkA||plan.date>wkB)); $('tile-ev-a').href=offWk?'/events/by-month'+(plan.date.slice(0,7)<='2027-04'?'#mo-'+['january','february','march','april','may','june','july','august','september','october','november','december'][+plan.date.slice(5,7)-1]+'-'+plan.date.slice(0,4):''):'/events/this-weekend'; $('tile-ev-b').textContent=offWk?'See what is on around your date':'See what is on this weekend'; $('tile-ev-u').innerHTML=offWk?'Events by month &rarr;':'This weekend &rarr;';
     $('result-kicker').textContent=mode==='ok'?'Your day':mode==='index'?'From ShoreList pages':'Sample day';
     $('result-title').textContent=plan.title||'Your Wilmington day';
     if(mode==='down'){
@@ -828,7 +830,7 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
         (item.links||[]).forEach(function(l){var x=/^https:/.test(l[0]);links+='<a href="'+esc(l[0])+'"'+(x?' target="_blank" rel="noopener"':'')+'>'+esc(l[1])+' &rarr;'+(x?'<span class="vh"> (opens in a new tab)</span>':'')+'</a>';});
         if(!links&&(item.tags||[])[0]!=='Free time')links='<a href="/things-to-do">Browse things to do &rarr;</a><a href="/shore-picks">Shore Picks &rarr;</a>';
         if(item.src&&srcs.indexOf(item.src)<0)srcs.push(item.src);
-        lst+='<li class="pl-day pl-reveal'+(isMeal(item)||item.sun||(item.tags||[])[0]==='Free time'?' meal':'')+'" id="stop-'+i+'"><time>'+(mode==='ok'&&NUM[i]?'<span class="n" aria-hidden="true">'+NUM[i]+'</span>':'')+esc(item.time||'')+'</time><div><h3>'+esc(item.name||'')+'</h3>'+((item.tags||[]).filter(function(t){return !/^(Meal|Drinks|Free time)$/.test(t);}).length?'<p class="pl-meta">'+(item.tags||[]).filter(function(t){return !/^(Meal|Drinks|Free time)$/.test(t);}).slice(0,3).map(esc).join(' &middot; ')+'</p>':'')+(item.description?'<p>'+esc(item.description)+'</p>':'')+(links?'<div class="pl-dlinks">'+links+'</div>':'')+'</div></li>';
+        lst+='<li class="pl-day pl-reveal'+(isMeal(item)||item.sun||(item.tags||[])[0]==='Free time'?' meal':'')+'" id="stop-'+i+'"><time>'+(mode==='ok'&&NUM[i]?'<span class="n" aria-hidden="true">'+NUM[i]+'</span>':'')+esc(item.time||'')+(item.len&&!isMeal(item)&&!item.sun&&toMin(item.time)!=null?' <span class="to">to '+clk(toMin(item.time)+item.len)+'</span>':'')+'</time><div><h3>'+esc(item.name||'')+'</h3>'+((item.tags||[]).filter(function(t){return !/^(Meal|Drinks|Free time)$/.test(t);}).length?'<p class="pl-meta">'+(item.tags||[]).filter(function(t){return !/^(Meal|Drinks|Free time)$/.test(t);}).slice(0,3).map(esc).join(' &middot; ')+'</p>':'')+(item.description?'<p>'+esc(item.description)+'</p>':'')+(links?'<div class="pl-dlinks">'+links+'</div>':'')+'</div></li>';
       });
       lst+='</ol>';
       if(plan.note)lst+='<p class="pl-note">'+esc(plan.note)+'</p>';
