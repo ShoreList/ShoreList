@@ -2,6 +2,8 @@
 .cpal,.cpal *{box-sizing:border-box}
 .cpal{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:108px;z-index:90;max-width:calc(100vw - 16px);font-family:'DM Sans',system-ui,sans-serif;color:#0E1F33}
 .cpal-launch{position:relative;width:88px;height:88px}
+.cpal{transition:transform .28s ease,opacity .2s ease}
+.cpal.is-tucked{transform:translateY(calc(100% + 24px));opacity:0;pointer-events:none}
 .cpal-launch::after{content:"Ask a local";position:absolute;right:calc(100% + 12px);top:50%;transform:translateY(-50%);padding:8px 12px;border-radius:999px;background:rgba(14,31,51,.88);color:#F4F1EA;font:500 .78rem/1 'DM Sans',system-ui,sans-serif;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s}
 .cpal-launch:hover::after,.cpal-launch:focus-within::after{opacity:1}
 .cpal-btn{position:relative;width:88px;height:88px;padding:0;border:0;border-radius:0;overflow:visible;background:transparent;box-shadow:none;cursor:pointer}
@@ -81,6 +83,7 @@ body:has(.cpal) .slg-panel{left:16px;right:auto}
 @media(prefers-reduced-motion:reduce){
   .cpal-fig,.cpal.is-pop .cpal-fig,.cpal.is-speak .cpal-fig,.cpal-wave i,.cpal-dots i{animation:none}
   .cpal-fig img{transition:none}
+  .cpal{transition:none}
   .cpal-dots i{opacity:1}
   .cpal-wave i{transform:none}
 }
