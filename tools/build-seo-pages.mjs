@@ -97,6 +97,15 @@ const GUIDE_MERCH = {
   'beach-chairs': { shelf: 'ttd-beach-chairs', hid: 'bms-ttd-chairs', heading: 'Shop the Beach Collections' },
   'beach-picnics': { shelf: 'ttd-beach-picnics', hid: 'bms-ttd-picnics', heading: 'Shop the Beach Collections' },
   'fishing-charters': { shelf: 'ttd-fishing', hid: 'bms-ttd-fishing', heading: 'Shop the Beach Collections' },
+  'bike-tours': { shelf: 'ttd-bike', hid: 'bms-ttd-bike', heading: 'Shop the Beach Collections' },
+  'ebike-rentals': { shelf: 'ttd-ebike', hid: 'bms-ttd-ebike', heading: 'Shop the Beach Collections' },
+  'fat-bike-rentals': { shelf: 'ttd-fatbike', hid: 'bms-ttd-fatbike', heading: 'Shop the Carolina Beach Collection' },
+  'film-tours': { shelf: 'ttd-film', hid: 'bms-ttd-film', heading: 'Shop the Wilmington Collection' },
+  'golf-cart-rentals': { shelf: 'ttd-golfcart', hid: 'bms-ttd-golfcart', heading: 'Shop the Beach Collections' },
+  'jet-ski-rentals': { shelf: 'ttd-jetski', hid: 'bms-ttd-jetski', heading: 'Shop the Beach Collections' },
+  'museums': { shelf: 'ttd-museums', hid: 'bms-ttd-museums', heading: 'Shop the Wilmington Collection' },
+  'scooter-rentals': { shelf: 'ttd-scooter', hid: 'bms-ttd-scooter', heading: 'Shop the Beach Collections' },
+  'wellness': { shelf: 'ttd-wellness', hid: 'bms-ttd-wellness', heading: 'Shop the Beach Collections' },
 };
 function withGuideMerch(slug, html) {
   const spec = GUIDE_MERCH[slug];
