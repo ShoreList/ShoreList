@@ -55,7 +55,6 @@ for (const [p, floors] of PAGES) {
     got.performance = median(perfRuns);
   }
   console.log(p.padEnd(36), JSON.stringify(got), 'LCP', j.audits['largest-contentful-paint'].displayValue, 'TBT', j.audits['total-blocking-time'].displayValue, 'CLS', j.audits['cumulative-layout-shift'].displayValue);
-  if (p.includes('weather')) console.log('TEMPCLS', JSON.stringify((j.audits['layout-shifts']?.details?.items||[]).map((it)=>[it.score, it.node?.selector, it.node?.snippet?.slice(0,120), (it.subItems?.items||[]).map((c)=>c.cause||c.extra?.value||'')])));
   if (got.performance < floors.performance) {
     const lcpDetails = j.audits['largest-contentful-paint-element']?.details?.items ?? [];
     const lcpNode = lcpDetails[0]?.items?.[0]?.node;
