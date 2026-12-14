@@ -46,7 +46,7 @@
     { id: 'cb', a: 'carolina', w: 'am pm', beach: 1, ph: 'cb-dunes', cost: 'free', src: 'Carolina Beach access: Wilmington and Beaches visitors bureau', kid: 1, k: 'beach water', n: 'Beach time at Carolina Beach', d: 'Beach access has no charge here; parking is separate. Check the flag and surf before you go.', l: ['/carolina-beach', 'Carolina Beach guide'], l2: ['/wilmington-weather', 'Live conditions'] },
     { id: 'boardwalk', a: 'carolina', w: 'pm sun', kid: 1, k: 'food relaxed', n: 'Carolina Beach Boardwalk', d: 'Walk the historic wooden boardwalk and the Boardwalk Business District behind the beach.', l: ['/carolina-beach-boardwalk', 'Boardwalk guide'] },
     { id: 'flytrap', a: 'carolina', w: 'am', mo: [4, 10], kid: 1, k: 'nature active', n: 'Look for wild Venus flytraps', d: 'The Wilmington area is one of the few places where Venus flytraps grow wild, and Carolina Beach State Park has a trail where you can see them.', l: ['/things-to-do/nature-walks', 'Nature walks'] },
-    { id: 'sugarloaf', a: 'carolina', w: 'am pm', mo: [11, 3], ex: 'flytrap', kid: 1, k: 'nature active', n: 'Walk to Sugarloaf Dune', dk: ' With young kids, you can walk out to the dune and back the same way instead of finishing the loop.', d: 'In Carolina Beach State Park, the Sugarloaf Trail loops about three miles through pine woods and along the Cape Fear River to Sugarloaf Dune, a tall sand dune sailors once used as a landmark. The Venus flytraps on the park\u2019s Flytrap Trail are dormant in winter.', l: ['/things-to-do/nature-walks', 'Nature walks'] },
+    { id: 'sugarloaf', a: 'carolina', off: '12-25', src: 'Hours: NC State Parks, open every day but Christmas Day, checked December 14, 2026', w: 'am pm', mo: [11, 3], ex: 'flytrap', kid: 1, k: 'nature active', n: 'Walk to Sugarloaf Dune', dk: ' With young kids, you can walk out to the dune and back the same way instead of finishing the loop.', d: 'In Carolina Beach State Park, the Sugarloaf Trail loops about three miles through pine woods and along the Cape Fear River to Sugarloaf Dune, a tall sand dune sailors once used as a landmark. The Venus flytraps on the park\u2019s Flytrap Trail are dormant in winter.', l: ['/things-to-do/nature-walks', 'Nature walks'] },
     { id: 'kb', a: 'kure', w: 'am pm', beach: 1, cost: 'free', kid: 1, k: 'beach water', n: 'Beach time at Fort Fisher State Recreation Area', d: 'Four miles of wild, undeveloped Atlantic beach at the southern tip of Pleasure Island, with no houses, hotels or boardwalk along this stretch. Beach access is free; driving on the sand needs four-wheel drive and a per-vehicle fee.', l: ['/kure-beach', 'Kure Beach guide'], l2: ['/wilmington-weather', 'Live conditions'] },
     { id: 'ffwalk', a: 'kure', w: 'am', cool: 1, ex: 'kb', h: [[480, 1080], [480, 1080], [480, 1080], [480, 1080], [480, 1080], [480, 1080], [480, 1080]], off: '12-25', src: 'Hours: ShoreList kids and families guide, checked December 3, 2026', cost: 'free', kid: 1, k: 'nature beach relaxed active', n: 'Morning walk on the Fort Fisher beach', d: 'Four miles of wild, undeveloped beach at the southern tip of Pleasure Island. The pedestrian beach is open all year, and from December to February the park gate opens at 8 AM. Wear layers: it is breezy on the sand in winter.', l: ['/kure-beach', 'Kure Beach guide'], l2: ['/wilmington-weather', 'Live conditions'] },
     { id: 'fisher', a: 'kure', w: 'am pm', off: '01-01 07-04 11-11 11-tg 12-24 12-25 12-26', h: [null, null, [540, 1020], [540, 1020], [540, 1020], [540, 1020], [540, 1020]], ph: 'ff-oaks', cost: 'free', kid: 1, k: 'history nature', n: 'Fort Fisher State Historic Site', d: 'The Civil War earthwork fort just south of Kure Beach. General admission is free, guided tours cost extra, and it is open Tuesday to Saturday, 9 AM to 5 PM.', l: ['/kure-beach', 'Kure Beach guide'] },
@@ -160,7 +160,7 @@
     o = o || {};
     var iso = pickDate(o.day, o.date);
     if (!iso) return Promise.reject(new Error('no-date'));
-    var kids = o.who === 'a family with kids', walking = o.move === 'walking', budget = o.budget || 'any';
+    var kids = o.who === 'a family with kids', party = /bachelor|friends/.test(o.who || ''), work = /work team/.test(o.who || ''), walking = o.move === 'walking', budget = o.budget || 'any';
     var rain = o.mode === 'rain' || (iso === todayISO() && o.wxCode != null && o.wxCode >= 51);
     var part = o.part || 'a full day';
     var win = part === 'the morning only' ? [540, 750] : part === 'the afternoon and evening' ? [780, 1290] : [540, 1290];
@@ -191,11 +191,11 @@
         (Array.isArray(cats[slug]) ? cats[slug] : (cats[slug] && cats[slug].tours) || []).forEach(function (t) {
           if (!t.live || !t.schedule || rain) return; /* every live tour is an outdoor walk */
           var ta = TOUR_AREA[String(t.id).split('-')[0]] || 'downtown', tags = (t.tags || []).join(' '), hr = /(\d+(?:\.\d+)?)\s*Hours?/i.exec(tags);
-          if (areas.indexOf(ta) < 0 || (kids && /21\+/.test(tags)) || cents(t) >= maxCents) return;
+          if (areas.indexOf(ta) < 0 || ((kids || work) && /21\+/.test(tags)) || cents(t) >= maxCents) return;
           slotsFor(t.schedule, iso).forEach(function (s) {
             var m = toMin(s); if (m == null || m < win[0] || m > win[1]) return;
             var mp = MEET[t.id], meet = mp ? ' ' + mp[1] : /meeting (point|place)/i.test(t.note || '') ? ' The meeting point is confirmed when you book.' : '';
-            items.push({ m: m, a: ta, pid: mp ? mp[0] : '', nopin: !mp, fixed: 1, dur: hr ? Math.round(+hr[1] * 60) : 90, k: 'history' + (/21\+/.test(tags) ? ' food' : ''), time: s, name: t.business || t.name || 'Walking tour', tour: 1,
+            items.push({ m: m, a: ta, pid: mp ? mp[0] : '', nopin: !mp, fixed: 1, adult: /21\+/.test(tags), dur: hr ? Math.round(+hr[1] * 60) : 90, k: 'history' + (/21\+/.test(tags) ? ' food' : ''), time: s, name: t.business || t.name || 'Walking tour', tour: 1,
               description: (t.desc || '').split('. ').slice(0, 2).join('. ').replace(/\.?$/, '.').replace(/'/g, '\u2019') + meet + (/every other/i.test(tags) ? ' This one runs every other Friday, so check that your date is on the booking page.' : hn && !/Eve$/.test(hn) ? ' Tours often pause on ' + hn + ', so check that your date is on the booking page.' : ''),
               tags: [t.price ? t.price + ' per person' : '', AREA[ta] || ''].filter(Boolean), main: ['/things-to-do/' + slug, 'See times and book'] });
           });
@@ -217,7 +217,7 @@
       });
       /* What they said they like comes first: a tour or event that matches a pick is placed before
          the guide stops, and one that matches nothing only fills a gap the guide stops leave. */
-      items.forEach(function (it) { it.s = likes.length ? likes.filter(function (l) { return it.k.indexOf(l) > -1; }).length * 2 + (kids && it.fam ? 2 : 0) : 1; });
+      items.forEach(function (it) { it.s = likes.length ? likes.filter(function (l) { return it.k.indexOf(l) > -1; }).length * 2 + (kids && it.fam ? 2 : 0) + (party && it.adult ? 2 : 0) : 1 + (party && it.adult ? 2 : 0); });
       var cand = items.slice().sort(function (a, b) { return b.s - a.s || a.m - b.m; });
       function clash(it, list) { return list.some(function (p) { return p.name === it.name || Math.abs(p.m - it.m) < 75; }); }
       items = [];
@@ -241,9 +241,10 @@
         });
       }
       /* On Pleasure Island the day runs one way along the island, north to south or south to north. */
+      function half(t) { return (lunchM != null && t >= lunchM ? 1 : 0) + (t >= dinner ? 1 : 0); } /* lunch and dinner each let the day turn around */
       function isleBack(m, p) {
         if (zone(p.a) !== 'carolina' || !LL[p.id]) return false;
-        var seq = items.filter(function (x) { return !x.meal && zone(x.a) === 'carolina' && LL[x.pid]; }).map(function (x) { return [x.m, LL[x.pid][0]]; }).concat([[m, LL[p.id][0]]]).sort(function (a, b) { return a[0] - b[0]; }), dir = 0;
+        var seq = items.filter(function (x) { return !x.meal && zone(x.a) === 'carolina' && LL[x.pid] && half(x.m) === half(m); }).map(function (x) { return [x.m, LL[x.pid][0]]; }).concat([[m, LL[p.id][0]]]).sort(function (a, b) { return a[0] - b[0]; }), dir = 0;
         return seq.some(function (q, i) { var d = i ? q[1] - seq[i - 1][1] : 0; if (Math.abs(d) < 0.01) return false; var sg = d > 0 ? 1 : -1; if (dir && sg !== dir) return true; dir = sg; return false; });
       }
       var walked = items.some(function (it) { return it.tour && /walk/i.test(it.name + ' ' + (it.description || '')); });
@@ -272,9 +273,11 @@
           if (p.mo && (p.mo[0] <= p.mo[1] ? month + 1 < p.mo[0] || month + 1 > p.mo[1] : month + 1 < p.mo[0] && month + 1 > p.mo[1])) return; /* flytraps are dormant from November to March, when the dune walk takes their place */
           if (p.h === 'ask' && (s[0] < 630 || s[0] > 930)) return;
           if (Array.isArray(p.h)) { var oh = hoursOn(p, iso, wd, hot); if (!oh || s[0] < oh[0] || s[0] + 60 > oh[1]) return; }
+          if (p.off && !Array.isArray(p.h) && (' ' + p.off + ' ').indexOf(' ' + iso.slice(5) + ' ') > -1) return;
+          if (p.a === 'city' && s[0] >= 900 && items.some(function (x) { return x.a && !x.meal && x.m < s[0] && /carolina|kure|wrightsville/.test(x.a) && !items.some(function (y) { return y.a && !y.meal && y.m > x.m && y.m < s[0] && !/carolina|kure|wrightsville/.test(y.a); }); })) return; /* a beach afternoon does not drive back inland for one more stop */
           if (p.top && s[0] % 60) return;
           if (p.cool && !cold) return; /* a winter walk; in warm months the beach itself is offered */ /* guided tours start on the hour */
-          if (used[p.id] || (p.ex && used[p.ex]) || (p.beach && used.beach) || (p.only === 'kids' && !kids) || (s[0] < sun && s[0] + (p.beach ? bdur : 90) > sun) || (!p.inn && p.w.indexOf('sun') < 0 && s[0] >= sun) || p.w.indexOf(s[1]) < 0 || (walking && p.car) || (rain && !p.inn) || (budget === 'free' && p.cost !== 'free' && !p.pub) || (p.pc && p.pc >= maxCents)) return;
+          if (used[p.id] || (p.ex && used[p.ex]) || (p.beach && used.beach) || (p.only === 'kids' && !kids) || (s[0] < sun && s[0] + (p.beach ? bdur : 90) > sun && !(s[1] === 'sun' && p.w.indexOf('sun') > -1)) || (!p.inn && p.w.indexOf('sun') < 0 && s[0] >= sun) || p.w.indexOf(s[1]) < 0 || (walking && p.car) || (rain && !p.inn) || (budget === 'free' && p.cost !== 'free' && !p.pub) || (p.pc && p.pc >= maxCents)) return;
           var far = p.a !== a && p.a !== area && !(!walking && !AREA[o.area] && NEXT[a] === p.a) && !(p.a === 'city' && !walking && !AREA[o.area]) && !(rain && !walking && !AREA[o.area]);
           if (far && !(loose && !walking && (rain || p.a === later || NEXT[area] === p.a || (p.a === 'city' && area === 'downtown')))) return;
           var fit = 0;
@@ -286,7 +289,7 @@
         });
         if (!best) return false;
         used[best.id] = 1; if (best.beach) used.beach = 1; if (bfar) away++;
-        var bf = likes.length && !likes.some(function (l) { return best.k.indexOf(l) > -1; }) && !(kids && best.kid);
+        var bf = likes.length && !likes.some(function (l) { return best.k.indexOf(l) > -1; });
         if (bf) filled++;
         items.push({ m: s[0], a: best.a, pid: best.id, dur: best.beach ? bdur : 90, k: best.k, time: clock(s[0]), name: best.n,
           description: best.d + (kids && best.dk ? best.dk : '') + (best.d25 && iso.slice(5) === '12-25' ? best.d25 : '') + (rain && best.dr ? best.dr : '') + (best.h === 'ask' && !/hours/i.test(best.d) ? ' Check its opening hours before you go.' : '') + (budget !== 'any' && best.fee && !/ticket|fee/i.test(best.d) ? ' Admission is not on our guide, so check it against your budget.' : ''),
@@ -314,7 +317,9 @@
       }
       var lunch = (lunchM ? [lunchM] : []).concat([720, 705, 735, 690, 750, 765, 780, 795, 810, 675, 660]).filter(function (m) { return m >= win[0] && m <= win[1] && !busy(m, 60); })[0];
       if (win[0] <= 720 && win[1] >= 750 && lunch) items.push({ m: lunch, time: clock(lunch), name: 'Lunch', description: 'Shore Picks lists local places to eat.' + eatAt(lunch, area), meal: 1, a: '', k: 'food', tags: ['Meal'], links: [['/shore-picks#eat', 'Shore Picks: eat']] });
-      dinner = [0, 15, 30, 45, 60, 75, 90, -15, -30, -45].map(function (x) { return dinner + x; }).filter(function (m) { return m >= 1050 && m <= win[1] && !busy(m, 75); })[0] || 0;
+      dinner = [0, 15, 30, 45, 60, 75, 90, -15, -30, -45].map(function (x) { return dinner + x; }).filter(function (m) { return m >= 1050 && m <= win[1] && !busy(m, 75) && !items.some(function (it) { return it.fixed && !it.dur && it.m >= 1050 && m > it.m - 75 && m < it.m + 150; }); })[0] || 0;
+      /* An evening event at dinner time: eat once it ends. */
+      if (!dinner) items.filter(function (it) { return it.fixed && !it.dur && it.m >= 1050; }).slice(0, 1).forEach(function (it) { var m = Math.ceil((it.m + 150) / 15) * 15; if (m <= win[1] - 30) dinner = m; });
       if (win[1] >= 1140 && dinner) items.push({ m: dinner, meal: 1, time: clock(dinner), name: 'Dinner', description: 'Shore Picks lists local places to eat and drink.' + eatAt(dinner, later), k: 'food', tags: ['Meal'], links: [['/shore-picks#eat', 'Shore Picks: eat']].concat(kids ? [] : [['/shore-picks#drinks', 'Drinks']]) });
       var during = items.filter(function (it) { return it.tour && it.m <= sun && it.m > sun - 90; })[0];
       if (during) during.description += ' Sunset is at ' + clock(sun) + ', during this tour.';
@@ -358,7 +363,7 @@
       if (items.some(function (it) { return it.a && !it.meal && !it.gp; })) items.forEach(function (it) { if (it.gp) it.tags = it.tags.concat(['General pick']); });
       var hasTour = items.some(function (it) { return it.tour; }), hasEvent = items.some(function (it) { return it.fixed && !it.tour; });
       var shore = !shoreA.length ? 'the river' : town ? 'the river and the ocean' : 'the ocean';
-      var MISS = { water: 'No boat or paddle trips are listed for this date, so the day keeps you close to ' + shore + '.', film: 'No film location tours are listed for this date, so the day leans on local history instead.' };
+      var MISS = { water: 'No boat or paddle trips are listed for this date, so the day keeps you close to ' + shore + '.', film: 'No film location tours are listed for this date, so the day is built from ' + (items.some(function (it) { return /history/.test(it.k || ''); }) ? 'local history and other stops nearby instead.' : 'other stops nearby instead.') };
       var miss = likes.filter(function (l) { return MISS[l] && !items.some(function (it) { return (it.tour || it.fixed) && String(it.k || '').indexOf(l) > -1; }); }).map(function (l) { return ' ' + MISS[l]; }).join('');
       var lead = (part === 'the morning only' ? 'A morning' : part === 'the afternoon and evening' ? 'An afternoon and evening' : 'A day') + ' in ' + where + ' with ' + stops.length + (stops.length === 1 ? ' stop' : ' stops') + (items.some(function (it) { return it.sun; }) ? ' and sunset at ' + clock(sun) + '.' : '.');
       var basis = hasTour && hasEvent ? ' Tour times come from the live schedule on ShoreList and events from the listings for this date.' : hasTour ? ' Tour times come from the live schedule on ShoreList.' : hasEvent ? ' Events come from the listings for this date.' : '';
@@ -367,7 +372,7 @@
         photo: photo ? { alt: { wrightsville: 'Wrightsville Beach', carolina: 'Carolina Beach', kure: 'Fort Fisher State Historic Site' }[photo], src: photoSrc(BANNER[photo]).replace('_480x360_', '_1200x600_'), by: PHOTO[BANNER[photo]][0], lic: PHOTO[BANNER[photo]][1], url: PHOTO[BANNER[photo]][2] } : null,
         title: label(iso).replace(/^([A-Za-z]+),/, '$1' + (part === 'the morning only' ? ' morning,' : part === 'the afternoon and evening' ? ' afternoon and evening,' : ',')) + ' in ' + where,
         narrative: (lead + basis + hol).trim(),
-        note: ((area === 'kure' && (wd === 0 || wd === 1) ? ' Fort Fisher State Historic Site is closed on Sundays and Mondays, so it is not in this plan.' : '') + (stops.length < 4 && evLast && iso > evLast.slice(0, 10) ? ' Events for this date are not listed yet, so check the events calendar closer to the day.' : '') + (stops.length < 4 && budget === 'free' ? ' A free plan keeps to free stops, so it is shorter.' : '') + (away ? ' Little in ' + TITLE[area] + ' fits this date, so the plan adds ' + (away === 1 ? 'a stop' : 'stops') + ' a short drive away.' : '') + (filled ? ' ' + (filled === 1 ? 'One stop is a general pick' : 'Some stops are general picks') + ', since few on our lists match yours for this date.' : '') + (rain ? ' Because this is a rain plan, guide stops are indoors and outdoor events and walking tours are left out, but check each event page in case it is outside.' : '') + miss).trim(),
+        note: ((area === 'kure' && (wd === 0 || wd === 1) ? ' Fort Fisher State Historic Site is closed on Sundays and Mondays, so it is not in this plan.' : '') + (stops.length < 4 && evLast && iso > evLast.slice(0, 10) ? ' Events for this date are not listed yet, so check the events calendar closer to the day.' : '') + (stops.length < 4 && budget === 'free' ? ' A free plan keeps to free stops, so it is shorter.' : '') + (away ? ' Little in ' + TITLE[area] + ' fits this date, so the plan adds ' + (away === 1 ? 'a stop' : 'stops') + ' a short drive away.' : '') + (filled ? ' ' + (filled >= stops.filter(function (it) { return !it.fixed; }).length && !stops.some(function (it) { return it.fixed && it.s > 0; }) ? 'None of the stops match your picks for this date, so the plan uses good general stops instead.' : filled === 1 ? 'One stop is a general pick, since few on our lists match yours for this date.' : 'Some stops are general picks, since few on our lists match yours for this date.') : '') + (rain ? ' Because this is a rain plan, guide stops are indoors and outdoor events and walking tours are left out, but check each event page in case it is outside.' : '') + miss).trim(),
         items: items.map(function (it) { var at = it.meal || it.sun || it.nopin ? null : LL[it.pid] || AT[it.a]; if (at) it.at = at; if (at && !LL[it.pid]) it.near = 1; if (it.nopin) it.bk = 1; if (it.dur && !it.meal) it.len = it.dur; delete it.m; delete it.a; delete it.fixed; delete it.k; delete it.s; delete it.fam; delete it.tour; delete it.meal; delete it.open; delete it.dur; delete it.pid; delete it.nopin; return it; })
       };
     });

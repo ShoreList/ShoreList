@@ -732,7 +732,7 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
       var hit=function(b){return placed.some(function(q){return q!==own&&q[0]>b[0]-q[2]-4&&q[0]<b[1]+q[2]+4&&q[1]>b[2]-18&&q[1]<b[3]+18;})||boxes.some(function(c){return b[0]<c[1]+6&&b[1]>c[0]-6&&b[2]<c[3]+4&&b[3]>c[2]-4;})||segs.some(function(sg){var n=Math.ceil(Math.hypot(sg[2]-sg[0],sg[3]-sg[1])/4);for(var t=0;t<=n;t++){var px=sg[0]+(sg[2]-sg[0])*t/n,py=sg[1]+(sg[3]-sg[1])*t/n;if(px>b[0]&&px<b[1]&&py>b[2]&&py<b[3])return true;}return false;});};
       /* Try the label's usual side first, then the other side, each at a few heights; skip it if nothing is clear. */
       (dot?[l[3],l[3]==='end'?'start':'end']:[l[3]]).some(function(sd){var x=own?own[0]+(sd==='end'?-own[2]-6:own[2]+6):dx+(dot?(sd==='end'?-8:8):0),y=own?own[1]+4:dy+(dot?4:0),x0=sd==='end'?x-w:sd==='start'?x:x-w/2;
-        return (dot?[y,y+16,y-16]:[y,y+22,y-22,y+40]).some(function(yy){var b=rot?[x-9,x+9,yy-w/2,yy+w/2]:[x0-4,x0+w+4,yy-13,yy+4];if(hit(b)||(rot?(x<14||x>W-14||yy-w/2<18||yy+w/2>H-36):(x0<10||x0+w>W-10||yy<18||yy>H-36)))return false;pick={x:x,y:yy,sd:sd,b:b};return true;});});
+        return (l[5]?[0,-50,50,-100,100,-150,150].map(function(o){var la=cla-o/k;return [X((bank(RIVE,la)+bank(RIVW,la))/2),Y(la)];}):(dot?[y,y+16,y-16]:[y,y+22,y-22,y+40]).map(function(v){return [x,v];})).some(function(c){var x=c[0],yy=c[1],b=rot?[x-9,x+9,yy-w/2,yy+w/2]:[x0-4,x0+w+4,yy-13,yy+4];if(hit(b)||(rot?(x<14||x>W-14||yy-w/2<18||yy+w/2>H-36):(x0<10||x0+w>W-10||yy<18||yy>H-36)))return false;pick={x:x,y:yy,sd:sd,b:b};return true;});});
       if(!pick)return;done[l[0]]=1;boxes.push(pick.b);
       var g=dot&&!own&&!placed.some(function(q){return Math.abs(q[0]-dx)<18&&Math.abs(q[1]-dy)<18;})?'<circle class="td" cx="'+f(dx)+'" cy="'+f(dy)+'" r="2.5"/>':'';
       g+=l[4]?'<text class="wl" x="'+f(pick.x)+'" y="'+f(pick.y)+'" text-anchor="middle"'+(rot?' transform="rotate(-82 '+f(pick.x)+' '+f(pick.y)+')"':'')+'>'+l[0]+'</text>':'<text class="lb" x="'+f(pick.x)+'" y="'+f(pick.y)+'" text-anchor="'+pick.sd+'">'+l[0]+'</text>';o+=g;});return o;};
@@ -757,13 +757,15 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
   }
   /* Add to calendar: one event per timed row, in Wilmington time. */
   function icsFile(plan){
+    /* Each plan gets its own event ids, so a second plan for the same date adds to a calendar instead of replacing the first. */
+    var hs=0;(plan.items||[]).forEach(function(it){String(it.time+it.name).split('').forEach(function(ch){hs=(hs*31+ch.charCodeAt(0))>>>0;});});hs=hs.toString(36);
     var dt=String(plan.date||'').replace(/-/g,''), z=function(n){return ('0'+n).slice(-2);}, now=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
     var q=function(t){return String(t||'').replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');};
     var loc=function(it){var a=(it.tags||[]).filter(function(t){return /^(Downtown|Wrightsville Beach|Carolina Beach|Kure Beach)$/.test(t);})[0],g=it.at?['GEO:'+it.at[0]+';'+it.at[1]]:[];return a?['LOCATION:'+q((a==='Downtown'?'Downtown Wilmington':a)+', NC')].concat(g):g;};
     var at=function(m){m=Math.min(m,1439);return dt+'T'+z(Math.floor(m/60))+z(m%60)+'00';};
     var L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ShoreList//Day planner//EN','CALSCALE:GREGORIAN','X-WR-CALNAME:'+q(plan.title||'ShoreList day'),'BEGIN:VTIMEZONE','TZID:America/New_York','BEGIN:DAYLIGHT','TZOFFSETFROM:-0500','TZOFFSETTO:-0400','TZNAME:EDT','DTSTART:20070311T020000','RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU','END:DAYLIGHT','BEGIN:STANDARD','TZOFFSETFROM:-0400','TZOFFSETTO:-0500','TZNAME:EST','DTSTART:20071104T020000','RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU','END:STANDARD','END:VTIMEZONE'];
     (plan.items||[]).forEach(function(it,i){var m=toMin(it.time);if(m==null)return;var len=it.len||(it.sun?20:isMeal(it)?60:90),u=it.main?it.main[0]:(it.links&&it.links[0]?it.links[0][0]:'');
-      L.push.apply(L,['BEGIN:VEVENT','UID:'+dt+'-'+i+'@shorelist.net','DTSTAMP:'+now,'DTSTART;TZID=America/New_York:'+at(m),'DTEND;TZID=America/New_York:'+at(m+len),'SUMMARY:'+q(it.name)].concat(loc(it)));L.push('DESCRIPTION:'+q(it.description||''));
+      L.push.apply(L,['BEGIN:VEVENT','UID:'+dt+'-'+hs+'-'+i+'@shorelist.net','DTSTAMP:'+now,'DTSTART;TZID=America/New_York:'+at(m),'DTEND;TZID=America/New_York:'+at(m+len),'SUMMARY:'+q(it.name)].concat(loc(it)));L.push('DESCRIPTION:'+q(it.description||''));
       if(u)L.push('URL:'+(/^https:/.test(u)?u:'https://shorelist.net'+u));
       L.push('END:VEVENT');});
     L.push('END:VCALENDAR');
