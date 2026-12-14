@@ -199,6 +199,17 @@ test('Existing product imagery and shared knowledge engine remain external to th
   assert.match(html, /src="\/coastal-knowledge\.js"/);
   assert.match(html, /\/assets\/hero\/home-wb-aerial-1920\.webp/);
 });
+test('Homepage shop photos ask Shopify for sized copies, not 2048px originals', () => {
+  const merch = (html.match(/<a class="merch"[^>]*><img [^>]*>/g) || []).filter((t) => t.includes("cdn.shopify.com"));
+  assert.ok(merch.length >= 9, 'merch cards found');
+  for (const tag of merch) {
+    assert.match(tag, /src="https:\/\/cdn\.shopify\.com\/[^"]*[?&](amp;)?width=640"/, tag);
+    assert.match(tag, /srcset="[^"]*width=400 400w, [^"]*width=640 640w, [^"]*width=960 960w"/, tag);
+    assert.match(tag, /sizes="\(min-width: 1025px\) 33vw/, tag);
+  }
+  assert.match(html, /class="tile-photo" src="[^"]*180126218099143496_2048_1200x\.jpg\?v=1795318122&amp;width=640"/);
+});
+
 test('Homepage hero is a real, credited Wrightsville Beach photo', () => {
   assert.ok(!html.includes('hero-coastal'), 'old prepared scene is gone');
   assert.ok(!/prepared for ShoreList/i.test(html), 'no generic scene credit');
