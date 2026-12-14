@@ -273,8 +273,8 @@ function page(i) {
     : (i.digital ? '<p class="pp-ai">Cover illustration is AI-generated. The text was researched and written with AI assistance and checked against the cited sources.</p>' : '');
   const designText = designEssay({ name: i.name, townName, townBlurb: TOWN[0], facts, house: !!i.house, maker: makerOf(i), about: i.about, digital: !!i.digital });
   const designWords = designWordCount(designText);
-  // Gear and Home pieces with their own `about` copy are held to 90 words of specific text rather than padded to 150.
-  const designMin = (i.house && i.about) || i.digital ? 90 : 150;
+  // Every piece is held to 90 words of specific text, never padded with specs or shipping terms the page already shows.
+  const designMin = 90;
   if (designWords < designMin || designWords > 250) throw new Error(handle + ' design words ' + designWords);
   return `<!DOCTYPE html>
 <html lang="en">
