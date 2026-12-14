@@ -863,7 +863,7 @@ $('#placeSheet').addEventListener('close', async () => {
 });
 
 // Deep links from widgets, the watch and Siri: shorelist://ask?q=..., shorelist://today,
-// shorelist://place?id=..., shorelist://book?tour=...&place=..., shorelist://trip?session=..., shorelist://you
+// shorelist://place?id=...(&report=reviewId), shorelist://book?tour=...&place=..., shorelist://trip?session=..., shorelist://you
 function route(url) {
   try {
     const u = new URL(url);
@@ -871,7 +871,7 @@ function route(url) {
     const alias = { ask: 'search', saved: 'trips' };
     const tab = alias[where] || where;
     if (tab === 'search') { go('search'); if (u.searchParams.get('q')) ask(u.searchParams.get('q')); }
-    else if (tab === 'place' && u.searchParams.get('id')) { stack.length = 0; showDetail(placeScreen(u.searchParams.get('id'))); }
+    else if (tab === 'place' && u.searchParams.get('id')) { stack.length = 0; showDetail(placeScreen(u.searchParams.get('id'))); if (u.searchParams.get('report') && canSignIn()) showDetail(reportScreen(u.searchParams.get('report'), u.searchParams.get('id'))); }
     else if (tab === 'you') { stack.length = 0; showDetail(youScreen()); if (u.searchParams.get('step') === 'delete' && canSignIn()) showDetail(deleteScreen()); else if (u.searchParams.get('at') === 'account') $('#you-account, #you-about')?.scrollIntoView({ block: 'start' }); }
     else if (tab === 'trip' && u.searchParams.get('session')) {
       const trip = state.trips.find((x) => x.session === u.searchParams.get('session'));
