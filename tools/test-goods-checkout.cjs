@@ -527,6 +527,39 @@ test('shop-cart page wiring: shop.html loads attrib.js before shop-cart.js; good
   const src = fs.readFileSync(path.join(ROOT, 'shop-cart.js'), 'utf8'); assert(/checkout\\\.stripe\\\.com/.test(src), 'only a checkout.stripe.com url is followed');
 });
 
+test('shop-cart: the on-page picker renders the markup the mobile buy bar relies on', async () => {
+  const V = (options, available, id) => ({ id, options, available, price: 22.5, image: '' });
+  const book = {
+    towel: { title: 'Towel', options: [{ name: 'Size', values: ['Bath', 'Hand'] }], variants: [V(['Bath'], true, 1), V(['Hand'], true, 2)] },
+    'towel-one': { title: 'Towel', options: [{ name: 'Size', values: ['Bath', 'Hand'] }], variants: [V(['Bath'], true, 1), V(['Hand'], false, 2)] },
+    tee: { title: 'Tee', options: [{ name: 'Color', values: ['Ivory', 'Navy'] }, { name: 'Size', values: ['S', 'M'] }], variants: [V(['Ivory', 'S'], true, 1), V(['Ivory', 'M'], true, 2), V(['Navy', 'S'], true, 3), V(['Navy', 'M'], true, 4)] },
+    gone: { title: 'Gone', options: [{ name: 'Size', values: ['Bath', 'Hand'] }], variants: [V(['Bath'], false, 1), V(['Hand'], false, 2)] },
+  };
+  mockFetch((url) => (/shop-variants\.json/.test(url) ? { body: book } : { status: 404, body: {} }));
+  const { win } = runCart();
+  const made = {};
+  for (const h of Object.keys(book)) {
+    const el = { attrs: { 'data-handle': h }, innerHTML: '', isConnected: true, classList: { add() {} },
+      getAttribute(k) { return this.attrs[k] || null; }, addEventListener() {}, dispatchEvent() {} };
+    Object.defineProperty(el, 'root', { get() { return el; } });
+    win.ShoreBag.mount(el); made[h] = el;
+  }
+  for (let i = 0; i < 5; i++) await new Promise((r) => setImmediate(r));
+  const groups = (html) => html.split('role="group"').slice(1).map((g) => ({ opts: (g.match(/class="slbag-opt"/g) || []).length, open: (g.match(/class="slbag-opt"[^>]*aria-pressed="(true|false)">/g) || []).length, pressed: /aria-pressed="true"/.test(g) }));
+  const go = (html) => (html.match(/<button type="button" class="slbag-go" data-add="1"[^>]*>/) || [''])[0];
+  // A pre-chosen two-way choice: a group of options, one pressed, and an enabled add button the bar must not press unseen.
+  let h = made.towel.innerHTML; let g = groups(h);
+  assert.strictEqual(g.length, 1); assert.strictEqual(g[0].opts, 2); assert(g[0].pressed, 'pre-chosen option is marked pressed');
+  assert(go(h) && !/disabled|data-soldout/.test(go(h)), 'ready towel has an enabled add button');
+  // One open option of two: the other renders disabled, so it is not a real choice.
+  h = made['towel-one'].innerHTML; assert.strictEqual(groups(h)[0].open, 1, 'sold out option renders disabled');
+  // A clothing size is never pre-chosen: the add button waits.
+  h = made.tee.innerHTML; g = groups(h);
+  assert.strictEqual(g.length, 2); assert(g[0].pressed && !g[1].pressed, 'color pre-chosen, size not');
+  assert(/ disabled/.test(go(h)) && !/data-soldout/.test(go(h)) && />Choose a size</.test(h));
+  // Sold out everywhere: flagged for the bar, and only then.
+  h = made.gone.innerHTML; assert(/ disabled/.test(go(h)) && /data-soldout="1"/.test(go(h)), 'sold out product is flagged');
+});
 // ================= repo wiring =================
 test('wiring: catalog blocked publicly, functions bundle the catalog, schedules set, success page noindex and not cached, no dashes in copy', async () => {
   const toml = fs.readFileSync(path.join(ROOT, 'netlify.toml'), 'utf8');

@@ -231,7 +231,7 @@ for (const f of fs.readdirSync('shop/products').filter((x) => x.endsWith('.html'
       // preset: a second option group (like a towel size) that starts on a pre-chosen value.
       const pre = el('preset'), optA = el('opt-Bath', { up: { '[role="group"]': pre } }), optB = el('opt-Hand', { up: { '[role="group"]': pre } });
       pre.kids = { '.slbag-opt[aria-pressed="true"]': optA, '.slbag-opt:not([disabled])': optA };
-      pre.querySelectorAll = (sel) => sel === '.slbag-opt' ? [optA, optB] : [];
+      pre.querySelectorAll = (sel) => sel === '.slbag-opt:not([disabled])' ? (opt.presetOneLeft ? [optA] : [optA, optB]) : [];
       const go = el('go', { disabled: opt.go === 'disabled' || opt.go === 'soldout', textContent: opt.go === 'soldout' ? 'Sold out' : (opt.go === 'disabled' ? 'Choose a size' : 'Add to bag · $48'), bottom: opt.goBottom ?? -100 });
       if (opt.go === 'soldout') go.attrs['data-soldout'] = '1';
       const pkEl = el('picker', { kids: { '.slbag-go[data-add]': go, '.slbag-opt:not([disabled])': optS }, groups: opt.preset ? [pre] : [grp] });
@@ -250,18 +250,16 @@ for (const f of fs.readdirSync('shop/products').filter((x) => x.endsWith('.html'
       return { log, bar, go, cta, doc, fire, timers, optB, mount() { pk = pkEl; }, tap() { fire('bar:click'); } };
     };
     const off = (r) => r.log.includes('LEFT SITE') || r.log.includes('click:cta');
-    // Picker still loading.
+    // Picker still loading (or never loads): the buy area's own links are the way in, so the bar waits.
     let r = run();
-    if (r.bar.hidden) bad('buy bar hidden after the buy area scrolled away');
-    if (r.bar.textContent !== 'View options · $48') bad(`buy bar loading label is "${r.bar.textContent}"`);
+    if (!r.bar.hidden) bad('buy bar shows before the picker has loaded');
     if (!r.log.includes('insert:pp-buybar:after-buy')) bad('buy bar is not placed right after the buy area');
-    if (!r.log.includes('toggle:pp-barup:true')) bad('buy bar does not reserve scroll padding while shown');
     r.tap();
     if (off(r)) bad('buy bar leaves ShoreList while the picker loads');
-    if (!r.log.includes('scroll:area') || !r.log.includes('focus:area')) bad('buy bar does not bring the loading picker into view');
     // The picker mounts: the bar follows it without a scroll.
     r.mount(); r.fire('doc:slbagvariant');
-    if (r.bar.textContent !== 'Add to bag · $48') bad(`buy bar does not update when the picker mounts ("${r.bar.textContent}")`);
+    if (r.bar.hidden || r.bar.textContent !== 'Add to bag · $48') bad(`buy bar does not show when the picker mounts ("${r.bar.textContent}")`);
+    if (!r.log.includes('toggle:pp-barup:true')) bad('buy bar does not reserve scroll padding while shown');
     // Ready to add.
     r = run({ go: 'ready' }); r.tap();
     if (off(r) || !r.log.includes('click:go')) bad('buy bar does not add the chosen size to the bag');
@@ -282,7 +280,11 @@ for (const f of fs.readdirSync('shop/products').filter((x) => x.endsWith('.html'
     r = run({ go: 'ready', preset: true });
     if (r.bar.textContent !== 'View options · $48') bad(`buy bar label with an unseen pre-chosen option is "${r.bar.textContent}"`);
     r.tap();
-    if (r.log.includes('click:go') || !r.log.includes('scroll:picker') || !r.log.includes('focus:opt-Bath') || !r.log.includes('class+pp-nudge:preset')) bad('buy bar adds a pre-chosen option the shopper never saw');
+    if (r.log.includes('click:go') || !r.log.includes('scroll:picker') || !r.log.includes('focus:opt-Bath') || !r.log.includes('class+pp-nudge-seen:preset')) bad('buy bar adds a pre-chosen option the shopper never saw');
+    // A choice with only one open option is no choice: add straight away.
+    r = run({ go: 'ready', preset: true, presetOneLeft: true });
+    if (r.bar.textContent !== 'Add to bag · $48') bad(`buy bar counts a sold out option as a choice ("${r.bar.textContent}")`);
+    r = run({ go: 'ready', preset: true });
     // Once the shopper has touched the picker, the bar adds what they chose.
     // The picker re-renders on a choice, so the tap must be seen in the capture phase.
     r.fire('doc:click:capture', { target: { closest: (sel) => (sel === '.pp-buy .slbag-inl .slbag-opt' ? r.optB : null) } }); r.fire('doc:click');

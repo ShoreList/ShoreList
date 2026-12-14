@@ -824,7 +824,9 @@
   var area = cta.closest ? cta.closest('[data-slbag-pick]') : null;
   /* While the picker loads a tap only brings it into view, so the label stays neutral there. */
   var waitWord = area ? 'View options' : (cta.textContent.replace(/\s+/g, ' ').trim() || 'View options');
-  /* Right after the buy area in reading order, so keyboard and screen-reader users meet it next to the product. */
+  /* Right after the buy area in reading order, so keyboard and screen-reader users meet it next to the product.
+     That puts it inside #main: position:fixed only holds while no ancestor sets transform, filter or contain, so keep
+     those off .pp-grid and .pp-buy. If the picker never loads, the bar stays hidden and the page's own links remain. */
   var buy = cta.closest ? cta.closest('.pp-buy') : null;
   if (buy && buy.parentNode) buy.parentNode.insertBefore(bar, buy.nextSibling); else document.body.appendChild(bar);
   function picker() { return document.querySelector('.pp-buy .slbag-inl'); }
@@ -834,7 +836,7 @@
   /* The first group that offers a real choice (more than one option), or null. */
   function choiceGroup(pk) {
     var groups = pk ? pk.querySelectorAll('[role="group"]') : [];
-    for (var i = 0; i < groups.length; i++) if (groups[i].querySelectorAll('.slbag-opt').length > 1) return groups[i];
+    for (var i = 0; i < groups.length; i++) if (groups[i].querySelectorAll('.slbag-opt:not([disabled])').length > 1) return groups[i];
     return null;
   }
   function blind(pk, go) { return !!go && !go.disabled && !touched && !!choiceGroup(pk); }
@@ -869,7 +871,8 @@
     var target = paint();
     var top = head ? Math.max(0, head.getBoundingClientRect().bottom) : 0;
     var gone = !target.isConnected || target.getBoundingClientRect().bottom <= Math.max(8, top);
-    var hide = !mq.matches || !gone || (target !== cta && soldOut(target));
+    /* While the picker loads (or if it never does) the buy area's own links are the way in, so the bar waits. */
+    var hide = !mq.matches || !gone || (target === cta ? !!area : soldOut(target));
     /* Never drop keyboard focus to the page when the bar hides under it. */
     if (hide && !bar.hidden && document.activeElement === bar) {
       var pk = picker(), go = goBtn(pk);
@@ -898,11 +901,12 @@
     if (next) {
       next.focus({ preventScroll: true });
       /* A tap does not show a focus ring, so mark the options to choose from for a moment. */
-      var grp = next.closest('[role="group"]');
+      /* An unseen pre-chosen option: mark the choice itself. A size still to pick: mark the sizes to choose from. */
+      var grp = next.closest('[role="group"]'), cue = cg ? 'pp-nudge-seen' : 'pp-nudge';
       if (grp) {
-        if (nudged) { clearTimeout(nudgeTimer); nudged.classList.remove('pp-nudge'); }
-        nudged = grp; grp.classList.add('pp-nudge');
-        nudgeTimer = setTimeout(function () { grp.classList.remove('pp-nudge'); nudged = null; }, 1800);
+        if (nudged) { clearTimeout(nudgeTimer); nudged.el.classList.remove(nudged.cue); }
+        nudged = { el: grp, cue: cue }; grp.classList.add(cue);
+        nudgeTimer = setTimeout(function () { grp.classList.remove(cue); nudged = null; }, 1800);
       }
     }
   });
