@@ -500,7 +500,10 @@
     pushHist('assistant', reply);
     addCards(data.cards, data.note);
     if (data.followups) setChips(data.followups);
-    log.scrollTop = log.scrollHeight;
+    // Keep the start of the new reply in view; cards sit below it.
+    var top = bubble && bubble.parentNode ? bubble : log.lastChild;
+    while (top && top.className && top.className.indexOf('cpal-msg bot') === -1) top = top.previousSibling;
+    log.scrollTop = top ? Math.max(0, top.offsetTop - log.offsetTop - 8) : log.scrollHeight;
     pop();
     if (voiceMode || voiceOn) speak(data.speak || reply);
     else if (talk) afterSpeak();

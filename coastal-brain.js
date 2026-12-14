@@ -315,7 +315,7 @@
     [/\bfat ?bike/, 'fat-bike-rentals'], [/\b(bike|bikes|biking|cycling)\b/, 'bike-tours'], [/\bgolf cart/, 'golf-cart-rentals'], [/\bscooter/, 'scooter-rentals'],
     [/\bsurf (lesson|lessons|school|camp|class)|learn to surf\b/, 'surf-lessons'], [/\b(fishing charter|fishing|charter|charters|deep sea)\b/, 'fishing-charters'],
     [/\b(dolphin|dolphins|wildlife|birding|bird watching|eco tour)\b/, 'wildlife-tours'], [/\bsunset (cruise|sail|boat)/, 'sunset-cruises'],
-    [/\b(river cruise|boat tour|boat ride|harbor cruise|riverboat)\b/, 'river-cruises'], [/\b(sail|sailing|sailboat)\b/, 'sailboat-rides'],
+    [/\b(river cruises?|boat tours?|boat rides?|boat trips?|harbor cruises?|riverboats?)\b/, 'river-cruises'], [/\b(sail|sailing|sailboat)\b/, 'sailboat-rides'],
     [/\b(ghost|haunted|spooky|paranormal)\b/, 'ghost-tours'], [/\b(walking tour|walking tours|history tour|food tour|pub crawl|speakeasy)\b/, 'walking-tours'],
     [/\b(museum|museums)\b/, 'museums'], [/\b(yoga|spa|massage|wellness)\b/, 'wellness'], [/\bpicnic/, 'beach-picnics'], [/\b(photographer|photo shoot|photoshoot|family photos)\b/, 'beach-photography'],
     [/\b(beach chair|beach chairs|umbrella|umbrellas)\b/, 'beach-chairs'], [/\b(film tour|movie tour|filming|film locations|one tree hill|dawsons creek)\b/, 'film-tours'],
@@ -323,6 +323,12 @@
   ];
   function catFor(s) { for (var i = 0; i < CATS.length; i++) if (CATS[i][0].test(s)) return CATS[i][1]; return ''; }
 
+  function hourOf(t) {
+    var m = /(\d{1,2})(?::(\d{2}))?\s*(am|pm)/i.exec(t || '');
+    if (!m) return -1;
+    var h = +m[1] % 12;
+    return /pm/i.test(m[3]) ? h + 12 : h;
+  }
   function eventsAnswer(idx, q, today) {
     var s = norm(q);
     var range = dateRange(q, today) || { from: today, to: addDays(today, 13), label: 'over the next two weeks' };
@@ -340,6 +346,11 @@
       var la = parseISO(a.end || a.start) - parseISO(a.start), lb = parseISO(b.end || b.start) - parseISO(b.start);
       return la - lb;
     });
+    if (range.label === 'tonight') {
+      // Tonight means the evening: keep listings at 4 PM or later, or with no set time.
+      var eve = list.filter(function (d) { var h = hourOf(d.time); return h < 0 || h >= 16; });
+      if (eve.length) list = eve;
+    }
     list.forEach(function (d) { d._today = range.from; });
     if (!list.length) {
       return { core: 'The events guide has nothing dated ' + range.label + ' yet. Listings are added as organizers publish them, so check back.', cards: [{ kind: 'link', title: 'Wilmington events', text: 'Every dated listing, by day.', url: '/events', img: '', alt: '', price: '' }, { kind: 'link', title: 'Events by month', text: 'Plan ahead by month.', url: '/events/by-month', img: '', alt: '', price: '' }], intent: 'events', results: [] };
@@ -388,7 +399,7 @@
     return { core: core, cards: top.map(card), intent: 'shop', results: list, shown: 3 };
   }
 
-  function catAnswer(idx, slug) {
+  function catAnswer(idx, slug, q) {
     var doc = null;
     idx.docs.forEach(function (d) { if (!doc && d.t === 'cat' && (d.slug === slug || d.url === '/things-to-do/' + slug)) doc = d; });
     var names = (idx.dir[slug] || []).slice(0, 4);
@@ -396,11 +407,16 @@
     var title = doc ? doc.title : slug.replace(/-/g, ' ');
     var core = '';
     if (tours.length) core = 'Bookable on ShoreList: ' + tours.slice(0, 3).map(function (t) { return t.title + (t.price ? ' (' + t.price + (t.per ? ' ' + t.per : '') + ')' : ''); }).join('; ') + '.';
-    if (names.length) core += (core ? ' ' : '') + 'The ' + title.toLowerCase() + ' page also lists local outfits like ' + listJoin(names.slice(0, 3)) + '. Check each one\'s own site for times and prices.';
+    if (names.length) core += (core ? ' ' : '') + 'The ' + title.toLowerCase() + ' page ' + (core ? 'also ' : '') + 'lists local outfits like ' + listJoin(names.slice(0, 3)) + '. Check each one\'s own site for times and prices.';
+    var extra = [];
+    if (!tours.length && /\btours?\b/.test(norm(q || ''))) {
+      extra = idx.docs.filter(function (d) { return d.t === 'tour'; }).slice(0, 2);
+      if (extra.length) core += ' Bookable on ShoreList right now: ' + extra.map(function (t) { return t.title + (t.price ? ' (' + t.price + (t.per ? ' ' + t.per : '') + ')' : ''); }).join(' and ') + '.';
+    }
     if (!core) core = (doc && doc.sub ? doc.sub + '. ' : '') + 'The ' + title.toLowerCase() + ' page has the listings ShoreList has checked.';
     var cards = [];
     if (doc) cards.push(card(doc));
-    tours.slice(0, 2).forEach(function (t) { cards.push(card(t)); });
+    tours.slice(0, 2).concat(extra).forEach(function (t) { cards.push(card(t)); });
     if (!doc) cards.push({ kind: 'link', title: 'Things to do', text: 'Tours, rentals and time outdoors.', url: '/things-to-do', img: '', alt: '', price: '' });
     return { core: core, cards: cards, intent: 'cat:' + slug, results: [] };
   }
@@ -445,8 +461,16 @@
     return null;
   }
 
-  function followups(intent, P) {
-    if (/^events/.test(intent)) return ['This weekend', 'Next week', 'Find a gift'];
+  function followups(intent, P, out) {
+    if (/^events/.test(intent)) {
+      var lab = (out && out.range && out.range.label) || '';
+      var ev = [];
+      if (out && out.results && out.shown < out.results.length) ev.push('More events');
+      ev.push(/weekend/.test(lab) && !/next/.test(lab) ? 'Next week' : 'This weekend');
+      ev.push(/tonight|today/.test(lab) ? 'Tomorrow' : 'Tonight');
+      ev.push('Find a gift');
+      return ev.slice(0, 3);
+    }
     if (intent === 'shop') return ['Under $50', 'Prints and art', 'Gift card'];
     if (/^cat:/.test(intent)) return ['Build my day', 'What\'s on tonight', 'Find a gift'];
     if (/history/.test(intent)) return ['Fort Fisher', 'The battleship', 'Walking tours'];
@@ -506,7 +530,7 @@
     if (!out && (EVENT_WORDS.test(t) || (DATE_WORDS.test(t) && /\b(do|doing|fun|going|happening|plans|anything)\b/.test(t))) && !/\b(history|weather|surf|tide|forecast)\b/.test(t) && !SHOP_WORDS.test(t.replace(/\b(christmas|holiday) (gift|gifts|present|ornament)/, ''))) out = eventsAnswer(idx, t, today);
     if (!out && /\b(gift card)\b/.test(t)) out = { core: 'The ShoreList gift card lets them choose. Pick an amount and it arrives by email.', cards: [{ kind: 'link', title: 'Gift card', text: 'Choose an amount. It arrives by email.', url: '/shop#gift-card', img: '', alt: '', price: '' }], intent: 'shop' };
     if (!out && (SHOP_WORDS.test(t) || priceCap(t))) out = shopAnswer(idx, t);
-    if (!out) { var slug = catFor(t); if (slug) out = catAnswer(idx, slug); }
+    if (!out) { var slug = catFor(t); if (slug) out = catAnswer(idx, slug, q); }
     if (!out) out = knowledgeAnswer(K, t, { live: ctx.live, catalog: ctx.catalog });
     if (!out) {
       var hits = search(idx, t, { today: today, strict: true });
@@ -540,7 +564,7 @@
       cards: cards,
       intent: out.intent,
       mood: out.mood || 'happy',
-      followups: followups(out.intent || '', P),
+      followups: followups(out.intent || '', P, out),
       note: cards.length ? 'From ShoreList pages, events and the shop.' : '',
       source: 'listings'
     };
