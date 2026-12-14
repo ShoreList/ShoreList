@@ -2,10 +2,10 @@
 // Dormant until the app ships: nothing on the website calls it, and it changes no existing function.
 //   GET  locations                      cities the app can switch between (Wilmington first)
 //   GET  places?city&kind&category&sort&limit
-//   GET  places/:id?city                one place, its live reviews and its rating
+//   GET  places/:id?city&hide          one place, its live reviews and its rating; hide = block tags, comma separated
 //   POST ask {q, city}                  concierge answer, matched from ShoreList's own listings (rules-based, labelled "Not AI")
 //   POST reviews {city, placeId, rating, text}           needs a Sign in with Apple or Google ID token
-//   POST reviews/:id/report {city, placeId}              needs a token
+//   POST reviews/:id/report {city, placeId}              needs a token; answers {block} to hide that author
 //   GET  me                             the member's own reviews, live or held (token)
 //   POST me/delete {confirm:'delete'}   deletes their reviews, booking links and account record (token)
 //   GET  availability?city&tourId&year&month             delegates to get-availability
