@@ -16,3 +16,7 @@ License texts: https://creativecommons.org/publicdomain/zero/1.0/  https://creat
 
 Weekly email band (shore-plus.js leadBar)
 sunset-gulls  /img/coast/sunset-gulls-{wide,tall}-*.{avif,webp}  RJ Brideau (ShoreList founder)  Owned by ShoreList, used with permission  Added 2026-12-03
+
+Homepage hero (index.html), added 2026-12-14
+home-wb-aerial  /assets/hero/home-wb-aerial-{960,1440,1920}.{avif,webp} and home-wb-aerial-og-1200.jpg  made from wb-aerial2 above (Island Life in Wrightsville Beach.jpg, FOCIIS Photography, CC BY-SA 4.0); resized, re-encoded, social image cropped to 1200x630. Credited on the page under the hero.
+Beach Conditions tile uses sunset-gulls (RJ Brideau, owned by ShoreList), credited in the email band on the same page.
