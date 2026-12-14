@@ -319,9 +319,9 @@ body.shop .card .ph{box-shadow:inset 0 0 0 1px transparent;transition:box-shadow
     <div class="hero-txt">
       <p class="kicker">The ShoreList Shop</p>
       <h1>Coastal apparel and gifts from Wilmington</h1>
-      <p class="lead">Goods from Wilmington&rsquo;s coast. Shop made-to-order ShoreList Originals or handpicked Gear and Home, in one bag.</p>
+      <p class="lead">Made-to-order ShoreList Originals and handpicked Gear and Home, in one bag.</p>
       <div class="hero-cta"><a class="sbtn" href="#featured" id="heroShop">Shop featured pieces</a><a class="sbtn ghost" href="#gift-card">Send a Gift Card</a><a class="sbtn ghost" href="/shop/books">Shop Books</a></div>
-      <p class="shop-trust">Free Shipping $75+ <span aria-hidden="true">&middot;</span> 10% Off Coastal Pairs <span aria-hidden="true">&middot;</span> Instant Gift Cards</p>
+      <p class="shop-trust">Free Shipping $75+ <span aria-hidden="true">&middot;</span> 10% Off Coastal Pairs<span class="trust-gc"> <span aria-hidden="true">&middot;</span> Instant Gift Cards</span></p>
       <a class="shop-welcome-inline" href="#drops">First visit? Request a 10% welcome code and coastal updates</a>
     </div>
     <figure class="hero-img"><picture><source type="image/avif" srcset="/img/shop/shorelist-photo-shore-800-86efc71a.avif 800w, /img/shop/shorelist-photo-shore-1133-526435c5.avif 1133w" sizes="(min-width:900px) 43vw, 100vw"><img src="/img/shop/shorelist-photo-shore-1133-47c0b555.webp" srcset="/img/shop/shorelist-photo-shore-800-a04ec452.webp 800w, /img/shop/shorelist-photo-shore-1133-47c0b555.webp 1133w" sizes="(min-width:900px) 43vw, 100vw" alt="Waves breaking under a peach and lavender sky, with seabirds overhead" width="1600" height="1000" fetchpriority="high" loading="eager" decoding="sync"></picture><figcaption class="hero-cr">Photo: ShoreList, all rights reserved</figcaption></figure>
@@ -1785,6 +1785,27 @@ body.shop .hero-start-h .tlink{min-height:44px;display:inline-flex;align-items:c
 body.shop .hero-start-grid .card{border:1px solid rgba(14,31,51,.12)}
 body.shop .hero-start-grid .card .ph:focus-visible,
 body.shop .hero-start-grid .card a:focus-visible{outline:3px solid #1f6e73;outline-offset:2px}
+/* Phones: the first real product comes before the decorative sky band, and the two secondary links sit on one compact row. */
+@media (max-width:599px){
+ body.shop .hero-img{order:4}
+ body.shop .hero-cta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ body.shop .hero-cta #heroShop{grid-column:1/-1}
+ body.shop .hero-cta .sbtn.ghost{min-height:44px;padding:0 8px;letter-spacing:.08em;font-size:.74rem}
+ body.shop .shop-trust{margin-top:6px;font-size:.74rem}
+ body.shop .shop-trust .trust-gc{display:none}
+ body.shop .shop-welcome-inline{display:inline;margin-top:0;font-size:.76rem;line-height:1.4}
+ body.shop .hero-txt{padding-top:8px;padding-bottom:2px}
+ body.shop .hero-start-h{margin:6px 0 6px;padding-top:6px}
+ body.shop .hero-start-grid .card .ph{aspect-ratio:1/1.05}
+ body.shop .hero-start{display:flex;flex-direction:column;margin-top:4px}
+ body.shop .hero-start>*{order:2}
+ body.shop .hero-start>.shop-stores{order:3;margin-top:16px}
+ body.shop .shop-cats{margin-top:4px}
+}
+@media (max-width:359px){
+ body.shop .hero-cta .sbtn.ghost{letter-spacing:.03em;font-size:.68rem;padding:0 4px}
+ body.shop .hero-start-grid .card .ph{aspect-ratio:1/1.12}
+}
 /* The local guide mascot remains on ShoreList exploration pages; do not overlay it on merchandise. */
 body.shop .cpal{display:none!important}
 @media(prefers-reduced-motion:reduce){
