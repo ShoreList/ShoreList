@@ -262,7 +262,17 @@
     #si-events:checked ~ .si-modes label[for="si-events"],
     #si-visit:checked ~ .si-modes label[for="si-visit"]
   ) {
-    outline: 2px solid Highlight;
-    outline-offset: -3px;
+    forced-color-adjust: none;
+    background: Highlight;
+    border-color: Highlight;
+    color: HighlightText;
+  }
+  .si .si-cinema :is(
+    #si-beach:focus-visible ~ .si-modes label[for="si-beach"],
+    #si-events:focus-visible ~ .si-modes label[for="si-events"],
+    #si-visit:focus-visible ~ .si-modes label[for="si-visit"]
+  ) {
+    outline: 2px solid CanvasText;
+    outline-offset: 3px;
   }
 }
