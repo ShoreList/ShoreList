@@ -10,7 +10,7 @@ const GUIDE_OPTIONS = [
   { title: 'ShoreList Shop', sub: 'Coastal apparel and beach gear' },
   { title: 'Shop', sub: 'Coastal apparel and beach gear' },
   { title: 'Events Guide', sub: 'Browse local events' },
-  { title: 'AI Trip Planner', sub: 'Build a coastal itinerary' },
+  { title: 'Day Planner', sub: 'Build a coastal itinerary' },
   { title: 'Browse experiences', sub: 'Browse ShoreList experiences' },
 ];
 const OPTIONS = new Map([...items, ...GUIDE_OPTIONS].map(({ title, sub }) => [title, sub]));
