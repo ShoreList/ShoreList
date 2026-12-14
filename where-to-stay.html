@@ -77,8 +77,53 @@ window.addEventListener('load',function(){
 <script data-idle="/luxe.js"></script>
 <link rel="stylesheet" href="/tokens.css"/>
 <link rel="stylesheet" href="/standard.css"/>
+<link rel="stylesheet" href="/ocean-chrome.css"/>
+<style id="lodging-glass">
+/* Lodging-only ocean glass, aligned with Events by Month. The imagery itself is unchanged. */
+body.sl-lodging.sl-std.ev-page .ev-hero .ev-jump a:first-child {
+  color: #f4f1ea !important;
+  background: #153a4c !important;
+  box-shadow: inset 0 0 0 1px #83b3b6;
+  border-radius: 999px;
+}
+body.sl-lodging .ws-list > .sl-toc {
+  gap: 6px 8px;
+  padding: 12px;
+  border: 1px solid #9fbcb9;
+  border-radius: 14px;
+  background: #e4f4f4;
+}
+body.sl-lodging .ws-list > .sl-toc::before { margin-bottom: 0; }
+body.sl-lodging.ev-page .ws-list > .sl-toc a {
+  padding: 0 12px;
+  color: #0e1f33 !important;
+  text-decoration: none;
+  border: 1px solid #9fbcb9;
+  border-radius: 999px;
+  background: #f4f1ea;
+}
+body.sl-lodging #areas,
+body.sl-lodging .ws-area { scroll-margin-top: 84px; }
+body.sl-lodging .ws-area:target .ws-head { box-shadow: inset 3px 0 0 #1f6e73; padding-inline-start: 12px; }
+body.sl-lodging .ws-best { color: #1f6e73; }
+body.sl-lodging.ev-page .fq summary::after { border-color: #1f6e73; }
+body.sl-lodging .fq details[open] summary { color: #1f6e73; }
+@media (hover: hover) and (pointer: fine) {
+  body.sl-lodging.sl-std.ev-page .ev-hero .ev-jump a:first-child:hover { background: #244b5e !important; }
+  body.sl-lodging.ev-page .ws-list > .sl-toc a:hover { border-color: #1f6e73; text-decoration: underline; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.sl-lodging .ev-hero .ev-jump a,
+  body.sl-lodging .fq summary::after { transition: none; }
+}
+@media (prefers-contrast: more), (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  body.sl-lodging .ws-list > .sl-toc,
+  body.sl-lodging.ev-page .ws-list > .sl-toc a,
+  body.sl-lodging.sl-std.ev-page .ev-hero .ev-jump a:first-child { outline: 1px solid currentColor; }
+}
+</style>
 </head>
-<body class="ev-page sl-std">
+<body class="ev-page sl-std sl-lodging">
 <a class="skip-link" href="#main">Skip to content</a>
 <nav class="ev-nav" aria-label="Primary"><a class="nav-logo" href="/" aria-label="ShoreList home">Shore<span>List</span></a><div class="nav-right"><a href="/events">Events</a><a href="/things-to-do">Things to Do</a><a href="/shore-picks">Shore Picks</a><a class="nav-book" href="/things-to-do">Book Experiences</a></div></nav>
 <main id="main">
