@@ -807,26 +807,51 @@
   window.ShoreBag = { open: openDrawer, count: count, addOut: addOut, addGoods: addGoods, mount: mount };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { mountAll(); showSetButtons(); }); else { mountAll(); showSetButtons(); }
 })();
-/* Mobile product pages: a fixed buy bar only after the main button has scrolled away. It is out of flow, so it does not move the page. */
+/* Mobile product pages: a fixed buy bar only after the buy button has scrolled away. It is out of flow, so it does not
+   move the page. With the inline picker live it keeps the shopper on ShoreList: it adds the chosen size to the bag, or
+   brings the picker back into view to choose one. Only if the picker could not load does it fall back to Shopify. */
 (function () {
   var cta = document.querySelector('.pp-buy a.nav-book.buy');
   if (!cta || !window.matchMedia) return;
   var mq = window.matchMedia('(max-width: 820px)');
-  var bar = document.createElement('a');
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var bar = document.createElement('button');
+  bar.type = 'button';
   bar.className = 'pp-buybar';
-  bar.href = cta.getAttribute('href');
-  bar.rel = 'noopener';
   bar.hidden = true;
   var price = document.getElementById('ppPrice');
-  var p = price ? price.textContent.replace(/\s+/g, ' ').trim() : '';
-  bar.textContent = p ? ('View options, ' + p) : 'View options';
   document.body.appendChild(bar);
-  function tick() {
-    if (!mq.matches) { bar.hidden = true; return; }
-    bar.hidden = cta.getBoundingClientRect().bottom > 8;
+  function picker() { return document.querySelector('.pp-buy .slbag-inl'); }
+  function goBtn(pk) { return pk && pk.querySelector('.slbag-go[data-add]'); }
+  function priceText() { return price ? price.textContent.replace(/\s+/g, ' ').trim() : ''; }
+  function paint() {
+    var pk = picker(), go = goBtn(pk), p = priceText();
+    var word = go ? (go.disabled ? go.textContent.replace(/\s+/g, ' ').trim() : 'Add to bag') : 'View options';
+    var text = p && !/^sold out$/i.test(word) ? word + ', ' + p : word;
+    if (bar.textContent !== text) bar.textContent = text;
+    return go || cta;
   }
+  function tick() {
+    var target = paint();
+    var gone = !target.isConnected || target.getBoundingClientRect().bottom <= 8;
+    var soldOut = target !== cta && target.disabled && /^\s*sold out\s*$/i.test(target.textContent || '');
+    bar.hidden = !mq.matches || !gone || soldOut;
+  }
+  bar.addEventListener('click', function () {
+    var pk = picker(), go = goBtn(pk);
+    if (!go) { window.location.assign(cta.href); return; }
+    if (!go.disabled) { go.click(); return; }
+    pk.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'center' });
+    var groups = pk.querySelectorAll('[role="group"]'), next = null;
+    for (var i = 0; i < groups.length && !next; i++) {
+      if (!groups[i].querySelector('.slbag-opt[aria-pressed="true"]')) next = groups[i].querySelector('.slbag-opt:not([disabled])');
+    }
+    if (next) next.focus({ preventScroll: true });
+  });
   window.addEventListener('scroll', tick, { passive: true });
   window.addEventListener('resize', tick);
+  document.addEventListener('slbagvariant', function () { setTimeout(tick, 0); });
+  document.addEventListener('click', function () { setTimeout(tick, 0); });
   if (mq.addEventListener) mq.addEventListener('change', tick);
   tick();
 })();
