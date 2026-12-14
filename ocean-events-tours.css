@@ -54,3 +54,57 @@ body[data-cat="walking-tours"] > nav[aria-label="Primary"] {
   }
   .ev-page .ev-hero .ev-jump a { border-color: currentColor; }
 }
+
+/* Calendar wayfinding: native links, with motion only for interactive feedback. */
+.ev-month-picker {
+  padding: clamp(12px, 3vw, 22px);
+  margin-block: 0 1.2rem;
+  border: 1px solid #9fbcb9;
+  border-radius: 18px;
+  color: #0e1f33;
+  background: #e4f4f4;
+}
+.ev-month-picker > p { margin: 0 0 .55rem; font-weight: 700; }
+.ev-month-picker > ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.ev-month-picker li { margin: 0; }
+.ev-month-picker a {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .5rem .8rem;
+  border: 1px solid #39687a;
+  border-radius: 999px;
+  color: #0e1f33;
+  background: #f8fcfc;
+  text-decoration: none;
+}
+.ev-month-picker a:focus-visible {
+  outline: 2px solid #0e1f33;
+  outline-color: #0e1f33 !important; /* Override the shared gold navigation focus on this light panel. */
+  outline-offset: 2px;
+}
+.hv-mo > h2[id^="mo-"] { scroll-margin-top: 7rem; }
+.hv-mo > h2[id^="mo-"]:target {
+  outline: 2px solid #395b68;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ev-month-picker a:hover { background: #cbe8e9; text-decoration: underline; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ev-month-picker a { transition: transform 110ms ease-out; }
+  .ev-month-picker a:active { transform: scale(.97); }
+}
+@media (forced-colors: active) {
+  .ev-month-picker a:focus-visible,
+  .hv-mo > h2[id^="mo-"]:target { outline-color: Highlight !important; }
+}
