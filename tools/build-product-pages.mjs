@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { designEssay, designWordCount } from './product-design-copy.mjs';
+import { tidySizes } from './tidy-sizes.mjs';
 
 const SITE = 'https://shorelist.net';
 const todayNY = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
@@ -37,17 +38,6 @@ const seoPath = path.join(root, 'tools', 'shop-seo.json');
 const seoProducts = fs.existsSync(seoPath) ? (JSON.parse(fs.readFileSync(seoPath, 'utf8')).products || {}) : {};
 // A price written into a sentence goes stale. The price element is the only place a number belongs.
 const stripPrice = (s) => String(s || '').replace(/,?\s*(?:from\s+)?\$\d+(?:\.\d{2})?(?=\s*[.,)]|$)/gi, '').replace(/\s{2,}/g, ' ').replace(/\s+([.,])/g, '$1').replace(/\.{2,}/g, '.').trim();
-// Shopify's SEO text can list sizes in lowercase ("sizes s, m, l, xl, 2xl, 3xl") or repeat the one capacity the name
-// already gives ("20 oz ... sizes 20oz"). The page writes sizes the way the size picker shows them, and drops the repeat.
-const SIZE_SEQ = ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL', '5XL'];
-const tidySizes = (s) => String(s || '')
-  .replace(/\b(sizes?)\s+((?:xs|s|m|l|xl|[2-5]xl)(?:,\s*(?:xs|s|m|l|xl|[2-5]xl))+)\b/gi, (all, word, list) => {
-    const z = list.split(/,\s*/).map((x) => x.toUpperCase());
-    const at = z.map((x) => SIZE_SEQ.indexOf(x));
-    const run = z.length > 2 && at.every((n, k) => k === 0 || n === at[k - 1] + 1);
-    return `${word} ${run ? `${z[0]} to ${z[z.length - 1]}` : z.join(', ')}`;
-  })
-  .replace(/(?:,\s*sizes?|\.?\s*\bsizes?)\s+(\d+)\s?oz\b(?=\s*\.|$)/gi, (all, n, at, str) => (new RegExp(`\\b${n}\\s?oz\\b`, 'i').test(str.slice(0, at)) ? '' : all));
 const handleOf = (url) => {
   const m = /\/products\/([a-z0-9-]+)/i.exec(String(url || ''));
   return m ? m[1].toLowerCase() : '';

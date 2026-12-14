@@ -1,6 +1,7 @@
 // Product pages must exist on shorelist.net, canonicalize here, and match the catalog price.
 import fs from 'node:fs';
 import vm from 'node:vm';
+import { tidySizes } from './tidy-sizes.mjs';
 
 const cat = JSON.parse(fs.readFileSync('shop-catalog.json', 'utf8'));
 const houseBook = JSON.parse(fs.readFileSync('shop-beach-house.json', 'utf8'));
@@ -34,9 +35,13 @@ for (const i of items) {
   if (!h.includes(`<link rel="canonical" href="${canon}"/>`)) bad(`${handle}: canonical is not ${canon}`);
   if (/rel="canonical" href="https:\/\/shorelist\.myshopify\.com/.test(h)) bad(`${handle}: canonical points at Shopify`);
   // Search results show this line: sizes read like the picker (S to 3XL), never lowercase codes or a repeated capacity.
+  // og:description and the Product JSON-LD description carry the same line.
   const desc = (h.match(/<meta name="description" content="([^"]*)"/) || [])[1] ?? '';
-  if (/\bsizes?\s+(?:xs|s|m|l|xl|[2-5]xl)\b/.test(desc)) bad(`${handle}: page description lists sizes in lowercase`);
-  if (/\bsizes?\s+\d+\s?oz\b/i.test(desc)) bad(`${handle}: page description repeats the capacity as a size`);
+  const descText = desc.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+  if (tidySizes(descText) !== descText) bad(`${handle}: page description has sizes in lowercase or repeats the capacity as a size`);
+  if (!h.includes(`<meta property="og:description" content="${desc}"/>`)) bad(`${handle}: og:description differs from the page description`);
+  const pld = [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => { try { return JSON.parse(m[1]); } catch { return null; } }).find((x) => x && x['@type'] === 'Product');
+  if (pld && pld.description !== descText) bad(`${handle}: Product JSON-LD description differs from the page description`);
   if (!sm.includes(`<loc>${canon}</loc>`)) bad(`${handle}: missing from sitemap`);
   const cta = h.match(/<a class="nav-book[^"]*" href="([^"]+)"[^>]*>([^<]+)<\/a>/);
   if (!h.includes(`data-slbag-pick data-handle="${handle}"`)) bad(`${handle}: no on-site color and size picker`);
@@ -333,6 +338,22 @@ for (const f of fs.readdirSync('shop/products').filter((x) => x.endsWith('.html'
     if (depth < 1) bad(`${h}: buy link sits outside the on-page picker`);
   }
 }
+// The size tidy itself, on the forms Shopify SEO text has used and the ones it must leave alone.
+for (const [from, to] of [
+  ['In blue spruce, true navy, sizes s, m, l, xl, 2xl, 3xl.', 'In blue spruce, true navy, sizes S to 3XL.'],
+  ['sizes s, m, l, xl and 2xl.', 'sizes S to 2XL.'],
+  ['sizes s and m.', 'sizes S and M.'],
+  ['sizes s, m, l, 2xl.', 'sizes S, M, L, 2XL.'],
+  ['A 20 oz bottle, made for days. Sizes 20oz.', 'A 20 oz bottle, made for days.'],
+  ['A 20 oz tumbler. In white, sizes 20oz.', 'A 20 oz tumbler. In white.'],
+  ['A 20 oz tumbler. Sizes 20oz', 'A 20 oz tumbler.'],
+  ['A 20-oz tumbler, sizes 20oz.', 'A 20-oz tumbler.'],
+  ['A 20 oz tumbler in sizes 20oz.', 'A 20 oz tumbler in sizes 20oz.'],
+  ['A tumbler, sizes 12 oz.', 'A tumbler, sizes 12 oz.'],
+  ['Tumbler in sizes 20oz, 30oz.', 'Tumbler in sizes 20oz, 30oz.'],
+  ['A small shell, sizes S to 3XL, made to order.', 'A small shell, sizes S to 3XL, made to order.'],
+  ['Three sizes or a set of all three.', 'Three sizes or a set of all three.'],
+]) if (tidySizes(from) !== to) bad(`tidySizes(${JSON.stringify(from)}) gave ${JSON.stringify(tidySizes(from))}, expected ${JSON.stringify(to)}`);
 if (fails.length) {
   console.error(fails.join('\n'));
   process.exit(1);
