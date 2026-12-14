@@ -38,6 +38,20 @@
     });
   }
 
+  /* Official NWS alerts for the beach (api.weather.gov, free, no key). A High Surf Advisory or Rip Current
+     Statement overrides the estimate, because those are the forecasters' own call. */
+  var alertCache = {};
+  function loadAlerts(b) {
+    var k = b.id, c = alertCache[k]; if (c && Date.now() - c.at < TTL) return Promise.resolve(c.list);
+    var get = fetch('https://api.weather.gov/alerts/active?point=' + b.lat + ',' + b.lon, { headers: { Accept: 'application/geo+json' } })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (x) { var list = (x.features || []).map(function (f) { return (f.properties || {}).event; }).filter(Boolean); alertCache[k] = { at: Date.now(), list: list }; return list; });
+    var cap = new Promise(function (ok) { setTimeout(function () { ok(null); }, 4000); });
+    return Promise.race([get, cap]).catch(function () { return null; });
+  }
+  var RED_ALERT = /High Surf (Warning|Advisory)|Rip Current Statement|Hurricane|Tropical Storm|Storm Surge|Tornado Warning|Severe Thunderstorm Warning/;
+  var YELLOW_ALERT = /Beach Hazards Statement|Coastal Flood|Small Craft|Gale|Wind Advisory/;
+
   // ---- flag logic (estimate) ----
   function flag(d) {
     var why = [], lvl = 0; // 0 green, 1 yellow, 2 red
@@ -49,10 +63,16 @@
     if (d.period != null && ft != null && d.period >= 10 && ft >= 2.5) up(1, 'Long-period swell, strong currents likely');
     if (d.code >= 61 && d.code < 95) up(1, 'Rain');
     if (d.waterF != null && d.waterF < 55) up(1, 'Cold water ' + Math.round(d.waterF) + '\u00b0F');
-    var risk = 'Low';
+    var risk = 'Low', ripSrc = 'estimated';
     if (ft != null && ((ft >= 3 && d.period >= 8) || ft >= 4.5)) risk = 'High'; else if (ft != null && (ft >= 2 || d.period >= 9)) risk = 'Moderate';
+    if (risk === 'High') { lvl = 2; why.unshift('High rip current risk'); } else if (risk === 'Moderate') { if (lvl < 1) lvl = 1; why.push('Moderate rip current risk'); }
+    var nws = (d.alerts || []).filter(function (e) { return RED_ALERT.test(e); })[0], nwsY = (d.alerts || []).filter(function (e) { return YELLOW_ALERT.test(e); })[0];
+    if (nws) { lvl = 2; why.unshift('NWS ' + nws + ' in effect'); if (/Surf|Rip|Hurricane|Tropical|Surge/.test(nws)) { risk = 'High'; ripSrc = 'NWS alert'; } }
+    else if (nwsY) { if (lvl < 1) lvl = 1; why.unshift('NWS ' + nwsY + ' in effect'); if (/Beach Hazards/.test(nwsY) && risk === 'Low') { risk = 'Moderate'; ripSrc = 'NWS alert'; } }
+    if (d.waterF != null && d.waterF >= 55 && d.waterF < 65) why.push('Cool water ' + Math.round(d.waterF) + '\u00b0F');
+    if (risk === 'High') why = why.filter(function (x) { return x !== 'Moderate rip current risk'; });
     if (!why.length) why.push('Calm, easy conditions');
-    return { level: ['green', 'yellow', 'red'][lvl], label: ['Green flag', 'Yellow flag', 'Red flag'][lvl], meaning: ['Low hazard', 'Moderate hazard', 'High hazard'][lvl], why: why, rip: risk };
+    return { level: ['green', 'yellow', 'red'][lvl], label: ['Green flag', 'Yellow flag', 'Red flag'][lvl], meaning: ['Low hazard', 'Moderate hazard', 'High hazard'][lvl], why: why, rip: risk, ripSrc: ripSrc, alert: nws || nwsY || null };
   }
   function surfNote(d) {
     if (d.waveFt == null) return '';
@@ -74,12 +94,12 @@
     var b = B[i], tz = '&timezone=America%2FNew_York';
     var wx = j('https://api.open-meteo.com/v1/forecast?latitude=' + b.lat + '&longitude=' + b.lon + '&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_gusts_10m,wind_direction_10m,uv_index&daily=sunrise,sunset&temperature_unit=fahrenheit&wind_speed_unit=mph&forecast_days=1' + tz);
     var mr = j('https://marine-api.open-meteo.com/v1/marine?latitude=' + b.sea[0] + '&longitude=' + b.sea[1] + '&current=wave_height,wave_period,wave_direction,sea_surface_temperature' + tz).catch(function () { return {}; });
-    return Promise.all([wx, mr, loadNoaa()]).then(function (r) {
+    return Promise.all([wx, mr, loadNoaa(), loadAlerts(b)]).then(function (r) {
       var c0 = r[0].current || {}, m = r[1].current || {}, n = r[2], now = nyNowMs();
       var d = { beach: b, temp: c0.temperature_2m, feels: c0.apparent_temperature, code: c0.weather_code, wind: c0.wind_speed_10m, gust: c0.wind_gusts_10m, windDir: c0.wind_direction_10m, uv: c0.uv_index,
         waveFt: m.wave_height != null ? m.wave_height * 3.281 : null, period: m.wave_period, waveDir: m.wave_direction,
         waterF: n && n.waterF != null ? n.waterF : (m.sea_surface_temperature != null ? m.sea_surface_temperature * 9 / 5 + 32 : null), waterSrc: n && n.waterF != null ? (b.id === 'wrightsville' ? 'NOAA station, Wrightsville Beach' : 'nearest NOAA station: Wrightsville Beach') : 'model estimate',
-        sunrise: r[0].daily && r[0].daily.sunrise && r[0].daily.sunrise[0], sunset: r[0].daily && r[0].daily.sunset && r[0].daily.sunset[0], now: now, noaa: n, tide: tideInfo(n, now), at: nyNowMs() };
+        sunrise: r[0].daily && r[0].daily.sunrise && r[0].daily.sunrise[0], sunset: r[0].daily && r[0].daily.sunset && r[0].daily.sunset[0], now: now, noaa: n, alerts: r[3] || [], tide: tideInfo(n, now), at: nyNowMs() };
       d.flag = flag(d); d.surf = surfNote(d); cache[i] = { at: Date.now(), d: d }; return d;
     });
   }
@@ -87,11 +107,12 @@
   function summary(d) { return d.beach.name + ': ' + Math.round(d.temp) + 'F ' + wxWord(d.code) + ', wind ' + Math.round(d.wind) + ' mph gusting ' + Math.round(d.gust || d.wind) + ', surf ' + (d.waveFt != null ? d.waveFt.toFixed(1) + ' ft at ' + Math.round(d.period || 0) + 's' : 'n/a') + ', water ' + (d.waterF != null ? Math.round(d.waterF) + 'F' : 'n/a') + ', tide ' + (d.tide && d.tide.next ? (d.tide.rising ? 'rising to high' : 'falling to low') + ' at ' + t12(d.tide.next.t) : 'n/a') + ', estimated ' + d.flag.label + ' (' + d.flag.why.join('; ') + ')'; }
   function template(d) {
     var lv = d.flag.level, i = Math.max(0, B.indexOf(d.beach)), ft = d.waveFt != null ? d.waveFt.toFixed(1) + ' ft' : 'low surf';
-    var why = (d.flag.why[0] || '').toLowerCase(), cold = d.waterF != null && d.waterF < 65, w = Math.round(d.wind || 0), wf = d.waterF != null ? Math.round(d.waterF) + '\u00b0F' : '';
+    var why = d.flag.alert ? 'a National Weather Service ' + d.flag.alert + ' is in effect' : (d.flag.why[0] || '').toLowerCase(), cold = d.waterF != null && d.waterF < 65, w = Math.round(d.wind || 0), wf = d.waterF != null ? Math.round(d.waterF) + '\u00b0F' : '';
     var mo = +new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', month: 'numeric' }).format(new Date());
     var g = mo >= 5 && mo <= 9 ? ' Swim near a lifeguard stand.' : ' Most lifeguards are off duty outside summer, so never swim alone.';
-    if (lv === 'red') return ['Stay out of the water today (' + why + '). Keep to the sand.', 'Not a swim day here (' + why + '). A walk along the strand is the better plan.', 'Rough at Kure today (' + why + '). Watch from the pier or the sand.'][i];
-    if (lv === 'yellow') return ['Swim with care today (' + why + ') and stay close to shore.', 'Some caution here (' + why + '). Keep to waist depth.', 'Mixed at Kure (' + why + '). Shallow water only.'][i] + g;
+    var cw = cold && wf ? ' The water is ' + wf + ', so wear a wetsuit if you go in.' : '';
+    if (lv === 'red') return ['Stay out of the water today (' + why + '). Keep to the sand.', 'Not a swim day here (' + why + '). A walk along the strand is the better plan.', 'Rough at Kure today (' + why + '). Watch from the pier or the sand.'][i] + (cold && wf ? ' The water is ' + wf + ' as well.' : '');
+    if (lv === 'yellow') return ['Swim with care today (' + why + ') and stay close to shore.', 'Some caution here (' + why + '). Keep to waist depth.', 'Mixed at Kure (' + why + '). Shallow water only.'][i] + cw + g;
     if (cold && d.waveFt == null) return ['Wind ' + w + ' mph and the water is ' + wf + '. Wetsuit weather, or a beach walk.', 'A cold ' + wf + ' in the water today. Good for a long walk on the strand.', 'Water at ' + wf + ' today. A fine day for the pier and the sand.'][i];
     if (cold) return ['Surf ' + ft + ' and wind ' + w + ' mph, but the water is ' + wf + '. Wetsuit weather, or a beach walk.', 'Quiet water at ' + ft + ', and a cold ' + wf + '. Good for a long walk on the strand.', 'Calm at ' + ft + ' with ' + wf + ' water. A fine day for the pier and the sand.'][i];
     if (d.waveFt == null) return ['Light wind at ' + w + ' mph today.', 'Gentle conditions and ' + w + ' mph wind.', 'Calm conditions, with the pier close by.'][i] + g;
@@ -135,7 +156,7 @@
       '<div><dt>Water</dt><dd>' + (d.waterF != null ? Math.round(d.waterF) + '&deg;F' : 'n/a') + '<small>' + esc(d.waterSrc) + '</small></dd></div>' +
       '<div><dt>Surf</dt><dd>' + (d.waveFt != null ? d.waveFt.toFixed(1) + ' ft' : 'n/a') + '<small>' + esc(d.surf) + '</small></dd></div>' +
       '<div><dt>Wind</dt><dd>' + Math.round(d.wind) + ' mph<small>' + esc(compass(d.windDir)) + (d.gust ? ', gusts ' + Math.round(d.gust) : '') + '</small></dd></div>' +
-      '<div><dt>Rip risk</dt><dd>' + esc(d.flag.rip) + '<small>estimated</small></dd></div>' +
+      '<div><dt>Rip risk</dt><dd>' + esc(d.flag.rip) + '<small>' + esc(d.flag.ripSrc || 'estimated') + '</small></dd></div>' +
       '<div><dt>UV now</dt><dd>' + (d.uv != null ? Math.round(d.uv) : 'n/a') + '<small>' + (d.sunset ? 'sunset ' + t12(new Date(d.sunset).getTime()) : '') + '</small></dd></div></dl>' +
       (noTide ? '' : tideBlock(d)) + '</article>';
   }
