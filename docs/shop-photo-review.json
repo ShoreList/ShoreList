@@ -1739,5 +1739,43 @@
         "scaleRatio": 0.7
       }
     ]
+  },
+  "audit20261214": {
+    "scope": "Real Shopify listing photos added as product-page galleries (styled:false). Front photo unchanged. No generated imagery.",
+    "ownerApproval": {
+      "reviewer": "RJ (owner)",
+      "approved": true,
+      "evidence": "RJ, 2026-12-14 01:59 UTC, timeline message cmsg_015GPvTDeetrZ137yUSqApTf2J1S5tXHC6jrEy96mcCq9i: 'if they pass your audits its good enough. dont let anything low quality get rhrough'",
+      "condition": "Only sets that pass the independent audit ship."
+    },
+    "independentReview": {
+      "reviewer": "Independent Claude reviewer (did not choose the photos)",
+      "blind": true,
+      "passMark": 8,
+      "evidence": "Review page: PR #658 deploy preview, shop-photo-review-2026-12-14.html"
+    },
+    "shipped": [
+      "carolina-beach-lifeguard-stand-embroidered-crewneck-sweatshirt",
+      "carolina-beach-lifeguard-stand-printed-garment-dyed-tee (lifestyle crop dropped)",
+      "kure-beach-lifeguard-stand-printed-garment-dyed-tee (folded crop dropped)",
+      "sea-oats-carolina-coast-printed-garment-dyed-tee",
+      "carolina-beach-scallop-shell-printed-crewneck-sweatshirt",
+      "kure-beach-scallop-shell-printed-canvas-tote-bag (second blank-back photo dropped)",
+      "kure-beach-sanderling-printed-garment-dyed-tee",
+      "wrightsville-beach-scallop-shell-printed-garment-dyed-tee",
+      "wrightsville-beach-sailfish-printed-garment-dyed-tee",
+      "blue-crab-carolina-coast-insulated-stainless-water-bottle-20-oz (mirror side view dropped)"
+    ],
+    "held": {
+      "carolina-beach-megalodon-tooth-printed-crewneck-sweatshirt": "6/10: front and plain back only; needs a detail or on-model photo",
+      "kure-beach-sea-turtle-printed-crewneck-sweatshirt": "6/10: front and plain back only",
+      "wrightsville-beach-sailfish-printed-crewneck-sweatshirt": "6/10: front and plain back only, tiny print",
+      "sea-oats-carolina-coast-insulated-stainless-tumbler-20-oz": "6/10: extra views mostly blank",
+      "daymark-blue-crab-crewneck": "5/10: lifestyle photo shows a cream garment, not white",
+      "daymark-corduroy-cap-wrightsville-beach": "white embroidery on navy (brand rule)",
+      "the-blue-crab-corduroy-cap-kure-beach": "white embroidery on navy (brand rule)",
+      "daymark-cuffed-beanie-wrightsville-beach": "white embroidery on navy (brand rule), only 2 photos",
+      "the-blue-crab-cuffed-beanie-kure-beach": "white embroidery on navy (brand rule)"
+    }
   }
 }
