@@ -363,7 +363,7 @@ for (const [from, to] of [
 for (const m of fs.readFileSync('shop/collections/gifts-under-50.html', 'utf8').matchAll(/<span class="gg-line">([^<]*)<\/span>/g)) {
   const line = m[1].replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
   if (tidySizes(line) !== line) bad(`gifts-under-50: card line has sizes in lowercase or repeats the capacity: ${line}`);
-  if (line.length > 180 || !/[.!?]["')\]\u201d]?$/.test(line)) bad(`gifts-under-50: card line is over 180 characters or stops partway through a sentence: ${line}`);
+  if (line.length > 180 || !/[.!?]["')\]\u201d\u2019]?$/.test(line)) bad(`gifts-under-50: card line is over 180 characters or stops partway through a sentence: ${line}`);
 }
 // Long gift lines end on the last whole sentence that fits, never partway through one.
 const towel = houseBook.items.find((i) => handleOf(i.url) === 'ahlat-cotton-linen-towel');
@@ -399,6 +399,9 @@ for (const [from, to] of [
   ['A flat woven peshtemal in off-white cotton and linen with a hand-knotted fringe on each end, a full 6 ft. Turkish towel for the beach and the bath, woven by hand on old looms in Antioch, Turkey, and folded small for the tote.', 'A flat woven peshtemal in off-white cotton and linen with a hand-knotted fringe on each end, a full 6 ft. Turkish towel for the beach and the bath.'],
   ['A '.repeat(35) + 'tee in navy, white and', 'A '.repeat(35) + 'tee in navy, white.'],
   ['A '.repeat(60) + 'mug that is safe in the dishwasher but never ' + 'z'.repeat(60), 'A '.repeat(60) + 'mug that is safe in the dishwasher.'],
+  ['A navy cap embroidered for Wrightsville Beach. Printed for the crew of the U.S. Coast Guard Station Wrightsville Beach and everyone who watches the inlet at dawn, made to order by ShoreList in small batches.', 'A navy cap embroidered for Wrightsville Beach. Printed for the crew of the U.S. Coast Guard Station Wrightsville Beach and everyone who watches the inlet at dawn.'],
+  ['A soft cotton tee printed with the brown pelican that patrols the pier, a gift for anyone who loves the N.C. Aquarium at Fort Fisher and the quiet south end of Pleasure Island, made to order by ShoreList.', 'A soft cotton tee printed with the brown pelican that patrols the pier, a gift for anyone who loves the N.C. Aquarium at Fort Fisher and the quiet south end of Pleasure Island.'],
+  ['A '.repeat(60) + 'walk near Ft. ' + 'z'.repeat(60), 'A '.repeat(60) + 'walk.'],
   [tidySizes(towel?.meta || ''), 'A flat woven Turkish peshtemal in off-white cotton and linen with a fine charcoal pinstripe and hand-knotted fringe, woven in Antioch, Turkey.'],
 ]) if (fitLine(from) !== to) bad(`fitLine(${JSON.stringify(from)}) gave ${JSON.stringify(fitLine(from))}, expected ${JSON.stringify(to)}`);
 // Never over 180 characters, whatever the input, with a space or a period at each spot near the limit.
@@ -406,7 +409,7 @@ const longs = ['Short one. ' + 'word '.repeat(50), 'x'.repeat(300)];
 for (let len = 180; len <= 200; len++) for (let at = 170; at < len; at++) for (const mark of [' ', '. ', '. W']) longs.push(('W' + 'w'.repeat(at - 1) + mark + 'w'.repeat(len)).slice(0, len));
 for (const s of longs.filter((t) => t.trim().length >= 180)) {
   const out = fitLine(s);
-  if (out.length > 180 || !/[.!?]["')\]\u201d]?$/.test(out)) bad(`fitLine left a line over 180 characters or without an end: ${out.length} ${out.slice(-40)}`);
+  if (out.length > 180 || !/[.!?]["')\]\u201d\u2019]?$/.test(out)) bad(`fitLine left a line over 180 characters or without an end: ${out.length} ${out.slice(-40)}`);
 }
 if (fails.length) {
   console.error(fails.join('\n'));

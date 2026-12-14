@@ -27,6 +27,8 @@ export function fitLine(s, max = 180) {
     if (stop > max) break;
     const before = s.slice(0, m.index);
     if (m[0][0] === '.' && SHORT.test(before)) continue;
+    // Dotted short forms like "N.C." or "U.S." never end a sentence.
+    if (m[0][0] === '.' && /\.\p{Lu}$/u.test(before)) continue;
     if (m[0][0] === '.' && /(?:^|\s)\p{Lu}$/u.test(before) && (/^\s+\p{Lu}\./u.test(s.slice(stop)) || /(?:^|\s)\p{Lu}\.\s+\p{Lu}$/u.test(before))) continue;
     end = stop;
   }
