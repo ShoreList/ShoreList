@@ -33,6 +33,8 @@
     /* One slow or failed point shouldn't hide alerts from the others; only a total failure shows the error. */
     Promise.all(points.map(function (pt) { return get(pt).catch(function () {}); })).then(function () {
       if (!ok) throw new Error('none');
+      /* Keep the list open across the 10 minute refresh if the reader opened it */
+      var wasOpen = !!box.querySelector('details[open]');
       box.textContent = '';
       box.className = 'wx-al';
       var list = Object.keys(byEvent).map(function (k) { return byEvent[k]; });
@@ -47,9 +49,22 @@
       }
       var warn = list.some(function (p) { return /Warning/.test(p.event); });
       box.className = 'wx-al ' + (warn ? 'warn' : 'adv');
+      /* A short summary that keeps the same height as the text it replaces, so the page below doesn't jump as alerts load on a phone.
+         Times and areas open on a tap. */
+      var det = document.createElement('details');
+      det.className = 'wx-ald';
+      if (wasOpen) det.open = true;
+      var sum = document.createElement('summary');
       var head = document.createElement('strong');
-      head.textContent = list.length === 1 ? 'National Weather Service alert in effect' : list.length + ' National Weather Service alerts in effect';
-      box.appendChild(head);
+      head.textContent = list.length === 1 ? 'National Weather Service alert: ' : list.length + ' National Weather Service alerts: ';
+      sum.appendChild(head);
+      var names = list.slice(0, 3).map(function (p) { return p.event; });
+      sum.appendChild(document.createTextNode(names.join(', ') + (list.length > 3 ? ' and ' + (list.length - 3) + ' more' : '') + '. '));
+      var more = document.createElement('span');
+      more.className = 'wx-ald-more';
+      more.textContent = list.length === 1 ? 'Time and area' : 'Times and areas';
+      sum.appendChild(more);
+      det.appendChild(sum);
       var ul = document.createElement('ul');
       list.slice(0, 6).forEach(function (p) {
         var li = document.createElement('li');
@@ -68,12 +83,15 @@
         if (areas.length) { var ar = document.createElement('small'); ar.className = 'wx-al-area'; ar.textContent = 'Area: ' + areas.slice(0, 4).join(', ') + (areas.length > 4 ? ' and ' + (areas.length - 4) + ' more' : '') + '.'; li.appendChild(ar); }
         ul.appendChild(li);
       });
-      box.appendChild(ul);
-      if (list.length > 6) box.appendChild(document.createTextNode((list.length - 6) + ' more. '));
-      if (missed) box.appendChild(document.createTextNode('Some areas could not be checked just now. '));
-      box.appendChild(document.createTextNode('Full details from '));
-      box.appendChild(link('NWS Wilmington'));
-      box.appendChild(document.createTextNode('.'));
+      det.appendChild(ul);
+      var foot = document.createElement('p');
+      if (list.length > 6) foot.appendChild(document.createTextNode((list.length - 6) + ' more. '));
+      if (missed) foot.appendChild(document.createTextNode('Some areas could not be checked just now. '));
+      foot.appendChild(document.createTextNode('Full details from '));
+      foot.appendChild(link('NWS Wilmington'));
+      foot.appendChild(document.createTextNode('.'));
+      det.appendChild(foot);
+      box.appendChild(det);
     }).catch(function () {
       box.textContent = '';
       box.className = 'wx-al';
