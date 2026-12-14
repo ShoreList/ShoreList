@@ -56,6 +56,24 @@
     alertsP = Promise.race([all, cap]).then(function (v) { if (v == null) alertsAt = 0; return v; });
     return alertsP;
   }
+  /* Official daily rip current risk from the NWS Wilmington surf zone forecast (issued about April to October).
+     Read from the New Hanover beaches segment (NCZ108). Used only when issued in the last 30 hours, and it can
+     only raise the estimate, never lower it. Any failure leaves the estimate as it is. */
+  var srfP = null, srfAt = 0;
+  function loadSrf() {
+    if (srfP && Date.now() - srfAt < 60 * 60000) return srfP;
+    srfAt = Date.now();
+    var H = { headers: { Accept: 'application/ld+json' } };
+    var p = fetch('https://api.weather.gov/products/types/SRF/locations/ILM', H).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (x) {
+      var g = (x['@graph'] || [])[0]; if (!g || !g.id || !(Date.now() - Date.parse(g.issuanceTime) < 30 * 3600000)) return null;
+      return fetch('https://api.weather.gov/products/' + encodeURIComponent(g.id), H).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (y) {
+        var seg = String(y.productText || '').split('$$').filter(function (t) { return /NCZ108/.test(t); })[0], m = seg && seg.match(/Rip Current Risk\*?\.+\s*(Low|Moderate|High)\b/i);
+        return m ? m[1].charAt(0).toUpperCase() + m[1].slice(1).toLowerCase() : null;
+      });
+    }).catch(function () { return null; });
+    var cap = new Promise(function (ok) { setTimeout(function () { ok(null); }, 4000); });
+    srfP = Promise.race([p, cap]); return srfP;
+  }
   var RED_ALERT = /^(High Surf (Warning|Advisory)|Rip Current Statement|Tsunami (Warning|Advisory)|(Hurricane|Tropical Storm|Storm Surge|Tornado|Severe Thunderstorm|Extreme Wind) Warning)$/;
   var YELLOW_ALERT = /^(Beach Hazards Statement|Coastal Flood (Warning|Advisory)|Wind Advisory|High Wind Warning|Tsunami Watch|(Hurricane|Tropical Storm|Storm Surge|Tornado|Severe Thunderstorm) Watch)$/;
 
@@ -76,6 +94,8 @@
     if (ft == null) { risk = 'Unknown'; ripSrc = 'no surf data'; gaps.push('surf'); why.unshift('Surf data unavailable'); }
     if (g == null) { gaps.push('wind'); why.push('Wind data unavailable'); }
     if (gaps.length && lvl < 1) lvl = 1;
+    var R = { Low: 0, Moderate: 1, High: 2 };
+    if (d.srf && R[d.srf] != null && (risk === 'Unknown' || R[d.srf] >= R[risk])) { risk = d.srf; ripSrc = 'NWS surf zone forecast'; }
     if (risk === 'High') { lvl = 2; why.unshift('High rip current risk'); } else if (risk === 'Moderate') { if (lvl < 1) lvl = 1; why.push('Moderate rip current risk'); }
     var reds = (d.alerts || []).filter(function (e) { return RED_ALERT.test(e); }), nws = reds.filter(function (e) { return /Surf|Rip/.test(e); })[0] || reds[0], nwsY = (d.alerts || []).filter(function (e) { return YELLOW_ALERT.test(e); })[0];
     if (nws) { lvl = 2; why.unshift('NWS ' + nws + ' in effect'); if (/^Rip Current/.test(nws)) { risk = 'High'; ripSrc = 'NWS rip current statement'; } else if (/^(High Surf|Hurricane|Tropical|Storm Surge|Tsunami)/.test(nws)) { risk = 'High'; ripSrc = 'implied by NWS ' + nws.replace(/ (Warning|Advisory)$/, '').toLowerCase() + ' alert'; } }
@@ -83,8 +103,8 @@
     if (risk === 'High' && why.indexOf('High rip current risk') < 0) why.splice(nws ? 1 : 0, 0, 'High rip current risk');
     else if (risk === 'Moderate' && why.indexOf('Moderate rip current risk') < 0) why.push('Moderate rip current risk');
     if (risk === 'High') why = why.filter(function (x) { return x !== 'Moderate rip current risk'; });
+    if (d.alertsChecked === false) { why.push('Official NWS alerts not checked just now'); if (lvl < 1) lvl = 1; }
     if (!why.length) why.push('Calm, easy conditions');
-    if (d.alertsChecked === false) why.push('Official NWS alerts not checked just now');
     return { level: ['green', 'yellow', 'red'][lvl], label: ['Green flag', 'Yellow flag', 'Red flag'][lvl], meaning: ['Low hazard', 'Moderate hazard', 'High hazard'][lvl], why: why, rip: risk, ripSrc: ripSrc, alert: nws || nwsY || null, incomplete: gaps.length > 0 };
   }
   function surfNote(d) {
@@ -107,14 +127,17 @@
     var b = B[i], tz = '&timezone=America%2FNew_York';
     var wx = j('https://api.open-meteo.com/v1/forecast?latitude=' + b.lat + '&longitude=' + b.lon + '&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_gusts_10m,wind_direction_10m,uv_index&daily=sunrise,sunset&temperature_unit=fahrenheit&wind_speed_unit=mph&forecast_days=1' + tz);
     var mr = j('https://marine-api.open-meteo.com/v1/marine?latitude=' + b.sea[0] + '&longitude=' + b.sea[1] + '&current=wave_height,wave_period,wave_direction,sea_surface_temperature' + tz).catch(function () { return {}; });
-    return Promise.all([wx, mr, loadNoaa(), loadAlerts()]).then(function (r) {
+    return Promise.all([wx, mr, loadNoaa(), loadAlerts(), loadSrf()]).then(function (r) {
       var c0 = r[0].current || {}, m = r[1].current || {}, n = r[2], now = nyNowMs();
+      /* The same 3 hour rule for wind, and for the NOAA water reading (an old one falls back to the labeled model value) */
+      if (!c0.time || Math.abs(now - nyIso(c0.time)) > 3 * 3600000) { c0 = { temperature_2m: c0.temperature_2m, apparent_temperature: c0.apparent_temperature, weather_code: c0.weather_code, uv_index: c0.uv_index }; }
+      if (n && (n.waterAt == null || !(Math.abs(now - n.waterAt) <= 3 * 3600000))) n = Object.assign({}, n, { waterF: null });
       /* Fail closed: a marine reading more than 3 hours from now is stale, so it counts as missing */
       if (!m.time || Math.abs(now - nyIso(m.time)) > 3 * 3600000 || typeof m.wave_height !== 'number') m = {};
       var d = { beach: b, temp: c0.temperature_2m, feels: c0.apparent_temperature, code: c0.weather_code, wind: c0.wind_speed_10m, gust: c0.wind_gusts_10m, windDir: c0.wind_direction_10m, uv: c0.uv_index,
         waveFt: m.wave_height != null ? m.wave_height * 3.281 : null, period: m.wave_period, waveDir: m.wave_direction,
         waterF: n && n.waterF != null ? n.waterF : (m.sea_surface_temperature != null ? m.sea_surface_temperature * 9 / 5 + 32 : null), waterSrc: n && n.waterF != null ? (b.id === 'wrightsville' ? 'NOAA station, Wrightsville Beach' : 'nearest NOAA station: Wrightsville Beach') : 'model estimate',
-        sunrise: r[0].daily && r[0].daily.sunrise && r[0].daily.sunrise[0], sunset: r[0].daily && r[0].daily.sunset && r[0].daily.sunset[0], now: now, noaa: n, alerts: r[3] || [], tide: tideInfo(n, now), at: nyNowMs() };
+        sunrise: r[0].daily && r[0].daily.sunrise && r[0].daily.sunrise[0], sunset: r[0].daily && r[0].daily.sunset && r[0].daily.sunset[0], now: now, noaa: n, alerts: r[3] || [], tide: tideInfo(n, now), srf: r[4], at: nyNowMs() };
       d.alertsChecked = r[3] != null; d.flag = flag(d); d.surf = surfNote(d); cache[i] = { at: Date.now() - (d.alertsChecked ? 0 : TTL - 60000), d: d }; return d;
     });
   }
@@ -127,6 +150,7 @@
     var g = mo >= 5 && mo <= 9 ? ' Swim near a lifeguard stand.' : ' Most lifeguards are off duty outside summer, so never swim alone.';
     var cw = cold && wf ? ' The water is ' + wf + ', so wear a wetsuit if you go in.' : '';
     if (d.flag.incomplete && lv !== 'red') return 'Some live surf or wind readings are missing right now, so this is not a full estimate. Go by the flags posted on the beach and the National Weather Service Wilmington beach forecast.';
+    if (d.alertsChecked === false && lv !== 'red' && d.flag.why.length === 1) return 'Official National Weather Service alerts could not be checked just now, so this is not a full estimate. Go by the flags posted on the beach.';
     if (lv === 'red') return ['Stay out of the water today (' + why + '). Keep to the sand.', 'Not a swim day here (' + why + '). A walk along the strand is the better plan.', 'Rough at Kure today (' + why + '). Watch from the pier or the sand.'][i] + (cold && wf ? ' The water is ' + wf + ' as well.' : '');
     if (lv === 'yellow') return ['Swim with care today (' + why + ') and stay close to shore.', 'Some caution here (' + why + '). Keep to waist depth.', 'Mixed at Kure (' + why + '). Shallow water only.'][i] + cw + g;
     if (cold && d.waveFt == null) return ['Wind ' + w + ' mph and the water is ' + wf + '. Wetsuit weather, or a beach walk.', 'A cold ' + wf + ' in the water today. Good for a long walk on the strand.', 'Water at ' + wf + ' today. A fine day for the pier and the sand.'][i];
@@ -191,9 +215,9 @@
         ds.map(function (d) { return card(d, once, shared); }).join('') + (once ? '<section class="bw-tide" aria-label="Tide for all three beaches"><h3>Tide, all three beaches</h3>' + tideBlock(ds[0], true) + '</section>' : '') + '<p class="bwn">Flags shown are ShoreList estimates from live wave, wind and weather data. They are not official lifeguard flags. Always follow the flags and instructions posted on the beach and never swim alone. Water temperature is measured at the NOAA station on Johnnie Mercer Pier unless marked model estimate. Surf height and period are forecast model values from Open-Meteo, not buoy readings. From April to October the National Weather Service also posts an official daily rip current risk in its <a href="https://forecast.weather.gov/product.php?site=ilm&amp;issuedby=ILM&amp;product=SRF">surf zone forecast</a>. ' + (ds.some(function (x) { return x.flag.incomplete; }) ? 'Some live readings are missing right now. Check the <a href="https://www.weather.gov/ilm/">National Weather Service Wilmington</a> beach and surf forecast. ' : '') + 'Data: NOAA, Open-Meteo, National Weather Service alerts' + (ds.some(function (x) { return !x.alertsChecked; }) ? ' (could not be reached just now, so official alerts are not counted in these flags)' : '') + '.</p>';
       if (ds.some(function (x) { return !x.alertsChecked; })) { try { document.dispatchEvent(new Event('beachwx:alertsmissed')); } catch (e) {} }
       var live = ds[0];
-      if (live) window.__slSea = { wind: live.wind || 0, wave: live.waveFt || 0, tide: live.tide && live.tide.height };
+      if (live) { window.__slSea = { wind: live.wind || 0, wave: live.waveFt || 0, tide: live.tide && live.tide.height, level: ds.reduce(function (a, x) { return ['green', 'yellow', 'red'].indexOf(x.flag.level) > ['green', 'yellow', 'red'].indexOf(a) ? x.flag.level : a; }, 'green'), waterF: live.waterF }; try { document.dispatchEvent(new Event('beachwx:ready')); } catch (e) {} }
       // The summary line is rule-based (template). No automatic AI calls on page view.
-    }).catch(function () { el.classList.remove('bw-loading'); el.innerHTML = '<p class="bwn">Live conditions are unavailable right now. Check the posted beach flags.</p>'; });
+    }).catch(function () { el.classList.remove('bw-loading'); el.innerHTML = '<p class="bwn">Live conditions are unavailable right now. Follow the flags posted on the beach, and check the <a href="https://www.weather.gov/ilm/">National Weather Service Wilmington</a> forecast and, from April to October, its <a href="https://forecast.weather.gov/product.php?site=ilm&amp;issuedby=ILM&amp;product=SRF">surf zone forecast</a>.</p>'; });
   }
   window.ShoreWX = { get: get, beaches: B, summary: summary, flag: flag };
   function init() {
@@ -217,7 +241,12 @@
     /* The hero location buttons on the weather page pick the same beach here */
     var hero = document.getElementById('wxTabs');
     if (hero) hero.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('button[data-i]'), i = b ? +b.getAttribute('data-i') - 1 : -1; if (B[i]) reports.forEach(function (el) { if (el.getAttribute('data-beachwx-tide') === 'once') pick(el, B[i].id); }); });
-    setInterval(function () { if (!document.hidden) mounted.forEach(mount); }, TTL);
+    var lastRun = Date.now();
+    function refresh() { lastRun = Date.now(); mounted.forEach(mount); }
+    setInterval(function () { if (!document.hidden) refresh(); }, TTL);
+    /* A phone tab that comes back after a while gets fresh flags at once, not the old ones */
+    document.addEventListener('visibilitychange', function () { if (!document.hidden && Date.now() - lastRun >= TTL) refresh(); });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) refresh(); });
     // When official alerts could not be reached, try again after a minute instead of waiting the full refresh.
     var retried = 0;
     document.addEventListener('beachwx:alertsmissed', function () { if (retried++ < 3) setTimeout(function () { if (!document.hidden) mounted.forEach(mount); }, 61000); });
