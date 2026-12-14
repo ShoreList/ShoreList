@@ -3,20 +3,7 @@
   var box = document.getElementById('wxAlerts');
   if (!box || !window.fetch) return;
   var points = ['34.2257,-77.9447', '34.2085,-77.7964', '34.0352,-77.8936', '33.9968,-77.9072'];
-  var seen = {}, list = [];
-  var ok = 0, okPts = {};
-  function get(pt) {
-    return fetch('https://api.weather.gov/alerts/active?point=' + pt, { headers: { Accept: 'application/geo+json' } })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); ok++; okPts[pt] = 1; return r.json(); })
-      .then(function (j) {
-        (j.features || []).forEach(function (f) {
-          var p = f.properties || {};
-          if (!p.event || seen[p.id || f.id]) return;
-          seen[p.id || f.id] = 1;
-          list.push(p);
-        });
-      });
-  }
+  var TTL = 10 * 60000, lastRun = 0, busy = false;
   function link(text) {
     var a = document.createElement('a');
     a.href = 'https://www.weather.gov/ilm/';
@@ -24,63 +11,96 @@
     a.textContent = text;
     return a;
   }
-  /* One slow or failed point shouldn't hide alerts from the others; only a total failure shows the error. */
-  Promise.all(points.map(function (pt) { return get(pt).catch(function () {}); })).then(function () {
-    if (!ok) throw new Error('none');
-    box.textContent = '';
-    var missed = points.filter(function (pt) { return !okPts[pt]; }).length;
-    var rank = function (e) { return /Warning/.test(e) ? 0 : /Watch/.test(e) ? 1 : /Advisory/.test(e) ? 2 : 3; };
-    list.sort(function (a, b) { return rank(a.event) - rank(b.event); });
-    if (!list.length) {
-      box.appendChild(document.createTextNode(missed ? 'No National Weather Service alerts found, but ' + (missed === 1 ? 'one of the four areas' : missed + ' of the four areas') + ' could not be checked just now. See ' : 'No National Weather Service watches, warnings or advisories for Wilmington or the beaches right now. Source: '));
+  function endOf(p) { var e = Date.parse(p.ends || p.expires || ''); return isNaN(e) ? 0 : e; }
+  function run() {
+    if (busy) return; busy = true; lastRun = Date.now();
+    /* The same alert type is often issued for several zones with different end times; show it once, with the latest end */
+    var byEvent = {}, ok = 0, okPts = {};
+    function get(pt) {
+      return fetch('https://api.weather.gov/alerts/active?point=' + pt, { headers: { Accept: 'application/geo+json' }, cache: 'no-store' })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); ok++; okPts[pt] = 1; return r.json(); })
+        .then(function (j) {
+          (j.features || []).forEach(function (f) {
+            var p = f.properties || {};
+            if (!p.event) return;
+            var had = byEvent[p.event];
+            if (!had || endOf(p) > endOf(had)) byEvent[p.event] = p;
+          });
+        });
+    }
+    /* One slow or failed point shouldn't hide alerts from the others; only a total failure shows the error. */
+    Promise.all(points.map(function (pt) { return get(pt).catch(function () {}); })).then(function () {
+      if (!ok) throw new Error('none');
+      box.textContent = '';
+      box.className = 'wx-al';
+      var list = Object.keys(byEvent).map(function (k) { return byEvent[k]; });
+      var missed = points.filter(function (pt) { return !okPts[pt]; }).length;
+      var rank = function (e) { return /Warning/.test(e) ? 0 : /Watch/.test(e) ? 1 : /Advisory/.test(e) ? 2 : 3; };
+      list.sort(function (a, b) { return rank(a.event) - rank(b.event); });
+      if (!list.length) {
+        box.appendChild(document.createTextNode(missed ? 'No National Weather Service alerts found, but ' + (missed === 1 ? 'one of the four areas' : missed + ' of the four areas') + ' could not be checked just now. See ' : 'No National Weather Service watches, warnings or advisories for Wilmington or the beaches right now. Source: '));
+        box.appendChild(link('NWS Wilmington'));
+        box.appendChild(document.createTextNode('.'));
+        return;
+      }
+      var warn = list.some(function (p) { return /Warning/.test(p.event); });
+      box.className = 'wx-al ' + (warn ? 'warn' : 'adv');
+      var head = document.createElement('strong');
+      head.textContent = list.length === 1 ? 'National Weather Service alert in effect' : list.length + ' National Weather Service alerts in effect';
+      box.appendChild(head);
+      var ul = document.createElement('ul');
+      list.slice(0, 6).forEach(function (p) {
+        var li = document.createElement('li');
+        var ev = document.createElement('strong');
+        ev.textContent = p.event + ': ';
+        li.appendChild(ev);
+        var end = p.ends || p.expires, when = '';
+        if (end) {
+          try {
+            when = 'in effect until ' + new Date(end).toLocaleString('en-US', { timeZone: 'America/New_York', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' ET.';
+          } catch (e) { when = ''; }
+        }
+        li.appendChild(document.createTextNode(when || p.headline || p.areaDesc || ''));
+        ul.appendChild(li);
+      });
+      box.appendChild(ul);
+      if (list.length > 6) box.appendChild(document.createTextNode((list.length - 6) + ' more. '));
+      if (missed) box.appendChild(document.createTextNode('Some areas could not be checked just now. '));
+      box.appendChild(document.createTextNode('Full details from '));
       box.appendChild(link('NWS Wilmington'));
       box.appendChild(document.createTextNode('.'));
-      return;
-    }
-    var warn = list.some(function (p) { return /Warning/.test(p.event); });
-    box.className = 'wx-al ' + (warn ? 'warn' : 'adv');
-    var head = document.createElement('strong');
-    head.textContent = list.length === 1 ? 'National Weather Service alert in effect' : list.length + ' National Weather Service alerts in effect';
-    box.appendChild(head);
-    var ul = document.createElement('ul');
-    list.slice(0, 6).forEach(function (p) {
-      var li = document.createElement('li');
-      var ev = document.createElement('strong');
-      ev.textContent = p.event + ': ';
-      li.appendChild(ev);
-      var end = p.ends || p.expires, when = '';
-      if (end) {
-        try {
-          when = 'in effect until ' + new Date(end).toLocaleString('en-US', { timeZone: 'America/New_York', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' ET.';
-        } catch (e) { when = ''; }
-      }
-      li.appendChild(document.createTextNode(when || p.headline || p.areaDesc || ''));
-      ul.appendChild(li);
-    });
-    box.appendChild(ul);
-    if (list.length > 6) box.appendChild(document.createTextNode((list.length - 6) + ' more. '));
-    if (missed) box.appendChild(document.createTextNode('Some areas could not be checked just now. '));
-    box.appendChild(document.createTextNode('Full details from '));
-    box.appendChild(link('NWS Wilmington'));
-    box.appendChild(document.createTextNode('.'));
-  }).catch(function () {
-    box.textContent = '';
-    box.appendChild(document.createTextNode('Could not load official alerts just now. Check '));
-    box.appendChild(link('NWS Wilmington'));
-    box.appendChild(document.createTextNode(' for watches and warnings.'));
-  });
+    }).catch(function () {
+      box.textContent = '';
+      box.className = 'wx-al';
+      box.appendChild(document.createTextNode('Could not load official alerts just now. Check '));
+      box.appendChild(link('NWS Wilmington'));
+      box.appendChild(document.createTextNode(' for watches and warnings.'));
+    }).then(function () { busy = false; });
+  }
+  run();
+  /* Alerts change through the day: check again every 10 minutes, and at once when a phone tab comes back after a while */
+  setInterval(function () { if (!document.hidden) run(); }, TTL);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && Date.now() - lastRun >= TTL) run(); });
+  window.addEventListener('pageshow', function (e) { if (e.persisted && Date.now() - lastRun >= TTL) run(); });
 })();
 /* On this page nav: mark the section in view so the sticky bar on phones shows where you are */
 (function () {
   var links = Array.prototype.slice.call(document.querySelectorAll('.wx-jump a[href^="#"]'));
-  if (!links.length || !('IntersectionObserver' in window)) return;
-  var map = {}, seen = {};
-  links.forEach(function (a) { var t = document.getElementById(a.getAttribute('href').slice(1)); if (t) map[t.id] = a; });
-  function set(id) { links.forEach(function (a) { if (map[id] === a) { a.setAttribute('aria-current', 'true'); if (a.scrollIntoView && window.innerWidth < 900) a.parentNode.scrollTo({ left: a.offsetLeft - 16, behavior: 'smooth' }); } else a.removeAttribute('aria-current'); }); }
-  var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { seen[e.target.id] = e.isIntersecting ? e.boundingClientRect.top : null; });
-    var best = null, bt = Infinity; Object.keys(seen).forEach(function (k) { if (seen[k] != null && seen[k] < bt) { bt = seen[k]; best = k; } });
-    if (best) set(best);
-  }, { rootMargin: '-130px 0px -55% 0px' });
-  Object.keys(map).forEach(function (id) { io.observe(document.getElementById(id)); });
+  if (!links.length) return;
+  /* Watch whole sections, not just their headings, so the bar stays right while you read deep inside a long section.
+     The last section whose top has passed the reading line wins, so Best time to visit wins over its parent once reached. */
+  var watch = [], curId = null;
+  links.forEach(function (a) { var t = document.getElementById(a.getAttribute('href').slice(1)); if (!t) return; var sec = t.tagName === 'H2' && t.closest ? t.closest('section') : null; watch.push({ el: sec || t, end: sec || (t.closest && t.closest('section')) || t, a: a }); });
+  function set(a) { links.forEach(function (x) { if (x === a) { x.setAttribute('aria-current', 'true'); if (window.innerWidth < 900 && x.parentNode.scrollTo) x.parentNode.scrollTo({ left: x.offsetLeft - 16, behavior: 'smooth' }); } else x.removeAttribute('aria-current'); }); }
+  function update() {
+    var line = Math.min(160, window.innerHeight * 0.3), best = null, bt = -Infinity;
+    watch.forEach(function (w) { var top = w.el.getBoundingClientRect().top, bottom = w.end.getBoundingClientRect().bottom; if (top <= line && bottom > line && top > bt) { bt = top; best = w; } });
+    var id = best ? best.a.getAttribute('href') : null;
+    if (id === curId) return; curId = id;
+    if (best) set(best.a); else links.forEach(function (x) { x.removeAttribute('aria-current'); });
+  }
+  var queued = false;
+  window.addEventListener('scroll', function () { if (queued) return; queued = true; requestAnimationFrame(function () { queued = false; update(); }); }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
 })();

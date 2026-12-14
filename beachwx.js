@@ -67,7 +67,10 @@
     var p = fetch('https://api.weather.gov/products/types/SRF/locations/ILM', H).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (x) {
       var g = (x['@graph'] || [])[0]; if (!g || !g.id || !(Date.now() - Date.parse(g.issuanceTime) < 30 * 3600000)) return null;
       return fetch('https://api.weather.gov/products/' + encodeURIComponent(g.id), H).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (y) {
-        var seg = String(y.productText || '').split('$$').filter(function (t) { return /NCZ108/.test(t); })[0], m = seg && seg.match(/Rip Current Risk\*?\.+\s*(Low|Moderate|High)\b/i);
+        var seg = String(y.productText || '').split('$$').filter(function (t) { return /NCZ108/.test(t); })[0];
+        /* Read only the first forecast period (TODAY, or TONIGHT in a late issue), not tomorrow's */
+        if (seg) { var hs = seg.split(/\n(?=\.[A-Z][A-Z .]*\.\.\.)/); if (hs.length > 1) seg = hs[1]; }
+        var m = seg && seg.match(/Rip Current Risk\*?\.+\s*(Low|Moderate|High)\b/i);
         return m ? m[1].charAt(0).toUpperCase() + m[1].slice(1).toLowerCase() : null;
       });
     }).catch(function () { return null; });
@@ -93,6 +96,10 @@
     var gaps = [];
     if (ft == null) { risk = 'Unknown'; ripSrc = 'no surf data'; gaps.push('surf'); why.unshift('Surf data unavailable'); }
     if (g == null) { gaps.push('wind'); why.push('Wind data unavailable'); }
+    if (d.code == null) { gaps.push('weather'); why.push('Weather reading unavailable'); }
+    /* From November to April cold water is the main hazard, so a missing water reading counts as a gap */
+    var mo = +new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', month: 'numeric' }).format(new Date());
+    if (d.waterF == null && (mo >= 11 || mo <= 4)) { gaps.push('water'); why.push('Water temperature unavailable'); }
     if (gaps.length && lvl < 1) lvl = 1;
     var R = { Low: 0, Moderate: 1, High: 2 };
     if (d.srf && R[d.srf] != null && (risk === 'Unknown' || R[d.srf] >= R[risk])) { risk = d.srf; ripSrc = 'NWS surf zone forecast'; }
@@ -145,13 +152,16 @@
   function summary(d) { return d.beach.name + ': ' + Math.round(d.temp) + 'F ' + wxWord(d.code) + ', wind ' + Math.round(d.wind) + ' mph gusting ' + Math.round(d.gust || d.wind) + ', surf ' + (d.waveFt != null ? d.waveFt.toFixed(1) + ' ft at ' + Math.round(d.period || 0) + 's' : 'n/a') + ', water ' + (d.waterF != null ? Math.round(d.waterF) + 'F' : 'n/a') + ', tide ' + (d.tide && d.tide.next ? (d.tide.rising ? 'rising to high' : 'falling to low') + ' at ' + t12(d.tide.next.t) : 'n/a') + ', estimated ' + d.flag.label + ' (' + d.flag.why.join('; ') + ')'; }
   function template(d) {
     var lv = d.flag.level, i = Math.max(0, B.indexOf(d.beach)), ft = d.waveFt != null ? d.waveFt.toFixed(1) + ' ft' : 'low surf';
-    var why = d.flag.alert ? 'a National Weather Service ' + d.flag.alert + ' is in effect' : (d.flag.why[0] || '').toLowerCase(), cold = d.waterF != null && d.waterF < 65, w = Math.round(d.wind || 0), wf = d.waterF != null ? Math.round(d.waterF) + '\u00b0F' : '';
+    var why = d.flag.alert ? 'a National Weather Service ' + d.flag.alert + ' is in effect' : (function (x) { return x.charAt(0).toLowerCase() + x.slice(1); })(d.flag.why[0] || ''), cold = d.waterF != null && d.waterF < 65, w = Math.round(d.wind || 0), wf = d.waterF != null ? Math.round(d.waterF) + '\u00b0F' : '';
     var mo = +new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', month: 'numeric' }).format(new Date());
     var g = mo >= 5 && mo <= 9 ? ' Swim near a lifeguard stand.' : ' Most lifeguards are off duty outside summer, so never swim alone.';
     var cw = cold && wf ? ' The water is ' + wf + ', so wear a wetsuit if you go in.' : '';
-    if (d.flag.incomplete && lv !== 'red') return 'Some live surf or wind readings are missing right now, so this is not a full estimate. Go by the flags posted on the beach and the National Weather Service Wilmington beach forecast.';
+    if (d.flag.incomplete && lv !== 'red') return 'Some live readings are missing right now, so this is not a full estimate. Go by the flags posted on the beach and the National Weather Service Wilmington beach forecast.';
     if (d.alertsChecked === false && lv !== 'red' && d.flag.why.length === 1) return 'Official National Weather Service alerts could not be checked just now, so this is not a full estimate. Go by the flags posted on the beach.';
     if (lv === 'red') return ['Stay out of the water today (' + why + '). Keep to the sand.', 'Not a swim day here (' + why + '). A walk along the strand is the better plan.', 'Rough at Kure today (' + why + '). Watch from the pier or the sand.'][i] + (cold && wf ? ' The water is ' + wf + ' as well.' : '');
+    /* Below 60°F the water itself is the hazard, so the yellow text says so instead of inviting a swim */
+    var cwhy = /^cold water/.test(why) ? '' : ' (' + why + ')';
+    if (lv === 'yellow' && d.waterF != null && d.waterF < 60) return ['The water is ' + wf + ', too cold to swim without a wetsuit' + cwhy + '. A beach walk is the better plan.', 'At ' + wf + ' the water is too cold for a swim without a wetsuit' + cwhy + '. Good for a walk on the strand.', 'Water at ' + wf + ' is too cold for a swim without a wetsuit' + cwhy + '. The pier and the sand are the plan.'][i];
     if (lv === 'yellow') return ['Swim with care today (' + why + ') and stay close to shore.', 'Some caution here (' + why + '). Keep to waist depth.', 'Mixed at Kure (' + why + '). Shallow water only.'][i] + cw + g;
     if (cold && d.waveFt == null) return ['Wind ' + w + ' mph and the water is ' + wf + '. Wetsuit weather, or a beach walk.', 'A cold ' + wf + ' in the water today. Good for a long walk on the strand.', 'Water at ' + wf + ' today. A fine day for the pier and the sand.'][i];
     if (cold) return ['Surf ' + ft + ' and wind ' + w + ' mph, but the water is ' + wf + '. Wetsuit weather, or a beach walk.', 'Quiet water at ' + ft + ', and a cold ' + wf + '. Good for a long walk on the strand.', 'Calm at ' + ft + ' with ' + wf + ' water. A fine day for the pier and the sand.'][i];
@@ -194,7 +204,7 @@
       '<div class="bwf">' + flagHtml(d) + '<div><b class="fl-' + d.flag.level + '">' + esc(d.flag.label) + '</b><span>' + esc(d.flag.meaning) + ' (estimate)</span><ul>' + d.flag.why.filter(function (x) { return x !== skip; }).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div></div>' +
       '<p class="ai" data-ai>' + esc(template(d)) + '</p>' +
       '<dl class="bwg"><div><dt>Air</dt><dd>' + (d.temp != null ? Math.round(d.temp) + '&deg;F' : 'n/a') + '<small>' + esc(wxWord(d.code)) + '</small></dd></div>' +
-      '<div><dt>Water</dt><dd>' + (d.waterF != null ? Math.round(d.waterF) + '&deg;F' : 'n/a') + '<small' + (d.waterSrc === 'model estimate' ? ' class="est"' : '') + '>' + esc(d.waterSrc) + '</small></dd></div>' +
+      '<div><dt>Water</dt><dd>' + (d.waterF != null ? Math.round(d.waterF) + '&deg;F' : 'n/a') + '<small' + (d.waterSrc === 'model estimate' ? ' class="est"' : '') + '>' + esc(d.waterSrc) + (d.waterSrc !== 'model estimate' && d.noaa && d.noaa.waterAt ? ', ' + t12(d.noaa.waterAt) : '') + '</small></dd></div>' +
       '<div><dt>Surf</dt><dd>' + (d.waveFt != null ? d.waveFt.toFixed(1) + ' ft' : 'n/a') + '<small>' + esc(d.surf) + '</small></dd></div>' +
       '<div><dt>Wind</dt><dd>' + (d.wind != null ? Math.round(d.wind) + ' mph' : 'n/a') + '<small>' + esc(compass(d.windDir)) + (d.gust ? ', gusts ' + Math.round(d.gust) : '') + '</small></dd></div>' +
       '<div><dt>Rip risk</dt><dd>' + esc(d.flag.rip) + '<small>' + esc(d.flag.ripSrc || 'estimated') + '</small></dd></div>' +
@@ -206,20 +216,22 @@
     el.classList.add('bw-loading');
     Promise.all(list.map(get)).then(function (ds) {
       el.classList.remove('bw-loading');
+      var ae = document.activeElement, refocus = ae && el.contains(ae) && ae.matches && ae.matches('.bw-tabs button') ? ae.getAttribute('data-b') : null;
       var once = ds.length > 1 && el.getAttribute('data-beachwx-tide') === 'once';
       /* One NWS coastal zone covers all three beaches, so a shared alert is said once above the cards, not three times */
       var a0 = ds[0].flag.alert, shared = once && a0 && ds.every(function (x) { return x.flag.alert === a0; }) ? 'NWS ' + a0 + ' in effect' : null;
       if (once && !el.getAttribute('data-bw-sel')) el.setAttribute('data-bw-sel', ds[0].beach.id);
       el.innerHTML = (shared ? '<p class="bw-shared fl-' + ds[0].flag.level + '"><b>National Weather Service ' + esc(a0) + '</b> in effect for all three beaches.</p>' : '') +
         (once ? '<div class="bw-tabs" role="group" aria-label="Choose a beach">' + ds.map(function (d) { return '<button type="button" data-b="' + d.beach.id + '" aria-pressed="' + (el.getAttribute('data-bw-sel') === d.beach.id) + '">' + esc(d.beach.name.replace(' Beach', '')) + '</button>'; }).join('') + '</div>' : '') +
-        ds.map(function (d) { return card(d, once, shared); }).join('') + (once ? '<section class="bw-tide" aria-label="Tide for all three beaches"><h3>Tide, all three beaches</h3>' + tideBlock(ds[0], true) + '</section>' : '') + '<p class="bwn">Flags shown are ShoreList estimates from live wave, wind and weather data. They are not official lifeguard flags. Always follow the flags and instructions posted on the beach and never swim alone. Water temperature is measured at the NOAA station on Johnnie Mercer Pier unless marked model estimate. Surf height and period are forecast model values from Open-Meteo, not buoy readings. From April to October the National Weather Service also posts an official daily rip current risk in its <a href="https://forecast.weather.gov/product.php?site=ilm&amp;issuedby=ILM&amp;product=SRF">surf zone forecast</a>. ' + (ds.some(function (x) { return x.flag.incomplete; }) ? 'Some live readings are missing right now. Check the <a href="https://www.weather.gov/ilm/">National Weather Service Wilmington</a> beach and surf forecast. ' : '') + 'Data: NOAA, Open-Meteo, National Weather Service alerts' + (ds.some(function (x) { return !x.alertsChecked; }) ? ' (could not be reached just now, so official alerts are not counted in these flags)' : '') + '.</p>';
+        ds.map(function (d) { return card(d, once, shared); }).join('') + (once ? '<section class="bw-tide" aria-label="Tide for all three beaches"><h3>Tide, all three beaches</h3>' + tideBlock(ds[0], true) + '</section>' : '') + '<p class="bwn">Flags shown are ShoreList estimates from live wave, wind and weather data. They are not official lifeguard flags. Always follow the flags and instructions posted on the beach and never swim alone. Water temperature is measured at the NOAA station on Johnnie Mercer Pier unless marked model estimate. Surf height and period are forecast model values from Open-Meteo, not buoy readings. From April to October the National Weather Service also posts an official daily rip current risk in its <a href="https://forecast.weather.gov/product.php?site=ilm&amp;issuedby=ILM&amp;product=SRF">surf zone forecast</a>. See the water for yourself on the <a href="/cams">live beach cams</a>. ' + (ds.some(function (x) { return x.flag.incomplete; }) ? 'Some live readings are missing right now. Check the <a href="https://www.weather.gov/ilm/">National Weather Service Wilmington</a> beach and surf forecast. ' : '') + 'Data: NOAA, Open-Meteo, National Weather Service alerts' + (ds.some(function (x) { return !x.alertsChecked; }) ? ' (could not be reached just now, so official alerts are not counted in these flags)' : '') + '.</p>';
+      if (refocus) { var fb = el.querySelector('.bw-tabs button[data-b="' + refocus + '"]'); if (fb) fb.focus(); }
       if (ds.some(function (x) { return !x.alertsChecked; })) { try { document.dispatchEvent(new Event('beachwx:alertsmissed')); } catch (e) {} }
       var live = ds[0];
-      if (live) { window.__slSea = { wind: live.wind || 0, wave: live.waveFt || 0, tide: live.tide && live.tide.height, level: ds.reduce(function (a, x) { return ['green', 'yellow', 'red'].indexOf(x.flag.level) > ['green', 'yellow', 'red'].indexOf(a) ? x.flag.level : a; }, 'green'), waterF: live.waterF }; try { document.dispatchEvent(new Event('beachwx:ready')); } catch (e) {} }
+      if (live) { window.__slSea = { wind: live.wind || 0, wave: live.waveFt || 0, tide: live.tide && live.tide.height, gust: live.gust, warn: ds.some(function (x) { return (x.alerts || []).some(function (e) { return /Warning$/.test(e); }); }), level: ds.reduce(function (a, x) { return ['green', 'yellow', 'red'].indexOf(x.flag.level) > ['green', 'yellow', 'red'].indexOf(a) ? x.flag.level : a; }, 'green'), waterF: live.waterF }; try { document.dispatchEvent(new Event('beachwx:ready')); } catch (e) {} }
       // The summary line is rule-based (template). No automatic AI calls on page view.
     }).catch(function () { el.classList.remove('bw-loading'); el.innerHTML = '<p class="bwn">Live conditions are unavailable right now. Follow the flags posted on the beach, and check the <a href="https://www.weather.gov/ilm/">National Weather Service Wilmington</a> forecast and, from April to October, its <a href="https://forecast.weather.gov/product.php?site=ilm&amp;issuedby=ILM&amp;product=SRF">surf zone forecast</a>.</p>'; });
   }
-  window.ShoreWX = { get: get, beaches: B, summary: summary, flag: flag };
+  window.ShoreWX = { get: get, beaches: B, summary: summary, flag: flag, template: template };
   function init() {
     var reports = Array.from(document.querySelectorAll('[data-beachwx]'));
     if (!reports.length) return;
