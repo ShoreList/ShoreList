@@ -26,6 +26,7 @@
   function track(n, p) { try { if (typeof window.gtag === 'function') window.gtag('event', n, p || {}); } catch (e) {} }
   var RULES_LABEL = 'Rules-based guide \u00b7 answers from ShoreList pages';
   var AI_LABEL = 'Chrome on-device AI \u00b7 facts from ShoreList';
+  var CLOUD_LABEL = 'AI by Claude (Anthropic) \u00b7 chats not stored by ShoreList';
   var KEY = 'sl-coastal-pal';
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var idx = 0;
@@ -422,7 +423,35 @@
     return Promise.resolve(hud);
   }
   /* ---------- the brain, loaded on first open ---------- */
-  var brainP = null, index = null, state = {}, aiSession = null, aiTried = false, aiOn = false;
+  var brainP = null, index = null, state = {}, aiSession = null, aiTried = false, aiOn = false, cloudP = null, cloudOn = false;
+  var CLOUD_URL = '/.netlify/functions/pal-ai';
+  // Paid cloud AI (RJ's yes, Dec 13, 2026). One free probe asks whether it is switched on; nothing is sent until the visitor asks.
+  function postJSON(body, ms) {
+    var ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var t = setTimeout(function () { if (ctl) { try { ctl.abort(); } catch (e) {} } }, ms);
+    return fetch(CLOUD_URL, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { clearTimeout(t); return r.ok ? r.json() : null; })
+      .catch(function () { clearTimeout(t); return null; });
+  }
+  function prepCloud() {
+    if (cloudP) return cloudP;
+    cloudP = postJSON({ probe: true }, 4000).then(function (j) {
+      cloudOn = !!(j && j.ready);
+      state.cloud = cloudOn;
+      if (cloudOn) { status.textContent = CLOUD_LABEL; status.title = 'Your question and the last few messages go to Anthropic, which runs Claude, to write the answer. ShoreList adds facts from its own pages and does not store the chat.'; }
+      return cloudOn;
+    });
+    return cloudP;
+  }
+  function cloudAsk(q, palId, live) {
+    if (!cloudOn) return Promise.resolve('');
+    var past = history.slice(0, -1).slice(-8);
+    return postJSON({ q: q, palId: palId, history: past, live: live || null }, 11000).then(function (j) {
+      if (j && j.ok && j.reply) return String(j.reply);
+      if (j && /^(not_configured|site_cap)$/.test(j.reason || '')) { cloudOn = false; state.cloud = false; status.textContent = aiOn ? AI_LABEL : RULES_LABEL; }
+      return '';
+    });
+  }
   function getJSON(u) {
     return fetch(u, { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw new Error('status'); return r.json(); }).catch(function () { return null; });
   }
@@ -452,7 +481,7 @@
     try {
       if (typeof window.LanguageModel === 'undefined' || !window.LanguageModel.availability) return;
       window.LanguageModel.availability({ expectedInputs: [{ type: 'text', languages: ['en'] }], expectedOutputs: [{ type: 'text', languages: ['en'] }] }).then(function (a) {
-        if (a === 'available') { aiOn = true; state.ai = true; status.textContent = AI_LABEL; }
+        if (a === 'available') { aiOn = true; state.ai = true; if (!cloudOn) status.textContent = AI_LABEL; }
       }).catch(function () {});
     } catch (e) {}
   }
@@ -543,10 +572,15 @@
         finish(res, 'rules');
         return;
       }
-      aiReword(q, res).then(function (said) {
+      if (res.intent === 'safety') { finish(res, 'rules'); return; }
+      prepCloud().then(function () { return cloudAsk(q, asPal, live); }).then(function (said) {
         if (mine !== reqGen) return;
-        if (said) { res.reply = said; res.speak = said; }
-        finish(res, said ? 'ai' : 'rules');
+        if (said) { res.reply = said; res.speak = said; finish(res, 'cloud'); return; }
+        aiReword(q, res).then(function (said2) {
+          if (mine !== reqGen) return;
+          if (said2) { res.reply = said2; res.speak = said2; }
+          finish(res, said2 ? 'ai' : 'rules');
+        });
       });
     }).catch(function () {
       if (mine !== reqGen) return;
@@ -573,6 +607,7 @@
     btn.setAttribute('aria-expanded', 'true');
     loadBrain();
     prepAI();
+    prepCloud();
     track('pal_open', { pal: pal().id });
     if (!greeted) { greeted = true; addMsg(dayPart() + pal().greet, 'bot'); }
     input.focus();
