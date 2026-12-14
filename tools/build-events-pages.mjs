@@ -374,8 +374,10 @@ monthPages.forEach((m, i) => {
   const path = '/events/by-month', title = 'Wilmington, NC Events by Month | ShoreList';
   const first = MONTHS[0], last = MONTHS[MONTHS.length - 1];
   const desc = `Wilmington, NC and beach events by month, ${first ? first.name : ''}${last && last !== first ? ' to ' + last.name : ''}: ${all.length} upcoming concerts, markets, festivals and holiday events, updated daily.`.slice(0, 160);
+  const monthPicker = MONTHS.length > 1 ? '<nav class="ev-month-picker" aria-label="Jump to a month"><p>Jump to a month</p><ul>' +
+    MONTHS.map((m) => '<li><a href="#mo-' + m.slug + '">' + esc(m.name) + '</a></li>').join('') + '</ul></nav>' : '';
   const hl = (m) => m.list.filter((e) => e.end === e.start).slice(0, 8);
-  const sec = MONTHS.map((m) => '<section class="hv-mo" aria-labelledby="mo-' + m.slug + '"><h2 id="mo-' + m.slug + '">' + esc(m.name) + ' <span>' + m.list.length + (m.list.length === 1 ? ' event' : ' events') + '</span></h2>' +
+  const sec = MONTHS.map((m) => '<section class="hv-mo" aria-labelledby="mo-' + m.slug + '"><h2 id="mo-' + m.slug + '" tabindex="-1">' + esc(m.name) + ' <span>' + m.list.length + (m.list.length === 1 ? ' event' : ' events') + '</span></h2>' +
     '<p>' + esc(catPhrase(m.list, 4)) + '.</p>' +
     (hl(m).length ? '<nav class="ed-more" aria-label="Highlights in ' + esc(m.name) + '"><ul>' + hl(m).map((e) => '<li><a href="' + esc(hasPage(e) ? pageUrl(e) : e.url) + '"' + (hasPage(e) ? '' : ' rel="noopener" target="_blank"') + '><strong>' + esc(e.title) + '</strong><span>' + esc(when(e)) + ' at ' + esc(e.venue) + '</span></a></li>').join('') + '</ul></nav>' : '') +
     '<p>' + (m.page ? '<a href="/events/' + m.slug + '">See all ' + m.list.length + ' events in ' + esc(m.name) + '</a>' : '<a href="/events">See every event on the main events calendar</a>') + '</p></section>').join('\n');
@@ -386,6 +388,8 @@ monthPages.forEach((m, i) => {
 <link rel="stylesheet" href="/luxe.css"/>
 <link rel="stylesheet" href="/tokens.css"/>
 <script data-idle="/luxe.js"></script>
+<link rel="stylesheet" href="/ocean-chrome.css"/>
+<link rel="stylesheet" href="/ocean-events-tours.css"/>
 </head>
 <body class="ev-page">
 ${NAV}
@@ -402,7 +406,8 @@ ${NAV}
 </header>
 <section id="events-feed" aria-label="Events by month">
 ${SPRITE}<div class="ef-in hv">
-<p>Listings run as far ahead as organizers have published their calendars, and the list refreshes every day. Dates beyond the last month shown are not listed yet. Each month below links to the full date list, and every event title links to the organizer or venue page.</p>
+${monthPicker}
+<p>Listings refresh daily as organizers publish more dates. Open an event for details and a source link, or use the main calendar for the full list.</p>
 ${sec}
 <h2>Planning around a month</h2>
 <p>Read the <a href=\"/wilmington-nc-parking\">parking guide</a> before you drive to a parade or tree lighting, since each beach town sets its own parking rules. Winter listings include indoor concerts, jazz nights, theater and museum exhibitions as well as outdoor events. Check the <a href=\"/wilmington-weather\">live forecast</a> the day before you go, and use <a href=\"/where-to-stay\">where to stay</a> to pick a base.</p>

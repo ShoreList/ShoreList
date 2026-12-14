@@ -953,6 +953,36 @@ html[data-holiday="off"] .gd-season{display:none}
 .gd-free{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:2px;border:2px solid var(--ev-navy);color:var(--ev-navy);font-weight:500;text-decoration:none}
 .gd-free:hover{background:var(--ev-navy);color:#fff}
 @media(max-width:560px){.gd-prev{grid-template-columns:1fr 1fr 1fr;gap:8px}}
+/* Tidal editorial shelf. Route-local: no shared navigation or guide CSS changes. */
+.gd-cine.ev-hero{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:stretch;min-height:0;background:#10283a;isolation:isolate}
+.gd-cine.ev-hero::before,.gd-cine.ev-hero::after{display:none}
+.gd-cine .ev-hero-img{position:static;grid-area:1/1;width:100%;height:auto;aspect-ratio:1920/1275;align-self:stretch;object-fit:contain;object-position:center!important;transform:none!important;filter:none!important;animation:none!important}
+.gd-cine .gd-glass{grid-area:1/2;display:flex;flex-direction:column;justify-content:center;min-width:0;width:auto;margin:0;border:0;border-left:1px solid #668c8f;border-radius:0;padding:clamp(20px,3.4vw,60px);background:#10283a;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.gd-cine .gd-credit{grid-area:1/1;align-self:end;justify-self:start;position:static;max-width:calc(100% - 20px);margin:10px;padding:5px 8px;border-radius:7px;background:#10283a;color:#edf6f5}
+.gd-cine .gd-credit a{text-decoration:underline;color:#d5f0e8}
+.gd-cine .ev-eye{display:inline-flex;align-self:flex-start;min-height:0;width:auto;margin:0 0 9px;padding:4px 8px;border-radius:6px;color:#bde4dd}
+.gd-cine .gd-cta,.gd-cine .gd-cta-ghost,.gd-free,.gd-tile,.gd-prog,.gd-btn{border-radius:12px}
+.gd-cine .gd-cta:not(.gd-cta-ghost){background:#bde4dd;color:#10283a;border:1px solid #bde4dd}
+.gd-cine .gd-cta-ghost{background:#204154;color:#edf6f5;border:1px solid #99c2c0}
+.gd-tile[aria-pressed="true"]{background:#d6eeea;border-color:#245e62;box-shadow:inset 0 0 0 1px #245e62}
+.gd-tile[aria-pressed="true"] .gd-check{background:#194958;border-color:#194958;color:#fff}
+.gd-prog{border:1px solid #799f9e}
+.gd-card{border-radius:12px}
+.gd-body .gd-meta{color:#385669}
+@media(hover:hover) and (pointer:fine){
+ .gd-cine .gd-cta:hover,.gd-tile:not(:disabled):hover{outline:2px solid #4d888b;outline-offset:2px}
+}
+@media(max-width:700px){
+ .gd-cine.ev-hero{grid-template-columns:minmax(0,1fr)}
+ .gd-cine .gd-glass{grid-area:2/1;border-top:1px solid #668c8f;border-left:0;padding:14px 16px 18px}
+ .gd-cine .ev-lede{font-size:.94rem!important;line-height:1.45!important;margin-top:8px!important}
+ .gd-cine .gd-hero-cta{display:grid;grid-template-columns:1.14fr 1fr;gap:8px;margin-top:12px}
+ .gd-cine .gd-cta{min-width:0;min-height:48px;padding:6px;font-size:.75rem;letter-spacing:.02em;text-transform:none}
+}
+@media(forced-colors:active){
+ .gd-cine .gd-cta,.gd-cine .gd-cta-ghost,.gd-tile,.gd-prog,.gd-cine .gd-credit{border:1px solid ButtonText}
+ .gd-tile[aria-pressed="true"]{border:2px solid Highlight}
+}
 </style>
 <script data-idle="/luxe.js"></script>
 </head>

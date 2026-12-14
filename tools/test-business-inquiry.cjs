@@ -109,7 +109,16 @@ test('Advertise exposes sixteen distinct enquiries with native options and match
     assert.ok(offers.includes(service), service + ' keeps a distinct card');
   }
   assert.match(html, /href="\/business#test-placement"/);
-  for (const service of offers) { assert.ok(options.includes(service), service + ' is available without JavaScript'); assert.ok(html.includes('data-bz-pick="' + service + '"'), service + ' has a selecting action'); }
+  for (const service of offers) {
+    assert.ok(options.includes(service), service + ' is available without JavaScript');
+    if (service === 'Spotlight founding pilot') {
+      assert.match(html, /<a[^>]*href="\/business#start"[^>]*>Enquire about the pilot<\/a>/);
+      const business = readFileSync(join(root, 'business.html'), 'utf8');
+      assert.match(business, /id="start"[\s\S]*?name="service" value="Spotlight founding pilot"/);
+    } else {
+      assert.ok(html.includes('data-bz-pick="' + service + '"'), service + ' has a selecting action');
+    }
+  }
   assert.match(html, /Send enquiry<\/button>/); assert.doesNotMatch(html, /Send pilot enquiry<\/button>/);
   assert.match(html, /ShoreList advertising and business enquiry/);
   assert.match(html, /No automatic renewal/); assert.match(html, /Written quote/);
