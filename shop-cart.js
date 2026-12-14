@@ -855,7 +855,8 @@
   function paint() {
     var pk = picker(), go = goBtn(pk), p = priceText();
     var word = !go || blind(pk, go) ? 'View options' : go.disabled ? go.textContent.replace(/\s+/g, ' ').trim() : 'Add to bag';
-    var text = p && !soldOut(go) ? word + ' · ' + p : word;
+    /* A price helps beside "Add to bag" or "Choose ...", not beside "Sold out". */
+    var text = p && !(go && go.disabled && !/^choose/i.test(word)) ? word + ' · ' + p : word;
     if (bar.textContent !== text) { bar.textContent = text; bar.setAttribute('aria-label', text.replace(' · ', ', ')); }
     return go || cta;
   }
@@ -865,7 +866,7 @@
     var gone = !target.isConnected || target.getBoundingClientRect().bottom <= Math.max(8, top);
     /* While the picker loads (or if it never does) the buy area's own links are the way in, so the bar waits. */
     var hide = !mq.matches || !gone || target === cta || soldOut(target);
-    /* The shopper has seen a pre-chosen option once the bar brought it into view and the buy button is on screen. */
+    /* The shopper has seen a pre-chosen option once the bar brought it into view and the buy button is no longer above the header. */
     if (looked && !gone) { looked = false; touched = true; }
     /* Never drop keyboard focus to the page when the bar hides under it. */
     if (hide && !bar.hidden && document.activeElement === bar) {
@@ -883,16 +884,16 @@
     var pk = picker(), go = goBtn(pk);
     if (!go) return;
     if (!go.disabled && !blind(pk, go)) { go.click(); return; }
-    var cg = !go.disabled;
-    var next = cg ? shown(pk) : nextOpt(pk);
+    var preset = !go.disabled;
+    var next = preset ? shown(pk) : nextOpt(pk);
     /* Bring the group itself into view: on a short screen the whole picker can be taller than the window. */
     glide(next && next.closest('[role="group"]') || pk);
-    /* Once that choice is on screen it counts as seen (see tick), so a later tap adds it; a quick second tap does not. */
-    if (cg) looked = true;
+    /* Once that choice has been brought into view it counts as seen (see tick), so a later tap adds it; a quick second tap does not. */
+    if (preset) looked = true;
     if (next) {
       next.focus({ preventScroll: true });
       /* A tap shows no focus ring, so mark it for a moment: the pre-chosen option itself, or the sizes to choose from. */
-      var grp = next.closest('[role="group"]'), cue = cg ? 'pp-nudge-seen' : 'pp-nudge';
+      var grp = next.closest('[role="group"]'), cue = preset ? 'pp-nudge-seen' : 'pp-nudge';
       if (grp) {
         if (nudged) { clearTimeout(nudgeTimer); nudged.el.classList.remove(nudged.cue); }
         nudged = { el: grp, cue: cue }; grp.classList.add(cue);
