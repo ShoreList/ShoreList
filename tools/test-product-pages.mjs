@@ -87,7 +87,7 @@ const WORD = { SMALL: 'S', MEDIUM: 'M', LARGE: 'L' };
 const norm = (z) => WORD[z.toUpperCase()] ?? z.toUpperCase();
 const LEAD = '(?:sizing:?|sizes?(?:\\s+(?:run|range))?:?|offered in|available in|comes? in)';
 // A range or list followed by a price or fit note ("Sizes 2XL and 3XL cost more", "Sizes S and M run small") is a subset, not the full claim.
-const END = '(?!\\s+(?:are|is|costs?|adds?|runs?|carr(?:y|ies)|ha(?:s|ve)|fits?|ships?)\\b)';
+const END = '(?!\\s+(?:are|is|costs?|adds?|runs?|carr(?:y|ies)|ha(?:s|ve)|fits?|ships?)\\b(?!:))';
 const rangeRe = new RegExp(`\\b${LEAD}\\s+(${SIZE})\\s*(?:to|through|–|-)\\s*(${SIZE})\\b${END}`, 'gi');
 const listRe = new RegExp(`\\b${LEAD}\\s+(${SIZE}(?:(?:,\\s*|,?\\s+(?:and|or)\\s+)${SIZE})+)\\b${END}`, 'gi');
 const notOfferedRe = /\b(?:not (?:yet )?(?:offered|available)|unavailable|aren['’]t (?:offered|available)|sold out|coming soon)\b/i;
@@ -155,7 +155,7 @@ const htmlFiles = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap(
 for (const f of htmlFiles('.')) {
   const html = fs.readFileSync(f, 'utf8');
   for (const m of html.matchAll(PRODUCT_LINK)) {
-    const li = html.lastIndexOf('<li', m.index);
+    const li = Math.max(html.lastIndexOf('<li>', m.index), html.lastIndexOf('<li ', m.index)); // not <link>
     const liEnd = html.indexOf('</li>', m.index);
     const inLi = li >= 0 && liEnd >= 0 && html.lastIndexOf('</li>', m.index) < li;
     checkSizes(m[1], `card on ${f}`, inLi ? html.slice(li, liEnd) : m[0], sizesFor(m[1]));
