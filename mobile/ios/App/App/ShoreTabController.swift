@@ -146,7 +146,13 @@ public class ShoreNavPlugin: CAPPlugin, CAPBridgedPlugin {
     @objc func ready(_ call: CAPPluginCall) {
         DispatchQueue.main.async {
             guard let tabs = self.tabs else { return call.reject("No system tab bar") }
-            call.resolve(["tab": tabs.current])
+            var result: [String: Any] = ["tab": tabs.current]
+            // Screenshots and UI tests open a screen directly: launch with
+            // -ShoreOpen shorelist://place?id=... (no "Open in" prompt).
+            if let open = UserDefaults.standard.string(forKey: "ShoreOpen"), open.hasPrefix("shorelist://") {
+                result["open"] = open
+            }
+            call.resolve(result)
         }
     }
 

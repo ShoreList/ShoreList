@@ -197,8 +197,45 @@ test('Native fallback, real suggestion links and revenue CTAs remain', () => {
 });
 test('Existing product imagery and shared knowledge engine remain external to the repair', () => {
   assert.match(html, /src="\/coastal-knowledge\.js"/);
-  assert.match(html, /\/assets\/hero\/hero-coastal-1920\.webp/);
+  assert.match(html, /\/assets\/hero\/home-wb-aerial-1920\.webp/);
+});
+test('Homepage hero is a real, credited Wrightsville Beach photo', () => {
+  assert.ok(!html.includes('hero-coastal'), 'old prepared scene is gone');
+  assert.ok(!/prepared for ShoreList/i.test(html), 'no generic scene credit');
+  assert.match(html, /<source type="image\/avif" srcset="\/assets\/hero\/home-wb-aerial-960\.avif 960w/);
+  assert.match(html, /rel="preload" as="image" type="image\/avif"[^>]*home-wb-aerial-1920\.avif/);
+  assert.match(html, /class="hero-photo"[^>]*alt="Aerial view of Wrightsville Beach at dusk/);
+  assert.match(html, /class="lux-credit">[^<]*Photo: <a href="https:\/\/commons\.wikimedia\.org\/wiki\/File:Island_Life_in_Wrightsville_Beach\.jpg"/);
+  assert.match(html, /creativecommons\.org\/licenses\/by-sa\/4\.0\//);
+  assert.match(html, /og:image" content="https:\/\/shorelist\.net\/assets\/hero\/home-wb-aerial-og-1200\.jpg"/);
+  const fs = require('fs'), path = require('path');
+  for (const f of ['home-wb-aerial-960.avif','home-wb-aerial-1440.avif','home-wb-aerial-1920.avif','home-wb-aerial-960.webp','home-wb-aerial-1440.webp','home-wb-aerial-1920.webp','home-wb-aerial-og-1200.jpg']) {
+    assert.ok(fs.existsSync(path.join(__dirname, '..', 'assets', 'hero', f)), f);
+  }
   assert.match(html, /id="deck-status" role="status" aria-live="polite" aria-atomic="true"/);
+});
+test('Tonight card drops events that have ended and falls back to tomorrow', () => {
+  const m = /\/\* tonight-pick:start \*\/([^]*?)\/\* tonight-pick:end \*\//.exec(source);
+  assert.ok(m, 'pickTonight block present');
+  const clockSrc = /function clock\(t\)[^\n]*/.exec(source)[0];
+  const pickTonight = new Function(clockSrc + '\n' + m[1] + '\nreturn pickTonight;')();
+  const ev = [
+    { title: 'Morning walk', start: '2026-12-14', end: '2026-12-14', time: '10:30 AM' },
+    { title: 'Lights show', start: '2026-12-11', end: '2026-12-20', time: '6:30 PM' },
+    { title: 'Late play', start: '2026-12-11', end: '2026-12-20', time: '7:30 PM' },
+    { title: 'Exhibit', start: '2026-06-19', end: '2027-01-24' },
+    { title: 'Breakfast', start: '2026-12-15', end: '2026-12-15', time: '9:00 AM' },
+  ];
+  const at = (h, mm) => h * 60 + mm;
+  assert.equal(pickTonight(ev, '2026-12-14', '2026-12-15', at(9, 0)).e.title, 'Morning walk');
+  assert.equal(pickTonight(ev, '2026-12-14', '2026-12-15', at(13, 0)).e.title, 'Lights show');
+  assert.equal(pickTonight(ev, '2026-12-14', '2026-12-15', at(19, 20)).e.title, 'Late play');
+  const late = pickTonight(ev, '2026-12-14', '2026-12-15', at(21, 30));
+  assert.equal(late.when, 'tomorrow');
+  assert.equal(late.e.title, 'Breakfast');
+  const noneTimed = ev.filter(e => e.title === 'Exhibit');
+  assert.equal(pickTonight(noneTimed, '2026-12-14', '2026-12-15', at(15, 0)).e.title, 'Exhibit');
+  assert.equal(pickTonight([{ title: 'Over', start: '2026-12-13', end: '2026-12-13', time: '7:00 PM' }], '2026-12-14', '2026-12-15', at(12, 0)), null);
 });
 const failed = checks.filter(x => !x.pass);
 console.log(JSON.stringify({ suite: 'home-discovery', method: 'actual runtime in isolated DOM-model fixture; full browser review separate', network: 'mocked existing event-feed read; search module and CSS simulated locally, no query requests', passed: checks.length - failed.length, failed: failed.length, checks }, null, 2));

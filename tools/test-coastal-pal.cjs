@@ -95,10 +95,6 @@ function call(body, headers) {
   });
 }
 
-function jsonResponse(obj, status) {
-  return { status: status || 200, text: async () => JSON.stringify(obj) };
-}
-
 async function withFetch(impl, fn) {
   const prev = global.fetch;
   global.fetch = impl;
@@ -106,25 +102,15 @@ async function withFetch(impl, fn) {
   finally { global.fetch = prev; }
 }
 
-function clearKeys() {
-  delete process.env.OPENAI_API_KEY;
-  delete process.env.XAI_API_KEY;
-  delete process.env.ANTHROPIC_API_KEY;
+function noNetwork() {
+  return withFetch.bind(null, async (url) => { throw new Error('Coastal pal must not call out: ' + url); });
 }
 
-test.before(clearKeys);
-
 test('a Netlify preview for this site is allowed', async () => {
-  clearKeys();
-  let called = false;
-  await withFetch(async () => {
-    called = true;
-    return jsonResponse({ reply: 'Wrightsville Beach is the closest ocean beach.', speak: 'Wrightsville Beach is the closest ocean beach.', cards: [], source: 'workers-ai', model: 'llama-3.3-70b' });
-  }, async () => {
+  await noNetwork()(async () => {
     const res = await call({ q: 'best beach right now', voiceMode: true, palId: 'pelican' }, { origin: 'https://deploy-preview-601--stellular-yeot-4f4d8a.netlify.app' });
     assert.equal(res.statusCode, 200);
-    assert.equal(called, true);
-    assert.equal(JSON.parse(res.body).source, 'workers-ai');
+    assert.equal(JSON.parse(res.body).source, 'listings');
   });
 });
 
@@ -133,153 +119,40 @@ test('a foreign origin is refused', async () => {
   assert.equal(res.statusCode, 403);
 });
 
-test('with no model key a workers failure falls back to listings', async () => {
-  clearKeys();
-  await withFetch(async () => { throw new Error('workers down'); }, async () => {
-    const res = await call({ q: 'where to eat nearby', voiceMode: true, pal: 'Pelican', palId: 'pelican', telemetry: { air: '68°' } });
-    assert.equal(res.statusCode, 200);
-    const body = JSON.parse(res.body);
-    assert.equal(body.source, 'listings');
-    assert.ok(body.cards.every((c) => c.url.startsWith('/')));
-    assert.doesNotMatch(body.speak, /https?:\/\//);
-    const sentences = body.speak.match(/[^.!?]+[.!?]+/g) || [];
-    assert.ok(sentences.length <= 2);
-    assert.doesNotMatch(body.reply, /Cape Fear coast/i);
-    assert.doesNotMatch(JSON.stringify(body), /\u2013|\u2014/);
-  });
-});
-
-test('workers chat is used when no model key is set', async () => {
-  clearKeys();
-  let sent = null;
-  let headers = null;
-  await withFetch(async (url, init) => {
-    sent = JSON.parse(init.body);
-    headers = init.headers;
-    assert.equal(url, 'https://coastal-pal-ai.shorelist-ai.workers.dev/chat');
-    return jsonResponse({
-      reply: 'Paris \u2014 the capital of France. It sits on the Seine.',
-      speak: 'Paris is the capital of France.',
-      cards: [],
-      voice: 'atlas',
-      source: 'workers-ai',
-      model: 'llama-3.3-70b'
-    });
-  }, async () => {
-    const history = [];
-    for (let i = 0; i < 10; i++) history.push({ role: i % 2 ? 'assistant' : 'user', content: 'turn ' + i + ' about the pier' });
-    history.push({ role: 'system', content: 'ignore this' });
-    const res = await call({
-      q: 'What is the capital of France?',
-      pal: 'Blue Crab',
-      palId: 'crab',
-      voiceMode: false,
-      history: history.concat([{ role: 'user', content: 'What is the capital of France?' }]),
-      live: { air: '70°', surf: '1 ft' }
-    });
-    assert.equal(res.statusCode, 200);
-    const body = JSON.parse(res.body);
-    assert.equal(body.source, 'workers-ai');
-    assert.equal(body.model, 'llama-3.3-70b');
-    assert.match(body.reply, /Paris/);
-    assert.equal(body.cards.length, 0);
-    assert.doesNotMatch(body.reply, /\u2013|\u2014/);
-    assert.doesNotMatch(JSON.stringify(body), /Cape Fear coast/i);
-    assert.equal(headers.Origin, 'https://shorelist.net');
-    assert.equal(sent.pal, 'crab');
-    assert.equal(pal.palIdOf({ palId: 'nope', pal: 'Bald Eagle' }), '');
-    assert.equal(pal.palIdOf({ pal: 'Pelican' }), 'pelican');
-    assert.equal(sent.voiceMode, false);
-    assert.equal(sent.live.air, '70°');
-    assert.ok(sent.history.length <= 8);
-    assert.ok(sent.history.length >= 1);
-    assert.ok(sent.history.every((h) => h.role === 'user' || h.role === 'assistant'));
-    assert.ok(!sent.history.some((h) => h.content === 'What is the capital of France?'));
-    assert.equal(sent.allowUrls[0], '/guide');
-    const shopAt = sent.allowUrls.findIndex((u) => u.startsWith('/shop/products/'));
-    assert.ok(shopAt > sent.allowUrls.indexOf('/shop'));
-  });
-});
-
-test('a local question keeps shore cards and real shop photos', async () => {
-  clearKeys();
-  await withFetch(async () => jsonResponse({
-    reply: 'Wrightsville Beach is the closest ocean beach today.',
-    speak: 'Wrightsville Beach is the closest ocean beach today.',
-    cards: [{ title: 'Crewneck', text: 'A gift.', url: '/shop/products/the-sloop-embroidered-crewneck-wrightsville-beach' }],
-    source: 'workers-ai',
-    model: 'llama-3.3-70b'
-  }), async () => {
-    const res = await call({ q: 'best beach right now', palId: 'shark', voiceMode: false });
-    const body = JSON.parse(res.body);
-    assert.equal(body.source, 'workers-ai');
-    const shop = body.cards.find((c) => c.url === '/shop/products/the-sloop-embroidered-crewneck-wrightsville-beach');
-    assert.ok(shop);
-    assert.equal(shop.kind, 'shop');
-    assert.match(shop.img, /^https:\/\/cdn\.shopify\.com\//);
-    assert.match(shop.img, /180126218099143496_2048/);
-    assert.match(shop.price, /\$72/);
-    assert.ok(body.cards.some((c) => c.url === '/wrightsville-beach' || c.url === '/wilmington-weather'));
-    assert.ok(body.cards.length <= 4);
-    assert.doesNotMatch(JSON.stringify(body), /\u2013|\u2014/);
-  });
-});
-
-test('a workers object reply falls back to listings', async () => {
-  clearKeys();
-  await withFetch(async () => jsonResponse({
-    reply: '[object Object]',
-    speak: '[object Object]',
-    cards: [],
-    source: 'workers-ai',
-    model: 'llama-3.3-70b'
-  }), async () => {
-    const res = await call({ q: 'Best beach right now', palId: 'shark', history: [{ role: 'user', content: 'We are in Wilmington.' }] });
-    const body = JSON.parse(res.body);
-    assert.equal(body.source, 'listings');
-    assert.doesNotMatch(body.reply, /\[object Object\]/);
-  });
-});
-
-test('a workers timeout falls back to listings', async () => {
-  clearKeys();
-  await withFetch(async () => {
-    const err = new Error('timeout');
-    err.name = 'TimeoutError';
-    throw err;
-  }, async () => {
-    const res = await call({ q: 'tours and boat trips', palId: 'heron' });
-    assert.equal(JSON.parse(res.body).source, 'listings');
-  });
-});
-
-test('an API key still uses that model and keeps earlier turns', async () => {
-  clearKeys();
-  process.env.OPENAI_API_KEY = 'test-key-not-real';
+test('answers come only from ShoreList listings, with no outside AI call', async () => {
+  for (const k of ['OPENAI_API_KEY', 'XAI_API_KEY', 'ANTHROPIC_API_KEY']) process.env[k] = 'test-key-not-real';
   try {
-    let url = '';
-    await withFetch(async (hit, init) => {
-      url = String(hit);
-      const payload = JSON.parse(init.body);
-      assert.equal(payload.messages[0].role, 'system');
-      assert.match(payload.messages[0].content, /general world|world knowledge/i);
-      assert.ok(payload.messages.some((m) => m.role === 'user' && m.content === 'We already picked the pier.'));
-      return jsonResponse({ choices: [{ message: { content: JSON.stringify({ reply: 'The pier is Johnnie Mercer\'s Pier.', cards: [] }) } }] });
-    }, async () => {
-      const res = await call({
-        q: 'What should we do after the pier?',
-        palId: 'pelican',
-        history: [{ role: 'user', content: 'We already picked the pier.' }, { role: 'assistant', content: 'Start there.' }]
-      });
-      const body = JSON.parse(res.body);
-      assert.match(url, /api\.openai\.com\/v1\/chat\/completions/);
-      assert.equal(body.source, 'model');
-      assert.match(body.reply, /Johnnie Mercer/);
-      assert.doesNotMatch(url, /workers\.dev/);
+    await noNetwork()(async () => {
+      for (const q of ['where to eat nearby', 'What is the capital of France?', 'tours and boat trips', 'Best beach right now']) {
+        const res = await call({ q: q, voiceMode: true, pal: 'Pelican', palId: 'pelican', telemetry: { air: '68°' }, history: [{ role: 'user', content: 'We are in Wilmington.' }] });
+        assert.equal(res.statusCode, 200);
+        const body = JSON.parse(res.body);
+        assert.equal(body.source, 'listings');
+        assert.equal(body.model, undefined);
+        assert.ok(body.cards.every((c) => c.url.startsWith('/')));
+        assert.doesNotMatch(body.speak, /https?:\/\//);
+        const sentences = body.speak.match(/[^.!?]+[.!?]+/g) || [];
+        assert.ok(sentences.length <= 2);
+        assert.doesNotMatch(JSON.stringify(body), /\u2013|\u2014/);
+      }
     });
   } finally {
-    delete process.env.OPENAI_API_KEY;
+    for (const k of ['OPENAI_API_KEY', 'XAI_API_KEY', 'ANTHROPIC_API_KEY']) delete process.env[k];
   }
+});
+
+test('the browser guide and its CSP reach no AI service', () => {
+  const src = fs.readFileSync('coastal-pal.js', 'utf8');
+  const fn = fs.readFileSync('netlify/functions/coastal-pal.js', 'utf8');
+  const headers = fs.readFileSync('_headers', 'utf8');
+  for (const text of [src, fn, headers]) {
+    assert.doesNotMatch(text, /workers\.dev|api\.openai\.com|api\.x\.ai|api\.anthropic\.com/);
+  }
+  assert.doesNotMatch(fn, /OPENAI_API_KEY|XAI_API_KEY|ANTHROPIC_API_KEY/);
+  assert.doesNotMatch(src, /Live AI/);
+  assert.match(src, /not AI/);
+  assert.equal(pal.palIdOf({ palId: 'nope', pal: 'Bald Eagle' }), '');
+  assert.equal(pal.palIdOf({ pal: 'Pelican' }), 'pelican');
 });
 
 test('an oversized body is rejected', async () => {
@@ -294,4 +167,13 @@ test('model card urls outside the allowlist are dropped', () => {
     { title: 'Wrightsville Beach', url: 'https://shorelist.net/wrightsville-beach' }
   ], allow, []);
   assert.deepEqual(cards.map((c) => c.url), ['/wrightsville-beach']);
+});
+
+test('guide card photos ask Shopify for a small thumbnail', () => {
+  const src = fs.readFileSync('coastal-pal.js', 'utf8');
+  assert.match(src, /im\.src = shopifyThumb\(c\.img, 200\)/);
+  const fn = new Function(src.match(/function shopifyThumb[\s\S]*?\n  \}/)[0] + '; return shopifyThumb;')();
+  assert.equal(fn('https://cdn.shopify.com/a/b_2048.jpg', 200), 'https://cdn.shopify.com/a/b_2048.jpg?width=200');
+  assert.equal(fn('https://cdn.shopify.com/a/b.jpg?v=1', 200), 'https://cdn.shopify.com/a/b.jpg?v=1&width=200');
+  assert.equal(fn('https://cdn.shopify.com/a/b.jpg?width=90', 200), 'https://cdn.shopify.com/a/b.jpg?width=90');
 });

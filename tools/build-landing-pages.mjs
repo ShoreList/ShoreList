@@ -104,55 +104,70 @@ const sunsetBody = `
 `;
 
 const masonboroBody = `
-<p>${esc(reserve.name)} is a coastal reserve between Wrightsville Beach and Carolina Beach. ${esc(reserve.hours)}</p>
-<h2>How to get there</h2>
-<p>There is no road onto the island. ${esc(reserve.address)}</p>
-<p>The paddle trail: ${esc(trail.hours)} ${esc(trail.address)}</p>
-<p>A private ferry: ${esc(ferry.name)}. ${esc(ferry.address)} ${esc(ferry.hours)}</p>
-<p>Wrightsville Beach Scenic Tours, the operator of that ferry, leaves from 109 Causeway Drive. ${esc(scenic.hours)}</p>
-<h2>Rules on the reserve</h2>
-<p>${esc(reserveBeach.hours)}</p>
+<p>Masonboro Island is the wild beach you can see across the inlet from Wrightsville Beach. It runs 8.4 miles from Masonboro Inlet south to Carolina Beach Inlet, covers 5,653 acres, and has no road, no houses and no bridge. The state calls it the largest undisturbed barrier island on the southern North Carolina coast. Getting there takes a boat, a ferry or a paddle, and that is most of the appeal.</p>
+<h2>Three ways to get there, checked December 14, 2026</h2>
+<p style="margin:0 0 14px"><strong>Ferry from Wrightsville Beach:</strong> the Masonboro Island Ferry, run by Wrightsville Beach Scenic Tours, leaves from 109 Causeway Drive, at the Wrightsville Beach boating access. The operator lists departures on its own calendar, and off-season dates come and go, so confirm the day by phone at (910) 200-4002 before you drive out.</p>
+<p style="margin:0 0 14px"><strong>Kayak or paddleboard:</strong> boats usually land on the sound side, near the north and south ends of the island. A 2.5 mile paddle loop with orange markers went in during summer 2026 and takes about one to two and a half hours. Paddle at higher tide, and tell someone your route and when you plan to be back. Guided trips are on <a href="/things-to-do/kayak-tours">kayak tours</a> and <a href="/things-to-do/paddleboard">paddleboard rentals</a>.</p>
+<p style="margin:0 0 14px"><strong>Your own boat:</strong> public and private ramps in and near Wrightsville Beach and Carolina Beach serve the island, along with New Hanover County's Trails End Park ramp.</p>
+<p style="margin:0 0 14px">Sources: <a href="https://deq.nc.gov/about/divisions/coastal-management/nc-coastal-reserve/reserve-sites/masonboro-island-reserve" rel="noopener">NC Coastal Reserve, Masonboro Island</a>; <a href="https://www.deq.nc.gov/about/divisions/coastal-management/nc-coastal-reserve/reserve-sites/masonboro-island-reserve/camping-masonboro-island" rel="noopener">NC Coastal Reserve, camping on Masonboro</a>.</p>
 <h2>What to bring</h2>
-<p>The reserve page does not list a shop, water, or a restroom. Pack out all trash. Bring the water and sun protection you will need for the time you plan to stay. The paddle trail note says to paddle at higher tides when possible. The page does not publish a rental shop on the island.</p>
+<p>There is no shop, no fresh water, no restroom and no shade structure on the island. Bring all the water you need, sun protection, and a lidded bucket or tub for your trash, because everything you carry over has to come back with you. Leave the glass at home.</p>
+<h2>The rules in short</h2>
+<p style="margin:0 0 14px">Walk the beach, the open tidal flats and the sand between dunes, but stay off the vegetated dunes, the marsh grass and the oyster reefs.</p>
+<p style="margin:0 0 14px">Dogs must be on a leash, and their waste goes home with you.</p>
+<p style="margin:0 0 14px">Primitive camping is allowed for no more than two nights in a row, off the dunes, and nothing may be left on the island for more than 48 hours. Campfires are allowed on open sand at least 10 feet from plants, with wood you bring yourself. Never leave a fire unattended.</p>
+<p style="margin:0 0 14px">Do not try to swim across Masonboro Inlet.</p>
+<p>The full camping, pet and wildlife rules are in the <a href="/guides/masonboro-island-visitor-guide">Masonboro Island reserve guide</a>.</p>
 <h2>Tours that go there</h2>
-<p>The ferry named above is the tour on the ${CHECK} boat list that states a Masonboro Island trip. Other boat listings on that list do not say they land on Masonboro. Wildlife and kayak pages describe the waters around the island. They are not a promise that a given departure goes ashore.</p>
-<h2>Safety</h2>
-<p>The beach record says not to try to swim across Masonboro Inlet. Camping is primitive, no more than two nights in a row, and not on the dunes. Vegetation and habitat are not to be altered.</p>
+<p>The ferry above is the one departure on the ShoreList boat list that says it lands on Masonboro Island. Wildlife cruises and kayak tours run in the waters around the island too. Ask the operator whether your trip goes ashore before you book.</p>
 <h2>Questions</h2>
 <h3>Can I drive to Masonboro Island?</h3>
-<p>No. The reserve record says boat access only.</p>
-<h3>How long is the paddle trail?</h3>
-<p>The boat list says a 2.5 mile trail with orange markers, installed in summer 2026, about 1 to 2.5 hours depending on pace and current.</p>
-<h3>May I camp?</h3>
-<p>Primitive camping, no more than two consecutive nights, and not on the dunes. Pack out trash.</p>
+<p>No. There is no road or bridge. You need a boat, the ferry from Wrightsville Beach, or a kayak or paddleboard.</p>
+<h3>How long does it take to paddle there?</h3>
+<p>The marked paddle loop is 2.5 miles and takes about one to two and a half hours, depending on your pace and the current. Go at higher tide.</p>
+<h3>Can I bring my dog to Masonboro Island?</h3>
+<p>Yes, on a leash. Pack out your dog's waste.</p>
+<h3>Can I camp on Masonboro Island?</h3>
+<p>Yes, for up to two nights in a row. Camping is primitive and off the dunes, and nothing can stay on the island for more than 48 hours.</p>
 <h3>Who do I call about the ferry?</h3>
-<p>Wrightsville Beach Scenic Tours lists (910) 200-4002. Confirm the date on their calendar. A Dec. 3, 2026, 9:30 departure was the example on the page checked that day.</p>
-<p>Checked ${CHECK}. <a href="${esc(reserve.source_url)}" rel="noopener">Reserve source</a>. <a href="/wrightsville-beach">Wrightsville Beach guide</a>. <a href="/things-to-do/kayak-tours">Kayak tours</a>.</p>
+<p>Wrightsville Beach Scenic Tours lists (910) 200-4002. Confirm the date on their calendar before you go.</p>
+<p>See also the <a href="/wrightsville-beach">Wrightsville Beach guide</a>.</p>
 `;
 
-const winterEvents = events.events.filter((e) => e.start >= '2027-01-01' && e.start <= '2027-02-28' && e.end >= '2027-01-01').slice(0, 8);
+const winterIn = (from, to) => events.events.filter((e) => e.start >= from && e.start <= to);
+const winterEvents = [...winterIn('2027-01-01', '2027-01-31').slice(0, 6), ...winterIn('2027-02-01', '2027-02-28').slice(0, 6)];
 const winterList = winterEvents.map((e) => `<li><a href="/events/${esc(e.id)}">${esc(e.title)}</a>, ${esc(e.start)}, ${esc(e.venue)}</li>`).join('');
 const winterBody = `
-<p>This page uses the events file dated ${esc(events.updated)} and the place records checked ${CHECK}. It does not guess a water temperature.</p>
+<p>Winter is the off season in Wilmington and at the beaches. The beach towns go quiet, but the battleship, Airlie Gardens, Fort Fisher and the downtown stages stay open. Here is what is open, what is closed, and what is on the calendar for January and February. Event dates were last refreshed ${esc(events.updated)}, and the park hours below were checked ${CHECK}.</p>
+<h2>Open all winter, checked December 14, 2026</h2>
+<p style="margin:0 0 14px"><strong>Battleship North Carolina:</strong> open 365 days a year, 8 a.m. to 5 p.m., federal holidays included, and from noon on Christmas Day. From January 1, 2027, admission is $18 for adults, $14 for seniors and military, and $10 for children.</p>
+<p style="margin:0 0 14px"><strong>Airlie Gardens:</strong> 300 Airlie Road, open 9 a.m. to 5 p.m. with last admission at 4:30 p.m. It closes at 4 p.m. from December 1 to 21, and is closed December 24 to 27, New Year's Day, and Mondays in January and February. Admission is $10 for adults and $3 for ages 4 to 12, parking included. See the <a href="/guides/airlie-gardens-airlie-oak-wilmington-nc">Airlie Gardens guide</a>.</p>
+<p style="margin:0 0 14px"><strong>Fort Fisher State Historic Site:</strong> 1610 Fort Fisher Blvd. South, Kure Beach. Open Tuesday to Saturday, 9 a.m. to 5 p.m., closed Sunday, Monday and state holidays. Admission is free.</p>
+<p style="margin:0 0 14px"><strong>Wilmington Riverwalk:</strong> free and open year round along the river downtown. See the <a href="/guides/wilmington-riverwalk">Riverwalk guide</a>.</p>
+<p style="margin:0 0 14px">Sources: <a href="https://battleshipnc.com/faqs/" rel="noopener">Battleship North Carolina FAQ</a>; <a href="https://www.wect.com/2026/12/02/battleship-north-carolina-raise-admission-prices-2027/" rel="noopener">WECT, December 2, 2026</a>; <a href="https://airliegardens.org/plan-your-visit" rel="noopener">Airlie Gardens, plan your visit</a>; <a href="https://historicsites.nc.gov/all-sites/fort-fisher/plan-your-visit" rel="noopener">NC Historic Sites, Fort Fisher</a>.</p>
 <h2>What is closed</h2>
 <p>${esc(aquarium.name)}, ${esc(aquarium.address)}. ${esc(aquarium.hours)}</p>
 <h2>Beach walks</h2>
-<p>${esc(fort.name)}, ${esc(fort.address)}. ${esc(fort.hours)}</p>
-<p>Carolina Beach State Park marina, checked ${CHECK}: ${esc(statePark.hours)}</p>
-<h2>Indoor and dated events, January and February</h2>
-<p>These are events in the ShoreList file whose start date falls in January or February 2027. Confirm each one on its event page.</p>
+<p style="margin:0 0 14px">${esc(fort.name)}, ${esc(fort.address)}. ${esc(fort.hours)}</p>
+<p style="margin:0 0 14px">Carolina Beach State Park marina, checked ${CHECK}: ${esc(statePark.hours)}</p>
+<h2>Shows and events in January and February</h2>
+<p>These are the January and February 2027 dates on the ShoreList events calendar. Confirm each one on its event page before you buy tickets.</p>
 <ul>${winterList}</ul>
 <h2>Tours that list winter dates</h2>
 <p>Wilmington Walking Tours has winter dates on the history walk, the candlelight walk in December, the mural tour, and selected happy hour and speakeasy evenings. The Carolina Beach dive bar tour returns in April. Those dates and the cancellation rules are on the <a href="/things-to-do/walking-tours">walking tours</a> page and on each <a href="/tours/history-architecture-walking-tour">tour page</a>.</p>
 <h2>Winter gear</h2>
-<p>The shop has a <a href="/shop/winter-gear">winter gear</a> collection. Prices on that page are the shop prices, not a separate winter sale invented here.</p>
+<p>Warm layers for a cold beach walk are in the ShoreList <a href="/shop/winter-gear">winter gear</a> collection.</p>
 <h2>Questions</h2>
 <h3>How cold is the ocean?</h3>
-<p>This page does not print a water temperature. The beach report on <a href="/wilmington-weather">the weather page</a> is the ShoreList reading, and it is labeled as an estimate there, not as a lifeguard flag.</p>
+<p>We do not post a water temperature here. The beach report on <a href="/wilmington-weather">the weather page</a> gives the current reading, labeled as an estimate.</p>
 <h3>Is the aquarium open?</h3>
 <p>No. It closed May 26, 2026, for a renovation. Checked ${CHECK}.</p>
+<h3>Is the Battleship North Carolina open in winter?</h3>
+<p>Yes. It is open 365 days a year, 8 a.m. to 5 p.m., and opens at noon on Christmas Day.</p>
+<h3>Is Airlie Gardens open in January?</h3>
+<p>Yes, 9 a.m. to 5 p.m., except Mondays in January and February and New Year's Day.</p>
 <h3>Can I walk the beach in January?</h3>
-<p>The strand is there. Fort Fisher publishes winter gate hours, and the four-wheel-drive beach record says December through March is open 24 hours except Christmas Day. Town parking rules are on <a href="/wilmington-nc-parking">the parking guide</a>.</p>
+<p>Yes. Fort Fisher publishes winter gate hours, and the four-wheel-drive beach record says December through March is open 24 hours except Christmas Day. Town parking rules are on <a href="/wilmington-nc-parking">the parking guide</a>.</p>
 `;
 
 const itineraryBody = `
@@ -184,14 +199,17 @@ const sunsetFaq = [
   ['Is there a rating?', 'No public rating is stored here.'],
 ];
 const masonFaq = [
-  ['Can I drive to Masonboro Island?', 'No. The reserve record says boat access only.'],
-  ['How long is the paddle trail?', 'The boat list says a 2.5 mile trail with orange markers, installed in summer 2026, about 1 to 2.5 hours depending on pace and current.'],
-  ['May I camp?', 'Primitive camping, no more than two consecutive nights, and not on the dunes. Pack out trash.'],
-  ['Who do I call about the ferry?', 'Wrightsville Beach Scenic Tours lists (910) 200-4002. Confirm the date on their calendar.'],
+  ['Can I drive to Masonboro Island?', 'No. There is no road or bridge. You need a boat, the ferry from Wrightsville Beach, or a kayak or paddleboard.'],
+  ['How long does it take to paddle there?', 'The marked paddle loop is 2.5 miles and takes about one to two and a half hours, depending on your pace and the current. Go at higher tide.'],
+  ['Can I bring my dog to Masonboro Island?', "Yes, on a leash. Pack out your dog's waste."],
+  ['Can I camp on Masonboro Island?', 'Yes, for up to two nights in a row. Camping is primitive and off the dunes, and nothing can stay on the island for more than 48 hours.'],
+  ['Who do I call about the ferry?', 'Wrightsville Beach Scenic Tours lists (910) 200-4002. Confirm the date on their calendar before you go.'],
 ];
 const winterFaq = [
-  ['How cold is the ocean?', 'This page does not print a water temperature. The beach report is on the weather page.'],
+  ['How cold is the ocean?', 'We do not post a water temperature here. The beach report on the weather page gives the current reading, labeled as an estimate.'],
   ['Is the aquarium open?', 'No. It closed May 26, 2026, for a renovation. Checked December 3, 2026.'],
+  ['Is the Battleship North Carolina open in winter?', 'Yes. It is open 365 days a year, 8 a.m. to 5 p.m., and opens at noon on Christmas Day.'],
+  ['Is Airlie Gardens open in January?', "Yes, 9 a.m. to 5 p.m., except Mondays in January and February and New Year's Day."],
   ['Can I walk the beach in January?', 'The strand is open. Fort Fisher publishes winter gate hours. Town parking rules are on the parking guide.'],
 ];
 
@@ -201,13 +219,13 @@ writePage('/things-to-do/sunset-cruises', 'Sunset Cruises in Wilmington & Wright
   faq(sunsetFaq),
   crumbs([['Home', 'https://shorelist.net/'], ['Things to Do', 'https://shorelist.net/things-to-do'], ['Sunset cruises', 'https://shorelist.net/things-to-do/sunset-cruises']]),
 ]);
-writePage('/masonboro-island', 'Masonboro Island, NC: How to Get There & Tours', 'Masonboro Island is boat-only. Reserve rules, the 2.5 mile paddle trail, and the Wrightsville Beach ferry, checked December 3, 2026.', 'Masonboro Island: boat-only beach near Wrightsville', masonboroBody, [
-  { '@context': 'https://schema.org', '@type': 'TouristDestination', name: 'Masonboro Island Reserve', url: 'https://shorelist.net/masonboro-island', description: reserve.hours },
+writePage('/masonboro-island', 'Masonboro Island, NC: How to Get There & Tours', 'Masonboro Island is an 8.4 mile, boat-only reserve off Wrightsville Beach. How to get there by ferry or kayak, what to bring, and the camping and dog rules.', 'Masonboro Island: boat-only beach near Wrightsville', masonboroBody, [
+  { '@context': 'https://schema.org', '@type': 'TouristDestination', name: 'Masonboro Island Reserve', url: 'https://shorelist.net/masonboro-island', description: 'An 8.4 mile, 5,653 acre undeveloped barrier island between Wrightsville Beach and Carolina Beach, reached only by boat.' },
   { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: [ferry, trail, scenic].map((r, i) => ({ '@type': 'ListItem', position: i + 1, name: r.name, url: r.website })) },
   faq(masonFaq),
   crumbs([['Home', 'https://shorelist.net/'], ['Masonboro Island', 'https://shorelist.net/masonboro-island']]),
 ]);
-writePage('/wilmington-nc-in-winter', 'Things to Do in Wilmington, NC in Winter (2027)', 'What is open in Wilmington in winter: the aquarium is closed, Fort Fisher publishes winter hours, and January and February events come from the ShoreList events file.', 'Wilmington in winter: what is open and worth doing', winterBody, [
+writePage('/wilmington-nc-in-winter', 'Things to Do in Wilmington, NC in Winter (2027)', 'Things to do in Wilmington, NC this winter: Fort Fisher and Carolina Beach State Park winter hours, January and February shows, and why the aquarium is closed.', 'Wilmington in winter: what is open and worth doing', winterBody, [
   { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Wilmington in winter', url: 'https://shorelist.net/wilmington-nc-in-winter' },
   { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: winterEvents.map((e, i) => ({ '@type': 'ListItem', position: i + 1, name: e.title, url: 'https://shorelist.net/events/' + e.id })) },
   faq(winterFaq),

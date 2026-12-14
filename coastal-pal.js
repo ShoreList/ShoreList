@@ -1,4 +1,4 @@
-/* Coastal pal: eight Wilmington guides, live voice, and a conversation that remembers this visit. */
+/* Coastal pal: eight Wilmington guides that answer from ShoreList's own pages (rules based, not AI). Voice uses the browser's own speech. */
 (function () {
   if (window.__shorePal) return;
   window.__shorePal = 1;
@@ -20,7 +20,6 @@
     { id: 'crab', name: 'Blue Crab', home: 'Kure Beach and Carolina Beach marshes', greet: 'Kure and the marshes are home. Crabbing, beaches, or a gift?', pitch: 1.15, rate: 1.08 }
   ];
   var CHIPS = ['Best beach right now', 'Build my Wilmington day', 'Tours & boat trips', 'Find a coastal gift', 'Local history', 'Ask me anything'];
-  var TTS = 'https://coastal-pal-ai.shorelist-ai.workers.dev/tts';
   var KEY = 'sl-coastal-pal';
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var idx = 0;
@@ -65,7 +64,7 @@
   home.className = 'cpal-home';
   var status = d.createElement('p');
   status.className = 'cpal-status';
-  status.textContent = 'Live AI \u00b7 Wilmington & World';
+  status.textContent = 'Answers from ShoreList pages \u00b7 not AI';
   var wave = d.createElement('span');
   wave.className = 'cpal-wave';
   wave.setAttribute('aria-hidden', 'true');
@@ -267,43 +266,7 @@
     stopAudio();
     speaking = true;
     setSpeak(true);
-    if (!audioEl) audioEl = new Audio();
-    ttsCtrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
-    var ctrl = ttsCtrl;
-    fetch(TTS, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ text: say, pal: pal().id }),
-      signal: ctrl ? ctrl.signal : undefined
-    }).then(function (r) {
-      if (mine !== gen) return null;
-      if (!r.ok) throw new Error('tts');
-      return r.blob();
-    }).then(function (blob) {
-      if (mine !== gen || !blob) return;
-      if (!blob.size) throw new Error('tts empty');
-      var url = URL.createObjectURL(blob);
-      var audio = audioEl || new Audio();
-      audioEl = audio;
-      if (audio._url) { try { URL.revokeObjectURL(audio._url); } catch (e) {} }
-      audio._url = url;
-      audio.preload = 'auto';
-      audio.onended = function () {
-        if (audio._url) { try { URL.revokeObjectURL(audio._url); } catch (e) {} audio._url = ''; }
-        finishSpeak(mine);
-      };
-      audio.onerror = function () {
-        if (audio._url) { try { URL.revokeObjectURL(audio._url); } catch (e) {} audio._url = ''; }
-        finishSpeak(mine);
-      };
-      audio.src = url;
-      var played = audio.play();
-      if (played && played.catch) played.catch(function () { if (mine === gen) finishSpeak(mine); });
-    }).catch(function (err) {
-      if (mine !== gen) return;
-      if (err && err.name === 'AbortError') return;
-      fallbackSpeak(say, mine);
-    });
+    fallbackSpeak(say, mine);
   }
 
   function ensureRec() {
@@ -367,6 +330,11 @@
     log.scrollTop = log.scrollHeight;
     return p;
   }
+  // Ask Shopify's CDN for a small copy: card photos show at 54x68, so 200px covers 3x screens.
+  function shopifyThumb(url, w) {
+    if (/[?&]width=/.test(url)) return url;
+    return url + (url.indexOf('?') === -1 ? '?' : '&') + 'width=' + w;
+  }
   function addCards(cards, note) {
     if (note) { var n = d.createElement('p'); n.className = 'cpal-note'; n.textContent = note; log.appendChild(n); }
     if (!cards || !cards.length) return;
@@ -379,7 +347,7 @@
       a.href = c.url;
       if (c.img && /^https:\/\/cdn\.shopify\.com\//.test(c.img)) {
         var im = d.createElement('img');
-        im.src = c.img; im.alt = c.alt || ''; im.width = 108; im.height = 136; im.decoding = 'async';
+        im.src = shopifyThumb(c.img, 200); im.alt = c.alt || ''; im.width = 108; im.height = 136; im.decoding = 'async';
         a.appendChild(im);
       }
       var t = d.createElement('span');
@@ -599,6 +567,26 @@
     });
     btn.addEventListener('pointerleave', function () { img.style.transform = ''; });
   }
+
+  // Phones and small tablets: the guide steps aside while the visitor scrolls down a page, so it never sits over
+  // product names, prices or buttons, and comes back on the first scroll up, at the top of the page or on focus.
+  var narrow = window.matchMedia ? matchMedia('(max-width: 900px)') : null;
+  var lastY = window.pageYOffset || 0, tickY = false;
+  function tuck(on) { root.classList.toggle('is-tucked', !!on && panel.hidden); }
+  window.addEventListener('scroll', function () {
+    if (tickY) return;
+    tickY = true;
+    requestAnimationFrame(function () {
+      tickY = false;
+      var y = window.pageYOffset || 0;
+      if (!narrow || !narrow.matches || !panel.hidden) { tuck(false); lastY = y; return; }
+      if (y < 160) tuck(false);
+      else if (y > lastY + 6) tuck(true);
+      else if (y < lastY - 6) tuck(false);
+      lastY = y;
+    });
+  }, { passive: true });
+  root.addEventListener('focusin', function () { tuck(false); });
 
   window.ShorePal = { ask: ask, pals: PALS };
 })();

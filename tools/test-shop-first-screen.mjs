@@ -1,0 +1,107 @@
+// Browser regression for the ShoreList shop's first-screen merchandise path.
+// Run: node tools/test-shop-first-screen.mjs (uses Puppeteer installed by site-check)
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+const root=process.cwd();
+const MIME={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.json':'application/json','.avif':'image/avif','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.woff2':'font/woff2'};
+const server=http.createServer((req,res)=>{
+  let u=decodeURIComponent(req.url.split('?')[0]);
+  if(u.endsWith('/'))u+='index.html';
+  if(u==='/shop')u='/shop.html';
+  const p=path.resolve(root,'.'+u);
+  if(!p.startsWith(root+path.sep)||!fs.existsSync(p)||!fs.statSync(p).isFile()){res.writeHead(404);res.end('not found');return;}
+  res.writeHead(200,{'Content-Type':MIME[path.extname(p)]||'application/octet-stream'});
+  res.end(fs.readFileSync(p));
+}).listen(0);
+await new Promise(ok=>server.once('listening',ok));
+let browser;
+try{
+  const puppeteer=(await import('puppeteer')).default;
+  browser=await puppeteer.launch({headless:true,args:['--no-sandbox','--disable-gpu','--disable-dev-shm-usage']});
+  for(const width of [320,390,1440]){
+    const page=await browser.newPage();
+    await page.setViewport({width,height:900,deviceScaleFactor:1});
+    await page.goto('http://127.0.0.1:'+server.address().port+'/shop.html',{waitUntil:'domcontentloaded',timeout:60000});
+    await page.waitForSelector('.hero-start-grid .card',{timeout:15000});
+    const m=await page.evaluate(()=>{
+      const rect=sel=>{const el=document.querySelector(sel),r=el?.getBoundingClientRect();return r?{x:r.left,y:r.top,w:r.width,h:r.height}:null};
+      const hero=rect('.hero-img'),feature=rect('.hero-start-grid .card'),photo=rect('.hero-start-grid .card .ph img'),shopLink=document.querySelector('#heroShop');
+      return {hero,feature,photo,width:document.documentElement.scrollWidth,viewport:innerWidth,heroHref:shopLink?.getAttribute('href'),productHref:document.querySelector('.hero-start-grid .card a[href^="/shop/products/"]')?.getAttribute('href'),headline:document.querySelector('.hero h1')?.textContent.trim(),palHidden: !document.querySelector('.cpal') || getComputedStyle(document.querySelector('.cpal')).display === 'none'};
+    });
+    assert.ok(m.hero&&m.feature&&m.photo,'shop hero and first real product present');
+    assert.ok(m.hero.h <= (width>=900?440:155),'hero is compact, not fullscreen');
+    assert.ok(m.feature.y < (width>=900?750:(width===390?860:965)), 'first real product must appear much sooner in the shop');
+    assert.ok(m.palHidden, 'the coastal guide launcher must never overlay shop products');
+    assert.ok(m.photo.w>=95&&m.photo.h>=140,'product photo is readable');
+    assert.ok(m.width<=m.viewport+2,'no horizontal overflow');
+    assert.equal(m.heroHref,'#featured','main CTA points at real products');
+    assert.match(m.productHref||'',/^\/shop\/products\//,'featured product has a real item path');
+    assert.match(m.headline,/Coastal apparel and gifts/,'headline clearly communicates the shop');
+    // Functional controls: widgets use real catalog links; marketing consent cannot be implicit.
+    await page.click('[data-compass="art"]');
+    const art=await page.evaluate(()=>({
+      selected:document.querySelector('[data-compass="art"]').getAttribute('aria-pressed'),
+      href:document.querySelector('#shopCompassLink').getAttribute('href'),
+      copy:document.querySelector('#shopCompassName').textContent.trim()
+    }));
+    assert.equal(art.selected,'true','art choice selected');
+    assert.match(art.href,/^(\/shop\/products\/|\/prints)/,'art choice goes to a real product or directory');
+    await page.click('[data-compass="gift"]');
+    assert.equal(await page.$eval('#shopCompassLink',el=>el.getAttribute('href')),'#gift-card','gift-card link is real');
+    await page.click('[data-compass="apparel"]');
+    assert.match(await page.$eval('#shopCompassLink',el=>el.getAttribute('href')),/^\/shop\/products\//,'apparel recommendations come from existing cards');
+    const form=await page.evaluate(()=>{
+      const c=document.getElementById('dropConsent'),f=document.getElementById('dropForm');
+      return {unchecked:!c.checked,required:c.required,method:f.method,action:f.action,hasPolicy:!!f.querySelector('.sl-optin-consent a[href="/legal"]'),
+        text:document.getElementById('dropH').textContent.trim(),hasGlossary:!!document.getElementById('shopCompass')};
+    });
+    assert.ok(form.unchecked && form.required && form.hasPolicy && form.hasGlossary, 'honest optional marketing request with explicit consent');
+    assert.equal(form.method,'post','no personal data in a GET URL');
+    assert.ok(form.action.startsWith('https://formspree.io/'),'lead request still has configured provider');
+    await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}]);
+    assert.equal(await page.$eval('.hero-img',el=>getComputedStyle(el,'::after').animationName),'none','motion adapts to accessibility setting');
+    console.log('GLASS_PASS '+width+'px '+JSON.stringify({art:art.href,consent:form.required,widget:true}));
+    if(width===390){
+      const marketing=await page.evaluate(async ()=>{
+        const form=document.querySelector('#dropForm'),email=document.querySelector('#dropEmail'),consent=document.querySelector('#dropConsent'),status=document.querySelector('#dropMsg');
+        const prev=window.fetch,requests=[];let tracked=0;form.addEventListener('sl:shop-signup-complete',()=>{tracked++;});
+        window.fetch=(url,options)=>{if(String(url).includes('formspree.io')){requests.push({url:String(url),options});return Promise.resolve({ok:true});}return prev(url,options);};
+        email.value='test@example.invalid';
+        let invalidBefore=form.checkValidity();
+        consent.checked=true;
+        form.requestSubmit();
+        await new Promise(resolve=>setTimeout(resolve,25));
+        const state={invalidBefore,count:requests.length,request:requests[0]?JSON.parse(requests[0].options.body):null,
+          status:status.textContent.trim(),tracked,cleared:email.value==='',checkboxReset:!consent.checked};
+        window.fetch=prev;return state;
+      });
+      assert.equal(marketing.invalidBefore,false,'no marketing signup without explicit opt-in');
+      assert.equal(marketing.count,1,'one consented lead request; no duplicates');
+      assert.equal(marketing.request.email_marketing_consent,'yes','consent is recorded');
+      assert.equal(marketing.request.source,'/shop.html','shop source is recorded');
+      assert.match(marketing.status,/Request received/,'do not falsely claim Shopify email enrollment');
+      assert.ok(marketing.cleared&&marketing.checkboxReset,'successful request clears personal input');
+      assert.equal(marketing.tracked,1,'shore-plus generate_lead listener still receives sl:shop-signup-complete');
+      console.log('MARKETING_PASS '+JSON.stringify({count:marketing.count,explicitConsent:true,honestCopy:true}));
+    }
+    await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
+    await new Promise(resolve=>setTimeout(resolve,90));
+    await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'no-preference'}]);
+    console.log('PASS '+width+'px '+JSON.stringify(m));
+    // PR-only evidence: exact viewport screenshot from the same Chromium QA run.
+    // Never logs a screenshot on the main-branch CI run.
+    if (process.env.GITHUB_EVENT_NAME === 'pull_request' && (width === 390 || width === 1440)) {
+      await page.evaluate(async () => { await document.fonts.ready; });
+      await page.waitForFunction(() => {
+        const image = document.querySelector('.hero-start-grid .card img');
+        return !!image && image.complete && image.naturalWidth > 0;
+      }, { timeout: 10000 }).catch(() => {});
+      const jpeg = await page.screenshot({type:'jpeg',quality:38,fullPage:false});
+      console.log('SHOP_SCREEN_' + width + '_BEGIN' + Buffer.from(jpeg).toString('base64') + 'SHOP_SCREEN_' + width + '_END');
+    }
+
+    await page.close();
+  }
+}finally{if(browser)await browser.close();await new Promise(ok=>server.close(ok));}

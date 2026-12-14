@@ -88,6 +88,19 @@ jobs:
             sleep 8
             xcrun simctl io "$DEVICE" screenshot "shots/$tab-dark.png"
           done
+          # Place detail and booking, opened through the same deep-link router widgets and Siri use.
+          # Launched with -ShoreOpen so the system "Open in" prompt doesn't cover the screen.
+          shoot_url() {
+            xcrun simctl launch --terminate-running-process "$DEVICE" net.shorelist.app -ShoreOpen "shorelist://$1"
+            sleep 10
+            xcrun simctl io "$DEVICE" screenshot "shots/$2.png"
+          }
+          shoot_url "place?id=wilmington-walking-tours" place-tour-dark
+          shoot_url "place?id=wrightsville-beach" place-beach-dark
+          shoot_url "book?tour=wwt-original&place=wilmington-walking-tours" book-dark
+          shoot_url "book?tour=wwt-original&place=wilmington-walking-tours&at=end" book-end-dark
+          xcrun simctl ui "$DEVICE" appearance light
+          shoot_url "book?tour=wwt-original&place=wilmington-walking-tours" book-light
           # The page's console, as Capacitor logs it, for anything the shots can't show.
           xcrun simctl spawn "$DEVICE" log show --last 5m --style compact --predicate 'process == "App"' | grep -E "⚡️|ShoreNav|error" | tail -n 80 || true
           # Small JPEG copies in the log, for reviewers who can't fetch artifacts.

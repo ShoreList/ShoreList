@@ -6,6 +6,12 @@ Format: newest first. Each future entry: date, PR or action, what changed, evide
 
 ## 2026-12-13
 
+- #651 New Year guide: replace last year’s hike details with the two official Jan. 1, 2027 schedules and meeting points; distinguish the hike recheck from the earlier roundup check. Use the existing local font files, contain the header mascot on this page, and give both hike source links a 44px minimum target. Evidence: North Carolina’s published event listings, plus local HTML and mocked ET archive/filter checks. Rollback: revert the guide change and do not restore unverified itinerary copy.
+
+- Why ShoreList: add a secondary link to the live $59 placement while preserving the primary $199 pilot. Use existing self-hosted fonts and contain mascot imagery within its bounds. Independent 98/100; matched mobile performance median remained 96 and Best Practices improved 79 to 100 across three runs. Rollback: revert and verify both enquiry destinations.
+
+- Advertising: add defined written-quote enquiries for a local information check, a mobile enquiry audit and an event promotion copy kit. No payment, scheduling, inventory or provider changes. The 46 automated enquiry checks include distinct routes and native options. Rollback: revert the release and verify the existing catalogue and enquiry links.
+
 - Business: add a separate enquiry for one $59 video placement and credit it toward five placements for $199 when the buyer upgrades within 14 days of first publication. The existing $199 path stays in place; no booking, charge, renewal, or publishing-rights change on enquiry. Evidence: independent 96.6/100, matched mobile medians 92 and 97, both forms tested with submissions intercepted. Rollback: revert this release and verify the public enquiry links.
 
 - Business: give general project enquiries and the one-time $199 Spotlight pilot separate paths from the first screen. Replace generic portfolio links with three clearly labeled examples of ShoreList’s own tools and pages. Keep the photographed service directory, existing pilot terms and enquiry transport unchanged. No client or conversion claim. Rollback: revert and verify the public page and its enquiry destinations.

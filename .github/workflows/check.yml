@@ -13,6 +13,7 @@ jobs:
           node-version: 22
       - run: npm install --no-save puppeteer@23.11.1
       - run: node tools/check-card-height.mjs
+      - run: node tools/test-shop-first-screen.mjs
       - run: node tools/check-site.mjs
       - run: node tools/build-site-navigation.mjs --check
       - run: node tools/check-shopify-handles.mjs
