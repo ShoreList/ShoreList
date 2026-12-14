@@ -126,6 +126,25 @@ jobs:
           shoot_url "you?at=account" you-account-dark
           shoot_url "place?id=wilmington-walking-tours&report=shot0001" report-dark
           shoot_url "you?step=delete" you-delete-dark
+          # iPad: the same universal app on the largest iPad, for the App Store's iPad screenshots.
+          IPAD=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; p=[x for r in sorted(d, reverse=True) if 'iOS' in r for x in d[r] if x['name'].startswith('iPad Pro')]; big=[x for x in p if '13' in x['name']]; print((big or p)[0]['udid'])")
+          xcrun simctl boot "$IPAD"
+          xcrun simctl bootstatus "$IPAD" -b
+          xcrun simctl install "$IPAD" build/Build/Products/Debug-iphonesimulator/App.app
+          xcrun simctl ui "$IPAD" appearance light
+          xcrun simctl launch "$IPAD" net.shorelist.app
+          sleep 20
+          xcrun simctl launch --terminate-running-process "$IPAD" net.shorelist.app
+          sleep 8
+          xcrun simctl io "$IPAD" screenshot shots/ipad-today-light.png
+          xcrun simctl ui "$IPAD" appearance dark
+          xcrun simctl launch --terminate-running-process "$IPAD" net.shorelist.app -ShoreTab list
+          sleep 8
+          xcrun simctl io "$IPAD" screenshot shots/ipad-list-dark.png
+          xcrun simctl launch --terminate-running-process "$IPAD" net.shorelist.app -ShoreOpen "shorelist://book?tour=wwt-original&place=wilmington-walking-tours"
+          sleep 10
+          xcrun simctl io "$IPAD" screenshot shots/ipad-book-dark.png
+          xcrun simctl shutdown "$IPAD" || true
           # The page's console, as Capacitor logs it, for anything the shots can't show.
           xcrun simctl spawn "$DEVICE" log show --last 5m --style compact --predicate 'process == "App"' | grep -E "⚡️|ShoreNav|error" | tail -n 80 || true
           # Small JPEG copies in the log, for reviewers who can't fetch artifacts.
