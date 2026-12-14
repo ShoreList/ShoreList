@@ -28,11 +28,13 @@ try{
     const m=await page.evaluate(()=>{
       const rect=sel=>{const el=document.querySelector(sel),r=el?.getBoundingClientRect();return r?{x:r.left,y:r.top,w:r.width,h:r.height}:null};
       const hero=rect('.hero-img'),feature=rect('.hero-start-grid .card'),photo=rect('.hero-start-grid .card .ph img'),shopLink=document.querySelector('#heroShop');
-      return {hero,feature,photo,width:document.documentElement.scrollWidth,viewport:innerWidth,heroHref:shopLink?.getAttribute('href'),productHref:document.querySelector('.hero-start-grid .card a[href^="/shop/products/"]')?.getAttribute('href'),headline:document.querySelector('.hero h1')?.textContent.trim(),palHidden: !document.querySelector('.cpal') || getComputedStyle(document.querySelector('.cpal')).display === 'none'};
+      return {hero,feature,photo,width:document.documentElement.scrollWidth,viewport:innerWidth,heroHref:shopLink?.getAttribute('href'),productHref:document.querySelector('.hero-start-grid .card a[href^="/shop/products/"]')?.getAttribute('href'),priceBottom:(()=>{const p=document.querySelector('.hero-start-grid .card .price,.hero-start-grid .card [class*=price]');return p?p.getBoundingClientRect().bottom:null})(),priceText:document.querySelector('.hero-start-grid .card .price,.hero-start-grid .card [class*=price]')?.textContent.trim(),headline:document.querySelector('.hero h1')?.textContent.trim(),palHidden: !document.querySelector('.cpal') || getComputedStyle(document.querySelector('.cpal')).display === 'none'};
     });
     assert.ok(m.hero&&m.feature&&m.photo,'shop hero and first real product present');
     assert.ok(m.hero.h <= (width>=900?440:155),'hero is compact, not fullscreen');
-    assert.ok(m.feature.y < (width>=900?750:(width===390?860:965)), 'first real product must appear much sooner in the shop');
+    assert.ok(m.feature.y < (width>=900?750:600), 'first real product must appear much sooner in the shop');
+    assert.match(m.priceText||'',/\$\d/,'first product shows a real price');
+    if(width===390) assert.ok(m.priceBottom!==null&&m.priceBottom<=844,'on a 390x844 phone the first product, its price and its link fit on the first screen');
     assert.ok(m.palHidden, 'the coastal guide launcher must never overlay shop products');
     assert.ok(m.photo.w>=95&&m.photo.h>=140,'product photo is readable');
     assert.ok(m.width<=m.viewport+2,'no horizontal overflow');
