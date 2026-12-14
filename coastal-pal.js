@@ -1,4 +1,7 @@
-/* Coastal pal: eight Wilmington guides that answer from ShoreList's own pages (rules based, not AI). Voice uses the browser's own speech. */
+/* Coastal pal: eight Wilmington animal guides, each with its own name, personality and voice. Answers come from
+   ShoreList's own pages through coastal-brain.js, which loads only when a visitor opens a guide and runs in the browser,
+   so nothing a visitor types leaves the page. Where Chrome's built-in on-device AI is already installed it rewords the
+   answer in the guide's voice, checked so it adds no fact. Voice uses the browser's own speech and starts only on a tap. */
 (function () {
   if (window.__shorePal) return;
   window.__shorePal = 1;
@@ -10,16 +13,19 @@
   d.head.appendChild(css);
 
   var PALS = [
-    { id: 'alligator', name: 'Alligator', home: 'Greenfield Lake and the river marshes', greet: 'I keep the quiet water at Greenfield Lake. Ask me about Wilmington and the beaches.', pitch: 0.72, rate: 0.9 },
-    { id: 'shark', name: 'Shark', home: 'Wrightsville and the offshore surf', greet: 'Offshore is my lane. Beaches, surf, and a day on the water.', pitch: 1.08, rate: 1.1 },
-    { id: 'pelican', name: 'Pelican', home: 'the pier and the coastline', greet: 'I work the pier line. Surf, a tour, or dinner after?', pitch: 1.12, rate: 1.06 },
-    { id: 'eagle', name: 'Bald Eagle', home: 'the riverfront and Masonboro', greet: 'I watch the riverfront and the inlet. Tell me what you want to do.', pitch: 0.78, rate: 0.92 },
-    { id: 'fish', name: 'Red Drum', home: 'inshore water and charters', greet: 'Inshore is where I feed. Fishing, a charter, or the shop?', pitch: 1.18, rate: 1.05 },
-    { id: 'heron', name: 'Great Blue Heron', home: 'tidal creeks and the Intracoastal', greet: 'Slow water is my kind of hour. Beaches, creeks, or a rainy plan?', pitch: 0.95, rate: 0.94 },
-    { id: 'stingray', name: 'Stingray', home: 'shallow sandbars and the sound', greet: 'I glide the shallow sandbars. Ask me where to wade, eat, or wander.', pitch: 0.9, rate: 0.96 },
-    { id: 'crab', name: 'Blue Crab', home: 'Kure Beach and Carolina Beach marshes', greet: 'Kure and the marshes are home. Crabbing, beaches, or a gift?', pitch: 1.15, rate: 1.08 }
+    { id: 'alligator', first: 'Gus', name: 'Alligator', home: 'Greenfield Lake and the river marshes', greet: 'Gus here, taking it slow at Greenfield Lake. What can I find for you?', pitch: 0.7, rate: 0.88, voice: /(daniel|arthur|fred|ralph|aaron|guy|davis|google uk english male|\bmale\b)/i },
+    { id: 'shark', first: 'Finn', name: 'Shark', home: 'Wrightsville and the offshore surf', greet: 'Finn here, cruising the Wrightsville surf! Beach day, boat, or something fun tonight?', pitch: 1.05, rate: 1.12, voice: /(alex|tom|evan|nathan|aaron|andrew|google us english|\bmale\b)/i },
+    { id: 'pelican', first: 'Pearl', name: 'Pelican', home: 'the pier and the coastline', greet: 'Pearl here, just in from the pier! Ask me about beaches, dinner, or a gift.', pitch: 1.15, rate: 1.05, voice: /(samantha|ava|allison|jenny|aria|zira|google us english|female)/i },
+    { id: 'eagle', first: 'Major', name: 'Bald Eagle', home: 'the riverfront and Masonboro', greet: 'Major here, watching over the river. Tell me what kind of day you want and I will map it out.', pitch: 0.8, rate: 0.92, voice: /(daniel|arthur|oliver|george|ryan|google uk english male|guy|\bmale\b)/i },
+    { id: 'fish', first: 'Rusty', name: 'Red Drum', home: 'inshore water and charters', greet: 'Rusty the red drum, reel happy to meet you! Fishing, a boat trip, or the shop?', pitch: 1.2, rate: 1.08, voice: /(fred|alex|tom|evan|christopher|eric|google us english|\bmale\b)/i },
+    { id: 'heron', first: 'Hazel', name: 'Great Blue Heron', home: 'tidal creeks and the Intracoastal', greet: 'Hazel here, standing still in the tidal creek. Beaches, quiet trails, or a rainy plan?', pitch: 0.98, rate: 0.9, voice: /(moira|serena|fiona|tessa|libby|sonia|google uk english female|female)/i },
+    { id: 'stingray', first: 'Marina', name: 'Stingray', home: 'shallow sandbars and the sound', greet: 'Marina here, gliding over the sandbar. Where to wade, eat, or wander?', pitch: 0.92, rate: 0.95, voice: /(karen|tessa|natasha|catherine|emma|michelle|google us english|female)/i },
+    { id: 'crab', first: 'Callie', name: 'Blue Crab', home: 'Kure Beach and Carolina Beach marshes', greet: 'Callie the blue crab, scuttling in sideways! Crabbing, beaches, or a gift?', pitch: 1.18, rate: 1.1, voice: /(victoria|samantha|ava|jenny|aria|zira|susan|female)/i }
   ];
-  var CHIPS = ['Best beach right now', 'Build my Wilmington day', 'Tours & boat trips', 'Find a coastal gift', 'Local history', 'Ask me anything'];
+  var CHIPS = ['What\'s on this weekend', 'Best beach right now', 'Build my Wilmington day', 'Tours & boat trips', 'Find a coastal gift', 'Tell me a joke'];
+  function track(n, p) { try { if (typeof window.gtag === 'function') window.gtag('event', n, p || {}); } catch (e) {} }
+  var RULES_LABEL = 'Rules-based guide \u00b7 answers from ShoreList pages';
+  var AI_LABEL = 'Chrome on-device AI \u00b7 facts from ShoreList';
   var KEY = 'sl-coastal-pal';
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var idx = 0;
@@ -64,7 +70,7 @@
   home.className = 'cpal-home';
   var status = d.createElement('p');
   status.className = 'cpal-status';
-  status.textContent = 'Answers from ShoreList pages \u00b7 not AI';
+  status.textContent = RULES_LABEL;
   var wave = d.createElement('span');
   wave.className = 'cpal-wave';
   wave.setAttribute('aria-hidden', 'true');
@@ -87,13 +93,18 @@
   log.setAttribute('aria-live', 'polite');
   var chips = d.createElement('div');
   chips.className = 'cpal-chips';
-  CHIPS.forEach(function (label) {
-    var b = d.createElement('button');
-    b.type = 'button';
-    b.textContent = label;
-    b.addEventListener('click', function () { ask(label, false); });
-    chips.appendChild(b);
-  });
+  chips.setAttribute('aria-label', 'Suggested questions');
+  function setChips(list) {
+    chips.textContent = '';
+    (list && list.length ? list : CHIPS).slice(0, 6).forEach(function (label) {
+      var b = d.createElement('button');
+      b.type = 'button';
+      b.textContent = label;
+      b.addEventListener('click', function () { ask(label, false, 'chip'); });
+      chips.appendChild(b);
+    });
+  }
+  setChips(CHIPS);
   var form = d.createElement('form');
   form.className = 'cpal-form';
   var input = d.createElement('input');
@@ -133,10 +144,10 @@
   }
   function applyPal(flip) {
     var p = pal();
-    h.textContent = p.name;
+    h.textContent = p.first + ' the ' + p.name;
     home.textContent = p.home;
-    btn.setAttribute('aria-label', 'Open ' + p.name + ', coastal guide');
-    img.alt = p.name + ', coastal guide for ' + p.home;
+    btn.setAttribute('aria-label', 'Chat with ' + p.first + ' the ' + p.name + ', coastal guide');
+    img.alt = p.first + ' the ' + p.name + ', coastal guide for ' + p.home;
     if (flip && !reduce) {
       root.classList.add('is-flip');
       setTimeout(function () { img.src = '/assets/coastal-pals/pal-' + p.id + '.webp'; root.classList.remove('is-flip'); }, 180);
@@ -160,10 +171,22 @@
     if (!window.speechSynthesis) return null;
     var list = [];
     try { list = window.speechSynthesis.getVoices() || []; } catch (e) { return null; }
-    var en = list.filter(function (v) { return /en/i.test(v.lang || ''); });
+    var en = list.filter(function (v) { return /^en/i.test(v.lang || ''); });
     var pool = en.length ? en : list;
     if (!pool.length) return null;
-    return pool[idx % pool.length];
+    // Each guide prefers its own kind of voice, and the clearer neural voices when the device has them.
+    var best = null, bestScore = -1;
+    pool.forEach(function (v, i) {
+      var nm = (v.name || '') + ' ' + (v.voiceURI || '');
+      var sc = 0;
+      if (p && p.voice && p.voice.test(nm)) sc += 10;
+      if (/(natural|neural|enhanced|premium|online)/i.test(nm)) sc += 3;
+      if (/en[-_]us/i.test(v.lang || '')) sc += 1;
+      if (/(whisper|bad news|bells|boing|bubbles|cellos|jester|organ|trinoids|zarvox|albert|hysterical|superstar|wobble|bahh|deranged|good news|pipe)/i.test(nm)) sc -= 20;
+      sc -= (i % 7) * 0.01;
+      if (sc > bestScore) { bestScore = sc; best = v; }
+    });
+    return best || pool[idx % pool.length];
   }
   if (window.speechSynthesis) {
     try { window.speechSynthesis.onvoiceschanged = function () { pickVoice(pal()); }; } catch (e) {}
@@ -345,6 +368,7 @@
       var a = d.createElement('a');
       a.className = 'cpal-card';
       a.href = c.url;
+      a.addEventListener('click', function () { track('pal_card_click', { pal: pal().id, card_kind: c.kind || 'link', link_url: c.url }); });
       if (c.img && /^https:\/\/cdn\.shopify\.com\//.test(c.img)) {
         var im = d.createElement('img');
         im.src = shopifyThumb(c.img, 200); im.alt = c.alt || ''; im.width = 108; im.height = 136; im.decoding = 'async';
@@ -397,6 +421,66 @@
     }
     return Promise.resolve(hud);
   }
+  /* ---------- the brain, loaded on first open ---------- */
+  var brainP = null, index = null, state = {}, aiSession = null, aiTried = false, aiOn = false;
+  function getJSON(u) {
+    return fetch(u, { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw new Error('status'); return r.json(); }).catch(function () { return null; });
+  }
+  function loadBrain() {
+    if (brainP) return brainP;
+    brainP = new Promise(function (resolve) {
+      function go() {
+        Promise.all([getJSON('/search-index.json'), getJSON('/shop-catalog.json'), getJSON('/local-directory.json')]).then(function (r) {
+          try { index = window.CoastalBrain.build({ search: r[0], catalog: r[1], directory: r[2] }); } catch (e) { index = null; }
+          resolve(index);
+        });
+      }
+      if (window.CoastalBrain) { go(); return; }
+      var sc = d.createElement('script');
+      sc.src = '/coastal-brain.js';
+      sc.async = true;
+      sc.onload = function () { if (window.CoastalBrain) go(); else resolve(null); };
+      sc.onerror = function () { resolve(null); };
+      d.head.appendChild(sc);
+    });
+    return brainP;
+  }
+  // Chrome's built-in model runs on the visitor's own computer. Use it only when it is already installed; never start a download.
+  function prepAI() {
+    if (aiTried) return;
+    aiTried = true;
+    try {
+      if (typeof window.LanguageModel === 'undefined' || !window.LanguageModel.availability) return;
+      window.LanguageModel.availability({ expectedInputs: [{ type: 'text', languages: ['en'] }], expectedOutputs: [{ type: 'text', languages: ['en'] }] }).then(function (a) {
+        if (a === 'available') { aiOn = true; state.ai = true; status.textContent = AI_LABEL; }
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  function aiReword(q, res) {
+    var B = window.CoastalBrain;
+    if (!aiOn || !B || !B.guard || /^(switch|safety|joke)$/.test(res.intent || '')) return Promise.resolve('');
+    var p = pal();
+    function withSession() {
+      if (aiSession && aiSession._pal === p.id) return Promise.resolve(aiSession);
+      if (aiSession) { try { aiSession.destroy(); } catch (e) {} aiSession = null; }
+      return window.LanguageModel.create({
+        initialPrompts: [{ role: 'system', content: B.aiSystem(p.id) }],
+        expectedInputs: [{ type: 'text', languages: ['en'] }],
+        expectedOutputs: [{ type: 'text', languages: ['en'] }]
+      }).then(function (s) { s._pal = p.id; aiSession = s; return s; });
+    }
+    var ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var timeout = new Promise(function (r) { setTimeout(function () { if (ctl) { try { ctl.abort(); } catch (e) {} } r(''); }, 7000); });
+    var work = withSession().then(function (s) {
+      return s.clone ? s.clone({ signal: ctl ? ctl.signal : undefined }) : s;
+    }).then(function (s) {
+      return s.prompt(B.aiPrompt(q, res), { signal: ctl ? ctl.signal : undefined }).then(function (out) {
+        if (s !== aiSession) { try { s.destroy(); } catch (e) {} }
+        return B.guard(out, B.allowedFor(q, res, p.id));
+      });
+    }).catch(function () { return ''; });
+    return Promise.race([work, timeout]);
+  }
   function localAnswer(q, voiceMode, live) {
     if (window.CoastalKnowledge) return window.CoastalKnowledge.answer(q, { voiceMode: voiceMode, telemetry: live, live: live });
     return { reply: 'The guide pages are at ShoreList. Start with the beaches, the events list, or the shop.', speak: 'Start with the beaches, the events list, or the shop.', cards: [], note: 'Answers use ShoreList pages and the live beach report.', source: 'listings' };
@@ -415,12 +499,16 @@
     } else addMsg(reply, 'bot');
     pushHist('assistant', reply);
     addCards(data.cards, data.note);
-    log.scrollTop = log.scrollHeight;
+    if (data.followups) setChips(data.followups);
+    // Keep the start of the new reply in view; cards sit below it.
+    var top = bubble && bubble.parentNode ? bubble : log.lastChild;
+    while (top && top.className && top.className.indexOf('cpal-msg bot') === -1) top = top.previousSibling;
+    log.scrollTop = top ? Math.max(0, top.offsetTop - log.offsetTop - 8) : log.scrollHeight;
     pop();
     if (voiceMode || voiceOn) speak(data.speak || reply);
     else if (talk) afterSpeak();
   }
-  function ask(q, fromVoice) {
+  function ask(q, fromVoice, via) {
     q = String(q || '').replace(/\s+/g, ' ').trim().slice(0, 400);
     if (q.length < 2) return;
     if (fromVoice) { voiceOn = true; syncVoice(); }
@@ -429,44 +517,64 @@
     stopSpeech({ silent: true });
     abortAsk();
     if (voiceMode) unlockAudio();
-    var prior = history.slice(-8);
     pushHist('user', q);
     addMsg(q, 'me');
     input.value = '';
     pop();
     var mine = ++reqGen;
     thinkEl = addThinking();
-    askCtrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
-    var ctrl = askCtrl;
-    gatherLive().then(function (live) {
+    askCtrl = {};
+    var t0 = Date.now();
+    var asPal = pal().id;
+    Promise.all([loadBrain(), gatherLive()]).then(function (r) {
       if (mine !== reqGen) return;
-      var body = JSON.stringify({ q: q, pal: pal().name, palId: pal().id, voiceMode: voiceMode, telemetry: live, live: live, history: prior });
-      return fetch('/.netlify/functions/coastal-pal', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: body,
-        signal: ctrl ? ctrl.signal : undefined
-      }).then(function (r) {
-        if (!r.ok) throw new Error('status');
-        return r.json();
-      }).then(function (data) {
+      var live = r[1];
+      var B = window.CoastalBrain;
+      if (!B || !r[0]) { finish(localAnswer(q, voiceMode, live), 'rules'); return; }
+      var res = B.respond(q, { palId: asPal, index: r[0], state: state, live: live, knowledge: window.CoastalKnowledge });
+      if (res.switchTo) {
+        for (var i = 0; i < PALS.length; i++) if (PALS[i].id === res.switchTo) idx = i;
+        try { sessionStorage.setItem(KEY, String(idx)); } catch (e) {}
+        applyPal(true);
+        if (aiSession) { try { aiSession.destroy(); } catch (e2) {} aiSession = null; }
+        res.reply = pal().greet;
+        res.speak = pal().greet;
+        res.followups = null;
+        finish(res, 'rules');
+        return;
+      }
+      aiReword(q, res).then(function (said) {
         if (mine !== reqGen) return;
-        show(data, voiceMode);
-      }).catch(function (err) {
-        if (mine !== reqGen) return;
-        if (err && err.name === 'AbortError') return;
-        show(localAnswer(q, voiceMode, live), voiceMode);
+        if (said) { res.reply = said; res.speak = said; }
+        finish(res, said ? 'ai' : 'rules');
       });
     }).catch(function () {
       if (mine !== reqGen) return;
-      show(localAnswer(q, voiceMode, null), voiceMode);
+      finish(localAnswer(q, voiceMode, null), 'rules');
     });
+    function finish(data, mode) {
+      // a short, natural pause so the guide reads as thinking, never longer than half a second in total
+      var wait = Math.max(0, Math.min(500, 260 + q.length * 4) - (Date.now() - t0));
+      setTimeout(function () {
+        if (mine !== reqGen) return;
+        track('pal_ask', { pal: pal().id, intent: String(data.intent || 'general').slice(0, 40), mode: mode, input: fromVoice ? 'voice' : (via || 'text') });
+        show(data, voiceMode);
+      }, wait);
+    }
   }
 
+  function dayPart() {
+    var hr = 12;
+    try { hr = parseInt(new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', hour12: false }).format(new Date()), 10) % 24; } catch (e) {}
+    return hr < 5 ? 'Up late? ' : hr < 12 ? 'Good morning! ' : hr < 17 ? 'Good afternoon! ' : 'Good evening! ';
+  }
   function openPanel() {
     panel.hidden = false;
     btn.setAttribute('aria-expanded', 'true');
-    if (!greeted) { greeted = true; addMsg(pal().greet, 'bot'); }
+    loadBrain();
+    prepAI();
+    track('pal_open', { pal: pal().id });
+    if (!greeted) { greeted = true; addMsg(dayPart() + pal().greet, 'bot'); }
     input.focus();
   }
   function closePanel() {
@@ -482,12 +590,16 @@
     abortAsk();
     stopSpeech({ silent: true });
     history = [];
+    state = { ai: aiOn };
     log.textContent = '';
     thinkEl = null;
     greeted = true;
-    addMsg(pal().greet, 'bot');
+    setChips(CHIPS);
+    addMsg(dayPart() + pal().greet, 'bot');
     input.focus();
   }
+  btn.addEventListener('pointerenter', function () { loadBrain(); }, { once: true });
+  btn.addEventListener('focus', function () { loadBrain(); }, { once: true });
   btn.addEventListener('click', function () {
     pop();
     if (!panel.hidden && (speaking || hearing || talk || askCtrl || ttsCtrl)) { interrupt(); return; }
@@ -500,8 +612,11 @@
     idx = (idx + 1) % PALS.length;
     try { sessionStorage.setItem(KEY, String(idx)); } catch (e) {}
     applyPal(true);
+    if (aiSession) { try { aiSession.destroy(); } catch (e2) {} aiSession = null; }
     greeted = true;
     addMsg(pal().greet, 'bot');
+    setChips(CHIPS);
+    track('pal_swap', { pal: pal().id });
     pop();
     if (voiceOn) { unlockAudio(); speak(pal().greet); }
   });
