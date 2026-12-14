@@ -223,7 +223,7 @@
      moves elsewhere, a tap lands anywhere else, or Escape), the pending Search is dropped: it never opens over them, takes focus or
      redirects. On iPhone the keyboard may need one tap on the field, since the focus comes after the tap. */
   var searchWait = 0, searchTimer = 0, searchLive = null;
-  var SEARCH_MOVES = ['focusin', 'keydown', 'pointerdown'];
+  var SEARCH_MOVES = ['focusin', 'keydown', 'click']; /* click, not pointerdown, so a scroll does not cancel */
   function searchReady() { return !!(window.ShorePlus && window.ShorePlus.open); }
   function onSearchBtn(t) { return !!searchBtn && (t === searchBtn || !!(t && searchBtn.contains && searchBtn.contains(t))); }
   /* Safari and Firefox on Mac do not focus a tapped button or link, so a tap anywhere else is watched too. */
@@ -248,11 +248,17 @@
     if (!searchWait && !searchTimer) return;
     var go = searchWanted();
     searchIdle();
+    /* it never arrived: mark the tag (it may have failed before we watched it) so the next tap tries fresh.
+       Safe if it does run later, since shore-plus.js runs once. */
+    if (!searchReady()) {
+      var sp = document.querySelector('script[data-sl-src="/shore-plus.js"],script[src="/shore-plus.js"]');
+      if (sp && sp.setAttribute) sp.setAttribute('data-sl-failed', '1');
+    }
     if (!go) return;
     var q = document.getElementById('q'), box = document.getElementById('toolsBox');
     if (q && box && !box.hidden && box.contains(q)) { box.open = true; q.focus(); return; }
     /* already on the shop, whose own search box never set up: stay put rather than reload the same page */
-    if (/^\/shop(\.html)?\/?$/.test(location.pathname || '')) return;
+    if (/^\/shop(\.html)?\/?$/.test(location.pathname || '')) { if (searchLive) searchLive.textContent = 'Search is unavailable right now'; return; }
     location.href = '/shop';
   }
   function markFailure(s) {

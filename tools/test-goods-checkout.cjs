@@ -405,7 +405,7 @@ test('shop-cart: a Search tap before the search module loads still opens Search 
   h.fire('focusin', { target: h.btn });
   h.fire('keydown', { key: 'Enter', target: h.btn });
   const icon = { tag: 'svg' }; h.btn.contains = (n) => n === icon;
-  h.fire('pointerdown', { target: icon });
+  h.fire('click', { target: icon });
   h.tick('interval');
   h.ready();
   h.tick('interval'); h.tick('interval');
@@ -451,7 +451,7 @@ test('shop-cart: a loading Search is dropped when the shopper moves on', () => {
     if (move === 'dialog') h.found['dialog[open]'] = { tag: 'dialog' };
     if (move === 'focus') { const other = { tag: 'input' }; h.doc.activeElement = other; h.fire('focusin', { target: other }); }
     if (move === 'escape') h.fire('keydown', { key: 'Escape', target: h.btn });
-    if (move === 'tap') h.fire('pointerdown', { target: { tag: 'summary' } }); /* e.g. the Menu on iPhone, which takes no focus */
+    if (move === 'tap') h.fire('click', { target: { tag: 'summary' } }); /* e.g. the Menu on iPhone, which takes no focus */
     h.ready();
     h.tick('interval'); h.tick('timeout');
     assert.deepStrictEqual(h.opened, [], move + ': Search does not open over what they moved to');
@@ -501,6 +501,17 @@ test('shop-cart: Search falls back when the search module fails or never arrives
   s.tap(); s.tick('timeout');
   assert.strictEqual(hiddenBox.open, false, 'a shop search box the page has not set up is left alone');
   assert.strictEqual(s.win.location.href, '', 'no reload of the shop page');
+  assert.strictEqual(s.made.find((el) => el.attrs.role === 'status').textContent, 'Search is unavailable right now', 'screen readers hear it did not load');
+  /* a tag another loader added that failed before anyone watched it: the timeout marks it, and the next tap retries */
+  const d = searchHarness();
+  const dead = { attrs: {}, listeners: {}, parentNode: { removeChild(n) { n.parentNode = null; } }, getAttribute(k) { return this.attrs[k]; }, setAttribute(k, v) { this.attrs[k] = v; }, addEventListener(ev, fn) { (this.listeners[ev] = this.listeners[ev] || []).push(fn); } };
+  d.found['script[data-sl-src="/shore-plus.js"],script[src="/shore-plus.js"]'] = dead;
+  d.win.ShoreFront = {};
+  d.tap(); d.tick('timeout');
+  assert.strictEqual(dead.attrs['data-sl-failed'], '1', 'a tag that never delivered is marked after the wait');
+  d.win.location.href = '';
+  d.tap();
+  assert.deepStrictEqual(d.scripts(), ['/shore-plus.js'], 'the next tap asks for a fresh copy');
   const o = searchHarness({ q: { focus() {} }, toolsBox: { hidden: false, contains: () => false } });
   o.tap(); o.tick('timeout');
   assert.strictEqual(o.win.location.href, '/shop', 'a #q outside the shop tools is not used');
