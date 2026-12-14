@@ -286,14 +286,18 @@
   function paintPick(s) {
     var p = s.p, v = matchVariant(s);
     var available = p.variants.filter(function (variant) { return variant.available; });
-    var img = (v && v.image) || s.img || p.image;
+    /* With a size still to choose, show the photo of the first available variant that fits what is chosen (e.g. the picked color). */
+    var near = v || available.filter(function (x) { return x.options.every(function (o, k) { return s.sel[k] == null || o === s.sel[k]; }); })[0] || null;
+    var nearImg = near && near.image || '';
+    var prices = available.map(function (x) { return x.price; }).filter(function (x, i, a) { return a.indexOf(x) === i; });
+    var img = nearImg || s.img || p.image;
     var uid = s.inline ? s.uid : 'slbag';
-    var h = s.inline ? '' : '<div class="slbag-head">' + (img ? '<img alt="" src="' + esc(img) + '"/>' : '') + '<div><h3 id="slbagPickT">' + esc(s.name || p.title) + '</h3><div class="slbag-price">' + (v ? money(v.price) : '') + '</div></div></div>';
+    var h = s.inline ? '' : '<div class="slbag-head">' + (img ? '<img alt="" src="' + esc(img) + '"/>' : '') + '<div><h3 id="slbagPickT">' + esc(s.name || p.title) + '</h3><div class="slbag-price">' + (v ? money(v.price) : (prices.length ? (prices.length > 1 ? 'From ' : '') + money(lowest(p)) : '')) + '</div></div></div>';
     p.options.forEach(function (o, k) {
       if (o.values.length === 1 && /^(title|default title)$/i.test(o.name + '')) return;
       var chosen = s.sel[k];
       var lbl = '<span class="slbag-lbl" id="' + uid + 'Opt' + k + '">' + esc(o.name) + (s.inline && chosen ? ': <b>' + esc(chosen) + '</b>' : '') + '</span>';
-      if (wearSize(o)) lbl = '<div class="slbag-lrow">' + lbl + '<a class="slbag-sg" href="/size-guide">Size guide</a></div>';
+      if (s.inline && wearSize(o)) lbl = '<div class="slbag-lrow">' + lbl + '<a class="slbag-sg" href="/size-guide">Size guide</a></div>';
       h += '<div role="group" aria-labelledby="' + uid + 'Opt' + k + '">' + lbl + '<div class="slbag-opts">' + o.values.map(function (val) {
         var ok = available.some(function (x) { return x.options[k] === val; });
         return '<button type="button" class="slbag-opt" data-k="' + k + '" data-v="' + esc(val) + '" aria-pressed="' + (chosen === val) + '"' + (ok ? '' : ' disabled') + '>' + esc(val) + '</button>';
@@ -311,10 +315,10 @@
     s.root.innerHTML = h;
     if (s.inline) {
       var shownPrice = v ? v.price : lowest(p);
-      var key = (v && v.image || '') + '|' + shownPrice + '|' + !!v;
+      var key = nearImg + '|' + shownPrice + '|' + !!v;
       if (key !== s.last) {
         s.last = key;
-        try { s.root.dispatchEvent(new CustomEvent('slbagvariant', { bubbles: true, detail: { image: v && v.image || '', price: shownPrice, from: !v && available.map(function (x) { return x.price; }).filter(function (x, i, a) { return a.indexOf(x) === i; }).length > 1, chosen: !!v } })); } catch (e) {}
+        try { s.root.dispatchEvent(new CustomEvent('slbagvariant', { bubbles: true, detail: { image: nearImg, price: shownPrice, from: !v && prices.length > 1, chosen: !!v } })); } catch (e) {}
       }
     }
   }
