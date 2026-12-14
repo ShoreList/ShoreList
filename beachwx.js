@@ -204,7 +204,7 @@
       '<div class="bwf">' + flagHtml(d) + '<div><b class="fl-' + d.flag.level + '">' + esc(d.flag.label) + '</b><span>' + esc(d.flag.meaning) + ' (estimate)</span><ul>' + d.flag.why.filter(function (x) { return x !== skip; }).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div></div>' +
       '<p class="ai" data-ai>' + esc(template(d)) + '</p>' +
       '<dl class="bwg"><div><dt>Air</dt><dd>' + (d.temp != null ? Math.round(d.temp) + '&deg;F' : 'n/a') + '<small>' + esc(wxWord(d.code)) + '</small></dd></div>' +
-      '<div><dt>Water</dt><dd>' + (d.waterF != null ? Math.round(d.waterF) + '&deg;F' : 'n/a') + '<small' + (d.waterSrc === 'model estimate' ? ' class="est"' : '') + '>' + esc(d.waterSrc) + (d.waterSrc !== 'model estimate' && d.noaa && d.noaa.waterAt ? ', ' + t12(d.noaa.waterAt) : '') + '</small></dd></div>' +
+      '<div><dt>Water</dt><dd>' + (d.waterF != null ? Math.round(d.waterF) + '&deg;F' : 'n/a') + '<small' + (d.waterSrc === 'model estimate' ? ' class="est"' : '') + '>' + (d.waterSrc === 'model estimate' ? 'model estimate' : 'NOAA pier' + (d.noaa && d.noaa.waterAt ? ', ' + t12(d.noaa.waterAt) : '')) + '</small></dd></div>' +
       '<div><dt>Surf</dt><dd>' + (d.waveFt != null ? d.waveFt.toFixed(1) + ' ft' : 'n/a') + '<small>' + esc(d.surf) + '</small></dd></div>' +
       '<div><dt>Wind</dt><dd>' + (d.wind != null ? Math.round(d.wind) + ' mph' : 'n/a') + '<small>' + esc(compass(d.windDir)) + (d.gust ? ', gusts ' + Math.round(d.gust) : '') + '</small></dd></div>' +
       '<div><dt>Rip risk</dt><dd>' + esc(d.flag.rip) + '<small>' + esc(d.flag.ripSrc || 'estimated') + '</small></dd></div>' +
