@@ -9,6 +9,7 @@ public class MainActivity extends BridgeActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         registerPlugin(WidgetBridgePlugin.class);
+        registerPlugin(ShoreCalendarPlugin.class);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
     }

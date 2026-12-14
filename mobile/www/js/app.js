@@ -1,6 +1,6 @@
 import { answer } from './ask.js';
 import { LIST_SEGMENTS, EXPLORE_SEGMENTS, ranked, groupedForDo, bookable, matchPlaces, ratingText, categoryLabel, count } from './places.js';
-import { toursById, dateStrip, firstOpenDate, openSlots, longDate, money, moneyExact, meetLine, mapsUrl, checkDetails, MAX_PARTY } from './booking.js';
+import { toursById, dateStrip, firstOpenDate, openSlots, longDate, money, moneyExact, meetLine, mapsUrl, checkDetails, MAX_PARTY, sessionFromUrl, upsertTrip, tidyTrips, upcomingTrips, meetingNote, calendarEvent } from './booking.js';
 import { canSignIn, signIn } from './auth.js';
 
 const SITE = 'https://shorelist.net';
@@ -11,7 +11,7 @@ const native = !!(cap && cap.isNativePlatform && cap.isNativePlatform());
 // Native plugins on device; every call site has a web fallback.
 const P = {};
 if (native && cap.registerPlugin) {
-  for (const n of ['Preferences', 'Browser', 'Haptics', 'App', 'SpeechRecognition', 'WidgetBridge', 'ShoreNav']) P[n] = cap.registerPlugin(n);
+  for (const n of ['Preferences', 'Browser', 'Haptics', 'App', 'SpeechRecognition', 'WidgetBridge', 'ShoreNav', 'ShoreCalendar']) P[n] = cap.registerPlugin(n);
 }
 const $ = (s) => document.querySelector(s);
 
@@ -27,7 +27,7 @@ const store = {
   },
 };
 
-const state = { market: 'wilmington-nc', town: '', feed: null, index: null, places: [], saved: [], exploreSeg: 'do', listSeg: 'beaches', tripsSeg: 'upcoming', tours: new Map(), mine: {}, guest: {} };
+const state = { market: 'wilmington-nc', town: '', feed: null, index: null, places: [], saved: [], exploreSeg: 'do', listSeg: 'beaches', tripsSeg: 'upcoming', tours: new Map(), mine: {}, guest: {}, trips: [] };
 const platform = cap && cap.getPlatform ? cap.getPlatform() : 'web';
 
 function open(url) {
@@ -177,7 +177,47 @@ function renderTrips() {
   document.querySelectorAll('[data-trips]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.trips === state.tripsSeg)));
   $('#tripsUpcoming').hidden = state.tripsSeg !== 'upcoming';
   $('#tripsSaved').hidden = state.tripsSeg !== 'saved';
+  renderUpcoming();
   renderSaved();
+}
+
+// ---------- trips: bookings made in this app, kept on this device ----------
+function saveTrips() { state.trips = tidyTrips(state.trips); return store.set('trips', JSON.stringify(state.trips)); }
+function tripRow(t) {
+  const tour = state.tours.get(t.tour);
+  return `<li><button type="button" class="trip" data-trip="${esc(t.session)}">
+    <span class="when">${esc(t.slot)}</span>
+    <span class="what">${esc(tour?.title || 'Your booking')}</span>
+    <span class="sub">${esc(longDate(t.date))} · ${t.party} ${t.party === 1 ? 'guest' : 'guests'}${t.paid ? '' : ' · Checkout not finished'}</span>
+  </button></li>`;
+}
+function renderUpcoming() {
+  const list = upcomingTrips(state.trips);
+  $('#tripList').innerHTML = list.map(tripRow).join('');
+  $('#tripsEmpty').hidden = list.length > 0;
+}
+/** Asks the site whether a checkout was paid. 'paid', 'unpaid' or 'offline'. */
+async function checkTrip(t) {
+  if (t.paid) return 'paid';
+  try {
+    const r = await fetch(`${SITE}/.netlify/functions/get-session?id=${encodeURIComponent(t.session)}`, { headers: { accept: 'application/json' } });
+    if (r.status === 200) {
+      const j = await r.json();
+      if (j.paid) {
+        t.paid = true;
+        if (Number.isFinite(j.amount)) t.amount = j.amount;
+        await saveTrips();
+        return 'paid';
+      }
+    }
+    return r.status === 404 || r.status === 400 ? 'unpaid' : 'offline';
+  } catch { return 'offline'; }
+}
+async function refreshTrips() {
+  const open = state.trips.filter((t) => !t.paid);
+  if (!open.length) return;
+  await Promise.all(open.map(checkTrip));
+  if (currentTab === 'trips' && !stack.length) renderUpcoming();
 }
 
 function renderSaved() {
@@ -417,8 +457,10 @@ function detailsScreen(t, date, slot, party) {
     scr.busy = false;
     if (r.status === 200 && r.body.url) {
       tap();
+      const trip = { session: sessionFromUrl(r.body.url), url: r.body.url, tour: t.id, place: placeId, date, slot, party, at: Date.now(), paid: false };
+      if (trip.session) { state.trips = upsertTrip(state.trips, trip); saveTrips(); }
       open(r.body.url);
-      return replaceDetail(openedScreen(t, date, slot, party, r.body.url));
+      return replaceDetail(openedScreen(trip));
     }
     scr.msg = r.status === 409 ? 'Booking opens soon in this city.' : r.body.error || 'Checkout could not be started. Please try again.';
     drawDetail();
@@ -426,13 +468,57 @@ function detailsScreen(t, date, slot, party) {
   return scr;
 }
 
-// Booking 3 until the booking lookup exists: checkout is open; Stripe sends the receipt.
-function openedScreen(t, date, slot, party, url) {
-  return { render: () => `<p class="eyebrow">${esc(t.business)}</p><h1>Finish on the secure page.</h1>
-    <p class="lede">${esc(longDate(date))} at ${esc(slot)} · ${party} ${party === 1 ? 'guest' : 'guests'}</p>
-    <p>The receipt comes by email from Stripe once you pay.</p>
-    <button type="button" class="primary" data-href="${esc(url)}">Open checkout again</button>
-    <button type="button" class="more" data-done>Done</button>` };
+// Back from Stripe: checkout stays open until the site says the session is paid.
+function openedScreen(trip) {
+  const t = state.tours.get(trip.tour);
+  const scr = { opened: trip, state: '' };
+  scr.render = () => `<p class="eyebrow">${esc(t?.business || 'ShoreList')}</p>
+    <h1>${scr.state === 'checking' ? 'Confirming your booking.' : 'Finish on the secure page.'}</h1>
+    <p class="lede">${esc(longDate(trip.date))} at ${esc(trip.slot)} · ${trip.party} ${trip.party === 1 ? 'guest' : 'guests'}</p>
+    ${scr.state === 'unpaid' ? '<p>Not paid yet. Nothing has been charged.</p>' : scr.state === 'offline' ? '<p class="err">We could not check your booking. Check your connection and try again.</p>' : '<p>Once you pay, your booking shows here and in Trips. Stripe emails the receipt.</p>'}
+    <button type="button" class="primary" data-href="${esc(trip.url)}">Open checkout again</button>
+    <button type="button" class="more" data-check>I've paid, check again</button>
+    <button type="button" class="more" data-done>Done</button>`;
+  scr.check = async () => {
+    scr.state = 'checking'; drawDetail();
+    const r = await checkTrip(trip);
+    if (stack[stack.length - 1] !== scr) return;
+    if (r === 'paid') { tap(); return replaceDetail(confirmedScreen(trip)); }
+    scr.state = r; drawDetail();
+  };
+  return scr;
+}
+
+// Booking confirmed: what, when, where to meet, and the calendar.
+function confirmedScreen(trip) {
+  const t = state.tours.get(trip.tour);
+  const p = placeById(trip.place);
+  const meet = meetingNote(t?.note);
+  const scr = { msg: '' };
+  scr.render = () => `<p class="eyebrow">Booked · ${esc(t?.business || 'ShoreList')}</p>
+    <h1>You're booked.</h1>
+    <p class="lede">${esc(t?.title || '')}</p>
+    <p class="big">${esc(trip.slot)}</p>
+    <p class="facts">${esc(longDate(trip.date))} · ${trip.party} ${trip.party === 1 ? 'guest' : 'guests'}${Number.isFinite(trip.amount) ? ` · Paid ${esc(moneyExact(trip.amount))}` : ''}</p>
+    ${meet ? `<p>${esc(meet)}</p>` : ''}
+    <p class="note">Stripe emails your receipt. ${esc(t?.operator ? `${t.operator} hosts this tour.` : '')}</p>
+    <button type="button" class="primary" data-calendar>Add to Calendar</button>
+    ${scr.msg ? `<p class="ok" role="status">${esc(scr.msg)}</p>` : ''}
+    ${p ? `<button type="button" class="more" data-href="${esc(mapsUrl(p, platform))}">Directions</button>` : ''}
+    <button type="button" class="more" data-done>Done</button>`;
+  scr.calendar = async () => {
+    const ev = calendarEvent(trip, t, p);
+    if (P.ShoreCalendar) {
+      try {
+        const r = await P.ShoreCalendar.add(ev);
+        if (r?.added) { scr.msg = 'Added to your calendar.'; drawDetail(); }
+        return;
+      } catch { /* falls through to the web calendar */ }
+    }
+    const fmt = (ms) => new Date(ms).toISOString().replace(/[-:]|\.\d+/g, '');
+    open(`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(ev.title)}&dates=${fmt(ev.start)}/${fmt(ev.end)}&location=${encodeURIComponent(ev.location)}&details=${encodeURIComponent(ev.notes)}`);
+  };
+  return scr;
 }
 
 // ---------- tabs ----------
@@ -530,6 +616,15 @@ document.addEventListener('click', async (e) => {
   if (pl) { e.preventDefault(); tap(); return showDetail(placeScreen(pl.dataset.place)); }
   if (e.target.closest('[data-back]')) { tap(); return back(); }
   if (e.target.closest('[data-done]')) { tap(); stack.length = 0; return drawDetail(); }
+  const tp = e.target.closest('[data-trip]');
+  if (tp) {
+    tap();
+    const trip = state.trips.find((x) => x.session === tp.dataset.trip);
+    if (!trip) return renderUpcoming();
+    if (trip.paid) return showDetail(confirmedScreen(trip));
+    showDetail(openedScreen(trip));
+    return stack[stack.length - 1].check();
+  }
   const tr = e.target.closest('[data-tour]');
   if (tr) { tap(); return showDetail(bookScreen(tr.dataset.tour, tr.dataset.from)); }
   const top = stack[stack.length - 1];
@@ -540,6 +635,8 @@ document.addEventListener('click', async (e) => {
   const bp = e.target.closest('[data-party]');
   if (bp && top?.pick) { tap(); return top.pick('party', +bp.dataset.party); }
   if (e.target.closest('[data-continue]') && top?.next) { tap(); return top.next(); }
+  if (e.target.closest('[data-check]') && top?.check) { tap(); return top.check(); }
+  if (e.target.closest('[data-calendar]') && top?.calendar) { tap(); return top.calendar(); }
   const rv = e.target.closest('[data-review]');
   if (rv) { tap(); return showDetail(canSignIn() ? reviewScreen(rv.dataset.review) : signInNeeded()); }
   const rp = e.target.closest('[data-report]');
@@ -601,7 +698,7 @@ $('#placeSheet').addEventListener('close', async () => {
 });
 
 // Deep links from widgets, the watch and Siri: shorelist://ask?q=..., shorelist://today,
-// shorelist://place?id=..., shorelist://book?tour=...&place=...
+// shorelist://place?id=..., shorelist://book?tour=...&place=..., shorelist://trip?session=...
 function route(url) {
   try {
     const u = new URL(url);
@@ -610,6 +707,10 @@ function route(url) {
     const tab = alias[where] || where;
     if (tab === 'search') { go('search'); if (u.searchParams.get('q')) ask(u.searchParams.get('q')); }
     else if (tab === 'place' && u.searchParams.get('id')) { stack.length = 0; showDetail(placeScreen(u.searchParams.get('id'))); }
+    else if (tab === 'trip' && u.searchParams.get('session')) {
+      const trip = state.trips.find((x) => x.session === u.searchParams.get('session'));
+      if (trip) { stack.length = 0; showDetail(trip.paid ? confirmedScreen(trip) : openedScreen(trip)); } else go('trips');
+    }
     else if (tab === 'book' && u.searchParams.get('tour')) {
       stack.length = 0;
       (state.tours.size ? Promise.resolve() : loadTours()).then(() => {
@@ -624,8 +725,16 @@ function route(url) {
 if (P.App) {
   P.App.addListener('appUrlOpen', (d) => route(d.url));
   P.App.addListener('backButton', () => { if (!back() && currentTab !== 'today') go('today'); });
-  P.App.addListener('resume', () => { pendingAsk(); loadFeed().then(renderToday); });
+  P.App.addListener('resume', () => { pendingAsk(); loadFeed().then(renderToday); afterCheckout(); });
 }
+
+// Closing the checkout sheet, or coming back to the app, checks whether the booking was paid.
+function afterCheckout() {
+  const top = stack[stack.length - 1];
+  if (top?.opened && !top.opened.paid) return top.check();
+  refreshTrips();
+}
+if (P.Browser) P.Browser.addListener('browserFinished', afterCheckout);
 
 // A question asked through Siri ("Ask ShoreList") waits in the App Group until the app opens.
 async function pendingAsk() {
@@ -655,6 +764,7 @@ let launchOpen = '';
   try { state.saved = JSON.parse((await store.get('saved')) || '[]'); } catch { state.saved = []; }
   try { state.mine = JSON.parse((await store.get('myReviews')) || '{}'); } catch { state.mine = {}; }
   try { state.guest = JSON.parse((await store.get('guest')) || '{}'); } catch { state.guest = {}; }
+  try { state.trips = tidyTrips(JSON.parse((await store.get('trips')) || '[]')); } catch { state.trips = []; }
   const cached = await store.get('feedCache');
   if (cached) { try { state.feed = JSON.parse(cached); renderToday(); } catch { /* stale cache */ } }
   await Promise.all([loadFeed(), loadIndex(), loadPlaces(), loadTours()]);
@@ -664,6 +774,8 @@ let launchOpen = '';
   const cur = TABS.find((t) => !$(`[data-tab=${t}]`).hidden);
   if (cur === 'explore') renderExplore();
   if (cur === 'list') renderList();
+  if (cur === 'trips') renderTrips();
+  refreshTrips();
   if (P.App) { const l = await P.App.getLaunchUrl(); if (l && l.url) route(l.url); }
   if (launchOpen) route(launchOpen);
   pendingAsk();

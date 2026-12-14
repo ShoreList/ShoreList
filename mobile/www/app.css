@@ -176,3 +176,10 @@ html[data-tabs=native] main{padding-bottom:calc(24px + var(--bot))}
 .center{text-align:center}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--aqua);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* Trips: upcoming bookings with the meet time large */
+.trips{list-style:none;margin:0 0 8px;padding:0}
+.trip{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;padding:16px 0;border-bottom:1px solid var(--line)}
+.trip .when{display:block;font:400 34px/40px var(--serif)}
+.trip .what{display:block;font:500 17px/22px var(--sans);margin-top:2px}
+.trip .sub{display:block;font:400 13px/18px var(--sans);color:var(--muted);margin-top:2px}
+.big{font:400 48px/52px var(--serif);margin:8px 0 4px}
