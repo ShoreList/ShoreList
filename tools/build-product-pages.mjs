@@ -119,7 +119,9 @@ function page(i) {
       merchantReturnLink: `${SITE}/shipping-returns#returns`,
     };
   } else {
-    offer.shippingDetails = shipPolicy;
+    // A $0 shipping rate is only true when the piece alone reaches the $75 free shipping line. Below that the cost
+    // depends on the address, so no rate is claimed and search results do not show free delivery on a $48 tee.
+    if (price >= 75) offer.shippingDetails = shipPolicy;
     offer.hasMerchantReturnPolicy = returnPolicy;
   }
   if (skuRow) offer.sku = String(skuRow.id);
