@@ -4,6 +4,7 @@
 // The price on the page stays the live variant price. Run: node tools/apply-shopify-seo.mjs
 import fs from 'node:fs';
 import path from 'node:path';
+import { sizeUrl } from './size-shopify-images.mjs';
 
 const root = path.join(import.meta.dirname, '..');
 const seo = JSON.parse(fs.readFileSync(path.join(root, 'tools', 'shop-seo.json'), 'utf8'));
@@ -150,7 +151,7 @@ const cards = GIFTS.map((handle, i) => {
   const label = priceLabel(handle);
   if (!label) throw new Error('no live price for ' + handle);
   const eager = i === 0;
-  return `<li><a href="/shop/products/${esc(handle)}"><img src="${esc(src)}" alt="${esc(alt)}" width="800" height="1000" ${eager ? 'fetchpriority="high" loading="eager"' : 'loading="lazy" decoding="async"'}/><span class="gg-name">${esc(name)}</span><span class="gg-price">${esc(label)}</span><span class="gg-line">${esc(line)}</span></a></li>`;
+  return `<li><a href="/shop/products/${esc(handle)}"><img src="${esc(sizeUrl(src).replace(/&amp;/g, '&'))}" alt="${esc(alt)}" width="800" height="1000" ${eager ? 'fetchpriority="high" loading="eager"' : 'loading="lazy" decoding="async"'}/><span class="gg-name">${esc(name)}</span><span class="gg-price">${esc(label)}</span><span class="gg-line">${esc(line)}</span></a></li>`;
 });
 const itemList = GIFTS.map((handle, i) => {
   const item = byHandle.get(handle);

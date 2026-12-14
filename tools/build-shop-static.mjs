@@ -39,7 +39,7 @@ const collections = BLOCKS.filter((b) => cat.collections.some((c) => c.id === b.
     const href = booksPage ? '/shop/books' : `/shop?collection=${esc(b.id)}#results`;
     const coll = booksPage ? '' : ` data-coll="${esc(b.id)}"`;
     const go = booksPage ? 'Shop the books' : 'View the collection';
-    return `<a class="cblock${k === 0 ? ' wide' : ''}" href="${href}"${coll}><div class="cp">${img ? `<img src="${esc(img.replace(/_1920x(\.\w+)$/, k === 0 ? '_1280x$1' : '_960x$1'))}" alt="" loading="lazy" decoding="async" width="1200" height="${k === 0 ? 514 : 900}"/>` : ''}</div><h3>${esc(c.name)}</h3><p>${esc(b.line)}</p><span class="go">${go}</span></a>`;
+    return `<a class="cblock${k === 0 ? ' wide' : ''}" href="${href}"${coll}><div class="cp">${img ? `<img src="${esc(sized(img.replace(/_1920x(\.\w+)$/, k === 0 ? '_1280x$1' : '_960x$1'), k === 0 ? 1280 : 960))}" alt="" loading="lazy" decoding="async" width="1200" height="${k === 0 ? 514 : 900}"/>` : ''}</div><h3>${esc(c.name)}</h3><p>${esc(b.line)}</p><span class="go">${go}</span></a>`;
   });
 // Gear and Home (store two): unbranded supplier pieces kept out of items[] (see tools/ingest-shopify-products.mjs), picked by
 // ShoreList. Shown as its own section on /shop after the Originals, never as an Originals collection tile.
