@@ -17,6 +17,9 @@ const PAGES = [
   ['/wilmington-nc-faq.html', { performance: 90, accessibility: 95, 'best-practices': 90, seo: 100 }],
   ['/wilmington-weather.html', { performance: 90, accessibility: 95, 'best-practices': 90, seo: 100 }],
   ['/planner.html', { performance: 90, accessibility: 95, 'best-practices': 90, seo: 100 }],
+  // A shop product page (where purchases start) and the holiday gift guide: both scored 75 to 87 before their layout fixes.
+  ['/shop/products/banks-channel-sunset-sail-crewneck.html', { performance: 90, accessibility: 98, 'best-practices': 90, seo: 100 }],
+  ['/holiday-gift-guide.html', { performance: 90, accessibility: 98, 'best-practices': 90, seo: 100 }],
 ];
 const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.webp': 'image/webp', '.avif': 'image/avif', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json', '.txt': 'text/plain' };
 const csp = (fs.readFileSync('_headers', 'utf8').match(/Content-Security-Policy: (.*)/) || [])[1];
