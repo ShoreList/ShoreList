@@ -104,30 +104,34 @@ const sunsetBody = `
 `;
 
 const masonboroBody = `
-<p>${esc(reserve.name)} is a coastal reserve between Wrightsville Beach and Carolina Beach. ${esc(reserve.hours)}</p>
-<h2>How to get there</h2>
-<p>There is no road onto the island. ${esc(reserve.address)}</p>
-<p>The paddle trail: ${esc(trail.hours)} ${esc(trail.address)}</p>
-<p>A private ferry: ${esc(ferry.name)}. ${esc(ferry.address)} ${esc(ferry.hours)}</p>
-<p>Wrightsville Beach Scenic Tours, the operator of that ferry, leaves from 109 Causeway Drive. ${esc(scenic.hours)}</p>
-<h2>Rules on the reserve</h2>
-<p>${esc(reserveBeach.hours)}</p>
+<p>Masonboro Island is the wild beach you can see across the inlet from Wrightsville Beach. It runs 8.4 miles from Masonboro Inlet south to Carolina Beach Inlet, covers 5,653 acres, and has no road, no houses and no bridge. The state calls it the largest undisturbed barrier island on the southern North Carolina coast. Getting there takes a boat, a ferry or a paddle, and that is most of the appeal.</p>
+<h2>Three ways to get there, checked December 14, 2026</h2>
+<p style="margin:0 0 14px"><strong>Ferry from Wrightsville Beach:</strong> the Masonboro Island Ferry, run by Wrightsville Beach Scenic Tours, leaves from 109 Causeway Drive, at the Wrightsville Beach boating access. The operator lists departures on its own calendar, and off-season dates come and go, so confirm the day by phone at (910) 200-4002 before you drive out.</p>
+<p style="margin:0 0 14px"><strong>Kayak or paddleboard:</strong> boats usually land on the sound side, near the north and south ends of the island. A 2.5 mile paddle loop with orange markers went in during summer 2026 and takes about one to two and a half hours. Paddle at higher tide, and tell someone your route and when you plan to be back. Guided trips are on <a href="/things-to-do/kayak-tours">kayak tours</a> and <a href="/things-to-do/paddleboard">paddleboard rentals</a>.</p>
+<p style="margin:0 0 14px"><strong>Your own boat:</strong> public and private ramps in and near Wrightsville Beach and Carolina Beach serve the island, along with New Hanover County's Trails End Park ramp.</p>
+<p style="margin:0 0 14px">Sources: <a href="https://deq.nc.gov/about/divisions/coastal-management/nc-coastal-reserve/reserve-sites/masonboro-island-reserve" rel="noopener">NC Coastal Reserve, Masonboro Island</a>; <a href="https://www.deq.nc.gov/about/divisions/coastal-management/nc-coastal-reserve/reserve-sites/masonboro-island-reserve/camping-masonboro-island" rel="noopener">NC Coastal Reserve, camping on Masonboro</a>.</p>
 <h2>What to bring</h2>
-<p>The reserve page does not list a shop, water, or a restroom. Pack out all trash. Bring the water and sun protection you will need for the time you plan to stay. The paddle trail note says to paddle at higher tides when possible. The page does not publish a rental shop on the island.</p>
+<p>There is no shop, no fresh water, no restroom and no shade structure on the island. Bring all the water you need, sun protection, and a lidded bucket or tub for your trash, because everything you carry over has to come back with you. Leave the glass at home.</p>
+<h2>The rules in short</h2>
+<p style="margin:0 0 14px">Walk the beach, the open tidal flats and the sand between dunes, but stay off the vegetated dunes, the marsh grass and the oyster reefs.</p>
+<p style="margin:0 0 14px">Dogs must be on a leash, and their waste goes home with you.</p>
+<p style="margin:0 0 14px">Primitive camping is allowed for no more than two nights in a row, off the dunes, and nothing may be left on the island for more than 48 hours. Campfires are allowed on open sand at least 10 feet from plants, with wood you bring yourself. Never leave a fire unattended.</p>
+<p style="margin:0 0 14px">Do not try to swim across Masonboro Inlet.</p>
+<p>The full camping, pet and wildlife rules are in the <a href="/guides/masonboro-island-visitor-guide">Masonboro Island reserve guide</a>.</p>
 <h2>Tours that go there</h2>
-<p>The ferry named above is the tour on the ${CHECK} boat list that states a Masonboro Island trip. Other boat listings on that list do not say they land on Masonboro. Wildlife and kayak pages describe the waters around the island. They are not a promise that a given departure goes ashore.</p>
-<h2>Safety</h2>
-<p>The beach record says not to try to swim across Masonboro Inlet. Camping is primitive, no more than two nights in a row, and not on the dunes. Vegetation and habitat are not to be altered.</p>
+<p>The ferry above is the one departure on the ShoreList boat list that says it lands on Masonboro Island. Wildlife cruises and kayak tours run in the waters around the island too. Ask the operator whether your trip goes ashore before you book.</p>
 <h2>Questions</h2>
 <h3>Can I drive to Masonboro Island?</h3>
-<p>No. The reserve record says boat access only.</p>
-<h3>How long is the paddle trail?</h3>
-<p>The boat list says a 2.5 mile trail with orange markers, installed in summer 2026, about 1 to 2.5 hours depending on pace and current.</p>
-<h3>May I camp?</h3>
-<p>Primitive camping, no more than two consecutive nights, and not on the dunes. Pack out trash.</p>
+<p>No. There is no road or bridge. You need a boat, the ferry from Wrightsville Beach, or a kayak or paddleboard.</p>
+<h3>How long does it take to paddle there?</h3>
+<p>The marked paddle loop is 2.5 miles and takes about one to two and a half hours, depending on your pace and the current. Go at higher tide.</p>
+<h3>Can I bring my dog to Masonboro Island?</h3>
+<p>Yes, on a leash. Pack out your dog's waste.</p>
+<h3>Can I camp on Masonboro Island?</h3>
+<p>Yes, for up to two nights in a row. Camping is primitive and off the dunes, and nothing can stay on the island for more than 48 hours.</p>
 <h3>Who do I call about the ferry?</h3>
-<p>Wrightsville Beach Scenic Tours lists (910) 200-4002. Confirm the date on their calendar. A Dec. 3, 2026, 9:30 departure was the example on the page checked that day.</p>
-<p>Checked ${CHECK}. <a href="${esc(reserve.source_url)}" rel="noopener">Reserve source</a>. <a href="/wrightsville-beach">Wrightsville Beach guide</a>. <a href="/things-to-do/kayak-tours">Kayak tours</a>.</p>
+<p>Wrightsville Beach Scenic Tours lists (910) 200-4002. Confirm the date on their calendar before you go.</p>
+<p>See also the <a href="/wrightsville-beach">Wrightsville Beach guide</a>.</p>
 `;
 
 const winterIn = (from, to) => events.events.filter((e) => e.start >= from && e.start <= to);
@@ -195,10 +199,11 @@ const sunsetFaq = [
   ['Is there a rating?', 'No public rating is stored here.'],
 ];
 const masonFaq = [
-  ['Can I drive to Masonboro Island?', 'No. The reserve record says boat access only.'],
-  ['How long is the paddle trail?', 'The boat list says a 2.5 mile trail with orange markers, installed in summer 2026, about 1 to 2.5 hours depending on pace and current.'],
-  ['May I camp?', 'Primitive camping, no more than two consecutive nights, and not on the dunes. Pack out trash.'],
-  ['Who do I call about the ferry?', 'Wrightsville Beach Scenic Tours lists (910) 200-4002. Confirm the date on their calendar.'],
+  ['Can I drive to Masonboro Island?', 'No. There is no road or bridge. You need a boat, the ferry from Wrightsville Beach, or a kayak or paddleboard.'],
+  ['How long does it take to paddle there?', 'The marked paddle loop is 2.5 miles and takes about one to two and a half hours, depending on your pace and the current. Go at higher tide.'],
+  ['Can I bring my dog to Masonboro Island?', "Yes, on a leash. Pack out your dog's waste."],
+  ['Can I camp on Masonboro Island?', 'Yes, for up to two nights in a row. Camping is primitive and off the dunes, and nothing can stay on the island for more than 48 hours.'],
+  ['Who do I call about the ferry?', 'Wrightsville Beach Scenic Tours lists (910) 200-4002. Confirm the date on their calendar before you go.'],
 ];
 const winterFaq = [
   ['How cold is the ocean?', 'We do not post a water temperature here. The beach report on the weather page gives the current reading, labeled as an estimate.'],
@@ -214,8 +219,8 @@ writePage('/things-to-do/sunset-cruises', 'Sunset Cruises in Wilmington & Wright
   faq(sunsetFaq),
   crumbs([['Home', 'https://shorelist.net/'], ['Things to Do', 'https://shorelist.net/things-to-do'], ['Sunset cruises', 'https://shorelist.net/things-to-do/sunset-cruises']]),
 ]);
-writePage('/masonboro-island', 'Masonboro Island, NC: How to Get There & Tours', 'Masonboro Island is boat-only. Reserve rules, the 2.5 mile paddle trail, and the Wrightsville Beach ferry, checked December 3, 2026.', 'Masonboro Island: boat-only beach near Wrightsville', masonboroBody, [
-  { '@context': 'https://schema.org', '@type': 'TouristDestination', name: 'Masonboro Island Reserve', url: 'https://shorelist.net/masonboro-island', description: reserve.hours },
+writePage('/masonboro-island', 'Masonboro Island, NC: How to Get There & Tours', 'Masonboro Island is an 8.4 mile, boat-only reserve off Wrightsville Beach. How to get there by ferry or kayak, what to bring, and the camping and dog rules.', 'Masonboro Island: boat-only beach near Wrightsville', masonboroBody, [
+  { '@context': 'https://schema.org', '@type': 'TouristDestination', name: 'Masonboro Island Reserve', url: 'https://shorelist.net/masonboro-island', description: 'An 8.4 mile, 5,653 acre undeveloped barrier island between Wrightsville Beach and Carolina Beach, reached only by boat.' },
   { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: [ferry, trail, scenic].map((r, i) => ({ '@type': 'ListItem', position: i + 1, name: r.name, url: r.website })) },
   faq(masonFaq),
   crumbs([['Home', 'https://shorelist.net/'], ['Masonboro Island', 'https://shorelist.net/masonboro-island']]),
