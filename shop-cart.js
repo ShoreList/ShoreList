@@ -201,7 +201,7 @@
     '.slbag-setd .slbag-in{background:inherit}.slbag-sub{font-size:.9rem;margin:-4px 0 0;opacity:.85}' +
     '.slbag-srows{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:22px}' +
     '.slbag-srow{display:flex;flex-direction:column;gap:12px;border-top:1px solid rgba(14,31,51,.15);padding-top:16px}.slbag-srow .slbag-head img{width:64px;height:80px}.slbag-srow h4{font-family:"DM Sans",system-ui,sans-serif;font-size:.95rem;font-weight:500;line-height:1.3}' +
-    '.slbag-setfoot{position:sticky;bottom:0;background:inherit;border-top:1px solid rgba(14,31,51,.18);padding:12px 0 2px;display:flex;flex-direction:column;gap:8px}.slbag-stot{margin:0;font-size:.92rem}.slbag-stot s{opacity:.6;margin-right:6px}' +
+    '.slbag-setfoot{position:sticky;bottom:0;background:inherit;border-top:1px solid rgba(14,31,51,.18);padding:12px 0 2px;display:flex;flex-direction:column;gap:8px}.slbag-stot{margin:0;font-size:.92rem}.slbag-stot s{opacity:.6;margin-right:2px}.slbag-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}' +
     '.slbag-go.pp-setbtn{width:100%;margin:0 0 22px}' +
     '.slbag-inl{display:flex;flex-direction:column;gap:14px}.slbag-inl .slbag-lbl b{font-weight:500;letter-spacing:normal;text-transform:none}' +
     '@media(max-width:560px){nav.sl-hdr .sl-tools .sl-srch span{display:none}}' +
@@ -692,7 +692,7 @@
     var broken = c.rows.filter(function (s) { return s.failed || (s.p && !s.p.variants.some(function (v) { return v.available; })); });
     if (!todo.length) {
       var sum = vs.reduce(function (a, v) { return a + v.price; }, 0), sale = Math.round(sum * (100 - c.pct)) / 100;
-      tot.innerHTML = 'All ' + n + ' pieces: <s>' + money(sum) + '</s><b>' + money(sale) + '</b> with ' + c.pct + '% off at checkout';
+      tot.innerHTML = 'All ' + n + ' pieces: <s><span class="slbag-vh">was </span>' + money(sum) + '</s> <b><span class="slbag-vh">now </span>' + money(sale) + '</b> with ' + c.pct + '% off at checkout';
       msg.textContent = '';
       b.disabled = false; b.textContent = 'Add all ' + n + ' to bag';
       return;
@@ -702,7 +702,8 @@
     if (broken.length) { b.textContent = 'Set unavailable here'; msg.textContent = broken.map(function (s) { return s.name; }).join(', ') + (broken.length > 1 ? ' are' : ' is') + ' not available to add here right now. Open its page from the list above.'; return; }
     var sizes = todo.filter(function (s) { return s.p && s.p.options.some(function (o, k) { return wearSize(o) && s.sel[k] == null; }); });
     b.textContent = sizes.length === todo.length ? (sizes.length > 1 ? 'Choose ' + sizes.length + ' sizes' : 'Choose a size') : 'Choose your options';
-    msg.textContent = todo.every(function (s) { return s.p; }) ? (sizes.length === todo.length ? 'Choose a size for: ' : 'Still to choose: ') + todo.map(function (s) { return s.name; }).join(', ') + '.' : 'Loading colors and sizes.';
+    /* the button already says what is left; the rows show which piece still has no size */
+    msg.textContent = todo.every(function (s) { return s.p; }) ? '' : 'Loading colors and sizes.';
   }
   function setRow(s) {
     var li = s.li, im = li.querySelector('img'), pr = li.querySelector('.slbag-price');
