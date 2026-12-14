@@ -66,7 +66,6 @@ html[data-xmas="off"] .pp-ship .pp-xmas{display:none}
 .pp-gift a{color:#0E1F33}
 .pp-buybar{display:none}
 .pp-buybar:focus-visible{outline:2px solid #F4F1EA!important;outline-offset:-6px!important;box-shadow:none!important}
-.pp-buy[tabindex="-1"]:focus,.pp-buy[tabindex="-1"]:focus-visible,[data-slbag-pick][tabindex="-1"]:focus,[data-slbag-pick][tabindex="-1"]:focus-visible{outline:none!important;box-shadow:none!important}
 .pp-buy .slbag-opt{transition:box-shadow .2s,border-color .2s}
 .pp-nudge .slbag-opt:not([disabled]):not([aria-pressed=true]){border-color:#0E1F33;box-shadow:0 0 0 2px #0E1F33}
 .pp-nudge-seen .slbag-opt[aria-pressed=true]{box-shadow:0 0 0 2px #F4F1EA,0 0 0 4px #0E1F33}

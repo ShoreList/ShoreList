@@ -808,8 +808,8 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { mountAll(); showSetButtons(); }); else { mountAll(); showSetButtons(); }
 })();
 /* Mobile product pages: a fixed buy bar only after the buy button has scrolled away. It is out of flow, so it does not
-   move the page. It never leaves ShoreList: it adds the chosen size to the bag, or brings the picker (or, while the
-   picker loads, the buy area) back into view. Only a page with no picker area at all uses its own buy link. */
+   move the page. It never leaves ShoreList: it adds the chosen options to the bag, or brings the picker back into view.
+   Until the on-page picker has loaded (or on a page without one) it stays hidden and the page's own links lead. */
 (function () {
   var cta = document.querySelector('.pp-buy a.nav-book.buy');
   if (!cta || !window.matchMedia) return;
@@ -821,12 +821,9 @@
   bar.hidden = true;
   var price = document.getElementById('ppPrice');
   var head = document.querySelector('.ev-nav');
-  var area = cta.closest ? cta.closest('[data-slbag-pick]') : null;
-  /* While the picker loads a tap only brings it into view, so the label stays neutral there. */
-  var waitWord = area ? 'View options' : (cta.textContent.replace(/\s+/g, ' ').trim() || 'View options');
   /* Right after the buy area in reading order, so keyboard and screen-reader users meet it next to the product.
      That puts it inside #main: position:fixed only holds while no ancestor sets transform, filter or contain, so keep
-     those off .pp-grid and .pp-buy. If the picker never loads, the bar stays hidden and the page's own links remain. */
+     those off .pp-grid and .pp-buy. */
   var buy = cta.closest ? cta.closest('.pp-buy') : null;
   if (buy && buy.parentNode) buy.parentNode.insertBefore(bar, buy.nextSibling); else document.body.appendChild(bar);
   function picker() { return document.querySelector('.pp-buy .slbag-inl'); }
@@ -841,6 +838,8 @@
   }
   function blind(pk, go) { return !!go && !go.disabled && !touched && !!choiceGroup(pk); }
   function soldOut(go) { return !!go && go.hasAttribute('data-soldout'); }
+  /* The pre-chosen option of the first real choice, which the bar shows instead of adding unseen. */
+  function shown(pk) { var cg = choiceGroup(pk); return cg && (cg.querySelector('.slbag-opt[aria-pressed="true"]') || cg.querySelector('.slbag-opt:not([disabled])')); }
   function goBtn(pk) { return pk && pk.querySelector('.slbag-go[data-add]'); }
   function priceText() { return price ? price.textContent.replace(/\s+/g, ' ').trim().replace(/^From\b/, 'from') : ''; }
   function glide(el) { el.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'center' }); }
@@ -852,17 +851,9 @@
     }
     return next || pk.querySelector('.slbag-opt:not([disabled])');
   }
-  /* Focus that can survive the picker re-rendering: the area itself, made focusable from script only. */
-  function focusArea(el) {
-    if (!el.hasAttribute('tabindex')) {
-      el.setAttribute('tabindex', '-1');
-      el.addEventListener('blur', function drop() { el.removeAttribute('tabindex'); el.removeEventListener('blur', drop); });
-    }
-    el.focus({ preventScroll: true });
-  }
   function paint() {
     var pk = picker(), go = goBtn(pk), p = priceText();
-    var word = go ? (blind(pk, go) ? 'View options' : go.disabled ? go.textContent.replace(/\s+/g, ' ').trim() : 'Add to bag') : waitWord;
+    var word = !go || blind(pk, go) ? 'View options' : go.disabled ? go.textContent.replace(/\s+/g, ' ').trim() : 'Add to bag';
     var text = p && !soldOut(go) ? word + ' · ' + p : word;
     if (bar.textContent !== text) bar.textContent = text;
     return go || cta;
@@ -872,13 +863,12 @@
     var top = head ? Math.max(0, head.getBoundingClientRect().bottom) : 0;
     var gone = !target.isConnected || target.getBoundingClientRect().bottom <= Math.max(8, top);
     /* While the picker loads (or if it never does) the buy area's own links are the way in, so the bar waits. */
-    var hide = !mq.matches || !gone || (target === cta ? !!area : soldOut(target));
+    var hide = !mq.matches || !gone || target === cta || soldOut(target);
     /* Never drop keyboard focus to the page when the bar hides under it. */
     if (hide && !bar.hidden && document.activeElement === bar) {
       var pk = picker(), go = goBtn(pk);
-      if (go && !go.disabled && !blind(pk, go)) go.focus({ preventScroll: true });
-      else if (pk && nextOpt(pk)) nextOpt(pk).focus({ preventScroll: true });
-      else if (area) focusArea(area);
+      var spot = go && !go.disabled ? (blind(pk, go) ? shown(pk) : go) : pk && nextOpt(pk);
+      (spot || cta).focus({ preventScroll: true });
     }
     if (bar.hidden !== hide) {
       bar.hidden = hide;
@@ -888,20 +878,16 @@
   var nudged = null, nudgeTimer = 0;
   bar.addEventListener('click', function () {
     var pk = picker(), go = goBtn(pk);
-    if (!go) {
-      /* Picker still loading: bring the buy area into view; the picker mounts there. */
-      var spot = area || document.querySelector('.pp-buy');
-      if (area || !cta.isConnected) { if (spot) { glide(spot); focusArea(spot); } return; }
-      cta.click(); return;
-    }
+    if (!go) return;
     if (!go.disabled && !blind(pk, go)) { go.click(); return; }
     glide(pk);
-    var cg = go.disabled ? null : choiceGroup(pk);
-    var next = cg ? cg.querySelector('.slbag-opt[aria-pressed="true"]') || cg.querySelector('.slbag-opt:not([disabled])') : nextOpt(pk);
+    var cg = !go.disabled;
+    var next = cg ? shown(pk) : nextOpt(pk);
+    /* Showing the pre-chosen option counts as seeing it: the next tap adds it. */
+    if (cg) { touched = true; paint(); }
     if (next) {
       next.focus({ preventScroll: true });
-      /* A tap does not show a focus ring, so mark the options to choose from for a moment. */
-      /* An unseen pre-chosen option: mark the choice itself. A size still to pick: mark the sizes to choose from. */
+      /* A tap shows no focus ring, so mark it for a moment: the pre-chosen option itself, or the sizes to choose from. */
       var grp = next.closest('[role="group"]'), cue = cg ? 'pp-nudge-seen' : 'pp-nudge';
       if (grp) {
         if (nudged) { clearTimeout(nudgeTimer); nudged.el.classList.remove(nudged.cue); }

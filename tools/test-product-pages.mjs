@@ -203,7 +203,6 @@ for (const f of fs.readdirSync('shop/products').filter((x) => x.endsWith('.html'
     if (!/html\.pp-barup\{scroll-padding-bottom:/.test(css)) bad('focused content can hide under the buy bar (no scroll padding)');
     if (!/\.pp-nudge \.slbag-opt[^{]*\{[^}]*box-shadow/.test(css)) bad('buy bar option highlight style is missing');
     if (!/\.pp-buybar:not\(\[hidden\]\)\{[^}]*view-transition-name:pp-buybar/.test(css)) bad('buy bar is captured in the page transition (no view-transition-name of its own)');
-    if (!/\[data-slbag-pick\]\[tabindex="-1"\]:focus-visible[^{]*\{[^}]*outline:none!important/.test(css)) bad('the buy area draws a large focus ring when the bar moves focus there');
     if (!/data-soldout/.test(js.slice(0, at))) bad('the picker does not mark a sold out button for the buy bar');
     const run = (opt = {}) => {
       const log = [];
@@ -291,6 +290,14 @@ for (const f of fs.readdirSync('shop/products').filter((x) => x.endsWith('.html'
     if (r.bar.textContent !== 'Add to bag · $48') bad(`buy bar label after a choice is "${r.bar.textContent}"`);
     r.tap();
     if (!r.log.includes('click:go')) bad('buy bar does not add after the shopper chose an option');
+    // Seeing the pre-chosen option through the bar counts: the next tap adds it instead of looping back.
+    r = run({ go: 'ready', preset: true }); r.tap();
+    if (r.bar.textContent !== 'Add to bag · $48') bad(`buy bar keeps saying "${r.bar.textContent}" after showing the choice`);
+    r.tap();
+    if (!r.log.includes('click:go')) bad('buy bar loops back to the picker after showing the pre-chosen option');
+    // Hiding while focused on an unseen choice hands focus to that choice, not another option.
+    r = run({ go: 'ready', preset: true }); r.doc.activeElement = r.bar; r.go.bottom = 300; r.fire('win:scroll');
+    if (!r.log.includes('focus:opt-Bath') || r.log.includes('focus:go')) bad('buy bar hands focus to the wrong option when it hides');
     // Visibility rules.
     r = run({ go: 'soldout' });
     if (!r.bar.hidden) bad('buy bar shows on a sold out product');
@@ -303,9 +310,11 @@ for (const f of fs.readdirSync('shop/products').filter((x) => x.endsWith('.html'
     if (!r.bar.hidden) bad('buy bar does not hide when scrolled back to the buy button');
     if (!r.log.includes('focus:go')) bad('buy bar drops keyboard focus when it hides');
     if (!r.log.includes('toggle:pp-barup:false')) bad('buy bar keeps its scroll padding after hiding');
-    // A page with no picker area uses its own link, so attribution handlers run.
-    r = run({ noArea: true }); r.tap();
-    if (r.log.includes('LEFT SITE') || !r.log.includes('click:cta')) bad('buy bar on a page with no picker does not use the page link');
+    // A page with no picker never shows the bar, and a tap there never follows the page's off-site link.
+    r = run({ noArea: true });
+    if (!r.bar.hidden) bad('buy bar shows on a page with no picker');
+    r.tap();
+    if (off(r)) bad('buy bar leaves ShoreList on a page with no picker');
   }
   // Every product page keeps its buy link inside the on-page picker, so the bar never needs to leave the site.
   for (const f of fs.readdirSync('shop/products').filter((x) => x.endsWith('.html'))) {
