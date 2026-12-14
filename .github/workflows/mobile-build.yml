@@ -64,6 +64,15 @@ jobs:
             -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -n 60
           test ${PIPESTATUS[0]} -eq 0
         shell: bash
+      - name: Every target carries its privacy manifest (App Store upload refuses an app without one)
+        shell: bash
+        run: |
+          set -euo pipefail
+          for b in "Debug-iphonesimulator/App.app" "Debug-iphonesimulator/App.app/PlugIns/ShoreListWidget.appex" "Debug-watchsimulator/ShoreListWatch.app" "Debug-watchsimulator/ShoreListWatch.app/PlugIns/ShoreListWatchWidget.appex"; do
+            f="build/Build/Products/$b/PrivacyInfo.xcprivacy"
+            test -f "$f" || { echo "missing $f"; ls "build/Build/Products/$b" || true; exit 1; }
+            plutil -lint "$f"
+          done
       - name: Screenshot the app on a simulator (light, dark, and Search or ask)
         shell: bash
         run: |
