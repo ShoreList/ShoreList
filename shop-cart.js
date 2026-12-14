@@ -198,9 +198,17 @@
     '.slbag-pre dd{margin:0;flex:1;text-align:right}.slbag-pre a{color:inherit;font-weight:500}' +
     'nav.sl-hdr .sl-tools .sl-bag{padding:0 12px}' +
     'nav.ev-nav .nav-right .sl-bag{background:none;border:1px solid rgba(217,199,163,.5);border-radius:2px;color:#D9C7A3;font:500 .76rem "DM Sans",system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;white-space:nowrap;padding:0 12px;min-height:40px;cursor:pointer}' +
+    '.slbag-setd .slbag-in{background:inherit}.slbag-sub{font-size:.9rem;margin:-4px 0 0;opacity:.85}' +
+    '.slbag-srows{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:22px}' +
+    '.slbag-srow{display:flex;flex-direction:column;gap:12px;border-top:1px solid rgba(14,31,51,.15);padding-top:16px}.slbag-srow .slbag-head img{width:64px;height:80px}.slbag-srow h4{font-family:"DM Sans",system-ui,sans-serif;font-size:.95rem;font-weight:500;line-height:1.3}' +
+    '.slbag-spk{display:flex;flex-direction:column;gap:14px}' +
+    '.slbag-setfoot{position:sticky;bottom:0;background:inherit;border-top:1px solid rgba(14,31,51,.18);padding:12px 0 2px;display:flex;flex-direction:column;gap:8px}.slbag-stot{margin:0;font-size:.92rem}.slbag-stot s{opacity:.72;margin-right:2px}.slbag-stot:empty,.slbag-setfoot .slbag-msg:empty{display:none}.slbag-setfoot .slbag-msg{min-height:0}.slbag-own{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-size:.88rem;font-weight:500;text-decoration:underline;text-underline-offset:3px}' +
+    '.slbag-setd .slbag-x{position:sticky;top:0;z-index:2;display:block;margin:0 0 -48px auto;background:inherit}.slbag-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}' +
+    '.slbag-go.pp-setbtn{width:100%;margin:0 0 22px}@media(min-width:600px){.slbag-go.pp-setbtn{width:auto;min-width:300px;padding:0 32px}}' +
+    '.slbag-setd [data-setadd]:disabled{opacity:1;cursor:default}.slbag-setd [data-setadd]:disabled:hover{background:#0E1F33;color:#F4F1EA}@media (prefers-color-scheme:dark){dialog.slbag-setd [data-setadd]:disabled:hover{background:#F4F1EA;color:#0E1F33}}dialog.slbag-setd{scroll-padding:56px 0 140px}' +
     '.slbag-inl{display:flex;flex-direction:column;gap:14px}.slbag-inl .slbag-lbl b{font-weight:500;letter-spacing:normal;text-transform:none}' +
     '@media(max-width:560px){nav.sl-hdr .sl-tools .sl-srch span{display:none}}' +
-    '@media (prefers-color-scheme:dark){dialog.slbag{background:#0E1F33;color:#F4F1EA}dialog.slbag .slbag-opt,dialog.slbag .slbag-qty button,dialog.slbag .slbag-gift textarea{border-color:rgba(244,241,234,.35)}dialog.slbag .slbag-gchk input{accent-color:#F4F1EA}dialog.slbag .slbag-gift{border-top-color:rgba(244,241,234,.2)}dialog.slbag .slbag-opt[aria-pressed=true]{background:#F4F1EA;color:#0E1F33;border-color:#F4F1EA}dialog.slbag .slbag-go{background:#F4F1EA;color:#0E1F33;border-color:#F4F1EA}dialog.slbag .slbag-go:hover{background:transparent;color:#F4F1EA}dialog.slbag .slbag-go.ghost{background:transparent;color:#F4F1EA}dialog.slbag .slbag-go.ghost:hover{background:#F4F1EA;color:#0E1F33}dialog.slbag .slbag-sum,dialog.slbag .slbag-pre,dialog.slbag .slbag-pre div{border-color:rgba(244,241,234,.2)}dialog.slbag .slbag-two{border-color:rgba(244,241,234,.3)}dialog.slbag .slbag-line .warn{color:#D9C7A3}dialog.slbag .slbag-head img,dialog.slbag .slbag-line img{background:#0E1F33}}';
+    '@media (prefers-color-scheme:dark){dialog.slbag .slbag-srow,dialog.slbag .slbag-setfoot{border-color:rgba(244,241,234,.2)}dialog.slbag{background:#0E1F33;color:#F4F1EA}dialog.slbag .slbag-opt,dialog.slbag .slbag-qty button,dialog.slbag .slbag-gift textarea{border-color:rgba(244,241,234,.35)}dialog.slbag .slbag-gchk input{accent-color:#F4F1EA}dialog.slbag .slbag-gift{border-top-color:rgba(244,241,234,.2)}dialog.slbag .slbag-opt[aria-pressed=true]{background:#F4F1EA;color:#0E1F33;border-color:#F4F1EA}dialog.slbag .slbag-go{background:#F4F1EA;color:#0E1F33;border-color:#F4F1EA}dialog.slbag .slbag-go:hover{background:transparent;color:#F4F1EA}dialog.slbag .slbag-go.ghost{background:transparent;color:#F4F1EA}dialog.slbag .slbag-go.ghost:hover{background:#F4F1EA;color:#0E1F33}dialog.slbag .slbag-sum,dialog.slbag .slbag-pre,dialog.slbag .slbag-pre div{border-color:rgba(244,241,234,.2)}dialog.slbag .slbag-two{border-color:rgba(244,241,234,.3)}dialog.slbag .slbag-line .warn{color:#D9C7A3}dialog.slbag .slbag-head img,dialog.slbag .slbag-line img{background:#0E1F33}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   /* ---------- bag button: always in the header ---------- */
@@ -298,7 +306,7 @@
       var chosen = s.sel[k];
       var lbl = '<span class="slbag-lbl" id="' + uid + 'Opt' + k + '">' + esc(o.name) + (s.inline && chosen ? ': <b>' + esc(chosen) + '</b>' : '') + '</span>';
       if (s.inline && wearSize(o)) lbl = '<div class="slbag-lrow">' + lbl + '<a class="slbag-sg" href="/size-guide">Size guide</a></div>';
-      h += '<div role="group" aria-labelledby="' + uid + 'Opt' + k + '">' + lbl + '<div class="slbag-opts">' + o.values.map(function (val) {
+      h += '<div role="group" aria-labelledby="' + (s.set ? uid + 'T ' : '') + uid + 'Opt' + k + '">' + lbl + '<div class="slbag-opts">' + o.values.map(function (val) {
         var ok = available.some(function (x) { return x.options[k] === val; });
         return '<button type="button" class="slbag-opt" data-k="' + k + '" data-v="' + esc(val) + '" aria-pressed="' + (chosen === val) + '"' + (ok ? '' : ' disabled') + '>' + esc(val) + '</button>';
       }).join('') + '</div></div>';
@@ -306,13 +314,16 @@
     var ready = v && v.available;
     var needSize = !v && p.options.some(function (o, k) { return wearSize(o) && s.sel[k] == null; });
     var label = available.length ? (v ? 'Sold out in this option' : (needSize ? 'Choose a size' : 'Choose your options')) : 'Sold out';
-    h += '<button type="button" class="slbag-go" data-add="1"' + (s.inline ? '' : ' id="slbagAdd"') + (ready ? '' : ' disabled') + '>' + (ready ? 'Add to bag' + (s.inline ? ' · ' + money(v.price) : '') : label) + '</button>';
-    h += '<p class="slbag-msg" role="status" aria-live="polite"></p>';
+    if (!s.set) {
+      h += '<button type="button" class="slbag-go" data-add="1"' + (s.inline ? '' : ' id="slbagAdd"') + (ready ? '' : ' disabled') + '>' + (ready ? 'Add to bag' + (s.inline ? ' · ' + money(v.price) : '') : label) + '</button>';
+      h += '<p class="slbag-msg" role="status" aria-live="polite"></p>';
+    }
     if (!s.inline) {
       h += preBlock(s.name || p.title, false);
       h += '<p class="slbag-note"><a href="' + esc(s.url) + '" style="color:inherit">Full product details</a></p>';
     }
     s.root.innerHTML = h;
+    if (s.set) { if (s.onPaint) s.onPaint(v, img, v ? v.price : lowest(p), !v && prices.length > 1); return; }
     if (s.inline) {
       var shownPrice = v ? v.price : lowest(p);
       var key = nearImg + '|' + shownPrice + '|' + !!v;
@@ -345,16 +356,18 @@
     var add = e.target.closest ? e.target.closest('.slbag-go[data-add]') : null;
     if (add) {
       var v = matchVariant(s); if (!v || !v.available) return;
-      mutate(function () {
-        var line = bag.filter(function (l) { return !l.out && !l.goods && String(l.id) === String(v.id); })[0];
-        if (line) { line.qty = Math.min(20, line.qty + 1); line.price = v.price; delete line.gone; }
-        else bag.push({ id: String(v.id), qty: 1, price: v.price, name: s.name || s.p.title, variant: v.title === 'Default Title' ? '' : v.title, img: v.image || s.img || s.p.image, handle: s.p.handle });
-      });
+      mutate(function () { addLine(s, v); });
       track('add_to_cart', { currency: 'USD', value: v.price, items: [{ item_id: s.p.handle, item_name: s.name || s.p.title, item_variant: v.title, price: v.price, quantity: 1 }] });
       if (!s.inline) shut(pick);
       else { var qv = s.root.closest ? s.root.closest('dialog[open]') : null; if (qv && qv.close) qv.close(); }
       openDrawer();
     }
+  }
+  /* One Shopify line into the bag (call inside mutate). */
+  function addLine(s, v) {
+    var line = bag.filter(function (l) { return !l.out && !l.goods && String(l.id) === String(v.id); })[0];
+    if (line) { line.qty = Math.min(20, line.qty + 1); line.price = v.price; delete line.gone; }
+    else bag.push({ id: String(v.id), qty: 1, price: v.price, name: s.name || s.p.title, variant: v.title === 'Default Title' ? '' : v.title, img: v.image || s.img || s.p.image, handle: s.p.handle });
   }
   pick.addEventListener('click', function (e) { if (cur) onPick(cur, e); });
   /* Lookup failed: no popup (blocked outside a tap on mobile). Keep the dialog open with a real link. */
@@ -423,7 +436,7 @@
     var handle = canonHandle(el.getAttribute('data-handle'));
     if (!/^[a-z0-9-]+$/.test(handle)) return;
     el.__slbag = true;
-    var s = { inline: true, uid: 'slbagI' + (++inlineSeq), root: el, url: '/shop/products/' + handle, name: el.getAttribute('data-name') || '', img: el.getAttribute('data-img') || '', p: null, sel: [] };
+    var s = el.__slbagS = { inline: true, uid: 'slbagI' + (++inlineSeq), root: el, url: '/shop/products/' + handle, name: el.getAttribute('data-name') || '', img: el.getAttribute('data-img') || '', p: null, sel: [] };
     el.addEventListener('click', function (e) { if (s.p) onPick(s, e); });
     function go(p) {
       if (!el.isConnected) return;
@@ -665,8 +678,134 @@
     start(h, a.getAttribute('href'), name, img, !!qv);
   });
 
+  /* ---------- the whole gift set in one tap ----------
+     A product page's set block has a button with data-slbag-set: the set name and each piece (handle, name, photo).
+     The dialog shows every piece with its own color and size picker, starting from what the shopper already chose on
+     the page, and adds them all at once so the set discount applies at checkout. A clothing size is still never
+     chosen for the shopper, and nothing is added until every piece has an available choice. */
+  var setd = mk('slbag-pick slbag-setd', 'Add the set', 'slbagSetT');
+  var setCur = null;
+  function slugOf(t) { return String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+  function setPctOf(name) { var x = SETS.filter(function (r) { return r[0] === name; })[0]; return x ? (x[2] || 10) : 10; }
+  /* One live region for the dialog, kept outside the repainted content so screen readers hear it; written a moment after changes. */
+  var setLive = document.createElement('p'); setLive.className = 'slbag-vh'; setLive.setAttribute('role', 'status'); setLive.setAttribute('aria-live', 'polite'); setd.appendChild(setLive);
+  var setSay = 0;
+  function sayInSet(t) { clearTimeout(setSay); setSay = setTimeout(function () { if (setLive.textContent !== t) setLive.textContent = t; }, 150); }
+  function setPrices(vs) { var cents = vs.reduce(function (a, v) { return a + Math.round(v.price * 100); }, 0); return { sum: cents / 100, cents: cents }; }
+  function allOf(n) { return n === 2 ? 'both' : 'all ' + n; }
+  function paintSetFoot() { paintSetFoot1(); var f = setd.querySelector('.slbag-setfoot'); if (f && f.offsetHeight) setd.style.scrollPaddingBottom = (f.offsetHeight + 12) + 'px'; }
+  function paintSetFoot1() {
+    var c = setCur; if (!c) return;
+    var foot = setd.querySelector('.slbag-setfoot'); if (!foot) return;
+    var vs = c.rows.map(function (s) { var v = s.p ? matchVariant(s) : null; return v && v.available ? v : null; });
+    var todo = c.rows.filter(function (s, k) { return !vs[k]; });
+    var n = c.rows.length, b = foot.querySelector('[data-setadd]'), msg = foot.querySelector('.slbag-msg'), tot = foot.querySelector('.slbag-stot');
+    var failed = c.rows.filter(function (s) { return s.failed; });
+    var soldOut = c.rows.filter(function (s) { return !s.failed && s.p && !s.p.variants.some(function (v) { return v.available; }); });
+    if (!todo.length) {
+      var pr = setPrices(vs), sale = Math.round(pr.cents * (100 - c.pct) / 100) / 100;
+      tot.innerHTML = (n === 2 ? 'Both pieces' : 'All ' + n + ' pieces') + ': <s><span class="slbag-vh">was </span>' + money(pr.sum) + '</s> <b><span class="slbag-vh">now </span>' + money(sale) + '</b> with ' + c.pct + '% off at checkout';
+      msg.textContent = '';
+      sayInSet('Set ready: ' + money(sale) + ' for ' + allOf(n) + ' pieces with ' + c.pct + '% off at checkout.');
+      b.disabled = false; b.textContent = 'Add ' + allOf(n) + ' to bag';
+      return;
+    }
+    /* the subtitle already says what comes off, so the footer total waits until every piece is chosen */
+    tot.textContent = '';
+    b.disabled = true;
+    if (failed.length || soldOut.length) {
+      b.textContent = soldOut.length ? 'Set unavailable here' : 'Could not load the set';
+      var t = [];
+      if (soldOut.length) t.push(soldOut.map(function (s) { return s.name; }).join(', ') + (soldOut.length > 1 ? ' are' : ' is') + ' sold out, so the set cannot be added in one tap.');
+      if (failed.length) t.push('We could not load ' + failed.map(function (s) { return s.name; }).join(', ') + ' here.');
+      t.push('Use the link on ' + (failed.length + soldOut.length > 1 ? 'those pieces' : 'that piece') + ' to see it on its own page.');
+      msg.textContent = t.join(' ');
+      sayInSet(msg.textContent);
+      return;
+    }
+    if (c.rows.some(function (s) { return !s.p && !s.failed; })) { b.textContent = 'Loading'; msg.textContent = 'Loading colors and sizes.'; sayInSet(msg.textContent); return; }
+    var sizes = todo.filter(function (s) { return s.p && s.p.options.some(function (o, k) { return wearSize(o) && s.sel[k] == null; }); });
+    b.textContent = sizes.length === todo.length ? (sizes.length > 1 ? 'Choose ' + sizes.length + ' sizes' : 'Choose a size') : 'Choose your options';
+    /* the button already says what is left; the rows show which piece still has no size */
+    msg.textContent = '';
+    sayInSet(b.textContent + '.');
+  }
+  /* Shopify's image CDN resizes on request; the rows only need a small photo. */
+  function thumb(u) { u = String(u || ''); return /^https:\/\/cdn\.shopify\.com\//.test(u) && !/[?&]width=/.test(u) ? u + (u.indexOf('?') > -1 ? '&' : '?') + 'width=160' : u; }
+  function setRow(s) {
+    var li = s.li, im = li.querySelector('img'), pr = li.querySelector('.slbag-price');
+    s.onPaint = function (v, img, price, from) {
+      img = thumb(img); if (img && im && im.getAttribute('src') !== img) im.setAttribute('src', img);
+      if (pr) pr.textContent = price == null ? 'Sold out' : (from ? 'From ' : '') + money(price);
+      if (price == null && !s.p.variants.some(function (x) { return x.available; })) s.root.innerHTML = '<a class="slbag-own" href="' + esc(s.url) + '">See this piece</a>';
+      paintSetFoot();
+    };
+    function go(p) {
+      if (setCur !== s.of) return;
+      if (!p.handle) p.handle = s.handle;
+      s.p = p;
+      var onPage = [].filter.call(document.querySelectorAll('[data-slbag-pick][data-handle]'), function (el) { return canonHandle(el.getAttribute('data-handle')) === s.handle; })[0];
+      var was = onPage && onPage.__slbagS && onPage.__slbagS.p ? onPage.__slbagS.sel : null;
+      s.sel = was && was.length === p.options.length ? was.slice() : firstSel(p);
+      paintPick(s);
+    }
+    var hit = variantBook && variantBook[s.handle];
+    if (hit && hit.variants && hit.variants.length) { go(hit); return; }
+    fetch('/.netlify/functions/shop-product?handle=' + encodeURIComponent(s.handle))
+      .then(function (r) { if (!r.ok) throw new Error('lookup'); return r.json(); })
+      .then(function (p) { if (p && p.variants && p.variants.length) go(p); else throw new Error('empty'); })
+      .catch(function () { if (setCur !== s.of) return; s.failed = true; if (pr) pr.textContent = 'Could not load'; s.root.innerHTML = '<a class="slbag-own" href="' + esc(s.url) + '">Open this piece</a>'; paintSetFoot(); });
+  }
+  function openSet(el) {
+    var d; try { d = JSON.parse(el.getAttribute('data-slbag-set') || ''); } catch (e) { d = null; }
+    if (!d || !d.name || !Array.isArray(d.items) || d.items.length < 2) return;
+    var c = setCur = { name: d.name, pct: d.pct > 0 && d.pct < 100 ? Number(d.pct) : setPctOf(d.name), rows: [] };
+    var h = '<h3 id="slbagSetT">' + esc(d.name) + '</h3><p class="slbag-sub">Choose each piece below. ' + c.pct + '% comes off ' + allOf(d.items.length) + ' together at checkout.</p><ul class="slbag-srows">';
+    d.items.forEach(function (x, k) {
+      h += '<li class="slbag-srow" data-row="' + k + '"><div class="slbag-head">' + (x.i ? '<img alt="" width="64" height="80" src="' + esc(thumb(x.i)) + '"/>' : '') + '<div><h4 id="slbagS' + (inlineSeq + k + 1) + 'T">' + esc(x.n) + '</h4><div class="slbag-price"></div></div></div><div class="slbag-spk slbag-inl"></div></li>';
+    });
+    h += '</ul><div class="slbag-setfoot"><p class="slbag-stot"></p><button type="button" class="slbag-go" data-setadd="1" disabled>Loading</button><p class="slbag-msg"></p></div>';
+    setd.querySelector('.slbag-in').innerHTML = h;
+    var lis = setd.querySelectorAll('.slbag-srow');
+    d.items.forEach(function (x, k) {
+      var handle = canonHandle(x.h), bad = !/^[a-z0-9-]+$/.test(handle);
+      var s = { failed: bad, inline: true, set: true, of: c, uid: 'slbagS' + (++inlineSeq), li: lis[k], root: lis[k].querySelector('.slbag-spk'), handle: handle, url: '/shop/products/' + handle, name: x.n || handle, img: x.i || '', p: null, sel: [] };
+      if (bad) { s.url = '/shop'; s.root.innerHTML = '<a class="slbag-own" href="/shop">Find this piece in the shop</a>'; s.li.querySelector('.slbag-price').textContent = 'Could not load'; }
+      c.rows.push(s);
+    });
+    openD(setd);
+    paintSetFoot();
+    variantWait.then(function () { if (setCur === c) c.rows.forEach(function (s) { if (!s.failed) setRow(s); }); });
+    track('view_item_list', { item_list_id: 'set-' + slugOf(c.name), item_list_name: c.name, items: d.items.map(function (x, k) { return { item_id: canonHandle(x.h), item_name: x.n, index: k, item_list_id: 'set-' + slugOf(c.name), item_list_name: c.name }; }) });
+  }
+  setd.addEventListener('click', function (e) {
+    var c = setCur; if (!c) return;
+    var li = e.target.closest ? e.target.closest('.slbag-srow') : null;
+    if (li) { var s = c.rows[Number(li.getAttribute('data-row'))]; if (s && s.p) onPick(s, e); return; }
+    var add = e.target.closest ? e.target.closest('[data-setadd]') : null;
+    if (!add || add.disabled) return;
+    var vs = c.rows.map(function (s) { var v = s.p ? matchVariant(s) : null; return v && v.available ? v : null; });
+    if (vs.some(function (v) { return !v; })) return;
+    load();
+    var full = c.rows.filter(function (s, k) { return bag.some(function (l) { return !l.out && !l.goods && String(l.id) === String(vs[k].id) && l.qty >= 20; }); });
+    if (full.length) { var fm = setd.querySelector('.slbag-setfoot .slbag-msg'); if (fm) { fm.textContent = 'Your bag already holds the most we can add of ' + full.map(function (s) { return s.name; }).join(', ') + '.'; sayInSet(fm.textContent); } return; }
+    mutate(function () { c.rows.forEach(function (s, k) { addLine(s, vs[k]); }); });
+    var sid = 'set-' + slugOf(c.name);
+    track('add_to_cart', { currency: 'USD', value: Math.round(setPrices(vs).cents * (100 - c.pct) / 100) / 100, items: c.rows.map(function (s, k) { return { item_id: s.p.handle, item_name: s.name, item_variant: vs[k].title, price: Math.round(vs[k].price * (100 - c.pct)) / 100, discount: Math.round(vs[k].price * c.pct) / 100, quantity: 1, item_list_id: sid, item_list_name: c.name }; }) });
+    setCur = null;
+    shut(setd);
+    openDrawer();
+  });
+  document.addEventListener('click', function (e) {
+    var el = e.target && e.target.closest ? e.target.closest('[data-slbag-set]') : null;
+    if (!el) return;
+    e.preventDefault();
+    openSet(el);
+  });
+  function showSetButtons() { if (document.querySelectorAll) [].forEach.call(document.querySelectorAll('[data-slbag-set][hidden]'), function (b) { b.hidden = false; }); }
+
   window.ShoreBag = { open: openDrawer, count: count, addOut: addOut, addGoods: addGoods, mount: mount };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { mountAll(); }); else mountAll();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { mountAll(); showSetButtons(); }); else { mountAll(); showSetButtons(); }
 })();
 /* Mobile product pages: a fixed buy bar only after the main button has scrolled away. It is out of flow, so it does not move the page. */
 (function () {
