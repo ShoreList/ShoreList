@@ -138,7 +138,7 @@ nav.sl-hdr .sl-links a.sl-cta{margin-left:8px;color:#F4F1EA;border:1px solid rgb
 .pl-map .sea{fill:var(--sl-aqua-mist)}.pl-map .ct{fill:none;stroke:#1F6E73;stroke-width:1;stroke-linejoin:round;opacity:.38}.pl-map .ct2{opacity:.14}.pl-map .ct3{opacity:.07}
 .pl-map .rt{fill:none;stroke:#0E1F33;stroke-width:1.5;stroke-dasharray:5 5;stroke-linecap:round;opacity:.7}
 .pl-map .tr{fill:#0E1F33}
-.pl-map .td{fill:rgba(14,31,51,.55)}
+.pl-map .td{fill:rgba(14,31,51,.55)}.pl-map .ld{stroke:rgba(14,31,51,.45);stroke-width:1.2;fill:none}
 .pl-map .lb{font:500 12px/1 'DM Sans',system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;fill:rgba(14,31,51,.7);paint-order:stroke;stroke:var(--sail);stroke-width:4px;stroke-linejoin:round}
 .pl-map .wl{font:400 13px/1 'Libre Caslon Display',Georgia,serif;fill:#1F6E73;letter-spacing:.04em;paint-order:stroke;stroke:var(--sl-aqua-mist);stroke-width:3px;stroke-linejoin:round}
 .pl-map .sc{font:400 12px/1 'DM Mono',ui-monospace,monospace;fill:rgba(14,31,51,.74)}
@@ -166,7 +166,7 @@ nav.sl-hdr .sl-links a.sl-cta{margin-left:8px;color:#F4F1EA;border:1px solid rgb
 .pl-next{margin-top:24px}
 .pl-credits,.pl-srcs{font-family:var(--f-m);font-size:var(--s-x);color:var(--muted);margin-top:16px}
 .pl-credits a{color:inherit}
-.pl-srcs{margin-top:4px}
+.pl-srcs{margin-top:4px}.pl-note{font-size:var(--s-s);color:var(--muted);max-width:60ch;margin:-8px 0 32px;padding-left:16px;border-left:2px solid var(--line)}
 .pl-alert{padding:24px 0;border-top:2px solid var(--signal);margin-bottom:32px}
 .pl-alert b{display:block;font-size:var(--s-b);margin-bottom:4px}
 .pl-alert p{color:var(--muted)}
@@ -736,17 +736,21 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
       if(!pick)return;done[l[0]]=1;boxes.push(pick.b);
       var g=dot&&!own&&!placed.some(function(q){return Math.abs(q[0]-dx)<18&&Math.abs(q[1]-dy)<18;})?'<circle class="td" cx="'+f(dx)+'" cy="'+f(dy)+'" r="2.5"/>':'';
       g+=l[4]?'<text class="wl" x="'+f(pick.x)+'" y="'+f(pick.y)+'" text-anchor="middle"'+(rot?' transform="rotate(-82 '+f(pick.x)+' '+f(pick.y)+')"':'')+'>'+l[0]+'</text>':'<text class="lb" x="'+f(pick.x)+'" y="'+f(pick.y)+'" text-anchor="'+pick.sd+'">'+l[0]+'</text>';o+=g;});return o;};
-    /* Stops at the same place share one pin that carries both numbers, so nothing is pushed into the water. */
-    var cl=[], placed=[], pins='';
-    pts.forEach(function(p){var x=X(p.lo),y=Y(p.la),c=cl.filter(function(q){return Math.abs(q.x-x)<28&&Math.abs(q.y-y)<28;})[0];if(c)c.ps.push(p);else cl.push(c={x:x,y:y,ps:[p]});p.c=c;});
-    cl.forEach(function(c){var ns=c.ps.map(function(p){return +p.n;}),t=ns.join('·'),hw=ns.length>1?Math.max(14,7+t.length*3.6):14,ap=c.ps.every(function(p){return p.ap;});placed.push([c.x,c.y,hw]);
+    /* Stops at the same place, within about 150 metres, share one pin that carries both numbers. */
+    var cl=[], placed=[], pins='', lds='';
+    pts.forEach(function(p){var x=X(p.lo),y=Y(p.la),c=cl.filter(function(q){return Math.abs(q.la-p.la)<.0014&&Math.abs(q.lo-p.lo)*cs<.0014;})[0];if(c)c.ps.push(p);else cl.push(c={x:x,y:y,x0:x,y0:y,la:p.la,lo:p.lo,ps:[p]});p.c=c;});
+    cl.forEach(function(c){var t=c.ps.map(function(p){return p.n;}).join('·');c.hw=c.ps.length>1?Math.max(14,7+t.length*3.6):14;});
+    /* Different places that would overlap are eased apart, away from each other, and keep a short line to where they really are. */
+    for(var ri=0;ri<24;ri++){var mv=0;cl.forEach(function(a,ai){cl.slice(ai+1).forEach(function(b){var dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy),nd=a.hw+b.hw+6;if(d>=nd)return;if(d<.5){dx=1;dy=0;d=1;}var pu=(nd-d)/2+.5;a.x-=dx/d*pu;a.y-=dy/d*pu;b.x+=dx/d*pu;b.y+=dy/d*pu;mv=1;});});if(!mv)break;}
+    cl.forEach(function(c){c.x=Math.min(W-c.hw-6,Math.max(c.hw+6,c.x));c.y=Math.min(H-40,Math.max(20,c.y));if(Math.hypot(c.x-c.x0,c.y-c.y0)>4)lds+='<line class="ld" x1="'+f(c.x0)+'" y1="'+f(c.y0)+'" x2="'+f(c.x)+'" y2="'+f(c.y)+'"/><circle class="td" cx="'+f(c.x0)+'" cy="'+f(c.y0)+'" r="2.5"/>';});
+    cl.forEach(function(c){var ns=c.ps.map(function(p){return +p.n;}),t=ns.join('·'),hw=c.hw,ap=c.ps.every(function(p){return p.ap;});placed.push([c.x,c.y,hw]);
       var lab=ns.length>1?'Stops '+ns.slice(0,-1).join(', ')+' and '+ns[ns.length-1]+', '+c.ps.map(function(p){return esc(p.t);}).join('; '):'Stop '+ns[0]+', '+esc(c.ps[0].t);
       pins+='<a href="#stop-'+c.ps[0].i+'" data-i="'+c.ps[0].i+'"'+(ap?' class="ap"':'')+' aria-label="'+lab+(ap?', town only':'')+'">'+(ns.length>1?'<rect class="pn" x="'+f(c.x-hw)+'" y="'+f(c.y-14)+'" width="'+f(hw*2)+'" height="28" rx="14"/>':'<circle class="pn" cx="'+f(c.x)+'" cy="'+f(c.y)+'" r="14"/>')+'<text x="'+f(c.x)+'" y="'+f(c.y)+'">'+t+'</text></a>';});
     var rp=[];pts.forEach(function(p){if(rp[rp.length-1]!==p.c)rp.push(p.c);});
     var segs=[];for(var si=1;si<rp.length;si++)segs.push([rp[si-1].x,rp[si-1].y,rp[si].x,rp[si].y]);
     var rt=rp.map(function(c,j){return (j?'L':'M')+f(c.x)+' '+f(c.y);}).join('');
     var mpp=k*1.609/111, mi=[.25,.5,1,2,5,10].filter(function(m){return m*mpp>=40;})[0]||10, sb=f(mi*mpp);
-    g+=labs()+(rp.length>1?'<path class="rt" d="'+rt+'"/>':'')+pins+'<g aria-hidden="true"><line class="sb" x1="16" y1="'+(H-18)+'" x2="'+f(16+sb)+'" y2="'+(H-18)+'"/><line class="sb" x1="16" y1="'+(H-22)+'" x2="16" y2="'+(H-14)+'"/><line class="sb" x1="'+f(16+sb)+'" y1="'+(H-22)+'" x2="'+f(16+sb)+'" y2="'+(H-14)+'"/><text class="sc" x="'+f(22+sb)+'" y="'+(H-15)+'">'+(mi<1?(mi===.5?'Half a mile':'A quarter mile'):mi+(mi===1?' mile':' miles'))+'</text><path class="tr" d="M'+(W-24)+' '+(H-40)+'l6 16h-12z"/><text class="sc" x="'+(W-24)+'" y="'+(H-14)+'" text-anchor="middle">N</text></g>';
+    g+=labs()+(rp.length>1?'<path class="rt" d="'+rt+'"/>':'')+(lds?'<g aria-hidden="true">'+lds+'</g>':'')+pins+'<g aria-hidden="true"><line class="sb" x1="16" y1="'+(H-18)+'" x2="'+f(16+sb)+'" y2="'+(H-18)+'"/><line class="sb" x1="16" y1="'+(H-22)+'" x2="16" y2="'+(H-14)+'"/><line class="sb" x1="'+f(16+sb)+'" y1="'+(H-22)+'" x2="'+f(16+sb)+'" y2="'+(H-14)+'"/><text class="sc" x="'+f(22+sb)+'" y="'+(H-15)+'">'+(mi<1?(mi===.5?'Half a mile':'A quarter mile'):mi+(mi===1?' mile':' miles'))+'</text><path class="tr" d="M'+(W-24)+' '+(H-40)+'l6 16h-12z"/><text class="sc" x="'+(W-24)+'" y="'+(H-14)+'" text-anchor="middle">N</text></g>';
     var u=[];pts.forEach(function(p){var c=p.la.toFixed(4)+','+p.lo.toFixed(4);if(u[u.length-1]!==c)u.push(c);});
     var gm=u.length<2?'https://www.google.com/maps/search/?api=1&query='+u[0]:'https://www.google.com/maps/dir/?api=1&origin='+u[0]+'&destination='+u[u.length-1]+(u.length>2?'&waypoints='+u.slice(1,-1).slice(0,8).join('%7C'):'')+'&travelmode='+(sel.move[0]==='walking'||la1-la0<.015&&lo1-lo0<.018&&lo0>-77.952?'walking':'driving');
     return '<figure class="pl-map"><div class="pl-map-k"><span>The route</span><a href="'+gm+'" target="_blank" rel="noopener">Open in Google Maps &rarr;<span class="vh"> (opens in a new tab)</span></a></div><svg viewBox="0 0 '+W+' '+H+'" role="group" aria-label="Map of the day\u2019s numbered stops, in order">'+g+'</svg><figcaption>Dashed lines show the order of the stops, not the roads.'+(pts.some(function(p){return p.ap;})?' A dashed ring marks the town only, because the listing gives no exact place.':'')+(bk===1?' The tour meets at a place confirmed when you book, so it is not on the map.':bk?' The tours meet at places confirmed when you book, so they are not on the map.':'')+(off===1?' One stop has no set place, so it is not on the map.':off?' '+(['','','Two','Three','Four','Five','Six'][off]||off)+' stops have no set place, so they are not on the map.':'')+'</figcaption></figure>';
@@ -792,6 +796,7 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
         lst+='<li class="pl-day pl-reveal'+(isMeal(item)||(item.tags||[])[0]==='Free time'?' meal':'')+'" id="stop-'+i+'"><time>'+(mode==='ok'&&NUM[i]?'<span class="n" aria-hidden="true">'+NUM[i]+'</span>':'')+esc(item.time||'')+'</time><div><h3>'+esc(item.name||'')+'</h3>'+((item.tags||[]).length?'<p class="pl-meta">'+(item.tags||[]).slice(0,3).map(esc).join(' &middot; ')+'</p>':'')+(item.description?'<p>'+esc(item.description)+'</p>':'')+'<div class="pl-dlinks">'+links+'</div></div></li>';
       });
       lst+='</ol>';
+      if(plan.note)lst+='<p class="pl-note">'+esc(plan.note)+'</p>';
     }
     h+=map?'<div class="pl-body">'+lst+map+'</div>':lst;
     if(credits.length)h+='<p class="pl-credits">'+(credits.length>1?'Photos: ':'Photo: ')+credits.map(function(x){return esc(x.by)+', <a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.lic)+'<span class="vh"> (opens in a new tab)</span></a>';}).join('; ')+'</p>';

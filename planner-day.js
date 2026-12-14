@@ -32,12 +32,12 @@
     { id: 'riverfront', a: 'downtown', w: 'am pm sun', pub: 1, ex: 'riverwalk', kid: 1, src: 'Riverfront Park and Conlon Pier: Wilmington and Beaches visitors bureau', k: 'water relaxed nature', n: 'Riverfront Park and Conlon Pier', d: 'Riverfront Park, a 6.63 acre waterfront park, anchors the north end of the Riverwalk. Conlon Pier is the only place along the Riverwalk where fishing is allowed.', l: ['/downtown', 'Downtown guide'] },
     { id: 'kidsmuseum', a: 'downtown', w: 'am pm', h: [[780, 1020], [540, 1020], [540, 1020], [540, 1020], [540, 1020], [540, 1020], [540, 1020]], hw: [[780, 1020], null, [540, 1020], [540, 1020], [540, 1020], [540, 1020], [540, 1020]], off: '11-tg 12-24 12-25', src: 'Hours: ShoreList things to do guide, checked December 3, 2026', fee: 1, inn: 1, kid: 1, only: 'kids', k: 'relaxed active', n: 'Children\u2019s Museum of Wilmington', d: 'At 116 Orange Street downtown, built for younger kids who need to touch and play. Open Tuesday to Saturday 9 AM to 5 PM and Sunday 1 PM to 5 PM, and Mondays too in summer.', l: ['/things-to-do/museums', 'Museums guide'] },
     { id: 'rail', a: 'downtown', w: 'am pm', h: [[780, 1020], [600, 1020], [600, 1020], [600, 1020], [600, 1020], [600, 1020], [600, 1020]], hw: [null, [600, 960], [600, 960], [600, 960], [600, 960], [600, 960], [600, 960]], off: '01-01 07-04 11-tg 12-24 12-25 12-31', src: 'Hours and holiday closures: Wilmington Railroad Museum site, checked December 14, 2026', inn: 1, kid: 1, pc: 1200, k: 'history', n: 'Wilmington Railroad Museum', d: 'Climb aboard a real 1911 steam locomotive and watch 20+ model trains run on a 1,600 square foot layout. Indoors in any weather. Adult admission is $12, children 2 to 12 are $8.', l: ['/wilmington-railroad-museum', 'Railroad Museum guide'] },
-    { id: 'battleship', a: 'downtown', car: 1, w: 'am pm', h: [[480, 1020], [480, 1020], [480, 1020], [480, 1020], [480, 1020], [480, 1020], [480, 1020]], x25: 720, src: 'Hours: ShoreList things to do guide, checked December 3, 2026', fee: 1, kid: 1, k: 'history', n: 'Battleship North Carolina', d: 'The World War II battleship is moored at 1 Battleship Road, across the river from downtown, and is open daily for self-guided tours, 8 AM to 5 PM. It opens at noon on Christmas Day. Tickets are on its own site.', l: ['/things-to-do/museums', 'Museums guide'] },
+    { id: 'battleship', a: 'downtown', car: 1, w: 'am pm', h: [[480, 1020], [480, 1020], [480, 1020], [480, 1020], [480, 1020], [480, 1020], [480, 1020]], x25: 720, src: 'Hours: ShoreList things to do guide, checked December 3, 2026', fee: 1, kid: 1, k: 'history', n: 'Battleship North Carolina', d: 'The World War II battleship is moored at 1 Battleship Road, across the river from downtown, and is open daily for self-guided tours, 8 AM to 5 PM. Tickets are on its own site.', d25: ' On Christmas Day it opens at noon.', l: ['/things-to-do/museums', 'Museums guide'] },
     { id: 'cam', a: 'city', car: 1, w: 'am pm', h: [[600, 1020], null, [600, 1020], [600, 1260], [600, 1260], [600, 1020], [600, 1020]], off: '01-01 07-04 11-tg 12-24 12-25', src: 'Hours: ShoreList things to do guide, checked December 3, 2026', fee: 1, inn: 1, k: 'relaxed', n: 'Cameron Art Museum', d: 'An art museum at 3201 South 17th Street, open Tuesday to Sunday 10 AM to 5 PM, and until 9 PM on Wednesdays and Thursdays.', dr: ' A calm indoor choice on a wet day.', l: ['/things-to-do/museums', 'Museums guide'] },
     { id: 'capefear', a: 'downtown', w: 'am pm', h: [[780, 1020], [540, 1020], [540, 1020], [540, 1020], [540, 1020], [540, 1020], [540, 1020]], off: '01-01 11-tg 12-24 12-25', src: 'Hours: ShoreList things to do guide, checked December 3, 2026', fee: 1, inn: 1, kid: 1, k: 'history relaxed', n: 'Cape Fear Museum of History and Science', d: 'The county museum of local history and science at 230 Grace Street downtown. Open Monday to Saturday 9 AM to 5 PM and Sunday 1 PM to 5 PM. Indoors in any weather.', l: ['/guide/things-to-do', 'Things to do guide'] },
-    { id: 'bellamy', a: 'downtown', w: 'am pm', h: [[600, 1020], [600, 1020], [600, 1020], [600, 1020], [600, 1020], [600, 1020], [600, 1020]], src: 'Hours: ShoreList things to do guide, checked December 3, 2026', fee: 1, inn: 1, k: 'history relaxed', n: 'Bellamy Mansion Museum', d: 'A historic house museum at 503 Market Street. Tickets and tours run 10 AM to 4 PM daily, and a self-guided tour has to start by 4 PM.', l: ['/guide/things-to-do', 'Things to do guide'] },
+    { id: 'bellamy', a: 'downtown', w: 'am pm', h: [[600, 1020], [600, 1020], [600, 1020], [600, 1020], [600, 1020], [600, 1020], [600, 1020]], src: 'Hours: ShoreList things to do guide, checked December 3, 2026', hol: 1, fee: 1, inn: 1, k: 'history relaxed', n: 'Bellamy Mansion Museum', d: 'A historic house museum at 503 Market Street. Tickets and tours run 10 AM to 4 PM daily, and a self-guided tour has to start by 4 PM.', l: ['/guide/things-to-do', 'Things to do guide'] },
     { id: 'burgwin', a: 'downtown', w: 'am pm', top: 1, h: [null, [600, 960], [600, 960], [600, 960], [600, 960], [600, 960], [600, 960]], off: '01-01 07-04 11-tg 12-24 12-25 12-26', src: 'Hours: ShoreList things to do guide, checked December 3, 2026', fee: 1, inn: 1, k: 'history relaxed', n: 'Burgwin-Wright House and Gardens', d: 'A historic house museum at 224 Market Street, inside the district most walking tours cover. Guided house tours start on the hour, Monday to Saturday, and the last one is at 3 PM.', l: ['/things-to-do/walking-tours', 'Walking tours guide'] },
-    { id: 'halyburton', a: 'city', car: 1, w: 'am pm', djf: [660, 960], h: [null, [540, 1020], [540, 1020], [540, 1020], [540, 1020], [540, 1020], [540, 1020]], src: 'Hours: ShoreList things to do guide, checked December 3, 2026', kid: 1, k: 'nature relaxed active', n: 'Halyburton Park Nature Center', d: 'A city nature park at 4099 South 17th Street with a nature center. The center is open Monday to Saturday, 9 AM to 5 PM from March to November and 11 AM to 4 PM from December to February.', l: ['/guide/things-to-do', 'Things to do guide'] },
+    { id: 'halyburton', a: 'city', car: 1, io: 1, w: 'am pm', djf: [660, 960], hol: 1, h: [null, [540, 1020], [540, 1020], [540, 1020], [540, 1020], [540, 1020], [540, 1020]], src: 'Hours: ShoreList things to do guide, checked December 3, 2026', kid: 1, k: 'nature relaxed active', n: 'Halyburton Park Nature Center', d: 'A city nature park at 4099 South 17th Street with a nature center. The center is open Monday to Saturday, 9 AM to 5 PM from March to November and 11 AM to 4 PM from December to February.', l: ['/guide/things-to-do', 'Things to do guide'] },
     { id: 'wb', a: 'wrightsville', w: 'am pm', beach: 1, ph: 'wb-golden', cost: 'free', src: 'Wrightsville Beach access: Wilmington and Beaches visitors bureau', kid: 1, k: 'beach water active', n: 'Beach time at Wrightsville Beach', d: 'About 20 minutes from downtown, and beach access has no charge. Check surf, tides and the flag on the live conditions page before you go.', l: ['/wrightsville-beach', 'Wrightsville Beach guide'], l2: ['/wilmington-weather', 'Live conditions'] },
     { id: 'jmp', a: 'wrightsville', w: 'am pm', h: [[360, 1380], [360, 1380], [360, 1380], [360, 1380], [360, 1380], [360, 1440], [360, 1440]], src: 'Hours: ShoreList things to do guide, checked December 3, 2026', fee: 1, kid: 1, k: 'water relaxed history', n: 'Johnnie Mercer\u2019s Pier', d: 'The fishing pier on the ocean side of Wrightsville Beach, at 23 E Salisbury St. The pier calls itself the first concrete fishing pier in North Carolina, reaching more than 1,200 feet into the Atlantic. The pier is open 6 AM to 11 PM, and to midnight on Fridays and Saturdays. Fees are on its own site.', l: ['/johnnie-mercers-pier', 'Pier guide'] },
     { id: 'loop', a: 'wrightsville', w: 'am pm sun', pub: 1, kid: 1, k: 'active relaxed water', n: 'Walk The Loop', d: 'The Loop crosses Banks Channel and passes Wrightsville Beach Park. It is the flat way around the middle of the island on foot.', l: ['/johnnie-mercers-pier', 'Pier guide'] },
@@ -46,7 +46,7 @@
     { id: 'cb', a: 'carolina', w: 'am pm', beach: 1, ph: 'cb-dunes', cost: 'free', src: 'Carolina Beach access: Wilmington and Beaches visitors bureau', kid: 1, k: 'beach water', n: 'Beach time at Carolina Beach', d: 'Beach access has no charge here; parking is separate. Check the flag and surf before you go.', l: ['/carolina-beach', 'Carolina Beach guide'], l2: ['/wilmington-weather', 'Live conditions'] },
     { id: 'boardwalk', a: 'carolina', w: 'pm sun', kid: 1, k: 'food relaxed', n: 'Carolina Beach Boardwalk', d: 'Walk the historic wooden boardwalk and the Boardwalk Business District behind the beach.', l: ['/carolina-beach-boardwalk', 'Boardwalk guide'] },
     { id: 'flytrap', a: 'carolina', w: 'am', mo: [4, 10], kid: 1, k: 'nature active', n: 'Look for wild Venus flytraps', d: 'The Wilmington area is one of the few places where Venus flytraps grow wild, and Carolina Beach State Park has a trail where you can see them.', l: ['/things-to-do/nature-walks', 'Nature walks'] },
-    { id: 'sugarloaf', a: 'carolina', w: 'am pm', mo: [11, 3], ex: 'flytrap', kid: 1, k: 'nature active', n: 'Walk to Sugarloaf Dune', d: 'In Carolina Beach State Park, the Sugarloaf Trail loops about three miles through pine woods and along the Cape Fear River to Sugarloaf Dune, a tall sand dune sailors once used as a landmark. The Venus flytraps on the park\u2019s Flytrap Trail are dormant in winter.', l: ['/things-to-do/nature-walks', 'Nature walks'] },
+    { id: 'sugarloaf', a: 'carolina', w: 'am pm', mo: [11, 3], ex: 'flytrap', kid: 1, k: 'nature active', n: 'Walk to Sugarloaf Dune', dk: ' With young kids, you can walk out to the dune and back the same way instead of finishing the loop.', d: 'In Carolina Beach State Park, the Sugarloaf Trail loops about three miles through pine woods and along the Cape Fear River to Sugarloaf Dune, a tall sand dune sailors once used as a landmark. The Venus flytraps on the park\u2019s Flytrap Trail are dormant in winter.', l: ['/things-to-do/nature-walks', 'Nature walks'] },
     { id: 'kb', a: 'kure', w: 'am pm', beach: 1, cost: 'free', kid: 1, k: 'beach water', n: 'Beach time at Fort Fisher State Recreation Area', d: 'Four miles of wild, undeveloped Atlantic beach at the southern tip of Pleasure Island, with no houses, hotels or boardwalk along this stretch. Beach access is free; driving on the sand needs four-wheel drive and a per-vehicle fee.', l: ['/kure-beach', 'Kure Beach guide'], l2: ['/wilmington-weather', 'Live conditions'] },
     { id: 'ffwalk', a: 'kure', w: 'am', cool: 1, ex: 'kb', h: [[480, 1080], [480, 1080], [480, 1080], [480, 1080], [480, 1080], [480, 1080], [480, 1080]], off: '12-25', src: 'Hours: ShoreList kids and families guide, checked December 3, 2026', cost: 'free', kid: 1, k: 'nature beach relaxed active', n: 'Morning walk on the Fort Fisher beach', d: 'Four miles of wild, undeveloped beach at the southern tip of Pleasure Island. The pedestrian beach is open all year, and from December to February the park gate opens at 8 AM. Wear layers: it is breezy on the sand in winter.', l: ['/kure-beach', 'Kure Beach guide'], l2: ['/wilmington-weather', 'Live conditions'] },
     { id: 'fisher', a: 'kure', w: 'am pm', off: '01-01 07-04 11-11 11-tg 12-24 12-25 12-26', h: [null, null, [540, 1020], [540, 1020], [540, 1020], [540, 1020], [540, 1020]], ph: 'ff-oaks', cost: 'free', kid: 1, k: 'history nature', n: 'Fort Fisher State Historic Site', d: 'The Civil War earthwork fort just south of Kure Beach. General admission is free, guided tours cost extra, and it is open Tuesday to Saturday, 9 AM to 5 PM.', l: ['/kure-beach', 'Kure Beach guide'] },
@@ -146,6 +146,7 @@
     var oh = (!hot && p.hw ? p.hw : p.h)[wd], md = iso.slice(5), mo = +iso.slice(5, 7) - 1, y = +iso.slice(0, 4);
     if (!oh) return null;
     var tg = '11-' + pad(22 + (11 - new Date(Date.UTC(y, 10, 1)).getUTCDay()) % 7); /* Thanksgiving, the fourth Thursday of November */
+    if (p.hol && (md === '12-24' || md === '12-25' || md === '12-31' || md === '01-01' || md === tg)) return null; /* holiday hours not confirmed by the place */
     if (p.off && (' ' + p.off + ' ').replace(' 11-tg ', ' ' + tg + ' ').indexOf(' ' + md + ' ') > -1) return null;
     if (p.jf && wd === 1 && mo <= 1) return null; /* closed Mondays in January and February */
     if (p.djf && (mo === 11 || mo <= 1)) oh = p.djf;
@@ -166,6 +167,9 @@
     var today = iso === todayISO(), late = false;
     if (today) { var nw = Math.ceil((nowNY() + 30) / 15) * 15; if (nw > win[0]) win = [nw, win[1]]; if (win[0] > win[1] - 60) late = true; }
     var month = +iso.slice(5, 7) - 1, cold = month >= 10 || month <= 2, wd = dow(iso), hot = summer(iso);
+    var yy = +iso.slice(0, 4), tgd = '11-' + pad(22 + (11 - new Date(Date.UTC(yy, 10, 1)).getUTCDay()) % 7);
+    var HOL = { '12-24': 'Christmas Eve', '12-25': 'Christmas Day', '12-31': 'New Year\u2019s Eve', '01-01': 'New Year\u2019s Day', '07-04': 'the Fourth of July' }; HOL[tgd] = 'Thanksgiving';
+    var hn = HOL[iso.slice(5)], hol = hn ? ' Many restaurants close or keep short hours on ' + hn + ', so book meals ahead and check each stop\u2019s holiday hours before you go.' : '';
     var likes = (o.like || []).map(function (x) { return LIKE[x]; }).filter(Boolean);
     var area = AREA[o.area] ? o.area : walking || rain ? 'downtown' : likes.indexOf('beach') > -1 ? 'carolina' : likes.indexOf('water') > -1 && cold ? 'downtown' : likes.indexOf('beach') > -1 || likes.indexOf('water') > -1 ? 'wrightsville' : likes.indexOf('nature') > -1 ? 'carolina' : 'downtown';
     /* Winter beach plans stay south all day: the beach itself waits for the afternoon, and the
@@ -192,7 +196,7 @@
             var m = toMin(s); if (m == null || m < win[0] || m > win[1]) return;
             var mp = MEET[t.id], meet = mp ? ' ' + mp[1] : /meeting (point|place)/i.test(t.note || '') ? ' The meeting point is confirmed when you book.' : '';
             items.push({ m: m, a: ta, pid: mp ? mp[0] : '', nopin: !mp, fixed: 1, dur: hr ? Math.round(+hr[1] * 60) : 90, k: 'history' + (/21\+/.test(tags) ? ' food' : ''), time: s, name: t.business || t.name || 'Walking tour', tour: 1,
-              description: (t.desc || '').split('. ').slice(0, 2).join('. ').replace(/\.?$/, '.').replace(/'/g, '\u2019') + meet + (/every other/i.test(tags) ? ' This one runs every other Friday, so check that your date is on the booking page.' : ''),
+              description: (t.desc || '').split('. ').slice(0, 2).join('. ').replace(/\.?$/, '.').replace(/'/g, '\u2019') + meet + (/every other/i.test(tags) ? ' This one runs every other Friday, so check that your date is on the booking page.' : hn && !/Eve$/.test(hn) ? ' Tours often pause on ' + hn + ', so check that your date is on the booking page.' : ''),
               tags: [t.price ? t.price + ' per person' : '', AREA[ta] || ''].filter(Boolean), main: ['/things-to-do/' + slug, 'See times and book'] });
           });
         });
@@ -220,18 +224,18 @@
       var fullDay = win[0] <= 720 && win[1] >= 780;
       cand.forEach(function (it) { if (it.s > 0 && items.length < 3 && !clash(it, items) && !(fullDay && it.s < 2 && it.m < 780 && it.m + (it.dur || 90) > 720)) items.push(it); }); /* only a pick may take the lunch hour */
 
-      var dinner = sun > 1170 ? 1095 : Math.ceil(Math.max(sun + 60, 1080) / 15) * 15, used = {}, slots = [[540, 'am'], [630, 'am'], [780, 'pm'], [870, 'pm'], [990, 'pm'], [sun - 90, 'sun']];
+      var dinner = sun > 1170 || rain ? 1095 : Math.ceil(Math.max(sun + 60, 1080) / 15) * 15, used = {}, slots = [[540, 'am'], [630, 'am'], [780, 'pm'], [870, 'pm'], [990, 'pm'], [sun - 90, 'sun']];
       items.forEach(function (it) { if (it.pid) used[it.pid] = 1; }); /* a tour or event already at a place means no second visit there */
       function near(m, gap) { return items.some(function (it) { return Math.abs(it.m - m) < gap; }); }
       /* A tour runs about 90 minutes, so nothing starts until it ends. */
       function busy(m, gap) { return items.some(function (it) { return it.dur ? m > it.m - gap && m < it.m + it.dur : Math.abs(it.m - m) < gap; }); }
       /* Driving between areas takes time, and a lunch hour between two stops adds to the gap they need. */
-      function zone(a) { return !a || a === 'city' ? 'downtown' : a === 'kure' ? 'carolina' : a; }
-      function drive(x, y) { return x === y ? 0 : { 'carolina|downtown': 30, 'downtown|wrightsville': 25, 'carolina|wrightsville': 40 }[[x, y].sort().join('|')] || 30; }
+      function zone(a, id) { return id === 'battleship' ? 'across' : !a ? 'downtown' : a === 'kure' ? 'carolina' : a; }
+      function drive(x, y) { return x === y ? 0 : { 'carolina|downtown': 30, 'downtown|wrightsville': 25, 'carolina|wrightsville': 40, 'across|downtown': 10, 'city|downtown': 15, 'across|city': 20, 'city|wrightsville': 20, 'across|wrightsville': 30, 'carolina|city': 25, 'across|carolina': 35 }[[x, y].sort().join('|')] || 30; }
       function roomFor(m, d, z) {
         return !items.some(function (it) {
           if (it.meal || it.sun || !it.a) return false;
-          var t = drive(zone(it.a), z); if (!t) return false;
+          var t = drive(zone(it.a, it.pid), z); if (!t) return false;
           var e = it.m + (it.dur || 90), a0 = it.m < m ? e : m + d, a1 = it.m < m ? m : it.m;
           return a1 - a0 < t + (lunchM != null && lunchM >= a0 - 15 && lunchM < a1 ? 60 : 0);
         });
@@ -250,25 +254,27 @@
       /* The day moves from one area to the next and never doubles back. */
       function zig(m, a, pid) { var seq = items.filter(function (x) { return x.a && !x.meal; }).concat([{ m: m, a: a, pid: pid }]).sort(function (x, y) { return x.m - y.m; }); return [0, 1].some(function (isle) { var run = []; seq.forEach(function (x) { var z = x.pid === 'battleship' ? 'across' : x.a === 'city' ? 'downtown' : isle && x.a === 'kure' ? 'carolina' : x.a; if (run[run.length - 1] !== z) run.push(z); }); return run.some(function (z, k) { return (run.indexOf(z) < k && !(z === 'downtown' && run[k - 1] === 'across' && run[k - 2] === 'downtown' && run.indexOf('downtown') === k - 2)) || (z === 'across' && ((k > 0 && run[k - 1] !== 'downtown') || (k < run.length - 1 && run[k + 1] !== 'downtown'))); }); }); } /* the Battleship sits across the river from downtown, so it goes next to the downtown part of a day, or between two downtown stops; Carolina and Kure Beach count as one stretch of island */
       function free(m, d) { d = d || 90; return !items.some(function (it) { return m < it.m + (it.dur || 90) && it.m < m + d; }) && (win[1] < 1140 || dinner >= m + d || dinner + 60 <= m || near(dinner, 75)); }
-      var filled = 0, away = 0, bdur = part === 'a full day' && !cold ? 180 : 120;
+      var filled = 0, away = 0, bdur = cold ? 60 : part === 'a full day' ? 180 : 120;
       /* A slot can slide up to an hour later or half an hour earlier to fit around tours and events. */
       function place(s0, i, loose) {
         var ok = [0, 15, 30, 45, 60, -15, -30].some(function (off) { var s = [s0[0] + off, s0[1]]; return try1(s, i, loose); });
         return ok;
       }
       function try1(s, i, loose) {
+        /* With kids along, four stops make a full day. */
+        if (kids && items.filter(function (x) { return x.a && !x.meal; }).length >= 4) return false;
         if (s[0] < win[0] || s[0] > win[1] - 30 || !free(s[0]) || !noon(s[0], 90)) return false;
         var a = i < 2 ? area : later;
         var best = null, score = -9, bfar = false;
         PLACES.forEach(function (p) {
           if (p.beach && cold && (s[0] < 720 || s[0] > sun - 75)) return;
-          if (!free(s[0], p.beach ? bdur : 90) || !noon(s[0], p.beach ? bdur : 90) || zig(s[0], p.a, p.id) || !roomFor(s[0], p.beach ? bdur : 90, zone(p.a)) || isleBack(s[0], p)) return;
+          if (!free(s[0], p.beach ? bdur : 90) || !noon(s[0], p.beach ? bdur : 90) || zig(s[0], p.a, p.id) || !roomFor(s[0], p.beach ? bdur : 90, zone(p.a, p.id)) || isleBack(s[0], p)) return;
           if (p.mo && (p.mo[0] <= p.mo[1] ? month + 1 < p.mo[0] || month + 1 > p.mo[1] : month + 1 < p.mo[0] && month + 1 > p.mo[1])) return; /* flytraps are dormant from November to March, when the dune walk takes their place */
           if (p.h === 'ask' && (s[0] < 630 || s[0] > 930)) return;
           if (Array.isArray(p.h)) { var oh = hoursOn(p, iso, wd, hot); if (!oh || s[0] < oh[0] || s[0] + 60 > oh[1]) return; }
           if (p.top && s[0] % 60) return;
           if (p.cool && !cold) return; /* a winter walk; in warm months the beach itself is offered */ /* guided tours start on the hour */
-          if (used[p.id] || (p.ex && used[p.ex]) || (p.beach && used.beach) || (p.only === 'kids' && !kids) || (s[0] < sun && s[0] + (p.beach ? bdur : 90) > sun) || p.w.indexOf(s[1]) < 0 || (walking && p.car) || (rain && !p.inn) || (budget === 'free' && p.cost !== 'free' && !p.pub) || (p.pc && p.pc >= maxCents)) return;
+          if (used[p.id] || (p.ex && used[p.ex]) || (p.beach && used.beach) || (p.only === 'kids' && !kids) || (s[0] < sun && s[0] + (p.beach ? bdur : 90) > sun) || (!p.inn && p.w.indexOf('sun') < 0 && s[0] >= sun) || p.w.indexOf(s[1]) < 0 || (walking && p.car) || (rain && !p.inn) || (budget === 'free' && p.cost !== 'free' && !p.pub) || (p.pc && p.pc >= maxCents)) return;
           var far = p.a !== a && p.a !== area && !(!walking && !AREA[o.area] && NEXT[a] === p.a) && !(p.a === 'city' && !walking && !AREA[o.area]) && !(rain && !walking && !AREA[o.area]);
           if (far && !(loose && !walking && (rain || p.a === later || NEXT[area] === p.a || (p.a === 'city' && area === 'downtown')))) return;
           var fit = 0;
@@ -280,11 +286,11 @@
         });
         if (!best) return false;
         used[best.id] = 1; if (best.beach) used.beach = 1; if (bfar) away++;
-        var bf = likes.length && !likes.some(function (l) { return best.k.indexOf(l) > -1 || (NEAR[l] && best.k.indexOf(NEAR[l]) > -1); });
+        var bf = likes.length && !likes.some(function (l) { return best.k.indexOf(l) > -1; }) && !(kids && best.kid);
         if (bf) filled++;
         items.push({ m: s[0], a: best.a, pid: best.id, dur: best.beach ? bdur : 90, k: best.k, time: clock(s[0]), name: best.n,
-          description: best.d + (rain && best.dr ? best.dr : '') + (best.h === 'ask' && !/hours/i.test(best.d) ? ' Check its opening hours before you go.' : '') + (budget !== 'any' && best.fee && !/ticket|fee/i.test(best.d) ? ' Admission is not on our guide, so check it against your budget.' : ''),
-          src: best.src || '', tags: [best.id === 'battleship' ? 'Across the river' : AREA[best.a] || 'Wilmington', best.cost === 'free' ? 'Free' : best.inn ? 'Indoors' : 'Outdoors'], links: [best.l].concat(best.l2 ? [best.l2] : []) });
+          description: best.d + (kids && best.dk ? best.dk : '') + (best.d25 && iso.slice(5) === '12-25' ? best.d25 : '') + (rain && best.dr ? best.dr : '') + (best.h === 'ask' && !/hours/i.test(best.d) ? ' Check its opening hours before you go.' : '') + (budget !== 'any' && best.fee && !/ticket|fee/i.test(best.d) ? ' Admission is not on our guide, so check it against your budget.' : ''),
+          src: best.src || '', tags: [best.id === 'battleship' ? 'Across the river' : AREA[best.a] || 'Wilmington', best.cost === 'free' ? 'Free' : best.inn ? 'Indoors' : best.io ? 'Indoors and outdoors' : 'Outdoors'], gp: bf ? 1 : 0, links: [best.l].concat(best.l2 ? [best.l2] : []) });
         return true;
       }
       slots.forEach(function (s, i) { place(s, i, false); });
@@ -308,7 +314,7 @@
       }
       var lunch = (lunchM ? [lunchM] : []).concat([720, 705, 735, 690, 750, 765, 780, 795, 810, 675, 660]).filter(function (m) { return m >= win[0] && m <= win[1] && !busy(m, 60); })[0];
       if (win[0] <= 720 && win[1] >= 750 && lunch) items.push({ m: lunch, time: clock(lunch), name: 'Lunch', description: 'Shore Picks lists local places to eat.' + eatAt(lunch, area), meal: 1, a: '', k: 'food', tags: ['Meal'], links: [['/shore-picks#eat', 'Shore Picks: eat']] });
-      dinner = [0, 15, 30, 45, 60, 75, 90].map(function (x) { return dinner + x; }).filter(function (m) { return m <= win[1] && !busy(m, 75); })[0] || 0;
+      dinner = [0, 15, 30, 45, 60, 75, 90, -15, -30, -45].map(function (x) { return dinner + x; }).filter(function (m) { return m >= 1050 && m <= win[1] && !busy(m, 75); })[0] || 0;
       if (win[1] >= 1140 && dinner) items.push({ m: dinner, meal: 1, time: clock(dinner), name: 'Dinner', description: 'Shore Picks lists local places to eat and drink.' + eatAt(dinner, later), k: 'food', tags: ['Meal'], links: [['/shore-picks#eat', 'Shore Picks: eat']].concat(kids ? [] : [['/shore-picks#drinks', 'Drinks']]) });
       var during = items.filter(function (it) { return it.tour && it.m <= sun && it.m > sun - 90; })[0];
       if (during) during.description += ' Sunset is at ' + clock(sun) + ', during this tour.';
@@ -318,9 +324,6 @@
       var stops = items.filter(function (it) { return !it.meal && !it.sun; });
 
       /* Holidays: restaurants and museums often close or keep short hours. */
-      var yy = +iso.slice(0, 4), tgd = '11-' + pad(22 + (11 - new Date(Date.UTC(yy, 10, 1)).getUTCDay()) % 7);
-      var HOL = { '12-24': 'Christmas Eve', '12-25': 'Christmas Day', '12-31': 'New Year\u2019s Eve', '01-01': 'New Year\u2019s Day', '07-04': 'the Fourth of July' }; HOL[tgd] = 'Thanksgiving';
-      var hn = HOL[iso.slice(5)], hol = hn ? ' Many restaurants close or keep short hours on ' + hn + ', so book meals ahead and check each stop\u2019s holiday hours before you go.' : '';
       /* A plan needs at least two real stops. Fewer than that is not a day, so say so plainly. */
       var noInn = rain && AREA[o.area] && !PLACES.some(function (p) { return p.a === area && p.inn; });
       var wintam = !rain && cold && part === 'the morning only' && area !== 'downtown';
@@ -339,21 +342,23 @@
       var photo = shoreA.length && !town ? (shoreA.indexOf('carolina') > -1 ? 'carolina' : shoreA[0]) : null;
       if (photo && !BANNER[photo]) photo = null;
 
-      /* Long empty stretches are named, not hidden: two and a half hours or more with nothing on. */
+      /* Long empty stretches are named, not hidden: two hours or more with nothing on. */
       var timed = items.slice(), open = [];
       for (var i = 0; i + 1 < timed.length; i++) {
         var p0 = timed[i], p1 = timed[i + 1], start = Math.ceil((p0.m + (p0.meal ? 60 : p0.dur || 90)) / 15) * 15;
-        if (p1.m - p0.m <= 150 || p1.m - start < 120) continue;
+        if (p1.m - start < 120) continue;
         var ga = GUIDE[p1.a] || GUIDE[p0.a] || GUIDE[went[0]] || GUIDE.downtown;
-        open.push({ m: start, time: clock(start), name: 'Open until ' + clock(p1.m), open: 1,
+        open.push({ m: start, time: clock(start), name: 'Free time until ' + clock(p1.m), open: 1,
           description: 'Nothing on our lists fits here until ' + clock(p1.m) + (rain ? '.' : ', so this is time to wander.') + ' The ' + ga[1].replace(/ guide$/, '') + ' guide has more nearby.',
           tags: ['Free time'], links: [ga] });
       }
       items = items.concat(open).sort(function (a, b) { return a.m - b.m; }).concat(extra);
 
+      /* When some stops match the picks, the ones that do not are marked; when none match, the note under the stops says so instead. */
+      if (items.some(function (it) { return it.a && !it.meal && !it.gp; })) items.forEach(function (it) { if (it.gp) it.tags = it.tags.concat(['General pick']); });
       var hasTour = items.some(function (it) { return it.tour; }), hasEvent = items.some(function (it) { return it.fixed && !it.tour; });
       var shore = !shoreA.length ? 'the river' : town ? 'the river and the ocean' : 'the ocean';
-      var MISS = { water: 'No boat or paddle trips are listed for this date, so the day keeps you close to ' + shore + '.'};
+      var MISS = { water: 'No boat or paddle trips are listed for this date, so the day keeps you close to ' + shore + '.', film: 'No film location tours are listed for this date, so the day leans on local history instead.' };
       var miss = likes.filter(function (l) { return MISS[l] && !items.some(function (it) { return (it.tour || it.fixed) && String(it.k || '').indexOf(l) > -1; }); }).map(function (l) { return ' ' + MISS[l]; }).join('');
       var lead = (part === 'the morning only' ? 'A morning' : part === 'the afternoon and evening' ? 'An afternoon and evening' : 'A day') + ' in ' + where + ' with ' + stops.length + (stops.length === 1 ? ' stop' : ' stops') + (items.some(function (it) { return it.sun; }) ? ' and sunset at ' + clock(sun) + '.' : '.');
       var basis = hasTour && hasEvent ? ' Tour times come from the live schedule on ShoreList and events from the listings for this date.' : hasTour ? ' Tour times come from the live schedule on ShoreList.' : hasEvent ? ' Events come from the listings for this date.' : '';
@@ -361,7 +366,8 @@
         date: iso, rain: rain, count: items.length, sunset: sun, win: win, today: today,
         photo: photo ? { alt: { wrightsville: 'Wrightsville Beach', carolina: 'Carolina Beach', kure: 'Fort Fisher State Historic Site' }[photo], src: photoSrc(BANNER[photo]).replace('_480x360_', '_1200x600_'), by: PHOTO[BANNER[photo]][0], lic: PHOTO[BANNER[photo]][1], url: PHOTO[BANNER[photo]][2] } : null,
         title: label(iso).replace(/^([A-Za-z]+),/, '$1' + (part === 'the morning only' ? ' morning,' : part === 'the afternoon and evening' ? ' afternoon and evening,' : ',')) + ' in ' + where,
-        narrative: (lead + basis + hol + (area === 'kure' && (wd === 0 || wd === 1) ? ' Fort Fisher is closed on Sundays and Mondays.' : '') + (stops.length < 4 && evLast && iso > evLast.slice(0, 10) ? ' Events for this date are not listed yet, so check the events calendar closer to the day.' : '') + (stops.length < 4 && budget === 'free' ? ' A free plan keeps to free stops, so it is shorter.' : '') + (away ? ' Little in ' + TITLE[area] + ' fits this date, so the plan adds ' + (away === 1 ? 'a stop' : 'stops') + ' a short drive away.' : '') + (filled ? ' ' + (filled === 1 ? 'One stop is a general pick' : 'Some stops are general picks') + ', since few on our lists match yours for this date.' : '') + (rain ? ' Because this is a rain plan, guide stops are indoors and outdoor events and walking tours are left out, but check each event page in case it is outside.' : '') + miss).trim(),
+        narrative: (lead + basis + hol).trim(),
+        note: ((area === 'kure' && (wd === 0 || wd === 1) ? ' Fort Fisher State Historic Site is closed on Sundays and Mondays, so it is not in this plan.' : '') + (stops.length < 4 && evLast && iso > evLast.slice(0, 10) ? ' Events for this date are not listed yet, so check the events calendar closer to the day.' : '') + (stops.length < 4 && budget === 'free' ? ' A free plan keeps to free stops, so it is shorter.' : '') + (away ? ' Little in ' + TITLE[area] + ' fits this date, so the plan adds ' + (away === 1 ? 'a stop' : 'stops') + ' a short drive away.' : '') + (filled ? ' ' + (filled === 1 ? 'One stop is a general pick' : 'Some stops are general picks') + ', since few on our lists match yours for this date.' : '') + (rain ? ' Because this is a rain plan, guide stops are indoors and outdoor events and walking tours are left out, but check each event page in case it is outside.' : '') + miss).trim(),
         items: items.map(function (it) { var at = it.meal || it.sun || it.nopin ? null : LL[it.pid] || AT[it.a]; if (at) it.at = at; if (at && !LL[it.pid]) it.near = 1; if (it.nopin) it.bk = 1; if (it.dur && !it.meal) it.len = it.dur; delete it.m; delete it.a; delete it.fixed; delete it.k; delete it.s; delete it.fam; delete it.tour; delete it.meal; delete it.open; delete it.dur; delete it.pid; delete it.nopin; return it; })
       };
     });
