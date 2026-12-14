@@ -164,7 +164,10 @@
     var area = AREA[o.area] ? o.area : walking || rain ? 'downtown' : likes.indexOf('beach') > -1 ? 'carolina' : likes.indexOf('water') > -1 && cold ? 'downtown' : likes.indexOf('beach') > -1 || likes.indexOf('water') > -1 ? 'wrightsville' : likes.indexOf('nature') > -1 ? 'carolina' : 'downtown';
     /* Winter beach plans stay south all day: the beach itself waits for the afternoon, and the
        flytrap trail and Fort Fisher fill the morning. Kure Beach counts as next door to Carolina Beach. */
-    var later = walking || AREA[o.area] || rain || area === 'carolina' && likes.indexOf('beach') > -1 ? area : area === 'downtown' ? 'wrightsville' : 'downtown';
+    /* Picks that live in town (history, film, food, an easy pace) keep a downtown day downtown
+       instead of sending it to the beach for the afternoon. */
+    var townish = likes.length && !likes.some(function (l) { return /beach|water|nature|active/.test(l); });
+    var later = walking || AREA[o.area] || rain || (townish && area === 'downtown') || area === 'carolina' && likes.indexOf('beach') > -1 ? area : area === 'downtown' ? 'wrightsville' : 'downtown';
     var south = area === 'carolina' && later === 'carolina';
     var areas = walking ? [area] : south ? ['carolina', 'kure'] : [area, 'city', later];
     var sun = sunset(iso), items = [], untimed = [];
