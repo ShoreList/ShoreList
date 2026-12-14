@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { designEssay, designWordCount } from './product-design-copy.mjs';
+import { tidySizes } from './tidy-sizes.mjs';
 
 const SITE = 'https://shorelist.net';
 const todayNY = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
@@ -79,7 +80,7 @@ function page(i) {
   };
   const docTitle = SHORT_TITLE[handle] || plain(seo.seoTitle || `${i.name} | ShoreList Shop`);
   if (SHORT_TITLE[handle] && docTitle.length > 60) throw new Error(handle + ' title ' + docTitle.length);
-  const metaText = plain(stripPrice(seo.seoDescription || i.meta || i.name));
+  const metaText = plain(tidySizes(stripPrice(seo.seoDescription || i.meta || i.name)));
   const canon = `${SITE}/shop/products/${handle}`;
   const price = Number(i.price);
   const from = !!i.from;
