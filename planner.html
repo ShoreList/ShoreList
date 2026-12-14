@@ -215,7 +215,7 @@ footer.pl-foot a:hover{color:var(--sl-aqua)}
 }
 @media(pointer:coarse){.pl-sky a{width:32px;height:32px;top:0;margin-left:-16px}.pl-sky a::after{left:9px;top:9px}.pl-sky a b{top:31px}}
 /* The planner is the concierge on this page, so the site-wide helpers stay out of its way. */
-.cc-fab,.cpal-launch,.sl-gull,.sl-fin{display:none!important}
+.cc-fab,.cpal,.cpal-launch,.sl-gull,.sl-fin{display:none!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media print{
   html body>*:not(#main),.pl-hero,#builder,#how,#browse,.pl-res-actions,.pl-sky{display:none!important}
@@ -548,7 +548,7 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
     var cost={free:' that costs nothing',under25:' under $25 a stop',under75:' under $75 a stop'}[sel.budget[0]]||'';
     var move=sel.move[0]==='walking'?' on foot':sel.move[0]==='car'?' by car':'';
     if(!who&&!like.length&&!when&&(!part||part==='a full day')&&!area&&!cost&&!move&&!sel.mode.length)return '';
-    t=(part==='the morning only'?'A morning':part==='the afternoon and evening'?'An afternoon and evening':'A day')+(who?' for '+who:'')+(like.length?(who?' who enjoy ':' of ')+list(like):'');
+    t=(part==='the morning only'?'A morning':part==='the afternoon and evening'?'An afternoon and evening':'A day')+(who?' for '+who:'')+(like.length?(who==='a solo traveler'?' who enjoys ':who==='a work team outing'?' built around ':who?' who enjoy ':' of ')+list(like):'');
     t+=(like.length&&(when||area)?',':'')+when+area+(cost?(when||area?',':'')+cost:'')+(move?','+move:'')+'.';
     if(sel.mode.length)t+=' Planned for rain.';
     if(sel.day[0]==='today'&&!date&&liveText)t+=' Right now: '+liveText+'.';
