@@ -1,8 +1,8 @@
 // Gift card lines end on a whole sentence, never partway through one.
-// A period ends a sentence only before a space and a capital letter, digit
-// or quote (straight or curly), never after a short form like "St." or an initial like "J. R.".
+// A period ends a sentence only before a space and a capital letter, digit,
+// quote or bracket, never inside an open quote or bracket, never after a short form like "St." or an initial like "J. R.".
 // A line that already fits and has an ending stays as it is. One with no ending
-// gains a period, dropping only a dangling word like "and", or its last word when
+// gains a period, dropping only a dangling joining word like "and", or its last word when
 // it is exactly at the limit.
 const SHORT_WORDS = 'St|Ft|Mt|Dr|Mr|Mrs|Ms|Jr|Sr|Capt|No|Ave|Rd|Blvd|Hwy|vs|approx|Approx|ca|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec';
 // Lowercase units like "6 ft." are short forms too, but a line may still end on them.
@@ -16,7 +16,7 @@ const open = (t) => (t.split('(').length - t.split(')').length) > 0 || (t.split(
 
 export function fitLine(s, max = 180) {
   s = String(s || '').trim();
-  if (s.length <= max && (!s || /[.!?]["')\]\u201d\u2019]?$/.test(s))) return s;
+  if (s.length <= max && (!s || /(?:[.!?]["')\]\u201d\u2019]?|\u2026)$/.test(s))) return s;
   // A line that fits but has no ending keeps its words and gains a period (a
   // dangling "and" or the like goes); at exactly the limit only its last word goes.
   const fits = s.length <= max;
@@ -30,6 +30,8 @@ export function fitLine(s, max = 180) {
     // Dotted short forms like "N.C.", "U.S." or "p.m." never end a sentence.
     if (m[0][0] === '.' && /\.\p{L}$/u.test(before)) continue;
     if (m[0][0] === '.' && /(?:^|\s)\p{Lu}$/u.test(before) && (/^\s+\p{Lu}\./u.test(s.slice(stop)) || /(?:^|\s)\p{Lu}\.\s+\p{Lu}$/u.test(before))) continue;
+    // A period inside an open quote or bracket, as in a quoted slogan, is not the end.
+    if (open(s.slice(0, stop))) continue;
     end = stop;
   }
   if (end >= MIN) return s.slice(0, end);
@@ -45,6 +47,9 @@ export function fitLine(s, max = 180) {
   }
   const tidy = (t) => t.replace(/[,:;.\s]+$/, '');
   out = tidy(out);
-  while (TAIL.test(out) && out.replace(TAIL, '').length >= MIN) out = tidy(out.replace(TAIL, ''));
+  // A line that already fit only loses a dangling joining word; a cut line also
+  // loses a dangling preposition or verb like "in" or "do".
+  const tail = fits ? /\s+(?:and|or|but|nor|&|with|the|a|an)$/ : TAIL;
+  while (tail.test(out) && out.replace(tail, '').length >= MIN) out = tidy(out.replace(tail, ''));
   return out + '.';
 }

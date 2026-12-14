@@ -363,7 +363,7 @@ for (const [from, to] of [
 for (const m of fs.readFileSync('shop/collections/gifts-under-50.html', 'utf8').matchAll(/<span class="gg-line">([^<]*)<\/span>/g)) {
   const line = m[1].replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
   if (tidySizes(line) !== line) bad(`gifts-under-50: card line has sizes in lowercase or repeats the capacity: ${line}`);
-  if (line.length > 180 || !/[.!?]["')\]\u201d\u2019]?$/.test(line)) bad(`gifts-under-50: card line is over 180 characters or stops partway through a sentence: ${line}`);
+  if (line.length > 180 || !/(?:[.!?]["')\]\u201d\u2019]?|\u2026)$/.test(line)) bad(`gifts-under-50: card line is over 180 characters or stops partway through a sentence: ${line}`);
 }
 // Long gift lines end on the last whole sentence that fits, never partway through one.
 const towel = houseBook.items.find((i) => handleOf(i.url) === 'ahlat-cotton-linen-towel');
@@ -405,6 +405,9 @@ for (const [from, to] of [
   ['A waxed canvas belt for the dock, made to order by ShoreList. Order by Dec. 15 for Christmas delivery, one size, with a solid brass buckle closure and a leather keeper stitched by hand.', 'A waxed canvas belt for the dock, made to order by ShoreList.'],
   ['A sunset sail on the Cape Fear River with drinks aboard. Boarding at 6 p.m. Thursdays and Saturdays from the dock at the foot of Market Street, rain or shine, all through the season.', 'A sunset sail on the Cape Fear River with drinks aboard. Boarding at 6 p.m. Thursdays and Saturdays from the dock at the foot of Market Street, rain or shine.'],
   ['A half-day fishing trip for the whole family. Out on the Cape Fear River aboard the Reel Fun with Capt. Mike Taylor and crew, bait and tackle included, for a long morning out on the water.', 'A half-day fishing trip for the whole family. Out on the Cape Fear River aboard the Reel Fun with Capt. Mike Taylor and crew, bait and tackle included.'],
+  ['A framed print of the hand-lettered sign that says \u201cNo shoes. No shirt. No problem.\u201d over the bar at the old Kure Beach pier, printed on cotton rag paper and framed in natural oak for the beach house.', 'A framed print of the hand-lettered sign that says \u201cNo shoes. No shirt. No problem.\u201d over the bar at the old Kure Beach pier.'],
+  ['A '.repeat(35) + 'tee for anyone who loves the island as much as we do', 'A '.repeat(35) + 'tee for anyone who loves the island as much as we do.'],
+  ['Salt air and slow mornings\u2026', 'Salt air and slow mornings\u2026'],
   [tidySizes(towel?.meta || ''), 'A flat woven Turkish peshtemal in off-white cotton and linen with a fine charcoal pinstripe and hand-knotted fringe, woven in Antioch, Turkey.'],
 ]) if (fitLine(from) !== to) bad(`fitLine(${JSON.stringify(from)}) gave ${JSON.stringify(fitLine(from))}, expected ${JSON.stringify(to)}`);
 // Never over 180 characters, whatever the input, with a space or a period at each spot near the limit.
@@ -412,7 +415,7 @@ const longs = ['Short one. ' + 'word '.repeat(50), 'x'.repeat(300)];
 for (let len = 180; len <= 200; len++) for (let at = 170; at < len; at++) for (const mark of [' ', '. ', '. W']) longs.push(('W' + 'w'.repeat(at - 1) + mark + 'w'.repeat(len)).slice(0, len));
 for (const s of longs.filter((t) => t.trim().length >= 180)) {
   const out = fitLine(s);
-  if (out.length > 180 || !/[.!?]["')\]\u201d\u2019]?$/.test(out)) bad(`fitLine left a line over 180 characters or without an end: ${out.length} ${out.slice(-40)}`);
+  if (out.length > 180 || !/(?:[.!?]["')\]\u201d\u2019]?|\u2026)$/.test(out)) bad(`fitLine left a line over 180 characters or without an end: ${out.length} ${out.slice(-40)}`);
 }
 if (fails.length) {
   console.error(fails.join('\n'));
