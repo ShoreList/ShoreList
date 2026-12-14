@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import vm from 'node:vm';
 import { tidySizes } from './tidy-sizes.mjs';
+import { fitLine } from './fit-line.mjs';
 
 const cat = JSON.parse(fs.readFileSync('shop-catalog.json', 'utf8'));
 const houseBook = JSON.parse(fs.readFileSync('shop-beach-house.json', 'utf8'));
@@ -362,6 +363,60 @@ for (const [from, to] of [
 for (const m of fs.readFileSync('shop/collections/gifts-under-50.html', 'utf8').matchAll(/<span class="gg-line">([^<]*)<\/span>/g)) {
   const line = m[1].replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
   if (tidySizes(line) !== line) bad(`gifts-under-50: card line has sizes in lowercase or repeats the capacity: ${line}`);
+  if (line.length > 180 || !/(?:[.!?]["')\]\u201d\u2019]?|\u2026)$/.test(line)) bad(`gifts-under-50: card line is over 180 characters or stops partway through a sentence: ${line}`);
+}
+// Long gift lines end on the last whole sentence that fits, never partway through one.
+const towel = houseBook.items.find((i) => handleOf(i.url) === 'ahlat-cotton-linen-towel');
+for (const [from, to] of [
+  ['Short line.', 'Short line.'],
+  ['A '.repeat(40) + 'one. Then a second sentence that runs on past the limit and keeps going for quite a while longer than that.', 'A '.repeat(40) + 'one.'],
+  ['A woven cotton towel for the beach house, light enough for a tote bag. It hangs by the door on St. James Place and dries in an hour in the sun, then folds small enough for the walk down to the water.', 'A woven cotton towel for the beach house, light enough for a tote bag.'],
+  ['Made by hand. The roughly 500 year old Airlie Oak at Airlie Gardens in Wilmington NC, with Spanish moss in its branches, painted in soft greens and warm ivory on a heavyweight garment-dyed tee.', 'Made by hand. The roughly 500 year old Airlie Oak at Airlie Gardens in Wilmington NC, with Spanish moss in its branches.'],
+  ['Tour the old fort at the south end of the island with a local guide. Then walk to Ft. Fisher and on along the beach ' + 'and on '.repeat(12), 'Tour the old fort at the south end of the island with a local guide.'],
+  ['A garment-dyed tee in soft ivory cotton that fades gently over the years and keeps its shape on long beach days and evenings by the water if you wash it cold with care but do not bleach it or tumble dry it hot.', 'A garment-dyed tee in soft ivory cotton that fades gently over the years and keeps its shape on long beach days and evenings by the water if you wash it cold with care.'],
+  ['A garment-dyed tee with a painted pelican for Carolina Beach evenings. 3XL runs roomy, and every shirt is made to order by ShoreList in a small batch for the coast and the people who love it', 'A garment-dyed tee with a painted pelican for Carolina Beach evenings.'],
+  ['A garment-dyed tee with a painted pelican for Carolina Beach evenings. "Made slowly" is how we print it, one shirt at a time, for people who love the quiet south end of the whole island', 'A garment-dyed tee with a painted pelican for Carolina Beach evenings.'],
+  ['A hardcover printing of the essay about the lighthouse and its keepers, the quiet nights and the storms, with a foreword quoted from J. R. R. Tolkien on the sea and the long road home.', 'A hardcover printing of the essay about the lighthouse and its keepers, the quiet nights and the storms.'],
+  ['A heavyweight garment-dyed tee with a small painted crab on the chest, made to order in Wilmington, in ivory (sizes S, M, L, XL and 2XL in ivory and white, more coming soon for the spring season)', 'A heavyweight garment-dyed tee with a small painted crab on the chest, made to order in Wilmington.'],
+  ['   A woven cotton towel for the beach house, light enough for a tote bag. It hangs by the door and dries in an hour in the sun, then folds small enough for the walk down to the water.', 'A woven cotton towel for the beach house, light enough for a tote bag. It hangs by the door and dries in an hour in the sun, then folds small enough for the walk down to the water.'],
+  ['A woven cotton towel for the beach house, light enough for a tote bag. Dries fast in the sun and packs small, e.g. into a tote, for the walk down to the water at the end of a long day by the sea.', 'A woven cotton towel for the beach house, light enough for a tote bag.'],
+  ['A '.repeat(40) + 'sign that says "Closed." Then a long run of words that goes on past the limit for a good long while, as it does here and there.', 'A '.repeat(40) + 'sign that says "Closed."'],
+  ['A '.repeat(70) + 'cup that holds 2.5 liters of tea for the whole beach day.', 'A '.repeat(70) + 'cup that holds 2.5 liters of tea.'],
+  ['In navy blue', 'In navy blue.'],
+  ['A blue crab, machine embroidered on a washed cotton twill dad hat for Kure Beach. In khaki, stone', 'A blue crab, machine embroidered on a washed cotton twill dad hat for Kure Beach. In khaki, stone.'],
+  ['A '.repeat(40) + 'mug for the porch. \u201cGood morning\u201d is what it says, in a long run of words that goes on past the limit for a good long while', 'A '.repeat(40) + 'mug for the porch.'],
+  ['A '.repeat(40) + 'print titled \u201cLow Tide.\u201d Then a long run of words that goes on past the limit for a good long while, as it does here and there.', 'A '.repeat(40) + 'print titled \u201cLow Tide.\u201d'],
+  ['x'.repeat(150) + ' words to fill up here: ' + 'y'.repeat(40), 'x'.repeat(150) + ' words to fill up here.'],
+  ['A '.repeat(60) + 'blanket of cotton and wool and ' + 'z'.repeat(60), 'A '.repeat(60) + 'blanket of cotton and wool.'],
+  ['A '.repeat(50) + 'mug, glazed by hand, that reads \u201cSalt, sand, sun and the long slow tide, all summer long\u201d and holds a good long morning of coffee', 'A '.repeat(50) + 'mug, glazed by hand.'],
+  ['A '.repeat(50) + 'mug, glazed by hand, that reads "Salt, sand, sun and the long slow tide, all summer long" and holds a good long morning of coffee', 'A '.repeat(50) + 'mug, glazed by hand.'],
+  ['A '.repeat(60) + 'blanket of ' + 'z'.repeat(60), 'A '.repeat(60) + 'blanket.'],
+  ['x'.repeat(170) + ' abcdefgh more words past the limit', 'x'.repeat(170) + ' abcdefgh.'],
+  ['A woven cotton towel for the beach house, light enough for a tote bag and quick to dry. Pick a bath size or a hand size, woven by a family workshop in Antioch, in cotton and linens', 'A woven cotton towel for the beach house, light enough for a tote bag and quick to dry. Pick a bath size or a hand size, woven by a family workshop in Antioch, in cotton.'],
+  ['Made to order,', 'Made to order.'],
+  ['x'.repeat(100) + ' ' + 'y'.repeat(78) + ',', 'x'.repeat(100) + ' ' + 'y'.repeat(78) + '.'],
+  ['A print titled \u2018Low Tide.\u2019', 'A print titled \u2018Low Tide.\u2019'],
+  ['A flat woven peshtemal in off-white cotton and linen with a hand-knotted fringe on each end, a full 6 ft. Turkish towel for the beach and the bath, woven by hand on old looms in Antioch, Turkey, and folded small for the tote.', 'A flat woven peshtemal in off-white cotton and linen with a hand-knotted fringe on each end, a full 6 ft. Turkish towel for the beach and the bath.'],
+  ['A '.repeat(35) + 'tee in navy, white and', 'A '.repeat(35) + 'tee in navy, white.'],
+  ['A '.repeat(60) + 'mug that is safe in the dishwasher but never ' + 'z'.repeat(60), 'A '.repeat(60) + 'mug that is safe in the dishwasher.'],
+  ['A navy cap embroidered for Wrightsville Beach. Printed for the crew of the U.S. Coast Guard Station Wrightsville Beach and everyone who watches the inlet at dawn, made to order by ShoreList in small batches.', 'A navy cap embroidered for Wrightsville Beach. Printed for the crew of the U.S. Coast Guard Station Wrightsville Beach and everyone who watches the inlet at dawn.'],
+  ['A soft cotton tee printed with the brown pelican that patrols the pier, a gift for anyone who loves the N.C. Aquarium at Fort Fisher and the quiet south end of Pleasure Island, made to order by ShoreList.', 'A soft cotton tee printed with the brown pelican that patrols the pier, a gift for anyone who loves the N.C. Aquarium at Fort Fisher and the quiet south end of Pleasure Island.'],
+  ['A '.repeat(60) + 'walk near Ft. ' + 'z'.repeat(60), 'A '.repeat(60) + 'walk.'],
+  ['A waxed canvas belt for the dock, made to order by ShoreList. Order by Dec. 15 for Christmas delivery, one size, with a solid brass buckle closure and a leather keeper stitched by hand.', 'A waxed canvas belt for the dock, made to order by ShoreList.'],
+  ['A sunset sail on the Cape Fear River with drinks aboard. Boarding at 6 p.m. Thursdays and Saturdays from the dock at the foot of Market Street, rain or shine, all through the season.', 'A sunset sail on the Cape Fear River with drinks aboard. Boarding at 6 p.m. Thursdays and Saturdays from the dock at the foot of Market Street, rain or shine.'],
+  ['A half-day fishing trip for the whole family. Out on the Cape Fear River aboard the Reel Fun with Capt. Mike Taylor and crew, bait and tackle included, for a long morning out on the water.', 'A half-day fishing trip for the whole family. Out on the Cape Fear River aboard the Reel Fun with Capt. Mike Taylor and crew, bait and tackle included.'],
+  ['A framed print of the hand-lettered sign that says \u201cNo shoes. No shirt. No problem.\u201d over the bar at the old Kure Beach pier, printed on cotton rag paper and framed in natural oak for the beach house.', 'A framed print of the hand-lettered sign that says \u201cNo shoes. No shirt. No problem.\u201d over the bar at the old Kure Beach pier.'],
+  ['A '.repeat(35) + 'tee for anyone who loves the island as much as we do', 'A '.repeat(35) + 'tee for anyone who loves the island as much as we do.'],
+  ['Salt air and slow mornings\u2026', 'Salt air and slow mornings\u2026'],
+  ['A printed throw pillow with the Airlie Oak, 18" square, on warm ivory. Spot clean only, with a hidden zipper and a soft down-alternative insert for the porch swing or the window seat on cool nights.', 'A printed throw pillow with the Airlie Oak, 18" square, on warm ivory.'],
+  [tidySizes(towel?.meta || ''), 'A flat woven Turkish peshtemal in off-white cotton and linen with a fine charcoal pinstripe and hand-knotted fringe, woven in Antioch, Turkey.'],
+]) if (fitLine(from) !== to) bad(`fitLine(${JSON.stringify(from)}) gave ${JSON.stringify(fitLine(from))}, expected ${JSON.stringify(to)}`);
+// Never over 180 characters, whatever the input, with a space or a period at each spot near the limit.
+const longs = ['Short one. ' + 'word '.repeat(50), 'x'.repeat(300)];
+for (let len = 180; len <= 200; len++) for (let at = 170; at < len; at++) for (const mark of [' ', '. ', '. W']) longs.push(('W' + 'w'.repeat(at - 1) + mark + 'w'.repeat(len)).slice(0, len));
+for (const s of longs.filter((t) => t.trim().length >= 180)) {
+  const out = fitLine(s);
+  if (out.length > 180 || !/(?:[.!?]["')\]\u201d\u2019]?|\u2026)$/.test(out)) bad(`fitLine left a line over 180 characters or without an end: ${out.length} ${out.slice(-40)}`);
 }
 if (fails.length) {
   console.error(fails.join('\n'));
