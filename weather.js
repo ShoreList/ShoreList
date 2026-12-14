@@ -10,7 +10,7 @@
     { n: 'Carolina Beach', lat: 34.0345, lon: -77.8976 },
     { n: 'Kure Beach', lat: 33.994, lon: -77.9068 }
   ];
-  var TTL = 10 * 60 * 1000, cur = 0, mem = {};
+  var TTL = 10 * 60 * 1000, cur = 0, mem = {}, lastSug = null;
   function $(id) { return d.getElementById(id); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
   function track(n, p) { try { if (typeof w.gtag === 'function') w.gtag('event', n, p || {}); } catch (e) {} }
@@ -60,25 +60,34 @@
     function add(href, title, why) { out.push({ href: href, title: title, why: why }); }
     if (code >= 95) add('/things-to-do/museums', 'Head indoors', 'Thunderstorms nearby. Museums are the smart call.');
     if (wet) { add('/things-to-do/museums', 'Museums and history', 'A wet day is a good day for the Battleship, the railroad museum and galleries.'); add('/shore-picks', 'A long lunch', 'Rain passes faster over good food. See our Shore Picks.'); }
-    if (!wet && day && t >= 74) add('/things-to-do/beach-chairs', 'Beach day', Math.round(t) + '°F and dry. Chairs and umbrellas, delivered.');
-    if (!wet && day && wind < 10 && t >= 62) add('/things-to-do/paddleboard', 'Paddleboarding', 'Light ' + Math.round(wind) + ' mph wind means flat, easy water.');
-    if (!wet && day && wind >= 7 && wind <= 18 && t >= 58) add('/things-to-do/sailboat-rides', 'A sailboat ride', 'A steady ' + Math.round(wind) + ' mph breeze fills the sails.');
+    /* Water picks follow the live beach report: no beach day under a red flag, no paddleboarding in cold water.
+       Before the report loads, December to March counts as cold water (normal mid-month ocean 52 to 58\u00b0F). */
+    var sea = w.__slSea || {}, mo = +String(c.time || '').slice(5, 7), red = sea.level === 'red', known = sea.level != null;
+    /* Under a red flag or any NWS warning, only indoor picks. Gusts come from the beach report when it has loaded. */
+    var gust = sea.gust != null ? sea.gust : c.wind_gusts_10m, rough = red || sea.warn || code >= 95 || (gust != null && gust >= 35);
+    if (rough) { add('/things-to-do/museums', 'Museums and history', red || sea.warn ? 'Rough conditions at the coast today. The Battleship, the railroad museum and galleries are indoors.' : 'Strong gusts out there. The Battleship, the railroad museum and galleries are indoors.'); add('/shore-picks', 'A long lunch', 'Sit out the weather over good food. See our Shore Picks.'); add('/events', 'See what is on', 'Concerts, shows and markets happening this week.'); var s0 = {}; return out.filter(function (o) { if (s0[o.href]) return false; s0[o.href] = 1; return true; }).slice(0, 4); }
+    var waterF = sea.waterF != null ? sea.waterF : null, cold = waterF != null ? waterF < 60 : (mo === 12 || mo <= 3);
+    var wTxt = waterF != null ? 'The water is ' + Math.round(waterF) + '\u00b0F, so' : 'The water is cold this time of year, so';
+    if (!wet && day && t >= 74 && known) add('/things-to-do/beach-chairs', 'Beach day', Math.round(t) + '°F and dry. Chairs and umbrellas, delivered.' + (sea.level === 'yellow' ? ' Check the beach flag before you swim.' : ''));
+    if (!wet && day && wind < 10 && t >= 62 && !cold && known) add('/things-to-do/paddleboard', 'Paddleboarding', 'Light ' + Math.round(wind) + ' mph wind means flat, easy water.');
+    if (!wet && day && wind >= 7 && wind <= 18 && t >= 58 && (gust == null || gust <= 25)) add('/things-to-do/sailboat-rides', 'A sailboat ride', 'A steady ' + Math.round(wind) + ' mph breeze fills the sails.');
     if (!wet && day && t >= 48 && t <= 88) add('/things-to-do/bike-tours', 'Bike or walking tour', Math.round(t) + '°F and dry is ideal for exploring downtown.');
-    if (!wet && day && wind < 13 && t >= 52) add('/things-to-do/kayak-tours', 'Kayak the marsh', 'Calm enough for the creeks and Masonboro.');
+    if (!wet && day && wind < 13 && t >= 52 && (gust == null || gust < 22)) add('/things-to-do/kayak-tours', 'Kayak the marsh', 'Calm enough for the creeks and Masonboro.' + (cold ? ' ' + wTxt + ' dress for the water or go with a guide.' : ''));
     /* Ghost tours run in the evening, so the pick shows only before 10 PM Wilmington time */
     if (!wet && !day && hr >= 16 && hr < 22) add('/things-to-do/ghost-tours', 'Ghost walk tonight', 'A dry evening downtown is made for a ghost tour.');
     if (!day && (hr >= 22 || hr < 5)) add('/planner', 'Plan tomorrow', 'Late now. Line up tomorrow\u2019s tours and tables tonight.');
     if (!wet && t < 50) add('/shore-picks', 'Cozy up downtown', 'Chilly out. Coffee, oysters and a warm table are close by.');
     add('/events', 'See what is on', 'Concerts, markets and festivals happening this week.');
-    var seen = {}; return out.filter(function (o) { if (seen[o.title]) return false; seen[o.title] = 1; return true; }).slice(0, 4);
+    var seen = {}; return out.filter(function (o) { if (seen[o.href]) return false; seen[o.href] = 1; return true; }).slice(0, 4);
   }
 
-  function paint(i, x) {
+  function sugHtml(c, rp) { return suggest(c, rp).map(function (s) { return '<a href="' + s.href + '" data-sug="' + esc(s.title) + '"><b>' + esc(s.title) + '</b><span>' + esc(s.why) + '</span><i>See options</i></a>'; }).join(''); }
+  function paint(i, x, at) {
     var c = x.current, dly = x.daily, h = x.hourly;
     var T = $('wxT'), C = $('wxC'); T.hidden = false; $('wxHero').classList.remove('wx-off'); T.classList.remove('sk'); C.classList.remove('sk');
     T.innerHTML = Math.round(c.temperature_2m) + '<span class="deg">&deg;F</span>';
     C.textContent = label(c.weather_code) + ' in ' + P[i].n;
-    $('wxF').textContent = 'Feels like ' + Math.round(c.apparent_temperature) + '°F. High ' + Math.round(dly.temperature_2m_max[0]) + '°F, low ' + Math.round(dly.temperature_2m_min[0]) + '°F.';
+    $('wxF').textContent = 'Feels like ' + Math.round(c.apparent_temperature) + '°F. High ' + Math.round(dly.temperature_2m_max[0]) + '°F, low ' + Math.round(dly.temperature_2m_min[0]) + '°F.' + (at && Date.now() - at >= TTL ? ' As of ' + clock(c.time) + '.' : '');
     var stats = [
       ['Wind', Math.round(c.wind_speed_10m) + ' mph ' + compass(c.wind_direction_10m)],
       ['Humidity', Math.round(c.relative_humidity_2m) + '%'],
@@ -94,7 +103,9 @@
     for (var k = 0; k < h.time.length; k++) { if (h.time[k].slice(0, 13) >= nowKey) { start = k; break; } }
     var hh = '';
     for (var a = start; a < Math.min(start + 24, h.time.length); a++) {
-      hh += '<div class="hr"><small>' + (a === start ? 'Now' : hr12(h.time[a])) + '</small>' + icon(dry(h.weather_code[a], h.precipitation_probability[a]), h.is_day && h.is_day[a] === 0) + '<b>' + Math.round(h.temperature_2m[a]) + '&deg;</b><i>' + (h.precipitation_probability[a] == null ? '' : h.precipitation_probability[a] + '%') + '</i></div>';
+      /* The Now cell shows the same current reading as the top of the page, not the hourly model value */
+      var nowCell = a === start;
+      hh += '<div class="hr"><small>' + (nowCell ? 'Now' : hr12(h.time[a])) + '</small>' + icon(nowCell ? c.weather_code : dry(h.weather_code[a], h.precipitation_probability[a]), nowCell ? !c.is_day : (h.is_day && h.is_day[a] === 0)) + '<b>' + Math.round(nowCell ? c.temperature_2m : h.temperature_2m[a]) + '&deg;</b><i>' + (h.precipitation_probability[a] == null ? '' : h.precipitation_probability[a] + '%') + '</i></div>';
     }
     $('wxHours').innerHTML = hh;
     var wLo = Math.min.apply(null, dly.temperature_2m_min), wHi = Math.max.apply(null, dly.temperature_2m_max), wSpan = (wHi - wLo) || 1;
@@ -104,12 +115,14 @@
       var dn = n === 0 ? 'Today' : DOW[dt.getDay()];
       return '<div class="day"><span class="n"><span class="dl">' + dn + '</span><span class="ds">' + (n === 0 ? 'Today' : dn.slice(0, 3)) + '</span></span>' + icon(dry(dly.weather_code[n], dly.precipitation_probability_max[n])) + '<span class="d">' + label(dry(dly.weather_code[n], dly.precipitation_probability_max[n])) + ' \u00b7 ' + (dly.precipitation_probability_max[n] == null ? 0 : dly.precipitation_probability_max[n]) + '%</span><span class="rg"><span class="lo"><span class="sl-sr">Low </span>' + Math.round(lo) + '&deg;</span>' + bar + '<span class="hi"><span class="sl-sr">High </span>' + Math.round(hi) + '&deg;</span></span></div>';
     }).join('');
-    $('wxSug').innerHTML = suggest(c, dly.precipitation_probability_max[0]).map(function (s) { return '<a href="' + s.href + '" data-sug="' + esc(s.title) + '"><b>' + esc(s.title) + '</b><span>' + esc(s.why) + '</span><i>See options</i></a>'; }).join('');
+    lastSug = [c, dly.precipitation_probability_max[0]]; $('wxSug').innerHTML = sugHtml(c, lastSug[1]);
     var u = $('wxUpd'); if (u && !u.querySelector('time')) u.insertAdjacentHTML('afterbegin', '<time></time>');
     if (u) u.querySelector('time').textContent = 'Updated ' + clock(c.time) + '.';
   }
   function fail() {
     var W = $('wxStats').parentNode; if (!W.style.minHeight) W.style.minHeight = W.offsetHeight + 'px';
+    /* On phones the stats sit outside the hero, so also hold the hero's own reading block: the hero is anchored to the bottom, and a shorter block would move the heading and tabs */
+    var N = $('wxT').parentNode; if (!N.style.minHeight) N.style.minHeight = N.offsetHeight + 'px';
     $('wxHero').classList.add('wx-off');
     var C = $('wxC'); C.classList.remove('sk'); $('wxT').classList.remove('sk'); $('wxT').innerHTML = ''; $('wxT').hidden = true;
     C.textContent = 'Live weather is not loading right now';
@@ -119,15 +132,23 @@
   function show(i) {
     cur = i;
     d.querySelectorAll('#wxTabs button').forEach(function (b) { b.setAttribute('aria-pressed', +b.getAttribute('data-i') === i ? 'true' : 'false'); });
-    var stale = mem[i] || store('slwx' + i); if (stale && stale.data) { try { paint(i, stale.data); } catch (e) {} }
-    load(i).then(function (x) { if (cur === i) paint(i, x); }).catch(function () { if (cur === i && !(stale && stale.data)) fail(); });
+    /* A saved reading is shown while the new one loads, but never one older than 3 hours (it could be yesterday's) */
+    var stale = mem[i] || store('slwx' + i); if (stale && !(stale.at && Date.now() - stale.at < 3 * 3600000)) { stale = null; delete mem[i]; try { sessionStorage.removeItem('slwx' + i); } catch (e) {} }
+    if (stale && stale.data) { try { paint(i, stale.data, stale.at); } catch (e) {} }
+    load(i).then(function (x) { if (cur === i) paint(i, x, mem[i] && mem[i].at); }).catch(function () { if (cur === i && !(stale && stale.data)) fail(); });
   }
   function init() {
     if (!$('wxHero')) return;
     $('wxTabs').addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('button'); if (b) { show(+b.getAttribute('data-i')); track('weather_location', { place: P[+b.getAttribute('data-i')].n }); } });
     $('wxSug').addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a'); if (a) track('weather_suggestion_click', { pick: a.getAttribute('data-sug') }); });
     show(0);
-    setInterval(function () { if (!d.hidden) { delete mem[cur]; try { sessionStorage.removeItem('slwx' + cur); } catch (e) {} show(cur); } }, TTL);
+    /* When the live beach report arrives, redo the picks so they match its flag and water temperature */
+    d.addEventListener('beachwx:ready', function () { if (lastSug) $('wxSug').innerHTML = sugHtml(lastSug[0], lastSug[1]); });
+    function fresh() { delete mem[cur]; try { sessionStorage.removeItem('slwx' + cur); } catch (e) {} show(cur); }
+    setInterval(function () { if (!d.hidden) fresh(); }, TTL);
+    /* A phone tab that comes back after a while gets a fresh reading at once */
+    d.addEventListener('visibilitychange', function () { var m = mem[cur]; if (!d.hidden && (!m || Date.now() - m.at >= TTL)) fresh(); });
+    w.addEventListener('pageshow', function (e) { var m = mem[cur]; if (e.persisted && (!m || Date.now() - m.at >= TTL)) fresh(); });
     // warm the other locations when idle so tab switches feel instant
     (w.requestIdleCallback || function (f) { setTimeout(f, 2500); })(function () { [1, 2, 3].forEach(function (i) { load(i).catch(function () {}); }); });
   }
