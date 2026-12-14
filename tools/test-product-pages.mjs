@@ -78,8 +78,33 @@ for (const i of items) {
   }
 }
 if (/<loc>https:\/\/shorelist\.myshopify\.com/.test(sm)) bad('sitemap lists a Shopify product URL');
+// One-tap gift set: every piece of a full set with colors and sizes gets the button, and its data matches shop-sets.json.
+const setsFile = JSON.parse(fs.readFileSync('shop-sets.json', 'utf8'));
+const unesc = (t) => t.replaceAll('&quot;', '"').replaceAll('&#39;', "'").replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&');
+let setButtons = 0;
+for (const set of setsFile.sets.filter((x) => !x.pair)) {
+  const inCat = set.handles.every((h) => items.some((x) => handleOf(x.url) === h));
+  const ready = inCat && set.handles.every((h) => variantBook[h]?.variants?.length);
+  for (const h of set.handles) {
+    const file = `shop/products/${h}.html`;
+    if (!fs.existsSync(file)) continue;
+    const page = fs.readFileSync(file, 'utf8');
+    if (sets_primary(h) !== set) continue;
+    const m = page.match(/data-slbag-set="([^"]+)"/);
+    if (!ready) { if (m) bad(`${h}: set button shown for ${set.name}, which is not complete`); continue; }
+    if (!m) { bad(`${h}: no Add the set to bag button for ${set.name}`); continue; }
+    let d; try { d = JSON.parse(unesc(m[1])); } catch { bad(`${h}: set button data is not valid JSON`); continue; }
+    if (d.name !== set.name) bad(`${h}: set button names ${d.name}, expected ${set.name}`);
+    if (Number(d.pct) !== Number(set.percent || setsFile.percent || 10)) bad(`${h}: set button percent ${d.pct} != ${set.percent || setsFile.percent}`);
+    if (!Array.isArray(d.items) || d.items.length !== set.handles.length) bad(`${h}: set button has ${d.items?.length} pieces, set has ${set.handles.length}`);
+    else if (d.items.some((x, k) => x.h !== set.handles[k] || !x.n)) bad(`${h}: set button pieces do not match ${set.name}`);
+    setButtons++;
+  }
+}
+function sets_primary(h) { return setsFile.sets.find((x) => !x.pair && x.handles.includes(h)); }
+if (!setButtons) bad('no product page has an Add the set to bag button');
 if (fails.length) {
   console.error(fails.join('\n'));
   process.exit(1);
 }
-console.log(`ok: ${items.length} product pages on shorelist.net (${house.length} Beach House)`);
+console.log(`ok: ${items.length} product pages on shorelist.net (${house.length} Beach House), ${setButtons} set buttons`);
