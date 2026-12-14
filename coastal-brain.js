@@ -595,7 +595,7 @@
   'I The A An And But So Yes No Oh Hi Hey Hello Well Sure Okay Ok Here There This That It You Your We Our My Me Let If When What Where Why How Check Try Ask Enjoy Have Good Great Happy Thanks Thank Just Also Or Not Plus Then Come Go See Look Head Grab Take Find Want Need Love Hope Sounds Nice Of Wow Awesome Perfect Glad Absolutely Definitely Ooh Ah Aw Easy Fun Sorry Honest Honestly ShoreList Wilmington North Carolina NC Monday Tuesday Wednesday Thursday Friday Saturday Sunday Today Tonight Tomorrow'.split(' ').forEach(function (w) { COMMON[w.toLowerCase()] = 1; });
   /* Accept the AI's wording only if every number and proper name in it is already in the allowed text. */
   function guard(out, allowed) {
-    var t = String(out || '').replace(/[*_#`]/g, '').replace(/—|–/g, ', ').replace(/\s+/g, ' ').trim();
+    var t = String(out || '').replace(/[*_#`]/g, '').replace(/\u2014|\u2013/g, ', ').replace(/\s+/g, ' ').trim();
     if (t.length < 8 || t.length > 520) return '';
     if (/https?:|www\.|\.com\b|@/i.test(t)) return '';
     if (/cape fear coast|shore thing/i.test(t)) return '';
