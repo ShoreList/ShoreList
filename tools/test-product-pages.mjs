@@ -86,7 +86,8 @@ const SIZE = '(?:XS|S|M|L|XL|[2-5]XL|small|medium|large)';
 const WORD = { SMALL: 'S', MEDIUM: 'M', LARGE: 'L' };
 const norm = (z) => WORD[z.toUpperCase()] ?? z.toUpperCase();
 const LEAD = '(?:sizing:?|sizes?(?:\\s+(?:run|range))?:?|offered in|available in|comes? in)';
-const END = '(?=\\s*(?:[.,;:!?)]|only\\b|(?:and\\s+)?in\\s+[A-Z]|$))'; // a full claim ends the clause; "Sizes 2XL and 3XL cost more" does not
+// A range or list followed by a price or fit note ("Sizes 2XL and 3XL cost more", "Sizes S and M run small") is a subset, not the full claim.
+const END = '(?!\\s+(?:are|is|costs?|adds?|runs?|carr(?:y|ies)|ha(?:s|ve)|fits?|ships?)\\b)';
 const rangeRe = new RegExp(`\\b${LEAD}\\s+(${SIZE})\\s*(?:to|through|–|-)\\s*(${SIZE})\\b${END}`, 'gi');
 const listRe = new RegExp(`\\b${LEAD}\\s+(${SIZE}(?:(?:,\\s*|,?\\s+(?:and|or)\\s+)${SIZE})+)\\b${END}`, 'gi');
 const notOfferedRe = /\b(?:not (?:yet )?(?:offered|available)|unavailable|aren['’]t (?:offered|available)|sold out|coming soon)\b/i;
@@ -111,13 +112,18 @@ const checkSizes = (handle, where, raw, sizes) => {
   }
   for (const sentence of s.split(/(?<=[.!?;)])\s+/)) {
     if (!notOfferedRe.test(sentence)) continue;
-    const codes = sentence.match(codeRe) ?? [];
-    const words = sentence.match(wordRe) ?? [];
+    // Ranges and lists were checked above; only sizes named outside them can be the ones called unavailable.
+    const rest = sentence.replace(rangeRe, ' ').replace(listRe, ' ');
+    const codes = rest.match(codeRe) ?? [];
+    const words = rest.match(wordRe) ?? [];
     // Plain words (small, medium, large) count as sizes only beside another size, so "a small shell" is not one.
     const named = codes.concat(codes.length + words.length > 1 ? words : []).map(norm);
     if (named.some((z) => sizes.includes(z))) bad(`${handle}: ${where} calls a size unavailable that Shopify lists`);
   }
 };
+// Any link to a product, ours or Shopify's; a card is the link's whole list item when it sits in one, since some
+// cards put the size text after the link ("...T-Shirt</a>, $42. Size: S, M ...").
+const PRODUCT_LINK = /<a\b[^>]*\shref=["'](?:https:\/\/(?:www\.)?shorelist\.net\/shop|https:\/\/shorelist\.myshopify\.com)?\/(?:shop\/)?products\/([a-z0-9-]+)(?:[?#][^"']*)?["'][\s\S]*?<\/a>/g;
 const seoBook = JSON.parse(fs.readFileSync('tools/shop-seo.json', 'utf8')).products ?? {};
 const ingestPlan = JSON.parse(fs.readFileSync('tools/shopify-ingest-plan.json', 'utf8'));
 const planRows = [];
@@ -134,7 +140,7 @@ for (const i of items) {
   if (seoBook[handle]) checkSizes(handle, 'shop-seo.json', `${seoBook[handle].seoTitle ?? ''}. ${seoBook[handle].seoDescription ?? ''}`, sizes);
   const page = `shop/products/${handle}.html`;
   // Other products' cards (Pairs with, Complete the set) are checked below against their own sizes.
-  if (fs.existsSync(page)) checkSizes(handle, 'product page', fs.readFileSync(page, 'utf8').replace(/<a\b[^>]*\shref="(?:https:\/\/shorelist\.net)?\/shop\/products\/[\s\S]*?<\/a>/g, ''), sizes);
+  if (fs.existsSync(page)) checkSizes(handle, 'product page', fs.readFileSync(page, 'utf8').replace(/<ul class="pp-rel">[\s\S]*?<\/ul>/g, '').replace(PRODUCT_LINK, ''), sizes);
 }
 for (const row of planRows) {
   const sizes = sizesFor(row.handle);
@@ -147,7 +153,13 @@ const htmlFiles = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap(
   return d.isDirectory() ? htmlFiles(p) : p.endsWith('.html') ? [p] : [];
 });
 for (const f of htmlFiles('.')) {
-  for (const m of fs.readFileSync(f, 'utf8').matchAll(/<a\b[^>]*\shref="(?:https:\/\/shorelist\.net)?\/shop\/products\/([a-z0-9-]+)"[\s\S]*?<\/a>/g)) checkSizes(m[1], `card on ${f}`, m[0], sizesFor(m[1]));
+  const html = fs.readFileSync(f, 'utf8');
+  for (const m of html.matchAll(PRODUCT_LINK)) {
+    const li = html.lastIndexOf('<li', m.index);
+    const liEnd = html.indexOf('</li>', m.index);
+    const inLi = li >= 0 && liEnd >= 0 && html.lastIndexOf('</li>', m.index) < li;
+    checkSizes(m[1], `card on ${f}`, inLi ? html.slice(li, liEnd) : m[0], sizesFor(m[1]));
+  }
 }
 // One-tap gift set: every piece of a full set with colors and sizes gets the button, and its data matches shop-sets.json.
 const setsFile = JSON.parse(fs.readFileSync('shop-sets.json', 'utf8'));
