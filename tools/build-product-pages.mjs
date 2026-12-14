@@ -32,6 +32,11 @@ const setPct = setsFile.percent || 10;
   const want = 'var SETS = ' + JSON.stringify(sets.map((x) => [x.name, x.handles, Number(x.percent || setPct)])) + ';';
   if (!cart.includes(want)) throw new Error('shop-cart.js SETS is out of step with shop-sets.json. Expected: ' + want);
 }
+// Print sizes arrive from Shopify with mixed inch marks (11" x 14", 12″ x 16″, 16'' x 16''). Show them one way, as the facts list does: 11 x 14 in.
+const inchSize = (v) => {
+  const m = String(v ?? '').trim().match(/^(\d+(?:\.\d+)?)\s*(?:''|"|″|”|in\.?)?\s*[x×]\s*(\d+(?:\.\d+)?)\s*(?:''|"|″|”|in\.?)?$/i);
+  return m ? `${m[1]} x ${m[2]} in` : v;
+};
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const plain = (s) => String(s ?? '').replace(/[\u2013\u2014]/g, ',');
 const seoPath = path.join(root, 'tools', 'shop-seo.json');
@@ -227,7 +232,7 @@ function page(i) {
   const optionHtml = linkPicker
     ? `<div class="tp-opts"><p id="optL-${esc(handle)}"><b>${esc(plain(optionRows.map((o) => o.name).join(' and ')))}</b></p><ul class="tp-optlist" aria-labelledby="optL-${esc(handle)}">${houseOffered.map((v) => `<li><a href="${esc(cartLink(v))}" rel="noopener">${esc(plain(v.title))}</a></li>`).join('')}</ul></div>`
     : optionRows.length
-      ? `<div class="tp-opts">${optionRows.map((o) => `<p><b>${esc(plain(o.name))}</b> ${esc(plain(o.values.join(', ')))}</p>`).join('')}</div>`
+      ? `<div class="tp-opts">${optionRows.map((o) => `<p><b>${esc(plain(o.name))}</b> ${esc(plain(o.values.map(inchSize).join(', ')))}</p>`).join('')}</div>`
       : '';
   const wear = /\b(crewneck|tee|t-shirt|hoodie|sweatshirt|cap|hat|beanie)\b/i.test(i.name || '');
   // Delivery panel under the button: what it costs to ship, when it leaves, the Christmas order-by date and returns, before checkout.
@@ -333,7 +338,7 @@ ${aiNote}
 <p class="pp-town">${esc(i.house && rooms.get(i.room) ? 'Gear and Home: ' + rooms.get(i.room).name : townName)}</p>
 <h1>${esc(plain(i.name))}</h1>
 <p class="pp-price" id="ppPrice">${shown}</p>
-${i.meta ? `<p class="pp-lede">${esc(plain(i.meta))}</p>` : ''}
+${price >= FREE_SHIP && !i.digital ? '<p class="pp-free">Free US shipping</p>\n' : ''}${i.meta ? `<p class="pp-lede">${esc(plain(i.meta))}</p>` : ''}
 <div class="pp-pick" data-slbag-pick data-handle="${esc(handle)}" data-name="${esc(plain(i.name))}" data-img="${esc(i.img)}">
 ${optionHtml}
 ${pairAboveButton ? `<div class="pp-pair">${pairHtml}</div>\n` : ''}<p><a class="nav-book buy" href="${esc(buy)}" data-handle="${esc(handle)}" rel="noopener">${esc(buyLabel)}</a></p>

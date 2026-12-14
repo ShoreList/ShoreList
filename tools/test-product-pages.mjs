@@ -76,6 +76,12 @@ for (const i of items) {
   }
   // A single option with one value of "Default Title" (or an option named Title) is Shopify's placeholder, never shown.
   if (/<b>Title<\/b>|Default Title/.test(h)) bad(`${handle}: shows Shopify's Default Title placeholder`);
+  // "Free US shipping" sits right under the price only when every available option is $75 or more, the free shipping minimum.
+  const floor = prices.length ? lowest : Number(i.price);
+  const freeLine = /<p class="pp-price" id="ppPrice">[^<]*<\/p>\n<p class="pp-free">Free US shipping<\/p>\n/.test(h);
+  // Digital items ship nothing, so they never carry the line.
+  if (floor >= 75 && !i.digital && !freeLine) bad(`${handle}: every option is $75 or more but "Free US shipping" is not under the price`);
+  if ((floor < 75 || i.digital) && h.includes('class="pp-free"')) bad(`${handle}: says "Free US shipping" under the price but ${i.digital ? 'it is a digital item' : 'an option costs under $75'}`);
   for (const m of h.matchAll(/<script>([\s\S]*?)<\/script>/g)) {
     try { new vm.Script(m[1]); } catch (e) { bad(`${handle}: inline script does not parse: ${e.message}`); }
   }
@@ -89,6 +95,23 @@ for (const i of items) {
   }
 }
 if (/<loc>https:\/\/shorelist\.myshopify\.com/.test(sm)) bad('sitemap lists a Shopify product URL');
+// Sizes listed without JavaScript use one inch mark, as the facts list does (11 x 14 in), never Shopify's mix of " and ″.
+for (const f of fs.readdirSync('shop/products').filter((n) => n.endsWith('.html'))) {
+  const opts = fs.readFileSync(`shop/products/${f}`, 'utf8').match(/<div class="tp-opts">[\s\S]*?<\/div>/);
+  if (opts && /\d\s*(?:&quot;|"|″|”|''|’)/.test(opts[0])) bad(`${f}: option sizes use inch mark characters instead of "in"`);
+  if (opts && /\d\s*(?:&quot;|"|″|”|''|’)?\s*×/.test(opts[0])) bad(`${f}: option sizes use × instead of x`);
+}
+// The size label helper itself, on the shapes Shopify sends.
+{
+  const src = fs.readFileSync('tools/build-product-pages.mjs', 'utf8');
+  const m = src.match(/const inchSize = (\(v\) => \{[\s\S]*?\n\});/);
+  if (!m) bad('build-product-pages.mjs: inchSize helper not found');
+  else {
+    const inchSize = vm.runInNewContext(m[1]);
+    const cases = [['11" x 14"', '11 x 14 in'], ['12″ x 16″', '12 x 16 in'], ['16" × 16"', '16 x 16 in'], ['8.5 x 11 in', '8.5 x 11 in'], ['24x36', '24 x 36 in'], ['15” x 16”', '15 x 16 in'], ["16\" × 16''", '16 x 16 in'], ['M', 'M'], ['20oz', '20oz'], ['Black', 'Black'], ['11" x 14" Black', '11" x 14" Black']];
+    for (const [input, want] of cases) if (inchSize(input) !== want) bad(`inchSize(${JSON.stringify(input)}) gave ${JSON.stringify(inchSize(input))}, want ${JSON.stringify(want)}`);
+  }
+}
 // A size range or list anywhere we describe a product (catalog facts, ingest plan, SEO text, its own page, and every
 // product card on any page) must match the sizes Shopify lists for it in shop-variants.json ("listed", not "in stock":
 // a size that is briefly sold out is still offered), and no copy may call a listed size unavailable.
