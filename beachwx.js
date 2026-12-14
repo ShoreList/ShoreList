@@ -40,17 +40,23 @@
 
   /* Official NWS alerts for the beach (api.weather.gov, free, no key). A High Surf Advisory or Rip Current
      Statement overrides the estimate, because those are the forecasters' own call. */
-  var alertCache = {};
-  function loadAlerts(b) {
-    var k = b.id, c = alertCache[k]; if (c && Date.now() - c.at < TTL) return Promise.resolve(c.list);
-    var get = fetch('https://api.weather.gov/alerts/active?point=' + b.lat + ',' + b.lon, { headers: { Accept: 'application/geo+json' } })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (x) { var list = (x.features || []).map(function (f) { return (f.properties || {}).event; }).filter(Boolean); alertCache[k] = { at: Date.now(), list: list }; return list; });
+  /* The three beaches share one NWS coastal zone, so an alert at any of them counts for all three. */
+  var alertsP = null, alertsAt = 0;
+  function loadAlerts() {
+    if (alertsP && Date.now() - alertsAt < TTL) return alertsP;
+    alertsAt = Date.now();
+    var all = Promise.all(B.map(function (b) {
+      return fetch('https://api.weather.gov/alerts/active?point=' + b.lat + ',' + b.lon, { headers: { Accept: 'application/geo+json' } })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (x) { return (x.features || []).map(function (f) { return (f.properties || {}).event; }).filter(Boolean); })
+        .catch(function () { return []; });
+    })).then(function (lists) { var seen = {}, out = []; lists.forEach(function (l) { l.forEach(function (e) { if (!seen[e]) { seen[e] = 1; out.push(e); } }); }); return out; });
     var cap = new Promise(function (ok) { setTimeout(function () { ok(null); }, 4000); });
-    return Promise.race([get, cap]).catch(function () { return null; });
+    alertsP = Promise.race([all, cap]).then(function (v) { if (v == null) alertsAt = 0; return v; });
+    return alertsP;
   }
-  var RED_ALERT = /High Surf (Warning|Advisory)|Rip Current Statement|Hurricane|Tropical Storm|Storm Surge|Tornado Warning|Severe Thunderstorm Warning/;
-  var YELLOW_ALERT = /Beach Hazards Statement|Coastal Flood|Small Craft|Gale|Wind Advisory/;
+  var RED_ALERT = /High Surf (Warning|Advisory)|Rip Current Statement|Hurricane|Tropical Storm|Storm Surge|Tornado Warning|Severe Thunderstorm Warning|Gale Warning|Storm Warning/;
+  var YELLOW_ALERT = /Beach Hazards Statement|Coastal Flood|Small Craft|Wind Advisory/;
 
   // ---- flag logic (estimate) ----
   function flag(d) {
@@ -66,7 +72,7 @@
     var risk = 'Low', ripSrc = 'estimated';
     if (ft != null && ((ft >= 3 && d.period >= 8) || ft >= 4.5)) risk = 'High'; else if (ft != null && (ft >= 2 || d.period >= 9)) risk = 'Moderate';
     if (risk === 'High') { lvl = 2; why.unshift('High rip current risk'); } else if (risk === 'Moderate') { if (lvl < 1) lvl = 1; why.push('Moderate rip current risk'); }
-    var nws = (d.alerts || []).filter(function (e) { return RED_ALERT.test(e); })[0], nwsY = (d.alerts || []).filter(function (e) { return YELLOW_ALERT.test(e); })[0];
+    var reds = (d.alerts || []).filter(function (e) { return RED_ALERT.test(e); }), nws = reds.filter(function (e) { return /Surf|Rip/.test(e); })[0] || reds[0], nwsY = (d.alerts || []).filter(function (e) { return YELLOW_ALERT.test(e); })[0];
     if (nws) { lvl = 2; why.unshift('NWS ' + nws + ' in effect'); if (/Surf|Rip|Hurricane|Tropical|Surge/.test(nws)) { risk = 'High'; ripSrc = 'NWS alert'; } }
     else if (nwsY) { if (lvl < 1) lvl = 1; why.unshift('NWS ' + nwsY + ' in effect'); if (/Beach Hazards/.test(nwsY) && risk === 'Low') { risk = 'Moderate'; ripSrc = 'NWS alert'; } }
     if (d.waterF != null && d.waterF >= 55 && d.waterF < 65) why.push('Cool water ' + Math.round(d.waterF) + '\u00b0F');
@@ -94,7 +100,7 @@
     var b = B[i], tz = '&timezone=America%2FNew_York';
     var wx = j('https://api.open-meteo.com/v1/forecast?latitude=' + b.lat + '&longitude=' + b.lon + '&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_gusts_10m,wind_direction_10m,uv_index&daily=sunrise,sunset&temperature_unit=fahrenheit&wind_speed_unit=mph&forecast_days=1' + tz);
     var mr = j('https://marine-api.open-meteo.com/v1/marine?latitude=' + b.sea[0] + '&longitude=' + b.sea[1] + '&current=wave_height,wave_period,wave_direction,sea_surface_temperature' + tz).catch(function () { return {}; });
-    return Promise.all([wx, mr, loadNoaa(), loadAlerts(b)]).then(function (r) {
+    return Promise.all([wx, mr, loadNoaa(), loadAlerts()]).then(function (r) {
       var c0 = r[0].current || {}, m = r[1].current || {}, n = r[2], now = nyNowMs();
       var d = { beach: b, temp: c0.temperature_2m, feels: c0.apparent_temperature, code: c0.weather_code, wind: c0.wind_speed_10m, gust: c0.wind_gusts_10m, windDir: c0.wind_direction_10m, uv: c0.uv_index,
         waveFt: m.wave_height != null ? m.wave_height * 3.281 : null, period: m.wave_period, waveDir: m.wave_direction,
