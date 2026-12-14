@@ -207,6 +207,49 @@ test('booking goes through the existing checkout and a paid visit marks the revi
   assert.equal(after.body.review.verifiedVisit, true);
 });
 
+test('members see their own reviews and can delete their account and everything tied to it', async () => {
+  storeFor = memStores();
+  const admin = { 'x-admin-key': 'owner-pass' };
+  assert.equal((await call('GET', 'me')).status, 401, 'needs sign-in');
+  const live = await call('POST', 'reviews', { placeId: 'kure-beach', rating: 5, text: GOOD }, { authorization: token('alice') });
+  const held = await call('POST', 'reviews', { placeId: 'carolina-beach', rating: 4, text: 'Great sunsets, see more at www.example.com for photos.' }, { authorization: token('alice') });
+  assert.equal(held.status, 202);
+  await call('POST', 'reviews', { placeId: 'kure-beach', rating: 3, text: GOOD + ' Bob liked the pier best.' }, { authorization: token('bob') });
+  await storeFor(R.STORE).set('booked/' + A.userId('google', 'alice'), JSON.stringify({ items: [{ session: 'cs_test_x', place: 'wilmington-walking-tours' }] }));
+
+  const me = await call('GET', 'me', null, { authorization: token('alice') });
+  assert.equal(me.status, 200);
+  assert.deepEqual(me.body.reviews.map((r) => [r.placeId, r.status]).sort(), [['carolina-beach', 'pending'], ['kure-beach', 'live']]);
+  assert.equal(me.body.reviews.find((r) => r.placeId === 'kure-beach').review.id, live.body.review.id);
+  assert.ok(!JSON.stringify(me.body).includes('alice'), 'no account id comes back');
+  assert.equal((await call('GET', 'me', null, { authorization: token('nobody') })).body.reviews.length, 0);
+
+  assert.equal((await call('POST', 'me/delete', {}, { authorization: token('alice') })).status, 400, 'needs the confirm word');
+  assert.equal((await call('POST', 'me/delete', { confirm: 'delete' })).status, 401);
+  const del = await call('POST', 'me/delete', { confirm: 'delete' }, { authorization: token('alice') });
+  assert.equal(del.status, 200);
+  assert.equal(del.body.removed, 2);
+  const kure = await call('GET', 'places/kure-beach');
+  assert.equal(kure.body.reviews.length, 1, "other people's reviews stay");
+  assert.equal(kure.body.place.rating.count, 1, 'ranking recounted');
+  assert.equal(kure.body.place.rating.average, 3);
+  assert.equal((await call('GET', 'admin/queue', null, admin)).body.queue.length, 0, 'their held review leaves the queue');
+  assert.equal((await call('GET', 'me', null, { authorization: token('alice') })).body.reviews.length, 0);
+  const keys = [...storeFor(R.STORE)._m.keys()].filter((k) => k.startsWith('user/') || k.startsWith('booked/') || k.startsWith('hash/'));
+  assert.ok(!keys.some((k) => k.includes(A.userId('google', 'alice'))), 'account record and booking links are gone');
+  const again = await call('POST', 'reviews', { placeId: 'kure-beach', rating: 5, text: GOOD }, { authorization: token('carol') });
+  assert.equal(again.status, 201, 'their words no longer block anyone');
+
+  const places = ['kure-beach', 'carolina-beach', 'wrightsville-beach'];
+  for (let i = 0; i < 3; i++) {
+    const w = await call('POST', 'reviews', { placeId: places[i], rating: 1, text: 'Trolling review number ' + i + ' with enough words to pass.' }, { authorization: token('leaver') });
+    await call('POST', 'admin/moderate', { placeId: places[i], reviewId: w.body.review.id, action: 'remove' }, admin);
+  }
+  assert.equal((await call('POST', 'me/delete', { confirm: 'delete' }, { authorization: token('leaver') })).status, 200);
+  const back = await call('POST', 'reviews', { placeId: 'kure-beach', rating: 1, text: 'Back again after deleting my account.' }, { authorization: token('leaver') });
+  assert.equal(back.status, 403, 'a ban outlives a deleted account');
+});
+
 test('a store failure answers 500 without leaking details', async () => {
   const broken = () => ({ get: async () => { throw new Error('unavailable'); }, getWithMetadata: async () => { throw new Error('unavailable'); }, set: async () => { throw new Error('unavailable'); } });
   const req = new Request('https://shorelist.net/api/app/v1/places', { headers: { 'x-nf-client-connection-ip': '10.9.9.9' } });

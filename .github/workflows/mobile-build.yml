@@ -109,6 +109,11 @@ jobs:
           xcrun simctl ui "$DEVICE" appearance light
           shoot_url "book?tour=wwt-original&place=wilmington-walking-tours" book-light
           shoot_url "trip?session=cs_test_shot0001" booked-light
+          shoot_url "you" you-light
+          xcrun simctl ui "$DEVICE" appearance dark
+          shoot_url "you" you-dark
+          shoot_url "you?at=account" you-account-dark
+          shoot_url "you?step=delete" you-delete-dark
           # The page's console, as Capacitor logs it, for anything the shots can't show.
           xcrun simctl spawn "$DEVICE" log show --last 5m --style compact --predicate 'process == "App"' | grep -E "⚡️|ShoreNav|error" | tail -n 80 || true
           # Small JPEG copies in the log, for reviewers who can't fetch artifacts.

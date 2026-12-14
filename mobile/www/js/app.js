@@ -256,6 +256,7 @@ function drawDetail() {
   $('#view').focus({ preventScroll: true });
   window.scrollTo(0, 0);
 }
+const top0 = () => stack[stack.length - 1];
 function back() {
   if (!stack.length) return false;
   stack.pop();
@@ -389,6 +390,125 @@ function signInNeeded() {
   return { render: () => `<h1>Sign in to review</h1><p class="lede">${platform === 'android'
     ? 'Writing reviews on Android opens with Google sign-in, coming soon. Reading them works now.'
     : 'Reviews are written in the ShoreList app on iPhone, with Sign in with Apple.'}</p>` };
+}
+
+// ---------- You: where, what's yours, your reviews, account and about ----------
+// Opens from the round button at the top right. Saved places and trips live on this phone;
+// reviews live on ShoreList and need Sign in with Apple to list or delete.
+const you = { reviews: null, msg: '', busy: false };
+async function getMine(auth) {
+  try {
+    const r = await fetch(`${API}/me`, { headers: { accept: 'application/json', authorization: `Bearer ${auth}` } });
+    let j = {};
+    try { j = await r.json(); } catch { j = {}; }
+    return { status: r.status, body: j };
+  } catch {
+    return { status: 0, body: { error: navigator.onLine === false ? "You're offline. Try again when you're back online." : 'That did not go through. Please try again.' } };
+  }
+}
+async function loadMine() {
+  you.busy = true; you.msg = ''; drawDetail();
+  let auth;
+  try { auth = await ensureToken(); } catch { auth = null; }
+  if (!auth) { you.busy = false; return drawDetail(); }
+  const r = await getMine(auth);
+  you.busy = false;
+  if (r.status === 200) {
+    you.reviews = r.body.reviews || [];
+    // The server's list is the truth for "Edit review" in this city.
+    state.mine = Object.fromEntries(you.reviews.filter((x) => x.city === state.market).map((x) => [x.placeId, { id: x.review.id, rating: x.review.rating, text: x.review.text, status: x.status }]));
+    await store.set('myReviews', JSON.stringify(state.mine));
+  } else {
+    if (r.status === 401) token = null;
+    you.msg = r.status === 503 ? 'Reviews are paused for now.' : r.body.error || 'That did not go through. Please try again.';
+  }
+  drawDetail();
+}
+function youRow(attrs, main, sub) {
+  return `<li><button type="button" class="yrow" ${attrs}><span class="ym">${main}</span>${sub ? `<span class="ys">${sub}</span>` : ''}</button></li>`;
+}
+function youScreen() {
+  const scr = { you: true };
+  scr.render = () => {
+    const m = state.feed?.markets?.find((x) => x.id === state.market);
+    const town = (state.feed?.towns || []).find((t) => t.id === state.town);
+    const saved = state.saved.length;
+    const upcoming = upcomingTrips(state.trips).filter((t) => t.paid).length;
+    const nRev = you.reviews ? you.reviews.length : Object.keys(state.mine).length;
+    const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+    let reviews;
+    if (you.reviews) {
+      reviews = you.reviews.length
+        ? `<ul class="rows">${you.reviews.map((x) => {
+          const p = x.city === state.market ? placeById(x.placeId) : null;
+          const name = p?.name || x.placeId.replace(/-/g, ' ');
+          return youRow(p ? `data-place="${esc(p.id)}"` : 'disabled', esc(name), `<span aria-hidden="true">${stars(x.review.rating)}</span><span class="sr">${x.review.rating} of 5 stars</span> · ${x.status === 'pending' ? 'Being checked' : 'Live'}`);
+        }).join('')}</ul>`
+        : '<p class="note">No reviews yet. Rate a place from its page and it shows here.</p>';
+    } else if (canSignIn()) {
+      reviews = `<button type="button" class="more" data-you="reviews"${you.busy ? ' disabled' : ''}>${you.busy ? 'Signing in' : 'Show my reviews'}</button>
+        <p class="note">Uses Sign in with Apple. ShoreList keeps no name or email with your reviews.</p>`;
+    } else {
+      reviews = `<p class="note">${platform === 'android' ? 'Writing reviews on Android opens with Google sign-in, coming soon. Reading them works now.' : 'Reviews are written in the ShoreList app on iPhone, with Sign in with Apple.'}</p>`;
+    }
+    return `<p class="eyebrow">ShoreList</p><h1>You</h1>
+      <p class="facts">${plural(saved, 'saved', 'saved')} · ${plural(upcoming, 'upcoming tour', 'upcoming tours')} · ${plural(nRev, 'review', 'reviews')}</p>
+      <h2>Where</h2>
+      <ul class="rows">${youRow('data-you="place"', esc(m?.name || 'Wilmington, NC'), esc(town?.name || 'Anywhere nearby'))}</ul>
+      <h2>Yours</h2>
+      <ul class="rows">
+        ${youRow('data-you="saved"', 'Saved places', esc(saved ? plural(saved, 'place', 'places') : 'Nothing saved yet'))}
+        ${youRow('data-you="trips"', 'Upcoming tours', esc(upcoming ? plural(upcoming, 'booking', 'bookings') : 'No bookings yet'))}
+      </ul>
+      <h2>Your reviews</h2>
+      <p class="err" role="alert">${esc(you.msg)}</p>
+      ${reviews}
+      ${canSignIn() ? `<h2 id="you-account">Account</h2><ul class="rows">
+        ${token ? youRow('data-you="signout"', 'Sign out', '') : ''}
+        ${youRow('data-you="delete"', 'Delete account', 'Removes your reviews from ShoreList')}
+      </ul>` : ''}
+      <p class="note">Saved places and trips stay on this phone. Deleting the app without a backup loses them.</p>
+      <h2 id="you-about">About</h2>
+      <ul class="rows">
+        ${youRow(`data-href="${SITE}/how-we-verify"`, 'How reviews are checked', '')}
+        ${youRow(`data-href="${SITE}/legal"`, 'Privacy and terms', '')}
+      </ul>
+      ${state.version ? `<p class="note">ShoreList ${esc(state.version)}</p>` : ''}`;
+  };
+  return scr;
+}
+function deleteScreen() {
+  const scr = { msg: '', busy: false };
+  scr.render = () => `<p class="eyebrow">Account</p><h1>Delete your account?</h1>
+    <p class="lede">This removes every review you posted on ShoreList and the link between your bookings and your sign-in. It can't be undone.</p>
+    <p class="note">Paid bookings stay booked, and Stripe keeps your receipts. Saved places and trips on this phone stay until you delete the app.</p>
+    <p class="err" role="alert">${esc(scr.msg)}</p>
+    <button type="button" class="primary danger" data-you="confirm"${scr.busy ? ' disabled' : ''}>${scr.busy ? 'Deleting' : 'Delete account'}</button>
+    <button type="button" class="more" data-back>Keep my account</button>`;
+  scr.confirm = async () => {
+    scr.busy = true; scr.msg = ''; drawDetail();
+    // Always a fresh sign-in, so only the account holder can delete.
+    token = null;
+    let auth;
+    try { auth = await ensureToken(); } catch { auth = null; }
+    if (!auth) { scr.busy = false; scr.msg = 'Sign in with Apple to confirm it is you.'; return drawDetail(); }
+    const r = await postJSON('me/delete', { confirm: 'delete' }, auth);
+    scr.busy = false;
+    if (r.status === 200) {
+      token = null;
+      state.mine = {};
+      you.reviews = null;
+      await store.set('myReviews', '{}');
+      tap();
+      return replaceDetail({ render: () => `<p class="eyebrow">Account</p><h1>Your account is deleted.</h1>
+        <p class="lede">Your reviews and the link to your sign-in are gone from ShoreList.</p>
+        <button type="button" class="primary" data-done>Done</button>` });
+    }
+    if (r.status === 401) token = null;
+    scr.msg = r.status === 503 ? 'Accounts open when app sign-in is set up.' : r.body.error || 'That did not go through. Please try again.';
+    drawDetail();
+  };
+  return scr;
 }
 
 // Booking 1: date, time and guests.
@@ -625,6 +745,19 @@ document.addEventListener('click', async (e) => {
     showDetail(openedScreen(trip));
     return stack[stack.length - 1].check();
   }
+  const yb = e.target.closest('[data-you]');
+  if (yb) {
+    tap();
+    const k = yb.dataset.you;
+    if (k === 'open') { stack.length = 0; return showDetail(youScreen()); }
+    if (k === 'place') { fillPlaces(); return $('#placeSheet').showModal(); }
+    if (k === 'saved' || k === 'trips') { state.tripsSeg = k === 'saved' ? 'saved' : 'upcoming'; return go('trips'); }
+    if (k === 'reviews') return loadMine();
+    if (k === 'signout') { token = null; you.reviews = null; you.msg = ''; return drawDetail(); }
+    if (k === 'delete') return showDetail(deleteScreen());
+    if (k === 'confirm' && top0()?.confirm) return top0().confirm();
+    return;
+  }
   const tr = e.target.closest('[data-tour]');
   if (tr) { tap(); return showDetail(bookScreen(tr.dataset.tour, tr.dataset.from)); }
   const top = stack[stack.length - 1];
@@ -695,10 +828,11 @@ $('#placeSheet').addEventListener('close', async () => {
   await Promise.all([loadFeed(), loadPlaces()]);
   renderToday();
   renderTodayPlaces();
+  if (top0()?.you) drawDetail();
 });
 
 // Deep links from widgets, the watch and Siri: shorelist://ask?q=..., shorelist://today,
-// shorelist://place?id=..., shorelist://book?tour=...&place=..., shorelist://trip?session=...
+// shorelist://place?id=..., shorelist://book?tour=...&place=..., shorelist://trip?session=..., shorelist://you
 function route(url) {
   try {
     const u = new URL(url);
@@ -707,6 +841,7 @@ function route(url) {
     const tab = alias[where] || where;
     if (tab === 'search') { go('search'); if (u.searchParams.get('q')) ask(u.searchParams.get('q')); }
     else if (tab === 'place' && u.searchParams.get('id')) { stack.length = 0; showDetail(placeScreen(u.searchParams.get('id'))); }
+    else if (tab === 'you') { stack.length = 0; showDetail(youScreen()); if (u.searchParams.get('step') === 'delete' && canSignIn()) showDetail(deleteScreen()); else if (u.searchParams.get('at') === 'account') $('#you-account, #you-about')?.scrollIntoView({ block: 'start' }); }
     else if (tab === 'trip' && u.searchParams.get('session')) {
       const trip = state.trips.find((x) => x.session === u.searchParams.get('session'));
       go('trips');
@@ -766,6 +901,7 @@ let launchOpen = '';
   try { state.mine = JSON.parse((await store.get('myReviews')) || '{}'); } catch { state.mine = {}; }
   try { state.guest = JSON.parse((await store.get('guest')) || '{}'); } catch { state.guest = {}; }
   try { state.trips = tidyTrips(JSON.parse((await store.get('trips')) || '[]')); } catch { state.trips = []; }
+  if (P.App) P.App.getInfo().then((i) => { state.version = `${i.version} (${i.build})`; }).catch(() => {});
   const cached = await store.get('feedCache');
   if (cached) { try { state.feed = JSON.parse(cached); renderToday(); } catch { /* stale cache */ } }
   await Promise.all([loadFeed(), loadIndex(), loadPlaces(), loadTours()]);
