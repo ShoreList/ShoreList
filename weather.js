@@ -121,6 +121,8 @@
   }
   function fail() {
     var W = $('wxStats').parentNode; if (!W.style.minHeight) W.style.minHeight = W.offsetHeight + 'px';
+    /* On phones the stats sit outside the hero, so also hold the hero's own reading block: the hero is anchored to the bottom, and a shorter block would move the heading and tabs */
+    var N = $('wxT').parentNode; if (!N.style.minHeight) N.style.minHeight = N.offsetHeight + 'px';
     $('wxHero').classList.add('wx-off');
     var C = $('wxC'); C.classList.remove('sk'); $('wxT').classList.remove('sk'); $('wxT').innerHTML = ''; $('wxT').hidden = true;
     C.textContent = 'Live weather is not loading right now';
