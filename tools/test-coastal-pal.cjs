@@ -286,3 +286,4 @@ test('the on-device AI wording guard drops anything not in the facts', () => {
   assert.equal(brain.guard('Try Bluewater Grill after Enchanted Airlie!', al), '');
   assert.equal(brain.guard('Book at https://example.com now.', al), '');
 });
+require('./test-pal-ai.cjs');
