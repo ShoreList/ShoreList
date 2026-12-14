@@ -31,7 +31,7 @@
   /* 1. Live coast readout in the hero. */
   var consoleEl = d.querySelector('[data-sf-console]');
   if (consoleEl && typeof Intl === 'object') {
-    var timeEl = consoleEl.querySelector('[data-sf-time]'), sunEl = consoleEl.querySelector('[data-sf-sunset]'), loadEl = consoleEl.querySelector('[data-sf-load]'), sunLabel = consoleEl.querySelector('[data-sf-sun-label]');
+    var timeEl = consoleEl.querySelector('[data-sf-time]'), sunEl = consoleEl.querySelector('[data-sf-sunset]'), dayEl = consoleEl.querySelector('[data-sf-daylight]'), sunLabel = consoleEl.querySelector('[data-sf-sun-label]');
     var tick = function () {
       var now = new Date();
       if (timeEl) timeEl.textContent = fmt(now, { hour: 'numeric', minute: '2-digit' });
@@ -44,7 +44,8 @@
           else if (now < today.set) { next = today.set; }
           else { var t = new Date(Date.UTC(y, m, day + 1)), tm = sunTimes(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate()); next = tm && tm.rise; label = 'Sunrise'; }
         }
-        if (sunLabel) sunLabel.textContent = label + ' at Wrightsville Beach';
+        if (dayEl && today) { var dl = Math.round((today.set - today.rise) / 60000); dayEl.textContent = Math.floor(dl / 60) + ' h ' + (dl % 60) + ' min'; }
+        if (sunLabel) sunLabel.textContent = label;
         sunEl.textContent = next ? fmt(next, { hour: 'numeric', minute: '2-digit' }) : 'Not available';
         var mins = next ? Math.round((next - now) / 60000) : NaN, rest = consoleEl.querySelector('[data-sf-sunset-rest]');
         if (rest) rest.textContent = isNaN(mins) ? '' : mins >= 60 ? 'in ' + Math.floor(mins / 60) + ' h ' + (mins % 60) + ' min' : 'in ' + Math.max(mins, 0) + ' min';
@@ -52,13 +53,6 @@
     };
     tick();
     setInterval(tick, 30000);
-    var showLoad = function () {
-      if (!loadEl || !window.performance || !performance.getEntriesByType) return;
-      var nav = performance.getEntriesByType('navigation')[0];
-      var ms = nav && nav.domContentLoadedEventEnd ? nav.domContentLoadedEventEnd - nav.startTime : 0;
-      loadEl.textContent = ms > 0 ? (ms < 1000 ? Math.round(ms) + ' ms' : (ms / 1000).toFixed(1) + ' s') : 'Not measured';
-    };
-    if (d.readyState === 'complete') showLoad(); else addEventListener('load', showLoad, { once: true });
     consoleEl.hidden = false;
   }
 
@@ -70,7 +64,7 @@
       names: studio.querySelectorAll('[data-sf-out="name"]'),
       msgs: studio.querySelectorAll('[data-sf-out="msg"]'),
       cats: studio.querySelectorAll('[data-sf-out="cat"]'),
-      img: studio.querySelector('[data-sf-out="img"]')
+      imgs: studio.querySelectorAll('[data-sf-out="img"]')
     };
     var setAll = function (list, text) { Array.prototype.forEach.call(list, function (el) { el.textContent = text; }); };
     var value = function (name) { var f = form.elements[name]; return f ? String(f.value || '').trim() : ''; };
@@ -80,10 +74,9 @@
       var cat = form.querySelector('input[name="cat"]:checked');
       setAll(out.cats, cat ? cat.value : 'Local business');
       var photo = form.querySelector('input[name="scene"]:checked');
-      if (photo && out.img && out.img.getAttribute('src') !== photo.getAttribute('data-src')) {
-        out.img.src = photo.getAttribute('data-src');
-        out.img.alt = '';
-      }
+      if (photo) Array.prototype.forEach.call(out.imgs, function (im) {
+        if (im.getAttribute('src') !== photo.getAttribute('data-src')) { im.src = photo.getAttribute('data-src'); im.alt = ''; }
+      });
     };
     form.addEventListener('input', function () {
       render();
