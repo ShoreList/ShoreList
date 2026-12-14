@@ -115,6 +115,7 @@
     if (!why.length) why.push('Calm, easy conditions');
     /* When the only reason for yellow is that no lifeguard is on duty, say that instead of calling it a moderate hazard */
     var onlyOff = lvl === 1 && off && why.length === 1;
+    if (onlyOff) why.unshift('Calm, easy conditions');
     return { level: ['green', 'yellow', 'red'][lvl], label: ['Green flag', 'Yellow flag', 'Red flag'][lvl], meaning: onlyOff ? (off === 'season' ? 'Outside lifeguard season' : 'No lifeguards on duty') : ['Low hazard', 'Moderate hazard', 'High hazard'][lvl], why: why, off: off, offWhy: off ? OFF[off] : null, onlyOff: !!onlyOff, rip: risk, ripSrc: ripSrc, alert: nws || nwsY || null, incomplete: gaps.length > 0 };
   }
   /* Between sunset and sunrise no lifeguards are on the stands. Without sun times, fall back to 6 PM to 7 AM so the check never turns off. */
@@ -132,11 +133,11 @@
     var t = new Date(d.now), y = t.getFullYear(), md = new Date(y, 5, 0), ld = new Date(y, 8, 1);
     md.setDate(md.getDate() - (md.getDay() + 6) % 7); ld.setDate(1 + (8 - ld.getDay()) % 7);
     if (d.now < new Date(y, 4, md.getDate() - 2).getTime() || d.now >= new Date(y, 8, ld.getDate() + 1).getTime()) return 'season';
-    var dow = t.getDay(), dd = t.getDate(), mo = t.getMonth(), hol = (mo === 4 && dd === md.getDate()) || (mo === 8 && dd === ld.getDate()) || (mo === 6 && dd === 4);
+    var dow = t.getDay(), dd = t.getDate(), mo = t.getMonth(), hol = (mo === 4 && dd === md.getDate()) || (mo === 8 && dd === ld.getDate()) || (mo === 6 && (dd === 4 || (dd === 5 && dow === 1)));
     var close = d.beach && d.beach.id === 'carolina' ? (dow === 0 || dow >= 5 || hol ? 1125 : 1005) : 1020, mins = t.getHours() * 60 + t.getMinutes();
     return mins < 600 || mins >= close ? 'hours' : null;
   }
-  function guardHours(b) { return b && b.id === 'carolina' ? '10 AM to 4:45 PM, or 6:45 PM Friday to Sunday' : '10 AM to 5 PM'; }
+  function guardHours(b) { return b && b.id === 'carolina' ? '10 AM to 4:45 PM, or 6:45 PM Friday to Sunday and holidays' : '10 AM to 5 PM'; }
   function surfNote(d) {
     if (d.waveFt == null) return '';
     var offshore = d.windDir != null && (d.windDir >= 250 || d.windDir <= 20), w = d.wind || 0;
@@ -177,7 +178,7 @@
     var lv = d.flag.level, i = Math.max(0, B.indexOf(d.beach)), ft = d.waveFt != null ? d.waveFt.toFixed(1) + ' ft' : 'low surf';
     var why = d.flag.alert ? 'a National Weather Service ' + d.flag.alert + ' is in effect' : (function (x) { return x.charAt(0).toLowerCase() + x.slice(1); })(d.flag.why.filter(function (x) { return x !== d.flag.offWhy; })[0] || d.flag.why[0] || ''), cold = d.waterF != null && d.waterF < 65, w = Math.round(d.wind || 0), wf = d.waterF != null ? Math.round(d.waterF) + '\u00b0F' : '';
     var off = d.flag.off, nm = d.beach.name;
-    var g = off === 'season' ? ' Lifeguard stands here are fully staffed only from Memorial Day weekend through Labor Day weekend, so do not count on a lifeguard now. Stay in shallow water and never swim alone.'
+    var g = off === 'season' ? ' Lifeguard stands here are fully staffed only from Memorial Day weekend through Labor Day weekend, with fewer or no guards after that, so do not count on a lifeguard now. Stay in shallow water and never swim alone.'
       : off === 'hours' ? ' No lifeguard is on duty right now (stands are staffed ' + guardHours(d.beach) + ' in season), so stay in shallow water and never swim alone.'
       : ' Swim only near a staffed lifeguard stand, and never alone.';
     /* When the only reason for yellow is no lifeguard on duty, describe the conditions and add the lifeguard line */
@@ -233,7 +234,7 @@
   }
   function card(d, noTide, skip) {
     return '<article class="bwc" data-b="' + d.beach.id + '"><header><h3>' + esc(d.beach.name) + '</h3><span class="upd">Updated ' + t12(d.at) + '</span></header>' +
-      '<div class="bwf">' + flagHtml(d) + '<div><b class="fl-' + d.flag.level + '">' + esc(d.flag.label) + '</b><span>' + esc(d.flag.meaning) + ' (estimate)</span><ul>' + d.flag.why.filter(function (x) { return x !== skip; }).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div></div>' +
+      '<div class="bwf">' + flagHtml(d) + '<div><b class="fl-' + d.flag.level + '">' + esc(d.flag.label) + '</b><span>' + esc(d.flag.meaning) + (d.flag.onlyOff ? '' : ' (estimate)') + '</span><ul>' + d.flag.why.filter(function (x) { return x !== skip; }).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div></div>' +
       '<p class="ai" data-ai>' + esc(template(d)) + '</p>' +
       '<dl class="bwg"><div><dt>Air</dt><dd>' + (d.temp != null ? Math.round(d.temp) + '&deg;F' : 'n/a') + '<small>' + esc(wxWord(d.code)) + '</small></dd></div>' +
       '<div><dt>Water</dt><dd>' + (d.waterF != null ? Math.round(d.waterF) + '&deg;F' : 'n/a') + '<small' + (d.waterSrc === 'model estimate' ? ' class="est"' : '') + '>' + (d.waterSrc === 'model estimate' ? 'model estimate' : (d.beach.id === 'wrightsville' ? 'NOAA pier' : 'Wrightsville pier') + (d.noaa && d.noaa.waterAt ? ', ' + t12(d.noaa.waterAt) : '')) + '</small></dd></div>' +
