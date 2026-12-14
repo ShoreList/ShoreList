@@ -483,7 +483,7 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
       <h3>Before you go</h3>
       <div class="pl-rows">
         <a href="/wilmington-weather"><small id="tile-wx">Forecast</small><b>Check the weather</b><span>Hourly and 7-day forecast, plus surf, tides and water temperature for the beaches.</span><u>Wilmington weather &rarr;</u></a>
-        <a href="/events/this-weekend"><small id="tile-ev">Events</small><b>See what is on this weekend</b><span>Concerts, markets and festivals around Wilmington and the beaches.</span><u>This weekend &rarr;</u></a>
+        <a href="/events/this-weekend" id="tile-ev-a"><small id="tile-ev">Events</small><b id="tile-ev-b">See what is on this weekend</b><span>Concerts, markets and festivals around Wilmington and the beaches.</span><u id="tile-ev-u">This weekend &rarr;</u></a>
         <a href="/shore-picks"><small>Food and drink</small><b>Pick where to eat</b><span>Shore Picks is our guide to local restaurants, coffee and bars for the gaps between stops.</span><u>Shore Picks &rarr;</u></a>
       </div>
       <p class="pl-disc">Plans are built by fixed rules from ShoreList data and are suggestions, not bookings. Opening hours, prices and conditions can change, so confirm with each place before you go.</p>
@@ -802,7 +802,7 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
   var evTile='', thinShown=false, wkA='', wkB='';
   function render(plan,mode){
     var h='', credits=[], srcs=[], thin=mode==='ok'&&(plan.thin||plan.late); NUM={};
-    thinShown=thin||!!(plan&&plan.date&&wkA&&(plan.date<wkA||plan.date>wkB)); $('tile-ev').textContent=thinShown||!evTile?'Events':evTile;
+    thinShown=thin||!!(plan&&plan.date&&wkA&&(plan.date<wkA||plan.date>wkB)); $('tile-ev').textContent=thinShown||!evTile?'Events':evTile; var offWk=!!(plan&&plan.date&&wkA&&(plan.date<wkA||plan.date>wkB)); $('tile-ev-a').href=offWk?'/events/by-month':'/events/this-weekend'; $('tile-ev-b').textContent=offWk?'See what is on around your date':'See what is on this weekend'; $('tile-ev-u').innerHTML=offWk?'Events by month &rarr;':'This weekend &rarr;';
     $('result-kicker').textContent=mode==='ok'?'Your day':mode==='index'?'From ShoreList pages':'Sample day';
     $('result-title').textContent=plan.title||'Your Wilmington day';
     if(mode==='down'){
@@ -814,6 +814,7 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
     if(mode==='ok'&&plan.photo){credits.push(plan.photo);h+='<figure class="pl-ph"><img src="'+esc(plan.photo.src)+'" alt="'+esc(plan.photo.alt||'')+'" width="1200" height="600" decoding="async"/></figure>';}
     if(mode==='ok'&&!thin){numbers(plan);h+=stats(plan)+sky(plan);}
     if(thin&&plan.date&&(!plan.reason||plan.reason==='date'))h+='<button class="pl-btn pl-next" type="button" id="btn-next">Find the next day that works</button>';
+    if(thin&&plan.date&&FIX[plan.reason])h+='<button class="pl-btn pl-next" type="button" id="btn-fix">'+FIX[plan.reason][0]+'</button>';
     var map=mode==='ok'&&!thin?route(plan):'', lst='';
     if((plan.items||[]).length){
       lst+='<ol class="pl-days">';
@@ -831,7 +832,7 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
     }
     h+=map?'<div class="pl-body">'+lst+map+'</div>':lst;
     if(credits.length)h+='<p class="pl-credits">'+(credits.length>1?'Photos: ':'Photo: ')+credits.map(function(x){return esc(x.by)+', <a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.lic)+'<span class="vh"> (opens in a new tab)</span></a>';}).join('; ')+'</p>';
-    if(srcs.length)h+='<p class="pl-srcs">Sources: '+srcs.map(esc).join('; ')+'.</p>';
+    if(srcs.length)h+='<p class="pl-srcs">'+srcs.map(esc).join('. ')+'.</p>';
     $('result-content').innerHTML=h;
     lastPlan=plan; $('btn-ics').hidden=!(mode==='ok'&&!thin&&(plan.items||[]).filter(function(it){return toMin(it.time)!=null;}).length>1);
     d.querySelectorAll('.pl-sky a,.pl-map a').forEach(function(a){
@@ -846,6 +847,7 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
     $('result-status').textContent=thin?plan.narrative:mode==='ok'?'Your day is ready.':mode==='index'?'This plan is built from ShoreList pages and listings.':'Schedules could not be loaded. A sample day is shown instead.';
     var r=$('btn-retry'); if(r)r.addEventListener('click',function(){build();});
     var nx=$('btn-next'); if(nx)nx.addEventListener('click',function(){nextDay(plan.date,nx);});
+    var fx=$('btn-fix'); if(fx)fx.addEventListener('click',function(){FIX[plan.reason][1](); paint(); build();});
     try{$('result-title').focus({preventScroll:true});}catch(e){}
   }
   function loading(){
@@ -867,6 +869,8 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
     }).catch(function(){render(SAMPLE,'down');});
   }
   /* Try the next seven days with the same picks and open the first one that makes a real day. */
+  /* A plan that cannot be built says why, and offers the one change that makes it work. */
+  var FIX={'area-rain':['Plan downtown instead',function(){press('area','downtown');}],'winter-morning':['Plan downtown instead',function(){press('area','downtown');}],'free-rain':['Include paid stops',function(){press('budget','any');}],'walk-rain':['Plan with a car',function(){press('move','car');}]};
   function nextDay(from,btn){
     btn.disabled=true; btn.textContent='Checking the next few days'; $('result-status').textContent='Checking the next few days.';
     var i=0, step=function(){
