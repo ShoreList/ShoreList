@@ -338,7 +338,7 @@ ${aiNote}
 <p class="pp-town">${esc(i.house && rooms.get(i.room) ? 'Gear and Home: ' + rooms.get(i.room).name : townName)}</p>
 <h1>${esc(plain(i.name))}</h1>
 <p class="pp-price" id="ppPrice">${shown}</p>
-${price >= FREE_SHIP ? '<p class="pp-free">Free US shipping</p>\n' : ''}${i.meta ? `<p class="pp-lede">${esc(plain(i.meta))}</p>` : ''}
+${price >= FREE_SHIP && !i.digital ? '<p class="pp-free">Free US shipping</p>\n' : ''}${i.meta ? `<p class="pp-lede">${esc(plain(i.meta))}</p>` : ''}
 <div class="pp-pick" data-slbag-pick data-handle="${esc(handle)}" data-name="${esc(plain(i.name))}" data-img="${esc(i.img)}">
 ${optionHtml}
 ${pairAboveButton ? `<div class="pp-pair">${pairHtml}</div>\n` : ''}<p><a class="nav-book buy" href="${esc(buy)}" data-handle="${esc(handle)}" rel="noopener">${esc(buyLabel)}</a></p>

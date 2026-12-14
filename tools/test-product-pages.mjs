@@ -97,8 +97,8 @@ if (/<loc>https:\/\/shorelist\.myshopify\.com/.test(sm)) bad('sitemap lists a Sh
 // Sizes listed without JavaScript use one inch mark, as the facts list does (11 x 14 in), never Shopify's mix of " and ″.
 for (const f of fs.readdirSync('shop/products').filter((n) => n.endsWith('.html'))) {
   const opts = fs.readFileSync(`shop/products/${f}`, 'utf8').match(/<div class="tp-opts">[\s\S]*?<\/div>/);
-  if (opts && /\d\s*(?:&quot;|"|″|”)/.test(opts[0])) bad(`${f}: option sizes use inch mark characters instead of "in"`);
-  if (opts && /\d\s*×\s*\d/.test(opts[0])) bad(`${f}: option sizes use × instead of x`);
+  if (opts && /\d\s*(?:&quot;|"|″|”|''|’)/.test(opts[0])) bad(`${f}: option sizes use inch mark characters instead of "in"`);
+  if (opts && /\d\s*(?:&quot;|"|″|”|''|’)?\s*×/.test(opts[0])) bad(`${f}: option sizes use × instead of x`);
 }
 // The size label helper itself, on the shapes Shopify sends.
 {
