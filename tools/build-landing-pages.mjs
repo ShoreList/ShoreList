@@ -136,16 +136,16 @@ const winterList = winterEvents.map((e) => `<li><a href="/events/${esc(e.id)}">$
 const winterBody = `
 <p>Winter is the off season in Wilmington and at the beaches. The beach towns go quiet, but the battleship, Airlie Gardens, Fort Fisher and the downtown stages stay open. Here is what is open, what is closed, and what is on the calendar for January and February. Event dates were last refreshed ${esc(events.updated)}, and the park hours below were checked ${CHECK}.</p>
 <h2>Open all winter, checked December 14, 2026</h2>
-<p><strong>Battleship North Carolina:</strong> open 365 days a year, 8 a.m. to 5 p.m., federal holidays included, and from noon on Christmas Day. From January 1, 2027, admission is $18 for adults, $14 for seniors and military, and $10 for children.</p>
-<p><strong>Airlie Gardens:</strong> 300 Airlie Road, open 9 a.m. to 5 p.m. with last admission at 4:30 p.m. It closes at 4 p.m. from December 1 to 21, and is closed December 24 to 27, New Year's Day, and Mondays in January and February. Admission is $10 for adults and $3 for ages 4 to 12, parking included. See the <a href="/guides/airlie-gardens-airlie-oak-wilmington-nc">Airlie Gardens guide</a>.</p>
-<p><strong>Fort Fisher State Historic Site:</strong> 1610 Fort Fisher Blvd. South, Kure Beach. Open Tuesday to Saturday, 9 a.m. to 5 p.m., closed Sunday, Monday and state holidays. Admission is free.</p>
-<p><strong>Wilmington Riverwalk:</strong> free and open year round along the river downtown. See the <a href="/guides/wilmington-riverwalk">Riverwalk guide</a>.</p>
-<p>Sources: <a href="https://battleshipnc.com/faqs/" rel="noopener">Battleship North Carolina FAQ</a>; <a href="https://www.wect.com/2026/12/02/battleship-north-carolina-raise-admission-prices-2027/" rel="noopener">WECT, December 2, 2026</a>; <a href="https://airliegardens.org/plan-your-visit" rel="noopener">Airlie Gardens, plan your visit</a>; <a href="https://historicsites.nc.gov/all-sites/fort-fisher/plan-your-visit" rel="noopener">NC Historic Sites, Fort Fisher</a>.</p>
+<p style="margin:0 0 14px"><strong>Battleship North Carolina:</strong> open 365 days a year, 8 a.m. to 5 p.m., federal holidays included, and from noon on Christmas Day. From January 1, 2027, admission is $18 for adults, $14 for seniors and military, and $10 for children.</p>
+<p style="margin:0 0 14px"><strong>Airlie Gardens:</strong> 300 Airlie Road, open 9 a.m. to 5 p.m. with last admission at 4:30 p.m. It closes at 4 p.m. from December 1 to 21, and is closed December 24 to 27, New Year's Day, and Mondays in January and February. Admission is $10 for adults and $3 for ages 4 to 12, parking included. See the <a href="/guides/airlie-gardens-airlie-oak-wilmington-nc">Airlie Gardens guide</a>.</p>
+<p style="margin:0 0 14px"><strong>Fort Fisher State Historic Site:</strong> 1610 Fort Fisher Blvd. South, Kure Beach. Open Tuesday to Saturday, 9 a.m. to 5 p.m., closed Sunday, Monday and state holidays. Admission is free.</p>
+<p style="margin:0 0 14px"><strong>Wilmington Riverwalk:</strong> free and open year round along the river downtown. See the <a href="/guides/wilmington-riverwalk">Riverwalk guide</a>.</p>
+<p style="margin:0 0 14px">Sources: <a href="https://battleshipnc.com/faqs/" rel="noopener">Battleship North Carolina FAQ</a>; <a href="https://www.wect.com/2026/12/02/battleship-north-carolina-raise-admission-prices-2027/" rel="noopener">WECT, December 2, 2026</a>; <a href="https://airliegardens.org/plan-your-visit" rel="noopener">Airlie Gardens, plan your visit</a>; <a href="https://historicsites.nc.gov/all-sites/fort-fisher/plan-your-visit" rel="noopener">NC Historic Sites, Fort Fisher</a>.</p>
 <h2>What is closed</h2>
 <p>${esc(aquarium.name)}, ${esc(aquarium.address)}. ${esc(aquarium.hours)}</p>
 <h2>Beach walks</h2>
-<p>${esc(fort.name)}, ${esc(fort.address)}. ${esc(fort.hours)}</p>
-<p>Carolina Beach State Park marina, checked ${CHECK}: ${esc(statePark.hours)}</p>
+<p style="margin:0 0 14px">${esc(fort.name)}, ${esc(fort.address)}. ${esc(fort.hours)}</p>
+<p style="margin:0 0 14px">Carolina Beach State Park marina, checked ${CHECK}: ${esc(statePark.hours)}</p>
 <h2>Shows and events in January and February</h2>
 <p>These are the January and February 2027 dates on the ShoreList events calendar. Confirm each one on its event page before you buy tickets.</p>
 <ul>${winterList}</ul>
