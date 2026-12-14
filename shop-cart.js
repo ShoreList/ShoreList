@@ -822,9 +822,11 @@
   var price = document.getElementById('ppPrice');
   var head = document.querySelector('.ev-nav');
   var area = cta.closest ? cta.closest('[data-slbag-pick]') : null;
-  var waitWord = cta.textContent.replace(/\s+/g, ' ').trim() || 'View options';
-  document.body.appendChild(bar);
-  document.body.classList.add('pp-barpad');
+  /* While the picker loads a tap only brings it into view, so the label stays neutral there. */
+  var waitWord = area ? 'View options' : (cta.textContent.replace(/\s+/g, ' ').trim() || 'View options');
+  /* Right after the buy area in reading order, so keyboard and screen-reader users meet it next to the product. */
+  var buy = cta.closest ? cta.closest('.pp-buy') : null;
+  if (buy && buy.parentNode) buy.parentNode.insertBefore(bar, buy.nextSibling); else document.body.appendChild(bar);
   function picker() { return document.querySelector('.pp-buy .slbag-inl'); }
   function goBtn(pk) { return pk && pk.querySelector('.slbag-go[data-add]'); }
   function priceText() { return price ? price.textContent.replace(/\s+/g, ' ').trim() : ''; }
@@ -862,8 +864,10 @@
       else if (pk && nextOpt(pk)) nextOpt(pk).focus({ preventScroll: true });
       else if (area) focusArea(area);
     }
-    bar.hidden = hide;
-    document.documentElement.classList.toggle('pp-barup', !hide);
+    if (bar.hidden !== hide) {
+      bar.hidden = hide;
+      document.documentElement.classList.toggle('pp-barup', !hide);
+    }
   }
   bar.addEventListener('click', function () {
     var pk = picker(), go = goBtn(pk);

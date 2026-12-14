@@ -191,23 +191,76 @@ for (const f of fs.readdirSync('shop/products').filter((x) => x.endsWith('.html'
   const h = f.replace(/\.html$/, '');
   if (!sets_primary(h) && fs.readFileSync(`shop/products/${f}`, 'utf8').includes('data-slbag-set=')) bad(`${h}: set button on a page outside any set`);
 }
-// Mobile buy bar: a real button that keeps shoppers on ShoreList (no off-site jump while the picker exists or loads).
+// Mobile buy bar, run for real on a stub page: it must never leave ShoreList while the on-page picker exists or loads.
 {
   const js = fs.readFileSync('shop-cart.js', 'utf8');
   const at = js.indexOf('/* Mobile product pages: a fixed buy bar');
-  const blk = at < 0 ? '' : js.slice(at);
-  if (!blk) bad('shop-cart.js: mobile buy bar block is missing');
+  if (at < 0) bad('shop-cart.js: mobile buy bar block is missing');
   else {
-    if (!/createElement\('button'\)/.test(blk) || !/\.type = 'button'/.test(blk)) bad('buy bar is not a type=button element');
-    if (/location\.(assign|href\s*=|replace)/.test(blk)) bad('buy bar navigates away from ShoreList');
-    if (!/\[data-slbag-pick\]/.test(blk)) bad('buy bar does not wait for the on-page picker');
+    const src = js.slice(at);
+    const css = fs.readFileSync('shop-product.css', 'utf8');
+    if (!/\.pp-buybar:focus-visible\{[^}]*!important/.test(css)) bad('buy bar focus ring can be overridden by tokens.css');
+    const run = (opt) => {
+      const log = [];
+      const el = (name, o = {}) => {
+        const e = Object.assign({ name, isConnected: true, disabled: false, textContent: '', attrs: {}, bottom: 500,
+          parentNode: null, kids: {}, groups: [], up: {},
+          getBoundingClientRect() { return { bottom: this.bottom }; },
+          click() { log.push('click:' + name); }, focus() { log.push('focus:' + name); doc.activeElement = this; },
+          scrollIntoView() { log.push('scroll:' + name); },
+          setAttribute(k, v) { this.attrs[k] = v; }, hasAttribute(k) { return k in this.attrs; },
+          closest(sel) { return this.up[sel] || null; },
+          querySelector(sel) { return this.kids[sel] || null; }, querySelectorAll(sel) { return sel === '[role="group"]' ? this.groups : []; },
+          insertBefore(n) { log.push('insert:' + n.className); },
+          classList: { add(c) { log.push('class+' + c + ':' + name); }, remove() {}, toggle() {} } }, o);
+        return e;
+      };
+      const area = el('area'), buy = el('buy'); buy.parentNode = el('grid');
+      const cta = el('cta', { textContent: 'Add to cart', bottom: opt.ctaBottom ?? -100,
+        up: Object.assign({ '.pp-buy': buy }, opt.noArea ? {} : { '[data-slbag-pick]': area }) });
+      let pk = null;
+      if (opt.go) {
+        const grp = el('group'), optS = el('opt-S', { up: { '[role="group"]': grp } });
+        grp.kids = { '.slbag-opt:not([disabled])': optS };
+        const go = el('go', { disabled: opt.go === 'disabled' || opt.go === 'soldout', textContent: opt.go === 'soldout' ? 'Sold out' : (opt.go === 'disabled' ? 'Choose a size' : 'Add to bag · $48'), bottom: opt.goBottom ?? -100 });
+        pk = el('picker', { kids: { '.slbag-go[data-add]': go, '.slbag-opt:not([disabled])': optS }, groups: [grp] });
+      }
+      let bar = null, handlers = {};
+      const doc = { activeElement: null,
+        querySelector(sel) { return { '.pp-buy a.nav-book.buy': cta, '.ev-nav': el('nav', { bottom: 64 }), '.pp-buy .slbag-inl': pk }[sel] || null; },
+        getElementById(id) { return id === 'ppPrice' ? { textContent: '$48' } : null; },
+        createElement() { bar = el('bar', { hidden: false, addEventListener(t, f) { handlers[t] = f; } }); return bar; },
+        addEventListener() {}, body: { appendChild(n) { log.push('append:' + n.className); } },
+        documentElement: { classList: { toggle() {} } } };
+      const win = { matchMedia: (q) => ({ matches: /max-width/.test(q), addEventListener() {} }), addEventListener() {},
+        location: { assign() { log.push('LEFT SITE'); }, set href(v) { log.push('LEFT SITE'); } }, open() { log.push('LEFT SITE'); } };
+      vm.runInNewContext(src, { document: doc, window: win, location: win.location, requestAnimationFrame: (f) => f(), setTimeout: () => 0 });
+      const shown = !bar.hidden, label = bar.textContent;
+      if (handlers.click) handlers.click();
+      return { log, shown, label, bar };
+    };
+    const off = (r) => r.log.includes('LEFT SITE') || r.log.includes('click:cta');
+    let r = run({});
+    if (off(r)) bad('buy bar leaves ShoreList while the picker loads');
+    if (!r.log.includes('scroll:area') || !r.log.includes('focus:area')) bad('buy bar does not bring the loading picker into view');
+    if (r.label !== 'View options, $48') bad(`buy bar loading label is "${r.label}"`);
+    if (!r.log.includes('insert:pp-buybar')) bad('buy bar is not placed after the buy area');
+    r = run({ go: 'ready' });
+    if (off(r) || !r.log.includes('click:go')) bad('buy bar does not add the chosen size to the bag');
+    if (r.label !== 'Add to bag, $48') bad(`buy bar ready label is "${r.label}"`);
+    r = run({ go: 'disabled' });
+    if (off(r) || !r.log.includes('scroll:picker') || !r.log.includes('focus:opt-S') || !r.log.includes('class+pp-nudge:group')) bad('buy bar does not lead to the size to choose');
+    if (r.label !== 'Choose a size, $48') bad(`buy bar choose label is "${r.label}"`);
+    if (run({ go: 'soldout' }).shown) bad('buy bar shows on a sold out product');
+    if (run({ go: 'ready', goBottom: 300 }).shown) bad('buy bar shows while the Add to bag button is on screen');
+    if (!run({ go: 'ready', goBottom: 40 }).shown) bad('buy bar hides while the Add to bag button is under the header');
+    r = run({ noArea: true });
+    if (r.log.includes('LEFT SITE') || !r.log.includes('click:cta')) bad('buy bar on a page with no picker does not use the page link');
   }
-  const css = fs.readFileSync('shop-product.css', 'utf8');
-  if (!/\.pp-buybar:focus-visible\{[^}]*!important/.test(css)) bad('buy bar focus ring can be overridden by tokens.css');
-  for (const h of items.map((x) => handleOf(x.url))) {
-    const f = `shop/products/${h}.html`;
-    if (!fs.existsSync(f)) continue;
-    const page = fs.readFileSync(f, 'utf8');
+  // Every product page keeps its buy link inside the on-page picker, so the bar never needs to leave the site.
+  for (const f of fs.readdirSync('shop/products').filter((x) => x.endsWith('.html'))) {
+    const h = f.replace(/\.html$/, '');
+    const page = fs.readFileSync(`shop/products/${f}`, 'utf8');
     const at2 = page.indexOf('class="nav-book buy"');
     if (at2 < 0) continue;
     const pick = page.lastIndexOf('data-slbag-pick', at2);
