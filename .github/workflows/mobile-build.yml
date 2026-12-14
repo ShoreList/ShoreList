@@ -98,6 +98,7 @@ jobs:
           shoot_url "place?id=wilmington-walking-tours" place-tour-dark
           shoot_url "place?id=wrightsville-beach" place-beach-dark
           shoot_url "book?tour=wwt-original&place=wilmington-walking-tours" book-dark
+          shoot_url "book?tour=wwt-original&place=wilmington-walking-tours&at=end" book-end-dark
           xcrun simctl ui "$DEVICE" appearance light
           shoot_url "book?tour=wwt-original&place=wilmington-walking-tours" book-light
           # The page's console, as Capacitor logs it, for anything the shots can't show.

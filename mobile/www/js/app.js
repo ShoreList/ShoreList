@@ -612,7 +612,11 @@ function route(url) {
     else if (tab === 'place' && u.searchParams.get('id')) { stack.length = 0; showDetail(placeScreen(u.searchParams.get('id'))); }
     else if (tab === 'book' && u.searchParams.get('tour')) {
       stack.length = 0;
-      (state.tours.size ? Promise.resolve() : loadTours()).then(() => showDetail(bookScreen(u.searchParams.get('tour'), u.searchParams.get('place') || '')));
+      (state.tours.size ? Promise.resolve() : loadTours()).then(() => {
+        showDetail(bookScreen(u.searchParams.get('tour'), u.searchParams.get('place') || ''));
+        // at=end opens at the checkout bar, for the simulator shots of the bottom of the screen.
+        if (u.searchParams.get('at') === 'end') requestAnimationFrame(() => window.scrollTo(0, document.documentElement.scrollHeight));
+      });
     }
     else if (TABS.includes(tab)) go(tab);
   } catch { /* ignore malformed links */ }
