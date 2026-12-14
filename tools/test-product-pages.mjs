@@ -191,6 +191,32 @@ for (const f of fs.readdirSync('shop/products').filter((x) => x.endsWith('.html'
   const h = f.replace(/\.html$/, '');
   if (!sets_primary(h) && fs.readFileSync(`shop/products/${f}`, 'utf8').includes('data-slbag-set=')) bad(`${h}: set button on a page outside any set`);
 }
+// Mobile buy bar: a real button that keeps shoppers on ShoreList (no off-site jump while the picker exists or loads).
+{
+  const js = fs.readFileSync('shop-cart.js', 'utf8');
+  const at = js.indexOf('/* Mobile product pages: a fixed buy bar');
+  const blk = at < 0 ? '' : js.slice(at);
+  if (!blk) bad('shop-cart.js: mobile buy bar block is missing');
+  else {
+    if (!/createElement\('button'\)/.test(blk) || !/\.type = 'button'/.test(blk)) bad('buy bar is not a type=button element');
+    if (/location\.(assign|href\s*=|replace)/.test(blk)) bad('buy bar navigates away from ShoreList');
+    if (!/\[data-slbag-pick\]/.test(blk)) bad('buy bar does not wait for the on-page picker');
+  }
+  const css = fs.readFileSync('shop-product.css', 'utf8');
+  if (!/\.pp-buybar:focus-visible\{[^}]*!important/.test(css)) bad('buy bar focus ring can be overridden by tokens.css');
+  for (const h of items.map((x) => handleOf(x.url))) {
+    const f = `shop/products/${h}.html`;
+    if (!fs.existsSync(f)) continue;
+    const page = fs.readFileSync(f, 'utf8');
+    const at2 = page.indexOf('class="nav-book buy"');
+    if (at2 < 0) continue;
+    const pick = page.lastIndexOf('data-slbag-pick', at2);
+    // Inside means the picker's div is still open at the link: count div opens and closes between them.
+    let depth = pick < 0 ? 0 : 1;
+    if (pick >= 0) for (const t of page.slice(pick, at2).match(/<\/?div\b/g) || []) { depth += t === '<div' ? 1 : -1; if (depth < 1) break; }
+    if (depth < 1) bad(`${h}: buy link sits outside the on-page picker`);
+  }
+}
 if (fails.length) {
   console.error(fails.join('\n'));
   process.exit(1);

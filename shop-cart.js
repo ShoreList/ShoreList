@@ -808,8 +808,8 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { mountAll(); showSetButtons(); }); else { mountAll(); showSetButtons(); }
 })();
 /* Mobile product pages: a fixed buy bar only after the buy button has scrolled away. It is out of flow, so it does not
-   move the page. It keeps the shopper on ShoreList: it adds the chosen size to the bag, or brings the picker (or, while
-   the picker loads, the buy area) back into view. Only a page with no picker at all uses its own buy link. */
+   move the page. It never leaves ShoreList: it adds the chosen size to the bag, or brings the picker (or, while the
+   picker loads, the buy area) back into view. Only a page with no picker area at all uses its own buy link. */
 (function () {
   var cta = document.querySelector('.pp-buy a.nav-book.buy');
   if (!cta || !window.matchMedia) return;
@@ -821,14 +821,30 @@
   bar.hidden = true;
   var price = document.getElementById('ppPrice');
   var head = document.querySelector('.ev-nav');
+  var area = cta.closest ? cta.closest('[data-slbag-pick]') : null;
+  var waitWord = cta.textContent.replace(/\s+/g, ' ').trim() || 'View options';
   document.body.appendChild(bar);
   document.body.classList.add('pp-barpad');
   function picker() { return document.querySelector('.pp-buy .slbag-inl'); }
   function goBtn(pk) { return pk && pk.querySelector('.slbag-go[data-add]'); }
   function priceText() { return price ? price.textContent.replace(/\s+/g, ' ').trim() : ''; }
+  function glide(el) { el.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'center' }); }
+  /* The first option still to choose; if every group has a choice (an option is sold out), the first open option. */
+  function nextOpt(pk) {
+    var groups = pk.querySelectorAll('[role="group"]'), next = null;
+    for (var i = 0; i < groups.length && !next; i++) {
+      if (!groups[i].querySelector('.slbag-opt[aria-pressed="true"]')) next = groups[i].querySelector('.slbag-opt:not([disabled])');
+    }
+    return next || pk.querySelector('.slbag-opt:not([disabled])');
+  }
+  /* Focus that can survive the picker re-rendering: the area itself, made focusable from script only. */
+  function focusArea(el) {
+    if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
+    el.focus({ preventScroll: true });
+  }
   function paint() {
     var pk = picker(), go = goBtn(pk), p = priceText();
-    var word = go ? (go.disabled ? go.textContent.replace(/\s+/g, ' ').trim() : 'Add to bag') : 'View options';
+    var word = go ? (go.disabled ? go.textContent.replace(/\s+/g, ' ').trim() : 'Add to bag') : waitWord;
     var text = p && !/^sold out$/i.test(word) ? word + ', ' + p : word;
     if (bar.textContent !== text) bar.textContent = text;
     return go || cta;
@@ -838,26 +854,28 @@
     var top = head ? Math.max(0, head.getBoundingClientRect().bottom) : 0;
     var gone = !target.isConnected || target.getBoundingClientRect().bottom <= Math.max(8, top);
     var soldOut = target !== cta && target.disabled && /^\s*sold out\s*$/i.test(target.textContent || '');
-    bar.hidden = !mq.matches || !gone || soldOut;
-    document.documentElement.classList.toggle('pp-barup', !bar.hidden);
+    var hide = !mq.matches || !gone || soldOut;
+    /* Never drop keyboard focus to the page when the bar hides under it. */
+    if (hide && !bar.hidden && document.activeElement === bar) {
+      var pk = picker(), go = goBtn(pk);
+      if (go && !go.disabled) go.focus({ preventScroll: true });
+      else if (pk && nextOpt(pk)) nextOpt(pk).focus({ preventScroll: true });
+      else if (area) focusArea(area);
+    }
+    bar.hidden = hide;
+    document.documentElement.classList.toggle('pp-barup', !hide);
   }
   bar.addEventListener('click', function () {
     var pk = picker(), go = goBtn(pk);
     if (!go) {
-      /* Picker still loading: bring the buy area into view rather than leave ShoreList. Otherwise use the page's own
-         link, so its click handlers (attribution) still run; assign() is only the last resort. */
-      var hold = cta.isConnected && cta.closest ? cta.closest('[data-slbag-pick]') : null;
-      if (hold) { hold.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'center' }); cta.focus({ preventScroll: true }); return; }
-      if (cta.isConnected) { cta.click(); return; }
-      window.location.assign(cta.href); return;
+      /* Picker still loading: bring the buy area into view; the picker mounts there. */
+      var spot = area || document.querySelector('.pp-buy');
+      if (area || !cta.isConnected) { if (spot) { glide(spot); focusArea(spot); } return; }
+      cta.click(); return;
     }
     if (!go.disabled) { go.click(); return; }
-    pk.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'center' });
-    var groups = pk.querySelectorAll('[role="group"]'), next = null;
-    for (var i = 0; i < groups.length && !next; i++) {
-      if (!groups[i].querySelector('.slbag-opt[aria-pressed="true"]')) next = groups[i].querySelector('.slbag-opt:not([disabled])');
-    }
-    if (!next) next = pk.querySelector('.slbag-opt:not([disabled])');
+    glide(pk);
+    var next = nextOpt(pk);
     if (next) {
       next.focus({ preventScroll: true });
       /* A tap does not show a focus ring, so mark the options to choose from for a moment. */
