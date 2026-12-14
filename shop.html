@@ -238,6 +238,13 @@ body.shop #top #heroShop:focus-visible{outline:2px solid #f4f1ea;outline-offset:
 body.shop #top .shop-coast-utilities{grid-area:utilities;display:flex;align-items:center;flex-wrap:wrap;gap:0 18px;box-sizing:border-box;width:min(100%,1280px);margin:auto;padding:10px max(14px,var(--gut,20px));border-bottom:1px solid #d8cbb6}
 body.shop #top .shop-coast-utilities .shop-trust{margin:0;color:#0e1f33}
 body.shop #top .shop-coast-utilities .sbtn,body.shop #top .shop-coast-utilities .shop-welcome-inline{min-height:44px;display:inline-flex;align-items:center;margin:0;padding:0;color:#0e1f33;border:0;background:transparent;letter-spacing:normal;text-transform:none;text-decoration:underline;text-underline-offset:3px;font-size:.85rem;line-height:1.2}
+/* Signup invitation stays in the utility row, after featured products. */
+body.shop #top .shop-coast-utilities .shop-welcome-inline{flex:0 1 auto;flex-direction:column;justify-content:center;align-items:flex-start;gap:2px;box-sizing:border-box;max-width:100%;min-height:44px;margin:4px 0;padding:6px 11px;border:1px solid #8badb0;border-radius:12px;background:#e1efee;color:#143c55;text-decoration:none;font-weight:650}
+body.shop #top .shop-coast-utilities .shop-welcome-label{text-decoration:underline;text-underline-offset:3px}
+body.shop #top .shop-coast-utilities .shop-welcome-note{color:#355265;font-size:.78rem;font-weight:400}
+body.shop #top .shop-coast-utilities .shop-welcome-inline:focus-visible{outline:2px solid #15636e;outline-offset:2px}
+@media(hover:hover) and (pointer:fine){body.shop #top .shop-coast-utilities .shop-welcome-inline:hover{border-color:#15636e;background:#d8eded}}
+@media(forced-colors:active){body.shop #top .shop-coast-utilities .shop-welcome-inline{border-color:LinkText}}
 body.shop #top #featured{grid-area:start;scroll-margin-top:100px}
 @media (min-width:900px){body.shop #top .hero-in{grid-template-rows:minmax(405px,auto) auto auto}}
 @media (max-width:899px){
@@ -1278,19 +1285,6 @@ body.shop .cpal{display:none!important}
 }
 </style>
 <!-- /SHOP FIRST-SCREEN EDIT -->
-
-<style id="shop-welcome-styles">
-[data-shop-welcome][hidden]{display:none!important}
-[data-shop-welcome]{position:fixed;z-index:12;inset-inline-end:max(12px,env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));width:min(17rem,calc(100% - 24px));box-sizing:border-box;padding:7px 46px 9px 13px;border:1px solid #88aaad;border-radius:16px;background:linear-gradient(140deg,#fbfdfc,#e1efee);color:#152f44;box-shadow:0 8px 24px #0e1f332c;font:400 .875rem/1.35 system-ui,sans-serif}
-[data-shop-welcome] p{margin:0}
-[data-shop-welcome] .shop-welcome-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-[data-shop-welcome] a{min-height:44px;display:inline-flex;align-items:center;color:#143c55;text-underline-offset:3px;font-weight:650}
-[data-shop-welcome] button{position:absolute;top:4px;right:4px;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:22px;background:transparent;color:#152f44;font:500 1.35rem/1 system-ui,sans-serif;cursor:pointer}
-[data-shop-welcome] button:hover{background:#cfe5e4}
-[data-shop-welcome] :is(button,a):focus-visible{outline:2px solid #15636e;outline-offset:2px}
-@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){[data-shop-welcome]{background:#f4f1ea;box-shadow:none;border:2px solid #152f44}}
-@media(forced-colors:active){[data-shop-welcome]{background:Canvas;color:CanvasText;box-shadow:none;border-color:CanvasText}[data-shop-welcome] a{color:LinkText}[data-shop-welcome] button{color:ButtonText}}
-</style>
 </head>
 <body class="shop">
 <aside class="sl-sale" aria-label="Shop offer"><span data-code="xmas-card">Instant gift card by email, no shipping wait. <a href="#gift-card">Send a gift card</a></span></aside>
@@ -1418,7 +1412,7 @@ body.shop .cpal{display:none!important}
       <p class="shop-trust">Free Shipping $75+ <span aria-hidden="true">&middot;</span> 10% Off Coastal Pairs<span class="trust-gc"> <span aria-hidden="true">&middot;</span> Instant Gift Cards</span></p>
       <a class="sbtn ghost" href="#gift-card">Send a Gift Card</a>
       <a class="sbtn ghost" href="/shop/books">Shop Books</a>
-      <a class="shop-welcome-inline" href="#drops">First visit? Request a 10% welcome code and coastal updates</a>
+      <a class="shop-welcome-inline" href="#drops"><span class="shop-welcome-label">Request a 10% welcome code</span><span class="shop-welcome-note">Optional shop emails. One eligible order.</span></a>
     </div>
   </div>
 </header>
@@ -1920,40 +1914,5 @@ body.shop .cpal{display:none!important}
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://shorelist.net/#org","name":"ShoreList","url":"https://shorelist.net/","logo":"https://shorelist.net/icons/icon-512.png","areaServed":"Wilmington, North Carolina"},{"@type":"Brand","@id":"https://shorelist.net/shop#brand","name":"ShoreList"},{"@type":"CollectionPage","@id":"https://shorelist.net/shop#page","url":"https://shorelist.net/shop","name":"The ShoreList Shop","description":"Wilmington NC souvenirs, embroidered crewnecks, caps, totes and art prints designed for Wrightsville Beach, Carolina Beach and Kure Beach, made to order.","isPartOf":{"@id":"https://shorelist.net/#org"},"mainEntity":{"@id":"https://shorelist.net/shop#start"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://shorelist.net/"},{"@type":"ListItem","position":2,"name":"Shop","item":"https://shorelist.net/shop"}]}},{"@type":"ItemList","@id":"https://shorelist.net/shop#start","name":"Start here","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"Product","name":"Wrightsville Beach Crewneck, Sloop Embroidery","image":"https://cdn.shopify.com/s/files/1/0686/5213/8580/files/180126218099143496_2048.jpg?v=1795318122","url":"https://shorelist.myshopify.com/products/the-sloop-embroidered-crewneck-wrightsville-beach","brand":{"@id":"https://shorelist.net/shop#brand"},"offers":{"@type":"Offer","price":"72","priceCurrency":"USD","url":"https://shorelist.myshopify.com/products/the-sloop-embroidered-crewneck-wrightsville-beach"}}},{"@type":"ListItem","position":2,"item":{"@type":"Product","name":"Kure Beach Blue Crab Embroidered Crewneck","image":"https://cdn.shopify.com/s/files/1/0686/5213/8580/files/17367446352125890490_2048.jpg?v=1795668925","url":"https://shorelist.myshopify.com/products/the-blue-crab-embroidered-crewneck-kure-beach","brand":{"@id":"https://shorelist.net/shop#brand"},"offers":{"@type":"Offer","price":"72","priceCurrency":"USD","url":"https://shorelist.myshopify.com/products/the-blue-crab-embroidered-crewneck-kure-beach"}}},{"@type":"ListItem","position":3,"item":{"@type":"Product","name":"Airlie Oak Art Print, Wilmington NC","image":"https://cdn.shopify.com/s/files/1/0686/5213/8580/files/18372799870615515575_2048.jpg","url":"https://shorelist.myshopify.com/products/airlie-oak-framed-art-print-wrightsville-beach-and-wilmington","brand":{"@id":"https://shorelist.net/shop#brand"},"offers":{"@type":"Offer","price":"84","priceCurrency":"USD","url":"https://shorelist.myshopify.com/products/airlie-oak-framed-art-print-wrightsville-beach-and-wilmington"}}},{"@type":"ListItem","position":4,"item":{"@type":"Product","name":"Wrightsville Beach Hoodie, Varsity Fleece","image":"https://cdn.shopify.com/s/files/1/0686/5213/8580/files/2994141325846479500_2048.jpg?v=1795827218","url":"https://shorelist.myshopify.com/products/wrightsville-beach-hoodie-varsity","brand":{"@id":"https://shorelist.net/shop#brand"},"offers":{"@type":"Offer","price":"73","priceCurrency":"USD","url":"https://shorelist.myshopify.com/products/wrightsville-beach-hoodie-varsity"}}},{"@type":"ListItem","position":5,"item":{"@type":"Product","name":"Wrightsville Beach T-Shirt, Varsity Tee","image":"https://cdn.shopify.com/s/files/1/0686/5213/8580/files/17468496152942394856_2048.jpg?v=1795827478","url":"https://shorelist.myshopify.com/products/wrightsville-beach-tee-varsity","brand":{"@id":"https://shorelist.net/shop#brand"},"offers":{"@type":"Offer","price":"41","priceCurrency":"USD","url":"https://shorelist.myshopify.com/products/wrightsville-beach-tee-varsity"}}}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What can I buy in the ShoreList Shop?","acceptedAnswer":{"@type":"Answer","text":"The shop is two stores in one bag. ShoreList Originals are our own embroidered and printed apparel, home goods, beach gear and can coolers, designed for Wilmington, Wrightsville Beach, Carolina Beach and Kure Beach and made to order. Gear and Home is unbranded: pieces for the house and the beach from independent makers and suppliers, picked by ShoreList."}},{"@type":"Question","name":"Where can I find a gift from Wilmington NC?","acceptedAnswer":{"@type":"Answer","text":"The gift guide sorts pieces from the shop by who is getting them, from can coolers and mugs to embroidered crewnecks and beach-day gear."}},{"@type":"Question","name":"How does checkout work?","acceptedAnswer":{"@type":"Answer","text":"ShoreList Originals and Gear and Home pieces go in your bag and check out together on one secure page. Harbor Goods pieces open on our Fourthwall shop, where you choose your options and check out separately. Shopify sale codes do not apply to Harbor Goods."}},{"@type":"Question","name":"How long does an order take?","acceptedAnswer":{"@type":"Answer","text":"Every ShoreList Original is made after you order it, so nothing sits in a warehouse. Most orders ship within 2 to 7 business days of being submitted, then delivery time applies. Gear and Home pieces are not made to order; they ship directly from their makers on their own schedule. The shipping method, cost and estimated delivery for your address are shown at checkout, and you will get a tracking link by email when your order ships."}},{"@type":"Question","name":"What is your returns policy?","acceptedAnswer":{"@type":"Answer","text":"Because each ShoreList Original is made for you, we do not take returns for a change of mind or a different size. Please check the size guide first. If something arrives damaged, defective, misprinted or in the wrong size, write to rj@shorelist.net within 30 days of delivery with your order number and a photo, and we will arrange a replacement or refund at no cost to you. Gear and Home pieces ship from their makers, so please contact ShoreList before returning one. Full details are on the delivery and returns page."}},{"@type":"Question","name":"How do I find my size?","acceptedAnswer":{"@type":"Answer","text":"Our size guide has measurements for the apparel. Open any piece, then choose your size on the product."}},{"@type":"Question","name":"Are the product images photographs?","acceptedAnswer":{"@type":"Answer","text":"Product images show the exact design, as supplier photographs or mockups made from the final artwork. The coast photo on this page was taken by ShoreList."}},{"@type":"Question","name":"Is the shop affiliated with Airlie Gardens or the places on your products?","acceptedAnswer":{"@type":"Answer","text":"No. ShoreList is an independent Wilmington company. The Airlie Oak and the other landmarks and places on our products are named only to describe what is shown. ShoreList is unofficial and not affiliated with, sponsored by or endorsed by Airlie Gardens, New Hanover County or any other place or organization shown."}}]}]}</script>
 <!--/SHOP-STATIC:ld-->
 
-
-<aside data-shop-welcome hidden aria-labelledby="shop-welcome-title">
-  <p class="shop-welcome-title" id="shop-welcome-title">ShoreList Shop emails</p>
-  <a href="#drops">Request a 10% welcome code</a>
-  <p>Optional shop emails. One eligible order.</p>
-  <button type="button" aria-label="Dismiss the shop welcome offer">&times;</button>
-</aside>
-<script id="shop-welcome-start">
-(function(){
-  var prompt = document.querySelector('[data-shop-welcome]');
-  var form = document.getElementById('drops');
-  if (!prompt || !form) return;
-  var key = 'sl-shop-welcome-v1', day = 86400000, seen = false, ready = false, consumed = false;
-  var check = function(){ if (!ready || consumed || seen || window.scrollY < 190 || document.visibilityState === 'hidden' || window.innerHeight < 520 || location.hash === '#drops' ||
-    form.getBoundingClientRect().top < window.innerHeight + 80 ||
-    document.querySelector('.sl-directory[open], dialog[open], [role="dialog"][aria-modal="true"]:not([hidden])') ||
-    /^(INPUT|SELECT|TEXTAREA|BUTTON|A)$/.test(document.activeElement && document.activeElement.tagName || '')) return;
-    try { sessionStorage.setItem(key, '1'); } catch (_) { return; }
-    seen = true; prompt.hidden = false; window.removeEventListener('scroll', check);
-  };
-  try { if (sessionStorage.getItem(key) || Date.now() - Number(localStorage.getItem(key)||0) < 7*day) return; } catch (_) { return; }
-  function hide(remember){ consumed = true; prompt.hidden = true; window.removeEventListener('scroll', check);
-    if (remember) try { localStorage.setItem(key,String(Date.now())); } catch (_) {}
-  }
-  prompt.querySelector('button').addEventListener('click',function(){hide(true);});
-  prompt.querySelector('a').addEventListener('click',function(){ hide(true); });
-  prompt.addEventListener('keydown',function(e){ if(e.key === 'Escape'){ e.preventDefault(); hide(true); }});
-  document.addEventListener('focusin',function(e){ if(form.contains(e.target))hide(false); });
-  document.addEventListener('click',function(e){
-    if(e.target.closest && e.target.closest('.sl-directory, .sl-srch, [aria-controls*="bag" i], [aria-label*="bag" i], [data-qv], a[href="#drops"]') && !prompt.contains(e.target))hide(false);
-  },true);
-  window.addEventListener('scroll',check,{passive:true});
-  window.setTimeout(function(){ready=true;check();},9000);
-}());
-</script>
 </body>
 </html>
