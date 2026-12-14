@@ -383,10 +383,15 @@ for (const [from, to] of [
   ['A '.repeat(40) + 'sign that says "Closed." Then a long run of words that goes on past the limit for a good long while, as it does here and there.', 'A '.repeat(40) + 'sign that says "Closed."'],
   ['A '.repeat(70) + 'cup that holds 2.5 liters of tea for the whole beach day.', 'A '.repeat(70) + 'cup that holds 2.5 liters of tea.'],
   ['In navy blue', 'In navy blue.'],
+  ['A blue crab, machine embroidered on a washed cotton twill dad hat for Kure Beach. In khaki, stone', 'A blue crab, machine embroidered on a washed cotton twill dad hat for Kure Beach. In khaki, stone.'],
+  ['A '.repeat(40) + 'mug for the porch. \u201cGood morning\u201d is what it says, in a long run of words that goes on past the limit for a good long while', 'A '.repeat(40) + 'mug for the porch.'],
+  ['A '.repeat(40) + 'print titled \u201cLow Tide.\u201d Then a long run of words that goes on past the limit for a good long while, as it does here and there.', 'A '.repeat(40) + 'print titled \u201cLow Tide.\u201d'],
   ['x'.repeat(150) + ' words to fill up here: ' + 'y'.repeat(40), 'x'.repeat(150) + ' words to fill up here.'],
   ['A '.repeat(60) + 'blanket of cotton and wool and ' + 'z'.repeat(60), 'A '.repeat(60) + 'blanket of cotton and wool.'],
   ['A '.repeat(50) + 'mug, glazed by hand, that reads \u201cSalt, sand, sun and the long slow tide, all summer long\u201d and holds a good long morning of coffee', 'A '.repeat(50) + 'mug, glazed by hand.'],
   ['A '.repeat(50) + 'mug, glazed by hand, that reads "Salt, sand, sun and the long slow tide, all summer long" and holds a good long morning of coffee', 'A '.repeat(50) + 'mug, glazed by hand.'],
+  ['A '.repeat(60) + 'blanket of ' + 'z'.repeat(60), 'A '.repeat(60) + 'blanket.'],
+  ['x'.repeat(170) + ' abcdefgh more words past the limit', 'x'.repeat(170) + ' abcdefgh.'],
   [tidySizes(towel?.meta || ''), 'A flat woven Turkish peshtemal in off-white cotton and linen with a fine charcoal pinstripe and hand-knotted fringe, woven in Antioch, Turkey.'],
 ]) if (fitLine(from) !== to) bad(`fitLine(${JSON.stringify(from)}) gave ${JSON.stringify(fitLine(from))}, expected ${JSON.stringify(to)}`);
 // Never over 180 characters, whatever the input, with a space or a period at each spot near the limit.

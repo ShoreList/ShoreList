@@ -1,6 +1,6 @@
 // Gift card lines end on a whole sentence, never partway through one.
 // A period ends a sentence only before a space and a capital letter, digit
-// or quote, never after a short form like "St." or an initial like "J. R.".
+// or quote (straight or curly), never after a short form like "St." or an initial like "J. R.".
 // A line that already fits keeps its words and only gains a period if it has no end.
 const SHORT_WORDS = 'St|Ft|Mt|Dr|Mr|Mrs|Ms|Jr|Sr|No|Ave|Rd|Blvd|Hwy|vs|approx|ca';
 const SHORT = new RegExp(`\\b(?:${SHORT_WORDS})$`);
@@ -14,8 +14,9 @@ const open = (t) => (t.split('(').length - t.split(')').length) > 0 || (t.split(
 export function fitLine(s, max = 180) {
   s = String(s || '').trim();
   if (s.length <= max && (!s || /[.!?]["')\]\u201d]?$/.test(s))) return s;
+  if (s.length < max) return s.replace(/[,:;\s]+$/, '') + '.';
   let end = -1;
-  for (const m of s.matchAll(/[.!?]["')\]]?(?=\s+["'(\[]?[\p{Lu}0-9])/gu)) {
+  for (const m of s.matchAll(/[.!?]["')\]\u201d]?(?=\s+["'(\[\u201c]?[\p{Lu}0-9])/gu)) {
     const stop = m.index + m[0].length;
     if (stop > max) break;
     const before = s.slice(0, m.index);
