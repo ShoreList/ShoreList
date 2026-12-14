@@ -79,6 +79,38 @@ try {
   assert.equal((await navigation).status(), 200);
   assert.equal(new URL(page.url()).pathname, productPath, 'keyboard opens the native product URL');
 
+  // Keep the link in view if variant data arrives while someone is using it.
+  const delayed = await browser.newPage();
+  await delayed.setViewport({ width: 320, height: 568, deviceScaleFactor: 1 });
+  await delayed.setRequestInterception(true);
+  const variantsRequested = new Promise(resolve => {
+    delayed.on('request', request => {
+      const url = new URL(request.url());
+      if (url.origin !== base) return request.abort();
+      if (url.pathname === '/shop-variants.json') { resolve(request); return; }
+      return request.continue();
+    });
+  });
+  await delayed.goto(base + '/shop.html', { waitUntil: 'domcontentloaded' });
+  await open(delayed);
+  await delayed.evaluate(() => document.fonts.ready);
+  const pendingVariants = await variantsRequested;
+  await delayed.$eval(productLink, el => {
+    el.focus();
+    el.scrollIntoView({ block: 'center' });
+  });
+  const before = await delayed.$eval(productLink, el => el.getBoundingClientRect().top);
+  await pendingVariants.continue();
+  await delayed.waitForSelector('#qvcta .slbag-inl button[data-add]');
+  const after = await delayed.$eval(productLink, el => {
+    const rect = el.getBoundingClientRect();
+    const hit = document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2);
+    return { top: rect.top, focused: el === document.activeElement, hittable: el.contains(hit) };
+  });
+  assert.ok(Math.abs(after.top - before) <= 2, 'loading the picker keeps the product link in place');
+  assert.ok(after.focused && after.hittable, 'focused product link stays visible and tappable after the picker loads');
+  await delayed.close();
+
   const fallback = await browser.newPage();
   await fallback.setViewport({ width: 320, height: 568, deviceScaleFactor: 1 });
   await fallback.setRequestInterception(true);
