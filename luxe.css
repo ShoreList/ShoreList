@@ -253,3 +253,32 @@ a.wk-link,a.more,a.pc-link,a.c-link,a.c-dir{display:inline-block;padding:5px 0}
   .bms-row{scroll-behavior:auto}
   .bms-card,.bms-ph img{transition:none}
 }
+
+/* ===== ShoreList Liquid Glass: one restrained material for the shared chrome, menu and tiles =====
+   Deep harbor-navy tint with blur and a fine specular edge, as Apple's Liquid Glass does it, never
+   neon or milky. Real blur only where page content passes underneath (the header); tiles get the
+   light and motion of glass without the cost. Solid fallbacks: no backdrop-filter support,
+   reduced transparency and forced colors all keep the opaque header. Gold links on the tint over
+   pure white measure 4.97:1. The shop keeps its own glass header (shop-glass.css). */
+:root{--lg-tint:rgba(14,31,51,.86);--lg-blur:blur(20px) saturate(170%);--lg-spec:inset 0 1px 0 rgba(255,255,255,.09),inset 0 -1px 0 rgba(217,199,163,.16);--lg-drop:0 10px 30px -18px rgba(4,10,18,.6);--lg-spring:cubic-bezier(.32,1.28,.54,1);--lg-quick:cubic-bezier(.2,.8,.2,1)}
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+ html body nav.sl-hdr:not(.shop-nav):not(#lg-none){background-color:var(--lg-tint)!important;-webkit-backdrop-filter:var(--lg-blur)!important;backdrop-filter:var(--lg-blur)!important;box-shadow:var(--lg-spec),var(--lg-drop)}
+ body[data-cat] .hm-badge,#explore .cats-grid .cat .cat-live{-webkit-backdrop-filter:blur(10px) saturate(150%);backdrop-filter:blur(10px) saturate(150%)}
+}
+@media (prefers-reduced-transparency:reduce){
+ html body nav.sl-hdr:not(.shop-nav):not(#lg-none){background-color:#0E1F33!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+ body[data-cat] .hm-badge,#explore .cats-grid .cat .cat-live{-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+@media (forced-colors:active){html body nav.sl-hdr:not(.shop-nav):not(#lg-none){-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none}}
+/* Menu control: a glass key on the bar, quick press, the panel opens like a sheet */
+nav .sl-directory>.sl-directory-toggle{background-color:rgba(244,241,234,.06);box-shadow:inset 0 1px 0 rgba(255,255,255,.1);transition:background-color .2s,border-color .2s,color .2s,transform .35s var(--lg-spring)}
+nav .sl-directory>.sl-directory-toggle:active{transform:scale(.96);transition-duration:.08s}
+nav .sl-directory>.sl-directory-toggle svg{transition:transform .35s var(--lg-spring)}
+nav .sl-directory .sl-directory-panel{transform-origin:top right;box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 24px 60px -20px rgba(4,10,18,.45),0 2px 8px rgba(4,10,18,.12)}
+.sl-directory[open]>.sl-directory-panel{animation:lg-sheet .34s var(--lg-spring) both}
+@keyframes lg-sheet{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
+/* Tiles: settle under the finger, lift a little under the pointer, all on one spring */
+.card,.exp-card,.town-card,.wk-card,.rec-card,.ev-card,.xcard,.visit-card,.feat-card,.more-tile,.bms-card{transition:transform .45s var(--lg-spring),opacity .8s var(--lx-ease),box-shadow .45s var(--lx-ease),border-color .35s}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.card:hover,.exp-card:hover,.town-card:hover,.wk-card:hover,.rec-card:hover,.ev-card:hover,.xcard:hover,.visit-card:hover,.feat-card:hover,.more-tile:hover,.bms-card:hover{transform:translateY(-3px);box-shadow:var(--lx-shadow-hi)}}
+@media (prefers-reduced-motion:no-preference){.card:active,.exp-card:active,.town-card:active,.wk-card:active,.rec-card:active,.ev-card:active,.xcard:active,.visit-card:active,.feat-card:active,.more-tile:active,.bms-card:active{transform:scale(.985);transition-duration:.1s}}
+@media (prefers-reduced-motion:reduce){.sl-directory[open]>.sl-directory-panel{animation:none}nav .sl-directory>.sl-directory-toggle,nav .sl-directory>.sl-directory-toggle svg{transition:none}}
