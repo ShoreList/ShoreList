@@ -15,7 +15,12 @@
   var LL = { riverwalk: [34.2357, -77.9496], riverfront: [34.2411, -77.95], kidsmuseum: [34.2335, -77.947], rail: [34.2405, -77.9482], battleship: [34.2364, -77.9541],
     cam: [34.1965, -77.923], greenfield: [34.2155, -77.935], airlie: [34.2158, -77.8293], wb: [34.2085, -77.7964], jmp: [34.2134, -77.7865], loop: [34.213, -77.7995],
     cb: [34.035, -77.8936], boardwalk: [34.0352, -77.8927], flytrap: [34.048, -77.919], kb: [33.959, -77.918], fisher: [33.9714, -77.9178], kpier: [33.9985, -77.907],
-    frontinn: [34.2331, -77.9487], ffwalk: [33.959, -77.918], capefear: [34.2378, -77.9392], bellamy: [34.2368, -77.9427], burgwin: [34.2356, -77.9455], halyburton: [34.1888, -77.9197] };
+    frontinn: [34.2331, -77.9487], ffwalk: [33.959, -77.918], capefear: [34.2378, -77.9392], bellamy: [34.2368, -77.9427], burgwin: [34.2356, -77.9455], halyburton: [34.1888, -77.9197],
+    thalian: [34.2366, -77.9441], wilson: [34.2446, -77.946], ballast: [34.2378, -77.95], lakepark: [34.0335, -77.8965], kenan: [34.2265, -77.8725] };
+  /* An event pins to its venue when the venue is a place we know; any other event keeps the town ring. */
+  var VENUE = [[/railroad museum/i, 'rail'], [/cameron art/i, 'cam'], [/battleship/i, 'battleship'], [/airlie/i, 'airlie'], [/children.s museum/i, 'kidsmuseum'],
+    [/carolina beach state park/i, 'flytrap'], [/fort fisher state historic/i, 'fisher'], [/kure beach pavilion|ocean front park/i, 'kpier'], [/thalian hall/i, 'thalian'],
+    [/wilson center/i, 'wilson'], [/hotel ballast/i, 'ballast'], [/carolina beach lake park/i, 'lakepark'], [/kenan auditorium/i, 'kenan']];
   /* A tour pins to its meeting point only where the tour record names one. The others confirm the
      meeting point at booking, so they stay off the map rather than sit on a guessed town centre. */
   var MEET = { 'wwt-original': ['frontinn', 'It meets outside the Front Street Inn at 215 S Front Street.'] };
@@ -201,7 +206,8 @@
         if (rain && (/^(Outdoors|Sports|Markets)$/.test(e.cat || '') || WET.test((e.title || '') + ' ' + (e.venue || '')))) return;
         var m = toMin(e.time), href = /^https:\/\//.test(e.url || '') ? e.url : '', home = !!href && /^https:\/\/[^/]+\/?$/.test(href); /* a bare home page is the organizer's site, not the event's page */
         var desc = [e.venue ? 'At ' + e.venue.replace(/\s*\([^)]*\)/g, '').replace(/\.$/, '').replace(/'/g, '\u2019') + '.' : '', e.via ? 'Listed on the ' + e.via.replace(/\.$/, '') + ' for this date.' : '', isFree ? 'Free, per the listing.' : budget !== 'any' && !price ? 'The listing gives no price, so check it against your budget.' : '', m == null ? 'The listing gives no time, so check ' + (href && !home ? 'the event page.' : 'with the organizer.') : ''].filter(Boolean).join(' ');
-        var it = { m: m, a: ea, fixed: 1, k: (EVK[e.cat] || '') + (/cruise|boat|kayak|paddle|sail/i.test(e.title || '') ? ' water' : ''), fam: e.cat === 'Family', time: e.time || '', name: String(e.title || '').replace(MONTH_RE, '').replace(/'/g, '\u2019'), description: desc, tags: [e.cat || 'Event', e.area || '', isFree ? 'Free' : price ? '$' + price[1] : ''].filter(Boolean), links: [['/events', 'Events calendar']].concat(href ? [[href, home ? 'Organizer site' : 'Event page']] : []), ext: href };
+        var vn = VENUE.filter(function (v) { return v[0].test(e.venue || ''); })[0];
+        var it = { m: m, a: ea, pid: vn ? vn[1] : '', fixed: 1, k: (EVK[e.cat] || '') + (/cruise|boat|kayak|paddle|sail/i.test(e.title || '') ? ' water' : ''), fam: e.cat === 'Family', time: e.time || '', name: String(e.title || '').replace(MONTH_RE, '').replace(/'/g, '\u2019'), description: desc, tags: [e.cat || 'Event', e.area || '', isFree ? 'Free' : price ? '$' + price[1] : ''].filter(Boolean), links: [['/events', 'Events calendar']].concat(href ? [[href, home ? 'Organizer site' : 'Event page']] : []), ext: href };
         if (m == null) { if ((Date.parse(e.end || e.start) - Date.parse(e.start)) / 864e5 <= 3) { it.time = 'Time not listed'; untimed.push(it); } } else if (m >= win[0] && m <= win[1]) items.push(it);
       });
       /* What they said they like comes first: a tour or event that matches a pick is placed before
@@ -214,6 +220,7 @@
       cand.forEach(function (it) { if (it.s > 0 && items.length < 3 && !clash(it, items) && !(fullDay && it.s < 2 && it.m < 780 && it.m + (it.dur || 90) > 720)) items.push(it); }); /* only a pick may take the lunch hour */
 
       var dinner = sun > 1170 ? 1095 : Math.ceil(Math.max(sun + 60, 1080) / 15) * 15, used = {}, slots = [[540, 'am'], [630, 'am'], [780, 'pm'], [870, 'pm'], [990, 'pm'], [sun - 90, 'sun']];
+      items.forEach(function (it) { if (it.pid) used[it.pid] = 1; }); /* a tour or event already at a place means no second visit there */
       function near(m, gap) { return items.some(function (it) { return Math.abs(it.m - m) < gap; }); }
       /* A tour runs about 90 minutes, so nothing starts until it ends. */
       function busy(m, gap) { return items.some(function (it) { return it.dur ? m > it.m - gap && m < it.m + it.dur : Math.abs(it.m - m) < gap; }); }
