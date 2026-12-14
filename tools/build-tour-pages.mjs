@@ -249,12 +249,35 @@ ${faqs(spec, tour, dur, price, age, family)}
 <p class="tour-crumb"><a href="/">Home</a> / <a href="/things-to-do">Things to Do</a> / <a href="/things-to-do/walking-tours">Walking Tours</a> / ${esc(tour.name)}</p>
 ${body}
 </div>
+${shopStrip(spec)}
 </main>
 <footer class="ev-foot"><div>&copy; 2026 ShoreList LLC</div><div><a href="/events">Events</a><a href="/this-weekend">This weekend</a><a href="/things-to-do/walking-tours">Walking tours</a><a href="/wilmington-nc-parking">Parking</a><a href="/legal">Privacy &amp; Terms</a></div></footer>
+<script src="/shop-analytics.js" data-ga-id="G-EN91RH3PZV" defer></script>
 </body>
 </html>`;
   if (/[\u2013\u2014]/.test(html)) throw new Error('dash in ' + spec.slug);
   return { html, words: words(body), meta: meta.length };
+}
+
+// The shop strip under each tour. tools/build-shop-static.mjs fills the cards
+// between the markers from shop-catalog.json; this builder keeps whatever is
+// there so a tour rebuild never empties it.
+function shopStrip(spec) {
+  const marker = 'beach-merch-tour-' + spec.slug;
+  const town = spec.town === 'beach' ? 'Carolina Beach' : 'Wilmington';
+  let inner = '';
+  try {
+    const cur = fs.readFileSync('tours/' + spec.slug + '.html', 'utf8');
+    const m = cur.match(new RegExp('<!--SHOP-STATIC:' + marker + '-->([\\s\\S]*?)<!--/SHOP-STATIC:' + marker + '-->'));
+    if (m) inner = m[1];
+  } catch {}
+  return `<section class="bms" aria-labelledby="bms-tour">
+  <div class="bms-in">
+    <p class="bms-eye">The shop</p>
+    <h2 id="bms-tour">Shop the ${town} Collection</h2>
+    <!--SHOP-STATIC:${marker}-->${inner || '\n'}<!--/SHOP-STATIC:${marker}-->
+  </div>
+</section>`;
 }
 
 function extra(spec, tour, price, dur) {
