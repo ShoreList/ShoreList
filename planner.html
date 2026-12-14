@@ -82,7 +82,7 @@ nav.sl-hdr .sl-links a.sl-cta{margin-left:8px;color:#F4F1EA;border:1px solid rgb
 .pl-prog{display:flex;gap:4px;margin-bottom:16px}
 .pl-prog i{flex:1;height:2px;background:rgba(244,241,234,.24);transition:background .3s}
 .pl-prog i.on{background:var(--sl-aqua)}
-.pl-brief{min-height:96px;color:var(--sail);overflow-wrap:anywhere}
+.pl-brief{min-height:64px;color:var(--sail);overflow-wrap:anywhere}
 .pl-brief.empty{color:rgba(244,241,234,.78)}
 .pl-side .pl-btn{width:100%;margin-top:24px}
 .pl-err{display:none;margin-top:12px;padding:12px 16px;border-radius:2px;background:var(--sail);color:var(--signal);font-weight:500;font-size:15px}
@@ -681,7 +681,7 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
     var from=new Date(now), to=new Date(now);
     if(dow>=1&&dow<=4)from.setDate(now.getDate()+(5-dow));      /* Mon to Thu: the coming Friday */
     to.setTime(from.getTime()); to.setDate(from.getDate()+(from.getDay()===0?0:7-from.getDay()));   /* through Sunday */
-    var a=iso(from), b=iso(to), n=0;
+    var a=iso(from), b=iso(to), n=0; wkA=a; wkB=b;
     (j.events||[]).forEach(function(e){if(e.start&&e.start<=b&&(e.end||e.start)>=a)n++;});
     if(n>0){evTile=n+(n===1?' event':' events')+' listed this weekend';if(!thinShown)$('tile-ev').textContent=evTile;}
   }).catch(function(){});
@@ -799,10 +799,10 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
     return L.map(function(l){var o='',n=0,lim=75;Array.from(l).forEach(function(ch){var b=unescape(encodeURIComponent(ch)).length;if(n+b>lim){o+='\r\n ';n=1;}o+=ch;n+=b;});return o;}).join('\r\n')+'\r\n';
   }
   var lastPlan=null;
-  var evTile='', thinShown=false;
+  var evTile='', thinShown=false, wkA='', wkB='';
   function render(plan,mode){
     var h='', credits=[], srcs=[], thin=mode==='ok'&&(plan.thin||plan.late); NUM={};
-    thinShown=thin; $('tile-ev').textContent=thin||!evTile?'Events':evTile;
+    thinShown=thin||!!(plan&&plan.date&&wkA&&(plan.date<wkA||plan.date>wkB)); $('tile-ev').textContent=thinShown||!evTile?'Events':evTile;
     $('result-kicker').textContent=mode==='ok'?'Your day':mode==='index'?'From ShoreList pages':'Sample day';
     $('result-title').textContent=plan.title||'Your Wilmington day';
     if(mode==='down'){
