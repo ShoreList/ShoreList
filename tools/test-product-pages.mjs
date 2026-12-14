@@ -93,6 +93,7 @@ for (const set of setsFile.sets.filter((x) => !x.pair)) {
     const m = page.match(/data-slbag-set="([^"]+)"/);
     if (!ready) { if (m) bad(`${h}: set button shown for ${set.name}, which is not complete`); continue; }
     if (!m) { bad(`${h}: no Add the set to bag button for ${set.name}`); continue; }
+    if (!new RegExp('data-slbag-set="[^"]+" hidden>').test(page)) bad(`${h}: set button is not hidden until the bag script runs`);
     let d; try { d = JSON.parse(unesc(m[1])); } catch { bad(`${h}: set button data is not valid JSON`); continue; }
     if (d.name !== set.name) bad(`${h}: set button names ${d.name}, expected ${set.name}`);
     if (Number(d.pct) !== Number(set.percent || setsFile.percent || 10)) bad(`${h}: set button percent ${d.pct} != ${set.percent || setsFile.percent}`);
@@ -103,6 +104,10 @@ for (const set of setsFile.sets.filter((x) => !x.pair)) {
 }
 function sets_primary(h) { return setsFile.sets.find((x) => !x.pair && x.handles.includes(h)); }
 if (!setButtons) bad('no product page has an Add the set to bag button');
+for (const f of fs.readdirSync('shop/products').filter((x) => x.endsWith('.html'))) {
+  const h = f.replace(/\.html$/, '');
+  if (!sets_primary(h) && fs.readFileSync(`shop/products/${f}`, 'utf8').includes('data-slbag-set=')) bad(`${h}: set button on a page outside any set`);
+}
 if (fails.length) {
   console.error(fails.join('\n'));
   process.exit(1);

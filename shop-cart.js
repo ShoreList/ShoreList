@@ -204,7 +204,8 @@
     '.slbag-spk{display:flex;flex-direction:column;gap:14px}' +
     '.slbag-setfoot{position:sticky;bottom:0;background:inherit;border-top:1px solid rgba(14,31,51,.18);padding:12px 0 2px;display:flex;flex-direction:column;gap:8px}.slbag-stot{margin:0;font-size:.92rem}.slbag-stot s{opacity:.72;margin-right:2px}.slbag-stot:empty,.slbag-setfoot .slbag-msg:empty{display:none}.slbag-setfoot .slbag-msg{min-height:0}.slbag-own{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-size:.88rem;font-weight:500;text-decoration:underline;text-underline-offset:3px}' +
     '.slbag-setd .slbag-x{position:sticky;top:0;z-index:2;display:block;margin:0 0 -48px auto;background:inherit}.slbag-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}' +
-    '.slbag-go.pp-setbtn{width:100%;margin:0 0 22px}' +
+    '.slbag-go.pp-setbtn{width:100%;margin:0 0 22px}@media(min-width:600px){.slbag-go.pp-setbtn{width:auto;min-width:300px;padding:0 32px}}' +
+    '.slbag-setd [data-setadd]:disabled{opacity:1;cursor:default}dialog.slbag-setd{scroll-padding:56px 0 140px}' +
     '.slbag-inl{display:flex;flex-direction:column;gap:14px}.slbag-inl .slbag-lbl b{font-weight:500;letter-spacing:normal;text-transform:none}' +
     '@media(max-width:560px){nav.sl-hdr .sl-tools .sl-srch span{display:none}}' +
     '@media (prefers-color-scheme:dark){dialog.slbag .slbag-srow,dialog.slbag .slbag-setfoot{border-color:rgba(244,241,234,.2)}dialog.slbag{background:#0E1F33;color:#F4F1EA}dialog.slbag .slbag-opt,dialog.slbag .slbag-qty button,dialog.slbag .slbag-gift textarea{border-color:rgba(244,241,234,.35)}dialog.slbag .slbag-gchk input{accent-color:#F4F1EA}dialog.slbag .slbag-gift{border-top-color:rgba(244,241,234,.2)}dialog.slbag .slbag-opt[aria-pressed=true]{background:#F4F1EA;color:#0E1F33;border-color:#F4F1EA}dialog.slbag .slbag-go{background:#F4F1EA;color:#0E1F33;border-color:#F4F1EA}dialog.slbag .slbag-go:hover{background:transparent;color:#F4F1EA}dialog.slbag .slbag-go.ghost{background:transparent;color:#F4F1EA}dialog.slbag .slbag-go.ghost:hover{background:#F4F1EA;color:#0E1F33}dialog.slbag .slbag-sum,dialog.slbag .slbag-pre,dialog.slbag .slbag-pre div{border-color:rgba(244,241,234,.2)}dialog.slbag .slbag-two{border-color:rgba(244,241,234,.3)}dialog.slbag .slbag-line .warn{color:#D9C7A3}dialog.slbag .slbag-head img,dialog.slbag .slbag-line img{background:#0E1F33}}';
@@ -691,6 +692,7 @@
   var setSay = 0;
   function sayInSet(t) { clearTimeout(setSay); setSay = setTimeout(function () { if (setLive.textContent !== t) setLive.textContent = t; }, 150); }
   function setPrices(vs) { var cents = vs.reduce(function (a, v) { return a + Math.round(v.price * 100); }, 0); return { sum: cents / 100, cents: cents }; }
+  function allOf(n) { return n === 2 ? 'both' : 'all ' + n; }
   function paintSetFoot() {
     var c = setCur; if (!c) return;
     var foot = setd.querySelector('.slbag-setfoot'); if (!foot) return;
@@ -701,17 +703,17 @@
     var soldOut = c.rows.filter(function (s) { return !s.failed && s.p && !s.p.variants.some(function (v) { return v.available; }); });
     if (!todo.length) {
       var pr = setPrices(vs), sale = Math.round(pr.cents * (100 - c.pct) / 100) / 100;
-      tot.innerHTML = 'All ' + n + ' pieces: <s><span class="slbag-vh">was </span>' + money(pr.sum) + '</s> <b><span class="slbag-vh">now </span>' + money(sale) + '</b> with ' + c.pct + '% off at checkout';
+      tot.innerHTML = (n === 2 ? 'Both pieces' : 'All ' + n + ' pieces') + ': <s><span class="slbag-vh">was </span>' + money(pr.sum) + '</s> <b><span class="slbag-vh">now </span>' + money(sale) + '</b> with ' + c.pct + '% off at checkout';
       msg.textContent = '';
-      sayInSet('Set ready: ' + money(sale) + ' for all ' + n + ' pieces with ' + c.pct + '% off at checkout.');
-      b.disabled = false; b.textContent = 'Add all ' + n + ' to bag';
+      sayInSet('Set ready: ' + money(sale) + ' for ' + allOf(n) + ' pieces with ' + c.pct + '% off at checkout.');
+      b.disabled = false; b.textContent = 'Add ' + allOf(n) + ' to bag';
       return;
     }
     /* the subtitle already says what comes off, so the footer total waits until every piece is chosen */
     tot.textContent = '';
     b.disabled = true;
     if (failed.length || soldOut.length) {
-      b.textContent = 'Set unavailable here';
+      b.textContent = soldOut.length ? 'Set unavailable here' : 'Could not load the set';
       var t = [];
       if (soldOut.length) t.push(soldOut.map(function (s) { return s.name; }).join(', ') + (soldOut.length > 1 ? ' are' : ' is') + ' sold out, so the set cannot be added in one tap.');
       if (failed.length) t.push('We could not load ' + failed.map(function (s) { return s.name; }).join(', ') + ' here.');
@@ -720,10 +722,11 @@
       sayInSet(msg.textContent);
       return;
     }
+    if (c.rows.some(function (s) { return !s.p && !s.failed; })) { b.textContent = 'Loading'; msg.textContent = 'Loading colors and sizes.'; sayInSet(msg.textContent); return; }
     var sizes = todo.filter(function (s) { return s.p && s.p.options.some(function (o, k) { return wearSize(o) && s.sel[k] == null; }); });
     b.textContent = sizes.length === todo.length ? (sizes.length > 1 ? 'Choose ' + sizes.length + ' sizes' : 'Choose a size') : 'Choose your options';
     /* the button already says what is left; the rows show which piece still has no size */
-    msg.textContent = todo.every(function (s) { return s.p; }) ? '' : 'Loading colors and sizes.';
+    msg.textContent = '';
     sayInSet(b.textContent + '.');
   }
   /* Shopify's image CDN resizes on request; the rows only need a small photo. */
@@ -733,7 +736,8 @@
     s.onPaint = function (v, img, price, from) {
       img = thumb(img); if (img && im && im.getAttribute('src') !== img) im.setAttribute('src', img);
       if (pr) pr.textContent = price == null ? 'Sold out' : (from ? 'From ' : '') + money(price);
-      if (price == null && !s.root.querySelector('a.slbag-own')) s.root.insertAdjacentHTML('beforeend', '<a class="slbag-own" href="' + esc(s.url) + '">See this piece</a>');
+      if (price == null && !s.p.variants.some(function (x) { return x.available; })) s.root.innerHTML = '<a class="slbag-own" href="' + esc(s.url) + '">See this piece</a>';
+      else if (price == null && !s.root.querySelector('a.slbag-own')) s.root.insertAdjacentHTML('beforeend', '<a class="slbag-own" href="' + esc(s.url) + '">See this piece</a>');
       paintSetFoot();
     };
     function go(p) {
@@ -756,11 +760,11 @@
     var d; try { d = JSON.parse(el.getAttribute('data-slbag-set') || ''); } catch (e) { d = null; }
     if (!d || !d.name || !Array.isArray(d.items) || d.items.length < 2) return;
     var c = setCur = { name: d.name, pct: d.pct > 0 && d.pct < 100 ? Number(d.pct) : setPctOf(d.name), rows: [] };
-    var h = '<h3 id="slbagSetT">' + esc(d.name) + '</h3><p class="slbag-sub">Choose each piece below. ' + c.pct + '% comes off all ' + d.items.length + ' together at checkout.</p><ul class="slbag-srows">';
+    var h = '<h3 id="slbagSetT">' + esc(d.name) + '</h3><p class="slbag-sub">Choose each piece below. ' + c.pct + '% comes off ' + allOf(d.items.length) + ' together at checkout.</p><ul class="slbag-srows">';
     d.items.forEach(function (x, k) {
       h += '<li class="slbag-srow" data-row="' + k + '"><div class="slbag-head">' + (x.i ? '<img alt="" width="64" height="80" src="' + esc(thumb(x.i)) + '"/>' : '') + '<div><h4 id="slbagS' + (inlineSeq + k + 1) + 'T">' + esc(x.n) + '</h4><div class="slbag-price"></div></div></div><div class="slbag-spk slbag-inl"></div></li>';
     });
-    h += '</ul><div class="slbag-setfoot"><p class="slbag-stot"></p><button type="button" class="slbag-go" data-setadd="1" disabled>Add all ' + d.items.length + ' to bag</button><p class="slbag-msg"></p></div>';
+    h += '</ul><div class="slbag-setfoot"><p class="slbag-stot"></p><button type="button" class="slbag-go" data-setadd="1" disabled>Loading</button><p class="slbag-msg"></p></div>';
     setd.querySelector('.slbag-in').innerHTML = h;
     var lis = setd.querySelectorAll('.slbag-srow');
     d.items.forEach(function (x, k) {
@@ -782,10 +786,12 @@
     if (!add || add.disabled) return;
     var vs = c.rows.map(function (s) { var v = s.p ? matchVariant(s) : null; return v && v.available ? v : null; });
     if (vs.some(function (v) { return !v; })) return;
+    load();
     var full = c.rows.filter(function (s, k) { return bag.some(function (l) { return !l.out && !l.goods && String(l.id) === String(vs[k].id) && l.qty >= 20; }); });
     if (full.length) { var fm = setd.querySelector('.slbag-setfoot .slbag-msg'); if (fm) { fm.textContent = 'Your bag already holds the most we can add of ' + full.map(function (s) { return s.name; }).join(', ') + '.'; sayInSet(fm.textContent); } return; }
     mutate(function () { c.rows.forEach(function (s, k) { addLine(s, vs[k]); }); });
-    track('add_to_cart', { currency: 'USD', value: setPrices(vs).sum, items: c.rows.map(function (s, k) { return { item_id: s.p.handle, item_name: s.name, item_variant: vs[k].title, price: vs[k].price, quantity: 1, item_list_name: c.name }; }) });
+    var sid = 'set-' + slugOf(c.name);
+    track('add_to_cart', { currency: 'USD', value: Math.round(setPrices(vs).cents * (100 - c.pct) / 100) / 100, items: c.rows.map(function (s, k) { return { item_id: s.p.handle, item_name: s.name, item_variant: vs[k].title, price: vs[k].price, discount: Math.round(vs[k].price * c.pct) / 100, quantity: 1, item_list_id: sid, item_list_name: c.name }; }) });
     setCur = null;
     shut(setd);
     openDrawer();
