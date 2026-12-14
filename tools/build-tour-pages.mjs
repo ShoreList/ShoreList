@@ -55,7 +55,9 @@ const PAGES = [
     title: 'Carolina Beach Dive Bar Walking Tour',
     h1: 'Carolina Beach History and Dive Bar Tour',
     town: 'beach',
-    places: ['Sea Witch, Carolina Beach', 'Silver Dollar, Carolina Beach', 'The Fat Pelican, Carolina Beach'],
+    places: ['Silver Dollar, Carolina Beach', 'The Fat Pelican, Carolina Beach'],
+    // The meeting point is confirmed with booking, so dated events name the town, not a bar.
+    venue: 'Carolina Beach, North Carolina',
     returnsApril: true,
   },
 ];
@@ -133,7 +135,7 @@ function page(spec) {
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     location: {
       '@type': 'Place',
-      name: spec.places[0],
+      name: spec.venue || spec.places[0],
       address: { '@type': 'PostalAddress', addressLocality: locality, addressRegion: 'NC', addressCountry: 'US' },
     },
     organizer: { '@type': 'Organization', name: brand, ...(providerUrl ? { url: providerUrl } : {}) },
@@ -285,7 +287,7 @@ function extra(spec, tour, price, dur) {
     return '<p>The record describes this as the same 1.5 mile stroll as the History and Architecture walk, with three stops at local watering holes: a start, a middle, and a finish. It does not name the bars. It is about 2 hours and 15 minutes, $' + price + ' per person, for ages 21 and over. Drinks are not included. The group minimum on the record is 4 people, and the capacity is ' + tour.capacity + '. The listed times are December 27, December 30, and January 2, each at 4:00 PM. A cancellation outside of 72 hours is refundable. Inside that window the record does not promise a refund.</p>';
   }
   if (spec.id === 'cbt-divebar') {
-    return '<p>The record calls this a seasonal walk and says dates are listed as they are released. The dates on the record now start in April: April 2, April 9, and April 16, 2027, each at 6:00 PM. Until then the page says the tour returns in April. It is about 2 hours and 15 minutes, $' + price + ' per person, ages 21 and over, capacity ' + tour.capacity + '. Drinks are not included. The meeting point is confirmed with the booking, not printed as a street address. The places named in the description are the Sea Witch, the Silver Dollar, and The Fat Pelican. A cancellation up to 24 hours before is refundable. The group minimum on the record is 4 people.</p>';
+    return '<p>The record calls this a seasonal walk and says dates are listed as they are released. The dates on the record now start in April: April 2, April 9, and April 16, 2027, each at 6:00 PM. Until then the page says the tour returns in April. It is about 2 hours and 15 minutes, $' + price + ' per person, ages 21 and over, capacity ' + tour.capacity + '. Drinks are not included. The meeting point is confirmed with the booking, not printed as a street address. The places named in the description are the Silver Dollar and The Fat Pelican, and stops can vary. A cancellation up to 24 hours before is refundable. The group minimum on the record is 4 people.</p>';
   }
   return '<p>The price on the record is $' + price + ' per person. ' + (dur ? 'The walk runs ' + esc(dur) + '.' : 'The length is printed on each date.') + ' Capacity on the record is ' + tour.capacity + '. Book through the walking tours checkout, which uses this same tour id.</p>';
 }
