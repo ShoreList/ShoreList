@@ -315,7 +315,7 @@
     var needSize = !v && p.options.some(function (o, k) { return wearSize(o) && s.sel[k] == null; });
     var label = available.length ? (v ? 'Sold out in this option' : (needSize ? 'Choose a size' : 'Choose your options')) : 'Sold out';
     if (!s.set) {
-      h += '<button type="button" class="slbag-go" data-add="1"' + (s.inline ? '' : ' id="slbagAdd"') + (ready ? '' : ' disabled') + '>' + (ready ? 'Add to bag' + (s.inline ? ' · ' + money(v.price) : '') : label) + '</button>';
+      h += '<button type="button" class="slbag-go" data-add="1"' + (s.inline ? '' : ' id="slbagAdd"') + (ready ? '' : ' disabled') + (available.length ? '' : ' data-soldout="1"') + '>' + (ready ? 'Add to bag' + (s.inline ? ' · ' + money(v.price) : '') : label) + '</button>';
       h += '<p class="slbag-msg" role="status" aria-live="polite"></p>';
     }
     if (!s.inline) {
@@ -807,26 +807,110 @@
   window.ShoreBag = { open: openDrawer, count: count, addOut: addOut, addGoods: addGoods, mount: mount };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { mountAll(); showSetButtons(); }); else { mountAll(); showSetButtons(); }
 })();
-/* Mobile product pages: a fixed buy bar only after the main button has scrolled away. It is out of flow, so it does not move the page. */
+/* Mobile product pages: a fixed buy bar only after the buy button has scrolled away. It is out of flow, so it does not
+   move the page. It never leaves ShoreList: it adds the chosen options to the bag, or brings the picker back into view.
+   Until the on-page picker has loaded (or on a page without one) it stays hidden and the page's own links lead. */
 (function () {
   var cta = document.querySelector('.pp-buy a.nav-book.buy');
   if (!cta || !window.matchMedia) return;
   var mq = window.matchMedia('(max-width: 820px)');
-  var bar = document.createElement('a');
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var bar = document.createElement('button');
+  bar.type = 'button';
   bar.className = 'pp-buybar';
-  bar.href = cta.getAttribute('href');
-  bar.rel = 'noopener';
   bar.hidden = true;
   var price = document.getElementById('ppPrice');
-  var p = price ? price.textContent.replace(/\s+/g, ' ').trim() : '';
-  bar.textContent = p ? ('View options, ' + p) : 'View options';
-  document.body.appendChild(bar);
-  function tick() {
-    if (!mq.matches) { bar.hidden = true; return; }
-    bar.hidden = cta.getBoundingClientRect().bottom > 8;
+  var head = document.querySelector('.ev-nav');
+  /* Right after the buy area in reading order, so keyboard and screen-reader users meet it next to the product.
+     That puts it inside #main: position:fixed only holds while no ancestor sets transform, filter or contain, so keep
+     those off .pp-grid and .pp-buy. #main's view-transition-name makes it a stacking context, so the bar's z-index
+     counts only inside #main; product pages have no other fixed layer at the bottom (the bag is a top-layer dialog). */
+  var buy = cta.closest ? cta.closest('.pp-buy') : null;
+  if (buy && buy.parentNode) buy.parentNode.insertBefore(bar, buy.nextSibling); else document.body.appendChild(bar);
+  function picker() { return document.querySelector('.pp-buy .slbag-inl'); }
+  /* Options like a color or a towel size start on a sensible choice. Until the shopper has touched the picker, the bar
+     shows them the choice instead of adding something they never saw. */
+  var touched = false, looked = false;
+  /* The first group that offers a real choice (more than one option), or null. */
+  function choiceGroup(pk) {
+    var groups = pk ? pk.querySelectorAll('[role="group"]') : [];
+    for (var i = 0; i < groups.length; i++) if (groups[i].querySelectorAll('.slbag-opt:not([disabled])').length > 1) return groups[i];
+    return null;
   }
-  window.addEventListener('scroll', tick, { passive: true });
-  window.addEventListener('resize', tick);
+  function blind(pk, go) { return !!go && !go.disabled && !touched && !!choiceGroup(pk); }
+  function soldOut(go) { return !!go && go.hasAttribute('data-soldout'); }
+  /* The pre-chosen option of the first real choice, which the bar shows instead of adding unseen. */
+  function shown(pk) { var cg = choiceGroup(pk); return cg && (cg.querySelector('.slbag-opt[aria-pressed="true"]') || cg.querySelector('.slbag-opt:not([disabled])')); }
+  function goBtn(pk) { return pk && pk.querySelector('.slbag-go[data-add]'); }
+  function priceText() { return price ? price.textContent.replace(/\s+/g, ' ').trim().replace(/^From\b/, 'from') : ''; }
+  function glide(el) { el.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'center' }); }
+  /* The first option still to choose; if every group has a choice (an option is sold out), the first open option. */
+  function nextOpt(pk) {
+    var groups = pk.querySelectorAll('[role="group"]'), next = null;
+    for (var i = 0; i < groups.length && !next; i++) {
+      if (!groups[i].querySelector('.slbag-opt[aria-pressed="true"]')) next = groups[i].querySelector('.slbag-opt:not([disabled])');
+    }
+    return next || pk.querySelector('.slbag-opt:not([disabled])');
+  }
+  function paint() {
+    var pk = picker(), go = goBtn(pk), p = priceText();
+    var word = !go || blind(pk, go) ? 'View options' : go.disabled ? go.textContent.replace(/\s+/g, ' ').trim() : 'Add to bag';
+    /* A price helps beside "Add to bag" or "Choose ...", not beside "Sold out". */
+    var text = p && !(go && go.disabled && !/^choose/i.test(word)) ? word + ' · ' + p : word;
+    if (bar.textContent !== text) { bar.textContent = text; bar.setAttribute('aria-label', text.replace(' · ', ', ')); }
+    return go || cta;
+  }
+  function tick() {
+    var target = paint();
+    var top = head ? Math.max(0, head.getBoundingClientRect().bottom) : 0;
+    var gone = !target.isConnected || target.getBoundingClientRect().bottom <= Math.max(8, top);
+    /* While the picker loads (or if it never does) the buy area's own links are the way in, so the bar waits. */
+    var hide = !mq.matches || !gone || target === cta || soldOut(target);
+    /* The shopper has seen a pre-chosen option once the bar brought it into view and the buy button is no longer above the header. */
+    if (looked && !gone) { looked = false; touched = true; }
+    /* Never drop keyboard focus to the page when the bar hides under it. */
+    if (hide && !bar.hidden && document.activeElement === bar) {
+      var pk = picker(), go = goBtn(pk);
+      var spot = go && !go.disabled ? (blind(pk, go) ? shown(pk) : go) : pk && nextOpt(pk);
+      (spot || cta).focus({ preventScroll: true });
+    }
+    if (bar.hidden !== hide) {
+      bar.hidden = hide;
+      document.documentElement.classList.toggle('pp-barup', !hide);
+    }
+  }
+  var nudged = null, nudgeTimer = 0;
+  bar.addEventListener('click', function () {
+    var pk = picker(), go = goBtn(pk);
+    if (!go) return;
+    if (!go.disabled && !blind(pk, go)) { go.click(); return; }
+    var preset = !go.disabled;
+    var next = preset ? shown(pk) : nextOpt(pk);
+    /* Bring the group itself into view: on a short screen the whole picker can be taller than the window. */
+    glide(next && next.closest('[role="group"]') || pk);
+    /* Once that choice has been brought into view it counts as seen (see tick), so a later tap adds it; a quick second tap does not. */
+    if (preset) looked = true;
+    if (next) {
+      next.focus({ preventScroll: true });
+      /* A tap shows no focus ring, so mark it for a moment: the pre-chosen option itself, or the sizes to choose from. */
+      var grp = next.closest('[role="group"]'), cue = preset ? 'pp-nudge-seen' : 'pp-nudge';
+      if (grp) {
+        if (nudged) { clearTimeout(nudgeTimer); nudged.el.classList.remove(nudged.cue); }
+        nudged = { el: grp, cue: cue }; grp.classList.add(cue);
+        nudgeTimer = setTimeout(function () { grp.classList.remove(cue); nudged = null; }, 1800);
+      }
+    }
+  });
+  var queued = false;
+  function soon() { if (queued) return; queued = true; requestAnimationFrame(function () { queued = false; tick(); }); }
+  window.addEventListener('scroll', soon, { passive: true });
+  window.addEventListener('resize', soon);
+  document.addEventListener('slbagvariant', soon);
+  /* Capture phase: the picker re-renders on a choice, which detaches the tapped option before a bubbling listener runs. */
+  document.addEventListener('click', function (e) {
+    if (!touched && e.target && e.target.closest && e.target.closest('.pp-buy .slbag-inl .slbag-opt')) touched = true;
+  }, true);
+  document.addEventListener('click', soon);
   if (mq.addEventListener) mq.addEventListener('change', tick);
   tick();
 })();
