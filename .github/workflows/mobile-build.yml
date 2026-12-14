@@ -101,7 +101,7 @@ jobs:
           shoot_url "book?tour=wwt-original&place=wilmington-walking-tours&at=end" book-end-dark
           # A paid booking three days out, stored the way the app stores it, for Trips and the confirmation.
           TRIP_DATE=$(date -v+3d +%F)
-          xcrun simctl spawn "$DEVICE" defaults write net.shorelist.app CapacitorStorage.trips "[{\"session\":\"cs_test_shot0001\",\"url\":\"https://checkout.stripe.com/c/pay/cs_test_shot0001\",\"tour\":\"wwt-original\",\"place\":\"wilmington-walking-tours\",\"date\":\"$TRIP_DATE\",\"slot\":\"10:00 AM\",\"party\":2,\"at\":0,\"paid\":true,\"amount\":5350}]"
+          xcrun simctl spawn "$DEVICE" defaults write net.shorelist.app CapacitorStorage.trips -string "[{\"session\":\"cs_test_shot0001\",\"url\":\"https://checkout.stripe.com/c/pay/cs_test_shot0001\",\"tour\":\"wwt-original\",\"place\":\"wilmington-walking-tours\",\"date\":\"$TRIP_DATE\",\"slot\":\"10:00 AM\",\"party\":2,\"at\":0,\"paid\":true,\"amount\":5350}]"
           xcrun simctl launch --terminate-running-process "$DEVICE" net.shorelist.app -ShoreTab trips
           sleep 8
           xcrun simctl io "$DEVICE" screenshot shots/trips-booked-dark.png
