@@ -18,7 +18,7 @@
 
   /* page -> photo set. Coast: general coast pages. WB: pages about Wrightsville Beach only. */
   var SETS = {
-    '/': 'coast', '/guides': 'coast', '/why-shorelist': 'coast', '/beaches': 'coast',
+    '/': 'coast', '/why-shorelist': 'coast', '/beaches': 'coast',
     '/where-to-stay': 'coast', '/wilmington-nc-faq': 'coast', '/shore-picks-2026': 'coast',
     '/things-to-do/beach-photography': 'coast', '/wilmington-nc-web-design': 'coast',
     '/wilmington-nc-logo-design': 'coast',
