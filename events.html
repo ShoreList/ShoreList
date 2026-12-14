@@ -792,8 +792,8 @@ a.wk-link,a.more,a.pc-link,a.c-link,a.c-dir{display:inline-block;padding:5px 0}
    neon or milky. Real blur only where page content passes underneath (the header); tiles get the
    light and motion of glass without the cost. Solid fallbacks: no backdrop-filter support,
    reduced transparency and forced colors all keep the opaque header. Gold links on the tint over
-   pure white measure 4.97:1. The shop keeps its own glass header (shop-glass.css). */
-:root{--lg-tint:rgba(14,31,51,.86);--lg-blur:blur(20px) saturate(170%);--lg-spec:inset 0 1px 0 rgba(255,255,255,.09),inset 0 -1px 0 rgba(217,199,163,.16);--lg-drop:0 10px 30px -18px rgba(4,10,18,.6);--lg-spring:cubic-bezier(.32,1.28,.54,1);--lg-quick:cubic-bezier(.2,.8,.2,1)}
+   pure white measure 5.58:1. The shop keeps its own glass header (shop-glass.css). */
+:root{--lg-tint:rgba(14,31,51,.9);--lg-blur:blur(24px) saturate(180%);--lg-spec:inset 0 1px 0 rgba(255,255,255,.09),inset 0 -1px 0 rgba(217,199,163,.16);--lg-drop:0 10px 30px -18px rgba(4,10,18,.6);--lg-spring:cubic-bezier(.32,1.28,.54,1);--lg-quick:cubic-bezier(.2,.8,.2,1)}
 @supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
  html body nav.sl-hdr:not(.shop-nav):not(#lg-none){background-color:var(--lg-tint)!important;-webkit-backdrop-filter:var(--lg-blur)!important;backdrop-filter:var(--lg-blur)!important;box-shadow:var(--lg-spec),var(--lg-drop)}
  body[data-cat] .hm-badge,#explore .cats-grid .cat .cat-live{-webkit-backdrop-filter:blur(10px) saturate(150%);backdrop-filter:blur(10px) saturate(150%)}
