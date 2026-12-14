@@ -677,18 +677,21 @@
     var editingGift = giftDetails && active && giftDetails.contains(active);
     var expanded = giftDetails && giftDetails.open;
     var selection = editingGift && active.id === 'slbagGiftNote' && [active.selectionStart, active.selectionEnd, active.selectionDirection];
+    var noteScrollTop = selection && active.scrollTop;
     var scroller = drawer.querySelector('.slbag-scroll');
     var scrollTop = scroller && scroller.scrollTop;
     paintDrawer();
-    scroller = drawer.querySelector('.slbag-scroll');
-    if (scroller && scrollTop) scroller.scrollTop = scrollTop;
-    if (!giftDetails) return;
     var updated = drawer.querySelector('.slbag-gift');
-    if (updated) updated.open = expanded;
+    if (giftDetails && updated) updated.open = expanded;
+    scroller = drawer.querySelector('.slbag-scroll');
+    if (scroller) scroller.scrollTop = scrollTop || 0;
     if (editingGift) {
       var target = updated && (active.id ? document.getElementById(active.id) : updated.querySelector('summary'));
       (target || drawer.querySelector('.slbag-x')).focus({ preventScroll: true });
-      if (target && selection) target.setSelectionRange(selection[0], selection[1], selection[2]);
+      if (target && selection) {
+        target.setSelectionRange(selection[0], selection[1], selection[2]);
+        target.scrollTop = noteScrollTop;
+      }
     }
   }
   /* the drawer was rebuilt: put focus back on the same control, or on Close if its line is gone */
