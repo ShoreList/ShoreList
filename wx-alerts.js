@@ -87,13 +87,16 @@
 (function () {
   var links = Array.prototype.slice.call(document.querySelectorAll('.wx-jump a[href^="#"]'));
   if (!links.length) return;
-  /* Watch whole sections, not just their headings, so the bar stays right while you read deep inside a long section.
-     The last section whose top has passed the reading line wins, so Best time to visit wins over its parent once reached. */
+  /* Each entry runs from its heading to the end of its section, so the bar stays right while you read deep inside a long section.
+     The last heading that has passed the reading line wins, so Best time to visit wins over its parent once reached. */
   var watch = [], curId = null;
-  links.forEach(function (a) { var t = document.getElementById(a.getAttribute('href').slice(1)); if (!t) return; var sec = t.tagName === 'H2' && t.closest ? t.closest('section') : null; watch.push({ el: sec || t, end: sec || (t.closest && t.closest('section')) || t, a: a }); });
+  links.forEach(function (a) { var t = document.getElementById(a.getAttribute('href').slice(1)); if (!t) return; var sec = t.tagName === 'H2' && t.closest ? t.closest('section') : null; watch.push({ el: t, end: sec || (t.closest && t.closest('section')) || t, a: a }); });
   function set(a) { links.forEach(function (x) { if (x === a) { x.setAttribute('aria-current', 'true'); if (window.innerWidth < 900 && x.parentNode.scrollTo) x.parentNode.scrollTo({ left: x.offsetLeft - 16, behavior: 'smooth' }); } else x.removeAttribute('aria-current'); }); }
   function update() {
-    var line = Math.min(160, window.innerHeight * 0.3), best = null, bt = -Infinity;
+    /* The reading line sits just below where a jump link lands a heading (scroll padding plus scroll margin), so tapping a link marks that link. */
+    var pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0, mar = 0;
+    watch.forEach(function (w) { mar = Math.max(mar, parseFloat(getComputedStyle(w.el).scrollMarginTop) || 0); });
+    var line = Math.min(pad + mar + 16, window.innerHeight * 0.45), best = null, bt = -Infinity;
     watch.forEach(function (w) { var top = w.el.getBoundingClientRect().top, bottom = w.end.getBoundingClientRect().bottom; if (top <= line && bottom > line && top > bt) { bt = top; best = w; } });
     var id = best ? best.a.getAttribute('href') : null;
     if (id === curId) return; curId = id;
