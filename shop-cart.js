@@ -554,7 +554,7 @@
         return true;
       });
     });
-    if (changed && drawer.open) paintDrawer();
+    if (changed && drawer.open) paintRefreshedDrawer();
   }
   function refresh() {
     variantWait.then(function (book) {
@@ -588,7 +588,7 @@
               return true;
             });
           });
-          if (changed && drawer.open) { paintDrawer(); }
+          if (changed && drawer.open) paintRefreshedDrawer();
         })
         .catch(function () { /* offline or function down: keep the bag as it is */ });
       });
@@ -671,6 +671,20 @@
       goodsHtml() + shopHtml() + outHtml() +
       preBlock(bag.map(function (l) { return l.name; }).filter(wearable).join(' '), true) + '</div>';
   }
+  function paintRefreshedDrawer() {
+    var giftDetails = drawer.querySelector('.slbag-gift');
+    var active = document.activeElement;
+    var editingGift = giftDetails && giftDetails.contains(active);
+    var expanded = giftDetails && giftDetails.open;
+    paintDrawer();
+    if (!giftDetails) return;
+    var updated = drawer.querySelector('.slbag-gift');
+    if (updated) updated.open = expanded;
+    if (editingGift) {
+      var target = updated && (active.id ? document.getElementById(active.id) : updated.querySelector('summary'));
+      (target || drawer.querySelector('.slbag-x')).focus({ preventScroll: true });
+    }
+  }
   /* the drawer was rebuilt: put focus back on the same control, or on Close if its line is gone */
   function refocus(sel) { var el = sel ? drawer.querySelector(sel) : null; (el || drawer.querySelector('.slbag-x')).focus(); }
   function openDrawer() {
@@ -737,7 +751,7 @@
       .catch(function () { var m3 = drawer.querySelector('#slbagGoodsMsg'); if (m3) m3.textContent = 'We could not reach checkout. Check your connection and try again.'; btnEl.disabled = false; });
   }
   /* A change in another tab shows up here without a reload. */
-  window.addEventListener('storage', function (e) { if (e.key !== KEY && e.key !== null) return; load(); paintBtn(); if (drawer.open) paintDrawer(); });
+  window.addEventListener('storage', function (e) { if (e.key !== KEY && e.key !== null) return; load(); paintBtn(); if (drawer.open) paintRefreshedDrawer(); });
 
   /* ---------- take over buy clicks for Shopify products ---------- */
   document.addEventListener('click', function (e) {
