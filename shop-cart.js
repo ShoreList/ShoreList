@@ -220,22 +220,23 @@
      loaded used to do nothing. Now the first tap asks for the module at once, shows the button as busy, and
      opens Search a single time when it is ready. If it fails to load, the shop's own search field is used,
      or the shopper goes to the shop. If the shopper moves on while it loads (another dialog opens, focus
-     moves elsewhere, or Escape), the pending Search is dropped: it never opens over them, takes focus or
+     moves elsewhere, a tap lands anywhere else, or Escape), the pending Search is dropped: it never opens over them, takes focus or
      redirects. On iPhone the keyboard may need one tap on the field, since the focus comes after the tap. */
-  var searchWait = 0, searchTimer = 0;
+  var searchWait = 0, searchTimer = 0, searchLive = null;
+  var SEARCH_MOVES = ['focusin', 'keydown', 'pointerdown'];
   function searchReady() { return !!(window.ShorePlus && window.ShorePlus.open); }
+  function onSearchBtn(t) { return !!searchBtn && (t === searchBtn || !!(t && searchBtn.contains && searchBtn.contains(t))); }
+  /* Safari and Firefox on Mac do not focus a tapped button or link, so a tap anywhere else is watched too. */
   function searchMoved(e) {
-    if (e.type === 'keydown' ? e.key === 'Escape' : e.target !== searchBtn) searchIdle();
+    if (e.type === 'keydown' ? e.key === 'Escape' : !onSearchBtn(e.target)) searchIdle();
   }
   function searchIdle() {
     if (searchWait) clearInterval(searchWait);
     if (searchTimer) clearTimeout(searchTimer);
-    if (searchWait || searchTimer) {
-      document.removeEventListener('focusin', searchMoved, true);
-      document.removeEventListener('keydown', searchMoved, true);
-    }
+    if (searchWait || searchTimer) SEARCH_MOVES.forEach(function (t) { document.removeEventListener(t, searchMoved, true); });
     searchWait = searchTimer = 0;
-    if (searchBtn) { searchBtn.removeAttribute('aria-busy'); searchBtn.setAttribute('aria-label', 'Search ShoreList'); }
+    if (searchBtn) searchBtn.removeAttribute('aria-busy');
+    if (searchLive) searchLive.textContent = '';
   }
   /* Still waiting on this Search: no dialog is open and focus has not moved to something else. */
   function searchWanted() {
@@ -250,22 +251,29 @@
     if (!go) return;
     var q = document.getElementById('q'), box = document.getElementById('toolsBox');
     if (q && box && !box.hidden && box.contains(q)) { box.open = true; q.focus(); return; }
-    if (/^\/shop(\.html)?\/?$/.test(location.pathname || '')) return; /* already on the shop */
+    /* already on the shop, whose own search box never set up: stay put rather than reload the same page */
+    if (/^\/shop(\.html)?\/?$/.test(location.pathname || '')) return;
     location.href = '/shop';
+  }
+  function markFailure(s) {
+    if (s.getAttribute('data-sl-watch') === '1') return;
+    s.setAttribute('data-sl-watch', '1');
+    s.addEventListener('error', function () { s.setAttribute('data-sl-failed', '1'); });
   }
   function needScript(src) {
     var s = document.querySelector('script[data-sl-src="' + src + '"],script[src="' + src + '"]');
-    if (s && s.getAttribute('data-sl-failed') !== '1') return s;
+    if (s && s.getAttribute('data-sl-failed') !== '1') { markFailure(s); return s; } /* another loader's tag: watch it too */
     if (s && s.parentNode) s.parentNode.removeChild(s); /* it failed before: try once more */
     s = document.createElement('script'); s.src = src; s.async = false; s.setAttribute('data-sl-src', src);
-    s.addEventListener('error', function () { s.setAttribute('data-sl-failed', '1'); });
+    markFailure(s);
     document.body.appendChild(s);
     return s;
   }
   function openSearch() {
     if (searchReady()) { searchIdle(); window.ShorePlus.open('shop'); return; }
     if (searchWait) return; /* already on its way: one open, not two */
-    if (searchBtn) { searchBtn.setAttribute('aria-busy', 'true'); searchBtn.setAttribute('aria-label', 'Search ShoreList, loading'); }
+    if (searchBtn) searchBtn.setAttribute('aria-busy', 'true');
+    if (searchLive) searchLive.textContent = 'Loading search';
     if (!window.ShoreFront) needScript('/front-door.js');
     needScript('/shore-plus.js').addEventListener('error', searchFallback);
     searchWait = setInterval(function () {
@@ -275,8 +283,7 @@
       if (go) window.ShorePlus.open('shop');
     }, 100);
     searchTimer = setTimeout(searchFallback, 10000);
-    document.addEventListener('focusin', searchMoved, true);
-    document.addEventListener('keydown', searchMoved, true);
+    SEARCH_MOVES.forEach(function (t) { document.addEventListener(t, searchMoved, true); });
   }
   window.addEventListener('pageshow', function (e) { if (e.persisted) searchIdle(); });
   function mountBtn() {
@@ -296,7 +303,9 @@
     searchBtn = document.createElement('button'); searchBtn.type = 'button'; searchBtn.className = 'sl-srch'; searchBtn.setAttribute('aria-label', 'Search ShoreList');
     searchBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>Search</span>';
     searchBtn.addEventListener('click', openSearch);
-    box.appendChild(searchBtn); box.appendChild(btn);
+    /* a polite status line, so screen readers hear that Search is loading */
+    searchLive = document.createElement('span'); searchLive.className = 'slbag-vh'; searchLive.setAttribute('role', 'status'); searchLive.setAttribute('aria-live', 'polite');
+    box.appendChild(searchBtn); box.appendChild(searchLive); box.appendChild(btn);
     return true;
   }
   function paintBtn() {
