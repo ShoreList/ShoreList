@@ -106,4 +106,31 @@ try{
 
     await page.close();
   }
+  // Product pages: the buy box must not jump when the main photo arrives. Shopify photos are swapped for a square local
+  // stand-in served late, so the check is the same on every runner and never depends on the CDN being reachable.
+  const stand=fs.readFileSync(path.join(root,'icons/icon-192.png'));
+  for(const [file,frame] of [['banks-channel-sunset-sail-crewneck','square'],['ahlat-cotton-linen-towel','4:5']]){
+    for(const width of [320,390,768]){
+      const page=await browser.newPage();
+      await page.setViewport({width,height:844,deviceScaleFactor:1,isMobile:true,hasTouch:true});
+      await page.setRequestInterception(true);
+      page.on('request',rq=>{const u=rq.url();
+        if(u.startsWith('http://127.0.0.1:'))return rq.continue();
+        if(rq.resourceType()==='image'&&/cdn\.shopify\.com/.test(u))return setTimeout(()=>rq.respond({status:200,contentType:'image/png',body:stand}).catch(()=>{}),700);
+        rq.abort().catch(()=>{});});
+      await page.evaluateOnNewDocument(()=>{window.__cls=0;new PerformanceObserver(l=>{for(const e of l.getEntries())if(!e.hadRecentInput)window.__cls+=e.value;}).observe({type:'layout-shift',buffered:true});});
+      await page.goto('http://127.0.0.1:'+server.address().port+'/shop/products/'+file+'.html',{waitUntil:'domcontentloaded',timeout:60000});
+      const early=await page.$eval('.pp-buy',el=>el.getBoundingClientRect().top);
+      await page.waitForFunction(()=>{const i=document.getElementById('ppImg');return i&&i.complete&&i.naturalWidth>0;},{timeout:15000});
+      await new Promise(r=>setTimeout(r,300));
+      const m=await page.evaluate(()=>{const f=document.querySelector('.pp-main').getBoundingClientRect();return{cls:window.__cls,buy:document.querySelector('.pp-buy').getBoundingClientRect().top,fw:f.width,fh:f.height,over:document.documentElement.scrollWidth-innerWidth};});
+      assert.ok(Math.abs(m.buy-early)<1,`${file} at ${width}px: title, price and buy button stay put when the photo loads (moved ${Math.round(m.buy-early)}px)`);
+      assert.ok(m.cls<0.01,`${file} at ${width}px: layout shift ${m.cls.toFixed(3)} must stay under 0.01`);
+      assert.ok(m.fh>=200&&m.fh<=0.58*844+1,`${file} at ${width}px: photo is large but leaves the price in reach`);
+      if(frame==='4:5')assert.ok(Math.abs(m.fh/m.fw-1.25)<0.02,'Gear and Home pages keep their 4:5 photo frame');
+      assert.ok(m.over<=2,'no horizontal overflow on product pages');
+      console.log('PRODUCT_PHOTO_PASS '+width+'px '+file+' '+JSON.stringify({cls:+m.cls.toFixed(4),frame:[Math.round(m.fw),Math.round(m.fh)]}));
+      await page.close();
+    }
+  }
 }finally{if(browser)await browser.close();await new Promise(ok=>server.close(ok));}
