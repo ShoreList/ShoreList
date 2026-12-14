@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
 <!--SHOP-STATIC:lcp-->
 <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
-<link rel="preload" as="image" href="/img/shop/shorelist-photo-shore-800-86efc71a.avif" imagesrcset="/img/shop/shorelist-photo-shore-800-86efc71a.avif 800w, /img/shop/shorelist-photo-shore-1133-526435c5.avif 1133w" imagesizes="(min-width:900px) 43vw, 100vw" type="image/avif" fetchpriority="high">
+<link rel="preload" as="image" href="/img/shop/shorelist-photo-shore-800-86efc71a.avif" imagesrcset="/img/shop/shorelist-photo-shore-800-86efc71a.avif 800w, /img/shop/shorelist-photo-shore-1133-526435c5.avif 1133w" imagesizes="100vw" type="image/avif" fetchpriority="high">
 <!--/SHOP-STATIC:lcp-->
 <script>
 (function(){var n=Date.now(),a='off',x='off',w=[['SHORE15',Date.UTC(2026,10,25,4,0,0),Date.UTC(2026,10,27,4,59,0)],['SHOREFRIDAY15',Date.UTC(2026,10,27,5,0,0),Date.UTC(2026,10,28,4,59,0)],['SHORECYBER15',Date.UTC(2026,10,30,5,0,0),Date.UTC(2026,11,1,4,59,0)],['xmas',Date.UTC(2026,11,1,4,59,0),Date.UTC(2026,11,8,5,0,0)]];for(var i=0;i<w.length;i++){if(n>=w[i][1]&&n<w[i][2]){a=w[i][0];break;}}if(n>=Date.UTC(2026,11,1,4,59,0)&&n<Date.UTC(2026,11,9,5,0,0))x='order';else if(n>=Date.UTC(2026,11,9,5,0,0)&&n<Date.UTC(2026,11,26,5,0,0))x='card';document.documentElement.setAttribute('data-sale',a);document.documentElement.setAttribute('data-orderby',n<Date.UTC(2026,11,9,5,0,0)?'on':'off');document.documentElement.setAttribute('data-xmas',x);})();
@@ -220,6 +220,41 @@ body.shop .card .ph{box-shadow:inset 0 0 0 1px transparent;transition:box-shadow
 <link rel="stylesheet" href="/shop-glass.css">
 <script src="/shop-glass.js" defer></script>
 
+<style id="shop-coast-opening">
+body.shop #top .hero-in{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"coast" "start" "utilities";min-height:0;isolation:isolate}
+body.shop #top .hero-img.shop-coast-image{grid-area:coast;align-self:stretch;position:relative!important;inset:auto!important;width:100%;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto;margin:0;overflow:hidden;background:#0e1f33}
+body.shop #top .shop-coast-image img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 54%}
+body.shop #top .shop-coast-image::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,31,51,.34),transparent 76%);pointer-events:none}
+body.shop #top .hero-img .hero-cr{z-index:1;bottom:0;padding:8px 12px;background:#0e1f33;color:#f4f1ea}
+body.shop #top .shop-coast-copy{grid-area:coast;position:relative;z-index:2;align-self:center;justify-self:start;box-sizing:border-box;width:min(34rem,100% - 2 * var(--coast-inset));margin:24px var(--coast-inset);padding:clamp(18px,2.6vw,34px);border:1px solid #b7d2da;border-radius:22px;background:#172a3f;color:#f4f1ea;box-shadow:inset 0 1px rgba(244,241,234,.2);--coast-inset:clamp(18px,6vw,82px)}
+@supports (backdrop-filter:blur(6px)){body.shop #top .shop-coast-copy{background:#0e1f33d9;backdrop-filter:blur(6px)}}
+body.shop #top .shop-coast-copy .kicker{margin:0 0 10px;color:#d9c7a3;font-size:.73rem;line-height:1.4;letter-spacing:.12em}
+body.shop #top .shop-coast-copy h1{color:#f4f1ea;font-size:clamp(2.1rem,5.3vw,4.5rem);line-height:.99;margin:0;max-width:15ch}
+body.shop #top .shop-coast-copy .lead{margin:12px 0 0;max-width:33ch;color:#f4f1ea;font-size:clamp(.9rem,1.4vw,1.06rem);line-height:1.44}
+body.shop #top .shop-coast-copy .hero-cta{display:flex;margin:15px 0 0}
+body.shop #top #heroShop{color:#0e1f33!important;background:#f4f1ea!important;border:1px solid #f4f1ea!important;border-radius:100px;min-height:46px;letter-spacing:.04em;padding:0 16px;text-align:center}
+body.shop #top #heroShop:hover{color:#0e1f33!important;background:#d9c7a3!important;border-color:#d9c7a3!important}
+body.shop #top #heroShop:focus-visible{outline:2px solid #f4f1ea;outline-offset:4px}
+body.shop #top .shop-coast-utilities{grid-area:utilities;display:flex;align-items:center;flex-wrap:wrap;gap:0 18px;box-sizing:border-box;width:min(100%,1280px);margin:auto;padding:10px max(14px,var(--gut,20px));border-bottom:1px solid #d8cbb6}
+body.shop #top .shop-coast-utilities .shop-trust{margin:0;color:#0e1f33}
+body.shop #top .shop-coast-utilities .sbtn,body.shop #top .shop-coast-utilities .shop-welcome-inline{min-height:44px;display:inline-flex;align-items:center;margin:0;padding:0;color:#0e1f33;border:0;background:transparent;letter-spacing:normal;text-transform:none;text-decoration:underline;text-underline-offset:3px;font-size:.85rem;line-height:1.2}
+body.shop #top #featured{grid-area:start;scroll-margin-top:100px}
+@media (min-width:900px){body.shop #top .hero-in{grid-template-rows:minmax(405px,auto) auto auto}}
+@media (max-width:599px){
+ body.shop #top .hero-img.shop-coast-image{margin:0}
+ body.shop #top .shop-coast-copy{--coast-inset:14px;margin:93px var(--coast-inset) 36px;border-radius:16px;padding:15px}
+ body.shop #top .shop-coast-image img{top:auto;bottom:0;height:194%;object-position:56% 62%}
+ body.shop #top .shop-coast-copy .lead{margin-top:9px}
+ body.shop #top .shop-coast-copy .hero-cta{margin-top:12px}
+ body.shop #top #featured .hero-start-h:first-of-type{order:0}
+ body.shop #top #featured #wbFeat{order:1}
+ body.shop #top #featured .shop-front-delivery{order:2}
+ body.shop #top .shop-coast-utilities{padding-top:5px;padding-bottom:3px}
+ body.shop #top .shop-coast-utilities .shop-trust{flex-basis:100%;padding:5px 0}
+ body.shop #top .shop-coast-utilities .shop-welcome-inline{min-height:44px}
+}
+@media(forced-colors:active){body.shop #top .shop-coast-copy{color:CanvasText;background:Canvas;backdrop-filter:none;border-color:CanvasText}body.shop #top .shop-coast-copy .kicker,body.shop #top .shop-coast-copy h1,body.shop #top .shop-coast-copy .lead{color:CanvasText!important}body.shop #top #heroShop{color:ButtonText!important;background:ButtonFace!important;border-color:ButtonText!important}}
+</style>
 </head>
 <body class="shop">
 <aside class="sl-sale" aria-label="Shop offer"><span data-code="xmas-card">Instant gift card by email, no shipping wait. <a href="#gift-card">Send a gift card</a></span></aside>
@@ -316,15 +351,13 @@ body.shop .card .ph{box-shadow:inset 0 0 0 1px transparent;transition:box-shadow
 </nav>
 <header class="hero" id="top">
   <div class="hero-in">
-    <div class="hero-txt">
-      <p class="kicker">The ShoreList Shop</p>
-      <h1>Coastal apparel and gifts from Wilmington</h1>
-      <p class="lead">Made-to-order ShoreList Originals and handpicked Gear and Home, in one bag.</p>
-      <div class="hero-cta"><a class="sbtn" href="#featured" id="heroShop">Shop featured pieces</a><a class="sbtn ghost" href="#gift-card">Send a Gift Card</a><a class="sbtn ghost" href="/shop/books">Shop Books</a></div>
-      <p class="shop-trust">Free Shipping $75+ <span aria-hidden="true">&middot;</span> 10% Off Coastal Pairs<span class="trust-gc"> <span aria-hidden="true">&middot;</span> Instant Gift Cards</span></p>
-      <a class="shop-welcome-inline" href="#drops">First visit? Request a 10% welcome code and coastal updates</a>
+    <div class="hero-txt shop-coast-copy">
+      <p class="kicker">ShoreList Originals · Wilmington, NC</p>
+      <h1>Goods from Wilmington's coast.</h1>
+      <p class="lead">Embroidered fleece, caps and gifts from the Carolina coast.</p>
+      <div class="hero-cta"><a class="sbtn" href="#featured" id="heroShop">Shop the coastal edit</a></div>
     </div>
-    <figure class="hero-img"><picture><source type="image/avif" srcset="/img/shop/shorelist-photo-shore-800-86efc71a.avif 800w, /img/shop/shorelist-photo-shore-1133-526435c5.avif 1133w" sizes="(min-width:900px) 43vw, 100vw"><img src="/img/shop/shorelist-photo-shore-1133-47c0b555.webp" srcset="/img/shop/shorelist-photo-shore-800-a04ec452.webp 800w, /img/shop/shorelist-photo-shore-1133-47c0b555.webp 1133w" sizes="(min-width:900px) 43vw, 100vw" alt="Waves breaking under a peach and lavender sky, with seabirds overhead" width="1600" height="1000" fetchpriority="high" loading="eager" decoding="sync"></picture><figcaption class="hero-cr">Photo: ShoreList, all rights reserved</figcaption></figure>
+    <figure class="hero-img shop-coast-image"><picture><source type="image/avif" srcset="/img/shop/shorelist-photo-shore-800-86efc71a.avif 800w, /img/shop/shorelist-photo-shore-1133-526435c5.avif 1133w" sizes="100vw"><img src="/img/shop/shorelist-photo-shore-1133-47c0b555.webp" srcset="/img/shop/shorelist-photo-shore-800-a04ec452.webp 800w, /img/shop/shorelist-photo-shore-1133-47c0b555.webp 1133w" sizes="100vw" alt="Waves breaking under a peach and lavender sky, with seabirds overhead" width="1600" height="1000" fetchpriority="high" loading="eager" decoding="sync"></picture><figcaption class="hero-cr">Photo: ShoreList, all rights reserved</figcaption></figure>
     <section class="hero-start" id="featured" aria-labelledby="wbFeatH">
       <nav class="shop-stores" aria-label="The two ShoreList stores"><a href="#originals"><b>ShoreList Originals</b><span>Beach names, landmarks and the ShoreList mark</span></a><a href="#gear-home"><b>Gear and Home</b><span>Unbranded pieces, picked by ShoreList</span></a></nav>
 <!--SHOP-STATIC:cats-->
@@ -345,6 +378,12 @@ body.shop .card .ph{box-shadow:inset 0 0 0 1px transparent;transition:box-shadow
 
 <!--/SHOP-STATIC:cards-->
     </section>
+    <div class="shop-coast-utilities" aria-label="More ways to shop">
+      <p class="shop-trust">Free Shipping $75+ <span aria-hidden="true">&middot;</span> 10% Off Coastal Pairs<span class="trust-gc"> <span aria-hidden="true">&middot;</span> Instant Gift Cards</span></p>
+      <a class="sbtn ghost" href="#gift-card">Send a Gift Card</a>
+      <a class="sbtn ghost" href="/shop/books">Shop Books</a>
+      <a class="shop-welcome-inline" href="#drops">First visit? Request a 10% welcome code and coastal updates</a>
+    </div>
   </div>
 </header>
 <!-- Gift Compass: progressive enhancement over verified static product cards. -->
