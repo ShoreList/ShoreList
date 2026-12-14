@@ -808,8 +808,8 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { mountAll(); showSetButtons(); }); else { mountAll(); showSetButtons(); }
 })();
 /* Mobile product pages: a fixed buy bar only after the buy button has scrolled away. It is out of flow, so it does not
-   move the page. With the inline picker live it keeps the shopper on ShoreList: it adds the chosen size to the bag, or
-   brings the picker back into view to choose one. Only if the picker could not load does it fall back to Shopify. */
+   move the page. It keeps the shopper on ShoreList: it adds the chosen size to the bag, or brings the picker (or, while
+   the picker loads, the buy area) back into view. Only a page with no picker at all uses its own buy link. */
 (function () {
   var cta = document.querySelector('.pp-buy a.nav-book.buy');
   if (!cta || !window.matchMedia) return;
@@ -820,6 +820,7 @@
   bar.className = 'pp-buybar';
   bar.hidden = true;
   var price = document.getElementById('ppPrice');
+  var head = document.querySelector('.ev-nav');
   document.body.appendChild(bar);
   document.body.classList.add('pp-barpad');
   function picker() { return document.querySelector('.pp-buy .slbag-inl'); }
@@ -834,9 +835,11 @@
   }
   function tick() {
     var target = paint();
-    var gone = !target.isConnected || target.getBoundingClientRect().bottom <= 8;
+    var top = head ? Math.max(0, head.getBoundingClientRect().bottom) : 0;
+    var gone = !target.isConnected || target.getBoundingClientRect().bottom <= Math.max(8, top);
     var soldOut = target !== cta && target.disabled && /^\s*sold out\s*$/i.test(target.textContent || '');
     bar.hidden = !mq.matches || !gone || soldOut;
+    document.documentElement.classList.toggle('pp-barup', !bar.hidden);
   }
   bar.addEventListener('click', function () {
     var pk = picker(), go = goBtn(pk);
@@ -855,7 +858,12 @@
       if (!groups[i].querySelector('.slbag-opt[aria-pressed="true"]')) next = groups[i].querySelector('.slbag-opt:not([disabled])');
     }
     if (!next) next = pk.querySelector('.slbag-opt:not([disabled])');
-    if (next) next.focus({ preventScroll: true });
+    if (next) {
+      next.focus({ preventScroll: true });
+      /* A tap does not show a focus ring, so mark the options to choose from for a moment. */
+      var grp = next.closest('[role="group"]');
+      if (grp) { grp.classList.add('pp-nudge'); setTimeout(function () { grp.classList.remove('pp-nudge'); }, 1800); }
+    }
   });
   var queued = false;
   function soon() { if (queued) return; queued = true; requestAnimationFrame(function () { queued = false; tick(); }); }
