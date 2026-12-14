@@ -363,7 +363,7 @@ for (const [from, to] of [
 for (const m of fs.readFileSync('shop/collections/gifts-under-50.html', 'utf8').matchAll(/<span class="gg-line">([^<]*)<\/span>/g)) {
   const line = m[1].replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
   if (tidySizes(line) !== line) bad(`gifts-under-50: card line has sizes in lowercase or repeats the capacity: ${line}`);
-  if (line.length > 180 || !/[.!?]["')\]]?$/.test(line)) bad(`gifts-under-50: card line is over 180 characters or stops partway through a sentence: ${line}`);
+  if (line.length > 180 || !/[.!?]["')\]\u201d]?$/.test(line)) bad(`gifts-under-50: card line is over 180 characters or stops partway through a sentence: ${line}`);
 }
 // Long gift lines end on the last whole sentence that fits, never partway through one.
 const towel = houseBook.items.find((i) => handleOf(i.url) === 'ahlat-cotton-linen-towel');
@@ -382,14 +382,19 @@ for (const [from, to] of [
   ['A woven cotton towel for the beach house, light enough for a tote bag. Dries fast in the sun and packs small, e.g. into a tote, for the walk down to the water at the end of a long day by the sea.', 'A woven cotton towel for the beach house, light enough for a tote bag.'],
   ['A '.repeat(40) + 'sign that says "Closed." Then a long run of words that goes on past the limit for a good long while, as it does here and there.', 'A '.repeat(40) + 'sign that says "Closed."'],
   ['A '.repeat(70) + 'cup that holds 2.5 liters of tea for the whole beach day.', 'A '.repeat(70) + 'cup that holds 2.5 liters of tea.'],
+  ['In navy blue', 'In navy blue.'],
+  ['x'.repeat(150) + ' words to fill up here: ' + 'y'.repeat(40), 'x'.repeat(150) + ' words to fill up here.'],
+  ['A '.repeat(60) + 'blanket of cotton and wool and ' + 'z'.repeat(60), 'A '.repeat(60) + 'blanket of cotton and wool.'],
+  ['A '.repeat(50) + 'mug, glazed by hand, that reads \u201cSalt, sand, sun and the long slow tide, all summer long\u201d and holds a good long morning of coffee', 'A '.repeat(50) + 'mug, glazed by hand.'],
+  ['A '.repeat(50) + 'mug, glazed by hand, that reads "Salt, sand, sun and the long slow tide, all summer long" and holds a good long morning of coffee', 'A '.repeat(50) + 'mug, glazed by hand.'],
   [tidySizes(towel?.meta || ''), 'A flat woven Turkish peshtemal in off-white cotton and linen with a fine charcoal pinstripe and hand-knotted fringe, woven in Antioch, Turkey.'],
 ]) if (fitLine(from) !== to) bad(`fitLine(${JSON.stringify(from)}) gave ${JSON.stringify(fitLine(from))}, expected ${JSON.stringify(to)}`);
 // Never over 180 characters, whatever the input, with a space or a period at each spot near the limit.
 const longs = ['Short one. ' + 'word '.repeat(50), 'x'.repeat(300)];
-for (let len = 181; len <= 200; len++) for (let at = 170; at < len; at++) for (const mark of [' ', '. ']) longs.push(('w'.repeat(at) + mark + 'w'.repeat(len)).slice(0, len));
+for (let len = 181; len <= 200; len++) for (let at = 170; at < len; at++) for (const mark of [' ', '. ', '. W']) longs.push(('W' + 'w'.repeat(at - 1) + mark + 'w'.repeat(len)).slice(0, len));
 for (const s of longs.filter((t) => t.trim().length > 180)) {
   const out = fitLine(s);
-  if (out.length > 180 || !/[.!?]["')\]]?$/.test(out)) bad(`fitLine left a line over 180 characters or without an end: ${out.length} ${out.slice(-40)}`);
+  if (out.length > 180 || !/[.!?]["')\]\u201d]?$/.test(out)) bad(`fitLine left a line over 180 characters or without an end: ${out.length} ${out.slice(-40)}`);
 }
 if (fails.length) {
   console.error(fails.join('\n'));

@@ -1,6 +1,7 @@
 // Gift card lines end on a whole sentence, never partway through one.
 // A period ends a sentence only before a space and a capital letter, digit
 // or quote, never after a short form like "St." or an initial like "J. R.".
+// A line that already fits keeps its words and only gains a period if it has no end.
 const SHORT_WORDS = 'St|Ft|Mt|Dr|Mr|Mrs|Ms|Jr|Sr|No|Ave|Rd|Blvd|Hwy|vs|approx|ca';
 const SHORT = new RegExp(`\\b(?:${SHORT_WORDS})$`);
 // Words a trimmed line should not end on (lowercase only, so "Size A" stays),
@@ -8,11 +9,11 @@ const SHORT = new RegExp(`\\b(?:${SHORT_WORDS})$`);
 const TAIL = new RegExp(`\\s+(?:and|or|but|nor|not|no|with|without|the|a|an|of|in|into|for|to|on|over|by|at|from|than|as|that|who|which|is|are|be|do|does|did|will|can|would|should|its|their|your|our|this|these|near|toward|through|past|around|about|under|between|within|like|per|very|&|${SHORT_WORDS})$`);
 const MIN = 60;
 
-const open = (t) => (t.split('(').length - t.split(')').length) > 0 || (t.split('"').length - 1) % 2 === 1;
+const open = (t) => (t.split('(').length - t.split(')').length) > 0 || (t.split('"').length - 1) % 2 === 1 || (t.split('\u201c').length - t.split('\u201d').length) > 0;
 
 export function fitLine(s, max = 180) {
   s = String(s || '').trim();
-  if (s.length <= max) return s;
+  if (s.length <= max && (!s || /[.!?]["')\]\u201d]?$/.test(s))) return s;
   let end = -1;
   for (const m of s.matchAll(/[.!?]["')\]]?(?=\s+["'(\[]?[\p{Lu}0-9])/gu)) {
     const stop = m.index + m[0].length;
