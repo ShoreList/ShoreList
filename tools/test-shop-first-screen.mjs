@@ -87,6 +87,39 @@ try{
       assert.ok(marketing.cleared&&marketing.checkboxReset,'successful request clears personal input');
       assert.equal(marketing.tracked,1,'shore-plus generate_lead listener still receives sl:shop-signup-complete');
       console.log('MARKETING_PASS '+JSON.stringify({count:marketing.count,explicitConsent:true,honestCopy:true}));
+      await page.evaluate(() => {
+        const handle = 'test-refresh-item';
+        localStorage.setItem('slBag', JSON.stringify([{ id: '1234', handle, qty: 1, price: 79, name: 'Test crewneck' }]));
+        const fetchProduct = window.fetch;
+        const priceUpdate = new Promise(resolve => { window.releaseBagPriceUpdate = resolve; });
+        window.fetch = (url, options) => String(url).includes('shop-product?handle=' + handle)
+          ? priceUpdate
+          : fetchProduct(url, options);
+      });
+      await page.click('nav button.sl-bag');
+      await page.click('.slbag-gift summary');
+      await page.$eval('#slbagGiftNote', note => {
+        note.focus();
+        note.value = 'Mock gift note';
+        note.dispatchEvent(new Event('input', { bubbles: true }));
+        note.setSelectionRange(2, 6, 'forward');
+      });
+      await page.evaluate(() => window.releaseBagPriceUpdate({
+        ok: true,
+        json: async () => ({ variants: [{ id: '1234', price: 80, available: true }] })
+      }));
+      await page.waitForFunction(() => document.querySelector('.slbag-sum')?.textContent.includes('$80'));
+      const giftAfterRefresh = await page.$eval('#slbagGiftNote', note => ({
+        open: note.closest('details').open,
+        focused: document.activeElement === note,
+        value: note.value,
+        selection: [note.selectionStart, note.selectionEnd, note.selectionDirection],
+        checkoutPath: new URL(document.querySelector('#slbagPay').href).pathname
+      }));
+      assert.deepEqual(giftAfterRefresh, {
+        open: true, focused: true, value: 'Mock gift note', selection: [2, 6, 'forward'], checkoutPath: '/cart/1234:1'
+      }, 'a passive price update preserves gift editing and updates the bag');
+      await page.keyboard.press('Escape');
     }
     await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
     await new Promise(resolve=>setTimeout(resolve,90));

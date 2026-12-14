@@ -674,15 +674,21 @@
   function paintRefreshedDrawer() {
     var giftDetails = drawer.querySelector('.slbag-gift');
     var active = document.activeElement;
-    var editingGift = giftDetails && giftDetails.contains(active);
+    var editingGift = giftDetails && active && giftDetails.contains(active);
     var expanded = giftDetails && giftDetails.open;
+    var selection = editingGift && active.id === 'slbagGiftNote' && [active.selectionStart, active.selectionEnd, active.selectionDirection];
+    var scroller = drawer.querySelector('.slbag-scroll');
+    var scrollTop = scroller && scroller.scrollTop;
     paintDrawer();
+    scroller = drawer.querySelector('.slbag-scroll');
+    if (scroller && scrollTop) scroller.scrollTop = scrollTop;
     if (!giftDetails) return;
     var updated = drawer.querySelector('.slbag-gift');
     if (updated) updated.open = expanded;
     if (editingGift) {
       var target = updated && (active.id ? document.getElementById(active.id) : updated.querySelector('summary'));
       (target || drawer.querySelector('.slbag-x')).focus({ preventScroll: true });
+      if (target && selection) target.setSelectionRange(selection[0], selection[1], selection[2]);
     }
   }
   /* the drawer was rebuilt: put focus back on the same control, or on Close if its line is gone */
