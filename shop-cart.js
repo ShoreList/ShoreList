@@ -269,7 +269,8 @@
   function needScript(src) {
     var s = document.querySelector('script[data-sl-src="' + src + '"],script[src="' + src + '"]');
     if (s && s.getAttribute('data-sl-failed') !== '1') { markFailure(s); return s; } /* another loader's tag: watch it too */
-    if (s && s.parentNode) s.parentNode.removeChild(s); /* it failed before: try once more */
+    if (s) { if (s.removeEventListener) s.removeEventListener('error', searchFallback); /* a late error from the old copy must not end the new wait */
+      if (s.parentNode) s.parentNode.removeChild(s); } /* it failed before: try once more */
     s = document.createElement('script'); s.src = src; s.async = false; s.setAttribute('data-sl-src', src);
     markFailure(s);
     document.body.appendChild(s);
