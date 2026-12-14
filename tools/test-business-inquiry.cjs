@@ -98,12 +98,17 @@ for (const page of ['business', 'advertise']) {
     for (const setting of [{ noFetch: true }, { noAbort: true }]) { const h = init(page, setting); assert.equal(h.submit(), 0); assert.equal(h.form.noValidate, false); assert.equal(h.attrs.method, 'post'); assert.equal(h.attrs.action, endpoint); assert.equal(h.button.disabled, false); }
   });
 }
-test('Advertise exposes thirteen distinct enquiries with native options and matching card actions', () => {
+test('Advertise exposes sixteen distinct enquiries with native options and matching card actions', () => {
   const html = readFileSync(join(root, 'advertise.html'), 'utf8');
   const offers = [...html.matchAll(/data-marketing-offer="([^"]+)"/g)].map(m => m[1]);
-  assert.equal(offers.length, 13); assert.equal(new Set(offers).size, 13);
+  assert.equal(offers.length, 16); assert.equal(new Set(offers).size, 16);
   const options = init('advertise').elements.service.options.map(o => o.value);
-  assert.equal(new Set(options).size, 14);
+  assert.equal(new Set(options).size, 17);
+  assert.match(html, /<optgroup label="One-time packages">/);
+  for (const service of ['Local Information Check', 'Mobile Enquiry Audit', 'Event Promotion Copy Kit']) {
+    assert.ok(offers.includes(service), service + ' keeps a distinct card');
+  }
+  assert.match(html, /href="\/business#test-placement"/);
   for (const service of offers) { assert.ok(options.includes(service), service + ' is available without JavaScript'); assert.ok(html.includes('data-bz-pick="' + service + '"'), service + ' has a selecting action'); }
   assert.match(html, /Send enquiry<\/button>/); assert.doesNotMatch(html, /Send pilot enquiry<\/button>/);
   assert.match(html, /ShoreList advertising and business enquiry/);
