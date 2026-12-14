@@ -1283,6 +1283,14 @@ body.shop .cpal{display:none!important}
 @media(prefers-reduced-motion:reduce){
  body.shop .shop-stores a,body.shop .shop-cats a{transition:none}
 }
+/* Keep the bag and search bar in the viewport as customers browse. */
+body.shop{overflow-y:visible}
+body.shop #gift-card{scroll-margin-top:76px}
+/* Keep the card image and the amount control visible together on short phones. */
+@media(max-width:359px) and (max-height:610px){
+ body.shop #gift-card{scroll-margin-top:28px}
+ body.shop #gift-card .gcard-in{row-gap:10px}
+}
 </style>
 <!-- /SHOP FIRST-SCREEN EDIT -->
 </head>
