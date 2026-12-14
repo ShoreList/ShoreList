@@ -238,6 +238,13 @@ body.shop #top #heroShop:focus-visible{outline:2px solid #f4f1ea;outline-offset:
 body.shop #top .shop-coast-utilities{grid-area:utilities;display:flex;align-items:center;flex-wrap:wrap;gap:0 18px;box-sizing:border-box;width:min(100%,1280px);margin:auto;padding:10px max(14px,var(--gut,20px));border-bottom:1px solid #d8cbb6}
 body.shop #top .shop-coast-utilities .shop-trust{margin:0;color:#0e1f33}
 body.shop #top .shop-coast-utilities .sbtn,body.shop #top .shop-coast-utilities .shop-welcome-inline{min-height:44px;display:inline-flex;align-items:center;margin:0;padding:0;color:#0e1f33;border:0;background:transparent;letter-spacing:normal;text-transform:none;text-decoration:underline;text-underline-offset:3px;font-size:.85rem;line-height:1.2}
+/* Signup invitation stays in the utility row, after featured products. */
+body.shop #top .shop-coast-utilities .shop-welcome-inline{flex:0 1 auto;flex-direction:column;justify-content:center;align-items:flex-start;gap:2px;box-sizing:border-box;max-width:100%;min-height:44px;margin:4px 0;padding:6px 11px;border:1px solid #8badb0;border-radius:12px;background:#e1efee;color:#143c55;text-decoration:none;font-weight:650}
+body.shop #top .shop-coast-utilities .shop-welcome-label{text-decoration:underline;text-underline-offset:3px}
+body.shop #top .shop-coast-utilities .shop-welcome-note{color:#355265;font-size:.78rem;font-weight:400}
+body.shop #top .shop-coast-utilities .shop-welcome-inline:focus-visible{outline:2px solid #15636e;outline-offset:2px}
+@media(hover:hover) and (pointer:fine){body.shop #top .shop-coast-utilities .shop-welcome-inline:hover{border-color:#15636e;background:#d8eded}}
+@media(forced-colors:active){body.shop #top .shop-coast-utilities .shop-welcome-inline{border-color:LinkText}}
 body.shop #top #featured{grid-area:start;scroll-margin-top:100px}
 @media (min-width:900px){body.shop #top .hero-in{grid-template-rows:minmax(405px,auto) auto auto}}
 @media (max-width:899px){
@@ -1405,7 +1412,7 @@ body.shop .cpal{display:none!important}
       <p class="shop-trust">Free Shipping $75+ <span aria-hidden="true">&middot;</span> 10% Off Coastal Pairs<span class="trust-gc"> <span aria-hidden="true">&middot;</span> Instant Gift Cards</span></p>
       <a class="sbtn ghost" href="#gift-card">Send a Gift Card</a>
       <a class="sbtn ghost" href="/shop/books">Shop Books</a>
-      <a class="shop-welcome-inline" href="#drops">First visit? Request a 10% welcome code and coastal updates</a>
+      <a class="shop-welcome-inline" href="#drops"><span class="shop-welcome-label">Request a 10% welcome code</span><span class="shop-welcome-note">Optional shop emails. One eligible order.</span></a>
     </div>
   </div>
 </header>
