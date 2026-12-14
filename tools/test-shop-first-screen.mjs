@@ -100,7 +100,7 @@ try{
       await page.click('.slbag-gift summary');
       await page.$eval('#slbagGiftNote', note => {
         note.focus();
-        note.value = 'Mock gift note';
+        note.value = '\nMock gift note';
         note.dispatchEvent(new Event('input', { bubbles: true }));
         note.setSelectionRange(2, 6, 'forward');
       });
@@ -117,7 +117,7 @@ try{
         checkoutPath: new URL(document.querySelector('#slbagPay').href).pathname
       }));
       assert.deepEqual(giftAfterRefresh, {
-        open: true, focused: true, value: 'Mock gift note', selection: [2, 6, 'forward'], checkoutPath: '/cart/1234:1'
+        open: true, focused: true, value: '\nMock gift note', selection: [2, 6, 'forward'], checkoutPath: '/cart/1234:1'
       }, 'a passive price update preserves gift editing and updates the bag');
       await page.keyboard.press('Escape');
     }

@@ -625,10 +625,11 @@
   /* ---------- drawer ---------- */
   function giftHtml() {
     loadGift();
+    // HTML removes the first newline inside a textarea. Leave the saved note intact.
     return '<details class="slbag-gift"' + (gift.on ? ' open' : '') + '><summary>Sending it as a gift?</summary>' +
       '<label class="slbag-gchk"><input type="checkbox" id="slbagGiftOn"' + (gift.on ? ' checked' : '') + '/> This order is a gift</label>' +
       '<label class="slbag-glbl" for="slbagGiftNote">Gift note <span>(optional, up to ' + GIFT_MAX + ' characters)</span></label>' +
-      '<textarea id="slbagGiftNote" maxlength="' + GIFT_MAX + '" rows="3" placeholder="Merry Christmas from the beach. Love, Sam">' + esc(gift.note) + '</textarea>' +
+      '<textarea id="slbagGiftNote" maxlength="' + GIFT_MAX + '" rows="3" placeholder="Merry Christmas from the beach. Love, Sam">\n' + esc(gift.note) + '</textarea>' +
       '<p class="slbag-note">We save it on your order and mark the order as a gift. Makers print their own packing slips, so the note may not be printed in the box. Ship to the recipient\'s address at checkout.</p></details>';
   }
   function shopHtml() {
