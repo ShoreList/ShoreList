@@ -193,3 +193,137 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .rows .yrow:disabled{cursor:default}
 .primary.danger{background:var(--signal);color:var(--sail)}
 @media (prefers-color-scheme:dark){.primary.danger{background:var(--error);color:var(--navy)}}
+
+/* ───────────────────────── Liquid Glass ─────────────────────────
+   One material for every control, tile and grouped list, in the spirit of iOS 26:
+   a translucent layer that blurs and saturates what sits behind it, lit from above
+   by a thin specular edge, floating on a soft coastal light field (aqua water, dune sand).
+   iOS draws its own glass tab bar; this layer brings the web view up to the same material.
+   Falls back to solid tiles when the system asks for reduced transparency. */
+:root{
+  --glass:rgba(255,255,255,.52);--glass-hi:rgba(255,255,255,.74);--glass-tint:rgba(133,206,209,.30);
+  --glass-edge:rgba(255,255,255,.95);--glass-rim:rgba(14,31,51,.07);--glass-press:rgba(133,206,209,.16);
+  --glass-shadow:0 1px 2px rgba(14,31,51,.05),0 10px 28px -12px rgba(14,31,51,.22);
+  --glass-sheen:linear-gradient(180deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,.08) 38%,rgba(255,255,255,0) 60%);
+  --glass-blur:saturate(180%) blur(22px);
+  --ground-a:rgba(244,241,234,.80);--ease:cubic-bezier(.2,.9,.25,1.15);
+  --field-1:rgba(133,206,209,.42);--field-2:rgba(217,199,163,.55);--field-3:rgba(133,206,209,.26)}
+@media (prefers-color-scheme:dark){:root{
+  --glass:rgba(38,62,90,.42);--glass-hi:rgba(46,72,102,.62);--glass-tint:rgba(133,206,209,.24);
+  --glass-edge:rgba(255,255,255,.20);--glass-rim:rgba(255,255,255,.08);--glass-press:rgba(133,206,209,.14);
+  --glass-shadow:0 1px 2px rgba(0,0,0,.25),0 14px 34px -14px rgba(0,0,0,.65);
+  --glass-sheen:linear-gradient(180deg,rgba(255,255,255,.12) 0%,rgba(255,255,255,.02) 40%,rgba(255,255,255,0) 60%);
+  --ground-a:rgba(14,31,51,.78);
+  --field-1:rgba(133,206,209,.20);--field-2:rgba(217,199,163,.10);--field-3:rgba(31,110,115,.34)}}
+
+/* The light field the glass refracts. Fixed, so it stays put while the page scrolls over it. */
+body{background:transparent}
+body::before{content:'';position:fixed;inset:-12%;z-index:-1;pointer-events:none;
+  background:radial-gradient(52% 38% at 12% 4%,var(--field-1),transparent 72%),
+             radial-gradient(48% 36% at 96% 34%,var(--field-2),transparent 72%),
+             radial-gradient(64% 44% at 40% 104%,var(--field-3),transparent 72%)}
+
+/* The material */
+.youbtn,.searchbar,.ask,.sun>div,.seg,.acts button,.strip button,.slots button,.stepper button,
+.more,.back,.mine,.sheet,.form input,.form textarea,.row .ghost,.tabs,
+:is(.cards,.prows,.ranks,.trows,.rows,.revs,.trips){
+  background-color:var(--glass);background-image:var(--glass-sheen);
+  -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+  border:1px solid var(--glass-rim);
+  box-shadow:inset 0 1px 0 var(--glass-edge),inset 0 0 0 .5px rgba(255,255,255,.12),var(--glass-shadow)}
+
+/* Touch: every glass control gives way under the finger and springs back. */
+.youbtn,.searchbar,.seg button,.acts button,.strip button,.slots button,.stepper button,.more,.back,.primary,.row button,.tabs button,.mic,.save{
+  transition:transform .28s var(--ease),background-color .2s ease,box-shadow .2s ease}
+.youbtn:active,.searchbar:active,.acts button:active,.strip button:not(:disabled):active,.slots button:active,
+.stepper button:not(:disabled):active,.more:active,.back:active,.primary:not(:disabled):active,.row button:active,.mic:active,.save:active{transform:scale(.96)}
+
+/* Header: a frosted edge that fades into the page as content slides under it. */
+.top{background:transparent;isolation:isolate}
+.top::before{content:'';position:absolute;inset:0 0 -20px;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,var(--ground-a) 0%,var(--ground-a) 55%,transparent 100%);
+  -webkit-backdrop-filter:saturate(170%) blur(16px);backdrop-filter:saturate(170%) blur(16px);
+  -webkit-mask-image:linear-gradient(180deg,#000 62%,transparent);mask-image:linear-gradient(180deg,#000 62%,transparent)}
+.youbtn{border-radius:50%}
+
+/* Search: one capsule of glass */
+.searchbar,.ask{border-radius:28px;color:var(--muted)}
+.ask:focus-within{box-shadow:inset 0 1px 0 var(--glass-edge),0 0 0 2px var(--aqua),var(--glass-shadow)}
+.mic{background:var(--glass-hi);box-shadow:inset 0 1px 0 var(--glass-edge)}
+.mic[aria-pressed=true]{background:var(--aqua);color:var(--navy)}
+
+/* Tiles */
+.sun{gap:10px}
+.sun>div{border-radius:22px;padding:16px 18px}
+.mine{border-radius:22px;padding:18px}
+
+/* Grouped glass lists, inset like iOS settings: rows inside one rounded pane, hairlines between. */
+:is(.cards,.prows,.ranks,.trows,.rows,.revs,.trips){border-radius:22px;overflow:hidden;margin-top:8px;margin-bottom:8px}
+:is(.cards,.prows,.ranks,.trows,.rows,.revs,.trips):not(:has(li)){display:none}
+.card{padding:12px 8px 12px 16px}
+.prow a,.rrow a{padding:12px 16px}
+.rrow a{padding-left:12px}
+.trows button,.rows button{padding:12px 16px}
+.rev{padding:14px 16px}
+.trip{padding:16px}
+:is(.cards,.prows,.ranks,.trows,.rows,.revs,.trips)>li:last-child,
+:is(.cards,.prows,.ranks,.trows,.rows,.revs,.trips)>li:last-child>:is(a,button){border-bottom:0}
+.prow a:active,.rrow a:active,.trows button:active,.rows button:not(:disabled):active,.trip:active,.card:has(a:active){background:var(--glass-press)}
+.prow a,.rrow a,.trows button,.rows button,.trip,.card{transition:background-color .18s ease}
+
+/* Segments: a glass track with a lifted, aqua-lit pill for the selection. */
+.seg{gap:4px;margin:8px 0 12px;padding:4px;border-radius:999px;border-bottom:1px solid var(--glass-rim)}
+.seg button{min-height:40px;padding:0 16px;border-radius:999px;border:0;margin:0;display:inline-flex;align-items:center}
+.seg [aria-selected=true]{background-color:var(--glass-hi);background-image:linear-gradient(180deg,var(--glass-tint),var(--glass-tint));
+  box-shadow:inset 0 1px 0 var(--glass-edge),0 4px 12px -6px rgba(14,31,51,.30);color:var(--text)}
+
+/* Action capsules on a place: Save, Share, Directions and the like */
+.acts{gap:8px;flex-wrap:wrap;border:0;margin:12px 0}
+.acts button{min-height:44px;padding:0 18px;border-radius:999px;display:inline-flex;align-items:center}
+.acts [aria-pressed=true]{background-image:linear-gradient(180deg,var(--glass-tint),var(--glass-tint));color:var(--text)}
+
+/* Booking: date and time tiles */
+.strip{gap:8px;padding-top:4px;padding-bottom:12px}
+.strip button{width:66px;min-height:80px;border-radius:20px}
+.slots button{border-radius:16px;min-height:50px;display:grid;place-items:center}
+.strip [aria-checked=true],.slots [aria-checked=true]{border:1px solid transparent;background-color:var(--glass-hi);
+  background-image:linear-gradient(180deg,var(--glass-tint),var(--glass-tint));
+  box-shadow:inset 0 1px 0 var(--glass-edge),0 0 0 2px var(--aqua),0 8px 20px -10px rgba(31,110,115,.55)}
+.stepper button{border-radius:50%}
+.bar{border-top:0;padding-top:8px}
+
+/* Prominent glass: the one main action on a screen, tinted and lit. */
+.primary{min-height:54px;border-radius:27px;border:1px solid rgba(255,255,255,.10);
+  background-image:linear-gradient(180deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 55%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 28px -12px rgba(14,31,51,.55)}
+@media (prefers-color-scheme:dark){.primary{box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 12px 30px -12px rgba(133,206,209,.45)}}
+.primary.danger{background-image:linear-gradient(180deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 55%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 28px -12px rgba(181,54,47,.55)}
+.row .solid{background-image:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 55%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+
+/* Quiet moves become small glass capsules */
+.more{min-height:40px;padding:0 16px;border-radius:999px;margin-top:12px}
+.back{min-height:40px;padding:0 14px 0 10px;border-radius:999px;margin-top:4px}
+
+/* Forms */
+.form input,.form textarea{border-radius:16px;padding:13px 14px;background-color:var(--glass-hi)}
+.form input:focus,.form textarea:focus{outline:none;box-shadow:inset 0 1px 0 var(--glass-edge),0 0 0 2px var(--aqua)}
+.ok{border-left:0;border-radius:16px;padding:12px 14px;background:var(--glass-tint)}
+
+/* Sheets float as thick glass over a blurred page */
+.sheet{border-radius:30px;background-color:var(--glass-hi)}
+.sheet::backdrop{background:rgba(14,31,51,.30);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.sheet select{border-radius:14px;background:var(--glass)}
+
+/* Android and web: the navigation bar floats as a glass capsule, like the iOS 26 tab bar. */
+.tabs{left:16px;right:16px;bottom:calc(10px + var(--bot));height:68px;padding:6px;border-radius:34px;align-items:center}
+.tabs button{min-height:56px;border-radius:28px;justify-content:center}
+.tabs .ind{width:56px;height:30px}
+.tabs [aria-current=page]{background-image:linear-gradient(180deg,var(--glass-tint),var(--glass-tint))}
+.tabs [aria-current=page] .ind{background:transparent;color:var(--text)}
+
+/* When the system asks for less transparency, or the material isn't supported, glass turns solid. */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root{--glass:var(--raised);--glass-hi:var(--raised)}}
+@media (prefers-reduced-transparency:reduce){
+  :root{--glass:var(--raised);--glass-hi:var(--raised);--ground-a:var(--ground)}
+  body::before{display:none}
+  *,*::before{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
