@@ -11,6 +11,32 @@ const events = JSON.parse(fs.readFileSync('events-data.json', 'utf8'));
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const words = (html) => html.replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/g, ' ').split(/\s+/).filter(Boolean).length;
 
+// Link preview photos: real photos already used on the site.
+const RIVERWALK = ['https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat2-walking-tours_1200x630_crop_center.jpg', 'The Wilmington Riverwalk along the Cape Fear River in downtown Wilmington'];
+const OG = {
+  '/masonboro-island': ['https://shorelist.net/assets/hero/home-wb-aerial-og-1200.jpg', 'Aerial view of Wrightsville Beach at dusk, with Banks Channel, the docks and the marsh'],
+  '/wilmington-nc-in-winter': RIVERWALK,
+  '/wilmington-nc-itinerary': RIVERWALK,
+};
+function ogTags(path, title, desc) {
+  const o = OG[path];
+  if (!o) return '';
+  const [src, alt] = o;
+  return `<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="ShoreList"/>
+<meta property="og:title" content="${esc(title)}"/>
+<meta property="og:description" content="${esc(desc)}"/>
+<meta property="og:url" content="https://shorelist.net${path}"/>
+<meta property="og:image" content="${src}"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="${esc(alt)}"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:image" content="${src}"/>
+<meta name="twitter:image:alt" content="${esc(alt)}"/>
+`;
+}
+
 function shell({ path, title, desc, h1, body, ld }) {
   return `<!DOCTYPE html>
 <html lang="en">
@@ -22,7 +48,7 @@ function shell({ path, title, desc, h1, body, ld }) {
 <link rel="canonical" href="https://shorelist.net${path}"/>
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}"/>
-<link rel="icon" href="/favicon.ico"/>
+${ogTags(path, title, desc)}<link rel="icon" href="/favicon.ico"/>
 <link rel="stylesheet" href="/events.css"/>
 <link rel="stylesheet" href="/luxe.css"/>
 <link rel="stylesheet" href="/tokens.css"/>
