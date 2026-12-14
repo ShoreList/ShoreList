@@ -315,7 +315,7 @@
     var needSize = !v && p.options.some(function (o, k) { return wearSize(o) && s.sel[k] == null; });
     var label = available.length ? (v ? 'Sold out in this option' : (needSize ? 'Choose a size' : 'Choose your options')) : 'Sold out';
     if (!s.set) {
-      h += '<button type="button" class="slbag-go" data-add="1"' + (s.inline ? '' : ' id="slbagAdd"') + (ready ? '' : ' disabled') + '>' + (ready ? 'Add to bag' + (s.inline ? ' · ' + money(v.price) : '') : label) + '</button>';
+      h += '<button type="button" class="slbag-go" data-add="1"' + (s.inline ? '' : ' id="slbagAdd"') + (ready ? '' : ' disabled') + (available.length ? '' : ' data-soldout="1"') + '>' + (ready ? 'Add to bag' + (s.inline ? ' · ' + money(v.price) : '') : label) + '</button>';
       h += '<p class="slbag-msg" role="status" aria-live="polite"></p>';
     }
     if (!s.inline) {
@@ -828,6 +828,17 @@
   var buy = cta.closest ? cta.closest('.pp-buy') : null;
   if (buy && buy.parentNode) buy.parentNode.insertBefore(bar, buy.nextSibling); else document.body.appendChild(bar);
   function picker() { return document.querySelector('.pp-buy .slbag-inl'); }
+  /* Options like a color or a towel size start on a sensible choice. Until the shopper has touched the picker, the bar
+     shows them the choice instead of adding something they never saw. */
+  var touched = false;
+  /* The first group that offers a real choice (more than one option), or null. */
+  function choiceGroup(pk) {
+    var groups = pk ? pk.querySelectorAll('[role="group"]') : [];
+    for (var i = 0; i < groups.length; i++) if (groups[i].querySelectorAll('.slbag-opt').length > 1) return groups[i];
+    return null;
+  }
+  function blind(pk, go) { return !!go && !go.disabled && !touched && !!choiceGroup(pk); }
+  function soldOut(go) { return !!go && go.hasAttribute('data-soldout'); }
   function goBtn(pk) { return pk && pk.querySelector('.slbag-go[data-add]'); }
   function priceText() { return price ? price.textContent.replace(/\s+/g, ' ').trim().replace(/^From\b/, 'from') : ''; }
   function glide(el) { el.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'center' }); }
@@ -849,8 +860,8 @@
   }
   function paint() {
     var pk = picker(), go = goBtn(pk), p = priceText();
-    var word = go ? (go.disabled ? go.textContent.replace(/\s+/g, ' ').trim() : 'Add to bag') : waitWord;
-    var text = p && !/^sold out$/i.test(word) ? word + ', ' + p : word;
+    var word = go ? (blind(pk, go) ? 'View options' : go.disabled ? go.textContent.replace(/\s+/g, ' ').trim() : 'Add to bag') : waitWord;
+    var text = p && !soldOut(go) ? word + ' · ' + p : word;
     if (bar.textContent !== text) bar.textContent = text;
     return go || cta;
   }
@@ -858,12 +869,11 @@
     var target = paint();
     var top = head ? Math.max(0, head.getBoundingClientRect().bottom) : 0;
     var gone = !target.isConnected || target.getBoundingClientRect().bottom <= Math.max(8, top);
-    var soldOut = target !== cta && target.disabled && /^\s*sold out\s*$/i.test(target.textContent || '');
-    var hide = !mq.matches || !gone || soldOut;
+    var hide = !mq.matches || !gone || (target !== cta && soldOut(target));
     /* Never drop keyboard focus to the page when the bar hides under it. */
     if (hide && !bar.hidden && document.activeElement === bar) {
       var pk = picker(), go = goBtn(pk);
-      if (go && !go.disabled) go.focus({ preventScroll: true });
+      if (go && !go.disabled && !blind(pk, go)) go.focus({ preventScroll: true });
       else if (pk && nextOpt(pk)) nextOpt(pk).focus({ preventScroll: true });
       else if (area) focusArea(area);
     }
@@ -872,6 +882,7 @@
       document.documentElement.classList.toggle('pp-barup', !hide);
     }
   }
+  var nudged = null, nudgeTimer = 0;
   bar.addEventListener('click', function () {
     var pk = picker(), go = goBtn(pk);
     if (!go) {
@@ -880,14 +891,19 @@
       if (area || !cta.isConnected) { if (spot) { glide(spot); focusArea(spot); } return; }
       cta.click(); return;
     }
-    if (!go.disabled) { go.click(); return; }
+    if (!go.disabled && !blind(pk, go)) { go.click(); return; }
     glide(pk);
-    var next = nextOpt(pk);
+    var cg = go.disabled ? null : choiceGroup(pk);
+    var next = cg ? cg.querySelector('.slbag-opt[aria-pressed="true"]') || cg.querySelector('.slbag-opt:not([disabled])') : nextOpt(pk);
     if (next) {
       next.focus({ preventScroll: true });
       /* A tap does not show a focus ring, so mark the options to choose from for a moment. */
       var grp = next.closest('[role="group"]');
-      if (grp) { grp.classList.add('pp-nudge'); setTimeout(function () { grp.classList.remove('pp-nudge'); }, 1800); }
+      if (grp) {
+        if (nudged) { clearTimeout(nudgeTimer); nudged.classList.remove('pp-nudge'); }
+        nudged = grp; grp.classList.add('pp-nudge');
+        nudgeTimer = setTimeout(function () { grp.classList.remove('pp-nudge'); nudged = null; }, 1800);
+      }
     }
   });
   var queued = false;
@@ -895,6 +911,10 @@
   window.addEventListener('scroll', soon, { passive: true });
   window.addEventListener('resize', soon);
   document.addEventListener('slbagvariant', soon);
+  /* Capture phase: the picker re-renders on a choice, which detaches the tapped option before a bubbling listener runs. */
+  document.addEventListener('click', function (e) {
+    if (!touched && e.target && e.target.closest && e.target.closest('.pp-buy .slbag-inl .slbag-opt')) touched = true;
+  }, true);
   document.addEventListener('click', soon);
   if (mq.addEventListener) mq.addEventListener('change', tick);
   tick();

@@ -202,16 +202,20 @@ for (const f of fs.readdirSync('shop/products').filter((x) => x.endsWith('.html'
     if (!/\.pp-buybar:focus-visible\{[^}]*!important/.test(css)) bad('buy bar focus ring can be overridden by tokens.css');
     if (!/html\.pp-barup\{scroll-padding-bottom:/.test(css)) bad('focused content can hide under the buy bar (no scroll padding)');
     if (!/\.pp-nudge \.slbag-opt[^{]*\{[^}]*box-shadow/.test(css)) bad('buy bar option highlight style is missing');
+    if (!/\.pp-buybar:not\(\[hidden\]\)\{[^}]*view-transition-name:pp-buybar/.test(css)) bad('buy bar is captured in the page transition (no view-transition-name of its own)');
+    if (!/\[data-slbag-pick\]\[tabindex="-1"\]:focus-visible[^{]*\{[^}]*outline:none!important/.test(css)) bad('the buy area draws a large focus ring when the bar moves focus there');
+    if (!/data-soldout/.test(js.slice(0, at))) bad('the picker does not mark a sold out button for the buy bar');
     const run = (opt = {}) => {
       const log = [];
       const listen = {};
-      const on = (who) => (t, f) => { (listen[who + ':' + t] = listen[who + ':' + t] || []).push(f); };
-      const fire = (k) => (listen[k] || []).forEach((f) => f({}));
+      const on = (who) => (t, f, o) => { const k = who + ':' + t + (o === true || (o && o.capture) ? ':capture' : ''); (listen[k] = listen[k] || []).push(f); };
+      const fire = (k, e = {}) => (listen[k] || []).forEach((f) => f(e));
+      const timers = [];
       const el = (name, o = {}) => Object.assign({ name, isConnected: true, disabled: false, textContent: '', attrs: {}, bottom: 500,
         parentNode: null, nextSibling: null, kids: {}, groups: [], up: {},
         getBoundingClientRect() { return { bottom: this.bottom }; },
         click() { log.push('click:' + name); }, focus() { log.push('focus:' + name); doc.activeElement = this; },
-        scrollIntoView() { log.push('scroll:' + name); },
+        scrollIntoView(o) { log.push('scroll:' + name); log.push('motion:' + (o && o.behavior)); },
         setAttribute(k, v) { this.attrs[k] = v; }, hasAttribute(k) { return k in this.attrs; }, removeAttribute(k) { delete this.attrs[k]; },
         addEventListener: on(name), removeEventListener() {},
         closest(sel) { return this.up[sel] || null; },
@@ -224,8 +228,13 @@ for (const f of fs.readdirSync('shop/products').filter((x) => x.endsWith('.html'
         up: Object.assign({ '.pp-buy': buy }, opt.noArea ? {} : { '[data-slbag-pick]': area }) });
       const grp = el('group'), optS = el('opt-S', { up: { '[role="group"]': grp } });
       grp.kids = { '.slbag-opt:not([disabled])': optS };
+      // preset: a second option group (like a towel size) that starts on a pre-chosen value.
+      const pre = el('preset'), optA = el('opt-Bath', { up: { '[role="group"]': pre } }), optB = el('opt-Hand', { up: { '[role="group"]': pre } });
+      pre.kids = { '.slbag-opt[aria-pressed="true"]': optA, '.slbag-opt:not([disabled])': optA };
+      pre.querySelectorAll = (sel) => sel === '.slbag-opt' ? [optA, optB] : [];
       const go = el('go', { disabled: opt.go === 'disabled' || opt.go === 'soldout', textContent: opt.go === 'soldout' ? 'Sold out' : (opt.go === 'disabled' ? 'Choose a size' : 'Add to bag · $48'), bottom: opt.goBottom ?? -100 });
-      const pkEl = el('picker', { kids: { '.slbag-go[data-add]': go, '.slbag-opt:not([disabled])': optS }, groups: [grp] });
+      if (opt.go === 'soldout') go.attrs['data-soldout'] = '1';
+      const pkEl = el('picker', { kids: { '.slbag-go[data-add]': go, '.slbag-opt:not([disabled])': optS }, groups: opt.preset ? [pre] : [grp] });
       let pk = opt.go ? pkEl : null;
       let bar = null;
       const doc = { activeElement: null,
@@ -234,16 +243,17 @@ for (const f of fs.readdirSync('shop/products').filter((x) => x.endsWith('.html'
         createElement() { bar = el('bar', { hidden: false }); return bar; },
         addEventListener: on('doc'), body: { appendChild(n) { log.push('append:' + n.className); } },
         documentElement: { classList: { toggle(c, v) { log.push(`toggle:${c}:${v}`); } } } };
-      const win = { matchMedia: (q) => ({ matches: /max-width/.test(q) ? !opt.desktop : false, addEventListener: on('mq') }), addEventListener: on('win'),
+      const win = { matchMedia: (q) => ({ matches: /max-width/.test(q) ? !opt.desktop : /reduced-motion/.test(q) ? !!opt.still : false, addEventListener: on('mq') }), addEventListener: on('win'),
         location: { assign() { log.push('LEFT SITE'); }, set href(v) { log.push('LEFT SITE'); } }, open() { log.push('LEFT SITE'); } };
-      vm.runInNewContext(src, { document: doc, window: win, location: win.location, requestAnimationFrame: (f) => f(), setTimeout: () => 0 });
-      return { log, bar, go, cta, doc, fire, mount() { pk = pkEl; }, tap() { fire('bar:click'); } };
+      vm.runInNewContext(src, { document: doc, window: win, location: win.location, requestAnimationFrame: (f) => f(),
+        setTimeout: (f) => { timers.push(f); log.push('timer:' + timers.length); return timers.length; }, clearTimeout: (n) => log.push('cleared:' + n) });
+      return { log, bar, go, cta, doc, fire, timers, optB, mount() { pk = pkEl; }, tap() { fire('bar:click'); } };
     };
     const off = (r) => r.log.includes('LEFT SITE') || r.log.includes('click:cta');
     // Picker still loading.
     let r = run();
     if (r.bar.hidden) bad('buy bar hidden after the buy area scrolled away');
-    if (r.bar.textContent !== 'View options, $48') bad(`buy bar loading label is "${r.bar.textContent}"`);
+    if (r.bar.textContent !== 'View options · $48') bad(`buy bar loading label is "${r.bar.textContent}"`);
     if (!r.log.includes('insert:pp-buybar:after-buy')) bad('buy bar is not placed right after the buy area');
     if (!r.log.includes('toggle:pp-barup:true')) bad('buy bar does not reserve scroll padding while shown');
     r.tap();
@@ -251,17 +261,38 @@ for (const f of fs.readdirSync('shop/products').filter((x) => x.endsWith('.html'
     if (!r.log.includes('scroll:area') || !r.log.includes('focus:area')) bad('buy bar does not bring the loading picker into view');
     // The picker mounts: the bar follows it without a scroll.
     r.mount(); r.fire('doc:slbagvariant');
-    if (r.bar.textContent !== 'Add to bag, $48') bad(`buy bar does not update when the picker mounts ("${r.bar.textContent}")`);
+    if (r.bar.textContent !== 'Add to bag · $48') bad(`buy bar does not update when the picker mounts ("${r.bar.textContent}")`);
     // Ready to add.
     r = run({ go: 'ready' }); r.tap();
     if (off(r) || !r.log.includes('click:go')) bad('buy bar does not add the chosen size to the bag');
     // A size still to choose.
     r = run({ go: 'disabled' });
-    if (r.bar.textContent !== 'Choose a size, $48') bad(`buy bar choose label is "${r.bar.textContent}"`);
+    if (r.bar.textContent !== 'Choose a size · $48') bad(`buy bar choose label is "${r.bar.textContent}"`);
     r.tap();
     if (off(r) || !r.log.includes('scroll:picker') || !r.log.includes('focus:opt-S') || !r.log.includes('class+pp-nudge:group')) bad('buy bar does not lead to the size to choose');
+    if (!r.log.includes('motion:smooth')) bad('buy bar does not glide to the picker');
+    // A second tap restarts the cue instead of leaving an old timer to cut it short.
+    r.tap();
+    if (!r.log.includes('cleared:1')) bad('buy bar leaves an old cue timer running');
+    r.timers[r.timers.length - 1]();
+    // Reduced motion: jump, do not glide.
+    r = run({ go: 'disabled', still: true }); r.tap();
+    if (!r.log.includes('motion:auto') || r.log.includes('motion:smooth')) bad('buy bar glides with reduced motion on');
+    // A pre-chosen option the shopper has not seen: the bar shows the choice instead of adding it.
+    r = run({ go: 'ready', preset: true });
+    if (r.bar.textContent !== 'View options · $48') bad(`buy bar label with an unseen pre-chosen option is "${r.bar.textContent}"`);
+    r.tap();
+    if (r.log.includes('click:go') || !r.log.includes('scroll:picker') || !r.log.includes('focus:opt-Bath') || !r.log.includes('class+pp-nudge:preset')) bad('buy bar adds a pre-chosen option the shopper never saw');
+    // Once the shopper has touched the picker, the bar adds what they chose.
+    // The picker re-renders on a choice, so the tap must be seen in the capture phase.
+    r.fire('doc:click:capture', { target: { closest: (sel) => (sel === '.pp-buy .slbag-inl .slbag-opt' ? r.optB : null) } }); r.fire('doc:click');
+    if (r.bar.textContent !== 'Add to bag · $48') bad(`buy bar label after a choice is "${r.bar.textContent}"`);
+    r.tap();
+    if (!r.log.includes('click:go')) bad('buy bar does not add after the shopper chose an option');
     // Visibility rules.
-    if (!run({ go: 'soldout' }).bar.hidden) bad('buy bar shows on a sold out product');
+    r = run({ go: 'soldout' });
+    if (!r.bar.hidden) bad('buy bar shows on a sold out product');
+    if (r.bar.textContent !== 'Sold out') bad(`sold out label is "${r.bar.textContent}"`);
     if (!run({ go: 'ready', goBottom: 300 }).bar.hidden) bad('buy bar shows while the Add to bag button is on screen');
     if (run({ go: 'ready', goBottom: 40 }).bar.hidden) bad('buy bar hides while the Add to bag button is under the header');
     if (!run({ go: 'ready', desktop: true }).bar.hidden) bad('buy bar shows on desktop widths');
