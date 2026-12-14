@@ -223,7 +223,9 @@
   var searchWait = 0, searchTimer = 0;
   function searchReady() { return !!(window.ShorePlus && window.ShorePlus.open); }
   function searchIdle() {
-    clearInterval(searchWait); clearTimeout(searchTimer); searchWait = searchTimer = 0;
+    if (searchWait) clearInterval(searchWait);
+    if (searchTimer) clearTimeout(searchTimer);
+    searchWait = searchTimer = 0;
     if (searchBtn) searchBtn.removeAttribute('aria-busy');
   }
   function searchFallback() {
@@ -297,7 +299,8 @@
     d.addEventListener('click', function (e) { if (e.target === d) shut(d); });
     return d;
   }
-  function openD(d) { if (d.showModal) { if (!d.open) d.showModal(); } else d.setAttribute('open', ''); }
+  /* Opening the bag or an options dialog cancels a Search that is still loading, so it never opens over them or redirects. */
+  function openD(d) { searchIdle(); if (d.showModal) { if (!d.open) d.showModal(); } else d.setAttribute('open', ''); }
   function shut(d) { if (d.close) d.close(); else d.removeAttribute('open'); }
   var pick = mk('slbag-pick', 'Choose options', 'slbagPickT');
   var drawer = mk('slbag-drawer', 'Your bag');

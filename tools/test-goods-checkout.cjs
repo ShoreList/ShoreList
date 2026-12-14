@@ -399,6 +399,20 @@ test('shop-cart: a Search tap before the search module loads still opens Search 
   h.tap();
   assert.deepStrictEqual(opened, ['shop', 'shop'], 'later taps open straight away');
 });
+test('shop-cart: opening the bag while Search is loading cancels the pending Search', () => {
+  const h = searchHarness();
+  h.tap();
+  h.win.ShoreBag.open();
+  assert.ok(!('aria-busy' in h.btn.attrs), 'busy state clears');
+  assert.strictEqual(h.timers.size, 0, 'no pending open or fallback');
+  const opened = [];
+  h.win.ShorePlus = { open: (src) => opened.push(src) };
+  h.tick('interval'); h.tick('timeout');
+  assert.deepStrictEqual(opened, [], 'Search does not open over the bag');
+  assert.strictEqual(h.win.location.href, '', 'the shopper is not sent away');
+  h.tap();
+  assert.deepStrictEqual(opened, ['shop'], 'a new tap still opens Search');
+});
 test('shop-cart: Search falls back when the search module fails or never arrives', () => {
   const h = searchHarness();
   h.tap();
