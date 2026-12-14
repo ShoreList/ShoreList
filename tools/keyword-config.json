@@ -125,6 +125,11 @@
     { "url": "/business", "cluster": "business", "tier": "T2", "primary": "{city} NC marketing", "geo": ["{city}"], "also": ["video", "placements", "pilot"] },
     { "url": "/advertise", "cluster": "business", "tier": "T2", "primary": "advertise in {city} NC", "geo": ["{city}"], "also": ["video", "pilot"] },
     { "url": "/wilmington-nc-web-design", "cluster": "business", "tier": "T2", "primary": "{city} NC web design", "geo": ["{city}"], "also": ["websites", "mobile"] },
-    { "url": "/wilmington-nc-logo-design", "cluster": "business", "tier": "T2", "primary": "{city} NC logo design", "geo": ["{city}"], "also": ["brand kits", "merch"] }
+    { "url": "/wilmington-nc-logo-design", "cluster": "business", "tier": "T2", "primary": "{city} NC logo design", "geo": ["{city}"], "also": ["brand kits", "merch"] },
+    { "url": "/carolina-beach-boardwalk", "cluster": "town", "tier": "T2", "primary": "carolina beach boardwalk", "geo": ["Carolina Beach"], "also": ["Britt's Donuts", "parking"] },
+    { "url": "/guides/airlie-gardens-airlie-oak-wilmington-nc", "cluster": "town", "tier": "T2", "primary": "airlie gardens", "geo": ["Wilmington"], "also": ["tickets", "Airlie Oak"] },
+    { "url": "/guides/masonboro-island-visitor-guide", "cluster": "town", "tier": "T2", "primary": "masonboro island reserve", "geo": ["NC"], "also": ["camping", "pets"] },
+    { "url": "/guide/shark-tooth-hunting-wilmington-nc", "cluster": "town", "tier": "T2", "primary": "shark tooth hunting", "geo": ["Wilmington"], "also": ["Carolina Beach", "Kure Beach", "Wrightsville Beach"] },
+    { "url": "/things-to-do/sunset-cruises", "cluster": "river-cruises", "tier": "T2", "primary": "sunset cruises", "geo": ["Wilmington"], "also": ["Cape Fear Riverboats", "Henrietta"] }
   ]
 }
