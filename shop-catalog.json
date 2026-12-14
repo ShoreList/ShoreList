@@ -330,7 +330,29 @@
    ],
    "motif": "beach-scenes",
    "featured": true,
-   "from": true
+   "from": true,
+   "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/13000623743151575142_2048.jpg?v=1795396898",
+     "alt": "Carolina Beach Lifeguard Stand Crewneck in White, front",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/11124946646186014550_2048.jpg?v=1795396900",
+     "alt": "Carolina Beach Lifeguard Stand Crewneck in White, second view",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/11180148726929679814_2048.jpg?v=1795396900",
+     "alt": "Carolina Beach Lifeguard Stand Crewneck in White, third view",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/2119888061039555539_2048.jpg?v=1795396901",
+     "alt": "Carolina Beach Lifeguard Stand Crewneck in White, fourth view",
+     "styled": false
+    }
+   ]
   },
   {
    "id": "carolina-beach-blue-crab-embroidered-crewneck",
@@ -534,7 +556,39 @@
      "Garment dye means the shade varies slightly from piece to piece"
     ]
    ],
-   "motif": "beach-scenes"
+   "motif": "beach-scenes",
+   "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/15494710442550733373_2048.jpg?v=1795396842",
+     "alt": "Carolina Beach T-Shirt, Lifeguard Stand in Ivory, front studio photo",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/11004488219015805224_2048.jpg?v=1795396843",
+     "alt": "Carolina Beach T-Shirt, Lifeguard Stand in Ivory, worn, front",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/4502587082899431411_2048.jpg?v=1795396844",
+     "alt": "Carolina Beach T-Shirt, Lifeguard Stand in Ivory, worn, second view",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/3305167952725345428_2048.jpg?v=1795396843",
+     "alt": "Carolina Beach T-Shirt, Lifeguard Stand in Ivory, lifestyle photo",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/12208433844941909875_2048.jpg?v=1795396842",
+     "alt": "Carolina Beach T-Shirt, Lifeguard Stand in Ivory, folded",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/15182834567281274677_2048.jpg?v=1795396842",
+     "alt": "Carolina Beach T-Shirt, Lifeguard Stand in Ivory, back",
+     "styled": false
+    }
+   ]
   },
   {
    "id": "brown-pelican-carolina-coast-printed-garment-dyed-tee",
@@ -613,7 +667,29 @@
      "Navy and red lifeguard stand with the town name on the chest"
     ]
    ],
-   "motif": "beach-scenes"
+   "motif": "beach-scenes",
+   "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/10323877380730444236_2048.jpg?v=1795398350",
+     "alt": "Kure Beach T-Shirt, Lifeguard Stand in Ivory, front studio photo",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/11457379774381832960_2048.jpg?v=1795398352",
+     "alt": "Kure Beach T-Shirt, Lifeguard Stand in Ivory, lifestyle photo",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/5460459464286092558_2048.jpg?v=1795398352",
+     "alt": "Kure Beach T-Shirt, Lifeguard Stand in Ivory, folded",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/796535761195125066_2048.jpg?v=1795398351",
+     "alt": "Kure Beach T-Shirt, Lifeguard Stand in Ivory, back",
+     "styled": false
+    }
+   ]
   },
   {
    "id": "airlie-oak-framed-art-print-wrightsville-beach-and-wilmington",
@@ -858,6 +934,28 @@
      "Colors",
      "White"
     ]
+   ],
+   "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/366906241246011215_2048.jpg?v=1795447409",
+     "alt": "Carolina Coast Sea Oats T-Shirt in White, front",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/16902244320508729557_2048.jpg?v=1795447411",
+     "alt": "White sea oats tee in a flat lay with a straw trivet and linen",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/9266024491075443012_2048.jpg?v=1795447410",
+     "alt": "White tee folded to show the sea oats print up close",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/6815866534662456882_2048.jpg?v=1795447410",
+     "alt": "Carolina Coast Sea Oats T-Shirt in White, plain back",
+     "styled": false
+    }
    ]
   },
   {
@@ -975,7 +1073,29 @@
      "Machine wash cold, tumble dry low. Garment dye means the shade varies slightly from piece to piece"
     ]
    ],
-   "motif": "sea-life"
+   "motif": "sea-life",
+   "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/14568469345645711557_2048.jpg?v=1795404391",
+     "alt": "Carolina Beach Scallop Shell Sweatshirt in White, front",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/6798182212932035394_2048.jpg?v=1795404392",
+     "alt": "Carolina Beach Scallop Shell Sweatshirt in White, second view",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/12268014755762177210_2048.jpg?v=1795404392",
+     "alt": "Carolina Beach Scallop Shell Sweatshirt in White, third view",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/9354721177919200495_2048.jpg?v=1795404392",
+     "alt": "Carolina Beach Scallop Shell Sweatshirt in White, fourth view",
+     "styled": false
+    }
+   ]
   },
   {
    "id": "the-lifeguard-stand-dad-hat-carolina-beach",
@@ -1057,7 +1177,19 @@
      "Machine wash cold inside out, tumble dry low, do not iron the print"
     ]
    ],
-   "lookbook": ""
+   "lookbook": "",
+   "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/15930373361749766429_2048.jpg?v=1795528056",
+     "alt": "Carolina Beach Megalodon Tooth Sweatshirt in White, front",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/10606514972684861973_2048.jpg?v=1795528058",
+     "alt": "Carolina Beach Megalodon Tooth Sweatshirt in White, plain back",
+     "styled": false
+    }
+   ]
   },
   {
    "id": "carolina-beach-megalodon-tooth-printed-canvas-tote",
@@ -1176,7 +1308,29 @@
      "Scallop shell drawing about 7 in wide on the front, printed not embroidered"
     ]
    ],
-   "motif": "sea-life"
+   "motif": "sea-life",
+   "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/15683278664081730040_2048.jpg?v=1795404394",
+     "alt": "Kure Beach Tote, Scallop Shell in Natural, front studio photo",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/4803230252665638232_2048.jpg?v=1795404396",
+     "alt": "Kure Beach Tote, Scallop Shell in Natural, carried, front",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/10284840692698021936_2048.jpg?v=1795404398",
+     "alt": "Kure Beach Tote, Scallop Shell in Natural, carried, back",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/13741078968582916614_2048.jpg?v=1795404395",
+     "alt": "Kure Beach Tote, Scallop Shell in Natural, unprinted back",
+     "styled": false
+    }
+   ]
   },
   {
    "id": "the-blue-crab-canvas-tote-kure-beach",
@@ -1298,6 +1452,18 @@
      "Care",
      "Machine wash cold inside out, tumble dry low, do not iron the print"
     ]
+   ],
+   "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/16767505816766786217_2048.jpg?v=1795528045",
+     "alt": "Kure Beach Loggerhead Sea Turtle Sweatshirt in White, front",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/7037601418222286361_2048.jpg?v=1795528047",
+     "alt": "Kure Beach Loggerhead Sea Turtle Sweatshirt in White, plain back",
+     "styled": false
+    }
    ]
   },
   {
@@ -1362,7 +1528,28 @@
    "store": "shopify",
    "studio": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/15345356621402747892_2048.jpg?v=1795478531",
    "lookbook": "",
-   "gallery": [],
+   "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/15345356621402747892_2048.jpg?v=1795478531",
+     "alt": "Kure Beach sanderling tee in Ivory, flat front",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/4949435359391837991_2048.jpg?v=1795478532",
+     "alt": "Ivory sanderling tee, folded",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/1635960749302358822_2048.jpg?v=1795478533",
+     "alt": "Ivory sanderling tee, folded on a surface",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/10474721450317943730_2048.jpg?v=1795478531",
+     "alt": "Kure Beach sanderling tee in Ivory, flat back",
+     "styled": false
+    }
+   ],
    "facts": [
     [
      "Sizing",
@@ -1459,7 +1646,29 @@
      "Adjustable strap with a brass buckle"
     ]
    ],
-   "lookbook": ""
+   "lookbook": "",
+   "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/8866227092479380040_2048.jpg?v=1795314233",
+     "alt": "Wrightsville Beach Daymark Cap in navy corduroy with a small embroidered sloop on the front",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/9577979047657560570_2048.jpg?v=1795314247",
+     "alt": "Daymark Cap, side view showing the curved brim and WB on the back",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/17489514768813412385_2048.jpg?v=1795314243",
+     "alt": "Daymark Cap, back view with WB embroidered above the brass buckle strap",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/6055677718619349837_2048.jpg?v=1795314250",
+     "alt": "Daymark Cap, opposite side view with WB on the back",
+     "styled": false
+    }
+   ]
   },
   {
    "id": "wrightsville-beach-scallop-shell-printed-garment-dyed-tee",
@@ -1501,7 +1710,29 @@
      "Machine wash cold, tumble dry low. Garment dye means the shade varies slightly from piece to piece"
     ]
    ],
-   "motif": "sea-life"
+   "motif": "sea-life",
+   "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/9148931619747742029_2048.jpg?v=1795404387",
+     "alt": "Wrightsville Beach T-Shirt, Scallop Shell in Ivory, front studio photo",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/14843777438612695904_2048.jpg?v=1795404389",
+     "alt": "Wrightsville Beach T-Shirt, Scallop Shell in Ivory, folded flat lay",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/8640750649004890503_2048.jpg?v=1795404388",
+     "alt": "Wrightsville Beach T-Shirt, Scallop Shell in Ivory, folded",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/6759943120502159320_2048.jpg?v=1795404388",
+     "alt": "Wrightsville Beach T-Shirt, Scallop Shell in Ivory, back",
+     "styled": false
+    }
+   ]
   },
   {
    "id": "wrightsville-beach-oystercatcher-printed-garment-dyed-tee",
@@ -1594,7 +1825,19 @@
      "Machine wash cold inside out, tumble dry low, do not iron the print"
     ]
    ],
-   "lookbook": ""
+   "lookbook": "",
+   "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/12418470100735145739_2048.jpg?v=1795528031",
+     "alt": "Wrightsville Beach Sailfish Sweatshirt in White, front",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/10587665964926785836_2048.jpg?v=1795528032",
+     "alt": "Wrightsville Beach Sailfish Sweatshirt in White, plain back",
+     "styled": false
+    }
+   ]
   },
   {
    "id": "wrightsville-beach-sailfish-printed-garment-dyed-tee",
@@ -1634,6 +1877,28 @@
      "Care",
      "Machine wash cold inside out, tumble dry low, do not iron the print"
     ]
+   ],
+   "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/10608533032655915751_2048.jpg?v=1795528020",
+     "alt": "Wrightsville Beach Sailfish T-Shirt in White, front",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/5810445726292550564_2048.jpg?v=1795528022",
+     "alt": "White sailfish tee in a flat lay with a straw trivet and linen",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/4377635890401794210_2048.jpg?v=1795528021",
+     "alt": "White tee folded to show the sailfish print up close",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/16021505608708466957_2048.jpg?v=1795528021",
+     "alt": "Wrightsville Beach Sailfish T-Shirt in White, plain back",
+     "styled": false
+    }
    ]
   },
   {
@@ -2025,6 +2290,28 @@
      "Art",
      "Blue crab illustration with the words Carolina Coast"
     ]
+   ],
+   "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/11495380665131246352_2048.jpg?v=1795451445",
+     "alt": "Blue Crab Carolina Coast Insulated Stainless Water Bottle, 20 oz, front",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/15163065791966848929_2048.jpg?v=1795451446",
+     "alt": "Blue Crab Carolina Coast Insulated Stainless Water Bottle, 20 oz, left side",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/1270532815941599122_2048.jpg?v=1795451448",
+     "alt": "Blue Crab Carolina Coast Insulated Stainless Water Bottle, 20 oz, right side",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/135962829801891473_2048.jpg?v=1795451450",
+     "alt": "Blue Crab Carolina Coast Insulated Stainless Water Bottle, 20 oz, back",
+     "styled": false
+    }
    ]
   },
   {
@@ -2138,6 +2425,28 @@
      "Art",
      "Sea oats illustration with the words Carolina Coast"
     ]
+   ],
+   "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/13085431489695915564_2048.jpg?v=1795451430",
+     "alt": "Sea Oats Carolina Coast Insulated Stainless Tumbler, 20 oz, in White, front",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/13330741948985818473_2048.jpg?v=1795451434",
+     "alt": "Sea Oats Carolina Coast Insulated Stainless Tumbler, 20 oz, in White, left side",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/5253346310983221358_2048.jpg?v=1795451439",
+     "alt": "Sea Oats Carolina Coast Insulated Stainless Tumbler, 20 oz, in White, back",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/3451724303205953705_2048.jpg?v=1795451443",
+     "alt": "Sea Oats Carolina Coast Insulated Stainless Tumbler, 20 oz, in White, right side",
+     "styled": false
+    }
    ]
   },
   {
@@ -2216,7 +2525,29 @@
    "type": "hats",
    "color": "Navy Blue",
    "added": "2026-11-21",
-   "lookbook": ""
+   "lookbook": "",
+   "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/11189473833607156489_2048.jpg?v=1795318322",
+     "alt": "Kure Beach Blue Crab Corduroy Cap in Navy Blue, front studio photo",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/5625724463392788619_2048.jpg?v=1795318327",
+     "alt": "Kure Beach Blue Crab Corduroy Cap in Navy Blue, back studio photo, KB embroidery",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/2220501476459253507_2048.jpg?v=1795318331",
+     "alt": "Kure Beach Blue Crab Corduroy Cap in Navy Blue, left-side studio photo",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/1365689106175155796_2048.jpg?v=1795318336",
+     "alt": "Kure Beach Blue Crab Corduroy Cap in Navy Blue, right-side studio photo",
+     "styled": false
+    }
+   ]
   },
   {
    "id": "daymark-cuffed-beanie-wrightsville-beach",
@@ -2256,6 +2587,18 @@
      "Colors",
      "Navy"
     ]
+   ],
+   "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/2220033262101786662_2048.jpg?v=1795315375",
+     "alt": "Navy cuffed beanie with a small embroidered sloop and WB on the cuff, front",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/3002876812160618995_2048.jpg?v=1795315378",
+     "alt": "Wrightsville Beach navy cuffed beanie, plain back",
+     "styled": false
+    }
    ]
   },
   {
@@ -2293,7 +2636,29 @@
    "type": "hats",
    "color": "Navy",
    "added": "2026-11-21",
-   "lookbook": ""
+   "lookbook": "",
+   "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/13772687446342586023_2048.jpg?v=1795318193",
+     "alt": "Kure Beach Blue Crab Cuffed Beanie in Navy, front studio photo",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/2026621436962291775_2048.jpg?v=1795318202",
+     "alt": "Kure Beach Blue Crab Cuffed Beanie in Navy, worn, front",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/10297295128586669220_2048.jpg?v=1795318206",
+     "alt": "Kure Beach Blue Crab Cuffed Beanie in Navy, worn, back",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/1176973286630803546_2048.jpg?v=1795318197",
+     "alt": "Kure Beach Blue Crab Cuffed Beanie in Navy, back studio photo",
+     "styled": false
+    }
+   ]
   },
   {
    "id": "daymark-blue-crab-crewneck",
@@ -2317,7 +2682,19 @@
    "type": "tops",
    "color": "White",
    "added": "2026-11-22",
-   "from": true
+   "from": true,
+   "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/5007874699452909705_2048.jpg?v=1795359205",
+     "alt": "White crewneck with a small embroidered blue crab on the left chest, front",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/20261122144637-1f1e6838-549a-68c6-96fb-baaad3672223.jpg?v=1795359216",
+     "alt": "Close view of the embroidered blue crab on the white crewneck",
+     "styled": false
+    }
+   ]
   },
   {
    "id": "pirate-history-wilmington-cape-fear",
