@@ -191,37 +191,44 @@ window.addEventListener('load',function(){
   function compass(d){return d==null?'':['N','NE','E','SE','S','SW','W','NW'][Math.round(d/45)%8];}
   function t12(ms){return new Date(ms).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});}
   function num(v){return typeof v==='number'&&isFinite(v);}
-  function read(d){
+  function read(d, estimateReady){
+    if(!estimateReady)return 'A conditions estimate is unavailable. This is not safety advice. Follow posted flags and lifeguard instructions.';
     var ft=d.waveFt,w=num(d.gust)?d.gust:d.wind,lvl=d.flag&&d.flag.level;
     if(lvl==='red'||d.code>=95)return 'Rough or stormy readings. By these numbers, not a day to learn.';
     if(!num(ft))return 'Wave data is not available right now, so there is no read to give.';
     if(lvl==='yellow'||ft>3||(num(w)&&w>=18))return 'More size or wind in the readings today. Beginners are better off with an instructor or a calmer day.';
-    if(ft<1)return 'Very small surf. Easy for getting used to a board, though there may be little to ride.';
-    return 'Small surf and manageable wind. These are the kind of numbers beginners usually look for.';
+    if(ft<1)return 'Very small modeled waves. Check posted flags and ask a local instructor.';
+    return 'Smaller modeled waves and lighter wind. This is not a safety rating. Check posted flags.';
   }
   function set(c,f,html){var e=c.querySelector('[data-f="'+f+'"]');if(e){e.innerHTML=html;e.classList.remove('sk');}return e;}
   var tpl=cards.map(function(c){return c.innerHTML;});
   function paint(c,d){
     if(c.classList.contains('is-fail'))c.innerHTML=tpl[+c.getAttribute('data-sc')];
     c.classList.remove('is-loading','is-fail');
-    var fl=d.flag||{level:'',label:'Flag estimate unavailable',meaning:'',why:[]};
+    // The older shared provider exposes fetch time, not when the models supplied their readings.
+    // Keep reported numbers, but do not present a hazard estimate without explicit freshness.
+    var estimateReady=d.weatherFresh===true&&d.marineFresh===true&&d.waterFresh===true&&
+      num(d.waveFt)&&d.waveFt>=0&&num(d.period)&&d.period>0&&
+      (num(d.gust)||num(d.wind))&&num(d.code)&&num(d.waterF)&&
+      !!d.flag&&/^(green|yellow|red)$/.test(d.flag.level);
+    var fl=estimateReady?d.flag:{level:'',label:'Conditions estimate unavailable',meaning:'',why:[]};
     var fe=set(c,'flag','<i></i>'+esc(fl.label)+' <small>'+esc(fl.meaning?fl.meaning+', estimate':'')+'</small>');
     if(fe)fe.className='flag '+esc(fl.level);
     set(c,'wave',num(d.waveFt)?d.waveFt.toFixed(1)+' ft':'n/a');
     set(c,'period',num(d.period)?Math.round(d.period)+' s'+(num(d.waveDir)?'<small>from '+compass(d.waveDir)+'</small>':''):'n/a');
     set(c,'wind',num(d.wind)?Math.round(d.wind)+' mph<small>'+esc(compass(d.windDir))+(num(d.gust)?', gusts '+Math.round(d.gust):'')+'</small>':'n/a');
     set(c,'water',num(d.waterF)?Math.round(d.waterF)+'&deg;F<small>'+esc(d.waterSrc||'')+'</small>':'n/a');
-    set(c,'why',esc((fl.why||[]).join('. '))+(fl.rip?(fl.why&&fl.why.length?'. ':'')+'Estimated rip current risk: '+esc(String(fl.rip).toLowerCase())+'.':''));
-    set(c,'read','<b>First-timer read</b>'+esc(read(d)));
-    set(c,'upd','Updated '+esc(t12(d.at||Date.now())));
+    set(c,'why',estimateReady?esc((fl.why||[]).join('. '))+(fl.rip?(fl.why&&fl.why.length?'. ':'')+'Estimated rip current risk: '+esc(String(fl.rip).toLowerCase())+'.':''):'<a href="https://www.weather.gov/beach/forecast?site=ilm">NWS Wilmington beach forecast</a>');
+    set(c,'read','<b>First-timer read</b>'+esc(read(d,estimateReady)));
+    set(c,'upd','Checked '+esc(t12(d.at||Date.now())));
   }
   function fail(c){
-    if(!c.classList.contains('is-loading'))return; // keep the last good reading (or the notice) on a failed refresh
+    if(c.classList.contains('is-fail'))return; // Clear the previous estimate on a failed refresh.
     c.classList.remove('is-loading');c.classList.add('is-fail');
     var h=c.querySelector('header');
     while(h.nextSibling)c.removeChild(h.nextSibling);
     set(c,'upd','Not loading');
-    c.insertAdjacentHTML('beforeend','<p class="failmsg">Live conditions are unavailable right now. Check the flags posted on the beach, and try this page again in a few minutes.</p><p class="failmsg"><a href="/wilmington-weather">Wilmington weather and beach report</a></p>');
+    c.insertAdjacentHTML('beforeend','<p class="failmsg">Live conditions are unavailable right now. Check the flags posted on the beach, and try this page again in a few minutes. <a href="https://www.weather.gov/beach/forecast?site=ilm">NWS Wilmington beach forecast</a>.</p><p class="failmsg"><a href="/wilmington-weather">Wilmington weather and beach report</a></p>');
   }
   function settle(){if(++done>=cards.length)grid.setAttribute('aria-busy','false');}
   function load(first){
