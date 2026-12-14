@@ -161,6 +161,8 @@
     '.slbag-price{font-weight:500;margin-top:4px}' +
     '.slbag-lbl{display:block;font-size:.72rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px;opacity:.75}' +
     '.slbag-opts{display:flex;flex-wrap:wrap;gap:8px}' +
+    '.slbag-lrow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:2px}.slbag-lrow .slbag-lbl{margin-bottom:0}' +
+    '.slbag-sg{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-size:.85rem;text-decoration:underline;text-underline-offset:3px}' +
     '.slbag-opt{border:1px solid rgba(14,31,51,.35);background:transparent;color:inherit;border-radius:2px;padding:9px 14px;font:inherit;font-size:.9rem;cursor:pointer;min-height:44px}' +
     '.slbag-opt[aria-pressed=true]{background:#0E1F33;color:#F4F1EA;border-color:#0E1F33}' +
     '.slbag-opt:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}' +
@@ -290,13 +292,16 @@
     p.options.forEach(function (o, k) {
       if (o.values.length === 1 && /^(title|default title)$/i.test(o.name + '')) return;
       var chosen = s.sel[k];
-      h += '<div role="group" aria-labelledby="' + uid + 'Opt' + k + '"><span class="slbag-lbl" id="' + uid + 'Opt' + k + '">' + esc(o.name) + (s.inline && chosen ? ': <b>' + esc(chosen) + '</b>' : '') + '</span><div class="slbag-opts">' + o.values.map(function (val) {
+      var lbl = '<span class="slbag-lbl" id="' + uid + 'Opt' + k + '">' + esc(o.name) + (s.inline && chosen ? ': <b>' + esc(chosen) + '</b>' : '') + '</span>';
+      if (wearSize(o)) lbl = '<div class="slbag-lrow">' + lbl + '<a class="slbag-sg" href="/size-guide">Size guide</a></div>';
+      h += '<div role="group" aria-labelledby="' + uid + 'Opt' + k + '">' + lbl + '<div class="slbag-opts">' + o.values.map(function (val) {
         var ok = available.some(function (x) { return x.options[k] === val; });
         return '<button type="button" class="slbag-opt" data-k="' + k + '" data-v="' + esc(val) + '" aria-pressed="' + (chosen === val) + '"' + (ok ? '' : ' disabled') + '>' + esc(val) + '</button>';
       }).join('') + '</div></div>';
     });
     var ready = v && v.available;
-    var label = available.length ? (v ? 'Sold out in this option' : 'Choose your options') : 'Sold out';
+    var needSize = !v && p.options.some(function (o, k) { return wearSize(o) && s.sel[k] == null; });
+    var label = available.length ? (v ? 'Sold out in this option' : (needSize ? 'Choose a size' : 'Choose your options')) : 'Sold out';
     h += '<button type="button" class="slbag-go" data-add="1"' + (s.inline ? '' : ' id="slbagAdd"') + (ready ? '' : ' disabled') + '>' + (ready ? 'Add to bag' + (s.inline ? ' · ' + money(v.price) : '') : label) + '</button>';
     h += '<p class="slbag-msg" role="status" aria-live="polite"></p>';
     if (!s.inline) {
@@ -309,7 +314,7 @@
       var key = (v && v.image || '') + '|' + shownPrice + '|' + !!v;
       if (key !== s.last) {
         s.last = key;
-        try { s.root.dispatchEvent(new CustomEvent('slbagvariant', { bubbles: true, detail: { image: v && v.image || '', price: shownPrice, from: !v && p.variants.length > 1, chosen: !!v } })); } catch (e) {}
+        try { s.root.dispatchEvent(new CustomEvent('slbagvariant', { bubbles: true, detail: { image: v && v.image || '', price: shownPrice, from: !v && available.map(function (x) { return x.price; }).filter(function (x, i, a) { return a.indexOf(x) === i; }).length > 1, chosen: !!v } })); } catch (e) {}
       }
     }
   }
@@ -386,11 +391,20 @@
     if (!r.ok) throw new Error('variants');
     return r.json();
   }).then(function (j) { variantBook = j && typeof j === 'object' ? j : {}; return variantBook; }).catch(function () { variantBook = {}; return variantBook; });
+  /* A clothing size (S to 3XL) is never chosen for the shopper: made to order means no change-of-mind returns,
+     so a preselected S invites wrong-size orders. Color and other options still start on the first available one. */
+  var WEAR = /^(XXS|XS|S|M|L|XL|XXL|2XL|XXXL|3XL|4XL|5XL)$/i;
+  function wearSize(o) {
+    return !!(o && /size/i.test(o.name || '') && o.values && o.values.length > 1 && o.values.every(function (x) { return WEAR.test(String(x)); }));
+  }
   function firstSel(p) {
+    var sel;
     var ready = (p.variants || []).filter(function (v) { return v.available && v.options && v.options.length; })[0];
-    if (ready) return ready.options.slice();
-    if (p.variants && p.variants[0] && p.variants[0].options) return p.variants[0].options.slice();
-    return (p.options || []).map(function (o) { return o.values && o.values[0] ? o.values[0] : null; });
+    if (ready) sel = ready.options.slice();
+    else if (p.variants && p.variants[0] && p.variants[0].options) sel = p.variants[0].options.slice();
+    else sel = (p.options || []).map(function (o) { return o.values && o.values[0] ? o.values[0] : null; });
+    (p.options || []).forEach(function (o, k) { if (wearSize(o)) sel[k] = null; });
+    return sel;
   }
   function useProduct(p, handle, url, name, img, seen) {
     if (!p.handle) p.handle = handle;
