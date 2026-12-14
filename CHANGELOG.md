@@ -6,6 +6,8 @@ Format: newest first. Each future entry: date, PR or action, what changed, evide
 
 ## 2026-12-13
 
+- Business: add a separate enquiry for one $59 video placement and credit it toward five placements for $199 when the buyer upgrades within 14 days of first publication. The existing $199 path stays in place; no booking, charge, renewal, or publishing-rights change on enquiry. Evidence: independent 96.6/100, matched mobile medians 92 and 97, both forms tested with submissions intercepted. Rollback: revert this release and verify the public enquiry links.
+
 - Business: give general project enquiries and the one-time $199 Spotlight pilot separate paths from the first screen. Replace generic portfolio links with three clearly labeled examples of ShoreList’s own tools and pages. Keep the photographed service directory, existing pilot terms and enquiry transport unchanged. No client or conversion claim. Rollback: revert and verify the public page and its enquiry destinations.
 
 - Shore Intelligence design: open up the real coast photo, simplify the beach/events/visit controls, and add one-tap Shop plus Field Guides and Local Experiences links. Preserve calculated daylight and campaign tools unchanged. No cached shell changes; worker unchanged. Rollback: revert and verify served HTML and CSS.
