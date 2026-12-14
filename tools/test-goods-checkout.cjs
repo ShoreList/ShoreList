@@ -361,7 +361,7 @@ function runCart(storageOverrides = {}, extraCtx = {}) {
   const head = mkEl('head'), bodyEl = mkEl('body'), nav = mkEl('nav'); const tools = mkEl('div'); nav.querySelector = (s) => (s === '.sl-tools' ? tools : mkEl('x'));
   const tracked = [];
   const doc = { head, body: bodyEl, createElement: mkEl, querySelector: (s) => (s === 'nav.sl-hdr' ? nav : null), addEventListener(ev, fn) { (handlers[ev] = handlers[ev] || []).push(fn); }, dispatchEvent() {} };
-  const win = { addEventListener() {}, gtag: (n, p) => tracked.push([n, p]), ShoreAttrib: { get: () => ({ utm_source: 'x' }) }, location: { href: '' } };
+  const win = { addEventListener(ev, fn) { if (ev === 'pageshow') this.__pageshow = fn; }, gtag: (n, p) => tracked.push([n, p]), ShoreAttrib: { get: () => ({ utm_source: 'x' }) }, location: { href: '' } };
   const storage = { getItem: (k) => store[k] || null, setItem: (k, v) => { store[k] = v; }, ...storageOverrides };
   const ctx = { window: win, document: doc, localStorage: storage, fetch: (...a) => global.fetch(...a), KeyboardEvent: function () {}, setInterval: () => 0, clearInterval() {}, Date, JSON, Math, Array, String, Number, Object, Promise, location: win.location, console, ...extraCtx };
   win.window = win; vm.createContext(ctx);
@@ -373,45 +373,81 @@ function searchHarness(page = {}) {
   const add = (fn, kind) => { const id = ++seq; timers.set(id, { fn, kind }); return id; };
   const clear = (id) => { timers.delete(id); };
   const run = runCart({}, { setInterval: (fn) => add(fn, 'interval'), clearInterval: clear, setTimeout: (fn) => add(fn, 'timeout'), clearTimeout: clear });
-  run.doc.getElementById = (id) => page[id] || null;
+  const { doc } = run;
+  const listeners = [];
+  const found = {}; /* selector -> element, so the script lookup and the open-dialog check are exercised */
+  const baseQS = doc.querySelector;
+  doc.querySelector = (sel) => (sel in found ? found[sel] : baseQS(sel));
+  doc.getElementById = (id) => page[id] || null;
+  doc.addEventListener = (ev, fn, cap) => { listeners.push({ ev, fn, cap }); };
+  doc.removeEventListener = (ev, fn, cap) => { const i = listeners.findIndex((l) => l.ev === ev && l.fn === fn && l.cap === cap); if (i > -1) listeners.splice(i, 1); };
+  doc.activeElement = null;
   const btn = run.made.find((el) => el.className === 'sl-srch');
   const tap = () => btn.listeners.click.forEach((fn) => fn({}));
   const scripts = () => run.made.filter((el) => el.tag === 'script').map((el) => el.attrs['data-sl-src']);
   const tick = (kind) => [...timers.values()].filter((t) => t.kind === kind).forEach((t) => t.fn());
-  return { ...run, btn, tap, scripts, tick, timers };
+  const fire = (ev, e) => listeners.filter((l) => l.ev === ev).slice().forEach((l) => l.fn({ type: ev, ...e }));
+  const opened = [];
+  const ready = () => { run.win.ShorePlus = { open: (src) => opened.push(src) }; };
+  return { ...run, btn, tap, scripts, tick, timers, fire, listeners, found, opened, ready };
 }
 test('shop-cart: a Search tap before the search module loads still opens Search once', () => {
   const h = searchHarness();
   assert.ok(h.btn, 'header Search button is built');
   h.tap();
   assert.strictEqual(h.btn.attrs['aria-busy'], 'true', 'button shows it is busy');
+  assert.strictEqual(h.btn.attrs['aria-label'], 'Search ShoreList, loading', 'screen readers hear that it is loading');
   assert.deepStrictEqual(h.scripts(), ['/front-door.js', '/shore-plus.js'], 'the module is asked for at once');
   h.tap();
   assert.deepStrictEqual(h.scripts(), ['/front-door.js', '/shore-plus.js'], 'a second tap asks for nothing more');
+  h.fire('focusin', { target: h.btn });
+  h.fire('keydown', { key: 'Enter', target: h.btn });
   h.tick('interval');
-  const opened = [];
-  h.win.ShorePlus = { open: (src) => opened.push(src) };
+  h.ready();
   h.tick('interval'); h.tick('interval');
-  assert.deepStrictEqual(opened, ['shop'], 'opens exactly once when ready');
+  assert.deepStrictEqual(h.opened, ['shop'], 'opens exactly once when ready');
   assert.ok(!('aria-busy' in h.btn.attrs), 'busy state clears');
+  assert.strictEqual(h.btn.attrs['aria-label'], 'Search ShoreList');
   assert.strictEqual(h.timers.size, 0, 'no timer is left running');
+  assert.strictEqual(h.listeners.length, 0, 'no listener is left behind');
   assert.strictEqual(h.win.location.href, '', 'no fallback after a good load');
   h.tap();
-  assert.deepStrictEqual(opened, ['shop', 'shop'], 'later taps open straight away');
+  assert.deepStrictEqual(h.opened, ['shop', 'shop'], 'later taps open straight away');
 });
-test('shop-cart: opening the bag while Search is loading cancels the pending Search', () => {
+test('shop-cart: Search reuses a script another loader added and skips front-door when it is there', () => {
   const h = searchHarness();
+  const existing = { attrs: {}, listeners: {}, getAttribute(k) { return this.attrs[k]; }, addEventListener(ev, fn) { (this.listeners[ev] = this.listeners[ev] || []).push(fn); } };
+  h.found['script[data-sl-src="/shore-plus.js"],script[src="/shore-plus.js"]'] = existing;
+  h.win.ShoreFront = {};
   h.tap();
-  h.win.ShoreBag.open();
-  assert.ok(!('aria-busy' in h.btn.attrs), 'busy state clears');
-  assert.strictEqual(h.timers.size, 0, 'no pending open or fallback');
-  const opened = [];
-  h.win.ShorePlus = { open: (src) => opened.push(src) };
-  h.tick('interval'); h.tick('timeout');
-  assert.deepStrictEqual(opened, [], 'Search does not open over the bag');
-  assert.strictEqual(h.win.location.href, '', 'the shopper is not sent away');
-  h.tap();
-  assert.deepStrictEqual(opened, ['shop'], 'a new tap still opens Search');
+  assert.deepStrictEqual(h.scripts(), [], 'no duplicate script is added');
+  assert.strictEqual(existing.listeners.error.length, 1, 'its load error is still watched');
+});
+test('shop-cart: a loading Search is dropped when the shopper moves on', () => {
+  for (const move of ['bag', 'dialog', 'focus', 'escape']) {
+    const h = searchHarness();
+    h.tap();
+    if (move === 'bag') h.win.ShoreBag.open();
+    if (move === 'dialog') h.found['dialog[open]'] = { tag: 'dialog' };
+    if (move === 'focus') { const other = { tag: 'input' }; h.doc.activeElement = other; h.fire('focusin', { target: other }); }
+    if (move === 'escape') h.fire('keydown', { key: 'Escape', target: h.btn });
+    h.ready();
+    h.tick('interval'); h.tick('timeout');
+    assert.deepStrictEqual(h.opened, [], move + ': Search does not open over what they moved to');
+    assert.strictEqual(h.win.location.href, '', move + ': the shopper is not sent away');
+    assert.ok(!('aria-busy' in h.btn.attrs), move + ': busy state clears');
+  }
+  /* a dialog that opened after the tap, with no focus event, still wins over the module and the fallback */
+  const late = searchHarness();
+  late.tap();
+  late.found['dialog[open]'] = { tag: 'dialog' };
+  late.tick('timeout');
+  assert.strictEqual(late.win.location.href, '', 'no redirect under an open dialog');
+  late.found['dialog[open]'] = null;
+  late.tap();
+  late.ready();
+  late.tick('interval');
+  assert.deepStrictEqual(late.opened, ['shop'], 'a new tap still opens Search');
 });
 test('shop-cart: Search falls back when the search module fails or never arrives', () => {
   const h = searchHarness();
@@ -421,17 +457,38 @@ test('shop-cart: Search falls back when the search module fails or never arrives
   assert.strictEqual(h.win.location.href, '/shop', 'load error sends the shopper to the shop');
   assert.ok(!('aria-busy' in h.btn.attrs));
   assert.strictEqual(h.timers.size, 0);
+  assert.strictEqual(sp.attrs['data-sl-failed'], '1', 'the failed script is marked');
+  /* a later tap retries with a fresh script instead of waiting on the failed one */
+  h.win.location.href = '';
+  h.found['script[data-sl-src="/shore-plus.js"],script[src="/shore-plus.js"]'] = Object.assign(sp, { parentNode: { removeChild(n) { n.parentNode = null; } } });
+  h.tap();
+  assert.strictEqual(h.scripts().filter((s) => s === '/shore-plus.js').length, 2, 'one fresh retry');
   let focused = 0;
   const q = { focus() { focused++; } };
-  const box = { hidden: true, open: false, contains: (n) => n === q };
+  const box = { hidden: false, open: false, contains: (n) => n === q };
   const g = searchHarness({ q, toolsBox: box });
   g.tap();
   g.tick('timeout');
-  assert.strictEqual(focused, 1, 'on the shop page, its own search field takes over');
-  assert.strictEqual(box.hidden, false); assert.strictEqual(box.open, true);
+  assert.strictEqual(focused, 1, "on the shop page, its own search field takes over");
+  assert.strictEqual(box.open, true);
   assert.strictEqual(g.win.location.href, '');
   g.tick('timeout');
   assert.strictEqual(focused, 1, 'fallback runs once');
+  const hiddenBox = { hidden: true, open: false, contains: (n) => n === q };
+  const s = searchHarness({ q, toolsBox: hiddenBox });
+  s.win.location.pathname = '/shop';
+  s.tap(); s.tick('timeout');
+  assert.strictEqual(hiddenBox.open, false, 'a shop search box the page has not set up is left alone');
+  assert.strictEqual(s.win.location.href, '', 'no reload of the shop page');
+  const o = searchHarness({ q: { focus() {} }, toolsBox: { hidden: false, contains: () => false } });
+  o.tap(); o.tick('timeout');
+  assert.strictEqual(o.win.location.href, '/shop', 'a #q outside the shop tools is not used');
+});
+test('shop-cart: coming back from the back-forward cache clears a stale busy Search', () => {
+  const h = searchHarness();
+  h.btn.attrs['aria-busy'] = 'true';
+  h.win.__pageshow({ persisted: true });
+  assert.ok(!('aria-busy' in h.btn.attrs));
 });
 test('shop-cart: retains items during the visit when storage reads or writes are blocked', () => {
   function blocked() { throw new Error('Storage unavailable'); }

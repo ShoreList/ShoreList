@@ -208,7 +208,7 @@
     '.slbag-setd [data-setadd]:disabled{opacity:1;cursor:default}.slbag-setd [data-setadd]:disabled:hover{background:#0E1F33;color:#F4F1EA}@media (prefers-color-scheme:dark){dialog.slbag-setd [data-setadd]:disabled:hover{background:#F4F1EA;color:#0E1F33}}dialog.slbag-setd{scroll-padding:56px 0 140px}' +
     '.slbag-inl{display:flex;flex-direction:column;gap:14px}.slbag-inl .slbag-lbl b{font-weight:500;letter-spacing:normal;text-transform:none}' +
     '@media(max-width:560px){nav.sl-hdr .sl-tools .sl-srch span{display:none}}' +
-    'nav.sl-hdr .sl-tools .sl-srch[aria-busy=true]{opacity:.55;cursor:progress}' +
+    'nav.sl-hdr .sl-tools .sl-srch[aria-busy=true]{opacity:.7;cursor:progress}' +
     '@media (prefers-color-scheme:dark){dialog.slbag .slbag-srow,dialog.slbag .slbag-setfoot{border-color:rgba(244,241,234,.2)}dialog.slbag{background:#0E1F33;color:#F4F1EA}dialog.slbag .slbag-opt,dialog.slbag .slbag-qty button,dialog.slbag .slbag-gift textarea{border-color:rgba(244,241,234,.35)}dialog.slbag .slbag-gchk input{accent-color:#F4F1EA}dialog.slbag .slbag-gift{border-top-color:rgba(244,241,234,.2)}dialog.slbag .slbag-opt[aria-pressed=true]{background:#F4F1EA;color:#0E1F33;border-color:#F4F1EA}dialog.slbag .slbag-go{background:#F4F1EA;color:#0E1F33;border-color:#F4F1EA}dialog.slbag .slbag-go:hover{background:transparent;color:#F4F1EA}dialog.slbag .slbag-go.ghost{background:transparent;color:#F4F1EA}dialog.slbag .slbag-go.ghost:hover{background:#F4F1EA;color:#0E1F33}dialog.slbag .slbag-sum,dialog.slbag .slbag-pre,dialog.slbag .slbag-pre div{border-color:rgba(244,241,234,.2)}dialog.slbag .slbag-two{border-color:rgba(244,241,234,.3)}dialog.slbag .slbag-line .warn{color:#D9C7A3}dialog.slbag .slbag-head img,dialog.slbag .slbag-line img{background:#0E1F33}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
@@ -219,41 +219,64 @@
   /* Search lives in shore-plus.js, which many pages load only once the page is idle. A tap before it has
      loaded used to do nothing. Now the first tap asks for the module at once, shows the button as busy, and
      opens Search a single time when it is ready. If it fails to load, the shop's own search field is used,
-     or the shopper goes to the shop. */
+     or the shopper goes to the shop. If the shopper moves on while it loads (another dialog opens, focus
+     moves elsewhere, or Escape), the pending Search is dropped: it never opens over them, takes focus or
+     redirects. On iPhone the keyboard may need one tap on the field, since the focus comes after the tap. */
   var searchWait = 0, searchTimer = 0;
   function searchReady() { return !!(window.ShorePlus && window.ShorePlus.open); }
+  function searchMoved(e) {
+    if (e.type === 'keydown' ? e.key === 'Escape' : e.target !== searchBtn) searchIdle();
+  }
   function searchIdle() {
     if (searchWait) clearInterval(searchWait);
     if (searchTimer) clearTimeout(searchTimer);
+    if (searchWait || searchTimer) {
+      document.removeEventListener('focusin', searchMoved, true);
+      document.removeEventListener('keydown', searchMoved, true);
+    }
     searchWait = searchTimer = 0;
-    if (searchBtn) searchBtn.removeAttribute('aria-busy');
+    if (searchBtn) { searchBtn.removeAttribute('aria-busy'); searchBtn.setAttribute('aria-label', 'Search ShoreList'); }
+  }
+  /* Still waiting on this Search: no dialog is open and focus has not moved to something else. */
+  function searchWanted() {
+    if (document.querySelector('dialog[open]')) return false;
+    var a = document.activeElement;
+    return !a || a === document.body || a === document.documentElement || a === searchBtn;
   }
   function searchFallback() {
     if (!searchWait && !searchTimer) return;
+    var go = searchWanted();
     searchIdle();
+    if (!go) return;
     var q = document.getElementById('q'), box = document.getElementById('toolsBox');
-    if (q && box && box.contains(q)) { box.hidden = false; box.open = true; q.focus(); return; }
+    if (q && box && !box.hidden && box.contains(q)) { box.open = true; q.focus(); return; }
+    if (/^\/shop(\.html)?\/?$/.test(location.pathname || '')) return; /* already on the shop */
     location.href = '/shop';
   }
   function needScript(src) {
     var s = document.querySelector('script[data-sl-src="' + src + '"],script[src="' + src + '"]');
-    if (s) return s;
+    if (s && s.getAttribute('data-sl-failed') !== '1') return s;
+    if (s && s.parentNode) s.parentNode.removeChild(s); /* it failed before: try once more */
     s = document.createElement('script'); s.src = src; s.async = false; s.setAttribute('data-sl-src', src);
+    s.addEventListener('error', function () { s.setAttribute('data-sl-failed', '1'); });
     document.body.appendChild(s);
     return s;
   }
   function openSearch() {
     if (searchReady()) { searchIdle(); window.ShorePlus.open('shop'); return; }
     if (searchWait) return; /* already on its way: one open, not two */
-    if (searchBtn) searchBtn.setAttribute('aria-busy', 'true');
+    if (searchBtn) { searchBtn.setAttribute('aria-busy', 'true'); searchBtn.setAttribute('aria-label', 'Search ShoreList, loading'); }
     if (!window.ShoreFront) needScript('/front-door.js');
     needScript('/shore-plus.js').addEventListener('error', searchFallback);
     searchWait = setInterval(function () {
       if (!searchReady()) return;
+      var go = searchWanted();
       searchIdle();
-      window.ShorePlus.open('shop');
+      if (go) window.ShorePlus.open('shop');
     }, 100);
     searchTimer = setTimeout(searchFallback, 10000);
+    document.addEventListener('focusin', searchMoved, true);
+    document.addEventListener('keydown', searchMoved, true);
   }
   window.addEventListener('pageshow', function (e) { if (e.persisted) searchIdle(); });
   function mountBtn() {
