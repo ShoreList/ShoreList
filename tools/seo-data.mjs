@@ -158,11 +158,12 @@ export const CATS = {
   'bike-tours': {
     h1: 'Bike Tours in Wilmington, NC',
     title: 'Bike Tours in Wilmington, NC & the Beaches',
-    desc: 'Guided bike tours in Wilmington, NC: historic districts, the riverfront and beach towns at an easy pace. Find rides on ShoreList.',
+    desc: 'Bike tours and rides in Wilmington, NC: the 15 mile Cross-City Trail, the Carolina Beach Island Greenway, and what to know before a guided ride.',
     intro: 'Wilmington and its beach towns are flat, which makes them easy to see by bike. A guided ride covers more ground than a walking tour, from the downtown historic district and the riverfront to shaded neighborhoods and beach-town side streets.',
     where: 'Downtown Wilmington, Wrightsville Beach and Pleasure Island.',
     faq: [
       ['Is Wilmington, NC bike friendly?', 'The terrain is flat and there are greenways and quiet residential streets, though downtown has brick streets and traffic. A guide will keep you on the comfortable routes.'],
+      ['Are there bike trails in Wilmington, NC?', 'Yes. The Gary Shell Cross-City Trail is a 15 mile off-road, multi-use trail from Wade Park to the Heide-Trask Drawbridge at the Intracoastal Waterway, through Halyburton Park and Empie Park. In Carolina Beach, the paved Island Greenway runs 1.2 miles from Mike Chappell Park.'],
       ['Do bike tours include the bike?', 'Guided tours normally include a bike and helmet. Check each listing for what is provided.'],
       ['What should I bring on a bike tour?', 'Comfortable clothes and closed shoes, water and sunscreen. Bring a light layer for the evening and check the weather page before you go. Each listing says what the operator provides and whether there are age or height limits.'],
     ],
