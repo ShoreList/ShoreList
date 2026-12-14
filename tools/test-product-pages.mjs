@@ -392,12 +392,19 @@ for (const [from, to] of [
   ['A '.repeat(50) + 'mug, glazed by hand, that reads "Salt, sand, sun and the long slow tide, all summer long" and holds a good long morning of coffee', 'A '.repeat(50) + 'mug, glazed by hand.'],
   ['A '.repeat(60) + 'blanket of ' + 'z'.repeat(60), 'A '.repeat(60) + 'blanket.'],
   ['x'.repeat(170) + ' abcdefgh more words past the limit', 'x'.repeat(170) + ' abcdefgh.'],
+  ['A woven cotton towel for the beach house, light enough for a tote bag and quick to dry. Pick a bath size or a hand size, woven by a family workshop in Antioch, in cotton and linens', 'A woven cotton towel for the beach house, light enough for a tote bag and quick to dry. Pick a bath size or a hand size, woven by a family workshop in Antioch, in cotton.'],
+  ['Made to order,', 'Made to order.'],
+  ['x'.repeat(100) + ' ' + 'y'.repeat(78) + ',', 'x'.repeat(100) + ' ' + 'y'.repeat(78) + '.'],
+  ['A print titled \u2018Low Tide.\u2019', 'A print titled \u2018Low Tide.\u2019'],
+  ['A flat woven peshtemal in off-white cotton and linen with a hand-knotted fringe on each end, a full 6 ft. Turkish towel for the beach and the bath, woven by hand on old looms in Antioch, Turkey, and folded small for the tote.', 'A flat woven peshtemal in off-white cotton and linen with a hand-knotted fringe on each end, a full 6 ft. Turkish towel for the beach and the bath.'],
+  ['A '.repeat(35) + 'tee in navy, white and', 'A '.repeat(35) + 'tee in navy, white.'],
+  ['A '.repeat(60) + 'mug that is safe in the dishwasher but never ' + 'z'.repeat(60), 'A '.repeat(60) + 'mug that is safe in the dishwasher.'],
   [tidySizes(towel?.meta || ''), 'A flat woven Turkish peshtemal in off-white cotton and linen with a fine charcoal pinstripe and hand-knotted fringe, woven in Antioch, Turkey.'],
 ]) if (fitLine(from) !== to) bad(`fitLine(${JSON.stringify(from)}) gave ${JSON.stringify(fitLine(from))}, expected ${JSON.stringify(to)}`);
 // Never over 180 characters, whatever the input, with a space or a period at each spot near the limit.
 const longs = ['Short one. ' + 'word '.repeat(50), 'x'.repeat(300)];
-for (let len = 181; len <= 200; len++) for (let at = 170; at < len; at++) for (const mark of [' ', '. ', '. W']) longs.push(('W' + 'w'.repeat(at - 1) + mark + 'w'.repeat(len)).slice(0, len));
-for (const s of longs.filter((t) => t.trim().length > 180)) {
+for (let len = 180; len <= 200; len++) for (let at = 170; at < len; at++) for (const mark of [' ', '. ', '. W']) longs.push(('W' + 'w'.repeat(at - 1) + mark + 'w'.repeat(len)).slice(0, len));
+for (const s of longs.filter((t) => t.trim().length >= 180)) {
   const out = fitLine(s);
   if (out.length > 180 || !/[.!?]["')\]\u201d]?$/.test(out)) bad(`fitLine left a line over 180 characters or without an end: ${out.length} ${out.slice(-40)}`);
 }
