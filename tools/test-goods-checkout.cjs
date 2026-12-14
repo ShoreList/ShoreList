@@ -747,7 +747,8 @@ test('wiring: no real supplier or Stripe URL is ever called by these tests (fetc
 });
 
 test('product pages: header Search loader passes its own tests (tools/test-product-search-loader.cjs)', () => {
-  require('child_process').execFileSync(process.execPath, [path.join(__dirname, 'test-product-search-loader.cjs')], { stdio: 'pipe' });
+  try { require('child_process').execFileSync(process.execPath, [path.join(__dirname, 'test-product-search-loader.cjs')], { stdio: 'pipe' }); }
+  catch (e) { throw new Error('product Search loader tests failed:\n' + String(e.stdout || '') + String(e.stderr || '')); }
 });
 
 (async () => {

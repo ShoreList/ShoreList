@@ -71,6 +71,8 @@ test('first tap before the module loads opens Search once, with a polite status 
   assert.strictEqual(h.btn.attrs['aria-busy'], 'true');
   assert.strictEqual(h.live.textContent, 'Loading search');
   assert.deepStrictEqual(h.scripts(), ['/front-door.js', '/shore-plus.js']);
+  assert.strictEqual(h.listeners.length, 3, 'focusin, keydown and click are watched');
+  assert.ok(h.listeners.every((l) => l.cap === true), 'watched in the capture phase, so a page handler cannot hide them');
   h.tap();
   assert.deepStrictEqual(h.scripts(), ['/front-door.js', '/shore-plus.js'], 'second tap asks for nothing more');
   const icon = { tag: 'svg' }; h.btn.contains = (n) => n === icon || n === h.btn;
@@ -134,6 +136,16 @@ test('a module that never arrives: timeout marks the tag failed, then falls back
   h.win.location.href = '';
   h.tap();
   assert.deepStrictEqual(h.scripts(), ['/shore-plus.js'], 'next tap retries fresh');
+});
+test('a failed front-door.js does not stop Search when shore-plus.js loads', () => {
+  const h = harness();
+  h.tap();
+  const fd = h.made.find((n) => n.attrs['data-sl-src'] === '/front-door.js');
+  (fd.listeners.error || []).forEach((fn) => fn({}));
+  assert.strictEqual(fd.attrs['data-sl-failed'], '1', 'the failed helper is marked for a retry');
+  assert.strictEqual(h.win.location.href, '', 'no fallback just for the helper');
+  h.ready(); h.tick('interval');
+  assert.deepStrictEqual(h.opened, ['shop']);
 });
 test('back from bfcache clears a pending Search', () => {
   const h = harness();
