@@ -17,7 +17,7 @@
 <style>
 :root{--navy:#0E1F33;--sail:#F4F1EA;--sand:#D9C7A3;--sl-aqua:#85CED1;--sl-aqua-ink:#1F6E73;--sl-aqua-mist:#E4F4F4;--signal:#B5362F;--line:rgba(14,31,51,.14);--muted:rgba(14,31,51,.74);
 --f-d:'Libre Caslon Display',Georgia,serif;--f-u:'DM Sans',system-ui,sans-serif;--f-m:'DM Mono',ui-monospace,Menlo,monospace;
---s-h1:clamp(40px,6vw,72px);--s-h2:clamp(28px,3.5vw,44px);--s-h3:22px;--s-b:17px;--s-s:13px;--pad:96px}
+--s-h1:clamp(40px,6vw,72px);--s-h2:clamp(28px,3.5vw,44px);--s-n:28px;--s-h3:22px;--s-b:17px;--s-u:15px;--s-s:13px;--s-x:12px;--pad:96px}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{font-family:var(--f-u);font-size:var(--s-b);background:var(--sail);color:var(--navy);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -50,7 +50,7 @@ nav.sl-hdr .sl-links a.sl-cta{margin-left:8px;color:#F4F1EA;border:1px solid rgb
 .pl-btn:hover{background:var(--sl-aqua-ink)}
 .pl-hero .pl-btn,.pl-side .pl-btn{background:var(--sail);color:var(--navy)}.pl-hero .pl-btn:hover,.pl-side .pl-btn:hover{background:var(--sl-aqua-mist)}
 .pl-btn[disabled]{opacity:.7;cursor:progress}
-.pl-credit{position:absolute;right:16px;bottom:12px;font-family:var(--f-m);font-size:12px;color:rgba(244,241,234,.86)}
+.pl-credit{position:absolute;right:16px;bottom:12px;font-family:var(--f-m);font-size:var(--s-x);color:rgba(244,241,234,.86)}
 .pl-credit a{color:inherit}
 
 /* SECTIONS */
@@ -118,33 +118,34 @@ nav.sl-hdr .sl-links a.sl-cta{margin-left:8px;color:#F4F1EA;border:1px solid rgb
 .pl-sky .sun{position:absolute;top:0;width:2px;height:32px;margin-left:-1px;background:var(--sl-aqua-ink)}
 .pl-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 0 48px}
 .pl-stats div{padding:20px 24px 20px 0}.pl-stats div+div{padding-left:24px;border-left:1px solid var(--line)}
-.pl-stats dt{font-family:var(--f-m);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
-.pl-stats dd{font-family:var(--f-d);font-size:clamp(22px,2.4vw,30px);line-height:1.15}
+.pl-stats dt{font-family:var(--f-m);font-size:var(--s-x);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.pl-stats dd{font-family:var(--f-d);font-size:var(--s-n);line-height:1.15}
 @media(max-width:720px){.pl-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.pl-stats div:nth-child(3){padding-left:0;border-left:0}.pl-stats div:nth-child(n+3){border-top:1px solid var(--line)}}
 .pl-sky-k{margin-top:18px}
-.pl-sky a b{position:absolute;top:27px;left:50%;transform:translateX(-50%);font:400 11px/1 var(--f-m);color:var(--muted)}
-.pl-day .n{display:block;font-family:var(--f-d);font-size:32px;line-height:1;letter-spacing:0;color:var(--sl-aqua-ink);margin-bottom:10px}
-.pl-day.meal{padding:20px 0}.pl-day.meal h3{font-family:var(--f-d);font-weight:400;font-size:20px}.pl-day.meal time{color:var(--muted)}
+.pl-sky a b{position:absolute;top:27px;left:50%;transform:translateX(-50%);font:400 var(--s-x)/1 var(--f-m);color:var(--muted)}
+.pl-day .n{display:block;font-family:var(--f-d);font-size:var(--s-n);line-height:1;letter-spacing:0;color:var(--sl-aqua-ink);margin-bottom:10px}
+.pl-day.meal{padding:20px 0}.pl-day.meal h3{font-family:var(--f-d);font-weight:400;font-size:var(--s-h3)}.pl-day.meal time{color:var(--muted)}
 .pl-days{list-style:none;border-top:1px solid var(--line)}
 .pl-day{display:grid;grid-template-columns:120px minmax(0,1fr);gap:32px;padding:32px 0;border-bottom:1px solid var(--line);scroll-margin-top:96px;transition:background .3s}
 .pl-day.on{background:rgba(133,206,209,.12)}
 .pl-body{display:block}
 .pl-map{margin:0 0 40px}
-.pl-map-k{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-family:var(--f-m);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.pl-map-k{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-family:var(--f-m);font-size:var(--s-x);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
 .pl-map-k a{letter-spacing:.06em;text-transform:none;font-family:var(--f-u);font-weight:500;font-size:15px;color:var(--sl-aqua-ink);text-decoration:none;border-bottom:1px solid transparent;min-height:44px;display:inline-flex;align-items:center}
 .pl-map-k a:hover,.pl-map-k a:focus-visible{border-bottom-color:currentColor}
-.pl-map svg{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:2px;background:#EFEADF}
-.pl-map .sea{fill:#D8EBEA}.pl-map .ct{fill:none;stroke:#1F6E73;stroke-width:1;stroke-linejoin:round;opacity:.38}.pl-map .ct2{opacity:.14}.pl-map .ct3{opacity:.07}
+.pl-map svg{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:2px;background:var(--sail)}
+.pl-map .sea{fill:var(--sl-aqua-mist)}.pl-map .ct{fill:none;stroke:#1F6E73;stroke-width:1;stroke-linejoin:round;opacity:.38}.pl-map .ct2{opacity:.14}.pl-map .ct3{opacity:.07}
 .pl-map .rt{fill:none;stroke:#0E1F33;stroke-width:1.5;stroke-dasharray:5 5;stroke-linecap:round;opacity:.7}
 .pl-map .ld{stroke:#0E1F33;stroke-width:1;opacity:.45}.pl-map .tr{fill:#0E1F33}
-.pl-map .lb{font:500 10px/1 'DM Sans',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;fill:rgba(14,31,51,.7)}
-.pl-map .wl{font:italic 400 14px/1 'Libre Caslon Display',Georgia,serif;fill:#1F6E73;letter-spacing:.04em}
-.pl-map .sc{font:400 10px/1 'DM Mono',ui-monospace,monospace;fill:rgba(14,31,51,.74)}
+.pl-map .lb{font:500 12px/1 'DM Sans',system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;fill:rgba(14,31,51,.7)}
+.pl-map .wl{font:400 13px/1 'Libre Caslon Display',Georgia,serif;fill:#1F6E73;letter-spacing:.04em}
+.pl-map .sc{font:400 12px/1 'DM Mono',ui-monospace,monospace;fill:rgba(14,31,51,.74)}
 .pl-map .sb{stroke:#0E1F33;stroke-width:1.5}
-.pl-map .gt{stroke:#0E1F33;stroke-width:.5;opacity:.1}.pl-map .gc{font:400 9px/1 'DM Mono',ui-monospace,monospace;fill:rgba(14,31,51,.7);letter-spacing:.04em}
+.pl-map .gt{stroke:#0E1F33;stroke-width:.5;opacity:.1}.pl-map .gc{font:400 12px/1 'DM Mono',ui-monospace,monospace;fill:rgba(14,31,51,.62);letter-spacing:0}
 .pl-map a circle{fill:#0E1F33;stroke:#F4F1EA;stroke-width:2;transition:fill .2s}
 .pl-map a text{font:600 12px/1 'DM Sans',system-ui,sans-serif;fill:#F4F1EA;text-anchor:middle;dominant-baseline:central;pointer-events:none}
-.pl-map a:hover circle,.pl-map a.on circle,.pl-map a:focus circle{fill:#1F6E73}
+.pl-map a.ap circle{fill:var(--sail);stroke:#0E1F33;stroke-width:1.5;stroke-dasharray:3 2.5}.pl-map a.ap text{fill:#0E1F33}
+.pl-map a:hover circle,.pl-map a.on circle,.pl-map a:focus circle{fill:#1F6E73}.pl-map a.ap:hover text,.pl-map a.ap.on text,.pl-map a.ap:focus text{fill:#F4F1EA}
 .pl-map a:focus{outline:none}.pl-map a:focus-visible circle{stroke:#85CED1;stroke-width:4}
 .pl-map figcaption{font-size:var(--s-s);color:var(--muted);margin-top:12px;max-width:52ch}
 @media(min-width:1024px){.pl-body{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:56px;align-items:start}.pl-body .pl-days{grid-column:1;grid-row:1}.pl-map{grid-column:2;grid-row:1;position:sticky;top:96px;margin:0}}
@@ -161,7 +162,7 @@ nav.sl-hdr .sl-links a.sl-cta{margin-left:8px;color:#F4F1EA;border:1px solid rgb
 .pl-ph img{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:cover;border-radius:2px;background:var(--sand)}
 .pl-btn-m{display:none;margin-top:32px}
 .pl-next{margin-top:24px}
-.pl-credits,.pl-srcs{font-family:var(--f-m);font-size:12px;color:var(--muted);margin-top:16px}
+.pl-credits,.pl-srcs{font-family:var(--f-m);font-size:var(--s-x);color:var(--muted);margin-top:16px}
 .pl-credits a{color:inherit}
 .pl-srcs{margin-top:4px}
 .pl-alert{padding:24px 0;border-top:2px solid var(--signal);margin-bottom:32px}
@@ -512,7 +513,7 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
 
 <footer class="pl-foot">
   <div>&copy; 2026 ShoreList LLC &middot; Wilmington, NC &amp; the Beaches</div>
-  <nav aria-label="Footer"><a href="/">Experiences</a><a href="/events">Events Guide</a><a href="/planner" aria-current="page">Trip Planner</a><a href="/waitlist">Join Waitlist</a><a href="/join">Operators</a><a href="/guides">PDF Guides</a><a href="/prints">Art Prints</a><a href="/shipping-returns">Shipping &amp; Returns</a><a href="/size-guide">Size Guide</a><a href="/gift-guide">Gift Guide</a><a href="mailto:shorelistwilmington@gmail.com">Contact</a><a href="/legal">Privacy &amp; Terms</a><a href="/legal#accessibility">Accessibility</a></nav>
+  <nav aria-label="Footer"><a href="/things-to-do">Things to Do</a><a href="/events">Events Guide</a><a href="/where-to-stay">Where to Stay</a><a href="/shore-picks">Shore Picks</a><a href="/planner" aria-current="page">Trip Planner</a><a href="/wilmington-weather">Weather</a><a href="/shop">Shop</a><a href="/guides">PDF Guides</a><a href="/prints">Art Prints</a><a href="/shipping-returns">Shipping &amp; Returns</a><a href="/size-guide">Size Guide</a><a href="/gift-guide">Gift Guide</a><a href="mailto:shorelistwilmington@gmail.com">Contact</a><a href="/legal">Privacy &amp; Terms</a><a href="/legal#accessibility">Accessibility</a></nav>
 </footer>
 
 <script src="/front-door.js"></script>
@@ -704,8 +705,8 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
   var RIVW=[[34.34,-77.954],[34.26,-77.9548],[34.25,-77.9545],[34.24,-77.9535],[34.235,-77.9532],[34.23,-77.9545],[34.225,-77.957],[34.22,-77.959],[34.21,-77.963],[34.2,-77.966],[34.17,-77.97],[34.14,-77.972],[34.1,-77.975],[34.06,-77.978],[34,-77.985],[33.95,-77.995],[33.88,-78.02]];
   var MAPL=[['Downtown',34.2445,-77.9455,'start',0],['Wrightsville Beach',34.2215,-77.803,'end',0],['Carolina Beach',34.0445,-77.8855,'start',0],['Kure Beach',34.0055,-77.8975,'start',0],['Fort Fisher',33.9645,-77.9055,'start',0],['Midtown',34.2085,-77.896,'middle',0],['Cape Fear River',34.155,-77.9605,'middle',1],['Cape Fear River',34.012,-77.9565,'middle',1],['Atlantic Ocean',34.11,-77.79,'middle',1],['Atlantic Ocean',33.985,-77.868,'middle',1]];
   function route(plan){
-    var pts=[], off=0, W=380, H=440;
-    (plan.items||[]).forEach(function(it,i){if(!NUM[i])return; if(it.at)pts.push({i:i,n:NUM[i],la:it.at[0],lo:it.at[1],t:it.time+', '+it.name}); else off++;});
+    var pts=[], off=0, bk=0, W=380, H=440;
+    (plan.items||[]).forEach(function(it,i){if(!NUM[i])return; if(it.at)pts.push({i:i,n:NUM[i],la:it.at[0],lo:it.at[1],ap:!!it.near,t:it.time+', '+it.name}); else if(it.bk)bk++; else off++;});
     if(pts.length<2)return '';
     var la=pts.map(function(p){return p.la;}), lo=pts.map(function(p){return p.lo;}), cs=Math.cos(34.1*Math.PI/180);
     var la0=Math.min.apply(0,la), la1=Math.max.apply(0,la), lo0=Math.min.apply(0,lo), lo1=Math.max.apply(0,lo);
@@ -718,7 +719,7 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
     for(var gl=Math.ceil((cla-H/2/k)/gs)*gs;gl<cla+H/2/k;gl+=gs){var gy=f(Y(gl));if(gy<24||gy>H-34)continue;gr+='<line class="gt" x1="0" x2="'+W+'" y1="'+gy+'" y2="'+gy+'"/><text class="gc" x="'+(W-6)+'" y="'+f(gy-5)+'" text-anchor="end">'+dm(gl,'N')+'</text>';}
     for(var gn=Math.ceil((clo-W/2/(k*cs))/gs)*gs;gn<clo+W/2/(k*cs);gn+=gs){var gx=f(X(gn));if(gx<30||gx>W-30)continue;gr+='<line class="gt" y1="0" y2="'+H+'" x1="'+gx+'" x2="'+gx+'"/><text class="gc" x="'+f(gx+5)+'" y="14">'+dm(gn,'W')+'</text>';}
     var g='<path class="sea" d="'+sea+'"/><path class="sea" d="'+riv+'"/><path class="ct ct3" d="'+line(SEA,22)+'"/>'+gr+'<path class="ct ct2" d="'+line(SEA,10)+'"/><path class="ct" d="'+line(SEA)+'"/><path class="ct" d="'+line(RIVE)+'"/><path class="ct" d="'+line(RIVW)+'"/>';
-    var labs=function(){var o='',done={},boxes=[];MAPL.forEach(function(l){if(done[l[0]])return;var rot=l[0]==='Cape Fear River',x=X(l[2]),y=Y(l[1]),w=l[0].length*(l[4]?6.6:7.4),x0=l[3]==='end'?x-w:l[3]==='start'?x:x-w/2;var hit=function(yy){return !l[4]&&(placed.some(function(q){return q[0]>x0-16&&q[0]<x0+w+16&&q[1]>yy-24&&q[1]<yy+14;})||boxes.some(function(b){return x0<b[1]+8&&x0+w>b[0]-8&&Math.abs(yy-b[2])<16;}));};
+    var labs=function(){var o='',done={},boxes=[];MAPL.forEach(function(l){if(done[l[0]])return;var rot=l[0]==='Cape Fear River',x=X(l[2]),y=Y(l[1]),w=l[0].length*(l[4]?6.6:8.4),x0=l[3]==='end'?x-w:l[3]==='start'?x:x-w/2;var hit=function(yy){return !l[4]&&(placed.some(function(q){return q[0]>x0-16&&q[0]<x0+w+16&&q[1]>yy-24&&q[1]<yy+14;})||boxes.some(function(b){return x0<b[1]+8&&x0+w>b[0]-8&&Math.abs(yy-b[2])<16;}));};
       var y2=[y,y+22,y-22,y+40].filter(function(v){return !hit(v);})[0];if(y2==null||(rot?(x<14||x>W-14||y2-w/2<18||y2+w/2>H-36):(x0<10||x0+w>W-10||y2<18||y2>H-36)))return;y=y2;done[l[0]]=1;if(!l[4])boxes.push([x0,x0+w,y]);var g='';
       g+=l[4]?'<text class="wl" x="'+f(x)+'" y="'+f(y)+'" text-anchor="middle"'+(rot?' transform="rotate(-82 '+f(x)+' '+f(y)+')"':'')+'>'+l[0]+'</text>':'<text class="lb" x="'+f(x)+'" y="'+f(y)+'" text-anchor="'+l[3]+'">'+l[0]+'</text>';o+=g;});return o;};
     /* Stops close together fan out so each number stays readable; a hairline ties a moved pin to its place. */
@@ -727,13 +728,13 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
       while(t<24&&placed.some(function(q){return Math.abs(q[0]-x)<27&&Math.abs(q[1]-y)<27;})){t++;var a=t*2.4;x=x0+Math.cos(a)*(14+t*4);y=y0+Math.sin(a)*(14+t*4);}
       placed.push([x,y]);p.x=x;p.y=y;
       if(t)lead+='<line class="ld" x1="'+f(x0)+'" y1="'+f(y0)+'" x2="'+f(x)+'" y2="'+f(y)+'"/><circle class="tr" cx="'+f(x0)+'" cy="'+f(y0)+'" r="2"/>';
-      pins+='<a href="#stop-'+p.i+'" data-i="'+p.i+'" aria-label="Stop '+(+p.n)+', '+esc(p.t)+'"><circle cx="'+f(x)+'" cy="'+f(y)+'" r="14"/><text x="'+f(x)+'" y="'+f(y)+'">'+(+p.n)+'</text></a>';});
+      pins+='<a href="#stop-'+p.i+'" data-i="'+p.i+'"'+(p.ap?' class="ap"':'')+' aria-label="Stop '+(+p.n)+', '+esc(p.t)+(p.ap?', town only':'')+'"><circle cx="'+f(x)+'" cy="'+f(y)+'" r="14"/><text x="'+f(x)+'" y="'+f(y)+'">'+(+p.n)+'</text></a>';});
     var rt=pts.map(function(p,j){return (j?'L':'M')+f(p.x)+' '+f(p.y);}).join('');
     var mpp=k*1.609/111, mi=[.25,.5,1,2,5,10].filter(function(m){return m*mpp>=40;})[0]||10, sb=f(mi*mpp);
     g+=labs()+'<path class="rt" d="'+rt+'"/>'+lead+pins+'<g aria-hidden="true"><line class="sb" x1="16" y1="'+(H-18)+'" x2="'+f(16+sb)+'" y2="'+(H-18)+'"/><line class="sb" x1="16" y1="'+(H-22)+'" x2="16" y2="'+(H-14)+'"/><line class="sb" x1="'+f(16+sb)+'" y1="'+(H-22)+'" x2="'+f(16+sb)+'" y2="'+(H-14)+'"/><text class="sc" x="'+f(22+sb)+'" y="'+(H-15)+'">'+(mi<1?(mi===.5?'Half a mile':'A quarter mile'):mi+(mi===1?' mile':' miles'))+'</text><path class="tr" d="M'+(W-24)+' '+(H-40)+'l6 16h-12z"/><text class="sc" x="'+(W-24)+'" y="'+(H-14)+'" text-anchor="middle">N</text></g>';
     var u=[];pts.forEach(function(p){var c=p.la.toFixed(4)+','+p.lo.toFixed(4);if(u[u.length-1]!==c)u.push(c);});
     var gm=u.length<2?'https://www.google.com/maps/search/?api=1&query='+u[0]:'https://www.google.com/maps/dir/?api=1&origin='+u[0]+'&destination='+u[u.length-1]+(u.length>2?'&waypoints='+u.slice(1,-1).slice(0,8).join('%7C'):'')+'&travelmode='+(sel.move[0]==='walking'||la1-la0<.015&&lo1-lo0<.018&&lo0>-77.952?'walking':'driving');
-    return '<figure class="pl-map"><div class="pl-map-k"><span>The route</span><a href="'+gm+'" target="_blank" rel="noopener">Open in Google Maps &rarr;<span class="vh"> (opens in a new tab)</span></a></div><svg viewBox="0 0 '+W+' '+H+'" role="group" aria-label="Map of the day\u2019s numbered stops, in order">'+g+'</svg><figcaption>Dashed lines show the order of the stops, not the roads.'+(off===1?' One stop has no set place, so it is not on the map.':off?' '+(['','','Two','Three','Four','Five','Six'][off]||off)+' stops have no set place, so they are not on the map.':'')+'</figcaption></figure>';
+    return '<figure class="pl-map"><div class="pl-map-k"><span>The route</span><a href="'+gm+'" target="_blank" rel="noopener">Open in Google Maps &rarr;<span class="vh"> (opens in a new tab)</span></a></div><svg viewBox="0 0 '+W+' '+H+'" role="group" aria-label="Map of the day\u2019s numbered stops, in order">'+g+'</svg><figcaption>Dashed lines show the order of the stops, not the roads.'+(pts.some(function(p){return p.ap;})?' A dashed ring marks the town only, because the listing gives no exact place.':'')+(bk===1?' The tour meets at a place confirmed when you book, so it is not on the map.':bk?' The tours meet at places confirmed when you book, so they are not on the map.':'')+(off===1?' One stop has no set place, so it is not on the map.':off?' '+(['','','Two','Three','Four','Five','Six'][off]||off)+' stops have no set place, so they are not on the map.':'')+'</figcaption></figure>';
   }
   /* Add to calendar: one event per timed row, in Wilmington time. */
   function icsFile(plan){
