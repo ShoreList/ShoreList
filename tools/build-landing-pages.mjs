@@ -207,7 +207,7 @@ writePage('/masonboro-island', 'Masonboro Island, NC: How to Get There & Tours',
   faq(masonFaq),
   crumbs([['Home', 'https://shorelist.net/'], ['Masonboro Island', 'https://shorelist.net/masonboro-island']]),
 ]);
-writePage('/wilmington-nc-in-winter', 'Things to Do in Wilmington, NC in Winter (2027)', 'What is open in Wilmington in winter: the aquarium is closed, Fort Fisher publishes winter hours, and January and February events come from the ShoreList events file.', 'Wilmington in winter: what is open and worth doing', winterBody, [
+writePage('/wilmington-nc-in-winter', 'Things to Do in Wilmington, NC in Winter (2027)', 'Things to do in Wilmington, NC this winter: Fort Fisher and Carolina Beach State Park winter hours, January and February shows, and why the aquarium is closed.', 'Wilmington in winter: what is open and worth doing', winterBody, [
   { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Wilmington in winter', url: 'https://shorelist.net/wilmington-nc-in-winter' },
   { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: winterEvents.map((e, i) => ({ '@type': 'ListItem', position: i + 1, name: e.title, url: 'https://shorelist.net/events/' + e.id })) },
   faq(winterFaq),
