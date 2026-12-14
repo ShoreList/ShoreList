@@ -323,5 +323,27 @@ try { const { execFileSync } = await import('node:child_process'); execFileSync(
   }
 }
 
+// Speculation Rules: Chrome silently drops a rule with an unknown key, and in a pattern string an unescaped ? or # starts the query or hash part, so "/*?*" matches every link. Both mistakes kept prerender off from #83 until this check.
+{
+  const rules = JSON.parse(fs.readFileSync('speculation-rules.json', 'utf8'));
+  const ruleKeys = new Set(['source', 'urls', 'where', 'requires', 'target_hint', 'referrer_policy', 'relative_to', 'eagerness', 'expects_no_vary_search', 'tag']);
+  const walkWhere = (w, at) => {
+    if (!w || typeof w !== 'object') return bad(`speculation-rules.json ${at}: bad predicate`);
+    for (const k of Object.keys(w)) if (!['and', 'or', 'not', 'href_matches', 'selector_matches', 'relative_to'].includes(k)) bad(`speculation-rules.json ${at}: unknown predicate key "${k}"`);
+    for (const k of ['and', 'or']) if (w[k]) w[k].forEach((x, i) => walkWhere(x, `${at}.${k}[${i}]`));
+    if (w.not) walkWhere(w.not, at + '.not');
+    for (const pat of [].concat(w.href_matches || [])) if (typeof pat === 'string' && /(^|[^\\])[?#]/.test(pat)) bad(`speculation-rules.json ${at}: "${pat}" has an unescaped ? or #, which turns it into a query or hash pattern`);
+  };
+  for (const action of Object.keys(rules)) {
+    if (!['prefetch', 'prerender'].includes(action)) { bad(`speculation-rules.json: unknown action "${action}"`); continue; }
+    rules[action].forEach((r, i) => {
+      for (const k of Object.keys(r)) if (!ruleKeys.has(k)) bad(`speculation-rules.json ${action}[${i}]: unknown key "${k}" makes Chrome skip the rule`);
+      if (r.where) walkWhere(r.where, `${action}[${i}].where`);
+      if (/cart|checkout|account|login|admin/i.test(JSON.stringify(r.urls || []) + JSON.stringify(r.where?.href_matches || '') + JSON.stringify(r.where?.and?.filter((x) => !x.not) || ''))) bad(`speculation-rules.json ${action}[${i}]: never speculate on cart, checkout, account or admin routes`);
+      if (r.eagerness === 'immediate' || r.eagerness === 'eager') bad(`speculation-rules.json ${action}[${i}]: keep eagerness moderate or conservative`);
+    });
+  }
+}
+
 if (fails.length) { console.error(fails.join('\n')); process.exit(1); }
 console.log(`ok: ${pages.length} pages, ${cat.items.length} products`);
