@@ -74,7 +74,7 @@
       alt: 'A calm ocean meeting a pink and peach sky at dusk', rj: 1 }
   };
   var ORDER = {
-    coast: ['pier', 'aerial2', 'dunes', 'golden', 'boardwalk', 'sunrise', 'pilings', 'banks', 'pastel'],
+    coast: ['pier', 'aerial2', 'dunes', 'golden', 'boardwalk', 'sunrise', 'pilings', 'pastel'],
     wb: ['aerial2', 'golden', 'banks', 'sunrise']
   };
 
@@ -245,6 +245,10 @@
   d.head.appendChild(css);
 
   startZoom(cur);
-  /* Testing hook: ?rotate=fast shows a new photo every 12 seconds. */
+  /* Testing hooks: ?rotate=fast shows a new photo every 12 seconds; ?rotate=show:pier shows that photo now. */
   if (/[?&]rotate=fast\b/.test(location.search)) { PERIOD = 12000; PREFETCH = 6000; }
+  var want = /[?&]rotate=show:([a-z0-9]+)/.exec(location.search);
+  if (want) {
+    for (i = 1; i < deck.length; i++) if (deck[i].id === want[1]) { order[1] = i; swap(); break; }
+  }
 })();
