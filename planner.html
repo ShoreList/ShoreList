@@ -26,9 +26,13 @@ a{color:inherit}
 .pl-hero :focus-visible,.pl-side :focus-visible,footer :focus-visible{outline-color:var(--sl-aqua)}
 .skip-link{position:absolute;left:-999px;top:8px;background:var(--navy);color:var(--sail);padding:12px 16px;border-radius:2px;font-weight:500;text-decoration:none;z-index:9999}
 .skip-link:focus{left:12px}
-nav.pl-nav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:16px 24px;background:var(--navy);border-bottom:1px solid rgba(244,241,234,.12)}
-.pl-logo{font-family:var(--f-d);font-size:24px;text-decoration:none;color:var(--sail)}.pl-logo span{color:var(--sail)}
-nav.pl-nav .r{display:flex;gap:24px;align-items:center}nav.pl-nav .r a{color:rgba(244,241,234,.88);text-decoration:none;font-weight:500;font-size:15px;padding:12px 0}
+/* Shared site header, painted final from the first frame (same values as luxe.css and site-navigation.css). */
+nav.sl-hdr{position:sticky;top:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:64px;padding:0 clamp(16px,3.2vw,40px);background:#0E1F33;border-bottom:1px solid rgba(217,199,163,.12);font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+nav.sl-hdr .sl-logo{font-family:"Libre Caslon Display",Georgia,serif;font-weight:400;font-size:1.65rem;letter-spacing:-.01em;color:#F4F1EA;text-decoration:none;line-height:1;white-space:nowrap}nav.sl-hdr .sl-logo span{color:inherit}
+nav.sl-hdr .sl-links{display:flex;align-items:center;gap:clamp(12px,2vw,26px);margin-left:auto}
+nav.sl-hdr .sl-links a{color:rgba(217,199,163,.82);text-decoration:none;font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;display:inline-flex;align-items:center;min-height:48px}
+nav.sl-hdr .sl-links a.sl-cta{margin-left:8px;color:#F4F1EA;border:1px solid rgba(217,199,163,.55);border-radius:2px;padding:0 24px;font-size:15px;text-transform:none;letter-spacing:.02em}
+@media(max-width:1120px){nav.sl-hdr .sl-links{display:none}}
 .wrap{max-width:1200px;margin:0 auto}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 [hidden]{display:none!important}
@@ -197,7 +201,6 @@ footer.pl-foot a:hover{color:var(--sl-aqua)}
 @media(max-width:640px){.pl-hero::before{background:linear-gradient(180deg,rgba(14,31,51,.45) 0%,rgba(14,31,51,.52) 30%,rgba(14,31,51,.72) 100%)}.pl-hero .pl-eye{color:var(--sail)}.pl-hero>img{object-position:62% 55%}}
 @media(max-width:640px){
   :root{--pad:64px}
-  nav.pl-nav{padding:12px 20px}nav.pl-nav .r{display:none}
   .pl-hero{min-height:560px;padding:96px 20px 48px}
   .pl-credit{left:20px;right:auto}
   .pl-sec{padding:var(--pad) 20px}
@@ -252,13 +255,94 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
 <link rel="stylesheet" href="/luxe.css" media="print" onload="this.media='all'"/><noscript><link rel="stylesheet" href="/luxe.css"/></noscript>
 <script data-idle="/luxe.js"></script>
 <link rel="stylesheet" href="/tokens.css"/>
+<link rel="stylesheet" href="/site-navigation.css"/>
+<script src="/site-navigation.js" defer></script>
 </head>
 <body>
 <a href="#main" class="skip-link">Skip to content</a>
 
-<nav class="pl-nav" aria-label="Primary">
-  <a href="/" class="pl-logo" aria-label="ShoreList home">Shore<span>List</span></a>
-  <div class="r"><a href="/things-to-do">Things to Do</a><a href="/events">Events</a><a href="/shore-picks">Shore Picks</a><a href="/wilmington-weather">Weather</a></div>
+<nav class="sl-hdr sl-directory-header" data-native-site-header aria-label="Primary">
+  <a href="/" class="sl-logo" aria-label="ShoreList home">Shore<span>List</span></a>
+  <div class="sl-links" id="sl-links">
+    <a href="/guide">Explore</a><a href="/where-to-stay">Where to stay</a><a href="/shop">Shop</a><a href="/events">Events</a><a href="/this-weekend">This weekend</a><a href="/things-to-do" class="sl-cta">Book an Experience</a>
+  </div>
+<!--SITE-NAVIGATION:shared-->
+<details class="sl-directory" data-site-navigation="shared">
+  <summary class="sl-directory-toggle"><span>Menu</span><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary>
+  <div class="sl-directory-panel" role="navigation" aria-label="All ShoreList sections">
+    <p class="sl-directory-kicker">Wilmington and its beaches</p>
+    <div class="sl-directory-groups">
+    <section class="sl-directory-group" data-nav-group="explore">
+      <h2>Explore</h2>
+      <ul>
+        <li><a href="/guide">Free local guides</a></li>
+        <li><a href="/beaches">Beaches</a></li>
+        <li><a href="/things-to-do">Things to do and bookings</a></li>
+        <li><a href="/shore-picks">Shore Picks</a></li>
+        <li><a href="/map">Local map</a></li>
+      </ul>
+    </section>
+    <section class="sl-directory-group" data-nav-group="plan">
+      <h2>Plan your visit</h2>
+      <ul>
+        <li><a href="/plan-your-trip">Start planning</a></li>
+        <li><a href="/planner">Trip planner</a></li>
+        <li><a href="/where-to-stay">Where to stay</a></li>
+        <li><a href="/wilmington-nc-parking">Parking</a></li>
+        <li><a href="/wilmington-nc-faq">Visitor questions</a></li>
+        <li><a href="/wilmington-weather">Weather</a></li>
+        <li><a href="/surf">Surf conditions</a></li>
+        <li><a href="/cams">Live cameras</a></li>
+      </ul>
+    </section>
+    <section class="sl-directory-group" data-nav-group="events">
+      <h2>Events</h2>
+      <ul>
+        <li><a href="/events">All events</a></li>
+        <li><a href="/this-weekend">Weekend picks</a></li>
+        <li><a href="/events/this-weekend">Weekend event calendar</a></li>
+        <li><a href="/events/by-month">Events by month</a></li>
+      </ul>
+    </section>
+    <section class="sl-directory-group" data-nav-group="shop">
+      <h2>Shop and read</h2>
+      <ul>
+        <li><a href="/shop">Shop all</a></li>
+        <li><a href="/guides">Paid field guides</a></li>
+        <li><a href="/shop/books">Books</a></li>
+        <li><a href="/shop/home-decor">Gear and home</a></li>
+        <li><a href="/gift-guide">Gift guide</a></li>
+        <li><a href="/prints">Art prints</a></li>
+      </ul>
+    </section>
+    <section class="sl-directory-group" data-nav-group="business">
+      <h2>For businesses</h2>
+      <ul>
+        <li><a href="/business">Business spotlight</a></li>
+        <li><a href="/why-shorelist">Why ShoreList</a></li>
+        <li><a href="/advertise">Advertising</a></li>
+        <li><a href="/join">List an experience</a></li>
+      </ul>
+    </section>
+    <section class="sl-directory-group" data-nav-group="newsletter">
+      <h2>Stay in the loop</h2>
+      <ul>
+        <li><a href="/weekly">The Shore Report</a></li>
+      </ul>
+    </section>
+    <section class="sl-directory-group" data-nav-group="help">
+      <h2>Help and trust</h2>
+      <ul>
+        <li><a href="/legal">Privacy and terms</a></li>
+        <li><a href="/shipping-returns">Shipping and returns</a></li>
+        <li><a href="/size-guide">Size guide</a></li>
+        <li><a href="/how-we-verify">How we verify</a></li>
+      </ul>
+    </section>
+    </div>
+  </div>
+</details>
+<!--/SITE-NAVIGATION:shared-->
 </nav>
 
 <main id="main">
