@@ -1,0 +1,56 @@
+/* Shared ocean chrome handles the header; these are only local date and action surfaces. */
+body[data-cat="walking-tours"] > nav[aria-label="Primary"] {
+  background-image: linear-gradient(117deg, #163c50, #102d44 53%, #0e1f33) !important;
+}
+.ev-page .ev-hero .ev-jump a {
+  background: #153a4c;
+  border-color: #83b3b6;
+  border-radius: 999px;
+}
+.ev-page .ev-hero .ev-jump a[aria-current="page"] {
+  background: #e4f4f4;
+  border-color: #e4f4f4;
+  color: #0e1f33;
+}
+.ev-page .ed-act .ed-btn:not(.ed-alt),
+.ev-page .tour-body .tour-book {
+  background-color: #163c50;
+  border-color: #163c50;
+  border-radius: 999px;
+  color: #f4f1ea;
+}
+.ev-page .ed-act .ed-btn.ed-alt { border-radius: 999px; }
+.ev-page .tour-body .tour-dates > li:has(> time + .tour-book) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 10px;
+}
+.ev-page .tour-dates time { line-height: 1.4; }
+.ev-page .tour-dates .tour-book { margin-left: 0; }
+@media (hover: hover) and (pointer: fine) {
+  .ev-page .ev-hero .ev-jump a:hover {
+    background: #244b5e;
+    border-color: #b9dede;
+  }
+  .ev-page .ev-hero .ev-jump a[aria-current="page"]:hover {
+    background: #b9dede;
+  }
+  .ev-page .ed-act .ed-btn:not(.ed-alt):hover,
+  .ev-page .tour-body .tour-book:hover {
+    background-color: #285568;
+    border-color: #285568;
+    text-decoration: underline;
+    text-underline-offset: .18em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ev-page .ev-hero .ev-jump a { transition: none; }
+}
+@media (prefers-contrast: more), (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  body[data-cat="walking-tours"] > nav[aria-label="Primary"] {
+    background-color: #0e1f33 !important;
+    background-image: none !important;
+  }
+  .ev-page .ev-hero .ev-jump a { border-color: currentColor; }
+}

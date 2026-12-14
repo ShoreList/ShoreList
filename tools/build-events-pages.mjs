@@ -386,6 +386,8 @@ monthPages.forEach((m, i) => {
 <link rel="stylesheet" href="/luxe.css"/>
 <link rel="stylesheet" href="/tokens.css"/>
 <script data-idle="/luxe.js"></script>
+<link rel="stylesheet" href="/ocean-chrome.css"/>
+<link rel="stylesheet" href="/ocean-events-tours.css"/>
 </head>
 <body class="ev-page">
 ${NAV}
