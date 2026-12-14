@@ -158,7 +158,7 @@ function page(i) {
     ? [...pool.filter((x) => x.room === i.room), ...pool.filter((x) => x.room !== i.room)].slice(0, 3)
     : [...pool.filter((x) => x.type !== i.type), ...pool.filter((x) => x.type === i.type)].slice(0, 3);
   const relatedHtml = related.length >= 2
-    ? `<h2 class="pp-h">Pairs with</h2><ul class="pp-rel">${related.map((x) => `<li><a href="/shop/products/${handleOf(x.url)}"><img src="${esc(i.house ? sized(x.img, 320) : x.img)}" alt="${esc(plain(x.alt || x.name))}"${i.house ? lookAttr(x) : ''} width="160" height="200" loading="lazy" decoding="async"/><span>${esc(plain(x.name))}</span><b>${x.from ? 'From $' : '$'}${money(Number(x.price))}</b></a></li>`).join('')}</ul>`
+    ? `<h2 class="pp-h">Pairs with</h2><ul class="pp-rel">${related.map((x) => `<li><a href="/shop/products/${handleOf(x.url)}"><img src="${esc(sized(x.img, 320))}" alt="${esc(plain(x.alt || x.name))}"${i.house ? lookAttr(x) : ''} width="160" height="200" loading="lazy" decoding="async"/><span>${esc(plain(x.name))}</span><b>${x.from ? 'From $' : '$'}${money(Number(x.price))}</b></a></li>`).join('')}</ul>`
     : '';
   // MN4: gift sets at a set discount (Shopify automatic discounts, see shop-sets.json).
   // Pair rows (pair: true) are the 2-item 10% discounts. They stay off the primary set so a 15% or 12% set is not replaced.
@@ -174,7 +174,7 @@ function page(i) {
     ? `<button type="button" class="slbag-go ghost pp-setbtn" data-slbag-set="${esc(JSON.stringify({ name: set.name, pct, items: setFull.map((x) => ({ h: handleOf(x.url), n: plain(x.name), i: x.img })) }))}" hidden>Add the set to bag</button>`
     : '';
   const setHtml = set && setItems.length === set.handles.length - 1
-    ? `<h2 class="pp-h" id="set">Complete the ${esc(set.name)}, ${pct}% off</h2><p class="pp-set">Buy ${setFull.length === 2 ? 'both pieces' : `all ${setFull.length} pieces`} together and ${pct}% comes off them automatically at checkout: $${money(setSale)} instead of $${money(setCents / 100)} before shipping and tax.</p><ul class="pp-rel">${setItems.map((x) => `<li><a href="/shop/products/${handleOf(x.url)}"><img src="${esc(x.img)}" alt="${esc(plain(x.alt || x.name))}" width="160" height="200" loading="lazy" decoding="async"/><span>${esc(plain(x.name))}</span><b>${x.from ? 'From $' : '$'}${money(Number(x.price))}</b></a></li>`).join('')}</ul>${setButton}`
+    ? `<h2 class="pp-h" id="set">Complete the ${esc(set.name)}, ${pct}% off</h2><p class="pp-set">Buy ${setFull.length === 2 ? 'both pieces' : `all ${setFull.length} pieces`} together and ${pct}% comes off them automatically at checkout: $${money(setSale)} instead of $${money(setCents / 100)} before shipping and tax.</p><ul class="pp-rel">${setItems.map((x) => `<li><a href="/shop/products/${handleOf(x.url)}"><img src="${esc(sized(x.img, 320))}" alt="${esc(plain(x.alt || x.name))}" width="160" height="200" loading="lazy" decoding="async"/><span>${esc(plain(x.name))}</span><b>${x.from ? 'From $' : '$'}${money(Number(x.price))}</b></a></li>`).join('')}</ul>${setButton}`
     : '';
   const pairCards = sets.filter((x) => x.pair && x.handles.includes(handle)).map((pair) => {
     const otherId = pair.handles.find((h) => h !== handle);
@@ -183,7 +183,7 @@ function page(i) {
     if (!other || full.some((x) => !x)) return '';
     const cents = full.reduce((a, x) => a + Math.round(Number(x.price) * 100), 0);
     const sale = Math.round(cents * (100 - Number(pair.percent || setPct)) / 100) / 100;
-    return `<li><a href="/shop/products/${otherId}"><img src="${esc(other.img)}" alt="${esc(plain(other.alt || other.name))}" width="160" height="200" loading="lazy" decoding="async"/><span>${esc(plain(other.name))}</span><b>$${money(sale)} instead of $${money(cents / 100)}</b></a></li>`;
+    return `<li><a href="/shop/products/${otherId}"><img src="${esc(sized(other.img, 320))}" alt="${esc(plain(other.alt || other.name))}" width="160" height="200" loading="lazy" decoding="async"/><span>${esc(plain(other.name))}</span><b>$${money(sale)} instead of $${money(cents / 100)}</b></a></li>`;
   }).filter(Boolean);
   const pairHtml = pairCards.length
     ? `<h2 class="pp-h"${setHtml ? '' : ' id="set"'}>10% off with one other piece</h2><p class="pp-set">Add one of these and 10% comes off both pieces automatically at checkout.</p><ul class="pp-rel">${pairCards.join('')}</ul>`
