@@ -298,6 +298,8 @@ function page({ path, title, desc, h1, lede, list, crumb, h2, intro, photo, link
 <link rel="stylesheet" href="/luxe.css"/>
 <link rel="stylesheet" href="/tokens.css"/>
 <script data-idle="/luxe.js"></script>
+<link rel="stylesheet" href="/ocean-chrome.css"/>
+<link rel="stylesheet" href="/ocean-events-tours.css"/>
 </head>
 <body class="ev-page">
 ${NAV}
@@ -386,6 +388,8 @@ monthPages.forEach((m, i) => {
 <link rel="stylesheet" href="/luxe.css"/>
 <link rel="stylesheet" href="/tokens.css"/>
 <script data-idle="/luxe.js"></script>
+<link rel="stylesheet" href="/ocean-chrome.css"/>
+<link rel="stylesheet" href="/ocean-events-tours.css"/>
 </head>
 <body class="ev-page">
 ${NAV}
@@ -523,6 +527,8 @@ function eventPage(e) {
 <link rel="stylesheet" href="/luxe.css"/>
 <link rel="stylesheet" href="/tokens.css"/>
 <script data-idle="/luxe.js"></script>
+<link rel="stylesheet" href="/ocean-chrome.css"/>
+<link rel="stylesheet" href="/ocean-events-tours.css"/>
 </head>
 <body class="ev-page">
 ${NAV}
@@ -692,6 +698,8 @@ ${ogTags(SHARE.bridge)}
 <script src="/site-header.js" defer></script>
 <script type="application/ld+json">${JSON.stringify(ldWeekend).replace(/</g, '\\u003c')}</script>
 <script type="application/ld+json">${JSON.stringify(crumbs).replace(/</g, '\\u003c')}</script>
+<link rel="stylesheet" href="/ocean-chrome.css"/>
+<link rel="stylesheet" href="/ocean-events-tours.css"/>
 </head>
 <body class="ev-page">
 <a class="skip-link" href="#main">Skip to content</a>
