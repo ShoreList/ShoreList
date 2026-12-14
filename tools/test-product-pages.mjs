@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import vm from 'node:vm';
 import { tidySizes } from './tidy-sizes.mjs';
+import { fitLine } from './fit-line.mjs';
 
 const cat = JSON.parse(fs.readFileSync('shop-catalog.json', 'utf8'));
 const houseBook = JSON.parse(fs.readFileSync('shop-beach-house.json', 'utf8'));
@@ -362,6 +363,17 @@ for (const [from, to] of [
 for (const m of fs.readFileSync('shop/collections/gifts-under-50.html', 'utf8').matchAll(/<span class="gg-line">([^<]*)<\/span>/g)) {
   const line = m[1].replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
   if (tidySizes(line) !== line) bad(`gifts-under-50: card line has sizes in lowercase or repeats the capacity: ${line}`);
+  if (line.length > 180 || !/[.!?]$/.test(line)) bad(`gifts-under-50: card line is over 180 characters or stops partway through a sentence: ${line}`);
+}
+// Long gift lines end on the last whole sentence that fits, never partway through one.
+for (const [from, to] of [
+  ['Short line.', 'Short line.'],
+  ['A '.repeat(40) + 'one. Then a second sentence that runs on past the limit and keeps going for quite a while longer than that.', 'A '.repeat(40) + 'one.'],
+  ['A '.repeat(40) + 'cup that holds 2.5 liters ' + 'and more '.repeat(20), ('A '.repeat(40) + 'cup that holds 2.5 liters ' + 'and more '.repeat(20)).slice(0, 180).replace(/\s+\S*$/, '') + '.'],
+]) if (fitLine(from) !== to) bad(`fitLine(${JSON.stringify(from)}) gave ${JSON.stringify(fitLine(from))}, expected ${JSON.stringify(to)}`);
+for (const s of ['word '.repeat(60), 'A flat woven Turkish peshtemal in off-white cotton and linen with a fine charcoal pinstripe and hand-knotted fringe, woven in Antioch, Turkey. Pick a bath and beach towel or a hand towel.']) {
+  const out = fitLine(s);
+  if (out.length > 180 || !/[.!?]$/.test(out)) bad(`fitLine left a line over 180 characters or without an end: ${out}`);
 }
 if (fails.length) {
   console.error(fails.join('\n'));
