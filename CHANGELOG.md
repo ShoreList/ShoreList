@@ -4,6 +4,10 @@ Source: `git log origin/main` (308 non-automated commits as of 2026-11-25; the r
 
 Format: newest first. Each future entry: date, PR or action, what changed, evidence (command/exit code), rollback.
 
+## 2026-12-14
+
+- Business page, deep-water edition: full-bleed credited Wrightsville Beach hero with a live readout computed in the browser (local time, next sunrise or sunset at Wrightsville Beach, measured page-ready time); a placement preview where a business types its name and message and sees a labeled website card and a vertical video slot, then copies the summary into the pilot enquiry (nothing is sent); navy glass pilot card, charted process timeline and optional scroll reveals with reduced-motion, reduced-transparency, high-contrast and forced-colors fallbacks. New files business-future.css and business-future.js only; business.css, business-tools.js and sw.js untouched (held by draft #557). Evidence: Lighthouse mobile /business median 98 before and after, accessibility 100, CLS 0; check-site, test-business-inquiry 48/48, test-business-directory 3/3 all exit 0; no horizontal overflow 320 to 1920. Rollback: revert the squash commit.
+
 ## 2026-12-13
 
 - #651 New Year guide: replace last year’s hike details with the two official Jan. 1, 2027 schedules and meeting points; distinguish the hike recheck from the earlier roundup check. Use the existing local font files, contain the header mascot on this page, and give both hike source links a 44px minimum target. Evidence: North Carolina’s published event listings, plus local HTML and mocked ET archive/filter checks. Rollback: revert the guide change and do not restore unverified itinerary copy.
