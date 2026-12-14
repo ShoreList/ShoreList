@@ -18,6 +18,7 @@ cannot do.
 | Wear OS Tile and watch screen | `android/wear/` | Google's Wear OS Tiles and ProtoLayout libraries. Standalone, same app id as the phone app. |
 | Sign in with Apple | `ios/App/App/ShoreAuthPlugin.swift`, `www/js/auth.js` | Apple's AuthenticationServices. Returns only the ID token for the review API. |
 | Android home screen widget | `android/app/src/main/java/net/shorelist/app/ShoreWidgetProvider.java` | Platform AppWidget, no extra libraries. |
+| Store listings and privacy answers | `store/app-store.md`, `store/google-play.md` | Paste-ready App Store Connect and Play Console text. Keep in step with `ios/App/*/PrivacyInfo.xcprivacy` and the app section of `legal.html`. |
 
 The city switcher reads `markets` from the feed, so a new ShoreList city appears in
 the app as soon as the feed lists it.
