@@ -150,7 +150,13 @@ test('the browser guide and its CSP reach no AI service', () => {
   }
   assert.doesNotMatch(fn, /OPENAI_API_KEY|XAI_API_KEY|ANTHROPIC_API_KEY/);
   assert.doesNotMatch(src, /Live AI/);
-  assert.match(src, /not AI/);
+  // Honest label: rules-based unless Chrome's own on-device model is already installed, and no download is ever started.
+  assert.match(src, /Rules-based guide/);
+  assert.match(src, /a === 'available'/);
+  assert.doesNotMatch(src, /downloadprogress|monitor\s*:/);
+  const brainSrc = fs.readFileSync('coastal-brain.js', 'utf8');
+  assert.doesNotMatch(brainSrc, /fetch\(|XMLHttpRequest|sendBeacon|https?:\/\//);
+  assert.doesNotMatch(src, /netlify\/functions\/coastal-pal/);
   assert.equal(pal.palIdOf({ palId: 'nope', pal: 'Bald Eagle' }), '');
   assert.equal(pal.palIdOf({ pal: 'Pelican' }), 'pelican');
 });
@@ -176,4 +182,107 @@ test('guide card photos ask Shopify for a small thumbnail', () => {
   assert.equal(fn('https://cdn.shopify.com/a/b_2048.jpg', 200), 'https://cdn.shopify.com/a/b_2048.jpg?width=200');
   assert.equal(fn('https://cdn.shopify.com/a/b.jpg?v=1', 200), 'https://cdn.shopify.com/a/b.jpg?v=1&width=200');
   assert.equal(fn('https://cdn.shopify.com/a/b.jpg?width=90', 200), 'https://cdn.shopify.com/a/b.jpg?width=90');
+});
+
+// ---- coastal-brain.js: the in-browser brain each animal guide answers with ----
+global.CoastalKnowledge = knowledge;
+const brain = require('../coastal-brain.js');
+const brainIndex = brain.build({
+  search: JSON.parse(fs.readFileSync('search-index.json', 'utf8')),
+  catalog: catalog,
+  directory: JSON.parse(fs.readFileSync('local-directory.json', 'utf8'))
+});
+const shopIds = new Set(catalog.items.map((it) => it.id));
+function brainAsk(q, palId, state, now) {
+  return brain.respond(q, { palId: palId || 'pelican', index: brainIndex, state: state || {}, now: now || new Date('2026-12-14T15:00:00Z'), knowledge });
+}
+function cardIsReal(c) {
+  assert.ok(c.url.startsWith('/'), c.url);
+  const m = c.url.match(/^\/shop\/products\/([^/?#]+)/);
+  if (m) assert.ok(shopIds.has(m[1]), 'unknown product ' + m[1]);
+  const e = c.url.match(/^\/events\/([^/?#]+\.html)$/);
+  if (e) assert.ok(fs.existsSync('events/' + e[1]), 'missing event page ' + e[1]);
+}
+
+test('every guide has its own name, voice lines and facts', () => {
+  const names = new Set();
+  for (const id of brain.IDS) {
+    const p = brain.PERSONAS[id];
+    assert.ok(p.first && !names.has(p.first), id);
+    names.add(p.first);
+    for (const k of ['hello', 'open', 'close', 'thanks', 'bye', 'how', 'facts', 'jokes']) assert.ok(p[k].length >= 2, id + ' ' + k);
+  }
+  assert.equal(names.size, 8);
+});
+
+test('weekend events come from the calendar, inside the weekend, with real pages', () => {
+  const a = brainAsk("what's going on this weekend");
+  assert.equal(a.intent, 'events');
+  assert.ok(a.cards.length >= 1);
+  a.cards.forEach(cardIsReal);
+  const r = brain.dateRange('this weekend', '2026-12-14');
+  assert.deepEqual([r.from, r.to], ['2026-12-18', '2026-12-20']);
+  const more = brainAsk('more', 'pelican', (() => { const s = {}; brainAsk('whats on this weekend', 'pelican', s); return s; })());
+  assert.match(more.reply, /^Here are more|more/i);
+});
+
+test('shop answers respect a price cap and only show real products', () => {
+  const a = brainAsk('a gift for my dad under $50', 'crab');
+  assert.equal(a.intent, 'shop');
+  assert.ok(a.cards.length >= 1);
+  a.cards.forEach((c) => {
+    cardIsReal(c);
+    const id = c.url.split('/').pop();
+    const item = catalog.items.find((it) => it.id === id);
+    assert.ok(Number(item.price) <= 50, id);
+  });
+});
+
+test('tours point to real category pages and listed businesses', () => {
+  const a = brainAsk('any kayak tours?', 'heron');
+  assert.equal(a.intent, 'cat:kayak-tours');
+  assert.ok(a.cards.some((c) => c.url === '/things-to-do/kayak-tours'));
+  const dir = JSON.parse(fs.readFileSync('local-directory.json', 'utf8')).filter((b) => (b.c || []).includes('kayak-tours')).map((b) => b.n);
+  assert.ok(dir.some((n) => a.reply.includes(n)));
+});
+
+test('the guides are honest about what they are and never invent', () => {
+  assert.match(brainAsk('are you an AI?', 'shark').reply, /rules-based guide/);
+  assert.match(brainAsk('are you real?', 'shark', { ai: true }).reply, /AI built into your Chrome/);
+  const u = brainAsk('who won the super bowl in 1987', 'eagle');
+  assert.equal(u.intent, 'unknown');
+  assert.match(u.reply, /won.t guess|rather say so|outside/);
+  assert.match(brainAsk('someone is drowning', 'stingray').reply, /911/);
+});
+
+test('small talk, jokes and switching guides work', () => {
+  const s = {};
+  assert.equal(brainAsk('hi!', 'crab', s).intent, 'hello');
+  const j1 = brainAsk('tell me a joke', 'crab', s).reply;
+  const j2 = brainAsk('another one', 'crab', s).reply;
+  assert.notEqual(j1, j2);
+  assert.equal(brainAsk('can I talk to the shark', 'crab', s).switchTo, 'shark');
+});
+
+test('no reply uses dashes or banned phrases, and voice stays short', () => {
+  const qs = ['hi', 'whats on tonight', 'christmas lights', 'gift under $40', 'best beach right now', 'tell me about 1898', 'fishing charters', 'where to stay', 'where can I eat', 'rainy day ideas', 'who are you', 'fun fact', 'thanks!'];
+  for (const id of brain.IDS) {
+    const st = {};
+    for (const q of qs) {
+      const a = brainAsk(q, id, st);
+      assert.doesNotMatch(a.reply, /[–—]|cape fear coast|shore thing/i, id + ': ' + q);
+      assert.ok((a.speak.match(/[^.!?]+[.!?]+/g) || []).length <= 3, id + ': ' + q);
+      a.cards.forEach(cardIsReal);
+      assert.ok(a.followups.length >= 2);
+    }
+  }
+});
+
+test('the on-device AI wording guard drops anything not in the facts', () => {
+  const res = { core: 'Enchanted Airlie runs through Dec 21, 5:30 PM.', cards: [{ title: 'Enchanted Airlie', text: 'Now through Dec 21, 5:30 PM' }] };
+  const al = brain.allowedFor('whats on', res, 'crab');
+  assert.ok(brain.guard('Ooh, Enchanted Airlie glows through Dec 21 from 5:30 PM. Go see it!', al));
+  assert.equal(brain.guard('Enchanted Airlie runs through Dec 22.', al), '');
+  assert.equal(brain.guard('Try Bluewater Grill after Enchanted Airlie!', al), '');
+  assert.equal(brain.guard('Book at https://example.com now.', al), '');
 });
