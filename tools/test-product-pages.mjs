@@ -370,7 +370,10 @@ const towel = houseBook.items.find((i) => handleOf(i.url) === 'ahlat-cotton-line
 for (const [from, to] of [
   ['Short line.', 'Short line.'],
   ['A '.repeat(40) + 'one. Then a second sentence that runs on past the limit and keeps going for quite a while longer than that.', 'A '.repeat(40) + 'one.'],
-  ['A '.repeat(30) + 'tree shades the corner of St. James Place. It has stood there for longer than anyone in the old town can remember, and it keeps going.', 'A '.repeat(30) + 'tree shades the corner of St. James Place.'],
+  ['A woven cotton towel for the beach house, light enough for a tote bag. It hangs by the door on St. James Place and dries in an hour in the sun, then folds small enough for the walk down to the water.', 'A woven cotton towel for the beach house, light enough for a tote bag.'],
+  ['Made by hand. The roughly 500 year old Airlie Oak at Airlie Gardens in Wilmington NC, with Spanish moss in its branches, painted in soft greens and warm ivory on a heavyweight garment-dyed tee.', 'Made by hand. The roughly 500 year old Airlie Oak at Airlie Gardens in Wilmington NC, with Spanish moss in its branches.'],
+  ['A '.repeat(87) + 'Ft. Fisher tour', 'A '.repeat(87) + 'Ft.'],
+  ['A woven cotton towel for the beach house, light enough for a tote bag. Dries fast in the sun and packs small, e.g. into a tote, for the walk down to the water at the end of a long day by the sea.', 'A woven cotton towel for the beach house, light enough for a tote bag.'],
   ['A '.repeat(40) + 'sign that says "Closed." Then a long run of words that goes on past the limit for a good long while, as it does here and there.', 'A '.repeat(40) + 'sign that says "Closed."'],
   ['A '.repeat(70) + 'cup that holds 2.5 liters of tea for the whole beach day.', 'A '.repeat(70) + 'cup that holds 2.5 liters of tea.'],
   [towel?.meta, 'A flat woven Turkish peshtemal in off-white cotton and linen with a fine charcoal pinstripe and hand-knotted fringe, woven in Antioch, Turkey.'],
