@@ -681,7 +681,7 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
     var from=new Date(now), to=new Date(now);
     if(dow>=1&&dow<=4)from.setDate(now.getDate()+(5-dow));      /* Mon to Thu: the coming Friday */
     to.setTime(from.getTime()); to.setDate(from.getDate()+(from.getDay()===0?0:7-from.getDay()));   /* through Sunday */
-    var a=iso(from), b=iso(to), n=0; wkA=a; wkB=b;
+    var a=iso(from), b=iso(to), n=0;
     (j.events||[]).forEach(function(e){if(e.start&&e.start<=b&&(e.end||e.start)>=a)n++;});
     if(n>0){evTile=n+(n===1?' event':' events')+' listed this weekend';if(!thinShown)$('tile-ev').textContent=evTile;}
   }).catch(function(){});
@@ -799,10 +799,13 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
     return L.map(function(l){var o='',n=0,lim=75;Array.from(l).forEach(function(ch){var b=unescape(encodeURIComponent(ch)).length;if(n+b>lim){o+='\r\n ';n=1;}o+=ch;n+=b;});return o;}).join('\r\n')+'\r\n';
   }
   var lastPlan=null;
-  var evTile='', thinShown=false, wkA='', wkB='';
+  var evTile='', thinShown=false;
+  /* This weekend in Wilmington time: Friday to Sunday, or the coming one from Monday to Thursday. */
+  var wkNY=(function(){var t=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York'}).format(new Date()), d=new Date(t+'T12:00:00Z'), w=d.getUTCDay(), f=function(x){return x.toISOString().slice(0,10);};
+    if(w>=1&&w<=4)d.setUTCDate(d.getUTCDate()+(5-w)); var e=new Date(d); e.setUTCDate(d.getUTCDate()+(d.getUTCDay()===0?0:7-d.getUTCDay())); return [f(d),f(e)];})(), wkA=wkNY[0], wkB=wkNY[1];
   function render(plan,mode){
     var h='', credits=[], srcs=[], thin=mode==='ok'&&(plan.thin||plan.late); NUM={};
-    thinShown=thin||!!(plan&&plan.date&&wkA&&(plan.date<wkA||plan.date>wkB)); $('tile-ev').textContent=thinShown||!evTile?'Events':evTile; var offWk=!!(plan&&plan.date&&wkA&&(plan.date<wkA||plan.date>wkB)); $('tile-ev-a').href=offWk?'/events/by-month':'/events/this-weekend'; $('tile-ev-b').textContent=offWk?'See what is on around your date':'See what is on this weekend'; $('tile-ev-u').innerHTML=offWk?'Events by month &rarr;':'This weekend &rarr;';
+    thinShown=thin||!!(plan&&plan.date&&wkA&&(plan.date<wkA||plan.date>wkB)); $('tile-ev').textContent=thinShown||!evTile?'Events':evTile; var offWk=!!(plan&&plan.date&&wkA&&(plan.date<wkA||plan.date>wkB)); $('tile-ev-a').href=offWk?'/events/by-month#mo-'+['january','february','march','april','may','june','july','august','september','october','november','december'][+plan.date.slice(5,7)-1]+'-'+plan.date.slice(0,4):'/events/this-weekend'; $('tile-ev-b').textContent=offWk?'See what is on around your date':'See what is on this weekend'; $('tile-ev-u').innerHTML=offWk?'Events by month &rarr;':'This weekend &rarr;';
     $('result-kicker').textContent=mode==='ok'?'Your day':mode==='index'?'From ShoreList pages':'Sample day';
     $('result-title').textContent=plan.title||'Your Wilmington day';
     if(mode==='down'){
@@ -832,7 +835,7 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
     }
     h+=map?'<div class="pl-body">'+lst+map+'</div>':lst;
     if(credits.length)h+='<p class="pl-credits">'+(credits.length>1?'Photos: ':'Photo: ')+credits.map(function(x){return esc(x.by)+', <a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.lic)+'<span class="vh"> (opens in a new tab)</span></a>';}).join('; ')+'</p>';
-    if(srcs.length)h+='<p class="pl-srcs">'+srcs.map(esc).join('. ')+'.</p>';
+    if(srcs.length)h+='<p class="pl-srcs">Sources: '+srcs.map(function(x){return esc(x.replace(/^([^:]+): /,'$1 from '));}).join('; ')+'.</p>';
     $('result-content').innerHTML=h;
     lastPlan=plan; $('btn-ics').hidden=!(mode==='ok'&&!thin&&(plan.items||[]).filter(function(it){return toMin(it.time)!=null;}).length>1);
     d.querySelectorAll('.pl-sky a,.pl-map a').forEach(function(a){
@@ -870,7 +873,7 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
   }
   /* Try the next seven days with the same picks and open the first one that makes a real day. */
   /* A plan that cannot be built says why, and offers the one change that makes it work. */
-  var FIX={'area-rain':['Plan downtown instead',function(){press('area','downtown');}],'winter-morning':['Plan downtown instead',function(){press('area','downtown');}],'free-rain':['Include paid stops',function(){press('budget','any');}],'walk-rain':['Plan with a car',function(){press('move','car');}]};
+  var FIX={'area-rain':['Plan downtown instead',function(){press('area','downtown');}],'winter-morning':['Plan the afternoon instead',function(){press('part','the afternoon and evening');}],'free-rain':['Include paid stops',function(){press('budget','any');}],'walk-rain':['Plan with a car',function(){press('move','car');}]};
   function nextDay(from,btn){
     btn.disabled=true; btn.textContent='Checking the next few days'; $('result-status').textContent='Checking the next few days.';
     var i=0, step=function(){
