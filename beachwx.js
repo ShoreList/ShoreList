@@ -49,14 +49,14 @@
       return fetch('https://api.weather.gov/alerts/active?point=' + b.lat + ',' + b.lon, { headers: { Accept: 'application/geo+json' } })
         .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
         .then(function (x) { return (x.features || []).map(function (f) { return (f.properties || {}).event; }).filter(Boolean); })
-        .catch(function () { return []; });
-    })).then(function (lists) { var seen = {}, out = []; lists.forEach(function (l) { l.forEach(function (e) { if (!seen[e]) { seen[e] = 1; out.push(e); } }); }); return out; });
+        .catch(function () { return null; });
+    })).then(function (lists) { if (lists.every(function (l) { return l == null; })) return null; var seen = {}, out = []; lists.forEach(function (l) { (l || []).forEach(function (e) { if (!seen[e]) { seen[e] = 1; out.push(e); } }); }); return out; });
     var cap = new Promise(function (ok) { setTimeout(function () { ok(null); }, 4000); });
     alertsP = Promise.race([all, cap]).then(function (v) { if (v == null) alertsAt = 0; return v; });
     return alertsP;
   }
-  var RED_ALERT = /High Surf (Warning|Advisory)|Rip Current Statement|Hurricane|Tropical Storm|Storm Surge|Tornado Warning|Severe Thunderstorm Warning|Gale Warning|Storm Warning/;
-  var YELLOW_ALERT = /Beach Hazards Statement|Coastal Flood|Small Craft|Wind Advisory/;
+  var RED_ALERT = /^(High Surf (Warning|Advisory)|Rip Current Statement|(Hurricane|Tropical Storm|Storm Surge|Tornado|Severe Thunderstorm|Extreme Wind) Warning)$/;
+  var YELLOW_ALERT = /^(Beach Hazards Statement|Coastal Flood (Warning|Advisory)|Wind Advisory|High Wind Warning|(Hurricane|Tropical Storm|Storm Surge) Watch)$/;
 
   // ---- flag logic (estimate) ----
   function flag(d) {
@@ -71,9 +71,9 @@
     if (d.waterF != null && d.waterF < 55) up(1, 'Cold water ' + Math.round(d.waterF) + '\u00b0F');
     var risk = 'Low', ripSrc = 'estimated';
     if (ft != null && ((ft >= 3 && d.period >= 8) || ft >= 4.5)) risk = 'High'; else if (ft != null && (ft >= 2 || d.period >= 9)) risk = 'Moderate';
-    if (risk === 'High') { lvl = 2; why.unshift('High rip current risk'); } else if (risk === 'Moderate') { if (lvl < 1) lvl = 1; why.push('Moderate rip current risk'); }
+    if (risk === 'High') { var big = ft >= 4.5 || (ft >= 3.5 && d.period >= 10); if (big) lvl = 2; else if (lvl < 1) lvl = 1; why.unshift('High rip current risk'); } else if (risk === 'Moderate') { if (lvl < 1) lvl = 1; why.push('Moderate rip current risk'); }
     var reds = (d.alerts || []).filter(function (e) { return RED_ALERT.test(e); }), nws = reds.filter(function (e) { return /Surf|Rip/.test(e); })[0] || reds[0], nwsY = (d.alerts || []).filter(function (e) { return YELLOW_ALERT.test(e); })[0];
-    if (nws) { lvl = 2; why.unshift('NWS ' + nws + ' in effect'); if (/Surf|Rip|Hurricane|Tropical|Surge/.test(nws)) { risk = 'High'; ripSrc = 'NWS alert'; } }
+    if (nws) { lvl = 2; why.unshift('NWS ' + nws + ' in effect'); if (/^(High Surf|Rip|Hurricane|Tropical|Storm Surge)/.test(nws)) { risk = 'High'; ripSrc = 'NWS alert'; } }
     else if (nwsY) { if (lvl < 1) lvl = 1; why.unshift('NWS ' + nwsY + ' in effect'); if (/Beach Hazards/.test(nwsY) && risk === 'Low') { risk = 'Moderate'; ripSrc = 'NWS alert'; } }
     if (d.waterF != null && d.waterF >= 55 && d.waterF < 65) why.push('Cool water ' + Math.round(d.waterF) + '\u00b0F');
     if (risk === 'High') why = why.filter(function (x) { return x !== 'Moderate rip current risk'; });
@@ -106,7 +106,7 @@
         waveFt: m.wave_height != null ? m.wave_height * 3.281 : null, period: m.wave_period, waveDir: m.wave_direction,
         waterF: n && n.waterF != null ? n.waterF : (m.sea_surface_temperature != null ? m.sea_surface_temperature * 9 / 5 + 32 : null), waterSrc: n && n.waterF != null ? (b.id === 'wrightsville' ? 'NOAA station, Wrightsville Beach' : 'nearest NOAA station: Wrightsville Beach') : 'model estimate',
         sunrise: r[0].daily && r[0].daily.sunrise && r[0].daily.sunrise[0], sunset: r[0].daily && r[0].daily.sunset && r[0].daily.sunset[0], now: now, noaa: n, alerts: r[3] || [], tide: tideInfo(n, now), at: nyNowMs() };
-      d.flag = flag(d); d.surf = surfNote(d); cache[i] = { at: Date.now(), d: d }; return d;
+      d.alertsChecked = r[3] != null; d.flag = flag(d); d.surf = surfNote(d); cache[i] = { at: Date.now() - (d.alertsChecked ? 0 : TTL - 60000), d: d }; return d;
     });
   }
   function wxWord(c) { return c === 0 ? 'Clear' : c === 1 ? 'Mostly clear' : c === 2 ? 'Partly cloudy' : c === 3 ? 'Overcast' : c < 50 ? 'Fog' : c < 60 ? 'Drizzle' : c < 70 ? 'Rain' : c < 80 ? 'Snow' : c < 95 ? 'Showers' : 'Storms'; }
@@ -172,7 +172,7 @@
     Promise.all(list.map(get)).then(function (ds) {
       el.classList.remove('bw-loading');
       var once = ds.length > 1 && el.getAttribute('data-beachwx-tide') === 'once';
-      el.innerHTML = ds.map(function (d) { return card(d, once); }).join('') + (once ? '<section class="bw-tide" aria-label="Tide for all three beaches"><h3>Tide, all three beaches</h3>' + tideBlock(ds[0]) + '</section>' : '') + '<p class="bwn">Flags shown are ShoreList estimates from live wave, wind and weather data. They are not official lifeguard flags. Always follow the flags and instructions posted on the beach and never swim alone. Data: NOAA, Open-Meteo.</p>';
+      el.innerHTML = ds.map(function (d) { return card(d, once); }).join('') + (once ? '<section class="bw-tide" aria-label="Tide for all three beaches"><h3>Tide, all three beaches</h3>' + tideBlock(ds[0]) + '</section>' : '') + '<p class="bwn">Flags shown are ShoreList estimates from live wave, wind and weather data. They are not official lifeguard flags. Always follow the flags and instructions posted on the beach and never swim alone. Data: NOAA, Open-Meteo, National Weather Service alerts' + (ds.some(function (x) { return !x.alertsChecked; }) ? ' (could not be reached just now, so official alerts are not counted in these flags)' : '') + '.</p>';
       var live = ds[0];
       if (live) window.__slSea = { wind: live.wind || 0, wave: live.waveFt || 0, tide: live.tide && live.tide.height };
       // The summary line is rule-based (template). No automatic AI calls on page view.

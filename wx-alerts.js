@@ -4,9 +4,10 @@
   if (!box || !window.fetch) return;
   var points = ['34.2257,-77.9447', '34.2085,-77.7964', '34.0352,-77.8936', '33.9968,-77.9072'];
   var seen = {}, list = [];
+  var ok = 0;
   function get(pt) {
     return fetch('https://api.weather.gov/alerts/active?point=' + pt, { headers: { Accept: 'application/geo+json' } })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); ok++; return r.json(); })
       .then(function (j) {
         (j.features || []).forEach(function (f) {
           var p = f.properties || {};
@@ -23,7 +24,9 @@
     a.textContent = text;
     return a;
   }
-  Promise.all(points.map(get)).then(function () {
+  /* One slow or failed point shouldn't hide alerts from the others; only a total failure shows the error. */
+  Promise.all(points.map(function (pt) { return get(pt).catch(function () {}); })).then(function () {
+    if (!ok) throw new Error('none');
     box.textContent = '';
     if (!list.length) {
       box.appendChild(document.createTextNode('No National Weather Service watches, warnings or advisories for Wilmington or the beaches right now. Source: '));
