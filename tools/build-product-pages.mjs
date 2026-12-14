@@ -171,7 +171,7 @@ function page(i) {
   // One tap adds the whole set: shop-cart.js opens a picker for every piece (sizes are never chosen for the shopper).
   // Only when every piece has colors and sizes in shop-variants.json. Hidden until shop-cart.js is running.
   const setButton = set && setFull.length === set.handles.length && set.handles.every((h) => variants[h]?.variants?.length)
-    ? `<button type="button" class="slbag-go pp-setbtn" data-slbag-set="${esc(JSON.stringify({ name: set.name, items: setFull.map((x) => ({ h: handleOf(x.url), n: plain(x.name), i: x.img })) }))}" hidden>Add the set to bag</button>`
+    ? `<button type="button" class="slbag-go pp-setbtn" data-slbag-set="${esc(JSON.stringify({ name: set.name, pct, items: setFull.map((x) => ({ h: handleOf(x.url), n: plain(x.name), i: x.img })) }))}" hidden>Add the set to bag</button>`
     : '';
   const setHtml = set && setItems.length === set.handles.length - 1
     ? `<h2 class="pp-h" id="set">Complete the ${esc(set.name)}, ${pct}% off</h2><p class="pp-set">Buy all ${setFull.length} pieces together and ${pct}% comes off them automatically at checkout: $${money(setSale)} instead of $${money(setCents / 100)} before shipping and tax.</p><ul class="pp-rel">${setItems.map((x) => `<li><a href="/shop/products/${handleOf(x.url)}"><img src="${esc(x.img)}" alt="${esc(plain(x.alt || x.name))}" width="160" height="200" loading="lazy" decoding="async"/><span>${esc(plain(x.name))}</span><b>${x.from ? 'From $' : '$'}${money(Number(x.price))}</b></a></li>`).join('')}</ul>${setButton}`
