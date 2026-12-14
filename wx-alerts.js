@@ -4,10 +4,10 @@
   if (!box || !window.fetch) return;
   var points = ['34.2257,-77.9447', '34.2085,-77.7964', '34.0352,-77.8936', '33.9968,-77.9072'];
   var seen = {}, list = [];
-  var ok = 0;
+  var ok = 0, okPts = {};
   function get(pt) {
     return fetch('https://api.weather.gov/alerts/active?point=' + pt, { headers: { Accept: 'application/geo+json' } })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); ok++; return r.json(); })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); ok++; okPts[pt] = 1; return r.json(); })
       .then(function (j) {
         (j.features || []).forEach(function (f) {
           var p = f.properties || {};
@@ -28,8 +28,11 @@
   Promise.all(points.map(function (pt) { return get(pt).catch(function () {}); })).then(function () {
     if (!ok) throw new Error('none');
     box.textContent = '';
+    var missed = points.filter(function (pt) { return !okPts[pt]; }).length;
+    var rank = function (e) { return /Warning/.test(e) ? 0 : /Watch/.test(e) ? 1 : /Advisory/.test(e) ? 2 : 3; };
+    list.sort(function (a, b) { return rank(a.event) - rank(b.event); });
     if (!list.length) {
-      box.appendChild(document.createTextNode('No National Weather Service watches, warnings or advisories for Wilmington or the beaches right now. Source: '));
+      box.appendChild(document.createTextNode(missed ? 'No National Weather Service alerts found, but ' + (missed === 1 ? 'one of the four areas' : missed + ' of the four areas') + ' could not be checked just now. See ' : 'No National Weather Service watches, warnings or advisories for Wilmington or the beaches right now. Source: '));
       box.appendChild(link('NWS Wilmington'));
       box.appendChild(document.createTextNode('.'));
       return;
@@ -40,7 +43,7 @@
     head.textContent = list.length === 1 ? 'National Weather Service alert in effect' : list.length + ' National Weather Service alerts in effect';
     box.appendChild(head);
     var ul = document.createElement('ul');
-    list.slice(0, 4).forEach(function (p) {
+    list.slice(0, 6).forEach(function (p) {
       var li = document.createElement('li');
       var ev = document.createElement('strong');
       ev.textContent = p.event + ': ';
@@ -55,6 +58,8 @@
       ul.appendChild(li);
     });
     box.appendChild(ul);
+    if (list.length > 6) box.appendChild(document.createTextNode((list.length - 6) + ' more. '));
+    if (missed) box.appendChild(document.createTextNode('Some areas could not be checked just now. '));
     box.appendChild(document.createTextNode('Full details from '));
     box.appendChild(link('NWS Wilmington'));
     box.appendChild(document.createTextNode('.'));

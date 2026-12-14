@@ -55,8 +55,8 @@
     alertsP = Promise.race([all, cap]).then(function (v) { if (v == null) alertsAt = 0; return v; });
     return alertsP;
   }
-  var RED_ALERT = /^(High Surf (Warning|Advisory)|Rip Current Statement|(Hurricane|Tropical Storm|Storm Surge|Tornado|Severe Thunderstorm|Extreme Wind) Warning)$/;
-  var YELLOW_ALERT = /^(Beach Hazards Statement|Coastal Flood (Warning|Advisory)|Wind Advisory|High Wind Warning|(Hurricane|Tropical Storm|Storm Surge) Watch)$/;
+  var RED_ALERT = /^(High Surf (Warning|Advisory)|Rip Current Statement|Tsunami (Warning|Advisory)|(Hurricane|Tropical Storm|Storm Surge|Tornado|Severe Thunderstorm|Extreme Wind) Warning)$/;
+  var YELLOW_ALERT = /^(Beach Hazards Statement|Coastal Flood (Warning|Advisory)|Wind Advisory|High Wind Warning|Tsunami Watch|(Hurricane|Tropical Storm|Storm Surge|Tornado|Severe Thunderstorm) Watch)$/;
 
   // ---- flag logic (estimate) ----
   function flag(d) {
@@ -71,13 +71,15 @@
     if (d.waterF != null && d.waterF < 55) up(1, 'Cold water ' + Math.round(d.waterF) + '\u00b0F');
     var risk = 'Low', ripSrc = 'estimated';
     if (ft != null && ((ft >= 3 && d.period >= 8) || ft >= 4.5)) risk = 'High'; else if (ft != null && (ft >= 2 || d.period >= 9)) risk = 'Moderate';
-    if (risk === 'High') { var big = ft >= 4.5 || (ft >= 3.5 && d.period >= 10); if (big) lvl = 2; else if (lvl < 1) lvl = 1; why.unshift('High rip current risk'); } else if (risk === 'Moderate') { if (lvl < 1) lvl = 1; why.push('Moderate rip current risk'); }
+    if (ft == null) { risk = 'Unknown'; ripSrc = 'no surf data'; if (lvl < 1) lvl = 1; why.unshift('Surf data unavailable'); }
+    if (risk === 'High') { lvl = 2; why.unshift('High rip current risk'); } else if (risk === 'Moderate') { if (lvl < 1) lvl = 1; why.push('Moderate rip current risk'); }
     var reds = (d.alerts || []).filter(function (e) { return RED_ALERT.test(e); }), nws = reds.filter(function (e) { return /Surf|Rip/.test(e); })[0] || reds[0], nwsY = (d.alerts || []).filter(function (e) { return YELLOW_ALERT.test(e); })[0];
-    if (nws) { lvl = 2; why.unshift('NWS ' + nws + ' in effect'); if (/^(High Surf|Rip|Hurricane|Tropical|Storm Surge)/.test(nws)) { risk = 'High'; ripSrc = 'NWS alert'; } }
-    else if (nwsY) { if (lvl < 1) lvl = 1; why.unshift('NWS ' + nwsY + ' in effect'); if (/Beach Hazards/.test(nwsY) && risk === 'Low') { risk = 'Moderate'; ripSrc = 'NWS alert'; } }
+    if (nws) { lvl = 2; why.unshift('NWS ' + nws + ' in effect'); if (/^Rip Current/.test(nws)) { risk = 'High'; ripSrc = 'NWS rip current statement'; } else if (/^(High Surf|Hurricane|Tropical|Storm Surge|Tsunami)/.test(nws)) { risk = 'High'; ripSrc = 'implied by NWS ' + nws.replace(/ (Warning|Advisory)$/, '').toLowerCase() + ' alert'; } }
+    else if (nwsY) { if (lvl < 1) lvl = 1; why.unshift('NWS ' + nwsY + ' in effect'); if (/Beach Hazards/.test(nwsY) && (risk === 'Low' || risk === 'Unknown')) { risk = 'Moderate'; ripSrc = 'implied by NWS beach hazards alert'; } }
     if (d.waterF != null && d.waterF >= 55 && d.waterF < 65) why.push('Cool water ' + Math.round(d.waterF) + '\u00b0F');
     if (risk === 'High') why = why.filter(function (x) { return x !== 'Moderate rip current risk'; });
     if (!why.length) why.push('Calm, easy conditions');
+    if (d.alertsChecked === false) why.push('Official NWS alerts not checked just now');
     return { level: ['green', 'yellow', 'red'][lvl], label: ['Green flag', 'Yellow flag', 'Red flag'][lvl], meaning: ['Low hazard', 'Moderate hazard', 'High hazard'][lvl], why: why, rip: risk, ripSrc: ripSrc, alert: nws || nwsY || null };
   }
   function surfNote(d) {
@@ -159,7 +161,7 @@
       '<div class="bwf">' + flagHtml(d) + '<div><b class="fl-' + d.flag.level + '">' + esc(d.flag.label) + '</b><span>' + esc(d.flag.meaning) + ' (estimate)</span><ul>' + d.flag.why.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div></div>' +
       '<p class="ai" data-ai>' + esc(template(d)) + '</p>' +
       '<dl class="bwg"><div><dt>Air</dt><dd>' + Math.round(d.temp) + '&deg;F<small>' + esc(wxWord(d.code)) + '</small></dd></div>' +
-      '<div><dt>Water</dt><dd>' + (d.waterF != null ? Math.round(d.waterF) + '&deg;F' : 'n/a') + '<small>' + esc(d.waterSrc) + '</small></dd></div>' +
+      '<div><dt>Water</dt><dd>' + (d.waterF != null ? Math.round(d.waterF) + '&deg;F' : 'n/a') + '<small' + (d.waterSrc === 'model estimate' ? ' class="est"' : '') + '>' + esc(d.waterSrc) + '</small></dd></div>' +
       '<div><dt>Surf</dt><dd>' + (d.waveFt != null ? d.waveFt.toFixed(1) + ' ft' : 'n/a') + '<small>' + esc(d.surf) + '</small></dd></div>' +
       '<div><dt>Wind</dt><dd>' + Math.round(d.wind) + ' mph<small>' + esc(compass(d.windDir)) + (d.gust ? ', gusts ' + Math.round(d.gust) : '') + '</small></dd></div>' +
       '<div><dt>Rip risk</dt><dd>' + esc(d.flag.rip) + '<small>' + esc(d.flag.ripSrc || 'estimated') + '</small></dd></div>' +
@@ -172,7 +174,8 @@
     Promise.all(list.map(get)).then(function (ds) {
       el.classList.remove('bw-loading');
       var once = ds.length > 1 && el.getAttribute('data-beachwx-tide') === 'once';
-      el.innerHTML = ds.map(function (d) { return card(d, once); }).join('') + (once ? '<section class="bw-tide" aria-label="Tide for all three beaches"><h3>Tide, all three beaches</h3>' + tideBlock(ds[0]) + '</section>' : '') + '<p class="bwn">Flags shown are ShoreList estimates from live wave, wind and weather data. They are not official lifeguard flags. Always follow the flags and instructions posted on the beach and never swim alone. Data: NOAA, Open-Meteo, National Weather Service alerts' + (ds.some(function (x) { return !x.alertsChecked; }) ? ' (could not be reached just now, so official alerts are not counted in these flags)' : '') + '.</p>';
+      el.innerHTML = ds.map(function (d) { return card(d, once); }).join('') + (once ? '<section class="bw-tide" aria-label="Tide for all three beaches"><h3>Tide, all three beaches</h3>' + tideBlock(ds[0]) + '</section>' : '') + '<p class="bwn">Flags shown are ShoreList estimates from live wave, wind and weather data. They are not official lifeguard flags. Always follow the flags and instructions posted on the beach and never swim alone. Water temperature is measured at the NOAA station on Johnnie Mercer Pier unless marked model estimate. From April to October the National Weather Service also posts an official daily rip current risk in its <a href="https://forecast.weather.gov/product.php?site=ilm&amp;issuedby=ILM&amp;product=SRF">surf zone forecast</a>. Data: NOAA, Open-Meteo, National Weather Service alerts' + (ds.some(function (x) { return !x.alertsChecked; }) ? ' (could not be reached just now, so official alerts are not counted in these flags)' : '') + '.</p>';
+      if (ds.some(function (x) { return !x.alertsChecked; })) { try { document.dispatchEvent(new Event('beachwx:alertsmissed')); } catch (e) {} }
       var live = ds[0];
       if (live) window.__slSea = { wind: live.wind || 0, wave: live.waveFt || 0, tide: live.tide && live.tide.height };
       // The summary line is rule-based (template). No automatic AI calls on page view.
@@ -196,6 +199,9 @@
       else begin(el);
     });
     setInterval(function () { if (!document.hidden) mounted.forEach(mount); }, TTL);
+    // When official alerts could not be reached, try again after a minute instead of waiting the full refresh.
+    var retried = 0;
+    document.addEventListener('beachwx:alertsmissed', function () { if (retried++ < 3) setTimeout(function () { if (!document.hidden) mounted.forEach(mount); }, 61000); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

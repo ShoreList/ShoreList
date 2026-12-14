@@ -305,6 +305,7 @@ body.sl-std .wx-sec .bwf b::before{content:"";width:12px;height:12px;border-radi
 body.sl-std .wx-sec .bwf b.fl-yellow::before{background:#E3B23C}
 body.sl-std .wx-sec .bwf b.fl-red::before{background:#B5362F}
 body.sl-std .wx-sec .bwg>div:nth-child(2) small{display:none}
+body.sl-std .wx-sec .bwg>div:nth-child(2) small.est{display:block}
 body.sl-std .wx-sec .tide-svg{overflow:visible;padding:0 6px}
 body.sl-std .wx-sec .hours{gap:0;background:#F4F1EA;border:1px solid rgba(14,31,51,.12);border-radius:2px;padding:0;scroll-snap-type:x mandatory;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
 body.sl-std .wx-sec .hr{background:none;border:0;border-right:1px solid rgba(14,31,51,.1);border-radius:0;padding:14px 6px;width:78px}
