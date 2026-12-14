@@ -330,6 +330,11 @@
     log.scrollTop = log.scrollHeight;
     return p;
   }
+  // Ask Shopify's CDN for a small copy: card photos show at 54x68, so 200px covers 3x screens.
+  function shopifyThumb(url, w) {
+    if (/[?&]width=/.test(url)) return url;
+    return url + (url.indexOf('?') === -1 ? '?' : '&') + 'width=' + w;
+  }
   function addCards(cards, note) {
     if (note) { var n = d.createElement('p'); n.className = 'cpal-note'; n.textContent = note; log.appendChild(n); }
     if (!cards || !cards.length) return;
@@ -342,7 +347,7 @@
       a.href = c.url;
       if (c.img && /^https:\/\/cdn\.shopify\.com\//.test(c.img)) {
         var im = d.createElement('img');
-        im.src = c.img; im.alt = c.alt || ''; im.width = 108; im.height = 136; im.decoding = 'async';
+        im.src = shopifyThumb(c.img, 200); im.alt = c.alt || ''; im.width = 108; im.height = 136; im.decoding = 'async';
         a.appendChild(im);
       }
       var t = d.createElement('span');
