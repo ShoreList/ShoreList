@@ -70,7 +70,7 @@ nav.sl-hdr .sl-links a.sl-cta{margin-left:8px;color:#F4F1EA;border:1px solid rgb
 .pl-chips{display:flex;flex-wrap:wrap;gap:8px}
 .pl-chip{font:500 15px/1.2 var(--f-u);min-height:48px;padding:0 16px;border-radius:2px;border:1px solid rgba(14,31,51,.24);background:transparent;color:var(--navy);cursor:pointer;transition:background .2s,border-color .2s,color .2s}
 .pl-chip:hover{border-color:var(--navy)}
-.pl-chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:var(--sail)}
+.pl-chip:is([aria-pressed=true],[aria-checked=true]){background:var(--navy);border-color:var(--navy);color:var(--sail)}
 .pl-lab{display:block;font-family:var(--f-m);font-size:var(--s-s);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:24px 0 8px}
 .pl-hint+.pl-lab{margin-top:0}
 .pl-date{min-height:48px;width:100%;max-width:280px;padding:0 16px;border-radius:2px;border:1px solid rgba(14,31,51,.24);background:transparent;font:inherit;color:var(--navy)}
@@ -535,7 +535,7 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
   function list(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];}
 
   /* ---- brief ---- */
-  function lbl(g){var c=d.querySelector('.pl-chips[data-group="'+g+'"] .pl-chip[aria-pressed=true]');return c?c.textContent.trim():sel[g][0];}
+  function lbl(g){var c=d.querySelector('.pl-chips[data-group="'+g+'"] .pl-chip:is([aria-pressed=true],[aria-checked=true])');return c?c.textContent.trim():sel[g][0];}
   function brief(){
     var date=$('trip-input').value, part=sel.part[0], who=sel.who[0], like=sel.like, t='';
     var when=date?' on '+niceDate(date):{'today':' today','tomorrow':' tomorrow','this weekend':' this weekend','on a future trip':' on a future trip'}[sel.day[0]]||'';
@@ -560,15 +560,31 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
     wn.textContent=on?'Live conditions at Wrightsville Beach are included because you picked today. If rain is showing, the plan keeps to indoor stops.':'';
     if(b)$('pl-err').classList.remove('show');
   }
+  /* Single-choice chip sets are radio groups: one tab stop, arrow keys move and choose. */
+  function isP(c){return (c.getAttribute('aria-checked')||c.getAttribute('aria-pressed'))==='true';}
+  function rove(g){if(g.getAttribute('role')!=='radiogroup')return;var cs=[].slice.call(g.querySelectorAll('.pl-chip')),on=cs.filter(isP)[0]||cs[0];cs.forEach(function(c){c.tabIndex=c===on?0:-1;});}
+  function setP(c,v){c.setAttribute(c.getAttribute('role')==='radio'?'aria-checked':'aria-pressed',v);rove(c.parentNode);}
+  d.querySelectorAll('.pl-chips[data-mode="one"]').forEach(function(g){
+    var cs=[].slice.call(g.querySelectorAll('.pl-chip'));if(cs.length<2)return;
+    var lg=g.closest('fieldset')&&g.closest('fieldset').querySelector('legend');
+    g.setAttribute('role','radiogroup');if(!g.hasAttribute('aria-labelledby')&&lg){lg.id=lg.id||'lg-'+g.getAttribute('data-group');g.setAttribute('aria-labelledby',lg.id);}
+    cs.forEach(function(c){c.setAttribute('aria-checked',c.getAttribute('aria-pressed')||'false');c.removeAttribute('aria-pressed');c.setAttribute('role','radio');});
+    rove(g);
+    g.addEventListener('keydown',function(e){
+      var k=e.key,i=cs.indexOf(d.activeElement);if(i<0)return;
+      var n=k==='ArrowRight'||k==='ArrowDown'?i+1:k==='ArrowLeft'||k==='ArrowUp'?i-1:k==='Home'?0:k==='End'?cs.length-1:null;if(n==null)return;
+      e.preventDefault();n=(n+cs.length)%cs.length;cs[n].focus();if(!isP(cs[n]))cs[n].click();
+    });
+  });
   d.querySelectorAll('.pl-chips').forEach(function(g){
     var key=g.getAttribute('data-group'), one=g.getAttribute('data-mode')==='one';
     if(!key)return;
     g.addEventListener('click',function(e){
       var b=e.target.closest&&e.target.closest('.pl-chip'); if(!b)return;
-      var on=b.getAttribute('aria-pressed')==='true';
-      if(one)g.querySelectorAll('.pl-chip').forEach(function(x){x.setAttribute('aria-pressed','false');});
-      b.setAttribute('aria-pressed',on?'false':'true');
-      sel[key]=[].map.call(g.querySelectorAll('.pl-chip[aria-pressed=true]'),function(x){return x.getAttribute('data-v');});
+      var on=isP(b);
+      if(one)g.querySelectorAll('.pl-chip').forEach(function(x){setP(x,'false');});
+      setP(b,on?'false':'true');
+      sel[key]=[].map.call(g.querySelectorAll('.pl-chip:is([aria-pressed=true],[aria-checked=true])'),function(x){return x.getAttribute('data-v');});
       paint();
     });
   });
@@ -591,9 +607,9 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
   function press(group, value) {
     var g = d.querySelector('.pl-chips[data-group="' + group + '"]'); if (!g) return;
     var chip = g.querySelector('.pl-chip[data-v="' + value + '"]'); if (!chip) return;
-    if (g.getAttribute('data-mode') === 'one') g.querySelectorAll('.pl-chip').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
-    chip.setAttribute('aria-pressed', 'true');
-    sel[group] = [].map.call(g.querySelectorAll('.pl-chip[aria-pressed=true]'), function (x) { return x.getAttribute('data-v'); });
+    if (g.getAttribute('data-mode') === 'one') g.querySelectorAll('.pl-chip').forEach(function (x) { setP(x, 'false'); });
+    setP(chip, 'true');
+    sel[group] = [].map.call(g.querySelectorAll('.pl-chip:is([aria-pressed=true],[aria-checked=true])'), function (x) { return x.getAttribute('data-v'); });
   }
   function applyQuick(q) {
     if (q === 'tonight') { press('day', 'today'); press('part', 'the afternoon and evening'); }
@@ -692,13 +708,13 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
   }
   /* Real stops are numbered 01, 02 ... in the list and on the line; meals and untimed listings are not. */
   var NUM={};
-  function isMeal(it){return (it.tags||[])[0]==='Meal';}
+  function isMeal(it){return /^(Meal|Drinks)$/.test((it.tags||[])[0]);}
   function isStop(it){return toMin(it.time)!=null&&!isMeal(it)&&!it.sun&&(it.tags||[])[0]!=='Free time';}
   function numbers(plan){NUM={};var k=0;(plan.items||[]).forEach(function(it,i){if(isStop(it))NUM[i]=('0'+(++k)).slice(-2);});}
   function stats(plan){
     var st=(plan.items||[]).filter(isStop);
     if(st.length<2)return '';
-    var ml=(plan.items||[]).filter(isMeal).map(function(x){return String(x.name).toLowerCase();}).join(' and ');
+    var ml=(plan.items||[]).filter(isMeal).map(function(x){return String(x.name).toLowerCase();});ml=ml.length>2?ml.slice(0,-1).join(', ')+' and '+ml[ml.length-1]:ml.join(' and ');
     var tm=(plan.items||[]).filter(function(x){return !x.sun&&toMin(x.time)!=null;}),sl=plan.sunset!=null&&tm.length&&toMin(tm[tm.length-1].time)>=plan.sunset-180;
     var cells=[['First stop',st[0].time],['Stops',String(st.length)],[sl?'Sunset':'Last stop',sl?clk(plan.sunset):st[st.length-1].time],['Meals',ml?ml.charAt(0).toUpperCase()+ml.slice(1):'Not in this plan']];
     return '<dl class="pl-stats">'+cells.map(function(c){return '<div><dt>'+esc(c[0])+'</dt><dd>'+esc(c[1])+'</dd></div>';}).join('')+'</dl>';
@@ -765,7 +781,7 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
     var at=function(m){m=Math.min(m,1439);return dt+'T'+z(Math.floor(m/60))+z(m%60)+'00';};
     var L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ShoreList//Day planner//EN','CALSCALE:GREGORIAN','X-WR-CALNAME:'+q(plan.title||'ShoreList day'),'BEGIN:VTIMEZONE','TZID:America/New_York','BEGIN:DAYLIGHT','TZOFFSETFROM:-0500','TZOFFSETTO:-0400','TZNAME:EDT','DTSTART:20070311T020000','RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU','END:DAYLIGHT','BEGIN:STANDARD','TZOFFSETFROM:-0400','TZOFFSETTO:-0500','TZNAME:EST','DTSTART:20071104T020000','RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU','END:STANDARD','END:VTIMEZONE'];
     (plan.items||[]).forEach(function(it,i){var m=toMin(it.time);if(m==null)return;var len=it.len||(it.sun?20:isMeal(it)?60:90),u=it.main?it.main[0]:(it.links&&it.links[0]?it.links[0][0]:'');
-      L.push.apply(L,['BEGIN:VEVENT','UID:'+dt+'-'+hs+'-'+i+'@shorelist.net','DTSTAMP:'+now,'DTSTART;TZID=America/New_York:'+at(m),'DTEND;TZID=America/New_York:'+at(m+len),'SUMMARY:'+q(it.name)].concat(loc(it)));L.push('DESCRIPTION:'+q(it.description||''));
+      L.push.apply(L,['BEGIN:VEVENT','UID:'+dt+'-'+hs+'-'+i+'@shorelist.net','DTSTAMP:'+now,'DTSTART;TZID=America/New_York:'+at(m),'DTEND;TZID=America/New_York:'+at(m+len),'SUMMARY:'+q(it.name)].concat(loc(it)));L.push('DESCRIPTION:'+q((it.description||'')+(!it.len&&!it.sun&&!isMeal(it)&&(it.tags||[])[0]!=='Free time'?' The listing gives no length, so this calendar entry is set to 90 minutes.':'')));
       if(u)L.push('URL:'+(/^https:/.test(u)?u:'https://shorelist.net'+u));
       L.push('END:VEVENT');});
     L.push('END:VCALENDAR');
@@ -845,7 +861,7 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
       var t=new Date(from+'T12:00:00Z'); t.setUTCDate(t.getUTCDate()+i); var dt=t.toISOString().slice(0,10);
       window.ShoreDay.build(opts('',dt)).then(function(p){
         if(p&&!p.thin&&!p.late&&p.items.length){
-          d.querySelectorAll('[data-group="day"] .pl-chip').forEach(function(x){x.setAttribute('aria-pressed','false');}); sel.day=[];
+          d.querySelectorAll('[data-group="day"] .pl-chip').forEach(function(x){setP(x,'false');}); sel.day=[];
           $('trip-input').value=dt; paint(); build();
         } else step();
       }).catch(function(){btn.textContent='Could not check the next days';});
@@ -895,7 +911,7 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
   });
   $('btn-reset').addEventListener('click',function(){
     $('result-section').classList.remove('show'); $('result-content').innerHTML=''; $('pl-go').hidden=true;
-    d.querySelectorAll('.pl-chip').forEach(function(c){c.setAttribute('aria-pressed','false');});
+    d.querySelectorAll('.pl-chip').forEach(function(c){setP(c,'false');});
     sel={who:[],like:[],day:[],part:[],mode:[],area:[],budget:[],move:[]}; $('trip-input').value=''; paint();
     try{history.replaceState(null,'',location.pathname);}catch(e){}
     try{$('builder').scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}
