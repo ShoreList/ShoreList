@@ -366,14 +366,21 @@ for (const m of fs.readFileSync('shop/collections/gifts-under-50.html', 'utf8').
   if (line.length > 180 || !/[.!?]$/.test(line)) bad(`gifts-under-50: card line is over 180 characters or stops partway through a sentence: ${line}`);
 }
 // Long gift lines end on the last whole sentence that fits, never partway through one.
+const towel = houseBook.items.find((i) => handleOf(i.url) === 'ahlat-cotton-linen-towel');
 for (const [from, to] of [
   ['Short line.', 'Short line.'],
   ['A '.repeat(40) + 'one. Then a second sentence that runs on past the limit and keeps going for quite a while longer than that.', 'A '.repeat(40) + 'one.'],
-  ['A '.repeat(40) + 'cup that holds 2.5 liters ' + 'and more '.repeat(20), ('A '.repeat(40) + 'cup that holds 2.5 liters ' + 'and more '.repeat(20)).slice(0, 180).replace(/\s+\S*$/, '') + '.'],
+  ['A '.repeat(30) + 'tree shades the corner of St. James Place. It has stood there for longer than anyone in the old town can remember, and it keeps going.', 'A '.repeat(30) + 'tree shades the corner of St. James Place.'],
+  ['A '.repeat(40) + 'sign that says "Closed." Then a long run of words that goes on past the limit for a good long while, as it does here and there.', 'A '.repeat(40) + 'sign that says "Closed."'],
+  ['A '.repeat(70) + 'cup that holds 2.5 liters of tea for the whole beach day.', 'A '.repeat(70) + 'cup that holds 2.5 liters of tea.'],
+  [towel?.meta, 'A flat woven Turkish peshtemal in off-white cotton and linen with a fine charcoal pinstripe and hand-knotted fringe, woven in Antioch, Turkey.'],
 ]) if (fitLine(from) !== to) bad(`fitLine(${JSON.stringify(from)}) gave ${JSON.stringify(fitLine(from))}, expected ${JSON.stringify(to)}`);
-for (const s of ['word '.repeat(60), 'A flat woven Turkish peshtemal in off-white cotton and linen with a fine charcoal pinstripe and hand-knotted fringe, woven in Antioch, Turkey. Pick a bath and beach towel or a hand towel.']) {
+// Never over 180 characters, whatever the input, with a space or a period at each spot near the limit.
+const longs = ['Short one. ' + 'word '.repeat(50), 'x'.repeat(300)];
+for (let len = 181; len <= 200; len++) for (let at = 170; at < len; at++) for (const mark of [' ', '. ']) longs.push(('w'.repeat(at) + mark + 'w'.repeat(len)).slice(0, len));
+for (const s of longs.filter((t) => t.trim().length > 180)) {
   const out = fitLine(s);
-  if (out.length > 180 || !/[.!?]$/.test(out)) bad(`fitLine left a line over 180 characters or without an end: ${out}`);
+  if (out.length > 180 || !/[.!?]$/.test(out)) bad(`fitLine left a line over 180 characters or without an end: ${out.length} ${out.slice(-40)}`);
 }
 if (fails.length) {
   console.error(fails.join('\n'));
