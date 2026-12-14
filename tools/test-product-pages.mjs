@@ -41,7 +41,8 @@ for (const i of items) {
   if (tidySizes(descText) !== descText) bad(`${handle}: page description has sizes in lowercase or repeats the capacity as a size`);
   if (!h.includes(`<meta property="og:description" content="${desc}"/>`)) bad(`${handle}: og:description differs from the page description`);
   const pld = [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => { try { return JSON.parse(m[1]); } catch { return null; } }).find((x) => x && x['@type'] === 'Product');
-  if (pld && pld.description !== descText) bad(`${handle}: Product JSON-LD description differs from the page description`);
+  if (!pld) bad(`${handle}: no Product JSON-LD`);
+  else if (pld.description !== descText) bad(`${handle}: Product JSON-LD description differs from the page description`);
   if (!sm.includes(`<loc>${canon}</loc>`)) bad(`${handle}: missing from sitemap`);
   const cta = h.match(/<a class="nav-book[^"]*" href="([^"]+)"[^>]*>([^<]+)<\/a>/);
   if (!h.includes(`data-slbag-pick data-handle="${handle}"`)) bad(`${handle}: no on-site color and size picker`);
@@ -351,9 +352,17 @@ for (const [from, to] of [
   ['A 20 oz tumbler in sizes 20oz.', 'A 20 oz tumbler in sizes 20oz.'],
   ['A tumbler, sizes 12 oz.', 'A tumbler, sizes 12 oz.'],
   ['Tumbler in sizes 20oz, 30oz.', 'Tumbler in sizes 20oz, 30oz.'],
+  ['A 20 oz tumbler. Sizes 20oz and 30oz.', 'A 20 oz tumbler. Sizes 20oz and 30oz.'],
+  ['Sizes: s, m, l.', 'Sizes: S to L.'],
+  ['size m/l', 'size m/l'],
   ['A small shell, sizes S to 3XL, made to order.', 'A small shell, sizes S to 3XL, made to order.'],
   ['Three sizes or a set of all three.', 'Three sizes or a set of all three.'],
 ]) if (tidySizes(from) !== to) bad(`tidySizes(${JSON.stringify(from)}) gave ${JSON.stringify(tidySizes(from))}, expected ${JSON.stringify(to)}`);
+// The Gifts Under $50 cards carry the same Shopify lines, tidied by apply-shopify-seo.mjs.
+for (const m of fs.readFileSync('shop/collections/gifts-under-50.html', 'utf8').matchAll(/<span class="gg-line">([^<]*)<\/span>/g)) {
+  const line = m[1].replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+  if (tidySizes(line) !== line) bad(`gifts-under-50: card line has sizes in lowercase or repeats the capacity: ${line}`);
+}
 if (fails.length) {
   console.error(fails.join('\n'));
   process.exit(1);

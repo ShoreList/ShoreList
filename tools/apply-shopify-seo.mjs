@@ -38,7 +38,7 @@ for (const [handle, row] of Object.entries(seo.products || {})) {
   const file = path.join(root, 'shop', 'products', handle + '.html');
   if (!fs.existsSync(file)) continue;
   const docTitle = plain(row.seoTitle || row.title || '');
-  const meta = stripPrice(row.seoDescription || '');
+  const meta = tidySizes(stripPrice(row.seoDescription || ''));
   if (!docTitle || !meta) continue;
   let h = fs.readFileSync(file, 'utf8');
   h = h.replace(/<title>[^<]*<\/title>/, `<title>${esc(docTitle)}</title>`);

@@ -4,8 +4,9 @@
 const ORDER = ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL', '5XL'];
 const CODE = '(?:xs|s|m|l|xl|[2-5]xl)';
 const SEP = '(?:,\\s*(?:and|or)\\s+|\\s+(?:and|or)\\s+|,\\s*)';
-const LIST = new RegExp(`\\b(sizes?)\\s+(${CODE}(?:${SEP}${CODE})*)\\b`, 'gi');
-const ONE = new RegExp(`\\b${CODE}\\b`, 'gi');
+const END = '(?![\\w/-]|\\.\\w)';
+const LIST = new RegExp(`\\b(sizes?:?)\\s+(${CODE}(?:${SEP}${CODE})*)${END}`, 'gi');
+const ONE = new RegExp(`\\b${CODE}${END}`, 'gi');
 const said = (n, before) => new RegExp(`\\b${n}[\\s-]?oz\\b`, 'i').test(before);
 
 export function tidySizes(text) {
@@ -19,5 +20,5 @@ export function tidySizes(text) {
     // ", sizes 20oz" closing a sentence, after the line already named 20 oz.
     .replace(/,\s*sizes?\s+(\d+)[\s-]?oz\b(?=\s*[.!?]|\s*$)/gi, (all, n, at, str) => (said(n, str.slice(0, at)) ? '' : all))
     // A whole sentence that is only "Sizes 20oz", after the line already named 20 oz. The sentence before keeps its period.
-    .replace(/([.!?])\s*sizes?\s+(\d+)[\s-]?oz\b\.?(?=\s|$)/gi, (all, end, n, at, str) => (said(n, str.slice(0, at)) ? end : all));
+    .replace(/([.!?])\s*sizes?\s+(\d+)[\s-]?oz\s*(?:[.!?](?=\s|$)|$)/gi, (all, end, n, at, str) => (said(n, str.slice(0, at)) ? end : all));
 }
