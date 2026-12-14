@@ -85,14 +85,15 @@ const SIZE_ORDER = ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL', '5XL'];
 const SIZE = '(?:XS|S|M|L|XL|[2-5]XL|small|medium|large)';
 const WORD = { SMALL: 'S', MEDIUM: 'M', LARGE: 'L' };
 const norm = (z) => WORD[z.toUpperCase()] ?? z.toUpperCase();
-const LEAD = '(?:sizes?(?:\\s+(?:run|range))?:?|offered in|available in|comes? in)';
-const END = '(?=\\s*(?:[.,;:!?)]|only\\b|$))'; // a full claim ends the clause; "Sizes 2XL and 3XL cost more" does not
+const LEAD = '(?:sizing:?|sizes?(?:\\s+(?:run|range))?:?|offered in|available in|comes? in)';
+const END = '(?=\\s*(?:[.,;:!?)]|only\\b|(?:and\\s+)?in\\s+[A-Z]|$))'; // a full claim ends the clause; "Sizes 2XL and 3XL cost more" does not
 const rangeRe = new RegExp(`\\b${LEAD}\\s+(${SIZE})\\s*(?:to|through|–|-)\\s*(${SIZE})\\b${END}`, 'gi');
 const listRe = new RegExp(`\\b${LEAD}\\s+(${SIZE}(?:(?:,\\s*|,?\\s+(?:and|or)\\s+)${SIZE})+)\\b${END}`, 'gi');
 const notOfferedRe = /\b(?:not (?:yet )?(?:offered|available)|unavailable|aren['’]t (?:offered|available)|sold out|coming soon)\b/i;
 const codeRe = /(?<![\w'’&#])(?:XS|S|M|L|XL|[2-5]XL)(?![\w'’])/g; // capital codes only (our copy writes sizes in capitals), never the s in "Mercer's"
 const wordRe = /\b(?:small|medium|large)\b/gi;
-const plain = (html) => String(html).replace(/<[^>]+>/g, '. ')
+// Meta, og and alt values are read before tags are stripped, so the page head is checked too.
+const plain = (html) => String(html).replace(/<(?:meta|img)\b[^>]*?\s(?:content|alt)="([^"]*)"[^>]*>/gi, '. $1. ').replace(/<[^>]+>/g, '. ')
   .replace(/&ndash;|&#8211;|&mdash;|&#8212;/g, '–').replace(/&nbsp;|&#160;/g, ' ')
   .replace(/&#39;|&rsquo;|&#8217;/g, "'").replace(/&amp;/g, '&');
 const sizesFor = (handle) => SIZE_ORDER.filter((z) => (variantBook[handle]?.variants ?? []).some((v) => (v.options ?? []).includes(z)));
@@ -129,10 +130,11 @@ for (const i of items) {
   const handle = handleOf(i.url);
   const sizes = sizesFor(handle);
   for (const [, text] of i.facts ?? []) checkSizes(handle, 'catalog facts', text, sizes);
+  checkSizes(handle, 'catalog meta', i.meta ?? '', sizes);
   if (seoBook[handle]) checkSizes(handle, 'shop-seo.json', `${seoBook[handle].seoTitle ?? ''}. ${seoBook[handle].seoDescription ?? ''}`, sizes);
   const page = `shop/products/${handle}.html`;
   // Other products' cards (Pairs with, Complete the set) are checked below against their own sizes.
-  if (fs.existsSync(page)) checkSizes(handle, 'product page', fs.readFileSync(page, 'utf8').replace(/<a href="\/shop\/products\/[\s\S]*?<\/a>/g, ''), sizes);
+  if (fs.existsSync(page)) checkSizes(handle, 'product page', fs.readFileSync(page, 'utf8').replace(/<a\b[^>]*\shref="(?:https:\/\/shorelist\.net)?\/shop\/products\/[\s\S]*?<\/a>/g, ''), sizes);
 }
 for (const row of planRows) {
   const sizes = sizesFor(row.handle);
@@ -145,7 +147,7 @@ const htmlFiles = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap(
   return d.isDirectory() ? htmlFiles(p) : p.endsWith('.html') ? [p] : [];
 });
 for (const f of htmlFiles('.')) {
-  for (const m of fs.readFileSync(f, 'utf8').matchAll(/<a href="\/shop\/products\/([a-z0-9-]+)"[\s\S]*?<\/a>/g)) checkSizes(m[1], `card on ${f}`, m[0], sizesFor(m[1]));
+  for (const m of fs.readFileSync(f, 'utf8').matchAll(/<a\b[^>]*\shref="(?:https:\/\/shorelist\.net)?\/shop\/products\/([a-z0-9-]+)"[\s\S]*?<\/a>/g)) checkSizes(m[1], `card on ${f}`, m[0], sizesFor(m[1]));
 }
 // One-tap gift set: every piece of a full set with colors and sizes gets the button, and its data matches shop-sets.json.
 const setsFile = JSON.parse(fs.readFileSync('shop-sets.json', 'utf8'));
