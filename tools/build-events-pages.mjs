@@ -228,9 +228,9 @@ const PHOTO = {
   bridge: { file: 'shorelist-real-dt-bridge', w: 1920, h: 1371, alt: 'The Wilmington Riverwalk at sunset with the Cape Fear Memorial Bridge lit in the distance', credit: cc('Unexpected Snacks', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/', 'Wilmington,_NC_Riverwalk_and_Cape_Fear_Memorial_Bridge_at_Sunset.jpg') },
   riverwalk: { file: 'shorelist-real-dt-riverwalk', w: 1000, h: 667, alt: 'Shops and restaurants along the Wilmington Riverwalk beside the Cape Fear River', credit: cc('Jason W. Smith', 'CC BY-SA 3.0', 'https://creativecommons.org/licenses/by-sa/3.0/', 'Wilmington_Riverwalk.jpg') },
   bench: { file: 'shorelist-real-dt-bench', w: 1000, h: 715, alt: 'A bench on the Wilmington Riverwalk at sunset', credit: cc('Unexpected Snacks', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/', 'Wilmington,_NC_Riverwalk_Bench_at_Sunset.jpg') },
-  wrightsville: { file: 'shorelist-hero-wb-southend', ext: 'jpg', w: 1920, h: 1440, pos: '50% 50%', alt: 'The south end of Wrightsville Beach from the air, with surf along the point and Masonboro Inlet beyond', credit: CREDIT.southend },
-  carolina: { file: 'shorelist-hero-cb-dunes', ext: 'jpg', w: 1920, h: 1440, pos: '50% 70%', alt: 'A wooden walkway over the dunes to the ocean at Carolina Beach', credit: CREDIT.dunes },
-  kure: { file: 'shorelist-hero-kure-dawn2', ext: 'jpg', w: 1920, h: 1440, pos: '50% 72%', alt: 'Dawn over the ocean at Kure Beach, seen above the dunes and two beach walkways', credit: CREDIT.kure }
+  wrightsville: { file: 'shorelist-hero-wb-southend', crop: 'center', w: 1920, h: 1072, alt: 'The south end of Wrightsville Beach from the air, with surf along the point and Masonboro Inlet beyond', credit: CREDIT.southend },
+  carolina: { file: 'shorelist-hero-cb-dunes', crop: 'bottom', w: 1920, h: 1072, alt: 'A wooden walkway over the dunes to the ocean at Carolina Beach', credit: CREDIT.dunes },
+  kure: { file: 'shorelist-hero-kure-dawn2', crop: 'bottom', w: 1920, h: 1072, alt: 'Dawn over the ocean at Kure Beach, seen above the dunes and two beach walkways', credit: CREDIT.kure }
 };
 const AREA_PHOTO = { 'downtown-wilmington': 'riverwalk', 'wrightsville-beach': 'wrightsville', 'carolina-beach': 'carolina', 'kure-beach': 'kure', 'greater-wilmington': 'bridge' };
 // Share (Open Graph) images: real, credited Wikimedia Commons photographs cut to 1200x630 by the Shopify CDN.
@@ -246,7 +246,9 @@ const shareOf = (photo) => SHARE[SHARE_OF[Object.keys(PHOTO).find((k) => PHOTO[k
 // hero credit line: the hero photo's credit, plus the share image's credit when the share image is a different photo
 const creditLine = (photo) => { const sh = shareOf(photo); return photo.credit + (sh.credit === photo.credit ? '' : ' &middot; ' + sh.credit.replace(/^Photo: /, 'Share image: ')); };
 const ogTags = (sh) => `<meta property="og:image" content="${CDN}${sh.file}_1200x630_crop_center.jpg"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:alt" content="${esc(sh.alt)}"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:image" content="${CDN}${sh.file}_1200x630_crop_center.jpg"/>`;
-const heroImg = (p) => { const x = p.ext || 'webp'; return `<img class="ev-hero-img" width="${p.w}" height="${p.h}" src="${CDN}${p.file}_1920x.${x}" srcset="${CDN}${p.file}_1280x.${x} 1280w, ${CDN}${p.file}_1920x.${x} 1920w" sizes="100vw" alt="${esc(p.alt)}"${p.pos ? ` style="object-position:${p.pos}"` : ''} fetchpriority="high" decoding="async"/>`; };
+// Real JPG originals are cut to the 16:9 hero frame by the Shopify CDN (crop), which is lighter than sending the full 4:3 photo.
+const heroSrc = (p, w) => p.crop ? `${CDN}${p.file}_${w}x${Math.round(w * 1072 / 1920)}_crop_${p.crop}.jpg` : `${CDN}${p.file}_${w}x.webp`;
+const heroImg = (p) => `<img class="ev-hero-img" width="${p.w}" height="${p.h}" src="${heroSrc(p, 1920)}" srcset="${heroSrc(p, 1280)} 1280w, ${heroSrc(p, 1920)} 1920w" sizes="100vw" alt="${esc(p.alt)}" fetchpriority="high" decoding="async"/>`;
 const onward = (links) => '<nav class="ev-on" aria-label="Plan the rest of your visit"><h2>Plan the rest of your visit</h2><ul>' + links.map(([href, label, sub]) => '<li><a href="' + href + '"><strong>' + esc(label) + '</strong><span>' + esc(sub) + '</span>' + ico('arrow') + '</a></li>').join('') + '</ul></nav>';
 // Shared document head, nav and footer for every /events/ page (identical markup for area, weekend and event pages).
 const headHtml = (path, title, desc, lds, robots, share = SHARE.bridge) => `<!DOCTYPE html>
