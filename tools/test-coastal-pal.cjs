@@ -168,3 +168,12 @@ test('model card urls outside the allowlist are dropped', () => {
   ], allow, []);
   assert.deepEqual(cards.map((c) => c.url), ['/wrightsville-beach']);
 });
+
+test('guide card photos ask Shopify for a small thumbnail', () => {
+  const src = fs.readFileSync('coastal-pal.js', 'utf8');
+  assert.match(src, /im\.src = shopifyThumb\(c\.img, 200\)/);
+  const fn = new Function(src.match(/function shopifyThumb[\s\S]*?\n  \}/)[0] + '; return shopifyThumb;')();
+  assert.equal(fn('https://cdn.shopify.com/a/b_2048.jpg', 200), 'https://cdn.shopify.com/a/b_2048.jpg?width=200');
+  assert.equal(fn('https://cdn.shopify.com/a/b.jpg?v=1', 200), 'https://cdn.shopify.com/a/b.jpg?v=1&width=200');
+  assert.equal(fn('https://cdn.shopify.com/a/b.jpg?width=90', 200), 'https://cdn.shopify.com/a/b.jpg?width=90');
+});
