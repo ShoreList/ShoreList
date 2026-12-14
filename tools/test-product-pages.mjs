@@ -78,6 +78,20 @@ for (const i of items) {
   }
 }
 if (/<loc>https:\/\/shorelist\.myshopify\.com/.test(sm)) bad('sitemap lists a Shopify product URL');
+// A size range written in the facts must match the sizes Shopify sells (shop-variants.json).
+const SIZE_ORDER = ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL', '5XL'];
+for (const i of items) {
+  const handle = handleOf(i.url);
+  const sold = SIZE_ORDER.filter((z) => (variantBook[handle]?.variants ?? []).some((v) => v.available && v.options.includes(z)));
+  for (const [, text] of i.facts ?? []) {
+    const m = String(text).match(/sizes (XS|S|M|L|XL|[2-5]XL) to (XS|S|M|L|XL|[2-5]XL)/);
+    if (m && sold.length && (m[1] !== sold[0] || m[2] !== sold[sold.length - 1])) bad(`${handle}: facts say sizes ${m[1]} to ${m[2]}, Shopify sells ${sold[0]} to ${sold[sold.length - 1]}`);
+    if (/not offered yet/i.test(text)) {
+      const named = String(text).match(/\b(XS|S|M|L|XL|[2-5]XL)\b/g) ?? [];
+      if (named.some((z) => /not offered/.test(text) && sold.includes(z) && new RegExp('\\(' + '.*\\b' + z + '\\b.*not offered').test(text))) bad(`${handle}: facts say a size is not offered that Shopify sells`);
+    }
+  }
+}
 // One-tap gift set: every piece of a full set with colors and sizes gets the button, and its data matches shop-sets.json.
 const setsFile = JSON.parse(fs.readFileSync('shop-sets.json', 'utf8'));
 const unesc = (t) => t.replaceAll('&quot;', '"').replaceAll('&#39;', "'").replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&');
