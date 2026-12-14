@@ -829,7 +829,7 @@
   if (buy && buy.parentNode) buy.parentNode.insertBefore(bar, buy.nextSibling); else document.body.appendChild(bar);
   function picker() { return document.querySelector('.pp-buy .slbag-inl'); }
   function goBtn(pk) { return pk && pk.querySelector('.slbag-go[data-add]'); }
-  function priceText() { return price ? price.textContent.replace(/\s+/g, ' ').trim() : ''; }
+  function priceText() { return price ? price.textContent.replace(/\s+/g, ' ').trim().replace(/^From\b/, 'from') : ''; }
   function glide(el) { el.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'center' }); }
   /* The first option still to choose; if every group has a choice (an option is sold out), the first open option. */
   function nextOpt(pk) {
@@ -841,7 +841,10 @@
   }
   /* Focus that can survive the picker re-rendering: the area itself, made focusable from script only. */
   function focusArea(el) {
-    if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
+    if (!el.hasAttribute('tabindex')) {
+      el.setAttribute('tabindex', '-1');
+      el.addEventListener('blur', function drop() { el.removeAttribute('tabindex'); el.removeEventListener('blur', drop); });
+    }
     el.focus({ preventScroll: true });
   }
   function paint() {

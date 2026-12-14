@@ -200,61 +200,78 @@ for (const f of fs.readdirSync('shop/products').filter((x) => x.endsWith('.html'
     const src = js.slice(at);
     const css = fs.readFileSync('shop-product.css', 'utf8');
     if (!/\.pp-buybar:focus-visible\{[^}]*!important/.test(css)) bad('buy bar focus ring can be overridden by tokens.css');
-    const run = (opt) => {
+    if (!/html\.pp-barup\{scroll-padding-bottom:/.test(css)) bad('focused content can hide under the buy bar (no scroll padding)');
+    if (!/\.pp-nudge \.slbag-opt[^{]*\{[^}]*box-shadow/.test(css)) bad('buy bar option highlight style is missing');
+    const run = (opt = {}) => {
       const log = [];
-      const el = (name, o = {}) => {
-        const e = Object.assign({ name, isConnected: true, disabled: false, textContent: '', attrs: {}, bottom: 500,
-          parentNode: null, kids: {}, groups: [], up: {},
-          getBoundingClientRect() { return { bottom: this.bottom }; },
-          click() { log.push('click:' + name); }, focus() { log.push('focus:' + name); doc.activeElement = this; },
-          scrollIntoView() { log.push('scroll:' + name); },
-          setAttribute(k, v) { this.attrs[k] = v; }, hasAttribute(k) { return k in this.attrs; },
-          closest(sel) { return this.up[sel] || null; },
-          querySelector(sel) { return this.kids[sel] || null; }, querySelectorAll(sel) { return sel === '[role="group"]' ? this.groups : []; },
-          insertBefore(n) { log.push('insert:' + n.className); },
-          classList: { add(c) { log.push('class+' + c + ':' + name); }, remove() {}, toggle() {} } }, o);
-        return e;
-      };
-      const area = el('area'), buy = el('buy'); buy.parentNode = el('grid');
+      const listen = {};
+      const on = (who) => (t, f) => { (listen[who + ':' + t] = listen[who + ':' + t] || []).push(f); };
+      const fire = (k) => (listen[k] || []).forEach((f) => f({}));
+      const el = (name, o = {}) => Object.assign({ name, isConnected: true, disabled: false, textContent: '', attrs: {}, bottom: 500,
+        parentNode: null, nextSibling: null, kids: {}, groups: [], up: {},
+        getBoundingClientRect() { return { bottom: this.bottom }; },
+        click() { log.push('click:' + name); }, focus() { log.push('focus:' + name); doc.activeElement = this; },
+        scrollIntoView() { log.push('scroll:' + name); },
+        setAttribute(k, v) { this.attrs[k] = v; }, hasAttribute(k) { return k in this.attrs; }, removeAttribute(k) { delete this.attrs[k]; },
+        addEventListener: on(name), removeEventListener() {},
+        closest(sel) { return this.up[sel] || null; },
+        querySelector(sel) { return this.kids[sel] || null; }, querySelectorAll(sel) { return sel === '[role="group"]' ? this.groups : []; },
+        classList: { add(c) { log.push('class+' + c + ':' + name); }, remove() {}, toggle(c, v) { log.push(`toggle:${c}:${v}`); } } }, o);
+      const area = el('area'), buy = el('buy'), after = el('after');
+      buy.nextSibling = after;
+      buy.parentNode = el('grid', { insertBefore(n, ref) { log.push('insert:' + n.className + (ref === after ? ':after-buy' : ':elsewhere')); } });
       const cta = el('cta', { textContent: 'Add to cart', bottom: opt.ctaBottom ?? -100,
         up: Object.assign({ '.pp-buy': buy }, opt.noArea ? {} : { '[data-slbag-pick]': area }) });
-      let pk = null;
-      if (opt.go) {
-        const grp = el('group'), optS = el('opt-S', { up: { '[role="group"]': grp } });
-        grp.kids = { '.slbag-opt:not([disabled])': optS };
-        const go = el('go', { disabled: opt.go === 'disabled' || opt.go === 'soldout', textContent: opt.go === 'soldout' ? 'Sold out' : (opt.go === 'disabled' ? 'Choose a size' : 'Add to bag · $48'), bottom: opt.goBottom ?? -100 });
-        pk = el('picker', { kids: { '.slbag-go[data-add]': go, '.slbag-opt:not([disabled])': optS }, groups: [grp] });
-      }
-      let bar = null, handlers = {};
+      const grp = el('group'), optS = el('opt-S', { up: { '[role="group"]': grp } });
+      grp.kids = { '.slbag-opt:not([disabled])': optS };
+      const go = el('go', { disabled: opt.go === 'disabled' || opt.go === 'soldout', textContent: opt.go === 'soldout' ? 'Sold out' : (opt.go === 'disabled' ? 'Choose a size' : 'Add to bag · $48'), bottom: opt.goBottom ?? -100 });
+      const pkEl = el('picker', { kids: { '.slbag-go[data-add]': go, '.slbag-opt:not([disabled])': optS }, groups: [grp] });
+      let pk = opt.go ? pkEl : null;
+      let bar = null;
       const doc = { activeElement: null,
         querySelector(sel) { return { '.pp-buy a.nav-book.buy': cta, '.ev-nav': el('nav', { bottom: 64 }), '.pp-buy .slbag-inl': pk }[sel] || null; },
         getElementById(id) { return id === 'ppPrice' ? { textContent: '$48' } : null; },
-        createElement() { bar = el('bar', { hidden: false, addEventListener(t, f) { handlers[t] = f; } }); return bar; },
-        addEventListener() {}, body: { appendChild(n) { log.push('append:' + n.className); } },
-        documentElement: { classList: { toggle() {} } } };
-      const win = { matchMedia: (q) => ({ matches: /max-width/.test(q), addEventListener() {} }), addEventListener() {},
+        createElement() { bar = el('bar', { hidden: false }); return bar; },
+        addEventListener: on('doc'), body: { appendChild(n) { log.push('append:' + n.className); } },
+        documentElement: { classList: { toggle(c, v) { log.push(`toggle:${c}:${v}`); } } } };
+      const win = { matchMedia: (q) => ({ matches: /max-width/.test(q) ? !opt.desktop : false, addEventListener: on('mq') }), addEventListener: on('win'),
         location: { assign() { log.push('LEFT SITE'); }, set href(v) { log.push('LEFT SITE'); } }, open() { log.push('LEFT SITE'); } };
       vm.runInNewContext(src, { document: doc, window: win, location: win.location, requestAnimationFrame: (f) => f(), setTimeout: () => 0 });
-      const shown = !bar.hidden, label = bar.textContent;
-      if (handlers.click) handlers.click();
-      return { log, shown, label, bar };
+      return { log, bar, go, cta, doc, fire, mount() { pk = pkEl; }, tap() { fire('bar:click'); } };
     };
     const off = (r) => r.log.includes('LEFT SITE') || r.log.includes('click:cta');
-    let r = run({});
+    // Picker still loading.
+    let r = run();
+    if (r.bar.hidden) bad('buy bar hidden after the buy area scrolled away');
+    if (r.bar.textContent !== 'View options, $48') bad(`buy bar loading label is "${r.bar.textContent}"`);
+    if (!r.log.includes('insert:pp-buybar:after-buy')) bad('buy bar is not placed right after the buy area');
+    if (!r.log.includes('toggle:pp-barup:true')) bad('buy bar does not reserve scroll padding while shown');
+    r.tap();
     if (off(r)) bad('buy bar leaves ShoreList while the picker loads');
     if (!r.log.includes('scroll:area') || !r.log.includes('focus:area')) bad('buy bar does not bring the loading picker into view');
-    if (r.label !== 'View options, $48') bad(`buy bar loading label is "${r.label}"`);
-    if (!r.log.includes('insert:pp-buybar')) bad('buy bar is not placed after the buy area');
-    r = run({ go: 'ready' });
+    // The picker mounts: the bar follows it without a scroll.
+    r.mount(); r.fire('doc:slbagvariant');
+    if (r.bar.textContent !== 'Add to bag, $48') bad(`buy bar does not update when the picker mounts ("${r.bar.textContent}")`);
+    // Ready to add.
+    r = run({ go: 'ready' }); r.tap();
     if (off(r) || !r.log.includes('click:go')) bad('buy bar does not add the chosen size to the bag');
-    if (r.label !== 'Add to bag, $48') bad(`buy bar ready label is "${r.label}"`);
+    // A size still to choose.
     r = run({ go: 'disabled' });
+    if (r.bar.textContent !== 'Choose a size, $48') bad(`buy bar choose label is "${r.bar.textContent}"`);
+    r.tap();
     if (off(r) || !r.log.includes('scroll:picker') || !r.log.includes('focus:opt-S') || !r.log.includes('class+pp-nudge:group')) bad('buy bar does not lead to the size to choose');
-    if (r.label !== 'Choose a size, $48') bad(`buy bar choose label is "${r.label}"`);
-    if (run({ go: 'soldout' }).shown) bad('buy bar shows on a sold out product');
-    if (run({ go: 'ready', goBottom: 300 }).shown) bad('buy bar shows while the Add to bag button is on screen');
-    if (!run({ go: 'ready', goBottom: 40 }).shown) bad('buy bar hides while the Add to bag button is under the header');
-    r = run({ noArea: true });
+    // Visibility rules.
+    if (!run({ go: 'soldout' }).bar.hidden) bad('buy bar shows on a sold out product');
+    if (!run({ go: 'ready', goBottom: 300 }).bar.hidden) bad('buy bar shows while the Add to bag button is on screen');
+    if (run({ go: 'ready', goBottom: 40 }).bar.hidden) bad('buy bar hides while the Add to bag button is under the header');
+    if (!run({ go: 'ready', desktop: true }).bar.hidden) bad('buy bar shows on desktop widths');
+    // Scrolling back up hides the bar; keyboard focus moves to the real button instead of the page.
+    r = run({ go: 'ready' }); r.doc.activeElement = r.bar; r.go.bottom = 300; r.fire('win:scroll');
+    if (!r.bar.hidden) bad('buy bar does not hide when scrolled back to the buy button');
+    if (!r.log.includes('focus:go')) bad('buy bar drops keyboard focus when it hides');
+    if (!r.log.includes('toggle:pp-barup:false')) bad('buy bar keeps its scroll padding after hiding');
+    // A page with no picker area uses its own link, so attribution handlers run.
+    r = run({ noArea: true }); r.tap();
     if (r.log.includes('LEFT SITE') || !r.log.includes('click:cta')) bad('buy bar on a page with no picker does not use the page link');
   }
   // Every product page keeps its buy link inside the on-page picker, so the bar never needs to leave the site.
