@@ -1335,12 +1335,14 @@ document.getElementById('applyBtn').addEventListener('click',function(){
   var clear = document.getElementById('clearAll');
   var everywhere = tools.querySelector('.chip.loc[data-loc="all"]');
   tools.addEventListener('click', function (event) {
-    // The existing button handler resets first, then hides Clear. Restore focus
-    // only for user activation; the area chip avoids opening a mobile keyboard.
-    if (event.isTrusted && clear && everywhere && clear.hidden && clear.contains(event.target)) {
-      everywhere.focus();
-    }
-  });
+    // Move focus before the existing handler starts the optional view transition.
+    // A keyboard activation must originate on Clear; a trusted pointer can also
+    // activate it in browsers that do not focus buttons on pointer clicks.
+    if (!event.isTrusted || !clear || !everywhere || !clear.contains(event.target) ||
+        (!event.detail && document.activeElement !== clear)) return;
+    var targetBox = everywhere.getBoundingClientRect();
+    everywhere.focus({ preventScroll: targetBox.top >= 0 && targetBox.bottom <= window.innerHeight });
+  }, true);
   var browse = document.getElementById('picks-start');
   if (browse && window.IntersectionObserver) {
     new IntersectionObserver(function (entries) {
