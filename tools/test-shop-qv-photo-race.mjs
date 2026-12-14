@@ -17,7 +17,7 @@ const server = http.createServer((req, res) => {
     return;
   }
   if (u.endsWith('/')) u += 'index.html';
-  if (u === '/shop') u = '/shop.html';
+  if (u === '/shop' || /^\/shop\/products\/[a-z0-9-]+$/.test(u)) u += '.html';
   const p = path.resolve(root, '.' + u);
   if (!p.startsWith(root + path.sep) || !fs.existsSync(p) || !fs.statSync(p).isFile()) { res.writeHead(404); res.end('not found'); return; }
   res.writeHead(200, { 'Content-Type': MIME[path.extname(p)] || 'application/octet-stream' });
@@ -33,10 +33,11 @@ try {
   const page = await browser.newPage();
   await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 1 });
   await page.goto(base + '/shop.html', { waitUntil: 'domcontentloaded', timeout: 60000 });
-  const open = async () => {
-    await page.waitForSelector(`[data-qv="${ID}"]`, { timeout: 15000 });
-    await page.evaluate(id => document.querySelector(`[data-qv="${id}"]`).click(), ID);
-    await page.waitForFunction(() => { const d = document.getElementById('qv'); return d && (d.open || d.hasAttribute('open')); }, { timeout: 10000 });
+  const open = async (target = page) => {
+    await target.waitForFunction(() => !!window.__slCatalog, { timeout: 15000 });
+    await target.waitForSelector(`[data-qv="${ID}"]`, { timeout: 15000 });
+    await target.evaluate(id => document.querySelector(`[data-qv="${id}"]`).click(), ID);
+    await target.waitForFunction(() => { const d = document.getElementById('qv'); return d && (d.open || d.hasAttribute('open')); }, { timeout: 10000 });
   };
   const fire = (src, price) => page.evaluate((src, price) => {
     document.getElementById('qvcta').dispatchEvent(new CustomEvent('slbagvariant', { bubbles: true, detail: { image: location.origin + src, price, from: false, chosen: true } }));
@@ -63,6 +64,37 @@ try {
   const tapped = await page.evaluate(() => { const b = document.querySelector('#qvth button[data-src]'); if (!b) return null; b.click(); return b.getAttribute('data-src'); });
   await new Promise(r => setTimeout(r, 1600));
   if (tapped) assert.doesNotMatch(await shown(), /__slow\.png$/, 'a thumbnail tap is not overwritten by a slow colour photo');
+
+  const productPath = '/shop/products/' + ID;
+  const productLink = '#qv a[href="' + productPath + '"]';
+  await page.waitForSelector('#qvcta .slbag-inl button[data-add]');
+  const links = await page.$$(productLink);
+  assert.equal(links.length, 1, 'one full product link remains after the picker mounts');
+  const link = links[0];
+  assert.equal(await link.evaluate(el => el.textContent), 'View full product details');
+  assert.ok(await link.evaluate(el => el.getBoundingClientRect().height >= 44), 'product link has a 44 px touch target');
+  await link.focus();
+  const navigation = page.waitForNavigation();
+  await page.keyboard.press('Enter');
+  assert.equal((await navigation).status(), 200);
+  assert.equal(new URL(page.url()).pathname, productPath, 'keyboard opens the native product URL');
+
+  const fallback = await browser.newPage();
+  await fallback.setViewport({ width: 320, height: 568, deviceScaleFactor: 1 });
+  await fallback.setRequestInterception(true);
+  fallback.on('request', request => {
+    const url = new URL(request.url());
+    if (url.origin !== base || url.pathname === '/shop-variants.json' || url.pathname.endsWith('/shop-product')) {
+      return request.abort();
+    }
+    return request.continue();
+  });
+  await fallback.goto(base + '/shop.html', { waitUntil: 'domcontentloaded' });
+  await open(fallback);
+  assert.equal((await fallback.$$(productLink)).length, 1, 'the product link survives unavailable variant data');
+  assert.equal(await fallback.$eval(productLink, el => el.closest('[data-slbag-pick]')), null, 'the link stays outside the replaceable picker');
+  await fallback.close();
+  console.log("ok: native product link survives picker success and failure");
 
   console.log('ok: shop quick view keeps the latest photo (rapid switch, close/reopen' + (tapped ? ', thumbnail' : '') + ')');
 } finally {
