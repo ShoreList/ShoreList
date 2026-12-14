@@ -13,10 +13,16 @@
     }
     return field.type === 'hidden' && field.defaultValue === value;
   }
+  /* An offer link fills the form its own #anchor points to, so a page with two forms selects the right one. */
+  function formFor(link) {
+    var href = link.getAttribute('href') || '', target = href.charAt(0) === '#' && typeof d.getElementById === 'function' ? d.getElementById(href.slice(1)) : null;
+    if (target && target.hasAttribute && target.hasAttribute('data-bz-form')) return target;
+    return (target && target.querySelector && target.querySelector('[data-bz-form]')) || d.querySelector('[data-bz-form]');
+  }
   d.addEventListener('click', function (event) {
     var link = event.target.closest && event.target.closest('[data-bz-pick]');
     if (!link) return;
-    var form = d.querySelector('[data-bz-form]');
+    var form = formFor(link);
     if (!form || form.getAttribute('aria-busy') === 'true') return;
     var service = link.getAttribute('data-bz-pick');
     if (choose(form.elements.service, service)) {
@@ -34,7 +40,7 @@
   Array.prototype.forEach.call(d.querySelectorAll('[data-bz-form]'), function (form) {
     var status = form.querySelector('.bz-msg'), button = form.querySelector('button[type="submit"]');
     if (!status || !button || !form.elements.name || !form.elements.email) return;
-    var pending = null, sent = false, label = button.textContent;
+    var pending = null, sent = false, started = false, label = button.textContent;
     var fixedService = form.elements.service && form.elements.service.type === 'hidden' ? form.elements.service.value : null;
     form.setAttribute('method', 'post');
     form.setAttribute('action', ENDPOINT);
@@ -44,6 +50,12 @@
     /* Keep the HTML form's native POST and validation if enhancement is unavailable. */
     if (typeof fetch !== 'function' || typeof AbortController !== 'function') { form.noValidate = false; return; }
     form.noValidate = true;
+    /* Count the first edit of each form once, so started and accepted enquiries can be compared. No field values are sent. */
+    form.addEventListener('input', function () {
+      if (started || sent) return;
+      started = true;
+      track('business_enquiry_start', { form: 'business_inquiry', form_id: form.id || '', service: form.elements.service ? String(form.elements.service.value) : '', page: location.pathname });
+    });
     function say(text, focus) { status.textContent = text; if (focus) status.focus(); }
     function finish(attempt, accepted, text) {
       if (pending !== attempt) return;
@@ -56,7 +68,7 @@
       if (accepted) {
         sent = true;
         form.reset();
-        track('business_enquiry_request_accepted', { form: 'business_inquiry', service: attempt.service, page: location.pathname });
+        track('business_enquiry_request_accepted', { form: 'business_inquiry', form_id: form.id || '', service: attempt.service, page: location.pathname });
       }
       say(text, true);
     }

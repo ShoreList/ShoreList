@@ -58,7 +58,7 @@ function init(page = 'business', settings = {}) {
   };
   runInNewContext(sharedSubmit, context);
   runInNewContext(script, context);
-  return { elements, form, button, message, requests, events, attrs, focus: () => focused,
+  return { elements, form, button, message, requests, events, attrs, focus: () => focused, formListener: n => formListeners[n],
     fill() { elements.name.value = 'Synthetic QA'; elements.email.value = 'fixture@example.invalid'; },
     submit() { const event = { target: form, preventDefault() { prevents++; } }; for (const l of listeners) if (l.n === 'submit' && l.capture === true) l.callback(event); if (formListeners.submit) formListeners.submit(event); return prevents; },
     pick(value) { for (const l of listeners) if (l.n === 'click') l.callback({ target: { closest() { return { getAttribute() { return value; } }; } } }); },
@@ -78,7 +78,7 @@ for (const page of ['business', 'advertise']) {
     assert.match(form, /name="list" value="Business inquiry"/); assert.match(form, /data-sl-lead-managed="true"/); assert.match(form, /aria-atomic="true"/);
     assert.doesNotMatch(form, /\bchecked\b|name="(?:consent|newsletter)"/); assert.match(form, /mailto:rj@shorelist\.net/);
     const picks = [...html.matchAll(/data-bz-pick="([^"]+)"/g)].map(m => m[1]); assert.ok(picks.length);
-    if (page === 'business') assert.ok(picks.every(value => value === 'Spotlight founding pilot'));
+    if (page === 'business') assert.deepEqual([...new Set(picks)].sort(), ['Spotlight founding pilot', 'Spotlight test placement']);
     else { const options = init(page).elements.service.options.map(o => o.value); assert.ok(picks.every(value => options.includes(value))); }
     assert.doesNotMatch(html, /\$229|guaranteed views|auto-renew/i);
   });
@@ -300,3 +300,34 @@ for (const page of ['business', 'advertise', 'wilmington-nc-web-design', 'wilmin
     const existing = analyticsFixture(page, 'https://shorelist.net', { existingTag: true }); existing.load(); existing.pointer(); existing.timer(); existing.flushIdle(); assert.equal(existing.tags.length, 1); assert.equal(existing.tags[0].src, 'existing-tag-fixture');
   });
 }
+test('first edit of each form counts once as an enquiry start, with no field values', async () => {
+  const h = init('advertise'); h.pick('Mobile Enquiry Audit');
+  assert.equal(typeof h.formListener('input'), 'function');
+  h.elements.name.value = 'Synthetic QA'; h.formListener('input')(); h.formListener('input')();
+  const starts = h.events.filter(e => e[1] === 'business_enquiry_start');
+  assert.equal(starts.length, 1); assert.equal(starts[0][2].service, 'Mobile Enquiry Audit'); assert.equal(starts[0][2].page, '/advertise'); assert.equal(starts[0][2].form_id, 'enquire');
+  h.fill(); h.submit(); await tick(); h.formListener('input')();
+  assert.equal(h.events.filter(e => e[1] === 'business_enquiry_start').length, 1);
+  assert.doesNotMatch(JSON.stringify(h.events), /fixture@example\.invalid|Synthetic QA/);
+  const offSite = init('business', { origin: 'https://deploy-preview.example' }); offSite.formListener('input')();
+  assert.equal(offSite.events.length, 0);
+});
+test('an offer link selects the form its own anchor points to', () => {
+  const script = readFileSync(join(root, 'business.js'), 'utf8');
+  function fakeForm(id, service) {
+    const svc = { name: 'service', type: 'hidden', value: service, defaultValue: service };
+    return { id, elements: { service: svc, name: { focus() { focusedId = id; } }, email: {} }, getAttribute() { return null; }, hasAttribute(a) { return a === 'data-bz-form'; },
+      querySelector(q) { return q === 'input[name="name"]' ? this.elements.name : null; }, querySelectorAll() { return []; }, addEventListener() {}, setAttribute() {} };
+  }
+  let focusedId = ''; const events = [], clicks = [];
+  const pilot = fakeForm('enquire', 'Spotlight founding pilot'), single = fakeForm('test-placement-enquire', 'Spotlight test placement');
+  const section = { hasAttribute() { return false; }, querySelector(q) { return q === '[data-bz-form]' ? single : null; } };
+  const document = { body: { classList: { contains() { return false; } } }, addEventListener(n, cb) { if (n === 'click') clicks.push(cb); },
+    getElementById(id) { return id === 'test-placement' ? section : id === 'enquire' ? pilot : null; }, querySelector() { return pilot; }, querySelectorAll() { return []; } };
+  runInNewContext(script, { document, location: { origin: 'https://shorelist.net', pathname: '/business' }, gtag(...a) { events.push(a); }, setTimeout(cb) { cb(); } });
+  const link = (href, value) => ({ target: { closest() { return { getAttribute(a) { return a === 'href' ? href : value; } }; } } });
+  clicks[0](link('#test-placement', 'Spotlight test placement'));
+  assert.equal(focusedId, 'test-placement-enquire'); assert.deepEqual(events.map(e => e[2].service), ['Spotlight test placement']);
+  clicks[0](link('#enquire', 'Spotlight founding pilot'));
+  assert.equal(focusedId, 'enquire'); assert.equal(events.length, 2);
+});
