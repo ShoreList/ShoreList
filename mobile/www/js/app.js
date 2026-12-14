@@ -463,12 +463,12 @@ function youScreen() {
       <h2>Your reviews</h2>
       <p class="err" role="alert">${esc(you.msg)}</p>
       ${reviews}
-      ${canSignIn() ? `<h2>Account</h2><ul class="rows">
+      ${canSignIn() ? `<h2 id="you-account">Account</h2><ul class="rows">
         ${token ? youRow('data-you="signout"', 'Sign out', '') : ''}
         ${youRow('data-you="delete"', 'Delete account', 'Removes your reviews from ShoreList')}
       </ul>` : ''}
       <p class="note">Saved places and trips stay on this phone. Deleting the app without a backup loses them.</p>
-      <h2>About</h2>
+      <h2 id="you-about">About</h2>
       <ul class="rows">
         ${youRow(`data-href="${SITE}/how-we-verify"`, 'How reviews are checked', '')}
         ${youRow(`data-href="${SITE}/legal"`, 'Privacy and terms', '')}
@@ -841,7 +841,7 @@ function route(url) {
     const tab = alias[where] || where;
     if (tab === 'search') { go('search'); if (u.searchParams.get('q')) ask(u.searchParams.get('q')); }
     else if (tab === 'place' && u.searchParams.get('id')) { stack.length = 0; showDetail(placeScreen(u.searchParams.get('id'))); }
-    else if (tab === 'you') { stack.length = 0; showDetail(youScreen()); if (u.searchParams.get('step') === 'delete' && canSignIn()) showDetail(deleteScreen()); }
+    else if (tab === 'you') { stack.length = 0; showDetail(youScreen()); if (u.searchParams.get('step') === 'delete' && canSignIn()) showDetail(deleteScreen()); else if (u.searchParams.get('at') === 'account') $('#you-account, #you-about')?.scrollIntoView({ block: 'start' }); }
     else if (tab === 'trip' && u.searchParams.get('session')) {
       const trip = state.trips.find((x) => x.session === u.searchParams.get('session'));
       go('trips');

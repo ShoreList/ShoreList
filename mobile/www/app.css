@@ -187,9 +187,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .big{font:400 48px/52px var(--serif);margin:8px 0 4px}
 .pair{display:flex;flex-wrap:wrap;gap:0 28px}
 /* You */
-.yrow{display:flex!important;flex-direction:column;justify-content:center}
-.yrow .ym{font:400 17px/24px var(--sans)}
-.yrow .ys{font:400 13px/18px var(--sans);color:var(--muted)}
-.yrow:disabled{cursor:default}
+.rows .yrow{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px}
+.rows .yrow .ym{font:400 17px/24px var(--sans)}
+.rows .yrow .ys{font:400 13px/18px var(--sans);color:var(--muted)}
+.rows .yrow:disabled{cursor:default}
 .primary.danger{background:var(--signal);color:var(--sail)}
 @media (prefers-color-scheme:dark){.primary.danger{background:var(--error);color:var(--navy)}}
