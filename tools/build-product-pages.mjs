@@ -119,7 +119,9 @@ function page(i) {
       merchantReturnLink: `${SITE}/shipping-returns#returns`,
     };
   } else {
-    offer.shippingDetails = shipPolicy;
+    // A $0 shipping rate is only true when the piece alone reaches the $75 free shipping line. Below that the cost
+    // depends on the address, so no rate is claimed and search results do not show free delivery on a $48 tee.
+    if (price >= 75) offer.shippingDetails = shipPolicy;
     offer.hasMerchantReturnPolicy = returnPolicy;
   }
   if (skuRow) offer.sku = String(skuRow.id);
@@ -273,8 +275,8 @@ function page(i) {
     : (i.digital ? '<p class="pp-ai">Cover illustration is AI-generated. The text was researched and written with AI assistance and checked against the cited sources.</p>' : '');
   const designText = designEssay({ name: i.name, townName, townBlurb: TOWN[0], facts, house: !!i.house, maker: makerOf(i), about: i.about, digital: !!i.digital });
   const designWords = designWordCount(designText);
-  // Gear and Home pieces with their own `about` copy are held to 90 words of specific text rather than padded to 150.
-  const designMin = (i.house && i.about) || i.digital ? 90 : 150;
+  // Every piece is held to 90 words of specific text, never padded with specs or shipping terms the page already shows.
+  const designMin = 90;
   if (designWords < designMin || designWords > 250) throw new Error(handle + ' design words ' + designWords);
   return `<!DOCTYPE html>
 <html lang="en">

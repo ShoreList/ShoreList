@@ -121,7 +121,10 @@ jobs:
           shoot_url "you" you-light
           xcrun simctl ui "$DEVICE" appearance dark
           shoot_url "you" you-dark
+          # One hidden reviewer, stored the way a report stores it, so You shows the Hidden reviewers row.
+          xcrun simctl spawn "$DEVICE" defaults write net.shorelist.app CapacitorStorage.blockedAuthors -string '["shotTag00000000000000a"]'
           shoot_url "you?at=account" you-account-dark
+          shoot_url "place?id=wilmington-walking-tours&report=shot0001" report-dark
           shoot_url "you?step=delete" you-delete-dark
           # The page's console, as Capacitor logs it, for anything the shots can't show.
           xcrun simctl spawn "$DEVICE" log show --last 5m --style compact --predicate 'process == "App"' | grep -E "⚡️|ShoreNav|error" | tail -n 80 || true

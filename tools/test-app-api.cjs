@@ -207,6 +207,27 @@ test('booking goes through the existing checkout and a paid visit marks the revi
   assert.equal(after.body.review.verifiedVisit, true);
 });
 
+test('a reporter can hide every review by that author, and only on their own phone', async () => {
+  storeFor = memStores();
+  const a = await call('POST', 'reviews', { placeId: 'kure-beach', rating: 1, text: 'Rude staff and a rude experience overall, would not go back.' }, { authorization: token('rude') });
+  await call('POST', 'reviews', { placeId: 'carolina-beach', rating: 2, text: 'Crowded and loud all afternoon, not what we hoped for.' }, { authorization: token('rude') });
+  await call('POST', 'reviews', { placeId: 'kure-beach', rating: 5, text: GOOD }, { authorization: token('kind') });
+  const own = await call('POST', 'reviews/' + a.body.review.id + '/report', { placeId: 'kure-beach' }, { authorization: token('rude') });
+  assert.equal(own.status, 400, 'no reporting your own review');
+  const rep = await call('POST', 'reviews/' + a.body.review.id + '/report', { placeId: 'kure-beach' }, { authorization: token('blocker') });
+  assert.equal(rep.status, 202);
+  assert.match(rep.body.block, /^[A-Za-z0-9_-]{22}$/);
+  const again = await call('POST', 'reviews/' + a.body.review.id + '/report', { placeId: 'kure-beach' }, { authorization: token('blocker') });
+  assert.equal(again.body.block, rep.body.block, 'a repeat report gets the same tag and counts once');
+  const hidden = await call('GET', 'places/kure-beach?hide=' + rep.body.block);
+  assert.equal(hidden.body.reviews.length, 1);
+  assert.equal(hidden.body.reviews[0].rating, 5, 'the other person still shows');
+  assert.equal((await call('GET', 'places/carolina-beach?hide=' + rep.body.block)).body.reviews.length, 0, 'their reviews elsewhere hide too');
+  assert.equal((await call('GET', 'places/kure-beach')).body.reviews.length, 2, 'everyone else still sees both');
+  assert.equal((await call('GET', 'places/kure-beach?hide=not-a-tag,' + 'x'.repeat(40))).body.reviews.length, 2, 'junk tags are ignored');
+  assert.ok(!JSON.stringify(hidden.body).includes(rep.body.block), 'reviews never carry the tag');
+});
+
 test('members see their own reviews and can delete their account and everything tied to it', async () => {
   storeFor = memStores();
   const admin = { 'x-admin-key': 'owner-pass' };

@@ -27,7 +27,7 @@ const store = {
   },
 };
 
-const state = { market: 'wilmington-nc', town: '', feed: null, index: null, places: [], saved: [], exploreSeg: 'do', listSeg: 'beaches', tripsSeg: 'upcoming', tours: new Map(), mine: {}, guest: {}, trips: [] };
+const state = { market: 'wilmington-nc', town: '', feed: null, index: null, places: [], saved: [], exploreSeg: 'do', listSeg: 'beaches', tripsSeg: 'upcoming', tours: new Map(), mine: {}, guest: {}, trips: [], blocked: [] };
 const platform = cap && cap.getPlatform ? cap.getPlatform() : 'web';
 
 function open(url) {
@@ -300,7 +300,7 @@ function placeScreen(id) {
   scr.after = () => {
     if (scr.loading || scr.reviews != null) return;
     scr.loading = true;
-    getJSON(`${API}/places/${encodeURIComponent(id)}?city=${encodeURIComponent(state.market)}`).then((j) => {
+    getJSON(`${API}/places/${encodeURIComponent(id)}?city=${encodeURIComponent(state.market)}${hideQuery()}`).then((j) => {
       scr.loading = false;
       if (j?.place) { const i = state.places.findIndex((x) => x.id === id); if (i >= 0) state.places[i] = Object.assign({}, state.places[i], j.place); }
       if (j?.reviews) scr.reviews = j.reviews;
@@ -467,6 +467,7 @@ function youScreen() {
         ${token ? youRow('data-you="signout"', 'Sign out', '') : ''}
         ${youRow('data-you="delete"', 'Delete account', 'Removes your reviews from ShoreList')}
       </ul>` : ''}
+      ${state.blocked.length ? `<ul class="rows">${youRow('data-you="unblock"', 'Hidden reviewers', `${plural(state.blocked.length, 'person', 'people')} hidden on this phone. Tap to show them again.`)}</ul>` : ''}
       <p class="note">Saved places and trips stay on this phone. Deleting the app without a backup loses them.</p>
       <h2 id="you-about">About</h2>
       <ul class="rows">
@@ -474,6 +475,41 @@ function youScreen() {
         ${youRow(`data-href="${SITE}/legal"`, 'Privacy and terms', '')}
       </ul>
       ${state.version ? `<p class="note">ShoreList ${esc(state.version)}</p>` : ''}`;
+  };
+  return scr;
+}
+// Blocking (App Store guideline 1.2): a report returns an opaque tag for that review's author.
+// The tags stay on this phone and ride along when reviews load, so the server leaves that person out.
+function hideQuery() { return state.blocked.length ? `&hide=${state.blocked.map(encodeURIComponent).join(',')}` : ''; }
+function reportScreen(reviewId, placeId) {
+  const scr = { msg: '', busy: false };
+  scr.render = () => `<p class="eyebrow">Review</p><h1>Report this review?</h1>
+    <p class="lede">A person at ShoreList reads every reported review. Three reports take a review down until it's checked.</p>
+    <p class="note">You also won't see reviews from this person again on this phone. You can undo that from You.</p>
+    <p class="err" role="alert">${esc(scr.msg)}</p>
+    <button type="button" class="primary danger" data-you="confirm"${scr.busy ? ' disabled' : ''}>${scr.busy ? 'Reporting' : 'Report and hide'}</button>
+    <button type="button" class="more" data-back>Cancel</button>`;
+  scr.confirm = async () => {
+    scr.busy = true; scr.msg = ''; drawDetail();
+    let auth;
+    try { auth = await ensureToken(); } catch { auth = null; }
+    if (!auth) { scr.busy = false; scr.msg = 'Reporting uses Sign in with Apple, so each person counts once.'; return drawDetail(); }
+    const r = await postJSON(`reviews/${encodeURIComponent(reviewId)}/report`, { city: state.market, placeId }, auth);
+    scr.busy = false;
+    if (r.status === 202) {
+      if (r.body.block && !state.blocked.includes(r.body.block)) {
+        state.blocked = [r.body.block, ...state.blocked].slice(0, 100);
+        await store.set('blockedAuthors', JSON.stringify(state.blocked));
+      }
+      tap();
+      stack.pop();
+      const ps = top0();
+      if (ps && 'reviews' in ps) { ps.reviews = null; ps.loading = false; ps.flash = "Reported. You won't see this person's reviews again."; }
+      return drawDetail();
+    }
+    if (r.status === 401) token = null;
+    scr.msg = r.body.error || 'That did not go through. Please try again.';
+    drawDetail();
   };
   return scr;
 }
@@ -755,6 +791,7 @@ document.addEventListener('click', async (e) => {
     if (k === 'reviews') return loadMine();
     if (k === 'signout') { token = null; you.reviews = null; you.msg = ''; return drawDetail(); }
     if (k === 'delete') return showDetail(deleteScreen());
+    if (k === 'unblock') { state.blocked = []; await store.set('blockedAuthors', '[]'); return drawDetail(); }
     if (k === 'confirm' && top0()?.confirm) return top0().confirm();
     return;
   }
@@ -776,13 +813,7 @@ document.addEventListener('click', async (e) => {
   if (rp) {
     tap();
     if (!canSignIn()) { rp.textContent = 'Sign in on iPhone to report'; rp.disabled = true; return; }
-    let auth;
-    try { auth = await ensureToken(); } catch { auth = null; }
-    if (!auth) return;
-    const r = await postJSON(`reviews/${encodeURIComponent(rp.dataset.report)}/report`, { city: state.market, placeId: rp.dataset.placeId }, auth);
-    rp.textContent = r.status === 202 ? 'Reported. Thank you.' : r.body.error || 'That did not go through.';
-    rp.disabled = true;
-    return;
+    return showDetail(reportScreen(rp.dataset.report, rp.dataset.placeId));
   }
   const s = e.target.closest('[data-save]');
   if (s) {
@@ -832,7 +863,7 @@ $('#placeSheet').addEventListener('close', async () => {
 });
 
 // Deep links from widgets, the watch and Siri: shorelist://ask?q=..., shorelist://today,
-// shorelist://place?id=..., shorelist://book?tour=...&place=..., shorelist://trip?session=..., shorelist://you
+// shorelist://place?id=...(&report=reviewId), shorelist://book?tour=...&place=..., shorelist://trip?session=..., shorelist://you
 function route(url) {
   try {
     const u = new URL(url);
@@ -840,7 +871,7 @@ function route(url) {
     const alias = { ask: 'search', saved: 'trips' };
     const tab = alias[where] || where;
     if (tab === 'search') { go('search'); if (u.searchParams.get('q')) ask(u.searchParams.get('q')); }
-    else if (tab === 'place' && u.searchParams.get('id')) { stack.length = 0; showDetail(placeScreen(u.searchParams.get('id'))); }
+    else if (tab === 'place' && u.searchParams.get('id')) { stack.length = 0; showDetail(placeScreen(u.searchParams.get('id'))); if (u.searchParams.get('report') && canSignIn()) showDetail(reportScreen(u.searchParams.get('report'), u.searchParams.get('id'))); }
     else if (tab === 'you') { stack.length = 0; showDetail(youScreen()); if (u.searchParams.get('step') === 'delete' && canSignIn()) showDetail(deleteScreen()); else if (u.searchParams.get('at') === 'account') $('#you-account, #you-about')?.scrollIntoView({ block: 'start' }); }
     else if (tab === 'trip' && u.searchParams.get('session')) {
       const trip = state.trips.find((x) => x.session === u.searchParams.get('session'));
@@ -896,6 +927,7 @@ let launchOpen = '';
     console.info('ShoreNav not registered; native =', native);
   }
   state.market = (await store.get('market')) || state.market;
+  try { const b = JSON.parse((await store.get('blockedAuthors')) || '[]'); state.blocked = Array.isArray(b) ? b.filter((t) => /^[A-Za-z0-9_-]{22}$/.test(t)).slice(0, 100) : []; } catch { state.blocked = []; }
   state.town = (await store.get('town')) || '';
   try { state.saved = JSON.parse((await store.get('saved')) || '[]'); } catch { state.saved = []; }
   try { state.mine = JSON.parse((await store.get('myReviews')) || '{}'); } catch { state.mine = {}; }
