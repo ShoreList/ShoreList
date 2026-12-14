@@ -115,7 +115,7 @@
     if (!why.length) why.push('Calm, easy conditions');
     /* When the only reason for yellow is that no lifeguard is on duty, say that instead of calling it a moderate hazard */
     var onlyOff = lvl === 1 && off && why.length === 1;
-    if (onlyOff) why.unshift('Calm, easy conditions');
+    if (onlyOff) why.unshift(d.waterF != null && d.waterF < 65 ? 'Calm surf and wind' : 'Calm, easy conditions');
     return { level: ['green', 'yellow', 'red'][lvl], label: ['Green flag', 'Yellow flag', 'Red flag'][lvl], meaning: onlyOff ? (off === 'season' ? 'Outside lifeguard season' : 'No lifeguards on duty') : ['Low hazard', 'Moderate hazard', 'High hazard'][lvl], why: why, off: off, offWhy: off ? OFF[off] : null, onlyOff: !!onlyOff, rip: risk, ripSrc: ripSrc, alert: nws || nwsY || null, incomplete: gaps.length > 0 };
   }
   /* Between sunset and sunrise no lifeguards are on the stands. Without sun times, fall back to 6 PM to 7 AM so the check never turns off. */
@@ -190,7 +190,7 @@
     if (dark && lv !== 'red') return 'It is dark at ' + nm + ' now and no lifeguards are on duty, so stay out of the water until morning.' + alsoAlert + (cold && wf ? ' The water is ' + wf + '.' : '');
     if (dark) return 'It is dark at ' + nm + ' and the water is rough (' + why + '), so stay out of it until morning and keep to the sand.' + (cold && wf ? ' The water is ' + wf + ' as well.' : '');
     if (d.flag.incomplete && lv !== 'red') return 'Some live readings are missing right now, so this is not a full estimate. Go by the flags posted on the beach and the National Weather Service Wilmington beach forecast.';
-    if (d.alertsChecked === false && lv !== 'red' && d.flag.why.length === 1) return 'Official National Weather Service alerts could not be checked just now, so this is not a full estimate. Go by the flags posted on the beach.';
+    if (d.alertsChecked === false && lv !== 'red' && d.flag.why.filter(function (x) { return x !== d.flag.offWhy; }).length === 1) return 'Official National Weather Service alerts could not be checked just now, so this is not a full estimate. Go by the flags posted on the beach.' + (off ? g : '');
     if (lv === 'red') return ['Stay out of the water today (' + why + '). Keep to the sand.', 'Not a swim day here (' + why + '). A walk along the strand is the better plan.', 'Rough at Kure today (' + why + '). Watch from the pier or the sand.'][i] + (cold && wf ? ' The water is ' + wf + ' as well.' : '');
     /* Below 60°F the water itself is the hazard, so the yellow text says so instead of inviting a swim */
     var cwhy = /^cold water/.test(why) ? '' : ' (' + why + ')';
