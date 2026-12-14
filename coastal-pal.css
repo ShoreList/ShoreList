@@ -81,13 +81,13 @@ body:has(.cpal) .slg-panel{left:16px;right:auto}
   .cpal{right:12px;bottom:12px}
   .cpal-launch,.cpal-btn,.cpal-fig,.cpal-fig img{width:68px;height:68px}
   .cpal-panel{left:12px;right:12px;width:auto;bottom:92px;max-height:min(520px,calc(100dvh - 92px - 88px))}
+  .cpal-status{flex:1 0 100%;text-align:center}
+  .cpal-head button{flex:1 1 0;min-width:0;padding:0 6px;font-size:.72rem}
 }
 @media(max-width:480px){
   .cpal-panel{left:12px;right:12px;width:auto}
   .cpal-head{padding:12px}
   .cpal-head h2{font-size:1.12rem}
-  .cpal-status{flex:1 0 100%;text-align:center}
-  .cpal-head button{flex:1 1 0;min-width:0;padding:0 6px;font-size:.72rem}
   .cpal-form{flex-wrap:wrap}
   .cpal-form input{flex:1 0 100%}
   .cpal-form button{flex:1}
