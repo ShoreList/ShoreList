@@ -408,6 +408,7 @@ for (const [from, to] of [
   ['A framed print of the hand-lettered sign that says \u201cNo shoes. No shirt. No problem.\u201d over the bar at the old Kure Beach pier, printed on cotton rag paper and framed in natural oak for the beach house.', 'A framed print of the hand-lettered sign that says \u201cNo shoes. No shirt. No problem.\u201d over the bar at the old Kure Beach pier.'],
   ['A '.repeat(35) + 'tee for anyone who loves the island as much as we do', 'A '.repeat(35) + 'tee for anyone who loves the island as much as we do.'],
   ['Salt air and slow mornings\u2026', 'Salt air and slow mornings\u2026'],
+  ['A printed throw pillow with the Airlie Oak, 18" square, on warm ivory. Spot clean only, with a hidden zipper and a soft down-alternative insert for the porch swing or the window seat on cool nights.', 'A printed throw pillow with the Airlie Oak, 18" square, on warm ivory.'],
   [tidySizes(towel?.meta || ''), 'A flat woven Turkish peshtemal in off-white cotton and linen with a fine charcoal pinstripe and hand-knotted fringe, woven in Antioch, Turkey.'],
 ]) if (fitLine(from) !== to) bad(`fitLine(${JSON.stringify(from)}) gave ${JSON.stringify(fitLine(from))}, expected ${JSON.stringify(to)}`);
 // Never over 180 characters, whatever the input, with a space or a period at each spot near the limit.

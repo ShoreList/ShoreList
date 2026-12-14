@@ -12,7 +12,8 @@ const SHORT = new RegExp(`\\b(?:${SHORT_WORDS}|ft|oz|lb|lbs)$`);
 const TAIL = new RegExp(`\\s+(?:and|or|but|nor|not|no|with|without|the|a|an|of|in|into|for|to|on|over|by|at|from|than|as|that|who|which|is|are|be|do|does|did|will|can|would|should|its|their|your|our|this|these|near|toward|through|past|around|about|under|between|within|like|per|very|never|only|&|${SHORT_WORDS})$`);
 const MIN = 60;
 
-const open = (t) => (t.split('(').length - t.split(')').length) > 0 || (t.split('"').length - 1) % 2 === 1 || (t.split('\u201c').length - t.split('\u201d').length) > 0;
+// A straight quote right after a digit is an inch mark (18" square), not a quote.
+const open = (t) => (t.split('(').length - t.split(')').length) > 0 || (t.replace(/(\d)"/g, '$1').split('"').length - 1) % 2 === 1 || (t.split('\u201c').length - t.split('\u201d').length) > 0;
 
 export function fitLine(s, max = 180) {
   s = String(s || '').trim();
