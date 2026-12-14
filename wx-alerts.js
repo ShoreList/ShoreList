@@ -70,3 +70,17 @@
     box.appendChild(document.createTextNode(' for watches and warnings.'));
   });
 })();
+/* On this page nav: mark the section in view so the sticky bar on phones shows where you are */
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.wx-jump a[href^="#"]'));
+  if (!links.length || !('IntersectionObserver' in window)) return;
+  var map = {}, seen = {};
+  links.forEach(function (a) { var t = document.getElementById(a.getAttribute('href').slice(1)); if (t) map[t.id] = a; });
+  function set(id) { links.forEach(function (a) { if (map[id] === a) { a.setAttribute('aria-current', 'true'); if (a.scrollIntoView && window.innerWidth < 900) a.parentNode.scrollTo({ left: a.offsetLeft - 16, behavior: 'smooth' }); } else a.removeAttribute('aria-current'); }); }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { seen[e.target.id] = e.isIntersecting ? e.boundingClientRect.top : null; });
+    var best = null, bt = Infinity; Object.keys(seen).forEach(function (k) { if (seen[k] != null && seen[k] < bt) { bt = seen[k]; best = k; } });
+    if (best) set(best);
+  }, { rootMargin: '-130px 0px -55% 0px' });
+  Object.keys(map).forEach(function (id) { io.observe(document.getElementById(id)); });
+})();

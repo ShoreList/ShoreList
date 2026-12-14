@@ -412,3 +412,18 @@ body.sl-std .wx-hero .now .t{font-size:clamp(64px,9vw,96px)!important}
 body.sl-std .ev-hero .ev-eye{text-shadow:0 1px 14px rgba(14,31,51,.75),0 0 2px rgba(14,31,51,.5)}
 @media (max-width:899px){body.sl-std .fq-wrap>.sl-toc{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);padding-right:48px}}
 @media (max-width:420px){body.sl-std .wx-sec .day{grid-template-columns:44px 24px minmax(0,1fr) auto;gap:8px}body.sl-std .wx-sec .day .bar{display:none}body.sl-std .wx-sec .day .rg{grid-template-columns:auto auto}}
+.wx-sec .bw-shared{grid-column:1/-1;margin:0;padding:14px 18px;border-left:4px solid #B8342B;background:#F4F1EA;color:#0E1F33;font-size:.9375rem;line-height:1.5}
+.wx-sec .bw-shared.fl-yellow{border-left-color:#C99A2E}.wx-sec .bw-shared.fl-green{border-left-color:#2F7D4F}
+.wx-sec .bw-tabs{display:none}
+.wx-sec .tide-hl{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px 16px;font-size:.875rem;color:#0E1F33}
+.wx-sec .tide-hl li{display:flex;gap:8px;align-items:baseline}.wx-sec .tide-hl li b{font-weight:600;min-width:2.6em}.wx-sec .tide-hl li span{color:#3E4A58;font-size:.8125rem}
+.wx-sec .tide-hl li.past{opacity:.6}
+.wx-sec .tide-key{margin:8px 0 0;font-size:.75rem;color:#4A5563}
+@media (min-width:900px){.wx-sec .bw-tide .tide-svg{grid-row:1/6}.wx-sec .bw-tide .tide-hl{grid-column:1;grid-row:4;grid-template-columns:1fr 1fr}.wx-sec .bw-tide .tide-key{grid-column:1;grid-row:5;align-self:start}}
+@media (max-width:640px){
+.wx-sec .bw-tabs{grid-column:1/-1;display:flex;gap:6px}
+.wx-sec .bw-tabs button{flex:1;min-height:44px;border:1px solid rgba(14,31,51,.2);background:transparent;color:#0E1F33;font:500 .9375rem 'DM Sans',system-ui,sans-serif;border-radius:2px;cursor:pointer}
+.wx-sec .bw-tabs button[aria-pressed="true"]{background:#0E1F33;color:#F4F1EA;border-color:#0E1F33}
+.wx-sec .bw[data-bw-sel] .bwc{display:none}
+.wx-sec .bw[data-bw-sel="wrightsville"] .bwc[data-b="wrightsville"],.wx-sec .bw[data-bw-sel="carolina"] .bwc[data-b="carolina"],.wx-sec .bw[data-bw-sel="kure"] .bwc[data-b="kure"]{display:flex}
+}
