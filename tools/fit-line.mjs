@@ -4,7 +4,7 @@
 // A line that already fits and has an ending stays as it is. One with no ending
 // gains a period, dropping only a dangling word like "and", or its last word when
 // it is exactly at the limit.
-const SHORT_WORDS = 'St|Ft|Mt|Dr|Mr|Mrs|Ms|Jr|Sr|No|Ave|Rd|Blvd|Hwy|vs|approx|ca';
+const SHORT_WORDS = 'St|Ft|Mt|Dr|Mr|Mrs|Ms|Jr|Sr|Capt|No|Ave|Rd|Blvd|Hwy|vs|approx|Approx|ca|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec';
 // Lowercase units like "6 ft." are short forms too, but a line may still end on them.
 const SHORT = new RegExp(`\\b(?:${SHORT_WORDS}|ft|oz|lb|lbs)$`);
 // Words a trimmed line should not end on (lowercase only, so "Size A" stays),
@@ -27,8 +27,8 @@ export function fitLine(s, max = 180) {
     if (stop > max) break;
     const before = s.slice(0, m.index);
     if (m[0][0] === '.' && SHORT.test(before)) continue;
-    // Dotted short forms like "N.C." or "U.S." never end a sentence.
-    if (m[0][0] === '.' && /\.\p{Lu}$/u.test(before)) continue;
+    // Dotted short forms like "N.C.", "U.S." or "p.m." never end a sentence.
+    if (m[0][0] === '.' && /\.\p{L}$/u.test(before)) continue;
     if (m[0][0] === '.' && /(?:^|\s)\p{Lu}$/u.test(before) && (/^\s+\p{Lu}\./u.test(s.slice(stop)) || /(?:^|\s)\p{Lu}\.\s+\p{Lu}$/u.test(before))) continue;
     end = stop;
   }
