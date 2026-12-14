@@ -100,3 +100,32 @@ body:has(.cpal) .slg-panel{left:16px;right:auto}
   .cpal-dots i{opacity:1}
   .cpal-wave i{transform:none}
 }
+/* Liquid Glass, matching luxe.css (#684): navy glass header, frosted ivory sheet,
+   spring open and press. Solid fallbacks for no backdrop-filter, reduced
+   transparency and forced colors; motion off under reduced motion. */
+.cpal-panel{transform-origin:100% 100%;animation:cpalSheet .42s var(--lg-spring,cubic-bezier(.32,1.28,.54,1)) both}
+.cpal-head{box-shadow:inset 0 1px 0 rgba(255,255,255,.09),inset 0 -1px 0 rgba(217,199,163,.16)}
+.cpal-msg.bot{box-shadow:0 1px 2px rgba(14,31,51,.06)}
+.cpal-chips button,.cpal-form button,.cpal-head button{transition:background .15s,border-color .15s,transform .18s var(--lg-quick,cubic-bezier(.2,.8,.2,1))}
+.cpal-chips button:active,.cpal-form button:active,.cpal-head button:active{transform:scale(.96)}
+.cpal-card:active{transform:scale(.985)}
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+  .cpal-panel{background:rgba(244,241,234,.9);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 28px 64px rgba(8,18,32,.28)}
+  .cpal-head{background:rgba(14,31,51,.94)}
+  .cpal-msg.bot,.cpal-card{background:rgba(255,255,255,.82)}
+  .cpal-launch::after{background:rgba(14,31,51,.9);-webkit-backdrop-filter:blur(12px) saturate(160%);backdrop-filter:blur(12px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.09)}
+}
+@media(prefers-reduced-transparency:reduce){
+  .cpal-panel{background:#F4F1EA;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .cpal-head{background:#0E1F33}
+  .cpal-msg.bot,.cpal-card{background:#fff}
+  .cpal-chips,.cpal-launch::after{-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+@media(forced-colors:active){
+  .cpal-panel,.cpal-chips,.cpal-launch::after{-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+}
+@keyframes cpalSheet{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){
+  .cpal-panel{animation:none}
+  .cpal-chips button:active,.cpal-form button:active,.cpal-head button:active,.cpal-card:active{transform:none}
+}
