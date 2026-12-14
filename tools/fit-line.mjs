@@ -1,26 +1,33 @@
 // Gift card lines end on a whole sentence, never partway through one.
-// A period ends a sentence only at the end of the text, or before a space and
-// a capital letter, digit or quote, and never after a short form like "St."
-const SHORT = /\b(?:St|Ft|Mt|Dr|Mr|Mrs|Ms|Jr|Sr|No|Ave|Rd|Blvd|Hwy|vs|approx|ca)$/;
-// Words a trimmed line should not end on (lowercase only, so "Size A" stays).
-const TAIL = /\s+(?:and|or|but|nor|with|the|a|an|of|in|into|for|to|on|over|by|at|from|than|as|that|who|which|is|are|&)$/;
+// A period ends a sentence only before a space and a capital letter, digit
+// or quote, never after a short form like "St." or an initial like "J. R.".
+const SHORT_WORDS = 'St|Ft|Mt|Dr|Mr|Mrs|Ms|Jr|Sr|No|Ave|Rd|Blvd|Hwy|vs|approx|ca';
+const SHORT = new RegExp(`\\b(?:${SHORT_WORDS})$`);
+// Words a trimmed line should not end on (lowercase only, so "Size A" stays),
+// and short forms, so a line never ends "near Ft."
+const TAIL = new RegExp(`\\s+(?:and|or|but|nor|not|no|with|without|the|a|an|of|in|into|for|to|on|over|by|at|from|than|as|that|who|which|is|are|be|do|does|did|will|can|would|should|its|their|your|our|this|these|near|toward|through|past|around|about|under|between|within|like|per|very|&|${SHORT_WORDS})$`);
 const MIN = 60;
+
+const open = (t) => (t.split('(').length - t.split(')').length) > 0 || (t.split('"').length - 1) % 2 === 1;
 
 export function fitLine(s, max = 180) {
   s = String(s || '').trim();
   if (s.length <= max) return s;
   let end = -1;
-  for (const m of s.matchAll(/[.!?]["')\]]?(?=$|\s+["'(\[]?[A-Z0-9])/g)) {
+  for (const m of s.matchAll(/[.!?]["')\]]?(?=\s+["'(\[]?[\p{Lu}0-9])/gu)) {
     const stop = m.index + m[0].length;
     if (stop > max) break;
-    if (m[0][0] === '.' && SHORT.test(s.slice(0, m.index))) continue;
+    const before = s.slice(0, m.index);
+    if (m[0][0] === '.' && SHORT.test(before)) continue;
+    if (m[0][0] === '.' && /(?:^|\s)\p{Lu}$/u.test(before) && (/^\s+\p{Lu}\./u.test(s.slice(stop)) || /(?:^|\s)\p{Lu}\.\s+\p{Lu}$/u.test(before))) continue;
     end = stop;
   }
   if (end >= MIN) return s.slice(0, end);
-  // No whole sentence fits: end at the last clause break, else at a word,
-  // leaving room for the period.
+  // No whole sentence fits: end at the last clause break outside brackets and
+  // quotes, else at a word, leaving room for the period.
   let out = s.slice(0, max - 1);
-  const comma = out.lastIndexOf(', ');
+  let comma = out.lastIndexOf(', ');
+  while (comma >= MIN && open(out.slice(0, comma))) comma = out.lastIndexOf(', ', comma - 1);
   if (comma >= MIN) out = out.slice(0, comma);
   else {
     const sp = out.lastIndexOf(' ');
