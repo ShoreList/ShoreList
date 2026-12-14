@@ -88,6 +88,7 @@ body[data-cat="walking-tours"] > nav[aria-label="Primary"] {
 }
 .ev-month-picker a:focus-visible {
   outline: 2px solid #0e1f33;
+  outline-color: #0e1f33 !important; /* Override the shared gold navigation focus on this light panel. */
   outline-offset: 2px;
 }
 .hv-mo > h2[id^="mo-"] { scroll-margin-top: 7rem; }
@@ -105,5 +106,5 @@ body[data-cat="walking-tours"] > nav[aria-label="Primary"] {
 }
 @media (forced-colors: active) {
   .ev-month-picker a:focus-visible,
-  .hv-mo > h2[id^="mo-"]:target { outline-color: Highlight; }
+  .hv-mo > h2[id^="mo-"]:target { outline-color: Highlight !important; }
 }
