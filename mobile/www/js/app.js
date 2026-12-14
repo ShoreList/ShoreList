@@ -187,7 +187,7 @@ function tripRow(t) {
   const tour = state.tours.get(t.tour);
   return `<li><button type="button" class="trip" data-trip="${esc(t.session)}">
     <span class="when">${esc(t.slot)}</span>
-    <span class="what">${esc(tour?.title || 'Your booking')}</span>
+    <span class="what">${esc(tour?.business || 'Your booking')}</span>
     <span class="sub">${esc(longDate(t.date))} · ${t.party} ${t.party === 1 ? 'guest' : 'guests'}${t.paid ? '' : ' · Checkout not finished'}</span>
   </button></li>`;
 }
@@ -477,8 +477,7 @@ function openedScreen(trip) {
     <p class="lede">${esc(longDate(trip.date))} at ${esc(trip.slot)} · ${trip.party} ${trip.party === 1 ? 'guest' : 'guests'}</p>
     ${scr.state === 'unpaid' ? '<p>Not paid yet. Nothing has been charged.</p>' : scr.state === 'offline' ? '<p class="err">We could not check your booking. Check your connection and try again.</p>' : '<p>Once you pay, your booking shows here and in Trips. Stripe emails the receipt.</p>'}
     <button type="button" class="primary" data-href="${esc(trip.url)}">Open checkout again</button>
-    <button type="button" class="more" data-check>I've paid, check again</button>
-    <button type="button" class="more" data-done>Done</button>`;
+    <div class="pair"><button type="button" class="more" data-check>I've paid, check again</button><button type="button" class="more" data-done>Done</button></div>`;
   scr.check = async () => {
     scr.state = 'checking'; drawDetail();
     const r = await checkTrip(trip);
@@ -495,17 +494,18 @@ function confirmedScreen(trip) {
   const p = placeById(trip.place);
   const meet = meetingNote(t?.note);
   const scr = { msg: '' };
-  scr.render = () => `<p class="eyebrow">Booked · ${esc(t?.business || 'ShoreList')}</p>
+  const paid = Number.isFinite(trip.amount) ? `Paid ${moneyExact(trip.amount)}. ` : '';
+  const host = t?.title && t?.operator ? `${t.title} for ${t.operator}.` : t?.operator ? `${t.operator} hosts this tour.` : '';
+  scr.render = () => `<p class="eyebrow">Booked · ${esc(t?.operator || 'ShoreList')}</p>
     <h1>You're booked.</h1>
-    <p class="lede">${esc(t?.title || '')}</p>
+    <p class="lede">${esc(t?.business || '')}</p>
     <p class="big">${esc(trip.slot)}</p>
-    <p class="facts">${esc(longDate(trip.date))} · ${trip.party} ${trip.party === 1 ? 'guest' : 'guests'}${Number.isFinite(trip.amount) ? ` · Paid ${esc(moneyExact(trip.amount))}` : ''}</p>
+    <p class="facts">${esc(longDate(trip.date))} · ${trip.party} ${trip.party === 1 ? 'guest' : 'guests'}</p>
     ${meet ? `<p>${esc(meet)}</p>` : ''}
-    <p class="note">Stripe emails your receipt. ${esc(t?.operator ? `${t.operator} hosts this tour.` : '')}</p>
+    <p class="note">${esc(`${paid}Stripe emails your receipt. ${host}`.trim())}</p>
     <button type="button" class="primary" data-calendar>Add to Calendar</button>
     ${scr.msg ? `<p class="ok" role="status">${esc(scr.msg)}</p>` : ''}
-    ${p ? `<button type="button" class="more" data-href="${esc(mapsUrl(p, platform))}">Directions</button>` : ''}
-    <button type="button" class="more" data-done>Done</button>`;
+    <div class="pair">${p ? `<button type="button" class="more" data-href="${esc(mapsUrl(p, platform))}">Directions</button>` : ''}<button type="button" class="more" data-done>Done</button></div>`;
   scr.calendar = async () => {
     const ev = calendarEvent(trip, t, p);
     if (P.ShoreCalendar) {
@@ -709,7 +709,8 @@ function route(url) {
     else if (tab === 'place' && u.searchParams.get('id')) { stack.length = 0; showDetail(placeScreen(u.searchParams.get('id'))); }
     else if (tab === 'trip' && u.searchParams.get('session')) {
       const trip = state.trips.find((x) => x.session === u.searchParams.get('session'));
-      if (trip) { stack.length = 0; showDetail(trip.paid ? confirmedScreen(trip) : openedScreen(trip)); } else go('trips');
+      go('trips');
+      if (trip) showDetail(trip.paid ? confirmedScreen(trip) : openedScreen(trip));
     }
     else if (tab === 'book' && u.searchParams.get('tour')) {
       stack.length = 0;

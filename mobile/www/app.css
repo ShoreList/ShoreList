@@ -183,3 +183,4 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .trip .what{display:block;font:500 17px/22px var(--sans);margin-top:2px}
 .trip .sub{display:block;font:400 13px/18px var(--sans);color:var(--muted);margin-top:2px}
 .big{font:400 48px/52px var(--serif);margin:8px 0 4px}
+.pair{display:flex;flex-wrap:wrap;gap:0 28px}

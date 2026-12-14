@@ -112,6 +112,7 @@ test('meeting point and calendar event come from the tour itself', () => {
   const wwt = tours.get('wwt-original');
   assert.equal(meetPlace(wwt.note), 'Outside the Front Street Inn');
   const ev = calendarEvent({ date: '2026-12-16', slot: '10:00 AM', party: 2 }, wwt, null);
+  assert.equal(ev.title, 'History & Architecture Walking Tour, Wilmington Walking Tours');
   assert.equal(ev.end - ev.start, 100 * 60000);
   assert.match(ev.location, /^Outside the Front Street Inn, Wilmington, NC$/);
   assert.equal(ev.notes, '2 guests. Booked on ShoreList. Meet outside the Front Street Inn.');

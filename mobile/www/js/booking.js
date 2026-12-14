@@ -181,7 +181,7 @@ export function calendarEvent(trip, tour, place) {
   const where = meetPlace(tour?.note);
   const guests = `${trip.party} ${trip.party === 1 ? 'guest' : 'guests'}.`;
   return {
-    title: tour ? `${tour.title}, ${tour.business}` : 'ShoreList booking',
+    title: tour ? [tour.business, tour.operator].filter(Boolean).join(', ') : 'ShoreList booking',
     start,
     end: start + durationMinutes(tour?.tags) * 60000,
     location: where ? `${where}, Wilmington, NC` : [place?.name, place?.area, 'NC'].filter(Boolean).join(', '),
