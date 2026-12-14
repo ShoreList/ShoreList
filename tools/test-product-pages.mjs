@@ -79,8 +79,9 @@ for (const i of items) {
   // "Free US shipping" sits right under the price only when every available option is $75 or more, the free shipping minimum.
   const floor = prices.length ? lowest : Number(i.price);
   const freeLine = /<p class="pp-price" id="ppPrice">[^<]*<\/p>\n<p class="pp-free">Free US shipping<\/p>\n/.test(h);
-  if (floor >= 75 && !freeLine) bad(`${handle}: every option is $75 or more but "Free US shipping" is not under the price`);
-  if (floor < 75 && h.includes('class="pp-free"')) bad(`${handle}: says "Free US shipping" under the price but an option costs under $75`);
+  // Digital items ship nothing, so they never carry the line.
+  if (floor >= 75 && !i.digital && !freeLine) bad(`${handle}: every option is $75 or more but "Free US shipping" is not under the price`);
+  if ((floor < 75 || i.digital) && h.includes('class="pp-free"')) bad(`${handle}: says "Free US shipping" under the price but ${i.digital ? 'it is a digital item' : 'an option costs under $75'}`);
   for (const m of h.matchAll(/<script>([\s\S]*?)<\/script>/g)) {
     try { new vm.Script(m[1]); } catch (e) { bad(`${handle}: inline script does not parse: ${e.message}`); }
   }
