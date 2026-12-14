@@ -24,8 +24,9 @@
             var p = f.properties || {};
             if (!p.event) return;
             var had = byEvent[p.event];
-            if (!had || endOf(p) > endOf(had)) { if (had && had.areaDesc) p = Object.assign({}, p, { areaDesc: had.areaDesc + '; ' + (p.areaDesc || '') }); byEvent[p.event] = p; }
-            else if (p.areaDesc) had.areaDesc = (had.areaDesc ? had.areaDesc + '; ' : '') + p.areaDesc;
+            var diff = had && endOf(p) !== endOf(had);
+            if (!had || endOf(p) > endOf(had)) { if (had) p = Object.assign({}, p, { areaDesc: (had.areaDesc || '') + '; ' + (p.areaDesc || ''), _multi: had._multi || diff }); byEvent[p.event] = p; }
+            else { if (p.areaDesc) had.areaDesc = (had.areaDesc ? had.areaDesc + '; ' : '') + p.areaDesc; if (diff) had._multi = true; }
           });
         });
     }
@@ -58,7 +59,7 @@
         var end = p.ends || p.expires, when = '';
         if (end) {
           try {
-            when = 'in effect until ' + new Date(end).toLocaleString('en-US', { timeZone: 'America/New_York', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' ET.';
+            when = (p._multi ? 'in effect until as late as ' : 'in effect until ') + new Date(end).toLocaleString('en-US', { timeZone: 'America/New_York', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' ET.';
           } catch (e) { when = ''; }
         }
         li.appendChild(document.createTextNode(when || p.headline || ''));
