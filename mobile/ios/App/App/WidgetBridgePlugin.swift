@@ -36,6 +36,7 @@ class ShoreBridgeViewController: CAPBridgeViewController {
         bridge?.registerPluginInstance(WidgetBridgePlugin())
         bridge?.registerPluginInstance(ShoreAuthPlugin())
         bridge?.registerPluginInstance(ShoreNavPlugin())
+        bridge?.registerPluginInstance(ShoreCalendarPlugin())
         // capacitor.config has one background color; follow light and dark instead.
         if let web = webView {
             web.isOpaque = false

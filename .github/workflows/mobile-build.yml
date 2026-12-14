@@ -99,8 +99,16 @@ jobs:
           shoot_url "place?id=wrightsville-beach" place-beach-dark
           shoot_url "book?tour=wwt-original&place=wilmington-walking-tours" book-dark
           shoot_url "book?tour=wwt-original&place=wilmington-walking-tours&at=end" book-end-dark
+          # A paid booking three days out, stored the way the app stores it, for Trips and the confirmation.
+          TRIP_DATE=$(date -v+3d +%F)
+          xcrun simctl spawn "$DEVICE" defaults write net.shorelist.app CapacitorStorage.trips -string "[{\"session\":\"cs_test_shot0001\",\"url\":\"https://checkout.stripe.com/c/pay/cs_test_shot0001\",\"tour\":\"wwt-original\",\"place\":\"wilmington-walking-tours\",\"date\":\"$TRIP_DATE\",\"slot\":\"10:00 AM\",\"party\":2,\"at\":0,\"paid\":true,\"amount\":5350}]"
+          xcrun simctl launch --terminate-running-process "$DEVICE" net.shorelist.app -ShoreTab trips
+          sleep 8
+          xcrun simctl io "$DEVICE" screenshot shots/trips-booked-dark.png
+          shoot_url "trip?session=cs_test_shot0001" booked-dark
           xcrun simctl ui "$DEVICE" appearance light
           shoot_url "book?tour=wwt-original&place=wilmington-walking-tours" book-light
+          shoot_url "trip?session=cs_test_shot0001" booked-light
           # The page's console, as Capacitor logs it, for anything the shots can't show.
           xcrun simctl spawn "$DEVICE" log show --last 5m --style compact --predicate 'process == "App"' | grep -E "⚡️|ShoreNav|error" | tail -n 80 || true
           # Small JPEG copies in the log, for reviewers who can't fetch artifacts.

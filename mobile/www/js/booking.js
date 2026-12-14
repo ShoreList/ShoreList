@@ -115,3 +115,76 @@ export function checkDetails({ name, email }) {
   if (!/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(String(email || '').trim())) return 'Please enter a valid email address.';
   return '';
 }
+
+// ---------- trips: bookings made in the app, kept on this device ----------
+const SESSION_RE = /\/(cs_(?:test|live)_[A-Za-z0-9]+)/;
+/** The Stripe Checkout session id inside a checkout URL, or ''. */
+export function sessionFromUrl(url) { return (String(url || '').match(SESSION_RE) || [])[1] || ''; }
+/** Checkout pages expire after about 30 minutes; an unpaid trip older than this is dropped. */
+export const CHECKOUT_OPEN_MS = 40 * 60000;
+
+export function upsertTrip(list, trip) {
+  return (list || []).filter((t) => t.session !== trip.session).concat(trip).slice(-30);
+}
+/** Drops unpaid checkouts that have expired and paid trips more than 60 days past. */
+export function tidyTrips(list, now = new Date()) {
+  const oldest = addDays(nyToday(now), -60);
+  return (list || []).filter((t) => t && t.session && t.date && (t.paid ? t.date >= oldest : now.getTime() - (t.at || 0) < CHECKOUT_OPEN_MS));
+}
+const tripKey = (t) => t.date + String(slotMinutes(t.slot)).padStart(4, '0');
+/** Paid and still-open trips from today on, soonest first. */
+export function upcomingTrips(list, now = new Date()) {
+  const today = nyToday(now);
+  return tidyTrips(list, now).filter((t) => t.date >= today).sort((a, b) => (tripKey(a) < tripKey(b) ? -1 : 1));
+}
+
+/** Minutes from a tour tag such as "1 Hr 40 Min", "About 2.5 Hours" or "90 Min"; 120 when none. */
+export function durationMinutes(tags) {
+  for (const tag of tags || []) {
+    const s = String(tag);
+    const h = /(\d+(?:\.\d+)?)\s*(?:hr|hour)s?(?:\s*(\d+)\s*min)?/i.exec(s);
+    if (h) return Math.round(parseFloat(h[1]) * 60) + (h[2] ? parseInt(h[2], 10) : 0);
+    const m = /(\d+)\s*min/i.exec(s);
+    if (m) return parseInt(m[1], 10);
+  }
+  return 120;
+}
+
+/** Epoch milliseconds for a wall-clock time in New York on ymd, daylight saving included. */
+export function nyEpoch(ymd, minutes) {
+  const [y, mo, d] = ymd.split('-').map(Number);
+  const wall = Date.UTC(y, mo - 1, d, Math.floor(minutes / 60), minutes % 60);
+  const offsetAt = (ms) => {
+    const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: TZ, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })
+      .formatToParts(new Date(ms)).map((x) => [x.type, x.value]));
+    return Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute) - ms;
+  };
+  let guess = wall - offsetAt(wall);
+  guess = wall - offsetAt(guess);
+  return guess;
+}
+
+/** Where to meet, from a tour's note: "Outside the Front Street Inn", or ''. */
+export function meetPlace(note) {
+  const m = /^Meet\s+(?:at\s+)?(.+)$/i.exec(meetLine(note));
+  return m ? m[1].charAt(0).toUpperCase() + m[1].slice(1) : '';
+}
+/** The sentence that says how the meeting point arrives, when the note has no fixed one. */
+export function meetingNote(note) {
+  if (meetLine(note)) return meetLine(note) + '.';
+  return (/[^.]*meeting (?:point|place)[^.]*\./i.exec(String(note || '')) || [''])[0].trim();
+}
+
+/** A calendar event for a booked trip. */
+export function calendarEvent(trip, tour, place) {
+  const start = nyEpoch(trip.date, slotMinutes(trip.slot));
+  const where = meetPlace(tour?.note);
+  const guests = `${trip.party} ${trip.party === 1 ? 'guest' : 'guests'}.`;
+  return {
+    title: tour ? [tour.business, tour.operator].filter(Boolean).join(', ') : 'ShoreList booking',
+    start,
+    end: start + durationMinutes(tour?.tags) * 60000,
+    location: where ? `${where}, Wilmington, NC` : [place?.name, place?.area, 'NC'].filter(Boolean).join(', '),
+    notes: [guests, 'Booked on ShoreList.', meetingNote(tour?.note)].filter(Boolean).join(' '),
+  };
+}

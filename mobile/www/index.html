@@ -82,8 +82,11 @@
       <button type="button" role="tab" data-trips="saved" aria-selected="false">Saved</button>
     </div>
     <div id="tripsUpcoming">
-      <p class="note">No bookings yet. Tours you book on ShoreList show up here with the meet time and place.</p>
-      <button type="button" class="more" data-list="tours">Browse tours</button>
+      <ul class="trips" id="tripList"></ul>
+      <div id="tripsEmpty">
+        <p class="note">No bookings yet. Tours you book in the app show up here with the meet time and place.</p>
+        <button type="button" class="more" data-list="tours">Browse tours</button>
+      </div>
     </div>
     <div id="tripsSaved" hidden>
       <ul class="cards" id="savedList"></ul>

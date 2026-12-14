@@ -69,3 +69,56 @@ test('new screens keep the copy rules: no dashes, no AI', () => {
   assert.doesNotMatch(strings, /[–—]/);
   assert.doesNotMatch(strings.replace('Matched from ShoreList listings. Not AI.', ''), /\bAI\b/);
 });
+
+// ---------- trips ----------
+import { sessionFromUrl, upsertTrip, tidyTrips, upcomingTrips, durationMinutes, nyEpoch, meetPlace, meetingNote, calendarEvent, CHECKOUT_OPEN_MS } from '../www/js/booking.js';
+
+test('session id comes out of a Stripe checkout URL', () => {
+  assert.equal(sessionFromUrl('https://checkout.stripe.com/c/pay/cs_live_a1B2c3D4e5#fid'), 'cs_live_a1B2c3D4e5');
+  assert.equal(sessionFromUrl('https://example.com/nothing'), '');
+});
+
+test('trips: unpaid checkouts expire, upcoming sorts by date and time', () => {
+  const now = new Date('2026-12-14T15:00:00Z');
+  const t = (o) => Object.assign({ session: 'cs_test_' + Math.random().toString(36).slice(2), date: '2026-12-16', slot: '10:00 AM', party: 2, at: now.getTime(), paid: true }, o);
+  let list = [];
+  list = upsertTrip(list, t({ session: 'cs_test_late', slot: '4:30 PM' }));
+  list = upsertTrip(list, t({ session: 'cs_test_early', slot: '10:00 AM' }));
+  list = upsertTrip(list, t({ session: 'cs_test_stale', paid: false, at: now.getTime() - CHECKOUT_OPEN_MS - 1 }));
+  list = upsertTrip(list, t({ session: 'cs_test_open', paid: false, date: '2026-12-15' }));
+  list = upsertTrip(list, t({ session: 'cs_test_past', date: '2026-12-10' }));
+  assert.equal(tidyTrips(list, now).length, 4);
+  assert.deepEqual(upcomingTrips(list, now).map((x) => x.session), ['cs_test_open', 'cs_test_early', 'cs_test_late']);
+  assert.equal(upsertTrip(list, t({ session: 'cs_test_late', paid: true })).filter((x) => x.session === 'cs_test_late').length, 1);
+});
+
+test('tour durations read from every live tour tag', () => {
+  assert.equal(durationMinutes(['1 Hr 40 Min']), 100);
+  assert.equal(durationMinutes(['21+', 'About 2 Hr 15 Min']), 135);
+  assert.equal(durationMinutes(['About 2.5 Hours']), 150);
+  assert.equal(durationMinutes(['1.5 Hours']), 90);
+  assert.equal(durationMinutes(['90 Min']), 90);
+  assert.equal(durationMinutes(['Carolina Beach']), 120);
+});
+
+test('New York times convert with daylight saving', () => {
+  assert.equal(new Date(nyEpoch('2026-12-16', 600)).toISOString(), '2026-12-16T15:00:00.000Z');
+  assert.equal(new Date(nyEpoch('2026-07-04', 16 * 60 + 30)).toISOString(), '2026-07-04T20:30:00.000Z');
+});
+
+test('meeting point and calendar event come from the tour itself', () => {
+  const pub = JSON.parse(readFileSync(new URL('../../operators-public.json', import.meta.url)));
+  const tours = toursById(pub);
+  const wwt = tours.get('wwt-original');
+  assert.equal(meetPlace(wwt.note), 'Outside the Front Street Inn');
+  const ev = calendarEvent({ date: '2026-12-16', slot: '10:00 AM', party: 2 }, wwt, null);
+  assert.equal(ev.title, 'History & Architecture Walking Tour, Wilmington Walking Tours');
+  assert.equal(ev.end - ev.start, 100 * 60000);
+  assert.match(ev.location, /^Outside the Front Street Inn, Wilmington, NC$/);
+  assert.equal(ev.notes, '2 guests. Booked on ShoreList. Meet outside the Front Street Inn.');
+  for (const t of tours.values()) {
+    const note = meetingNote(t.note);
+    assert.ok(!/[–—]/.test(note), t.id);
+  }
+  assert.match(meetingNote(tours.get('cbt-mural').note), /^Meeting point is confirmed with your booking\.$/);
+});
