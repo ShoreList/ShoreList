@@ -1,0 +1,72 @@
+/* ShoreList ocean chrome. Glass belongs to navigation, not the content below. */
+:is(header.lx-nav#nav, header.gnav.sl-directory-header, nav.sl-hdr[aria-label="Primary"], nav.ev-nav[aria-label="Primary"], body.picks-controls-in-view > nav#nav) {
+  background-image: linear-gradient(117deg, #163c50, #102d44 53%, #0e1f33) !important;
+}
+.sl-directory[data-site-navigation] > .sl-directory-toggle {
+  background: linear-gradient(170deg, #285568, #17384c);
+  border-color: #79aeb3;
+  border-radius: 999px;
+  transition: none;
+}
+.sl-directory[data-site-navigation] > .sl-directory-toggle svg {
+  transition: none;
+}
+.sl-directory[data-site-navigation]:is([open]) > .sl-directory-toggle {
+  color: #0e1f33;
+  border-color: #b9dede;
+  background: #b9dede;
+}
+.sl-directory[data-site-navigation] .sl-directory-panel {
+  background: #f4f1ea;
+  background-image: radial-gradient(ellipse at 4% 0%, #e4f4f4, transparent 70%);
+  border-color: #9fbcb9;
+  border-radius: 15px;
+}
+/* A newly opened reading surface must never fade through its background. */
+.sl-directory[data-site-navigation][open] > .sl-directory-panel {
+  animation: none;
+}
+.sl-directory[data-site-navigation] .sl-directory-panel a:is(:hover, :focus-visible, [aria-current="page"]) {
+  background-color: #d8eded;
+}
+.sl-directory[data-site-navigation] > .sl-directory-toggle:active {
+  border-color: #f4f1ea;
+}
+@media (any-hover: hover) and (any-pointer: fine) {
+  .sl-directory[data-site-navigation]:not([open]) > .sl-directory-toggle:hover {
+    border-color: #b9dede;
+    background: linear-gradient(170deg, #346477, #1b4055);
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .sl-directory[data-site-navigation] > .sl-directory-toggle {
+    transition: border-color 150ms ease-out;
+  }
+  .sl-directory[data-site-navigation] > .sl-directory-toggle svg {
+    transition: transform 150ms ease-out;
+  }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  :is(header.lx-nav#nav, header.gnav.sl-directory-header, nav.sl-hdr[aria-label="Primary"], nav.ev-nav[aria-label="Primary"], body.picks-controls-in-view > nav#nav) {
+    background-color: #0e1f33 !important;
+    background-image: none !important;
+  }
+  .sl-directory[data-site-navigation] > .sl-directory-toggle,
+  .sl-directory[data-site-navigation]:not([open]) > .sl-directory-toggle:hover {
+    background: #0e1f33;
+    border-color: #f4f1ea;
+  }
+  .sl-directory[data-site-navigation][open] > .sl-directory-toggle {
+    background: #f4f1ea;
+  }
+  .sl-directory[data-site-navigation] .sl-directory-panel {
+    background: #f4f1ea;
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sl-directory[data-site-navigation] > .sl-directory-toggle:active {
+    transform: none;
+  }
+}
