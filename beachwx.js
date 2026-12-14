@@ -76,6 +76,8 @@
     var reds = (d.alerts || []).filter(function (e) { return RED_ALERT.test(e); }), nws = reds.filter(function (e) { return /Surf|Rip/.test(e); })[0] || reds[0], nwsY = (d.alerts || []).filter(function (e) { return YELLOW_ALERT.test(e); })[0];
     if (nws) { lvl = 2; why.unshift('NWS ' + nws + ' in effect'); if (/^Rip Current/.test(nws)) { risk = 'High'; ripSrc = 'NWS rip current statement'; } else if (/^(High Surf|Hurricane|Tropical|Storm Surge|Tsunami)/.test(nws)) { risk = 'High'; ripSrc = 'implied by NWS ' + nws.replace(/ (Warning|Advisory)$/, '').toLowerCase() + ' alert'; } }
     else if (nwsY) { if (lvl < 1) lvl = 1; why.unshift('NWS ' + nwsY + ' in effect'); if (/Beach Hazards/.test(nwsY) && (risk === 'Low' || risk === 'Unknown')) { risk = 'Moderate'; ripSrc = 'implied by NWS beach hazards alert'; } }
+    if (risk === 'High' && why.indexOf('High rip current risk') < 0) why.splice(nws ? 1 : 0, 0, 'High rip current risk');
+    else if (risk === 'Moderate' && why.indexOf('Moderate rip current risk') < 0) why.push('Moderate rip current risk');
     if (d.waterF != null && d.waterF >= 55 && d.waterF < 65) why.push('Cool water ' + Math.round(d.waterF) + '\u00b0F');
     if (risk === 'High') why = why.filter(function (x) { return x !== 'Moderate rip current risk'; });
     if (!why.length) why.push('Calm, easy conditions');
