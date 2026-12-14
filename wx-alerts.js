@@ -42,7 +42,13 @@
       var ev = document.createElement('strong');
       ev.textContent = p.event + ': ';
       li.appendChild(ev);
-      li.appendChild(document.createTextNode(p.headline || p.areaDesc || ''));
+      var end = p.ends || p.expires, when = '';
+      if (end) {
+        try {
+          when = 'in effect until ' + new Date(end).toLocaleString('en-US', { timeZone: 'America/New_York', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' ET.';
+        } catch (e) { when = ''; }
+      }
+      li.appendChild(document.createTextNode(when || p.headline || p.areaDesc || ''));
       ul.appendChild(li);
     });
     box.appendChild(ul);
