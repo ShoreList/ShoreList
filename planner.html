@@ -697,7 +697,7 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
       {time:'10:00 AM',name:'History & Architecture Walking Tour',description:'A local guide leads about 1.5 miles through the National Register Historic District. See live times and book on ShoreList.',tags:['Morning','Downtown'],category:'walking-tours'},
       {time:'12:15 PM',name:'Lunch downtown',description:'Shore Picks lists local places to eat a short walk from the river.',tags:['Midday','Meal'],links:[['/shore-picks#eat','Shore Picks: eat']]},
       {time:'1:30 PM',name:'Cape Fear Museum of History and Science',description:'The county museum of local history and science at 230 Grace Street, indoors in any weather. Check its hours before you go.',tags:['Afternoon','Indoors'],category:'museums'},
-      {time:'4:30 PM',name:'Riverfront Park and Conlon Pier',description:'Finish at the north end of the Riverwalk. Stay for sunset over the river, which comes around 5 PM in winter and after 8 PM in summer.',tags:['Evening','Downtown'],links:[['/wilmington-weather','Sky and forecast']]}
+      {time:'4:30 PM',name:'Riverfront Park and Conlon Pier',description:'Finish at the north end of the Riverwalk, where the pier looks west over the river. In winter the sun sets around 5 PM, so stay for it; in summer, come back after dinner.',tags:['Evening','Downtown'],links:[['/wilmington-weather','Sky and forecast']]}
     ]
   };
 
@@ -792,7 +792,7 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
     var loc=function(it){var a=(it.tags||[]).filter(function(t){return /^(Downtown|Wrightsville Beach|Carolina Beach|Kure Beach|Wilmington|Across the river)$/.test(t);})[0],g=it.at?['GEO:'+it.at[0]+';'+it.at[1]]:[],town=a==='Downtown'?'Downtown Wilmington':a==='Across the river'||!a?'Wilmington':a,meal=isMeal(it)||it.sun||(it.tags||[])[0]==='Free time';return ['LOCATION:'+q((meal?'':it.name+', ')+town+', NC')].concat(g);};
     var at=function(m){m=Math.min(m,1439);return dt+'T'+z(Math.floor(m/60))+z(m%60)+'00';};
     var L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ShoreList//Day planner//EN','CALSCALE:GREGORIAN','X-WR-CALNAME:'+q(plan.title||'ShoreList day'),'BEGIN:VTIMEZONE','TZID:America/New_York','BEGIN:DAYLIGHT','TZOFFSETFROM:-0500','TZOFFSETTO:-0400','TZNAME:EDT','DTSTART:20070311T020000','RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU','END:DAYLIGHT','BEGIN:STANDARD','TZOFFSETFROM:-0400','TZOFFSETTO:-0500','TZNAME:EST','DTSTART:20071104T020000','RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU','END:STANDARD','END:VTIMEZONE'];
-    (plan.items||[]).forEach(function(it,i){var m=toMin(it.time);if(m==null||(it.tags||[])[0]==='Free time')return; /* open time is not an appointment */var len=it.len||(it.sun?20:isMeal(it)?60:90),u=it.main?it.main[0]:(it.links&&it.links[0]?it.links[0][0]:'');
+    (plan.items||[]).forEach(function(it,i){var m=toMin(it.time);if(m==null||(it.tags||[])[0]==='Free time')return; /* open time is not an appointment */var len=it.len||it.hold||(it.sun?20:isMeal(it)?60:90),u=it.main?it.main[0]:(it.links&&it.links[0]?it.links[0][0]:'');
       L.push.apply(L,['BEGIN:VEVENT','UID:'+dt+'-'+hs+'-'+i+'@shorelist.net','DTSTAMP:'+now,'DTSTART;TZID=America/New_York:'+at(m),'DTEND;TZID=America/New_York:'+at(m+len),'SUMMARY:'+q(it.name)].concat(loc(it)));L.push('DESCRIPTION:'+q((it.description||'')+(!it.len&&!it.sun&&!isMeal(it)&&(it.tags||[])[0]!=='Free time'?' The listing gives no length, so this calendar entry is set to 90 minutes.':'')));
       if(u)L.push('URL:'+(/^https:/.test(u)?u:'https://shorelist.net'+u));
       L.push('END:VEVENT');});
