@@ -136,24 +136,56 @@
     try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date()); }
     catch (e) { return ''; }
   }
+  function nowMinET() {
+    try {
+      var p = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date());
+      var h = 0, m = 0;
+      p.forEach(function (x) { if (x.type === 'hour') h = +x.value % 24; if (x.type === 'minute') m = +x.value; });
+      return h * 60 + m;
+    } catch (e) { return 0; }
+  }
+  function nextDay(iso) {
+    var t = Date.parse(iso + 'T12:00:00Z');
+    return isNaN(t) ? '' : new Date(t + 864e5).toISOString().slice(0, 10);
+  }
   function clock(t) { var m = /^(\d+):(\d\d)\s*([AP])M$/i.exec(t || ''); return m ? ((+m[1] % 12) + (/p/i.test(m[3]) ? 12 : 0)) * 60 + +m[2] : 2400; }
+  /* tonight-pick:start */
+  // Picks what the Tonight card shows: an event still to come today, else tomorrow's first one.
+  // A timed event counts as still on for 45 minutes after it starts; an untimed one until 8 PM.
+  function pickTonight(events, today, tomorrow, nowMin) {
+    function on(day) { return function (e) { return e && e.title && e.start && e.start <= day && (e.end || e.start) >= day; }; }
+    function byClock(a, b) { return clock(a.time) - clock(b.time) || String(a.start).localeCompare(String(b.start)); }
+    var list = events || [];
+    var todays = list.filter(on(today));
+    var ahead = todays.filter(function (e) { return e.time && clock(e.time) < 2400 && clock(e.time) + 45 >= nowMin; }).sort(byClock);
+    if (ahead.length) return { e: ahead[0], when: 'today' };
+    if (nowMin < 20 * 60) {
+      var allDay = todays.filter(function (e) { return !e.time; }).sort(byClock);
+      if (allDay.length) return { e: allDay[0], when: 'today' };
+    }
+    var tmr = list.filter(on(tomorrow)).sort(byClock);
+    if (tmr.length) return { e: tmr[0], when: 'tomorrow' };
+    return null;
+  }
+  /* tonight-pick:end */
   var tnTitle = d.getElementById('deck-tn-title');
   var tnText = d.getElementById('deck-tn-text');
   fetch('/events-data.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (data) {
     var today = todayET();
-    var all = (data.events || []).filter(function (e) { return e && e.title && e.end >= today && e.start; });
-    var liveToday = all.filter(function (e) { return e.start <= today; });
-    var timed = liveToday.filter(function (e) { return e.time; });
-    var pool = timed.length ? timed : (liveToday.length ? liveToday : all);
-    pool.sort(function (a, b) { return clock(a.time) - clock(b.time) || String(a.start).localeCompare(String(b.start)); });
-    var e = pool[0];
-    if (!e || !tnTitle) return;
+    var pick = pickTonight(data.events, today, nextDay(today), nowMinET());
+    if (!pick || !tnTitle) return;
+    var e = pick.e;
+    var later = pick.when === 'tomorrow';
     tnTitle.textContent = e.title;
+    var kicker = tnTitle.parentNode && tnTitle.parentNode.querySelector('.kicker');
+    if (kicker && later) kicker.textContent = 'Tomorrow in Wilmington';
+    var tnLink = d.getElementById('deck-tn-link');
+    if (tnLink && later) tnLink.textContent = 'See what\u2019s on';
     var tonightBadge = d.querySelector('[data-launch="tonight"]');
-    if (tonightBadge) tonightBadge.textContent = e.time || 'On tonight';
+    if (tonightBadge) tonightBadge.textContent = later ? (e.time ? 'Tomorrow, ' + e.time : 'Tomorrow') : (e.time || 'On today');
     var bits = [];
     if (e.venue) bits.push(e.venue);
-    if (e.time) bits.push(e.time);
+    if (e.time) bits.push((later ? 'Tomorrow at ' : '') + e.time);
     if (e.tickets && /sold out/i.test(e.tickets)) bits.push('Listing marked sold out.');
     if (tnText) tnText.textContent = bits.join('. ');
     if (/^https?:\/\//.test(e.url || '') && tnText && tnText.parentNode) {
