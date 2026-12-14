@@ -258,6 +258,28 @@ body.shop #top #featured{grid-area:start;scroll-margin-top:100px}
  body.shop #top .shop-coast-utilities .shop-welcome-inline{min-height:44px}
 }
 @media(forced-colors:active){body.shop #top .shop-coast-copy{color:CanvasText;background:Canvas;backdrop-filter:none;border-color:CanvasText}body.shop #top .shop-coast-copy .kicker,body.shop #top .shop-coast-copy h1,body.shop #top .shop-coast-copy .lead{color:CanvasText!important}body.shop #top #heroShop{color:ButtonText!important;background:ButtonFace!important;border-color:ButtonText!important}}
+
+/* Editorial opening: the original panorama remains fully visible. */
+body.shop #top .hero-img.shop-coast-image{background:transparent;overflow:visible}
+body.shop #top .shop-coast-image picture{display:block;overflow:hidden;border-radius:16px;background:#0e1f33}
+body.shop #top .shop-coast-image img{position:static;inset:auto;width:100%;height:auto;aspect-ratio:1512/640;object-fit:contain}
+body.shop #top .shop-coast-image::after{display:none}
+body.shop #top .hero-img.shop-coast-image .hero-cr{position:static;display:block;width:auto;margin:0;padding:5px 2px 0;color:#355265;background:transparent;text-align:right;font-size:.66rem;line-height:1.2}
+body.shop #top #featured{margin-top:0}
+@media(min-width:900px){
+ body.shop #top .hero-in{max-width:1280px;margin-inline:auto;box-sizing:border-box;padding:25px clamp(24px,4vw,52px) 0;grid-template-columns:minmax(0,4fr) minmax(0,6fr);grid-template-rows:auto auto auto;grid-template-areas:"copy coast" "start start" "utilities utilities";column-gap:clamp(26px,4vw,60px);align-items:center}
+ body.shop #top .hero-img.shop-coast-image{align-self:center}
+ body.shop #top .shop-coast-copy{grid-area:copy;width:100%;margin:0;border-radius:18px;padding:clamp(18px,2.3vw,30px)}
+ body.shop #top .shop-coast-copy h1{font-size:clamp(2.4rem,4.15vw,3.7rem)}
+ body.shop #top #featured{padding-inline:0;padding-top:34px}
+}
+@media(max-width:899px){
+ body.shop #top .hero-in{grid-template-areas:"copy" "coast" "start" "utilities"}
+ body.shop #top .shop-coast-copy{margin:12px 14px 10px;width:calc(100% - 28px)}
+ body.shop #top .shop-coast-copy h1{max-width:none}
+ body.shop #top .hero-img.shop-coast-image{width:calc(100% - 28px);height:auto!important;min-height:0!important;max-height:none!important;margin:0 14px 8px}
+ body.shop #top .shop-coast-image picture{border-radius:11px}
+}
 </style>
 <!--HOME-CSS:start--><style id="home-css" data-site-navigation-styles>
 /* Cinematic hero + widgets. Loaded after shorelist.css. */
