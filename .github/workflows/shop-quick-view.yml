@@ -1,0 +1,23 @@
+name: shop-quick-view
+on:
+  pull_request:
+    paths:
+      - 'shop.html'
+      - 'shop-cart.js'
+      - 'tools/test-shop-qv-photo-race.mjs'
+      - '.github/workflows/shop-quick-view.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'shop.html'
+      - 'shop-cart.js'
+jobs:
+  qv-photo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save puppeteer@23.11.1
+      - run: node tools/test-shop-qv-photo-race.mjs
