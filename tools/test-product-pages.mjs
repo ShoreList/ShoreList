@@ -220,16 +220,16 @@ for (const f of fs.readdirSync('shop/products').filter((x) => x.endsWith('.html'
         closest(sel) { return this.up[sel] || null; },
         querySelector(sel) { return this.kids[sel] || null; }, querySelectorAll(sel) { return sel === '[role="group"]' ? this.groups : []; },
         classList: { add(c) { log.push('class+' + c + ':' + name); }, remove() {}, toggle(c, v) { log.push(`toggle:${c}:${v}`); } } }, o);
-      const area = el('area'), buy = el('buy'), after = el('after');
+      const buy = el('buy'), after = el('after');
       buy.nextSibling = after;
       buy.parentNode = el('grid', { insertBefore(n, ref) { log.push('insert:' + n.className + (ref === after ? ':after-buy' : ':elsewhere')); } });
       const cta = el('cta', { textContent: 'Add to cart', bottom: opt.ctaBottom ?? -100,
-        up: Object.assign({ '.pp-buy': buy }, opt.noArea ? {} : { '[data-slbag-pick]': area }) });
+        up: { '.pp-buy': buy } });
       const grp = el('group'), optS = el('opt-S', { up: { '[role="group"]': grp } });
       grp.kids = { '.slbag-opt:not([disabled])': optS };
       // preset: a second option group (like a towel size) that starts on a pre-chosen value.
       const pre = el('preset'), optA = el('opt-Bath', { up: { '[role="group"]': pre } }), optB = el('opt-Hand', { up: { '[role="group"]': pre } });
-      pre.kids = { '.slbag-opt[aria-pressed="true"]': optA, '.slbag-opt:not([disabled])': optA };
+      pre.kids = { '.slbag-opt[aria-pressed="true"]': optA, '.slbag-opt:not([disabled])': optB }; // the pressed one must win
       pre.querySelectorAll = (sel) => sel === '.slbag-opt:not([disabled])' ? (opt.presetOneLeft ? [optA] : [optA, optB]) : [];
       const go = el('go', { disabled: opt.go === 'disabled' || opt.go === 'soldout', textContent: opt.go === 'soldout' ? 'Sold out' : (opt.go === 'disabled' ? 'Choose a size' : 'Add to bag · $48'), bottom: opt.goBottom ?? -100 });
       if (opt.go === 'soldout') go.attrs['data-soldout'] = '1';
@@ -266,7 +266,7 @@ for (const f of fs.readdirSync('shop/products').filter((x) => x.endsWith('.html'
     r = run({ go: 'disabled' });
     if (r.bar.textContent !== 'Choose a size · $48') bad(`buy bar choose label is "${r.bar.textContent}"`);
     r.tap();
-    if (off(r) || !r.log.includes('scroll:picker') || !r.log.includes('focus:opt-S') || !r.log.includes('class+pp-nudge:group')) bad('buy bar does not lead to the size to choose');
+    if (off(r) || !r.log.includes('scroll:group') || !r.log.includes('focus:opt-S') || !r.log.includes('class+pp-nudge:group')) bad('buy bar does not lead to the size to choose');
     if (!r.log.includes('motion:smooth')) bad('buy bar does not glide to the picker');
     // A second tap restarts the cue instead of leaving an old timer to cut it short.
     r.tap();
@@ -279,7 +279,7 @@ for (const f of fs.readdirSync('shop/products').filter((x) => x.endsWith('.html'
     r = run({ go: 'ready', preset: true });
     if (r.bar.textContent !== 'View options · $48') bad(`buy bar label with an unseen pre-chosen option is "${r.bar.textContent}"`);
     r.tap();
-    if (r.log.includes('click:go') || !r.log.includes('scroll:picker') || !r.log.includes('focus:opt-Bath') || !r.log.includes('class+pp-nudge-seen:preset')) bad('buy bar adds a pre-chosen option the shopper never saw');
+    if (r.log.includes('click:go') || !r.log.includes('scroll:preset') || !r.log.includes('focus:opt-Bath') || !r.log.includes('class+pp-nudge-seen:preset')) bad('buy bar adds a pre-chosen option the shopper never saw');
     // A choice with only one open option is no choice: add straight away.
     r = run({ go: 'ready', preset: true, presetOneLeft: true });
     if (r.bar.textContent !== 'Add to bag · $48') bad(`buy bar counts a sold out option as a choice ("${r.bar.textContent}")`);
@@ -290,9 +290,13 @@ for (const f of fs.readdirSync('shop/products').filter((x) => x.endsWith('.html'
     if (r.bar.textContent !== 'Add to bag · $48') bad(`buy bar label after a choice is "${r.bar.textContent}"`);
     r.tap();
     if (!r.log.includes('click:go')) bad('buy bar does not add after the shopper chose an option');
-    // Seeing the pre-chosen option through the bar counts: the next tap adds it instead of looping back.
-    r = run({ go: 'ready', preset: true }); r.tap();
-    if (r.bar.textContent !== 'Add to bag · $48') bad(`buy bar keeps saying "${r.bar.textContent}" after showing the choice`);
+    // A quick second tap, before the choice has scrolled into view, still does not add it.
+    r = run({ go: 'ready', preset: true }); r.tap(); r.tap();
+    if (r.log.includes('click:go')) bad('a quick double tap adds a pre-chosen option before it is on screen');
+    // Once the choice and buy button were on screen, the bar adds it instead of looping back.
+    r.go.bottom = 300; r.fire('win:scroll'); r.go.bottom = -100; r.fire('win:scroll');
+    if (r.bar.hidden || r.bar.textContent !== 'Add to bag · $48') bad(`buy bar keeps saying "${r.bar.textContent}" after showing the choice`);
+    if (r.bar.attrs['aria-label'] !== 'Add to bag, $48') bad(`buy bar spoken name is "${r.bar.attrs['aria-label']}"`);
     r.tap();
     if (!r.log.includes('click:go')) bad('buy bar loops back to the picker after showing the pre-chosen option');
     // Hiding while focused on an unseen choice hands focus to that choice, not another option.
@@ -310,11 +314,7 @@ for (const f of fs.readdirSync('shop/products').filter((x) => x.endsWith('.html'
     if (!r.bar.hidden) bad('buy bar does not hide when scrolled back to the buy button');
     if (!r.log.includes('focus:go')) bad('buy bar drops keyboard focus when it hides');
     if (!r.log.includes('toggle:pp-barup:false')) bad('buy bar keeps its scroll padding after hiding');
-    // A page with no picker never shows the bar, and a tap there never follows the page's off-site link.
-    r = run({ noArea: true });
-    if (!r.bar.hidden) bad('buy bar shows on a page with no picker');
-    r.tap();
-    if (off(r)) bad('buy bar leaves ShoreList on a page with no picker');
+    // A page whose picker never mounts (no picker, or a failed lookup) keeps the bar hidden; covered by the loading run above.
   }
   // Every product page keeps its buy link inside the on-page picker, so the bar never needs to leave the site.
   for (const f of fs.readdirSync('shop/products').filter((x) => x.endsWith('.html'))) {

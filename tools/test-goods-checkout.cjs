@@ -557,6 +557,21 @@ test('shop-cart: the on-page picker renders the markup the mobile buy bar relies
   h = made.tee.innerHTML; g = groups(h);
   assert.strictEqual(g.length, 2); assert(g[0].pressed && !g[1].pressed, 'color pre-chosen, size not');
   assert(/ disabled/.test(go(h)) && !/data-soldout/.test(go(h)) && />Choose a size</.test(h));
+  // Run the buy bar's own selectors (read from its source) against the real markup, so a markup change cannot slip past.
+  const src = fs.readFileSync(path.join(ROOT, 'shop-cart.js'), 'utf8');
+  const barSrc = src.slice(src.indexOf('/* Mobile product pages: a fixed buy bar'));
+  const sels = [...new Set([...barSrc.matchAll(/querySelector(?:All)?\('([^']+)'\)/g)].map((m) => m[1]))];
+  const tags = (html) => [...html.matchAll(/<(\w+)((?:\s+[\w-]+(?:="[^"]*")?)*)\s*\/?>/g)].map((m) => {
+    const at = {}; for (const a of m[2].matchAll(/([\w-]+)(?:="([^"]*)")?/g)) at[a[1]] = a[2] === undefined ? '' : a[2]; return at; });
+  const hits = (html, sel) => tags(html).filter((at) => {
+    const cls = (sel.match(/^\.([\w-]+)/) || [])[1]; if (cls && !(at.class || '').split(/\s+/).includes(cls)) return false;
+    for (const m of sel.matchAll(/(:not\()?\[([\w-]+)(?:="([^"]*)")?\]\)?/g)) { const has = m[2] in at && (m[3] === undefined || at[m[2]] === m[3]); if (m[1] ? has : !has) return false; }
+    return true; }).length;
+  for (const want of ['[role="group"]', '.slbag-opt[aria-pressed="true"]', '.slbag-opt:not([disabled])', '.slbag-go[data-add]']) assert(sels.includes(want), `buy bar no longer uses ${want}`);
+  const t = made.towel.innerHTML;
+  assert.deepStrictEqual(['[role="group"]', '.slbag-opt[aria-pressed="true"]', '.slbag-opt:not([disabled])', '.slbag-go[data-add]'].map((x) => hits(t, x)), [1, 1, 2, 1], 'bar selectors match the towel picker');
+  assert.deepStrictEqual(['.slbag-opt[aria-pressed="true"]', '.slbag-opt:not([disabled])'].map((x) => hits(made['towel-one'].innerHTML, x)), [1, 1], 'bar selectors see the sold out option as closed');
+  assert.strictEqual(hits(made.tee.innerHTML, '.slbag-opt[aria-pressed="true"]'), 1, 'only the color is pressed on a tee');
   // Sold out everywhere: flagged for the bar, and only then.
   h = made.gone.innerHTML; assert(/ disabled/.test(go(h)) && /data-soldout="1"/.test(go(h)), 'sold out product is flagged');
 });

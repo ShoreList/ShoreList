@@ -823,13 +823,14 @@
   var head = document.querySelector('.ev-nav');
   /* Right after the buy area in reading order, so keyboard and screen-reader users meet it next to the product.
      That puts it inside #main: position:fixed only holds while no ancestor sets transform, filter or contain, so keep
-     those off .pp-grid and .pp-buy. */
+     those off .pp-grid and .pp-buy. #main's view-transition-name makes it a stacking context, so the bar's z-index
+     counts only inside #main; product pages have no other fixed layer at the bottom (the bag is a top-layer dialog). */
   var buy = cta.closest ? cta.closest('.pp-buy') : null;
   if (buy && buy.parentNode) buy.parentNode.insertBefore(bar, buy.nextSibling); else document.body.appendChild(bar);
   function picker() { return document.querySelector('.pp-buy .slbag-inl'); }
   /* Options like a color or a towel size start on a sensible choice. Until the shopper has touched the picker, the bar
      shows them the choice instead of adding something they never saw. */
-  var touched = false;
+  var touched = false, looked = false;
   /* The first group that offers a real choice (more than one option), or null. */
   function choiceGroup(pk) {
     var groups = pk ? pk.querySelectorAll('[role="group"]') : [];
@@ -855,7 +856,7 @@
     var pk = picker(), go = goBtn(pk), p = priceText();
     var word = !go || blind(pk, go) ? 'View options' : go.disabled ? go.textContent.replace(/\s+/g, ' ').trim() : 'Add to bag';
     var text = p && !soldOut(go) ? word + ' · ' + p : word;
-    if (bar.textContent !== text) bar.textContent = text;
+    if (bar.textContent !== text) { bar.textContent = text; bar.setAttribute('aria-label', text.replace(' · ', ', ')); }
     return go || cta;
   }
   function tick() {
@@ -864,6 +865,8 @@
     var gone = !target.isConnected || target.getBoundingClientRect().bottom <= Math.max(8, top);
     /* While the picker loads (or if it never does) the buy area's own links are the way in, so the bar waits. */
     var hide = !mq.matches || !gone || target === cta || soldOut(target);
+    /* The shopper has seen a pre-chosen option once the bar brought it into view and the buy button is on screen. */
+    if (looked && !gone) { looked = false; touched = true; }
     /* Never drop keyboard focus to the page when the bar hides under it. */
     if (hide && !bar.hidden && document.activeElement === bar) {
       var pk = picker(), go = goBtn(pk);
@@ -880,11 +883,12 @@
     var pk = picker(), go = goBtn(pk);
     if (!go) return;
     if (!go.disabled && !blind(pk, go)) { go.click(); return; }
-    glide(pk);
     var cg = !go.disabled;
     var next = cg ? shown(pk) : nextOpt(pk);
-    /* Showing the pre-chosen option counts as seeing it: the next tap adds it. */
-    if (cg) { touched = true; paint(); }
+    /* Bring the group itself into view: on a short screen the whole picker can be taller than the window. */
+    glide(next && next.closest('[role="group"]') || pk);
+    /* Once that choice is on screen it counts as seen (see tick), so a later tap adds it; a quick second tap does not. */
+    if (cg) looked = true;
     if (next) {
       next.focus({ preventScroll: true });
       /* A tap shows no focus ring, so mark it for a moment: the pre-chosen option itself, or the sizes to choose from. */
