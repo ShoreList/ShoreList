@@ -820,6 +820,7 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
     if(mode==='ok'&&!thin){numbers(plan);h+=stats(plan)+sky(plan);}
     if(thin&&plan.date&&(!plan.reason||plan.reason==='date'))h+='<button class="pl-btn pl-next" type="button" id="btn-next">Find the next day that works</button>';
     if(thin&&plan.date&&FIX[plan.reason])h+='<button class="pl-btn pl-next" type="button" id="btn-fix">'+FIX[plan.reason][0]+'</button>';
+    if(thin&&plan.date&&plan.alt==='morning')h+='<button class="pl-btn pl-next pl-alt" type="button" id="btn-alt">Plan the morning only</button>';
     var map=mode==='ok'&&!thin?route(plan):'', lst='';
     if((plan.items||[]).length){
       lst+='<ol class="pl-days">';
@@ -853,6 +854,7 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
     var r=$('btn-retry'); if(r)r.addEventListener('click',function(){build();});
     var nx=$('btn-next'); if(nx)nx.addEventListener('click',function(){nextDay(plan.date,nx);});
     var fx=$('btn-fix'); if(fx)fx.addEventListener('click',function(){FIX[plan.reason][1](); paint(); build();});
+    var ax=$('btn-alt'); if(ax)ax.addEventListener('click',function(){press('part','the morning only'); paint(); build();});
     try{$('result-title').focus({preventScroll:true});}catch(e){}
   }
   function loading(){
