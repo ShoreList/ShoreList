@@ -67,7 +67,9 @@ test('new screens keep the copy rules: no dashes, no AI', () => {
   const src = readFileSync(new URL('../www/js/app.js', import.meta.url), 'utf8') + readFileSync(new URL('../www/js/booking.js', import.meta.url), 'utf8');
   const strings = src.match(/`[^`]*`|'[^'\n]*'/g).join('\n');
   assert.doesNotMatch(strings, /[–—]/);
-  assert.doesNotMatch(strings.replace('Matched from ShoreList listings. Not AI.', ''), /\bAI\b/);
+  // AI appears only in the on-device label and the opt-in that names Anthropic.
+  const allowed = ['Matched from ShoreList listings. Not AI.', 'answer written by AI?', 'Allow AI answers', 'AI answers'];
+  assert.doesNotMatch(allowed.reduce((t, x) => t.split(x).join(''), strings), /\bAI\b/);
 });
 
 // ---------- trips ----------
