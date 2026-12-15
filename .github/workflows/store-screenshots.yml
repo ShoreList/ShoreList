@@ -1,11 +1,11 @@
 name: store-screenshots
 # App Store screenshots at the sizes Apple asks for: 6.9" iPhone (Pro Max) and 13" iPad,
-# light mode, clean 9:41 status bar. Output goes in mobile/fastlane/screenshots/en-US,
+# light mode, clean 9:41 status bar, framed with a headline. Output goes in mobile/fastlane/screenshots/en-US,
 # the folder fastlane deliver uploads. No signing and no secrets.
 on:
   workflow_dispatch:
   pull_request:
-    paths: ['.github/workflows/store-screenshots.yml']
+    paths: ['.github/workflows/store-screenshots.yml', 'mobile/scripts/frame-store-shots.py']
 permissions:
   contents: read
 jobs:
@@ -32,7 +32,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          OUT=fastlane/screenshots/en-US
+          OUT=shots-raw
           mkdir -p "$OUT"
           APP=build/Build/Products/Debug-iphonesimulator/App.app
           pick() {
@@ -56,15 +56,18 @@ jobs:
             D=$1; P=$2
             tab "$D" "" "${P}_01_today"
             url "$D" "search?q=rainy%20day%20ideas%20for%20kids" "${P}_02_ask"
-            tab "$D" list "${P}_03_list"
-            url "$D" "place?id=wilmington-walking-tours" "${P}_04_place"
-            url "$D" "book?tour=wwt-original&place=wilmington-walking-tours" "${P}_05_book"
-            tab "$D" explore "${P}_06_explore"
-            url "$D" "trip?session=cs_test_shot0001" "${P}_07_booked"
+            url "$D" "book?tour=wwt-original&place=wilmington-walking-tours" "${P}_03_book"
+            url "$D" "trip?session=cs_test_shot0001" "${P}_04_booked"
+            tab "$D" explore "${P}_05_explore"
+            xcrun simctl ui "$D" appearance dark
+            tab "$D" "" "${P}_06_today-dark"
             xcrun simctl shutdown "$D" || true
           }
           PHONE=$(pick iPhone "Pro Max"); prep "$PHONE"; shoot "$PHONE" iphone69
           IPAD=$(pick "iPad Pro" 13); prep "$IPAD"; shoot "$IPAD" ipad13
+          python3 -m venv /tmp/frame && /tmp/frame/bin/pip install -q pillow fonttools brotli
+          /tmp/frame/bin/python -I scripts/frame-store-shots.py "$OUT" fastlane/screenshots/en-US www/fonts
+          OUT=fastlane/screenshots/en-US
           for f in "$OUT"/*.png; do echo "$(basename "$f") $(sips -g pixelWidth -g pixelHeight "$f" | awk '/pixel/{printf "%s ", $2}')"; done
           # Small JPEG copies in the log, for reviewers who can't fetch artifacts.
           mkdir -p small
