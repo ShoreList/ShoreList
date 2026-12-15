@@ -26,6 +26,7 @@ jobs:
       - run: node --test tools/test-why-shorelist.cjs
       - run: node --test tools/test-build-llms-scoped.cjs
       - run: node tools/test-product-pages.mjs
+      - run: node tools/sharpen-images.mjs --check
       - run: node tools/test-goods-checkout.cjs
       - run: node --test tools/test-sync-supplier-orders.mjs
       - run: node --test tools/test-blobs-strong-v1.cjs
