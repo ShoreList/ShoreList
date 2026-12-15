@@ -157,7 +157,7 @@ body.sl-future .bh-directory{padding-right:clamp(20px,4vw,48px)}
 .sl-future #test-placement .bz-sub{margin-bottom:18px}
 
 /* ---------- Desktop: keep the section heading beside long answers ---------- */
-@media (min-width:900px){.sl-future .sb-faq-layout>div:first-child,.sl-future .sb-pilot-intro{position:sticky;top:110px;align-self:start}}
+@media (min-width:900px){.sl-future .sb-faq-layout>div:first-child{position:sticky;top:110px;align-self:start}}
 
 /* ---------- Motion: optional, compositor-only ---------- */
 @media (prefers-reduced-motion:no-preference){
@@ -245,8 +245,8 @@ body.sl-future .bh-directory{padding-right:clamp(20px,4vw,48px)}
 .sl-future .bh-jump a{justify-content:center}
 .sl-future .bh-jump a span{display:none}
 .sl-future .bz-form .opt{color:#275a56;font-size:.85rem}
-.sl-future .sf-card-novideo{margin:6px 0 0;text-align:center;font-size:.88rem;color:var(--sf-ink-2)}
-.sl-future .sf-card-novideo a{display:inline-block;padding-block:12px;color:var(--sf-sail);text-underline-offset:3px}
+.sl-future .sf-card-novideo{margin:14px 0 0;text-align:center;font-size:.88rem;line-height:1.7;color:var(--sf-ink-2);text-wrap:balance}
+.sl-future .sf-card-novideo a{display:inline;padding-block:12px;color:var(--sf-sail);text-underline-offset:3px}
 .sl-future [data-sf-use] span{margin-left:.4em}
 .sl-future .sf-previews{align-self:start}
 .sl-future .bh-card-body>p.bh-scope{color:#c9d3dd}
@@ -255,3 +255,18 @@ body.sl-future{padding-bottom:64px}
 @media (max-width:899px){.sl-future .sf-phone-prev{order:-1}}
 @media (max-width:640px){.sl-future .sf-hero-media figcaption{font-size:.76rem}.sl-future .sb-faq summary{font-size:1.08rem}}
 @media print{.sl-future .sf-console,.sl-future .sf-studio{display:none}.sl-future .sf-hero{min-height:0;padding:24px 0;background:#fff;color:#000}.sl-future .sf-hero-media{display:none}}
+
+/* Dated Instagram results in the pilot section (read Dec 14, 2026) */
+.sl-future .sf-proof{margin:26px 0 0;max-width:54ch;padding:18px 20px 14px;border:1px solid rgba(14,31,51,.14);border-radius:18px;background:linear-gradient(160deg,#fbf9f4,#efece3);box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 18px 40px -30px rgba(8,22,38,.45)}
+.sl-future .sf-proof-h{display:flex;align-items:center;gap:10px;margin:0 0 6px;font-family:var(--sl-font-mono);font-size:.72rem;letter-spacing:.13em;line-height:1.5;text-transform:uppercase;color:#275a56}
+.sl-future .sf-proof-h .sf-pulse{flex:none}
+.sl-future .sf-proof dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px;margin:0}
+.sl-future .sf-proof dl>div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:4px;padding:12px 0;border-top:1px solid rgba(14,31,51,.12)}
+.sl-future .sf-proof dt{font-size:.84rem;line-height:1.35;color:#3a4853}
+.sl-future .sf-proof dd{margin:0;font-family:var(--sl-font-display);font-size:clamp(1.6rem,2.4vw,2rem);line-height:1;color:var(--sf-navy);font-variant-numeric:tabular-nums}
+.sl-future .sf-proof-note{margin:6px 0 0;padding-top:12px;border-top:1px solid rgba(14,31,51,.12);font-size:.875rem;line-height:1.6;color:#3a4853}
+.sl-future .sf-proof-note a{color:var(--sf-navy);padding-block:12px}
+@media (max-width:380px){.sl-future .sf-proof{padding:16px 16px 12px}.sl-future .sf-proof dl{gap:0 14px}}
+.sl-future .sf-proof .sf-pulse,.sl-future .sf-proof .sf-pulse::after{background:#3f8f86}
+@media (min-width:900px){.sl-future .sb-pilot-grid{grid-template-rows:auto 1fr}.sl-future .sb-pilot-grid>.sb-pilot-intro{grid-column:1;grid-row:1}.sl-future .sb-pilot-grid>.sb-pilot-card{grid-column:2;grid-row:1 / span 2}.sl-future .sb-pilot-grid>.sb-pilot-proof{grid-column:1;grid-row:2;margin-top:0;align-self:start}}
+@media (max-width:899px){.sl-future .sb-pilot-grid>.sb-pilot-proof{margin-top:0;max-width:none}}
