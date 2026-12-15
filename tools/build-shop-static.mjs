@@ -6,6 +6,7 @@
 //   - the Gear and Home section (store two: unbranded supplier pieces from shop-beach-house.json, linking /shop/home-decor)
 // The FAQPage JSON-LD is built from the visible FAQ text in shop.html, so the two cannot disagree.
 // Run: node tools/build-shop-static.mjs   (node tools/build-shop-static.mjs --check exits 1 if shop.html is stale)
+import { sharpenHtml } from './sharpen-images.mjs';
 import fs from 'node:fs';
 import { liveCategories } from './shop-categories.mjs';
 import { giftCardBlock, GIFT_CSS } from './gift-card.mjs';
@@ -176,7 +177,7 @@ for (const spec of BEACH_MERCH) {
   const page = fs.readFileSync(spec.file, 'utf8');
   const re = new RegExp(`(<!--SHOP-STATIC:${marker}-->)[\\s\\S]*?(<!--/SHOP-STATIC:${marker}-->)`);
   if (!re.test(page)) { console.error(`${spec.file}: missing <!--SHOP-STATIC:${marker}-->`); process.exit(1); }
-  const next = page.replace(re, (_, a, z) => `${a}\n${beachBlock(spec)}\n${z}`);
+  const next = sharpenHtml(page.replace(re, (_, a, z) => `${a}\n${beachBlock(spec)}\n${z}`)).html;
   if (checking) { if (next !== page) { console.error(`${spec.file} beach merch is stale: run node tools/build-shop-static.mjs`); process.exit(1); } }
   else fs.writeFileSync(spec.file, next);
 }

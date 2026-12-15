@@ -1,10 +1,17 @@
-/* ShoreList ocean chrome. Glass belongs to navigation, not the content below. */
+/* ShoreList ocean chrome. Glass belongs to navigation, not the content below.
+   Clear Wrightsville aqua: a lit glass rim on top, aqua water light from the left, a thin waterline below.
+   Every stop keeps white and ivory header text above 4.5:1. */
 :is(header.lx-nav#nav, header.gnav.sl-directory-header, nav.sl-hdr[aria-label="Primary"], nav.ev-nav[aria-label="Primary"], body.picks-controls-in-view > nav#nav) {
-  background-image: linear-gradient(117deg, #163c50, #102d44 53%, #0e1f33) !important;
+  background-image:
+    linear-gradient(to bottom, rgba(255, 255, 255, .2) 0 1px, transparent 1px),
+    linear-gradient(to top, rgba(150, 226, 220, .55) 0 1px, transparent 1px),
+    radial-gradient(95% 170% at 16% -70%, rgba(166, 236, 230, .18), transparent 62%),
+    linear-gradient(117deg, #1a5a66, #134257 46%, #0e2a40) !important;
 }
 .sl-directory[data-site-navigation] > .sl-directory-toggle {
-  background: linear-gradient(170deg, #285568, #17384c);
-  border-color: #79aeb3;
+  background: linear-gradient(170deg, rgba(196, 242, 238, .2), rgba(78, 168, 176, .12));
+  border-color: #a6dcd8;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 6px 18px rgba(6, 30, 44, .22);
   border-radius: 999px;
   transition: none;
 }
@@ -18,8 +25,8 @@
 }
 .sl-directory[data-site-navigation] .sl-directory-panel {
   background: #f4f1ea;
-  background-image: radial-gradient(ellipse at 4% 0%, #e4f4f4, transparent 70%);
-  border-color: #9fbcb9;
+  background-image: radial-gradient(ellipse at 4% 0%, #dcf5f2, transparent 70%);
+  border-color: #a6d6d2;
   border-radius: 15px;
 }
 /* A newly opened reading surface must never fade through its background. */
@@ -34,8 +41,8 @@
 }
 @media (any-hover: hover) and (any-pointer: fine) {
   .sl-directory[data-site-navigation]:not([open]) > .sl-directory-toggle:hover {
-    border-color: #b9dede;
-    background: linear-gradient(170deg, #346477, #1b4055);
+    border-color: #c7ecea;
+    background: linear-gradient(170deg, rgba(206, 246, 242, .27), rgba(90, 182, 188, .16));
   }
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
@@ -55,6 +62,7 @@
   .sl-directory[data-site-navigation]:not([open]) > .sl-directory-toggle:hover {
     background: #0e1f33;
     border-color: #f4f1ea;
+    box-shadow: none;
   }
   .sl-directory[data-site-navigation][open] > .sl-directory-toggle {
     background: #f4f1ea;
