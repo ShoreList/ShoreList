@@ -273,7 +273,7 @@
       function isleBack(m, p) {
         if (zone(p.a) !== 'carolina' || !LL[p.id]) return false;
         var seq = items.filter(function (x) { return !x.meal && zone(x.a) === 'carolina' && LL[x.pid] && (fullDay || half(x.m) === half(m)); }).map(function (x) { return [x.m, LL[x.pid][0]]; }).concat([[m, LL[p.id][0]]]).sort(function (a, b) { return a[0] - b[0]; }), dir = 0;
-        var turns = 0; seq.forEach(function (q, i) { var d = i ? q[1] - seq[i - 1][1] : 0; if (Math.abs(d) < 0.01) return; var sg = d > 0 ? 1 : -1; if (dir && sg !== dir) turns++; dir = sg; }); return turns > (fullDay ? 2 : isleOk); /* the island runs one way; the order is put right after the day is filled */
+        var turns = 0; seq.forEach(function (q, i) { var d = i ? q[1] - seq[i - 1][1] : 0; if (Math.abs(d) < 0.01) return; var sg = d > 0 ? 1 : -1; if (dir && sg !== dir) turns++; dir = sg; }); return turns > (fullDay ? 1 : isleOk); /* the island runs one way; the order is put right after the day is filled */
       }
       /* A stop of length d fits at m when it ends before the next thing starts and starts after the last one ends. */
       /* A full day keeps an hour for lunch: noon if it is free, else the first open hour after a picked tour. */
@@ -353,7 +353,7 @@
           var hold = items.filter(function (x) { return x.a || x.fixed; }).map(function (x) { return [x.m, x.m + len(x)]; }).concat(lunchM ? [[lunchM, lunchM + 60]] : []).concat(win[1] >= 1140 ? [[dinCand()[0] || dinner, (dinCand()[0] || dinner) + 75]] : []);
           var prevEnd = Math.max.apply(null, [win[0]].concat(hold.filter(function (h) { return h[0] <= t; }).map(function (h) { return h[1]; })));
           var nextStart = Math.min.apply(null, [win[1]].concat(hold.filter(function (h) { return h[0] > t; }).map(function (h) { return h[0]; })));
-          if (t < prevEnd || nextStart - prevEnd < 120) continue;
+          if (t < prevEnd || nextStart - prevEnd < 90) continue;
           if (place([t, t < 720 ? 'am' : 'pm'], t < 720 ? 0 : 2, true)) { n++; t = win[0] - 15; }
         }
       }
@@ -459,12 +459,14 @@
       /* On foot on Pleasure Island, a full day with a three hour hole is not a day: say so and offer a car. */
       var isleWalk = !rain && !wintam && walking && /carolina|kure/.test(area);
       var walkIsle = isleWalk && fullDay && (function () { var e = null, g = 0, xs = items.filter(function (x) { return !x.sun && x.m != null; }).sort(function (a, b) { return a.m - b.m; }); xs.forEach(function (x) { if (e != null && x.m - e > g) g = x.m - e; e = Math.max(e == null ? x.m : e, x.m + (x.meal ? 60 : len(x))); }); return g >= 180 || !xs.length || xs[0].m - win[0] > 300; })();
-      if (stops.length + (rain ? 0 : extra.length) < 2 || walkIsle) return { date: iso, rain: rain, count: 0, thin: true, sunset: sun, win: win, today: today,
+      var beachAm = isleWalk && part === 'the morning only' && stops.length === 1 && PLACES.some(function (p) { return p.id === stops[0].pid && p.beach; }); /* a beach morning in town is a real morning on foot */
+      if (stops.length + (rain ? 0 : extra.length) < (beachAm ? 1 : 2) || walkIsle) { var th = { date: iso, rain: rain, count: 0, thin: true, sunset: sun, win: win, today: today,
         title: label(iso) + ' in ' + (AREA[o.area] ? TITLE[area] : 'Wilmington'),
         alt: isleWalk && fullDay ? 'morning' : null,
         reason: isleWalk ? 'walk-isle' : rain && budget === 'free' ? 'free-rain' : rain && walking ? 'walk-rain' : noInn ? 'area-rain' : wintam ? 'winter-morning' : 'date',
         narrative: isleWalk ? 'On foot, the stops on Pleasure Island are miles apart, so too little is within a walk of ' + TITLE[area] + (fullDay ? ' for a full day. Try it with a car, or plan the morning only.' : part === 'the morning only' ? ' for a morning. Try it with a car.' : ' for an afternoon and evening. Try it with a car.') : rain && budget === 'free' ? (PLACES.some(function (p) { return p.id === 'cove' && hoursOn(p, iso, wd, hot); }) ? 'Only one indoor stop on our lists is free, Discovery Bay at Independence Mall, which is not enough for a day.' : 'None of the indoor stops on our lists are free and open on this date.') + ' Try a wider budget, or plan a dry day.' : rain && walking ? 'On foot in the rain, ' + TITLE[area] + ' has too few indoor stops on our lists for a real day. Try it by car, or plan a dry day.' : noInn ? TITLE[area].charAt(0).toUpperCase() + TITLE[area].slice(1) + ' has no indoor stops on our lists, so there is no rain plan to build there. Try ' + (area === 'downtown' ? 'a dry day.' : 'downtown Wilmington, or plan a dry day.') : wintam ? 'From November to March beach time starts at noon, so a winter morning around ' + TITLE[area] + ' has too few open stops on our lists. Try the afternoon or a full day' + (budget !== 'any' ? ', or a wider budget.' : '.') : rain ? 'Few indoor stops on our lists are open ' + (today ? 'for the rest of today' : hn ? 'on ' + hn : 'on this date') + ', so there is not enough for a rain plan' + (AREA[o.area] ? ' around ' + TITLE[area] : '') + '. Try ' + (AREA[o.area] && area !== 'downtown' ? 'downtown Wilmington, ' : '') + (today ? 'tomorrow' : 'another date') + ', or plan a dry day.' : (area === 'kure' && (wd === 0 || wd === 1) ? 'Fort Fisher is closed on Sundays and Mondays. ' : '') + (today ? 'There is not enough left on today' : 'There is not enough on for this date') + (AREA[o.area] ? ' in ' + TITLE[area] : '') + (likes.length ? ' to fit everything you picked' : budget !== 'any' || AREA[o.area] || walking ? ' with these choices' : ' for a full plan') + '. Try ' + [budget !== 'any' ? 'a wider budget' : '', AREA[o.area] ? 'another area' : '', walking ? 'a car' : '', likes.length > 1 ? 'fewer picks' : '', today ? 'tomorrow' : 'another date'].filter(Boolean).join(', ').replace(/, ([^,]*)$/, ' or $1') + '.',
         items: [] };
+        return th.alt ? build(Object.assign({}, o, { part: 'the morning only' })).then(function (r) { if (r.thin) { th.alt = null; th.narrative = th.narrative.replace(', or plan the morning only.', '.'); } return th; }) : th; }
 
       /* Where the plan actually goes, from the stops it kept. */
       var went = [];
@@ -477,7 +479,7 @@
       if (photo && !bnr) photo = null;
 
       /* A beach stop runs on into a long empty stretch after it, up to three hours in all. */
-      items.forEach(function (it, k) { var nx = items[k + 1]; if (!nx || !PLACES.some(function (p) { return p.id === it.pid && p.beach; })) return; var g = nx.m - it.m - len(it); if (g >= 120) it.dur = Math.min(len(it) + g - 30, cold ? 120 : 180); });
+      items.forEach(function (it, k) { var nx = items[k + 1]; if (!nx || !PLACES.some(function (p) { return p.id === it.pid && p.beach; })) return; var g = nx.m - it.m - len(it); if (g >= 120 || walking && part === 'the morning only' && g >= 45) it.dur = Math.min(len(it) + g - 30, cold ? 120 : 180); });
       /* Long empty stretches are named, not hidden: two hours or more with nothing on. */
       var timed = items.slice(), open = [];
       /* A full day whose first stop starts late says so at the top, so the morning does not read as missing. */
@@ -488,7 +490,7 @@
         if (p1.m - start < 120) { open.push({ m: start, time: clock(start), name: 'Break until ' + clock(p1.m), open: 1, description: 'Time to rest, change or linger before ' + (p1.meal ? p1.name.toLowerCase() : p1.sun ? 'sunset' : 'the next stop') + '.', tags: ['Free time'], links: [] }); continue; }
         var here = timed.slice(0, i + 1).filter(function (q) { return q.a && !q.meal; }).pop() || p1; var ga = here.a === 'city' && here.pid !== 'airlie' ? ['/things-to-do/', 'Things to do guide'] : GUIDE[here.pid === 'battleship' || here.pid === 'airlie' ? (here.pid === 'airlie' ? 'wrightsville' : 'downtown') : here.a] || GUIDE[p1.a] || GUIDE[went[0]] || GUIDE.downtown;
         open.push({ m: start, time: clock(start), name: 'Free time until ' + clock(p1.m), open: 1,
-          description: (relaxed ? 'Open time for an easy pace, to linger or rest before ' + (p1.meal ? p1.name.toLowerCase() : p1.sun ? 'sunset' : 'the next stop') + '.' : (hn ? 'Many stops on our lists close or keep short hours on ' + hn + ', so nothing else fits until ' + clock(p1.m) : 'Nothing on our lists fits here until ' + clock(p1.m)) + (rain ? '.' : ', so this is time to wander.')) + ' The ' + ga[1].replace(/ guide$/, '') + ' guide has more nearby.',
+          description: (relaxed ? 'Open time for an easy pace, to linger or rest before ' + (p1.meal ? p1.name.toLowerCase() : p1.sun ? 'sunset' : 'the next stop') + '.' : (hn ? 'Many stops on our lists close or keep short hours on ' + hn + ', so nothing else fits until ' + clock(p1.m) : 'Nothing on our lists fits here until ' + clock(p1.m)) + (rain || hn ? '.' : ', so this is time to wander.')) + ' The ' + ga[1].replace(/ guide$/, '') + ' guide has more nearby.',
           tags: ['Free time'], links: [ga] });
       }
       items = items.concat(open).sort(function (a, b) { return a.m - b.m; }).concat(extra);

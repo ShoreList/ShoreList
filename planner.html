@@ -164,7 +164,7 @@ nav.sl-hdr .sl-links a.sl-cta{margin-left:8px;color:#F4F1EA;border:1px solid rgb
 .pl-ph{margin:0 0 48px}
 .pl-ph img{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:cover;border-radius:2px;background:var(--sand)}
 .pl-btn-m{display:none;margin-top:32px}
-.pl-next{margin-top:24px}
+.pl-next{margin-top:24px}.pl-next+.pl-next{margin-left:12px}.pl-btn.pl-alt{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}.pl-btn.pl-alt:hover{background:var(--navy);color:var(--sail)}
 .pl-credits,.pl-srcs{font-family:var(--f-m);font-size:var(--s-x);color:var(--muted);margin-top:16px}
 .pl-credits a{color:inherit}
 .pl-srcs{margin-top:4px}.pl-note{font-size:var(--s-s);color:var(--muted);max-width:60ch;margin:24px 0 32px;padding-left:16px;border-left:2px solid var(--line)}
@@ -213,7 +213,7 @@ footer.pl-foot a:hover{color:var(--sl-aqua)}
   .pl-day time{padding-top:0;display:flex;align-items:baseline;gap:12px}
   .pl-day .n{display:inline;margin:0;font-size:32px}
   .pl-day time .to{margin-top:0}
-  .pl-res-actions{flex-wrap:nowrap;overflow-x:auto;column-gap:20px;width:100%;scrollbar-width:none;border-top:1px solid var(--line)}.pl-res-actions::-webkit-scrollbar{display:none}.pl-res-actions .pl-link{flex:none}
+  .pl-res-actions{flex-wrap:nowrap;overflow-x:auto;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:32px;column-gap:20px;width:100%;scrollbar-width:none;border-top:1px solid var(--line)}.pl-res-actions::-webkit-scrollbar{display:none}.pl-res-actions .pl-link{flex:none}
   .pl-sky a.ml b{display:none}
 }
 @media(pointer:coarse){.pl-sky a{width:32px;height:32px;top:0;margin-left:-16px}.pl-sky a::after{left:9px;top:9px}.pl-sky a b{top:31px}}
@@ -535,7 +535,7 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
   /* Category keys the sample day links to, mapped to pages that exist on the site. */
   var CATS={'film-tours':1,'ghost-tours':1,'surf-lessons':1,'nature-walks':1,'walking-tours':1,'kayak-tours':1,'fishing-charters':1,'river-cruises':1,'paddleboard':1,'bike-tours':1,'wildlife-tours':1,'beach-picnics':1,'jet-ski-rentals':1,'golf-cart-rentals':1,'beach-photography':1,'sailboat-rides':1,'wellness':1,'museums':1,'beach-chairs':1,'ebike-rentals':1};
   var ALIAS={'historic-tours':'walking-tours','sup':'paddleboard','spa':'wellness'};
-  var sel={who:[],like:[],day:[],part:[],mode:[],area:[],budget:[],move:[]}, live=null, liveText='', liveCat={}, busy=false, lastBrief='';
+  var sel={who:[],like:[],day:[],part:[],mode:[],area:[],budget:[],move:[]}, live=null, liveText='', wxNow='', liveCat={}, busy=false, lastBrief='';
 
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];});}
   function track(n,p){try{if(typeof window.gtag==='function')window.gtag('event',n,p||{});}catch(e){}}
@@ -608,7 +608,7 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
       if(!x||x.temp==null)return;
       live=x;
       liveText=Math.round(x.temp)+'F and '+wxWord(x.code==null?0:x.code)+' at Wrightsville Beach, wind '+Math.round(x.wind||0)+' mph'+(x.waveFt!=null?', surf '+x.waveFt.toFixed(1)+' ft':'');
-      $('tile-wx').textContent='Right now at the beach: '+Math.round(x.temp)+'°, '+wxWord(x.code==null?0:x.code);
+      wxNow='Right now at the beach: '+Math.round(x.temp)+'°, '+wxWord(x.code==null?0:x.code); if(!lastPlan||!lastPlan.date||Date.parse(lastPlan.date)-Date.now()<3*864e5)$('tile-wx').textContent=wxNow;
       paint();
     }).catch(function(){});
   }
@@ -841,7 +841,7 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
     if(credits.length)h+='<p class="pl-credits">'+(credits.length>1?'Photos: ':'Photo: ')+credits.map(function(x){return esc(x.by)+', <a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.lic)+'<span class="vh"> (opens in a new tab)</span></a>';}).join('; ')+'</p>';
     if(srcs.length)h+='<p class="pl-srcs">Sources: '+srcs.map(function(x){return esc(x.replace(/^([^:]+): /,'$1 from '));}).join('; ')+'.</p>';
     $('result-content').innerHTML=h;
-    $('btn-print').hidden=$('btn-share').hidden=thin;
+    $('btn-print').hidden=$('btn-share').hidden=thin; $('tile-wx').textContent=wxNow&&!(plan&&plan.date&&Date.parse(plan.date)-Date.now()>=3*864e5)?wxNow:'Forecast';
     lastPlan=plan; $('btn-ics').hidden=!(mode==='ok'&&!thin&&(plan.items||[]).filter(function(it){return toMin(it.time)!=null;}).length>1);
     d.querySelectorAll('.pl-sky a,.pl-map a').forEach(function(a){
       var row=$('stop-'+a.getAttribute('data-i')); if(!row)return;
