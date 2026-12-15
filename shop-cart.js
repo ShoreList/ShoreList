@@ -554,7 +554,7 @@
         return true;
       });
     });
-    if (changed && drawer.open) paintDrawer();
+    if (changed && drawer.open) paintRefreshedDrawer();
   }
   function refresh() {
     variantWait.then(function (book) {
@@ -588,7 +588,7 @@
               return true;
             });
           });
-          if (changed && drawer.open) { paintDrawer(); }
+          if (changed && drawer.open) paintRefreshedDrawer();
         })
         .catch(function () { /* offline or function down: keep the bag as it is */ });
       });
@@ -625,10 +625,11 @@
   /* ---------- drawer ---------- */
   function giftHtml() {
     loadGift();
+    // HTML removes the first newline inside a textarea. Leave the saved note intact.
     return '<details class="slbag-gift"' + (gift.on ? ' open' : '') + '><summary>Sending it as a gift?</summary>' +
       '<label class="slbag-gchk"><input type="checkbox" id="slbagGiftOn"' + (gift.on ? ' checked' : '') + '/> This order is a gift</label>' +
       '<label class="slbag-glbl" for="slbagGiftNote">Gift note <span>(optional, up to ' + GIFT_MAX + ' characters)</span></label>' +
-      '<textarea id="slbagGiftNote" maxlength="' + GIFT_MAX + '" rows="3" placeholder="Merry Christmas from the beach. Love, Sam">' + esc(gift.note) + '</textarea>' +
+      '<textarea id="slbagGiftNote" maxlength="' + GIFT_MAX + '" rows="3" placeholder="Merry Christmas from the beach. Love, Sam">\n' + esc(gift.note) + '</textarea>' +
       '<p class="slbag-note">We save it on your order and mark the order as a gift. Makers print their own packing slips, so the note may not be printed in the box. Ship to the recipient\'s address at checkout.</p></details>';
   }
   function shopHtml() {
@@ -670,6 +671,29 @@
       (groups > 1 ? '<p class="slbag-two">Your bag has pieces from ' + (groups === 2 ? 'two' : 'three') + ' stores. They check out separately and can arrive separately.</p>' : '') +
       goodsHtml() + shopHtml() + outHtml() +
       preBlock(bag.map(function (l) { return l.name; }).filter(wearable).join(' '), true) + '</div>';
+  }
+  function paintRefreshedDrawer() {
+    var giftDetails = drawer.querySelector('.slbag-gift');
+    var active = document.activeElement;
+    var editingGift = giftDetails && active && giftDetails.contains(active);
+    var expanded = giftDetails && giftDetails.open;
+    var selection = editingGift && active.id === 'slbagGiftNote' && [active.selectionStart, active.selectionEnd, active.selectionDirection];
+    var noteScrollTop = selection && active.scrollTop;
+    var scroller = drawer.querySelector('.slbag-scroll');
+    var scrollTop = scroller && scroller.scrollTop;
+    paintDrawer();
+    var updated = drawer.querySelector('.slbag-gift');
+    if (giftDetails && updated) updated.open = expanded;
+    scroller = drawer.querySelector('.slbag-scroll');
+    if (scroller) scroller.scrollTop = scrollTop || 0;
+    if (editingGift) {
+      var target = updated && (active.id ? document.getElementById(active.id) : updated.querySelector('summary'));
+      (target || drawer.querySelector('.slbag-x')).focus({ preventScroll: true });
+      if (target && selection) {
+        target.setSelectionRange(selection[0], selection[1], selection[2]);
+        target.scrollTop = noteScrollTop;
+      }
+    }
   }
   /* the drawer was rebuilt: put focus back on the same control, or on Close if its line is gone */
   function refocus(sel) { var el = sel ? drawer.querySelector(sel) : null; (el || drawer.querySelector('.slbag-x')).focus(); }
@@ -737,7 +761,7 @@
       .catch(function () { var m3 = drawer.querySelector('#slbagGoodsMsg'); if (m3) m3.textContent = 'We could not reach checkout. Check your connection and try again.'; btnEl.disabled = false; });
   }
   /* A change in another tab shows up here without a reload. */
-  window.addEventListener('storage', function (e) { if (e.key !== KEY && e.key !== null) return; load(); paintBtn(); if (drawer.open) paintDrawer(); });
+  window.addEventListener('storage', function (e) { if (e.key !== KEY && e.key !== null) return; load(); paintBtn(); if (drawer.open) paintRefreshedDrawer(); });
 
   /* ---------- take over buy clicks for Shopify products ---------- */
   document.addEventListener('click', function (e) {
