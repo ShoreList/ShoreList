@@ -164,7 +164,7 @@ nav.sl-hdr .sl-links a.sl-cta{margin-left:8px;color:#F4F1EA;border:1px solid rgb
 .pl-ph{margin:0 0 48px}
 .pl-ph img{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:cover;border-radius:2px;background:var(--sand)}
 .pl-btn-m{display:none;margin-top:32px}
-.pl-next{margin-top:24px}.pl-next+.pl-next{margin-left:12px}.pl-btn.pl-alt{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}.pl-btn.pl-alt:hover{background:var(--navy);color:var(--sail)}
+.pl-next{margin:24px 12px 0 0}.pl-btn.pl-alt{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}.pl-btn.pl-alt:hover{background:var(--navy);color:var(--sail)}
 .pl-credits,.pl-srcs{font-family:var(--f-m);font-size:var(--s-x);color:var(--muted);margin-top:16px}
 .pl-credits a{color:inherit}
 .pl-srcs{margin-top:4px}.pl-note{font-size:var(--s-s);color:var(--muted);max-width:60ch;margin:24px 0 32px;padding-left:16px;border-left:2px solid var(--line)}
@@ -213,7 +213,7 @@ footer.pl-foot a:hover{color:var(--sl-aqua)}
   .pl-day time{padding-top:0;display:flex;align-items:baseline;gap:12px}
   .pl-day .n{display:inline;margin:0;font-size:32px}
   .pl-day time .to{margin-top:0}
-  .pl-res-actions{flex-wrap:nowrap;overflow-x:auto;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:32px;column-gap:20px;width:100%;scrollbar-width:none;border-top:1px solid var(--line)}.pl-res-actions::-webkit-scrollbar{display:none}.pl-res-actions .pl-link{flex:none}
+  .pl-res-actions{flex-wrap:nowrap;overflow-x:auto;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent);padding-right:32px;column-gap:20px;width:100%;scrollbar-width:none;border-top:1px solid var(--line)}.pl-res-actions::-webkit-scrollbar{display:none}.pl-res-actions .pl-link{flex:none}
   .pl-sky a.ml b{display:none}
 }
 @media(pointer:coarse){.pl-sky a{width:32px;height:32px;top:0;margin-left:-16px}.pl-sky a::after{left:9px;top:9px}.pl-sky a b{top:31px}}
@@ -736,7 +736,7 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
   var SEA=[[34.34,-77.67],[34.3,-77.705],[34.265,-77.745],[34.235,-77.77],[34.215,-77.785],[34.195,-77.8],[34.18,-77.815],[34.14,-77.835],[34.1,-77.855],[34.07,-77.872],[34.04,-77.886],[34,-77.9],[33.97,-77.912],[33.945,-77.925],[33.925,-77.94],[33.905,-77.955]];
   var RIVE=[[34.34,-77.95],[34.26,-77.9518],[34.25,-77.9515],[34.245,-77.9511],[34.24,-77.9506],[34.235,-77.9505],[34.23,-77.951],[34.225,-77.9518],[34.22,-77.953],[34.21,-77.954],[34.2,-77.955],[34.18,-77.952],[34.15,-77.947],[34.12,-77.94],[34.09,-77.934],[34.06,-77.928],[34.03,-77.926],[34,-77.924],[33.97,-77.927],[33.94,-77.935],[33.905,-77.955]];
   var RIVW=[[34.34,-77.954],[34.26,-77.9548],[34.25,-77.9545],[34.24,-77.9535],[34.235,-77.9532],[34.23,-77.9545],[34.225,-77.957],[34.22,-77.959],[34.21,-77.963],[34.2,-77.966],[34.17,-77.97],[34.14,-77.972],[34.1,-77.975],[34.06,-77.978],[34,-77.985],[33.95,-77.995],[33.88,-78.02]];
-  var MAPL=[['Downtown',34.2357,-77.9478,'end',0],['Wrightsville Beach',34.2085,-77.7964,'end',0],['Carolina Beach',34.0352,-77.8927,'start',0],['Kure Beach',33.9985,-77.907,'end',0],['Fort Fisher',33.9714,-77.9178,'start',0],['Cape Fear River',0,0,'middle',1,3500],['Cape Fear River',34.155,-77.9605,'middle',1],['Cape Fear River',34.012,-77.9565,'middle',1],['Atlantic Ocean',34.11,-77.79,'middle',1],['Intracoastal Waterway',34.198,-77.824,'middle',1],['Snows Cut',34.068,-77.905,'middle',1],['Historic District',34.2368,-77.9432,'middle',0],['Atlantic Ocean',33.985,-77.868,'middle',1]];
+  var MAPL=[['Downtown',34.2357,-77.9478,'end',0],['Wrightsville Beach',34.2085,-77.7964,'end',0],['Carolina Beach',34.0352,-77.8927,'end',0],['Kure Beach',33.9985,-77.907,'end',0],['Fort Fisher',33.9714,-77.9178,'start',0],['Cape Fear River',0,0,'middle',1,3500],['Cape Fear River',34.155,-77.9605,'middle',1],['Cape Fear River',34.012,-77.9565,'middle',1],['Atlantic Ocean',34.11,-77.79,'middle',1],['Intracoastal Waterway',34.198,-77.824,'middle',1],['Snows Cut',34.068,-77.905,'middle',1],['Historic District',34.2368,-77.9432,'middle',0],['Atlantic Ocean',33.985,-77.868,'middle',1]];
   function route(plan){
     var pts=[], off=0, bk=0, W=380, H=440;
     (plan.items||[]).forEach(function(it,i){if(!NUM[i])return; if(it.at)pts.push({i:i,n:NUM[i],la:it.at[0],lo:it.at[1],ap:!!it.near,t:it.time+', '+it.name}); else if(it.bk)bk++; else off++;});
