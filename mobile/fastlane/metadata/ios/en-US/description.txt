@@ -4,7 +4,7 @@ TODAY ON THE COAST
 Open the app to the day's sunrise and sunset, then everything happening today and later this week: holiday lights, museum nights, theatre, live music and more, each with its times and place.
 
 EXPLORE
-Landmarks, beaches, events and the ShoreList shop in one place. Search or simply ask, in words or out loud, for things like "a rainy day idea for kids" or "a walking tour tonight", and ShoreList answers from real local listings.
+Landmarks, beaches, events and the ShoreList shop in one place. Search or simply ask, in words or out loud, for things like "a rainy day idea for kids" or "a walking tour tonight", and ShoreList answers from real local listings. Optional AI answers, written by Claude from Anthropic, are only sent when you turn them on.
 
 THE LIST
 Wrightsville, Carolina and Kure beaches, tours and things to do, ranked by the people who have been there. A review counts as a verified visit when it comes from a ShoreList booking.

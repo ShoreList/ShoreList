@@ -18,7 +18,7 @@ AQUA = (133, 206, 209)
 # Shot key -> (headline, line under it). Keys match the raw file names.
 CAPTIONS = {
     "01_today": ("Today on the coast", "Sunrise, sunset and what is on in Wilmington"),
-    "02_ask": ("Just ask", "Answered from real local listings, never made up"),
+    "02_ask": ("Just ask", "Answers built on real local listings"),
     "03_book": ("Book a local tour", "Pick a day and time, then pay securely"),
     "04_booked": ("You're all set", "Your meeting spot, time and receipt"),
     "05_explore": ("Every corner of the coast", "Landmarks, beaches, events and the shop"),
