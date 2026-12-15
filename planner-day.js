@@ -472,7 +472,7 @@
       var shoreA = went.filter(function (x) { return x !== 'downtown' && x !== 'city'; }), town = shoreA.length < went.length;
       var pair = shoreA.length === 2 && shoreA.indexOf('carolina') > -1 && shoreA.indexOf('kure') > -1;
       var where = !shoreA.length ? (went.length === 1 && went[0] === 'downtown' ? 'downtown Wilmington' : 'Wilmington') : !town ? (shoreA.length === 1 ? TITLE[shoreA[0]] : pair ? 'Carolina Beach and Kure Beach' : 'Wilmington and the beaches') : 'Wilmington and ' + (shoreA.length === 1 ? TITLE[shoreA[0]] : 'the beaches');
-      var photo = shoreA.length && !town ? (shoreA.indexOf('carolina') > -1 ? 'carolina' : shoreA[0]) : null;
+      var photo = shoreA.length && !town ? (AREA[o.area] && shoreA.indexOf(area) > -1 ? area : shoreA.indexOf('carolina') > -1 ? 'carolina' : shoreA[0]) : null;
       var bnr = photo === 'carolina' && !cold ? 'cb-umbrellas2' : BANNER[photo];
       if (photo && !bnr) photo = null;
 
