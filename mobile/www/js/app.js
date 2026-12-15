@@ -1,4 +1,4 @@
-import { answer } from './ask.js';
+import { answer, serverAnswer } from './ask.js';
 import { LIST_SEGMENTS, EXPLORE_SEGMENTS, ranked, groupedForDo, bookable, matchPlaces, ratingText, categoryLabel, count } from './places.js';
 import { toursById, dateStrip, firstOpenDate, openSlots, longDate, money, moneyExact, meetLine, mapsUrl, checkDetails, MAX_PARTY, sessionFromUrl, upsertTrip, tidyTrips, upcomingTrips, meetingNote, calendarEvent, webLink } from './booking.js';
 import { canSignIn, signIn } from './auth.js';
@@ -27,7 +27,7 @@ const store = {
   },
 };
 
-const state = { market: 'wilmington-nc', town: '', feed: null, index: null, places: [], saved: [], exploreSeg: 'do', listSeg: 'beaches', tripsSeg: 'upcoming', tours: new Map(), mine: {}, guest: {}, trips: [], blocked: [] };
+const state = { market: 'wilmington-nc', town: '', feed: null, index: null, places: [], saved: [], exploreSeg: 'do', listSeg: 'beaches', tripsSeg: 'upcoming', tours: new Map(), mine: {}, guest: {}, trips: [], blocked: [], ai: '' };
 const platform = cap && cap.getPlatform ? cap.getPlatform() : 'web';
 
 function open(url) {
@@ -455,6 +455,8 @@ function youScreen() {
       <p class="facts">${plural(saved, 'saved', 'saved')} · ${plural(upcoming, 'upcoming tour', 'upcoming tours')} · ${plural(nRev, 'review', 'reviews')}</p>
       <h2>Where</h2>
       <ul class="rows">${youRow('data-you="place"', esc(m?.name || 'Wilmington, NC'), esc(town?.name || 'Anywhere nearby'))}</ul>
+      <h2>Questions</h2>
+      <ul class="rows">${youRow('data-you="ai"', 'AI answers', state.ai === 'yes' ? 'On. Your questions go to Anthropic, which writes the answer with Claude. Tap to turn off.' : 'Off. Answers come from ShoreList listings on this phone. Tap to turn on.')}</ul>
       <h2>Yours</h2>
       <ul class="rows">
         ${youRow('data-you="saved"', 'Saved places', esc(saved ? plural(saved, 'place', 'places') : 'Nothing saved yet'))}
@@ -711,20 +713,46 @@ let lastText = '';
 function speak(text) {
   if ('speechSynthesis' in window) { speechSynthesis.cancel(); speechSynthesis.speak(new SpeechSynthesisUtterance(text)); }
 }
+let askSeq = 0;
 function ask(q) {
   q = String(q || '').trim();
   if (!q) return;
   $('#askInput').value = q;
+  const seq = ++askSeq;
   const a = answer(q, { feed: state.feed, index: state.index });
   const hits = matchPlaces(state.places, q);
   lastText = [a.text, ...a.items.map((i) => i.title)].join('. ');
   const at = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
   $('#askStart').hidden = true;
-  $('#answer').innerHTML = (hits.length ? `<h2>Places</h2><ul class="prows">${hits.map((p) => placeRow(p, true)).join('')}</ul><h2>Answer</h2>` : '')
-    + `<p>${esc(a.text)}<button type="button" class="speak" id="speakBtn">Read aloud</button></p>
-    <ul class="cards">${a.items.map(card).join('')}</ul>
-    ${a.link ? `<p><a href="${esc(a.link)}" data-open>See all on ShoreList</a></p>` : ''}
-    <p class="src">Matched from ShoreList listings. Not AI. <span class="at">${esc(at)}</span></p>`;
+  // The on-device answer shows at once; the concierge's answer replaces it when it arrives.
+  const draw = (text, items, link, label) => {
+    $('#answer').innerHTML = (hits.length ? `<h2>Places</h2><ul class="prows">${hits.map((p) => placeRow(p, true)).join('')}</ul><h2>Answer</h2>` : '')
+      + `<p>${esc(text)}<button type="button" class="speak" id="speakBtn">Read aloud</button></p>
+      <ul class="cards">${items.map(card).join('')}</ul>
+      ${link ? `<p><a href="${esc(link)}" data-open>See all on ShoreList</a></p>` : ''}
+      <p class="src">${esc(label)} <span class="at">${esc(at)}</span></p>`;
+  };
+  draw(a.text, a.items, a.link, 'Matched from ShoreList listings. Not AI.');
+  // AI answers send the question to Anthropic, so they wait for the person's own yes (App Review 5.1.2).
+  if (state.ai !== 'yes') {
+    if (!state.ai) $('#answer').insertAdjacentHTML('beforeend', `<div class="aiask" id="aiAsk"><p class="note">Want a fuller answer written by AI? Your question would be sent to Anthropic, the company that makes Claude. Places still come only from ShoreList listings. You can change this under You.</p>
+      <button type="button" class="more" data-ai="yes" data-q="${esc(q)}">Allow AI answers</button> <button type="button" class="more" data-ai="no">No thanks</button></div>`);
+    return;
+  }
+  $('#answer').setAttribute('aria-busy', 'true');
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), 9000);
+  fetch(`${API}/ask`, { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify({ q: q.slice(0, 300), city: state.market }), signal: ctl.signal })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((j) => {
+      if (seq !== askSeq) return;
+      const s = serverAnswer(j, { site: SITE, known: new Set(state.places.map((p) => p.id)) });
+      if (!s) return;
+      lastText = [s.text, ...s.items.map((i) => i.title)].join('. ');
+      draw(s.text, s.items, s.items.length ? '' : a.link, s.label);
+    })
+    .catch(() => {})
+    .finally(() => { clearTimeout(timer); if (seq === askSeq) $('#answer').removeAttribute('aria-busy'); });
 }
 
 let listening = false;
@@ -781,6 +809,14 @@ document.addEventListener('click', async (e) => {
     showDetail(openedScreen(trip));
     return stack[stack.length - 1].check();
   }
+  const ab = e.target.closest('[data-ai]');
+  if (ab) {
+    tap();
+    state.ai = ab.dataset.ai === 'yes' ? 'yes' : 'no';
+    await store.set('aiAnswers', state.ai);
+    if (state.ai === 'yes' && ab.dataset.q) return ask(ab.dataset.q);
+    return $('#aiAsk')?.remove();
+  }
   const yb = e.target.closest('[data-you]');
   if (yb) {
     tap();
@@ -791,6 +827,7 @@ document.addEventListener('click', async (e) => {
     if (k === 'reviews') return loadMine();
     if (k === 'signout') { token = null; you.reviews = null; you.msg = ''; return drawDetail(); }
     if (k === 'delete') return showDetail(deleteScreen());
+    if (k === 'ai') { state.ai = state.ai === 'yes' ? 'no' : 'yes'; await store.set('aiAnswers', state.ai); return drawDetail(); }
     if (k === 'unblock') { state.blocked = []; await store.set('blockedAuthors', '[]'); return drawDetail(); }
     if (k === 'confirm' && top0()?.confirm) return top0().confirm();
     return;
@@ -927,6 +964,7 @@ let launchOpen = '';
     console.info('ShoreNav not registered; native =', native);
   }
   state.market = (await store.get('market')) || state.market;
+  state.ai = ['yes', 'no'].includes(await store.get('aiAnswers')) ? await store.get('aiAnswers') : '';
   try { const b = JSON.parse((await store.get('blockedAuthors')) || '[]'); state.blocked = Array.isArray(b) ? b.filter((t) => /^[A-Za-z0-9_-]{22}$/.test(t)).slice(0, 100) : []; } catch { state.blocked = []; }
   state.town = (await store.get('town')) || '';
   try { state.saved = JSON.parse((await store.get('saved')) || '[]'); } catch { state.saved = []; }

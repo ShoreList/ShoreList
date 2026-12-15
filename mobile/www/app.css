@@ -95,6 +95,7 @@ html[data-tabs=native] .searchbar:not(.always){display:none}
 
 /* quiet text button for "See all" moves */
 .more{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font:500 15px/20px var(--sans);color:var(--link)}
+.aiask{margin-top:12px}.aiask .more{margin-right:10px}
 
 /* Material 3 navigation bar (Android and the web). iOS hides it and uses the system tab bar. */
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(4,1fr);height:calc(80px + var(--bot));padding:12px 8px calc(16px + var(--bot));background:var(--raised);border-top:1px solid var(--line)}
