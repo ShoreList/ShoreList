@@ -53,6 +53,8 @@ ${ogTags(path, title, desc)}<link rel="icon" href="/favicon.ico"/>
 <link rel="stylesheet" href="/luxe.css"/>
 <link rel="stylesheet" href="/tokens.css"/>
 <link rel="stylesheet" href="/tours.css"/>
+<link rel="stylesheet" href="/ocean-chrome.css"/>
+<script src="/site-header.js" data-sl-src="/site-header.js" defer></script>
 ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`).join('\n')}
 </head>
 <body class="ev-page">

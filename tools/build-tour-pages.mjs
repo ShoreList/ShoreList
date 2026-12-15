@@ -236,6 +236,8 @@ ${faqs(spec, tour, dur, price, age, family)}
 <link rel="stylesheet" href="/luxe.css"/>
 <link rel="stylesheet" href="/tokens.css"/>
 <link rel="stylesheet" href="/tours.css"/>
+<link rel="stylesheet" href="/ocean-chrome.css"/>
+<script src="/site-header.js" data-sl-src="/site-header.js" defer></script>
 <script type="application/ld+json">${JSON.stringify(graph).replace(/</g, '\\u003c')}</script>
 </head>
 <body class="ev-page">

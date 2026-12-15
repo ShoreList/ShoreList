@@ -63,6 +63,13 @@
     style.href = '/site-navigation.css';
     d.head.appendChild(style);
   }
+  // The glass header and Menu pill. Pages that already link it skip this.
+  if (!d.querySelector('link[href="/ocean-chrome.css"]')) {
+    var chrome = d.createElement('link');
+    chrome.rel = 'stylesheet';
+    chrome.href = '/ocean-chrome.css';
+    d.head.appendChild(chrome);
+  }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', start);
   else start();
 })();
