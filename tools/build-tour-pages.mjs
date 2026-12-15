@@ -1,6 +1,7 @@
 // Six Founding Partner tour pages from data/operators.json. Facts, dates and
 // cancellation rules come from that file. Book buttons open the existing
 // walking-tours checkout for that tour id.
+import { sharpenHtml } from './sharpen-images.mjs';
 import fs from 'node:fs';
 
 const TODAY = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
@@ -332,7 +333,7 @@ function metaOf(spec, tour, dur, price) {
 fs.mkdirSync('tours', { recursive: true });
 for (const spec of PAGES) {
   const out = page(spec);
-  fs.writeFileSync('tours/' + spec.slug + '.html', out.html);
+  fs.writeFileSync('tours/' + spec.slug + '.html', sharpenHtml(out.html).html);
   console.log(spec.slug, 'words', out.words, 'meta', out.meta);
 }
 
