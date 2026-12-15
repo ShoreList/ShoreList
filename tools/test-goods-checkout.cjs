@@ -350,10 +350,10 @@ test('get-goods-session: paid goods order summary without address or email; othe
 }));
 
 // ================= shop-cart.js in a stub DOM =================
-function runCart(storageOverrides = {}) {
+function runCart(storageOverrides = {}, extraCtx = {}) {
   const store = {}; const handlers = {};
   const made = []; const mkEl = (tag) => { const kids = {}; const el = { tag, className: '', innerHTML: '', style: {}, attrs: {}, listeners: {}, open: false, parentNode: null,
-    setAttribute(k, v) { this.attrs[k] = v; }, getAttribute(k) { return this.attrs[k]; }, removeAttribute() {}, hasAttribute(k) { return k in this.attrs; },
+    setAttribute(k, v) { this.attrs[k] = v; }, getAttribute(k) { return this.attrs[k]; }, removeAttribute(k) { delete this.attrs[k]; }, hasAttribute(k) { return k in this.attrs; },
     addEventListener(ev, fn) { (this.listeners[ev] = this.listeners[ev] || []).push(fn); },
     appendChild(c) { c.parentNode = this; return c; }, insertBefore(c) { c.parentNode = this; return c; },
     querySelector(sel) { return kids[sel] || (kids[sel] = mkEl('x')); }, querySelectorAll() { return []; },
@@ -361,13 +361,167 @@ function runCart(storageOverrides = {}) {
   const head = mkEl('head'), bodyEl = mkEl('body'), nav = mkEl('nav'); const tools = mkEl('div'); nav.querySelector = (s) => (s === '.sl-tools' ? tools : mkEl('x'));
   const tracked = [];
   const doc = { head, body: bodyEl, createElement: mkEl, querySelector: (s) => (s === 'nav.sl-hdr' ? nav : null), addEventListener(ev, fn) { (handlers[ev] = handlers[ev] || []).push(fn); }, dispatchEvent() {} };
-  const win = { addEventListener() {}, gtag: (n, p) => tracked.push([n, p]), ShoreAttrib: { get: () => ({ utm_source: 'x' }) }, location: { href: '' } };
+  const win = { addEventListener(ev, fn) { if (ev === 'pageshow') this.__pageshow = fn; }, gtag: (n, p) => tracked.push([n, p]), ShoreAttrib: { get: () => ({ utm_source: 'x' }) }, location: { href: '' } };
   const storage = { getItem: (k) => store[k] || null, setItem: (k, v) => { store[k] = v; }, ...storageOverrides };
-  const ctx = { window: win, document: doc, localStorage: storage, fetch: (...a) => global.fetch(...a), KeyboardEvent: function () {}, setInterval: () => 0, clearInterval() {}, Date, JSON, Math, Array, String, Number, Object, Promise, location: win.location, console };
+  const ctx = { window: win, document: doc, localStorage: storage, fetch: (...a) => global.fetch(...a), KeyboardEvent: function () {}, setInterval: () => 0, clearInterval() {}, Date, JSON, Math, Array, String, Number, Object, Promise, location: win.location, console, ...extraCtx };
   win.window = win; vm.createContext(ctx);
   vm.runInContext(fs.readFileSync(path.join(ROOT, 'shop-cart.js'), 'utf8'), ctx);
   return { win, store, tracked, doc, ctx, bodyEl, made };
 }
+function searchHarness(page = {}) {
+  const timers = new Map(); let seq = 0;
+  const add = (fn, kind) => { const id = ++seq; timers.set(id, { fn, kind }); return id; };
+  const clear = (id) => { timers.delete(id); };
+  const run = runCart({}, { setInterval: (fn) => add(fn, 'interval'), clearInterval: clear, setTimeout: (fn) => add(fn, 'timeout'), clearTimeout: clear });
+  const { doc } = run;
+  const listeners = [];
+  const found = {}; /* selector -> element, so the script lookup and the open-dialog check are exercised */
+  const baseQS = doc.querySelector;
+  doc.querySelector = (sel) => (sel in found ? found[sel] : baseQS(sel));
+  doc.getElementById = (id) => page[id] || null;
+  doc.addEventListener = (ev, fn, cap) => { listeners.push({ ev, fn, cap }); };
+  doc.removeEventListener = (ev, fn, cap) => { const i = listeners.findIndex((l) => l.ev === ev && l.fn === fn && l.cap === cap); if (i > -1) listeners.splice(i, 1); };
+  doc.activeElement = null;
+  const btn = run.made.find((el) => el.className === 'sl-srch');
+  const tap = () => btn.listeners.click.forEach((fn) => fn({}));
+  const scripts = () => run.made.filter((el) => el.tag === 'script').map((el) => el.attrs['data-sl-src']);
+  const tick = (kind) => [...timers.values()].filter((t) => t.kind === kind).forEach((t) => t.fn());
+  const fire = (ev, e) => listeners.filter((l) => l.ev === ev).slice().forEach((l) => l.fn({ type: ev, ...e }));
+  const opened = [];
+  const ready = () => { run.win.ShorePlus = { open: (src) => opened.push(src) }; };
+  return { ...run, btn, tap, scripts, tick, timers, fire, listeners, found, opened, ready };
+}
+test('shop-cart: a Search tap before the search module loads still opens Search once', () => {
+  const h = searchHarness();
+  assert.ok(h.btn, 'header Search button is built');
+  h.tap();
+  assert.strictEqual(h.btn.attrs['aria-busy'], 'true', 'button shows it is busy');
+  const live = h.made.find((el) => el.attrs.role === 'status');
+  assert.strictEqual(live.textContent, 'Loading search', 'screen readers hear that it is loading');
+  assert.strictEqual(live.attrs['aria-live'], 'polite');
+  assert.deepStrictEqual(h.scripts(), ['/front-door.js', '/shore-plus.js'], 'the module is asked for at once');
+  h.tap();
+  assert.deepStrictEqual(h.scripts(), ['/front-door.js', '/shore-plus.js'], 'a second tap asks for nothing more');
+  h.fire('focusin', { target: h.btn });
+  h.fire('keydown', { key: 'Enter', target: h.btn });
+  const icon = { tag: 'svg' }; h.btn.contains = (n) => n === icon;
+  h.fire('click', { target: icon });
+  h.tick('interval');
+  h.ready();
+  h.tick('interval'); h.tick('interval');
+  assert.deepStrictEqual(h.opened, ['shop'], 'opens exactly once when ready');
+  assert.ok(!('aria-busy' in h.btn.attrs), 'busy state clears');
+  assert.strictEqual(live.textContent, '', 'the loading line clears');
+  assert.strictEqual(h.timers.size, 0, 'no timer is left running');
+  assert.strictEqual(h.listeners.length, 0, 'no listener is left behind');
+  assert.strictEqual(h.win.location.href, '', 'no fallback after a good load');
+  h.tap();
+  assert.deepStrictEqual(h.opened, ['shop', 'shop'], 'later taps open straight away');
+});
+test('shop-cart: Search reuses a script another loader added and skips front-door when it is there', () => {
+  const h = searchHarness();
+  const existing = { attrs: {}, listeners: {}, getAttribute(k) { return this.attrs[k]; }, setAttribute(k, v) { this.attrs[k] = v; }, addEventListener(ev, fn) { const l = (this.listeners[ev] = this.listeners[ev] || []); if (!l.includes(fn)) l.push(fn); } }; /* like a browser, the same listener is added once */
+  h.found['script[data-sl-src="/shore-plus.js"],script[src="/shore-plus.js"]'] = existing;
+  h.win.ShoreFront = {};
+  h.tap();
+  assert.deepStrictEqual(h.scripts(), [], 'no duplicate script is added');
+  assert.strictEqual(existing.listeners.error.length, 2, 'its load error is still watched');
+  h.fire('keydown', { key: 'Escape', target: h.btn });
+  h.tap();
+  assert.strictEqual(existing.listeners.error.length, 2, 'a second tap adds no more failure markers to the same tag');
+  /* the reused tag is now watched, so a failure marks it and the next tap retries fresh */
+  const h2 = searchHarness();
+  const idle = { attrs: {}, listeners: {}, parentNode: { removeChild(n) { n.parentNode = null; } }, getAttribute(k) { return this.attrs[k]; }, setAttribute(k, v) { this.attrs[k] = v; }, addEventListener(ev, fn) { (this.listeners[ev] = this.listeners[ev] || []).push(fn); } };
+  h2.found['script[data-sl-src="/shore-plus.js"],script[src="/shore-plus.js"]'] = idle;
+  h2.win.ShoreFront = {};
+  h2.tap();
+  idle.listeners.error.forEach((fn) => fn({}));
+  assert.strictEqual(idle.attrs['data-sl-failed'], '1', "another loader's failed tag is marked");
+  assert.strictEqual(h2.win.location.href, '/shop', 'and the fallback runs at once, not after 10 seconds');
+  h2.win.location.href = '';
+  h2.tap(); h2.tap();
+  assert.deepStrictEqual(h2.scripts(), ['/shore-plus.js'], 'the next tap retries with one fresh script');
+  assert.strictEqual(idle.listeners.error.length, 2, 'the failure marker is added once per tag');
+});
+test('shop-cart: a loading Search is dropped when the shopper moves on', () => {
+  for (const move of ['bag', 'dialog', 'focus', 'escape', 'tap']) {
+    const h = searchHarness();
+    h.tap();
+    if (move === 'bag') h.win.ShoreBag.open();
+    if (move === 'dialog') h.found['dialog[open]'] = { tag: 'dialog' };
+    if (move === 'focus') { const other = { tag: 'input' }; h.doc.activeElement = other; h.fire('focusin', { target: other }); }
+    if (move === 'escape') h.fire('keydown', { key: 'Escape', target: h.btn });
+    if (move === 'tap') h.fire('click', { target: { tag: 'summary' } }); /* e.g. the Menu on iPhone, which takes no focus */
+    h.ready();
+    h.tick('interval'); h.tick('timeout');
+    assert.deepStrictEqual(h.opened, [], move + ': Search does not open over what they moved to');
+    assert.strictEqual(h.win.location.href, '', move + ': the shopper is not sent away');
+    assert.ok(!('aria-busy' in h.btn.attrs), move + ': busy state clears');
+  }
+  /* a dialog that opened after the tap, with no focus event, still wins over the module and the fallback */
+  const late = searchHarness();
+  late.tap();
+  late.found['dialog[open]'] = { tag: 'dialog' };
+  late.tick('timeout');
+  assert.strictEqual(late.win.location.href, '', 'no redirect under an open dialog');
+  late.found['dialog[open]'] = null;
+  late.tap();
+  late.ready();
+  late.tick('interval');
+  assert.deepStrictEqual(late.opened, ['shop'], 'a new tap still opens Search');
+});
+test('shop-cart: Search falls back when the search module fails or never arrives', () => {
+  const h = searchHarness();
+  h.tap();
+  const sp = h.made.find((el) => el.tag === 'script' && el.attrs['data-sl-src'] === '/shore-plus.js');
+  sp.listeners.error.forEach((fn) => fn({}));
+  assert.strictEqual(h.win.location.href, '/shop', 'load error sends the shopper to the shop');
+  assert.ok(!('aria-busy' in h.btn.attrs));
+  assert.strictEqual(h.timers.size, 0);
+  assert.strictEqual(sp.attrs['data-sl-failed'], '1', 'the failed script is marked');
+  /* a later tap retries with a fresh script instead of waiting on the failed one */
+  h.win.location.href = '';
+  h.found['script[data-sl-src="/shore-plus.js"],script[src="/shore-plus.js"]'] = Object.assign(sp, { parentNode: { removeChild(n) { n.parentNode = null; } } });
+  h.tap();
+  assert.strictEqual(h.scripts().filter((s) => s === '/shore-plus.js').length, 2, 'one fresh retry');
+  let focused = 0;
+  const q = { focus() { focused++; } };
+  const box = { hidden: false, open: false, contains: (n) => n === q };
+  const g = searchHarness({ q, toolsBox: box });
+  g.tap();
+  g.tick('timeout');
+  assert.strictEqual(focused, 1, "on the shop page, its own search field takes over");
+  assert.strictEqual(box.open, true);
+  assert.strictEqual(g.win.location.href, '');
+  g.tick('timeout');
+  assert.strictEqual(focused, 1, 'fallback runs once');
+  const hiddenBox = { hidden: true, open: false, contains: (n) => n === q };
+  const s = searchHarness({ q, toolsBox: hiddenBox });
+  s.win.location.pathname = '/shop';
+  s.tap(); s.tick('timeout');
+  assert.strictEqual(hiddenBox.open, false, 'a shop search box the page has not set up is left alone');
+  assert.strictEqual(s.win.location.href, '', 'no reload of the shop page');
+  assert.strictEqual(s.made.find((el) => el.attrs.role === 'status').textContent, 'Search is unavailable right now', 'screen readers hear it did not load');
+  /* a tag another loader added that failed before anyone watched it: the timeout marks it, and the next tap retries */
+  const d = searchHarness();
+  const dead = { attrs: {}, listeners: {}, parentNode: { removeChild(n) { n.parentNode = null; } }, getAttribute(k) { return this.attrs[k]; }, setAttribute(k, v) { this.attrs[k] = v; }, addEventListener(ev, fn) { (this.listeners[ev] = this.listeners[ev] || []).push(fn); } };
+  d.found['script[data-sl-src="/shore-plus.js"],script[src="/shore-plus.js"]'] = dead;
+  d.win.ShoreFront = {};
+  d.tap(); d.tick('timeout');
+  assert.strictEqual(dead.attrs['data-sl-failed'], '1', 'a tag that never delivered is marked after the wait');
+  d.win.location.href = '';
+  d.tap();
+  assert.deepStrictEqual(d.scripts(), ['/shore-plus.js'], 'the next tap asks for a fresh copy');
+  const o = searchHarness({ q: { focus() {} }, toolsBox: { hidden: false, contains: () => false } });
+  o.tap(); o.tick('timeout');
+  assert.strictEqual(o.win.location.href, '/shop', 'a #q outside the shop tools is not used');
+});
+test('shop-cart: coming back from the back-forward cache clears a stale busy Search', () => {
+  const h = searchHarness();
+  h.btn.attrs['aria-busy'] = 'true';
+  h.win.__pageshow({ persisted: true });
+  assert.ok(!('aria-busy' in h.btn.attrs));
+});
 test('shop-cart: retains items during the visit when storage reads or writes are blocked', () => {
   function blocked() { throw new Error('Storage unavailable'); }
   for (const method of ['getItem', 'setItem']) {
@@ -527,6 +681,54 @@ test('shop-cart page wiring: shop.html loads attrib.js before shop-cart.js; good
   const src = fs.readFileSync(path.join(ROOT, 'shop-cart.js'), 'utf8'); assert(/checkout\\\.stripe\\\.com/.test(src), 'only a checkout.stripe.com url is followed');
 });
 
+test('shop-cart: the on-page picker renders the markup the mobile buy bar relies on', async () => {
+  const V = (options, available, id) => ({ id, options, available, price: 22.5, image: '' });
+  const book = {
+    towel: { title: 'Towel', options: [{ name: 'Size', values: ['Bath', 'Hand'] }], variants: [V(['Bath'], true, 1), V(['Hand'], true, 2)] },
+    'towel-one': { title: 'Towel', options: [{ name: 'Size', values: ['Bath', 'Hand'] }], variants: [V(['Bath'], true, 1), V(['Hand'], false, 2)] },
+    tee: { title: 'Tee', options: [{ name: 'Color', values: ['Ivory', 'Navy'] }, { name: 'Size', values: ['S', 'M'] }], variants: [V(['Ivory', 'S'], true, 1), V(['Ivory', 'M'], true, 2), V(['Navy', 'S'], true, 3), V(['Navy', 'M'], true, 4)] },
+    gone: { title: 'Gone', options: [{ name: 'Size', values: ['Bath', 'Hand'] }], variants: [V(['Bath'], false, 1), V(['Hand'], false, 2)] },
+  };
+  mockFetch((url) => (/shop-variants\.json/.test(url) ? { body: book } : { status: 404, body: {} }));
+  const { win } = runCart();
+  const made = {};
+  for (const h of Object.keys(book)) {
+    const el = { attrs: { 'data-handle': h }, innerHTML: '', isConnected: true, classList: { add() {} },
+      getAttribute(k) { return this.attrs[k] || null; }, addEventListener() {}, dispatchEvent() {} };
+    Object.defineProperty(el, 'root', { get() { return el; } });
+    win.ShoreBag.mount(el); made[h] = el;
+  }
+  for (let i = 0; i < 5; i++) await new Promise((r) => setImmediate(r));
+  const groups = (html) => html.split('role="group"').slice(1).map((g) => ({ opts: (g.match(/class="slbag-opt"/g) || []).length, open: (g.match(/class="slbag-opt"[^>]*aria-pressed="(true|false)">/g) || []).length, pressed: /aria-pressed="true"/.test(g) }));
+  const go = (html) => (html.match(/<button type="button" class="slbag-go" data-add="1"[^>]*>/) || [''])[0];
+  // A pre-chosen two-way choice: a group of options, one pressed, and an enabled add button the bar must not press unseen.
+  let h = made.towel.innerHTML; let g = groups(h);
+  assert.strictEqual(g.length, 1); assert.strictEqual(g[0].opts, 2); assert(g[0].pressed, 'pre-chosen option is marked pressed');
+  assert(go(h) && !/disabled|data-soldout/.test(go(h)), 'ready towel has an enabled add button');
+  // One open option of two: the other renders disabled, so it is not a real choice.
+  h = made['towel-one'].innerHTML; assert.strictEqual(groups(h)[0].open, 1, 'sold out option renders disabled');
+  // A clothing size is never pre-chosen: the add button waits.
+  h = made.tee.innerHTML; g = groups(h);
+  assert.strictEqual(g.length, 2); assert(g[0].pressed && !g[1].pressed, 'color pre-chosen, size not');
+  assert(/ disabled/.test(go(h)) && !/data-soldout/.test(go(h)) && />Choose a size</.test(h));
+  // Run the buy bar's own selectors (read from its source) against the real markup, so a markup change cannot slip past.
+  const src = fs.readFileSync(path.join(ROOT, 'shop-cart.js'), 'utf8');
+  const barSrc = src.slice(src.indexOf('/* Mobile product pages: a fixed buy bar'));
+  const sels = [...new Set([...barSrc.matchAll(/querySelector(?:All)?\('([^']+)'\)/g)].map((m) => m[1]))];
+  const tags = (html) => [...html.matchAll(/<(\w+)((?:\s+[\w-]+(?:="[^"]*")?)*)\s*\/?>/g)].map((m) => {
+    const at = {}; for (const a of m[2].matchAll(/([\w-]+)(?:="([^"]*)")?/g)) at[a[1]] = a[2] === undefined ? '' : a[2]; return at; });
+  const hits = (html, sel) => tags(html).filter((at) => {
+    const cls = (sel.match(/^\.([\w-]+)/) || [])[1]; if (cls && !(at.class || '').split(/\s+/).includes(cls)) return false;
+    for (const m of sel.matchAll(/(:not\()?\[([\w-]+)(?:="([^"]*)")?\]\)?/g)) { const has = m[2] in at && (m[3] === undefined || at[m[2]] === m[3]); if (m[1] ? has : !has) return false; }
+    return true; }).length;
+  for (const want of ['[role="group"]', '.slbag-opt[aria-pressed="true"]', '.slbag-opt:not([disabled])', '.slbag-go[data-add]']) assert(sels.includes(want), `buy bar no longer uses ${want}`);
+  const t = made.towel.innerHTML;
+  assert.deepStrictEqual(['[role="group"]', '.slbag-opt[aria-pressed="true"]', '.slbag-opt:not([disabled])', '.slbag-go[data-add]'].map((x) => hits(t, x)), [1, 1, 2, 1], 'bar selectors match the towel picker');
+  assert.deepStrictEqual(['.slbag-opt[aria-pressed="true"]', '.slbag-opt:not([disabled])'].map((x) => hits(made['towel-one'].innerHTML, x)), [1, 1], 'bar selectors see the sold out option as closed');
+  assert.strictEqual(hits(made.tee.innerHTML, '.slbag-opt[aria-pressed="true"]'), 1, 'only the color is pressed on a tee');
+  // Sold out everywhere: flagged for the bar, and only then.
+  h = made.gone.innerHTML; assert(/ disabled/.test(go(h)) && /data-soldout="1"/.test(go(h)), 'sold out product is flagged');
+});
 // ================= repo wiring =================
 test('wiring: catalog blocked publicly, functions bundle the catalog, schedules set, success page noindex and not cached, no dashes in copy', async () => {
   const toml = fs.readFileSync(path.join(ROOT, 'netlify.toml'), 'utf8');
@@ -542,6 +744,11 @@ test('wiring: catalog blocked publicly, functions bundle the catalog, schedules 
 });
 test('wiring: no real supplier or Stripe URL is ever called by these tests (fetch is mocked everywhere)', async () => {
   mockFetch(() => ({ body: {} })); assert.strictEqual(typeof global.fetch, 'function'); await global.fetch('https://api.printify.com/x'); assert.strictEqual(calls.length, 1);
+});
+
+test('product pages: header Search loader passes its own tests (tools/test-product-search-loader.cjs)', () => {
+  try { require('child_process').execFileSync(process.execPath, [path.join(__dirname, 'test-product-search-loader.cjs')], { stdio: 'pipe' }); }
+  catch (e) { throw new Error('product Search loader tests failed:\n' + String(e.stdout || '') + String(e.stderr || '')); }
 });
 
 (async () => {

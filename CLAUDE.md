@@ -17,13 +17,13 @@ What that means in practice:
 
 ## Project Overdrive (master mandate, December 2, 2026), binding parts
 
-**Money.** Additional one-time spend strictly under USD 10 (target USD 0) and USD 0 recurring. No paid trials, subscriptions, paid API or AI inference, hosting upgrades or new paid dependencies. Keep a cost ledger in the PR or evidence report. If affordability cannot be verified, use a free alternative or leave the feature off.
+**Money.** Additional one-time spend strictly under USD 10 (target USD 0) and USD 0 recurring. No paid trials, subscriptions, paid API or AI inference, hosting upgrades or new paid dependencies. Keep a cost ledger in the PR or evidence report. If affordability cannot be verified, use a free alternative or leave the feature off. One owner exception (Dec 13, 2026, his words: "Add paid AI"): the coastal pal may call Claude Haiku through `netlify/functions/pal-ai.js`, only with its per-visitor limits, day cap, hard monthly cap (`PAL_AI_MONTHLY_CAP`) and kill switch (`PAL_AI_OFF=1`). No other paid AI.
 
 **Architecture.** Keep the current static stack unless measured evidence justifies change. Useful HTML before JavaScript; browser-native features first; any library must show measured value (record version, license, compressed size, browser support). Feature-flag risky work.
 
 **Design constitution.** Quiet-wealth Carolina coastal luxury. Palette: Harbor Navy #0E1F33, Sailcloth #F4F1EA, Dune Sand #D9C7A3, Weathered Teak #8A5A3B, Sea Glass #9FC3B8, small Signal Red #B5362F accents. Refined classic serif with clean interface type. No neon, no heavy glassmorphism, no badges, shields, crests or invented club branding, no invented landmarks or inaccurate piers. Use design tokens and reusable components, never spectacle over usability.
 
-**Honesty.** The concierge and any chat helper are rules-based on ShoreList's own listings and must say so; never present them as AI. Live conditions show source, time and an estimate label, and are never presented as official lifeguard flags. Never invent products, stock, reviews, prices, availability or imagery.
+**Honesty.** The concierge and any chat helper are rules-based on ShoreList's own listings and must say so; never present them as AI, except the coastal pal while its Claude model answers, which must say it is AI by Claude (Anthropic) and that questions go to Anthropic. Its facts still come only from ShoreList's files. Live conditions show source, time and an estimate label, and are never presented as official lifeguard flags. Never invent products, stock, reviews, prices, availability or imagery.
 
 **Commerce.** Preserve Shopify, Fourthwall and verified supplier integrations, variant IDs and checkout handoff. Verify checkout without placing an order.
 

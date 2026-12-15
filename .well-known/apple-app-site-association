@@ -1,0 +1,44 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "9UT9NMRGZ5.net.shorelist.app"
+        ],
+        "components": [
+          {
+            "/": "/tours/*",
+            "comment": "Tour pages open the tour's booking screen"
+          },
+          {
+            "/": "/wrightsville-beach"
+          },
+          {
+            "/": "/wrightsville-beach.html"
+          },
+          {
+            "/": "/wrightsville-beach/"
+          },
+          {
+            "/": "/carolina-beach"
+          },
+          {
+            "/": "/carolina-beach.html"
+          },
+          {
+            "/": "/carolina-beach/"
+          },
+          {
+            "/": "/kure-beach"
+          },
+          {
+            "/": "/kure-beach.html"
+          },
+          {
+            "/": "/kure-beach/"
+          }
+        ]
+      }
+    ]
+  }
+}

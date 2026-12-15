@@ -15,6 +15,10 @@
 [functions."coastal-pal"]
   included_files = ["shop-catalog.json", "data/operators.json"]
 
+# Coastal pal cloud AI (paid, RJ's yes Dec 13, 2026) finds ShoreList facts with the same brain the browser runs.
+[functions."pal-ai"]
+  included_files = ["search-index.json", "shop-catalog.json", "local-directory.json", "data/operators.json"]
+
 # Gift finder checks every returned handle against the same catalog.
 [functions."gift-finder"]
   included_files = ["shop-catalog.json", "data/operators.json", "data/market.json"]
@@ -1372,3 +1376,10 @@
   from = "/wilmington-railroad-museum"
   to = "/wilmington-railroad-museum.html"
   status = 200
+
+# Universal links: iOS fetches this to open shorelist.net tour and beach pages in the ShoreList app.
+[[headers]]
+  for = "/.well-known/apple-app-site-association"
+  [headers.values]
+    Content-Type = "application/json"
+    Cache-Control = "public, max-age=3600"

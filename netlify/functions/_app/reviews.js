@@ -144,26 +144,40 @@ async function refreshStats(store, blobUpdate, city, placeId, doc, now) {
   await update(store, 'stats/' + city, (cur) => { const s = cur || {}; if (st) s[placeId] = st; else delete s[placeId]; return s; }, blobUpdate);
 }
 
+// Blocking: a reporter gets an opaque tag for the review's author and keeps it on their phone.
+// Only that reporter ever sees the tag, so it links nothing for anyone else.
+const TAG_RE = /^[A-Za-z0-9_-]{22}$/;
+function blockTag(authorId) {
+  const salt = process.env.APP_USER_SALT || 'shorelist-app-v1';
+  return crypto.createHmac('sha256', salt).update('block:' + authorId).digest('base64url').slice(0, 22);
+}
+function hideSet(raw) {
+  return new Set(String(raw || '').split(',').filter((t) => TAG_RE.test(t)).slice(0, 100));
+}
+
 // Three different people reporting a live review sends it to a person. A report never deletes by itself.
 async function report(ctx) {
   const { store, blobUpdate, city, placeId, reviewId, user, now } = ctx;
-  let found = false, nowHeld = false;
+  let found = false, nowHeld = false, own = false, author = null;
   const doc = await update(store, placeKey(city, placeId), (cur) => {
     if (!cur) return undefined;
     const r = cur.reviews.find((x) => x.id === reviewId && x.status !== 'removed');
     if (!r) return undefined;
     found = true;
-    if (r.user === user.id || (r.reports || []).includes(user.id)) return cur;
+    author = r.user;
+    if (r.user === user.id) { own = true; return undefined; }
+    if ((r.reports || []).includes(user.id)) return undefined;
     r.reports = (r.reports || []).concat(user.id);
     if (r.status === 'live' && r.reports.length >= LIMITS.reportsToHold) { r.status = 'held'; r.flags = (r.flags || []).concat('reported'); nowHeld = true; }
     return cur;
   }, blobUpdate);
   if (!found) return { status: 404, body: { error: 'Review not found.' } };
+  if (own) return { status: 400, body: { error: 'That is your own review.' } };
   if (nowHeld) {
     await update(store, 'queue/' + city, (cur) => { const q = cur || []; q.push({ id: reviewId, place: placeId, flags: ['reported'], at: now }); return q.slice(-1000); }, blobUpdate);
     await refreshStats(store, blobUpdate, city, placeId, doc, now);
   }
-  return { status: 202, body: { ok: true } };
+  return { status: 202, body: { ok: true, block: blockTag(author) } };
 }
 
 // Owner moderation: approve or remove a held review. Never edits the words.
@@ -240,11 +254,12 @@ async function deleteAccount(ctx) {
   return { status: 200, body: { ok: true, removed, message: 'Your account and reviews are deleted.' } };
 }
 
-async function placeReviews(store, city, placeId, limit) {
+async function placeReviews(store, city, placeId, limit, hide) {
   const d = await getJSON(store, placeKey(city, placeId), { reviews: [] });
-  return d.reviews.filter((r) => r.status === 'live').sort((a, b) => b.at - a.at).slice(0, limit || 20).map(publicReview);
+  const live = d.reviews.filter((r) => r.status === 'live' && !(hide && hide.size && hide.has(blockTag(r.user))));
+  return live.sort((a, b) => b.at - a.at).slice(0, limit || 20).map(publicReview);
 }
 async function cityStats(store, city) { return getJSON(store, 'stats/' + city, {}); }
 async function queue(store, city) { return getJSON(store, 'queue/' + city, []); }
 
-module.exports = { STORE, LIMITS, screenText, weightFor, rank, summary, score, cityMean, placeStats, submit, report, moderate, placeReviews, cityStats, queue, publicPlace, textHash, mine, deleteAccount };
+module.exports = { STORE, LIMITS, screenText, weightFor, rank, summary, score, cityMean, placeStats, submit, report, moderate, placeReviews, cityStats, queue, publicPlace, textHash, mine, deleteAccount, blockTag, hideSet };

@@ -208,6 +208,7 @@
     '.slbag-setd [data-setadd]:disabled{opacity:1;cursor:default}.slbag-setd [data-setadd]:disabled:hover{background:#0E1F33;color:#F4F1EA}@media (prefers-color-scheme:dark){dialog.slbag-setd [data-setadd]:disabled:hover{background:#F4F1EA;color:#0E1F33}}dialog.slbag-setd{scroll-padding:56px 0 140px}' +
     '.slbag-inl{display:flex;flex-direction:column;gap:14px}.slbag-inl .slbag-lbl b{font-weight:500;letter-spacing:normal;text-transform:none}' +
     '@media(max-width:560px){nav.sl-hdr .sl-tools .sl-srch span{display:none}}' +
+    'nav.sl-hdr .sl-tools .sl-srch[aria-busy=true]{opacity:.7;cursor:progress}' +
     '@media (prefers-color-scheme:dark){dialog.slbag .slbag-srow,dialog.slbag .slbag-setfoot{border-color:rgba(244,241,234,.2)}dialog.slbag{background:#0E1F33;color:#F4F1EA}dialog.slbag .slbag-opt,dialog.slbag .slbag-qty button,dialog.slbag .slbag-gift textarea{border-color:rgba(244,241,234,.35)}dialog.slbag .slbag-gchk input{accent-color:#F4F1EA}dialog.slbag .slbag-gift{border-top-color:rgba(244,241,234,.2)}dialog.slbag .slbag-opt[aria-pressed=true]{background:#F4F1EA;color:#0E1F33;border-color:#F4F1EA}dialog.slbag .slbag-go{background:#F4F1EA;color:#0E1F33;border-color:#F4F1EA}dialog.slbag .slbag-go:hover{background:transparent;color:#F4F1EA}dialog.slbag .slbag-go.ghost{background:transparent;color:#F4F1EA}dialog.slbag .slbag-go.ghost:hover{background:#F4F1EA;color:#0E1F33}dialog.slbag .slbag-sum,dialog.slbag .slbag-pre,dialog.slbag .slbag-pre div{border-color:rgba(244,241,234,.2)}dialog.slbag .slbag-two{border-color:rgba(244,241,234,.3)}dialog.slbag .slbag-line .warn{color:#D9C7A3}dialog.slbag .slbag-head img,dialog.slbag .slbag-line img{background:#0E1F33}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
@@ -215,11 +216,83 @@
   var btn = document.createElement('button');
   btn.type = 'button'; btn.className = 'sl-bag';
   var searchBtn = null;
-  function openSearch() {
-    if (window.ShorePlus && window.ShorePlus.open) { window.ShorePlus.open('shop'); return; }
-    var f = document.querySelector('.sp-fab'); if (f) { f.click(); return; }
-    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true }));
+  /* Search lives in shore-plus.js, which many pages load only once the page is idle. A tap before it has
+     loaded used to do nothing. Now the first tap asks for the module at once, shows the button as busy, and
+     opens Search a single time when it is ready. If it fails to load, the shop's own search field is used,
+     or the shopper goes to the shop. If the shopper moves on while it loads (another dialog opens, focus
+     moves elsewhere, a tap lands anywhere else, or Escape), the pending Search is dropped: it never opens over them, takes focus or
+     redirects. On iPhone the keyboard may need one tap on the field, since the focus comes after the tap. */
+  var searchWait = 0, searchTimer = 0, searchLive = null;
+  var SEARCH_MOVES = ['focusin', 'keydown', 'click']; /* click, not pointerdown, so a scroll does not cancel */
+  function searchReady() { return !!(window.ShorePlus && window.ShorePlus.open); }
+  function onSearchBtn(t) { return !!searchBtn && (t === searchBtn || !!(t && searchBtn.contains && searchBtn.contains(t))); }
+  /* Safari and Firefox on Mac do not focus a tapped button or link, so a tap anywhere else is watched too. */
+  function searchMoved(e) {
+    if (e.type === 'keydown' ? e.key === 'Escape' : !onSearchBtn(e.target)) searchIdle();
   }
+  function searchIdle() {
+    if (searchWait) clearInterval(searchWait);
+    if (searchTimer) clearTimeout(searchTimer);
+    if (searchWait || searchTimer) SEARCH_MOVES.forEach(function (t) { document.removeEventListener(t, searchMoved, true); });
+    searchWait = searchTimer = 0;
+    if (searchBtn) searchBtn.removeAttribute('aria-busy');
+    if (searchLive) searchLive.textContent = '';
+  }
+  /* Still waiting on this Search: no dialog is open and focus has not moved to something else. */
+  function searchWanted() {
+    if (document.querySelector('dialog[open]')) return false;
+    var a = document.activeElement;
+    return !a || a === document.body || a === document.documentElement || a === searchBtn;
+  }
+  function searchFallback() {
+    if (!searchWait && !searchTimer) return;
+    var go = searchWanted();
+    searchIdle();
+    /* it never arrived: mark the tag (it may have failed before we watched it) so the next tap tries fresh.
+       Safe if it does run later, since shore-plus.js runs once. */
+    if (!searchReady()) {
+      var sp = document.querySelector('script[data-sl-src="/shore-plus.js"],script[src="/shore-plus.js"]');
+      if (sp && sp.setAttribute) sp.setAttribute('data-sl-failed', '1');
+    }
+    if (!go) return;
+    var q = document.getElementById('q'), box = document.getElementById('toolsBox');
+    if (q && box && !box.hidden && box.contains(q)) { box.open = true; q.focus(); return; }
+    /* already on the shop, whose own search box never set up: stay put rather than reload the same page */
+    if (/^\/shop(\.html)?\/?$/.test(location.pathname || '')) { if (searchLive) searchLive.textContent = 'Search is unavailable right now'; return; }
+    location.href = '/shop';
+  }
+  function markFailure(s) {
+    if (s.getAttribute('data-sl-watch') === '1') return;
+    s.setAttribute('data-sl-watch', '1');
+    s.addEventListener('error', function () { s.setAttribute('data-sl-failed', '1'); });
+  }
+  function needScript(src) {
+    var s = document.querySelector('script[data-sl-src="' + src + '"],script[src="' + src + '"]');
+    if (s && s.getAttribute('data-sl-failed') !== '1') { markFailure(s); return s; } /* another loader's tag: watch it too */
+    if (s) { if (s.removeEventListener) s.removeEventListener('error', searchFallback); /* a late error from the old copy must not end the new wait */
+      if (s.parentNode) s.parentNode.removeChild(s); } /* it failed before: try once more */
+    s = document.createElement('script'); s.src = src; s.async = false; s.setAttribute('data-sl-src', src);
+    markFailure(s);
+    document.body.appendChild(s);
+    return s;
+  }
+  function openSearch() {
+    if (searchReady()) { searchIdle(); window.ShorePlus.open('shop'); return; }
+    if (searchWait) return; /* already on its way: one open, not two */
+    if (searchBtn) searchBtn.setAttribute('aria-busy', 'true');
+    if (searchLive) searchLive.textContent = 'Loading search';
+    if (!window.ShoreFront) needScript('/front-door.js');
+    needScript('/shore-plus.js').addEventListener('error', searchFallback);
+    searchWait = setInterval(function () {
+      if (!searchReady()) return;
+      var go = searchWanted();
+      searchIdle();
+      if (go) window.ShorePlus.open('shop');
+    }, 100);
+    searchTimer = setTimeout(searchFallback, 10000);
+    SEARCH_MOVES.forEach(function (t) { document.addEventListener(t, searchMoved, true); });
+  }
+  window.addEventListener('pageshow', function (e) { if (e.persisted) searchIdle(); });
   function mountBtn() {
     if (btn.parentNode) return true;
     var nav = document.querySelector('nav.sl-hdr');
@@ -237,7 +310,9 @@
     searchBtn = document.createElement('button'); searchBtn.type = 'button'; searchBtn.className = 'sl-srch'; searchBtn.setAttribute('aria-label', 'Search ShoreList');
     searchBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>Search</span>';
     searchBtn.addEventListener('click', openSearch);
-    box.appendChild(searchBtn); box.appendChild(btn);
+    /* a polite status line, so screen readers hear that Search is loading */
+    searchLive = document.createElement('span'); searchLive.className = 'slbag-vh'; searchLive.setAttribute('role', 'status'); searchLive.setAttribute('aria-live', 'polite');
+    box.appendChild(searchBtn); box.appendChild(searchLive); box.appendChild(btn);
     return true;
   }
   function paintBtn() {
@@ -263,7 +338,8 @@
     d.addEventListener('click', function (e) { if (e.target === d) shut(d); });
     return d;
   }
-  function openD(d) { if (d.showModal) { if (!d.open) d.showModal(); } else d.setAttribute('open', ''); }
+  /* Opening the bag or an options dialog cancels a Search that is still loading, so it never opens over them or redirects. */
+  function openD(d) { searchIdle(); if (d.showModal) { if (!d.open) d.showModal(); } else d.setAttribute('open', ''); }
   function shut(d) { if (d.close) d.close(); else d.removeAttribute('open'); }
   var pick = mk('slbag-pick', 'Choose options', 'slbagPickT');
   var drawer = mk('slbag-drawer', 'Your bag');
@@ -315,7 +391,7 @@
     var needSize = !v && p.options.some(function (o, k) { return wearSize(o) && s.sel[k] == null; });
     var label = available.length ? (v ? 'Sold out in this option' : (needSize ? 'Choose a size' : 'Choose your options')) : 'Sold out';
     if (!s.set) {
-      h += '<button type="button" class="slbag-go" data-add="1"' + (s.inline ? '' : ' id="slbagAdd"') + (ready ? '' : ' disabled') + '>' + (ready ? 'Add to bag' + (s.inline ? ' · ' + money(v.price) : '') : label) + '</button>';
+      h += '<button type="button" class="slbag-go" data-add="1"' + (s.inline ? '' : ' id="slbagAdd"') + (ready ? '' : ' disabled') + (available.length ? '' : ' data-soldout="1"') + '>' + (ready ? 'Add to bag' + (s.inline ? ' · ' + money(v.price) : '') : label) + '</button>';
       h += '<p class="slbag-msg" role="status" aria-live="polite"></p>';
     }
     if (!s.inline) {
@@ -807,26 +883,110 @@
   window.ShoreBag = { open: openDrawer, count: count, addOut: addOut, addGoods: addGoods, mount: mount };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { mountAll(); showSetButtons(); }); else { mountAll(); showSetButtons(); }
 })();
-/* Mobile product pages: a fixed buy bar only after the main button has scrolled away. It is out of flow, so it does not move the page. */
+/* Mobile product pages: a fixed buy bar only after the buy button has scrolled away. It is out of flow, so it does not
+   move the page. It never leaves ShoreList: it adds the chosen options to the bag, or brings the picker back into view.
+   Until the on-page picker has loaded (or on a page without one) it stays hidden and the page's own links lead. */
 (function () {
   var cta = document.querySelector('.pp-buy a.nav-book.buy');
   if (!cta || !window.matchMedia) return;
   var mq = window.matchMedia('(max-width: 820px)');
-  var bar = document.createElement('a');
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var bar = document.createElement('button');
+  bar.type = 'button';
   bar.className = 'pp-buybar';
-  bar.href = cta.getAttribute('href');
-  bar.rel = 'noopener';
   bar.hidden = true;
   var price = document.getElementById('ppPrice');
-  var p = price ? price.textContent.replace(/\s+/g, ' ').trim() : '';
-  bar.textContent = p ? ('View options, ' + p) : 'View options';
-  document.body.appendChild(bar);
-  function tick() {
-    if (!mq.matches) { bar.hidden = true; return; }
-    bar.hidden = cta.getBoundingClientRect().bottom > 8;
+  var head = document.querySelector('.ev-nav');
+  /* Right after the buy area in reading order, so keyboard and screen-reader users meet it next to the product.
+     That puts it inside #main: position:fixed only holds while no ancestor sets transform, filter or contain, so keep
+     those off .pp-grid and .pp-buy. #main's view-transition-name makes it a stacking context, so the bar's z-index
+     counts only inside #main; product pages have no other fixed layer at the bottom (the bag is a top-layer dialog). */
+  var buy = cta.closest ? cta.closest('.pp-buy') : null;
+  if (buy && buy.parentNode) buy.parentNode.insertBefore(bar, buy.nextSibling); else document.body.appendChild(bar);
+  function picker() { return document.querySelector('.pp-buy .slbag-inl'); }
+  /* Options like a color or a towel size start on a sensible choice. Until the shopper has touched the picker, the bar
+     shows them the choice instead of adding something they never saw. */
+  var touched = false, looked = false;
+  /* The first group that offers a real choice (more than one option), or null. */
+  function choiceGroup(pk) {
+    var groups = pk ? pk.querySelectorAll('[role="group"]') : [];
+    for (var i = 0; i < groups.length; i++) if (groups[i].querySelectorAll('.slbag-opt:not([disabled])').length > 1) return groups[i];
+    return null;
   }
-  window.addEventListener('scroll', tick, { passive: true });
-  window.addEventListener('resize', tick);
+  function blind(pk, go) { return !!go && !go.disabled && !touched && !!choiceGroup(pk); }
+  function soldOut(go) { return !!go && go.hasAttribute('data-soldout'); }
+  /* The pre-chosen option of the first real choice, which the bar shows instead of adding unseen. */
+  function shown(pk) { var cg = choiceGroup(pk); return cg && (cg.querySelector('.slbag-opt[aria-pressed="true"]') || cg.querySelector('.slbag-opt:not([disabled])')); }
+  function goBtn(pk) { return pk && pk.querySelector('.slbag-go[data-add]'); }
+  function priceText() { return price ? price.textContent.replace(/\s+/g, ' ').trim().replace(/^From\b/, 'from') : ''; }
+  function glide(el) { el.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'center' }); }
+  /* The first option still to choose; if every group has a choice (an option is sold out), the first open option. */
+  function nextOpt(pk) {
+    var groups = pk.querySelectorAll('[role="group"]'), next = null;
+    for (var i = 0; i < groups.length && !next; i++) {
+      if (!groups[i].querySelector('.slbag-opt[aria-pressed="true"]')) next = groups[i].querySelector('.slbag-opt:not([disabled])');
+    }
+    return next || pk.querySelector('.slbag-opt:not([disabled])');
+  }
+  function paint() {
+    var pk = picker(), go = goBtn(pk), p = priceText();
+    var word = !go || blind(pk, go) ? 'View options' : go.disabled ? go.textContent.replace(/\s+/g, ' ').trim() : 'Add to bag';
+    /* A price helps beside "Add to bag" or "Choose ...", not beside "Sold out". */
+    var text = p && !(go && go.disabled && !/^choose/i.test(word)) ? word + ' · ' + p : word;
+    if (bar.textContent !== text) { bar.textContent = text; bar.setAttribute('aria-label', text.replace(' · ', ', ')); }
+    return go || cta;
+  }
+  function tick() {
+    var target = paint();
+    var top = head ? Math.max(0, head.getBoundingClientRect().bottom) : 0;
+    var gone = !target.isConnected || target.getBoundingClientRect().bottom <= Math.max(8, top);
+    /* While the picker loads (or if it never does) the buy area's own links are the way in, so the bar waits. */
+    var hide = !mq.matches || !gone || target === cta || soldOut(target);
+    /* The shopper has seen a pre-chosen option once the bar brought it into view and the buy button is no longer above the header. */
+    if (looked && !gone) { looked = false; touched = true; }
+    /* Never drop keyboard focus to the page when the bar hides under it. */
+    if (hide && !bar.hidden && document.activeElement === bar) {
+      var pk = picker(), go = goBtn(pk);
+      var spot = go && !go.disabled ? (blind(pk, go) ? shown(pk) : go) : pk && nextOpt(pk);
+      (spot || cta).focus({ preventScroll: true });
+    }
+    if (bar.hidden !== hide) {
+      bar.hidden = hide;
+      document.documentElement.classList.toggle('pp-barup', !hide);
+    }
+  }
+  var nudged = null, nudgeTimer = 0;
+  bar.addEventListener('click', function () {
+    var pk = picker(), go = goBtn(pk);
+    if (!go) return;
+    if (!go.disabled && !blind(pk, go)) { go.click(); return; }
+    var preset = !go.disabled;
+    var next = preset ? shown(pk) : nextOpt(pk);
+    /* Bring the group itself into view: on a short screen the whole picker can be taller than the window. */
+    glide(next && next.closest('[role="group"]') || pk);
+    /* Once that choice has been brought into view it counts as seen (see tick), so a later tap adds it; a quick second tap does not. */
+    if (preset) looked = true;
+    if (next) {
+      next.focus({ preventScroll: true });
+      /* A tap shows no focus ring, so mark it for a moment: the pre-chosen option itself, or the sizes to choose from. */
+      var grp = next.closest('[role="group"]'), cue = preset ? 'pp-nudge-seen' : 'pp-nudge';
+      if (grp) {
+        if (nudged) { clearTimeout(nudgeTimer); nudged.el.classList.remove(nudged.cue); }
+        nudged = { el: grp, cue: cue }; grp.classList.add(cue);
+        nudgeTimer = setTimeout(function () { grp.classList.remove(cue); nudged = null; }, 1800);
+      }
+    }
+  });
+  var queued = false;
+  function soon() { if (queued) return; queued = true; requestAnimationFrame(function () { queued = false; tick(); }); }
+  window.addEventListener('scroll', soon, { passive: true });
+  window.addEventListener('resize', soon);
+  document.addEventListener('slbagvariant', soon);
+  /* Capture phase: the picker re-renders on a choice, which detaches the tapped option before a bubbling listener runs. */
+  document.addEventListener('click', function (e) {
+    if (!touched && e.target && e.target.closest && e.target.closest('.pp-buy .slbag-inl .slbag-opt')) touched = true;
+  }, true);
+  document.addEventListener('click', soon);
   if (mq.addEventListener) mq.addEventListener('change', tick);
   tick();
 })();

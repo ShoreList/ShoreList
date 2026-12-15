@@ -5,6 +5,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { sizeUrl } from './size-shopify-images.mjs';
+import { tidySizes } from './tidy-sizes.mjs';
+import { fitLine } from './fit-line.mjs';
 
 const root = path.join(import.meta.dirname, '..');
 const seo = JSON.parse(fs.readFileSync(path.join(root, 'tools', 'shop-seo.json'), 'utf8'));
@@ -37,7 +39,7 @@ for (const [handle, row] of Object.entries(seo.products || {})) {
   const file = path.join(root, 'shop', 'products', handle + '.html');
   if (!fs.existsSync(file)) continue;
   const docTitle = plain(row.seoTitle || row.title || '');
-  const meta = stripPrice(row.seoDescription || '');
+  const meta = tidySizes(stripPrice(row.seoDescription || ''));
   if (!docTitle || !meta) continue;
   let h = fs.readFileSync(file, 'utf8');
   h = h.replace(/<title>[^<]*<\/title>/, `<title>${esc(docTitle)}</title>`);
@@ -147,7 +149,7 @@ const cards = GIFTS.map((handle, i) => {
   const alt = plain(item?.alt || name);
   const src = item?.img || '';
   if (!src) throw new Error('no image for ' + handle);
-  const line = stripPrice(row.seoDescription || item?.meta || '').slice(0, 180);
+  const line = fitLine(tidySizes(stripPrice(row.seoDescription || item?.meta || '')));
   const label = priceLabel(handle);
   if (!label) throw new Error('no live price for ' + handle);
   const eager = i === 0;

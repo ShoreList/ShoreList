@@ -52,6 +52,7 @@ window.addEventListener('load',function(){
 <p class="pp-town">Carolina Beach</p>
 <h1>Carolina Beach Scallop Shell Printed Crewneck Sweatshirt</h1>
 <p class="pp-price" id="ppPrice">$88</p>
+<p class="pp-free">Free US shipping</p>
 <p class="pp-lede">A hand-inked navy and coral scallop shell printed small on the left chest of a white garment-dyed crewneck. A Carolina Beach layer for cool evenings on the coast.</p>
 <div class="pp-pick" data-slbag-pick data-handle="carolina-beach-scallop-shell-printed-crewneck-sweatshirt" data-name="Carolina Beach Scallop Shell Printed Crewneck Sweatshirt" data-img="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/14568469345645711557_2048.jpg">
 <div class="tp-opts"><p><b>Color</b> White</p><p><b>Size</b> S, M, L, XL, 2XL, 3XL</p></div>
@@ -64,7 +65,7 @@ window.addEventListener('load',function(){
 </div>
 <section class="pp-more">
 <h2 class="pp-h">About the design</h2>
-<p>Carolina Beach Scallop Shell Printed Crewneck Sweatshirt is a ShoreList Original for Carolina Beach. Carolina Beach sits about 30 minutes south of downtown Wilmington, with its classic boardwalk, a fishing pier and Carolina Beach State Park, where Venus flytraps grow wild. The mark on the piece is the one in the product name and in the studio photo. That photo is the piece you receive. Sizing: Relaxed fit, sizes S to 3XL Fabric: 9.5 oz garment-dyed, 80% ring-spun cotton and 20% polyester Print: Scallop shell drawing about 3.25 in wide on the left chest, printed not embroidered Care: Machine wash cold, tumble dry low. Garment dye means the shade varies slightly from piece to piece. It is made after you order. The town named on the piece is the town in the title, and the studio photo is the color and the artwork that ship. ShoreList Originals are made after you order. Most ship within 2 to 7 business days, then transit, and the delivery estimate for the address is shown at checkout. Free US shipping applies on orders of $75 or more, Gear and Home included, to any shipping rate up to $25. Below $75 the cost is shown before you pay. A damaged, defective, misprinted, or wrong-size piece is replaced when reported within 30 days of delivery. A change of mind is not a return, because the Original was made for that order.</p>
+<p>Scallop shells are among the first treasures a beachcomber finds at Carolina Beach, fanned and ribbed, in soft shades of coral, cream and slate along the tide line. Nearly every visitor brings one home in a pocket or a beach bag. This piece carries a single scallop shell in navy and coral, printed small, a quiet souvenir of a morning walk at low tide and the simple pleasure of finding something perfect in the sand, then keeping it on a windowsill long after the trip. The best finds come after a high tide, when the waves leave a fresh line of shells.</p>
 <h2 class="pp-h">About Carolina Beach</h2>
 <p>Carolina Beach sits about 30 minutes south of downtown Wilmington, with its classic boardwalk, a fishing pier and Carolina Beach State Park, where Venus flytraps grow wild. <a href="/carolina-beach">Carolina Beach guide</a>.</p>
 <h2 class="pp-h" id="set">10% off with one other piece</h2><p class="pp-set">Add one of these and 10% comes off both pieces automatically at checkout.</p><ul class="pp-rel"><li><a href="/shop/products/kure-beach-scallop-shell-printed-canvas-tote-bag"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/15683278664081730040_2048_320x.jpg?v=1795404394" alt="Studio photo of the Kure Beach Scallop Shell Printed Canvas Tote Bag." width="160" height="200" loading="lazy" decoding="async"/><span>Kure Beach Scallop Shell Printed Canvas Tote Bag</span><b>$113.40 instead of $126</b></a></li><li><a href="/shop/products/wrightsville-beach-scallop-shell-printed-garment-dyed-tee"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/9148931619747742029_2048_320x.jpg?v=1795404387" alt="Studio photo of the Wrightsville Beach Scallop Shell Printed Garment-Dyed Tee." width="160" height="200" loading="lazy" decoding="async"/><span>Wrightsville Beach Scallop Shell Printed Garment-Dyed Tee</span><b>$122.40 instead of $136</b></a></li></ul>
@@ -76,20 +77,34 @@ window.addEventListener('load',function(){
 <script src="/shop-cart.js" defer></script>
 <script src="/shop-promo.js" defer></script>
 <script>
+/* Header Search. shore-plus.js is loaded on the first tap. If the shopper moves on while it loads
+   (opens the bag or a picker, focuses or taps something else, or presses Escape), the pending Search
+   is dropped, so it never opens over them or sends them away. A script that failed is fetched fresh
+   on the next tap. Same rules as the shop page header in shop-cart.js. */
 (function(){
   var b=document.querySelector('.shop-mini .sl-srch');if(!b)return;
-  function idle(){b.removeAttribute('aria-busy');}
-  function open(){idle();window.ShorePlus.open('shop');}
-  function add(src,cb){var s=document.querySelector('script[data-sl-src="'+src+'"]');if(!s){s=document.createElement('script');s.src=src;s.async=false;s.setAttribute('data-sl-src',src);document.body.appendChild(s);}if(cb){s.addEventListener('load',cb);s.addEventListener('error',fail);}}
-  var t=0;function fail(){clearTimeout(t);if(b.getAttribute('aria-busy')!=='true')return;idle();location.href='/shop';}
-  window.addEventListener('pageshow',function(e){if(e.persisted){clearTimeout(t);idle();}});
+  var w=0,t=0,MV=['focusin','keydown','click'];
+  var live=document.createElement('span');live.setAttribute('role','status');live.setAttribute('aria-live','polite');
+  live.style.cssText='position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap';
+  b.parentNode.insertBefore(live,b.nextSibling);
+  function ready(){return !!(window.ShorePlus&&window.ShorePlus.open);}
+  function onBtn(x){return x===b||!!(x&&b.contains&&b.contains(x));}
+  function moved(e){if(e.type==='keydown'?e.key==='Escape':!onBtn(e.target))idle();}
+  function idle(){if(w||t)MV.forEach(function(n){document.removeEventListener(n,moved,true);});clearInterval(w);clearTimeout(t);w=t=0;b.removeAttribute('aria-busy');live.textContent='';}
+  function wanted(){if(document.querySelector('dialog[open]'))return false;var a=document.activeElement;return !a||a===document.body||a===document.documentElement||a===b;}
+  function watch(s){if(s.getAttribute('data-sl-watch')==='1')return;s.setAttribute('data-sl-watch','1');s.addEventListener('error',function(){s.setAttribute('data-sl-failed','1');});}
+  function add(src){var s=document.querySelector('script[data-sl-src="'+src+'"],script[src="'+src+'"]');if(s&&s.getAttribute('data-sl-failed')!=='1'){watch(s);return s;}if(s){s.removeEventListener('error',fail);if(s.parentNode)s.parentNode.removeChild(s);}s=document.createElement('script');s.src=src;s.async=false;s.setAttribute('data-sl-src',src);watch(s);document.body.appendChild(s);return s;}
+  function fail(){if(!w&&!t)return;var go=wanted();idle();if(!ready()){var s=document.querySelector('script[data-sl-src="/shore-plus.js"],script[src="/shore-plus.js"]');if(s)s.setAttribute('data-sl-failed','1');}if(go)location.href='/shop';}
+  window.addEventListener('pageshow',function(e){if(e.persisted)idle();});
   b.addEventListener('click',function(){
-    if(window.ShorePlus&&window.ShorePlus.open){open();return;}
-    if(b.getAttribute('aria-busy')==='true')return;
-    b.setAttribute('aria-busy','true');
+    if(ready()){idle();window.ShorePlus.open('shop');return;}
+    if(w)return;
+    b.setAttribute('aria-busy','true');live.textContent='Loading search';
     if(!window.ShoreFront)add('/front-door.js');
-    add('/shore-plus.js',function(){if(b.getAttribute('aria-busy')!=='true')return;clearTimeout(t);if(window.ShorePlus&&window.ShorePlus.open)open();else fail();});
+    add('/shore-plus.js').addEventListener('error',fail);
+    w=setInterval(function(){if(!ready())return;var go=wanted();idle();if(go)window.ShorePlus.open('shop');},100);
     t=setTimeout(fail,10000);
+    MV.forEach(function(n){document.addEventListener(n,moved,true);});
   });
 })();
 </script>
