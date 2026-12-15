@@ -29,7 +29,9 @@ jobs:
       - name: Refresh feeds
         continue-on-error: true
         run: node tools/refresh-events.mjs
-      - run: node tools/build-events-pages.mjs
+      # The generator also rewrites the editorial verification page; the scheduled job must not
+      # publish that page or leave its unstaged changes blocking git pull --rebase.
+      - run: node tools/build-events-pages.mjs && git restore --source=HEAD --worktree -- how-we-verify.html
       - run: node tools/build-llms.mjs
       - name: Commit if changed
         run: |
@@ -45,7 +47,9 @@ jobs:
               cp events-data.json tools/feed-health.json "$RUNNER_TEMP/"
               git fetch --quiet origin main && git reset --hard --quiet origin/main
               cp "$RUNNER_TEMP/events-data.json" events-data.json && cp "$RUNNER_TEMP/feed-health.json" tools/feed-health.json
-              node tools/build-events-pages.mjs && node tools/build-llms.mjs
+              node tools/build-events-pages.mjs
+              git restore --source=HEAD --worktree -- how-we-verify.html
+              node tools/build-llms.mjs
               git add -A events-data.json tools/feed-health.json events.html events this-weekend.html llms-full.txt sitemap.xml
               git diff --cached --quiet || git commit -m "Refresh events feed"
               sleep 10
