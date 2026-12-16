@@ -49,10 +49,15 @@ function shell({ path, title, desc, h1, body, ld }) {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}"/>
 ${ogTags(path, title, desc)}<link rel="icon" href="/favicon.ico"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500&family=Libre+Caslon+Display&family=Libre+Caslon+Text:wght@400&display=optional" onload="this.onload=null;this.rel='stylesheet'"/><noscript><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500&family=Libre+Caslon+Display&family=Libre+Caslon+Text:wght@400&display=optional" rel="stylesheet"/></noscript>
 <link rel="stylesheet" href="/events.css"/>
 <link rel="stylesheet" href="/luxe.css"/>
 <link rel="stylesheet" href="/tokens.css"/>
 <link rel="stylesheet" href="/tours.css"/>
+<link rel="stylesheet" href="/ocean-chrome.css"/>
+<script src="/site-header.js" data-sl-src="/site-header.js" defer></script>
 ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`).join('\n')}
 </head>
 <body class="ev-page">
@@ -300,7 +305,7 @@ boost('things-to-do/river-cruises.html', `<section id="sl-upgrade"><h2>Operators
 </section>`);
 
 const walk = ops.tours.filter((t) => ['wwt-original', 'wwt-happyhour', 'wwt-speakeasy', 'wwt-candlelight', 'cbt-mural', 'cbt-divebar'].includes(t.id));
-const walkRows = walk.map((t) => `<tr><td>${esc(t.name)}</td><td>${esc((t.tags || []).find((x) => /District|Beach/.test(x)) || '')}</td><td>${esc((t.tags || []).find((x) => /hour|hr|min/i.test(x)) || '')}</td><td>$${t.priceCents / 100}, tour record</td><td>Not listed</td><td><a href="/tours/${{ 'wwt-original': 'history-architecture-walking-tour', 'wwt-happyhour': 'historic-happy-hour-tour', 'wwt-speakeasy': 'speakeasy-walking-tour', 'wwt-candlelight': 'holiday-victorians-by-candlelight', 'cbt-mural': 'carolina-beach-mural-tour', 'cbt-divebar': 'carolina-beach-dive-bar-tour' }[t.id]}">Tour page</a></td></tr>`).join('');
+const walkRows = walk.map((t) => `<tr><td>${esc(t.name)}</td><td>${esc((t.tags || []).find((x) => /District|Beach/.test(x)) || '')}</td><td>${esc((t.tags || []).find((x) => /\b(hr|hours?|min)\b/i.test(x)) || '')}</td><td>$${t.priceCents / 100}, tour record</td><td>Not listed</td><td><a href="/tours/${{ 'wwt-original': 'history-architecture-walking-tour', 'wwt-happyhour': 'historic-happy-hour-tour', 'wwt-speakeasy': 'speakeasy-walking-tour', 'wwt-candlelight': 'holiday-victorians-by-candlelight', 'cbt-mural': 'carolina-beach-mural-tour', 'cbt-divebar': 'carolina-beach-dive-bar-tour' }[t.id]}">Tour page</a></td></tr>`).join('');
 boost('things-to-do/walking-tours.html', `<section id="sl-upgrade"><h2>The six walks on the tour record</h2>
 <p>These are the walks ShoreList can book or waitlist. Prices are the tour record, not a scraped review site. No public rating is printed. The history walk is the one with dates through the winter on most days. The candlelight walk is December. The dive bar walk returns in April.</p>
 <table><caption>Walking tours from the ShoreList tour record. Checked December 6, 2026. No rating column is filled.</caption>

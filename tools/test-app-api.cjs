@@ -10,6 +10,8 @@ process.env.APP_USER_SALT = 'test-salt';
 process.env.DASHBOARD_PASSWORD = 'owner-pass';
 process.env.STRIPE_SECRET_KEY = 'sk_test_fake';
 delete process.env.URL;
+delete process.env.ANTHROPIC_API_KEY;
+delete process.env.APP_AI_OFF;
 
 const S = require('../netlify/functions/_shared.js');
 const A = require('../netlify/functions/_app/auth.js');
@@ -17,6 +19,7 @@ const R = require('../netlify/functions/_app/reviews.js');
 const C = require('../netlify/functions/_app/cities.js');
 const Q = require('../netlify/functions/_app/concierge.js');
 const router = require('../netlify/functions/_app/router.js');
+const AI = require('../netlify/functions/_app/ai.js');
 
 // ---------- in-memory Blobs with etags ----------
 function memStores() {
@@ -56,9 +59,14 @@ function token(sub, extra) {
 
 // ---------- mocked Stripe ----------
 const stripeCalls = [];
+const aiCalls = [];
+let aiReply = async () => { throw new Error('no AI reply set'); };
+const aiJson = (obj, stop) => async () => ({ ok: true, status: 200, json: async () => ({ stop_reason: stop || 'end_turn', content: [{ type: 'text', text: JSON.stringify(obj) }] }) });
 let paid = new Set();
 global.fetch = async (url, opts) => {
-  url = String(url); stripeCalls.push({ url, method: (opts && opts.method) || 'GET' });
+  url = String(url);
+  if (url === 'https://api.anthropic.com/v1/messages') { aiCalls.push(JSON.parse(opts.body)); return aiReply(opts); }
+  stripeCalls.push({ url, method: (opts && opts.method) || 'GET' });
   const ok = (j) => ({ ok: true, status: 200, json: async () => j });
   if (url.startsWith('https://api.stripe.com/v1/checkout/sessions?')) return ok({ data: [], has_more: false });
   if (url === 'https://api.stripe.com/v1/checkout/sessions') return ok({ id: 'cs_test_abc123', url: 'https://checkout.stripe.com/c/pay/cs_test_abc123#frag' });
@@ -207,6 +215,27 @@ test('booking goes through the existing checkout and a paid visit marks the revi
   assert.equal(after.body.review.verifiedVisit, true);
 });
 
+test('a reporter can hide every review by that author, and only on their own phone', async () => {
+  storeFor = memStores();
+  const a = await call('POST', 'reviews', { placeId: 'kure-beach', rating: 1, text: 'Rude staff and a rude experience overall, would not go back.' }, { authorization: token('rude') });
+  await call('POST', 'reviews', { placeId: 'carolina-beach', rating: 2, text: 'Crowded and loud all afternoon, not what we hoped for.' }, { authorization: token('rude') });
+  await call('POST', 'reviews', { placeId: 'kure-beach', rating: 5, text: GOOD }, { authorization: token('kind') });
+  const own = await call('POST', 'reviews/' + a.body.review.id + '/report', { placeId: 'kure-beach' }, { authorization: token('rude') });
+  assert.equal(own.status, 400, 'no reporting your own review');
+  const rep = await call('POST', 'reviews/' + a.body.review.id + '/report', { placeId: 'kure-beach' }, { authorization: token('blocker') });
+  assert.equal(rep.status, 202);
+  assert.match(rep.body.block, /^[A-Za-z0-9_-]{22}$/);
+  const again = await call('POST', 'reviews/' + a.body.review.id + '/report', { placeId: 'kure-beach' }, { authorization: token('blocker') });
+  assert.equal(again.body.block, rep.body.block, 'a repeat report gets the same tag and counts once');
+  const hidden = await call('GET', 'places/kure-beach?hide=' + rep.body.block);
+  assert.equal(hidden.body.reviews.length, 1);
+  assert.equal(hidden.body.reviews[0].rating, 5, 'the other person still shows');
+  assert.equal((await call('GET', 'places/carolina-beach?hide=' + rep.body.block)).body.reviews.length, 0, 'their reviews elsewhere hide too');
+  assert.equal((await call('GET', 'places/kure-beach')).body.reviews.length, 2, 'everyone else still sees both');
+  assert.equal((await call('GET', 'places/kure-beach?hide=not-a-tag,' + 'x'.repeat(40))).body.reviews.length, 2, 'junk tags are ignored');
+  assert.ok(!JSON.stringify(hidden.body).includes(rep.body.block), 'reviews never carry the tag');
+});
+
 test('members see their own reviews and can delete their account and everything tied to it', async () => {
   storeFor = memStores();
   const admin = { 'x-admin-key': 'owner-pass' };
@@ -256,4 +285,84 @@ test('a store failure answers 500 without leaking details', async () => {
   const res = await quiet(() => router.handle(req, broken));
   assert.equal(res.status, 500);
   assert.deepEqual(await res.json(), { error: 'Something went wrong. Please try again.' });
+});
+
+// ---------- paid AI concierge (RJ, Dec 15: "Use paid AI") ----------
+async function withAi(env, fn) {
+  const keep = {};
+  for (const k of Object.keys(env)) { keep[k] = process.env[k]; if (env[k] == null) delete process.env[k]; else process.env[k] = env[k]; }
+  storeFor = memStores(); aiCalls.length = 0;
+  try { return await fn(); } finally { for (const k of Object.keys(keep)) { if (keep[k] == null) delete process.env[k]; else process.env[k] = keep[k]; } }
+}
+
+test('with a key, Claude answers, says it is AI by Claude, and can only name real ShoreList places', async () => {
+  await withAi({ ANTHROPIC_API_KEY: 'sk-ant-test' }, async () => {
+    aiReply = aiJson({ text: 'For history, take the Wilmington Walking Tours candlelight walk.', place_ids: ['wilmington-walking-tours', 'made-up-bistro', 'wilmington-walking-tours'] });
+    const r = await call('POST', 'ask', { q: 'something historic tonight?' });
+    assert.equal(r.status, 200);
+    assert.equal(r.body.mode, 'ai');
+    assert.match(r.body.label, /AI answer by Claude \(Anthropic\)/);
+    assert.match(r.body.label, /sent to Anthropic/);
+    assert.deepEqual(r.body.items.map((i) => i.id), ['wilmington-walking-tours']);
+    assert.equal(r.body.items[0].bookable, true);
+    const sent = aiCalls[0];
+    assert.equal(sent.model, 'claude-haiku-5-5');
+    assert.equal(sent.output_config.format.type, 'json_schema');
+    assert.match(sent.system[0].text, /wilmington-walking-tours \| Wilmington Walking Tours/);
+    assert.equal(sent.system[0].cache_control.type, 'ephemeral');
+  });
+});
+
+test('an invented price, a link, a refusal, an error or bad JSON all fall back to the free rules answer', async () => {
+  await withAi({ ANTHROPIC_API_KEY: 'sk-ant-test' }, async () => {
+    const cases = [
+      aiJson({ text: 'The walking tour is $45 a person.', place_ids: [] }),
+      aiJson({ text: 'See wilmingtonwalkingtours.com for times.', place_ids: [] }),
+      aiJson({ text: 'Opens at 9 pm.', place_ids: [] }),
+      aiJson({ text: 'No.', place_ids: [] }, 'refusal'),
+      async () => ({ ok: false, status: 529, json: async () => ({}) }),
+      async () => ({ ok: true, status: 200, json: async () => ({ stop_reason: 'end_turn', content: [{ type: 'text', text: 'not json' }] }) }),
+      async () => { throw new Error('network'); },
+    ];
+    for (const c of cases) {
+      aiReply = c;
+      const r = await quiet(() => call('POST', 'ask', { q: 'walking tours' }));
+      assert.equal(r.status, 200);
+      assert.equal(r.body.mode, 'rules');
+      assert.equal(r.body.label, 'Matched from ShoreList listings. Not AI.');
+    }
+    assert.equal(aiCalls.length, cases.length);
+  });
+});
+
+test('kill switch, day cap, per-device cap and a missing counter store all stop spending', async () => {
+  aiReply = aiJson({ text: 'Try the beach.', place_ids: ['wrightsville-beach'] });
+  await withAi({ ANTHROPIC_API_KEY: 'sk-ant-test', APP_AI_OFF: '1' }, async () => {
+    assert.equal((await call('POST', 'ask', { q: 'beach' })).body.mode, 'rules');
+    assert.equal(aiCalls.length, 0);
+  });
+  await withAi({ ANTHROPIC_API_KEY: 'sk-ant-test', APP_AI_DAILY_CAP: '2' }, async () => {
+    const modes = [];
+    for (let i = 0; i < 4; i++) modes.push((await call('POST', 'ask', { q: 'beach' })).body.mode);
+    assert.deepEqual(modes, ['ai', 'ai', 'rules', 'rules']);
+    assert.equal(aiCalls.length, 2);
+  });
+  await withAi({ ANTHROPIC_API_KEY: 'sk-ant-test', APP_AI_PER_DEVICE_DAY: '1' }, async () => {
+    const h = { 'x-nf-client-connection-ip': '10.9.9.9' };
+    assert.equal((await call('POST', 'ask', { q: 'beach' }, h)).body.mode, 'ai');
+    assert.equal((await call('POST', 'ask', { q: 'beach' }, h)).body.mode, 'rules');
+  });
+  await withAi({ ANTHROPIC_API_KEY: 'sk-ant-test' }, async () => {
+    const base = storeFor;
+    storeFor = (name) => (name === 'shorelist-limits' ? null : base(name));
+    assert.equal((await quiet(() => call('POST', 'ask', { q: 'beach' }))).body.mode, 'rules');
+    assert.equal(aiCalls.length, 0);
+  });
+});
+
+test('the reply check keeps prices and times that ShoreList lists and strips formatting', () => {
+  assert.equal(AI.check('**Sunset** is lovely \u2014 go.', 'x'), 'Sunset is lovely, go.');
+  assert.equal(AI.check('It is $25.', 'tour $25 per person'), 'It is $25.');
+  assert.equal(AI.check('Starts at 6 pm.', 'candlelight 6 PM'), 'Starts at 6 pm.');
+  assert.equal(AI.check('Starts at 7 pm.', 'candlelight 6 PM'), '');
 });

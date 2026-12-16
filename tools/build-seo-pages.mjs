@@ -3,6 +3,7 @@
 //   /things-to-do/index.html   hub: things to do in Wilmington, NC and the beaches
 //   /plan-your-trip.html       trip planning guide
 // Run after editing category.html or the copy:  node tools/build-seo-pages.mjs
+import { sharpenHtml } from './sharpen-images.mjs';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import { loadOperators, toPublic } from './operators-lib.mjs';
@@ -97,6 +98,15 @@ const GUIDE_MERCH = {
   'beach-chairs': { shelf: 'ttd-beach-chairs', hid: 'bms-ttd-chairs', heading: 'Shop the Beach Collections' },
   'beach-picnics': { shelf: 'ttd-beach-picnics', hid: 'bms-ttd-picnics', heading: 'Shop the Beach Collections' },
   'fishing-charters': { shelf: 'ttd-fishing', hid: 'bms-ttd-fishing', heading: 'Shop the Beach Collections' },
+  'bike-tours': { shelf: 'ttd-bike', hid: 'bms-ttd-bike', heading: 'Shop the Beach Collections' },
+  'ebike-rentals': { shelf: 'ttd-ebike', hid: 'bms-ttd-ebike', heading: 'Shop the Beach Collections' },
+  'fat-bike-rentals': { shelf: 'ttd-fatbike', hid: 'bms-ttd-fatbike', heading: 'Shop the Carolina Beach Collection' },
+  'film-tours': { shelf: 'ttd-film', hid: 'bms-ttd-film', heading: 'Shop the Wilmington Collection' },
+  'golf-cart-rentals': { shelf: 'ttd-golfcart', hid: 'bms-ttd-golfcart', heading: 'Shop the Beach Collections' },
+  'jet-ski-rentals': { shelf: 'ttd-jetski', hid: 'bms-ttd-jetski', heading: 'Shop the Beach Collections' },
+  'museums': { shelf: 'ttd-museums', hid: 'bms-ttd-museums', heading: 'Shop the Wilmington Collection' },
+  'scooter-rentals': { shelf: 'ttd-scooter', hid: 'bms-ttd-scooter', heading: 'Shop the Beach Collections' },
+  'wellness': { shelf: 'ttd-wellness', hid: 'bms-ttd-wellness', heading: 'Shop the Beach Collections' },
 };
 function withGuideMerch(slug, html) {
   const spec = GUIDE_MERCH[slug];
@@ -222,7 +232,7 @@ ${liveHtml}
       .replaceAll('&display=swap', '&display=optional')
       .replace('</head>', `<link rel="preload" as="image" imagesrcset="${heroSet(slug)}" imagesizes="100vw" fetchpriority="high"/>\n</head>`));
   }
-  fs.writeFileSync(`things-to-do/${slug}.html`, withGuideMerch(slug, withCredit(h, slug)));
+  fs.writeFileSync(`things-to-do/${slug}.html`, sharpenHtml(withGuideMerch(slug, withCredit(h, slug))).html);
 }
 
 // ---------- shell for hub + guide (template without the booking app) ----------

@@ -6,6 +6,7 @@ const C = require('./cities.js');
 const A = require('./auth.js');
 const R = require('./reviews.js');
 const Q = require('./concierge.js');
+const AI = require('./ai.js');
 const checkout = require('../create-checkout.js');
 const availability = require('../get-availability.js');
 
@@ -83,7 +84,7 @@ async function route(req, storeFor) {
       const p = byId.get(parts[1]);
       if (!p) return json(404, { error: 'Place not found.' });
       const [ranked] = R.rank([p], stats);
-      return json(200, { place: ranked, reviews: await R.placeReviews(store, city.id, p.id, 20) });
+      return json(200, { place: ranked, reviews: await R.placeReviews(store, city.id, p.id, 20, R.hideSet(q.hide)) });
     }
     let rows = list;
     if (q.kind) rows = rows.filter((p) => p.kind === q.kind);
@@ -101,9 +102,12 @@ async function route(req, storeFor) {
     if (err) return err;
     const slowAsk = await limited(ev, 'app-ask:' + ip, 60, 60 * 60000);
     if (slowAsk) return slowAsk;
-    const { list } = C.getPlaces(city.id);
+    const { list, byId } = C.getPlaces(city.id);
     const ratings = Object.fromEntries(R.rank(list, await R.cityStats(store, city.id)).filter((p) => p.rating.count).map((p) => [p.id, p.rating]));
-    return json(200, Object.assign({ city: city.id }, Q.answer(b.q.slice(0, 300), list, ratings)));
+    const q2 = b.q.slice(0, 300);
+    // Claude answers when it is switched on and under its caps; anything else gets the free rules answer.
+    const ai = await AI.answer(ev, ip, q2, city, list, byId, ratings);
+    return json(200, Object.assign({ city: city.id }, ai || Q.answer(q2, list, ratings)));
   }
 
   if (method === 'GET' && path === 'availability') {

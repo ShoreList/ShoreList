@@ -17,3 +17,21 @@
   .gnav-links.open .gnav-panel{position:static;display:flex;min-width:0;padding:0 0 6px 14px;border:0;box-shadow:none;background:transparent}
   .gnav-links.open .gnav-panel a{padding:0 4px;white-space:normal}
 }
+/* Liquid Glass, matched to the site-wide header in /luxe.css: a frosted navy bar, a glass menu key and sheet-style panels.
+   Solid navy wherever the browser lacks backdrop-filter, or the reader asks for less transparency or forced colours. */
+.gnav{--lg-tint:rgba(14,31,51,.9);--lg-blur:blur(24px) saturate(180%);--lg-spring:cubic-bezier(.32,1.28,.54,1)}
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+ .gnav{background-color:var(--lg-tint);-webkit-backdrop-filter:var(--lg-blur);backdrop-filter:var(--lg-blur);box-shadow:inset 0 -1px 0 rgba(217,199,163,.16),0 10px 30px -18px rgba(4,10,18,.6)}
+}
+.gnav-toggle{background-color:rgba(244,241,234,.06);box-shadow:inset 0 1px 0 rgba(255,255,255,.1);transition:background-color .2s,border-color .2s,color .2s,transform .35s var(--lg-spring)}
+.gnav-panel{box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 24px 60px -20px rgba(4,10,18,.55)}
+@media (prefers-reduced-motion:no-preference){
+ .gnav-toggle:active{transform:scale(.96);transition-duration:.08s}
+ .gnav-links.open{animation:lg-sheet .34s var(--lg-spring) both}
+}
+@media (min-width:761px) and (prefers-reduced-motion:no-preference){
+ .gnav-drop:hover .gnav-panel,.gnav-drop:focus-within .gnav-panel{animation:lg-sheet .34s var(--lg-spring) both}
+}
+@keyframes lg-sheet{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
+@media (prefers-reduced-transparency:reduce){.gnav{background-color:#0E1F33;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (forced-colors:active){.gnav,.gnav-panel{-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}}

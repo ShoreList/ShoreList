@@ -954,6 +954,96 @@
      }
     },
     "reason": "Passed the Dec 2 mid-price blind review at 8.60 (lowest criterion 8). Gallery keeps the two photos the reviewer named: the seaside lead and the folded studio shot. Woven texture and fringe vary piece to piece; the maker gives no blend percentage, so none is stated."
+   },
+   {
+    "handle": "striped-turkish-towel",
+    "room": "towels-throws",
+    "name": "Classic Striped Turkish Beach Towel",
+    "maker": "buldano",
+    "alt": "Two swimmers at the water's edge with striped Turkish towels wrapped over their hair",
+    "meta": "A handwoven Turkish towel in 100% Turkish cotton with a classic wide stripe and hand-tied fringe, 37 x 67 inches. Light, quick to dry and easy to shake free of sand. Pick navy, blue or latte.",
+    "facts": [
+     [
+      "Fiber",
+      "100% Turkish cotton"
+     ],
+     [
+      "Size",
+      "37 x 67 in"
+     ],
+     [
+      "Woven in",
+      "Turkey, per the maker"
+     ],
+     [
+      "Finish",
+      "Hand-tied fringe, pre-washed"
+     ]
+    ],
+    "lead": "aca-lfstyle-924x784.jpg",
+    "leadFit": "cover",
+    "leadPos": "55% 50%",
+    "gallery": [
+     {
+      "file": "ACA-Lifestyle-1-924x784.jpg",
+      "alt": "The latte striped towel wrapped around a woman's shoulders among pine trees",
+      "fit": "cover",
+      "pos": "45% 40%"
+     }
+    ],
+    "offer": {
+     "Color": [
+      "Navy",
+      "Blue",
+      "Latte"
+     ]
+    },
+    "source": "Maker's listing in Shopify (Admin API, read 2026-12-15), maker buldano: \"100% Turkish cotton\"; \"Handwoven in Turkey\"; \"Size: 37\\\" x 67\\\"\"; \"Traditional hand-tied fringe\"; \"Pre-washed for softness\".",
+    "reason": "Put back on sale Dec 15 at RJ's word (\"Put both back\") after the Dec 14 beach towel review scored it about 8 of 10. Colors limited to the coastal blues and latte; the lead is the maker's beach photo and the gallery the latte lifestyle photo, both looked at Dec 15."
+   },
+   {
+    "handle": "farm-house-turkish-towel-without-fringe",
+    "room": "towels-throws",
+    "name": "Fringe Free Turkish Beach Towel",
+    "maker": "buldano",
+    "alt": "A woman wrapped in the navy fringe free Turkish towel under palm trees",
+    "meta": "A handwoven Turkish towel in 100% Turkish cotton with stitched edges in place of fringe, so nothing tangles in the wash, and an oversized 39 x 70 inches. Pick navy, blue or mint.",
+    "facts": [
+     [
+      "Fiber",
+      "100% Turkish cotton"
+     ],
+     [
+      "Size",
+      "39 x 70 in"
+     ],
+     [
+      "Woven in",
+      "Turkey, per the maker"
+     ],
+     [
+      "Finish",
+      "Stitched edges, no fringe, pre-washed"
+     ]
+    ],
+    "lead": "SUFRM-NVY-LIFE-scaled.jpg",
+    "leadFit": "cover",
+    "leadPos": "50% 40%",
+    "gallery": [
+     {
+      "file": "SuFRM-NVY-2-scaled.jpg",
+      "alt": "The navy towel folded on white to show its cream stripes and stitched edge"
+     }
+    ],
+    "offer": {
+     "Color": [
+      "Navy",
+      "Blue",
+      "Mint"
+     ]
+    },
+    "source": "Maker's listing in Shopify (Admin API, read 2026-12-15), maker buldano: \"100% Turkish cotton\"; \"Handwoven in Turkey\"; \"Oversized: 39\\\" x 70\\\"\"; \"Custom-stitched edges\"; \"Pre-washed for softness\".",
+    "reason": "Put back on sale Dec 15 at RJ's word (\"Put both back\") after the Dec 14 beach towel review scored it about 7.5 of 10. Colors limited to navy, blue and mint; lead is the maker's navy lifestyle photo, gallery the navy studio photo, both looked at Dec 15."
    }
   ],
   "groups": [
