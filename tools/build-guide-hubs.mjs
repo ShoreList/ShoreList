@@ -212,6 +212,7 @@ function page(hub, entries) {
     + '<link rel="icon" href="/apple-touch-icon.png">\n'
     + '<link rel="stylesheet" href="/guide/guide.css">\n'
     + navigationAssets
+    + '<link rel="stylesheet" href="/ocean-chrome.css">\n'
     + '<script type="application/ld+json">' + JSON.stringify(ld) + '</script>\n'
     + '</head>\n<body>\n<a class="skip" href="#main">Skip to content</a>\n'
     + nav('/guide/' + hub) + '\n<main id="main">\n'
@@ -256,6 +257,7 @@ function indexPage(counts) {
     + '<link rel="icon" href="/apple-touch-icon.png">\n'
     + '<link rel="stylesheet" href="/guide/guide.css">\n'
     + navigationAssets
+    + '<link rel="stylesheet" href="/ocean-chrome.css">\n'
     + '<script type="application/ld+json">' + JSON.stringify(ld) + '</script>\n'
     + '</head>\n<body>\n<a class="skip" href="#main">Skip to content</a>\n'
     + nav('/guide') + '\n<main id="main">\n'

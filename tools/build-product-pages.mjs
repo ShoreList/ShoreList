@@ -3,6 +3,7 @@
 // out in the same bag, with the maker named as the brand and no made-to-order or town copy. Their structured data has no
 // availability (the maker's stock is not verified here) and offerCount is the listing's real variant count.
 // Canonical is this site, not the Shopify product URL. Run: node tools/build-product-pages.mjs
+import { sharpenHtml } from './sharpen-images.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { designEssay, designWordCount } from './product-design-copy.mjs';
@@ -396,7 +397,7 @@ ${setHtml ? setHtml + '\n' : ''}${pairAboveButton ? '' : (pairHtml ? pairHtml + 
 (function(){
   var main=document.getElementById('ppImg'),price=document.getElementById('ppPrice');
   var th=document.querySelector('.pp-th');
-  function show(src,alt${i.house ? ',b' : ''}){if(!src||!main)return;main.src=src;if(alt!=null)main.alt=alt;${i.house ? `if(b){var c=b.getAttribute('data-fit')==='cover';main.classList.toggle('fit-c',c);main.style.objectPosition=c?b.getAttribute('data-pos'):'';}` : ''}}
+  function show(src,alt${i.house ? ',b' : ''}){if(!src||!main)return;var w=/_1200x\\./.test(src)?[800,1200,1600,2048]:null;if(w)main.srcset=w.map(function(n){return src.replace('_1200x.','_'+n+'x.')+' '+n+'w';}).join(', ');else main.removeAttribute('srcset');main.src=src;if(alt!=null)main.alt=alt;${i.house ? `if(b){var c=b.getAttribute('data-fit')==='cover';main.classList.toggle('fit-c',c);main.style.objectPosition=c?b.getAttribute('data-pos'):'';}` : ''}}
   if(th)th.addEventListener('click',function(e){var b=e.target.closest('button[data-src]');if(!b)return;[].forEach.call(th.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});show(b.getAttribute('data-src'),b.getAttribute('data-alt')${i.house ? ',b' : ''});});
   function fmt(n){return '$'+(Math.round(n*100)%100===0?n.toFixed(0):n.toFixed(2));}
   document.addEventListener('slbagvariant',function(e){var x=e.detail||{};if(x.image){var f=x.image.split('?')[0].split('/').pop(),stem=f.slice(0,f.lastIndexOf('.')),hit=null;if(th)[].forEach.call(th.querySelectorAll('button[data-src]'),function(b){if(!hit&&b.getAttribute('data-src').indexOf(stem)>-1)hit=b;});if(hit){[].forEach.call(th.querySelectorAll('button'),function(y){y.setAttribute('aria-pressed',y===hit?'true':'false');});show(hit.getAttribute('data-src'),hit.getAttribute('data-alt')${i.house ? ',hit' : ''});}}if(price&&typeof x.price==='number')price.textContent=(x.from?'From ':'')+fmt(x.price);});
@@ -414,7 +415,7 @@ for (const i of [...items, ...house]) {
   const handle = handleOf(i.url);
   if (only && handle !== only) continue;
   const file = path.join(dir, handle + '.html');
-  fs.writeFileSync(file, page(i));
+  fs.writeFileSync(file, sharpenHtml(page(i)).html);
   keep.add(handle + '.html');
   wrote += 1;
 }
