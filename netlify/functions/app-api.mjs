@@ -3,7 +3,8 @@
 //   GET  locations                      cities the app can switch between (Wilmington first)
 //   GET  places?city&kind&category&sort&limit
 //   GET  places/:id?city&hide          one place, its live reviews and its rating; hide = block tags, comma separated
-//   POST ask {q, city}                  concierge answer, matched from ShoreList's own listings (rules-based, labelled "Not AI")
+//   POST ask {q, city}                  concierge answer: Claude Haiku when APP_AI is on (mode "ai", labelled as AI by Claude),
+//                                       else matched from ShoreList's own listings (mode "rules", labelled "Not AI")
 //   POST reviews {city, placeId, rating, text}           needs a Sign in with Apple or Google ID token
 //   POST reviews/:id/report {city, placeId}              needs a token; answers {block} to hide that author
 //   GET  me                             the member's own reviews, live or held (token)

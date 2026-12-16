@@ -3,6 +3,7 @@
 //   /things-to-do/index.html   hub: things to do in Wilmington, NC and the beaches
 //   /plan-your-trip.html       trip planning guide
 // Run after editing category.html or the copy:  node tools/build-seo-pages.mjs
+import { sharpenHtml } from './sharpen-images.mjs';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import { loadOperators, toPublic } from './operators-lib.mjs';
@@ -231,7 +232,7 @@ ${liveHtml}
       .replaceAll('&display=swap', '&display=optional')
       .replace('</head>', `<link rel="preload" as="image" imagesrcset="${heroSet(slug)}" imagesizes="100vw" fetchpriority="high"/>\n</head>`));
   }
-  fs.writeFileSync(`things-to-do/${slug}.html`, withGuideMerch(slug, withCredit(h, slug)));
+  fs.writeFileSync(`things-to-do/${slug}.html`, sharpenHtml(withGuideMerch(slug, withCredit(h, slug))).html);
 }
 
 // ---------- shell for hub + guide (template without the booking app) ----------
