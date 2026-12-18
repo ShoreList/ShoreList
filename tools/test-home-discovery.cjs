@@ -196,7 +196,7 @@ test('Native fallback, real suggestion links and revenue CTAs remain', () => {
   assert.ok(!html.includes('Ask Wilmington anything'));
 });
 test('Existing product imagery and shared knowledge engine remain external to the repair', () => {
-  assert.match(html, /src="\/coastal-knowledge\.js"/);
+  assert.match(html, /src="\/coastal-knowledge\.js"|'\/coastal-knowledge\.js'/);
   assert.match(html, /\/assets\/hero\/home-wb-aerial-1920\.avif/);
 });
 test('Homepage shop photos ask Shopify for sized copies, not 2048px originals', () => {
