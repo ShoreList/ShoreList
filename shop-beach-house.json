@@ -84,7 +84,7 @@
   }
  ],
  "items": [],
- "retiredNote": "Removed 2026-12-13 because Shopify lists them as DRAFT and the public product URL returns 404.",
+ "retiredNote": "Removed because Shopify public product JSON returns HTTP 404. Dec 13, 2026 batch, plus Dec 18, 2026: the rope basket, Ciragan towel, surf poncho, Ahlat towel, striped Turkish towel and fringe free Turkish towel.",
  "retired": [
   "handwoven-alpaca-throw-blanket-lustrous-blue-nawi-collection",
   "handwoven-alpaca-throw-blanket-copper-navy-camilo-kallpa-collection",
@@ -101,6 +101,12 @@
   "explorer-set",
   "waterproof-floating-backpack-dry-bag-desert-sage",
   "antique-gold-aluminum-fish-bottle-opener",
-  "camp-coast"
+  "camp-coast",
+  "navy-blue-gray-seafoam-five-stripe-rope-basket",
+  "ciragan-turkish-towel-neutral-cotton-linen",
+  "surf-poncho-changing-robe-lightweight-turkish-towel",
+  "ahlat-cotton-linen-towel",
+  "striped-turkish-towel",
+  "farm-house-turkish-towel-without-fringe"
  ]
 }

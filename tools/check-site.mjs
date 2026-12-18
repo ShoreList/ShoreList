@@ -65,6 +65,11 @@ for (const j of ['shop-catalog.json', 'search-index.json', 'manifest.webmanifest
   } catch (e) { bad(`${j}: ${e.message}`); }
 }
 const sm = fs.readFileSync('sitemap.xml', 'utf8');
+const sitemapLocs = new Set();
+for (const m of sm.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+  if (sitemapLocs.has(m[1])) bad(`sitemap: duplicate URL ${m[1]}`);
+  sitemapLocs.add(m[1]);
+}
 for (const m of sm.matchAll(/<loc>https:\/\/shorelist\.net(\/[^<]*)<\/loc>/g)) {
   if (isRailroadPath(m[1])) bad(`sitemap: ${railroadPath} must stay excluded`);
   const p = m[1] === '/' ? 'index.html' : m[1].slice(1) + '.html';

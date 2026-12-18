@@ -26,10 +26,7 @@
   var KEY = 'slBag';
   /* Old catalog ids that now live under a different Shopify handle. Looking the old id up
      returns 404 from the product function, so the bag and the picker use the current handle. */
-  var ALIAS = {
-    'wrightsville-can-cooler': 'wrightsville-beach-can-cooler',
-    'wrightsville-ornament-2026': 'wrightsville-beach-christmas-ornament-2026'
-  };
+  var ALIAS = {};
   function canonHandle(h) { h = String(h || '').toLowerCase(); return ALIAS[h] || h; }
   /* Gift note: kept beside the bag, sent with the Shopify cart permalink as the order note (Shopify shows it in the
      order's Notes) plus a gift attribute. Makers print their own packing slips, so the copy never promises it is printed. */

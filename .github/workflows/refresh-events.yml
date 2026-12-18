@@ -30,24 +30,40 @@ jobs:
         continue-on-error: true
         run: node tools/refresh-events.mjs
       - run: node tools/build-events-pages.mjs
+      - run: node tools/build-tour-pages.mjs
       - run: node tools/build-llms.mjs
       - name: Commit if changed
         run: |
-          if [ -n "$(git status --porcelain events-data.json tools/feed-health.json events.html events this-weekend.html llms-full.txt sitemap.xml)" ]; then
-            git config user.name "ShoreList events bot"
-            git config user.email "noreply@shorelist.net"
-            git add -A events-data.json tools/feed-health.json events.html events this-weekend.html llms-full.txt sitemap.xml
-            git commit -m "Refresh events feed"
+          TRACKED="events-data.json tools/feed-health.json events.html events this-weekend.html how-we-verify.html tours llms-full.txt sitemap.xml"
+          git config user.name "ShoreList events bot"
+          git config user.email "noreply@shorelist.net"
+          commit_generated() {
+            git add -A $TRACKED
+            git diff --cached --quiet || git commit -m "Refresh events feed"
+          }
+          # Stage or commit every generated tracked file before rebase. A generator output left unstaged
+          # (how-we-verify.html, tours) makes git pull --rebase fail with "You have unstaged changes."
+          clean_for_rebase() {
+            commit_generated
+            if [ -n "$(git status --porcelain)" ]; then
+              git stash push -u -m "refresh-events pre-rebase"
+            fi
+          }
+          if [ -n "$(git status --porcelain $TRACKED)" ]; then
+            commit_generated
             for i in 1 2 3; do
+              clean_for_rebase
               if git pull --rebase --quiet origin main && git push; then exit 0; fi
               # Another commit touched the same generated files: keep the fresh data, rebuild on top of the newest main.
               git rebase --abort 2>/dev/null || true
+              git stash pop 2>/dev/null || true
               cp events-data.json tools/feed-health.json "$RUNNER_TEMP/"
               git fetch --quiet origin main && git reset --hard --quiet origin/main
               cp "$RUNNER_TEMP/events-data.json" events-data.json && cp "$RUNNER_TEMP/feed-health.json" tools/feed-health.json
-              node tools/build-events-pages.mjs && node tools/build-llms.mjs
-              git add -A events-data.json tools/feed-health.json events.html events this-weekend.html llms-full.txt sitemap.xml
-              git diff --cached --quiet || git commit -m "Refresh events feed"
+              node tools/build-events-pages.mjs
+              node tools/build-tour-pages.mjs
+              node tools/build-llms.mjs
+              commit_generated
               sleep 10
             done
             echo "push failed after 3 tries"; exit 1
