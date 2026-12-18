@@ -109,7 +109,7 @@ try{
   // Product pages: the buy box must not jump when the main photo arrives. Shopify photos are swapped for a square local
   // stand-in served late, so the check is the same on every runner and never depends on the CDN being reachable.
   const stand=fs.readFileSync(path.join(root,'icons/icon-192.png'));
-  for(const [file,frame] of [['banks-channel-sunset-sail-crewneck','square']]){
+  for(const [file,frame] of [['banks-channel-sunset-sail-crewneck','square'],['the-sloop-embroidered-crewneck-wrightsville-beach','square']]){
     for(const width of [320,390,768]){
       const page=await browser.newPage();
       await page.setViewport({width,height:844,deviceScaleFactor:1,isMobile:true,hasTouch:true});

@@ -38,6 +38,34 @@ function when(e) {
 const MON3 = MON.map((m) => m.slice(0, 3)), DOW3 = DOW.map((x) => x.slice(0, 3));
 const shortAbbr = (s) => { const x = d(s); return MON3[x.getUTCMonth()] + ' ' + x.getUTCDate(); };
 const isFree = (e) => /^free/i.test(e.tickets || '');
+// Optional events-data.json status. Ticket text that says "sold out" still counts when status is omitted.
+const EVENT_STATUS = {
+  cancelled: { label: 'Cancelled', eventStatus: 'https://schema.org/EventCancelled' },
+  postponed: { label: 'Postponed', eventStatus: 'https://schema.org/EventPostponed' },
+  sold_out: { label: 'Sold out', soldOut: true },
+  closed: { label: 'Closed', notice: 'This event is closed. Confirm with the organizer before you go.' },
+};
+function statusKey(e) {
+  const raw = String(e && e.status || '').trim().toLowerCase();
+  if (raw) {
+    if (!EVENT_STATUS[raw]) throw new Error('unknown event status on ' + (e && e.id) + ': ' + e.status);
+    return raw;
+  }
+  return /sold out/i.test(e && e.tickets || '') ? 'sold_out' : '';
+}
+function statusSchema(e) {
+  const row = EVENT_STATUS[statusKey(e)];
+  return (row && row.eventStatus) || 'https://schema.org/EventScheduled';
+}
+function statusBadge(e) {
+  const key = statusKey(e);
+  if (!key) return '';
+  return '<span class="evc-flag evc-flag-' + key + '">' + esc(EVENT_STATUS[key].label) + '</span>';
+}
+function statusNotice(e) {
+  const row = EVENT_STATUS[statusKey(e)];
+  return row && row.notice ? '<p class="ev-ended ev-status-note" role="status">' + esc(row.notice) + '</p>' : '';
+}
 function organizerFrom(e) {
   if (!e || !e.via) return '';
   const via = String(e.via);
@@ -79,12 +107,13 @@ const SPRITE = '<svg width="0" height="0" style="position:absolute;overflow:hidd
 
 function item(e) {
   const city = CITY[e.area] || 'Wilmington', free = isFree(e);
-  return '<li class="evc" id="ev-' + esc(e.id) + '" data-id="' + esc(e.id) + '" data-start="' + esc(e.start) + '" data-end="' + esc(e.end) + '" data-area="' + esc(e.area) + '" data-cat="' + esc(e.cat) + '" data-city="' + esc(city) + '" data-venue="' + esc(e.venue) + '"' + (free ? ' data-free="1"' : '') + '>' +
-    '<p class="evc-k"><span class="evc-cat">' + ico(catKey(e.cat)) + esc(e.cat) + '</span>' + (free ? '<span class="evc-free">Free</span>' : '') + '</p>' +
+  return '<li class="evc" id="ev-' + esc(e.id) + '" data-id="' + esc(e.id) + '" data-start="' + esc(e.start) + '" data-end="' + esc(e.end) + '" data-area="' + esc(e.area) + '" data-cat="' + esc(e.cat) + '" data-city="' + esc(city) + '" data-venue="' + esc(e.venue) + '"' + (free ? ' data-free="1"' : '') + (statusKey(e) ? ' data-status="' + esc(statusKey(e)) + '"' : '') + '>' +
+    '<p class="evc-k"><span class="evc-cat">' + ico(catKey(e.cat)) + esc(e.cat) + '</span>' + (free ? '<span class="evc-free">Free</span>' : '') + statusBadge(e) + '</p>' +
     '<h4 class="evc-t">' + (hasPage(e) ? '<a href="' + esc(pageUrl(e)) + '">' : '<a href="' + esc(e.url) + '" rel="noopener" target="_blank">') + esc(e.title) + '</a></h4>' +
     '<p class="evc-w">' + ico('clock') + '<time datetime="' + esc(e.start) + '">' + esc(when(e)) + '</time></p>' +
     '<p class="evc-v">' + ico('pin') + '<span>' + esc(e.venue) + ', ' + esc(city) + ', NC</span></p>' +
     (e.sched || e.tickets ? '<p class="evc-x">' + esc([e.sched, e.tickets].filter(Boolean).join('. ')) + '</p>' : '') +
+    (statusKey(e) === 'closed' ? '<p class="evc-x">This event is closed.</p>' : '') +
     '<p class="evc-a"><a class="evc-b" href="' + esc(e.url) + '" rel="noopener" target="_blank">Details' + ico('out') + '<span class="sr"> for ' + esc(e.title) + ' (opens in a new tab)</span></a>' +
     '<button type="button" class="evc-b ef-js" data-ics>' + ico('cal') + 'Add to calendar<span class="sr">: ' + esc(e.title) + '</span></button>' +
     '<button type="button" class="evc-b ef-js" data-share>' + ico('share') + '<span class="evc-sl">Share</span><span class="sr"> ' + esc(e.title) + '</span></button></p></li>';
@@ -184,7 +213,7 @@ function ld(list, name, url) {
     itemListElement: list.map((e, i) => ({ '@type': 'ListItem', position: i + 1, item: Object.assign({
       '@type': 'Event', name: e.title, startDate: iso(e.start, e.time) },
       e.time && e.start === e.end ? {} : { endDate: e.end }, {
-      eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+      eventStatus: statusSchema(e), eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
       location: { '@type': 'Place', name: e.venue, address: { '@type': 'PostalAddress', addressLocality: CITY[e.area] || 'Wilmington', addressRegion: 'NC', addressCountry: 'US' } },
       url: e.url }, organizerFrom(e) ? { organizer: { '@type': 'Organization', name: organizerFrom(e) } } : {}, /^free/i.test(e.tickets || '') ? { isAccessibleForFree: true } : {}) })) };
 }
@@ -461,7 +490,7 @@ const metaOf = (e) => clip(e.title + ': ' + whenFull(e) + ' at ' + e.venue + ', 
 function offersOf(e) {
   const t = e.tickets; if (!t) return null;
   const url = e.url, amounts = [...t.matchAll(/\$(\d+(?:\.\d{1,2})?)/g)].map((m) => +m[1]);
-  const avail = /sold out/i.test(t) ? { availability: 'https://schema.org/SoldOut' } : {};
+  const avail = (statusKey(e) === 'sold_out' || /sold out/i.test(t)) ? { availability: 'https://schema.org/SoldOut' } : {};
   if (amounts.length === 1) return Object.assign({ '@type': 'Offer', url, price: amounts[0], priceCurrency: 'USD' }, avail);
   if (amounts.length > 1) return Object.assign({ '@type': 'AggregateOffer', url, lowPrice: Math.min(...amounts), highPrice: Math.max(...amounts), priceCurrency: 'USD' }, avail);
   if (/^free\b/i.test(t) && !/\bwith\b|not (stated|listed)|no admission/i.test(t)) return { '@type': 'Offer', url, price: 0, priceCurrency: 'USD' };
@@ -470,7 +499,7 @@ function offersOf(e) {
 function eventLd(e) {
   const o = { '@context': 'https://schema.org', '@type': 'Event', name: e.title, description: descOf(e), startDate: iso(e.start, e.time) };
   if (!(e.time && e.start === e.end)) o.endDate = e.end; // a start time alone is not an end time, so single-day timed events omit endDate
-  o.eventStatus = 'https://schema.org/EventScheduled';
+  o.eventStatus = statusSchema(e);
   o.eventAttendanceMode = 'https://schema.org/OfflineEventAttendanceMode';
   const addr = { '@type': 'PostalAddress', addressLocality: cityOf(e), addressRegion: 'NC', addressCountry: 'US' };
   const va = venueOf(e) && /^(.+?),\s*[^,]+,\s*NC\s+(\d{5})\s*$/.exec(venueOf(e).address || '');
@@ -535,8 +564,8 @@ ${NAV}
 <header class="ev-hero ev-hero-sub">
   ${heroImg(photo)}
   <div class="ev-wrap">
-    <p class="ev-eye"><i></i>${esc(e.cat)} event</p>
-    <h1>${esc(h1Of(e))}</h1>${e.end < today ? '\n    ' + endedBanner : ''}
+    <p class="ev-eye"><i></i>${esc(e.cat)} event${statusBadge(e)}</p>
+    <h1>${esc(h1Of(e))}</h1>${statusNotice(e)}${e.end < today ? '\n    ' + endedBanner : ''}
     <ul class="hero-facts"><li><time datetime="${esc(e.start)}">${esc(whenFull(e))}</time></li><li>${esc(e.venue)}, ${esc(city)}</li></ul>
     <div class="ev-jump"><a href="/events/${a.slug}">${esc(a.name)} events</a><a href="/events">All events</a><a href="/this-weekend">This weekend</a><a href="/wilmington-christmas-events-2026">Christmas events</a><a href="/wilmington-new-years-eve-2026">New Year&#39;s Eve</a></div>
   </div>
@@ -607,7 +636,7 @@ ${NAV}
 <h2>Where listings come from</h2>
 <p>Event listings come from two places. Some are entered by ShoreList from organizer, venue and town pages. Others are read automatically from public calendar feeds (iCal) that organizers publish themselves.</p>
 <h2>How often they refresh</h2>
-<p>A refresh runs once a day. It re-reads the calendar feeds and keeps the listings ShoreList entered by hand. An event page stays up after the end date, with a note that it has ended. It leaves the sitemap 14 days after that end date. Calendar-feed events are kept only for the next 120 days. If a feed cannot be reached on a given day, its last known listings stay in place instead of disappearing. After each refresh, the events pages are rebuilt and published automatically.</p>
+<p>A refresh is scheduled three times a day. It re-reads the calendar feeds and keeps the listings ShoreList entered by hand. An event page stays up after the end date, with a note that it has ended. It leaves the sitemap 14 days after that end date. Calendar-feed events are kept only for the next 120 days. If a feed cannot be reached on a given day, its last known listings stay in place instead of disappearing. After each refresh, the events pages are rebuilt and published automatically.</p>
 <h2>What verified means here</h2>
 <p>An event gets its own page only when it points to a source we checked (the &ldquo;Source we checked&rdquo; link on that page) or comes straight from the organizer&rsquo;s own calendar feed. Listings without either stay in the date lists and link to the organizer&rsquo;s page, but have no page of their own. Verified is not a guarantee: organizers change dates, times and prices, so confirm with the organizer before you go.</p>
 <p>Event pages show only details held in our listing data. If a price, address, organizer or photo is not in the data, the page leaves it out rather than guessing.</p>
@@ -618,7 +647,7 @@ ${NAV}
 ${SPRITE}${onward([['/events', 'All events', 'Upcoming events in Wilmington and the beaches'], ['/events/this-weekend', 'This weekend', 'What is on Friday to Sunday'], ['/things-to-do', 'Things to do', 'Tours and experiences you can book']])}
 </div></section>
 </main>
-${FOOT}
+${FOOT.replace('<a href="/things-to-do">Things to Do</a>', '<a href="/things-to-do">Things to Do</a><a href="/shore-intelligence">Shore Intelligence</a>')}
 <script data-idle="/shore-plus.js"></script>
 <script src="/idle-boot.js" defer></script>
 </body>
@@ -663,7 +692,8 @@ ${FOOT}
   const item = (e) => {
     const href = pageIds.has(e.id) ? pageUrl(e) : e.url;
     const when = e.start === e.end ? nice(e.start) : nice(e.start) + ' to ' + nice(e.end);
-    return '<li><a href="' + esc(href) + '">' + esc(e.title) + '</a><span>' + esc(when) + ' · ' + esc(e.venue) + (e.area ? ', ' + esc(e.area) : '') + '</span></li>';
+    const flag = statusKey(e) ? ' · ' + EVENT_STATUS[statusKey(e)].label : '';
+    return '<li><a href="' + esc(href) + '">' + esc(e.title) + '</a><span>' + esc(when) + ' · ' + esc(e.venue) + (e.area ? ', ' + esc(e.area) : '') + esc(flag) + '</span></li>';
   };
   const groupHtml = order.filter((name) => groups[name] && groups[name].length).map((name) => '<section><h2>' + esc(name) + '</h2><ul class="tour-dates">' + groups[name].map(item).join('') + '</ul></section>').join('');
   const tourHtml = tours.length
@@ -733,6 +763,14 @@ ${groupHtml || '<p>No Friday to Sunday listing is still ahead in the events file
   const block = A + '\n' + lines.join('\n') + '\n' + B;
   if (i0 >= 0 && j0 >= 0) x = x.slice(0, i0) + block + x.slice(j0 + B.length);
   else x = x.replace('</urlset>', block + '\n</urlset>');
+  const seenLoc = new Set();
+  x = x.split('\n').filter((line) => {
+    const loc = line.match(/<loc>([^<]+)<\/loc>/);
+    if (!loc) return true;
+    if (seenLoc.has(loc[1])) return false;
+    seenLoc.add(loc[1]);
+    return true;
+  }).join('\n');
   fs.writeFileSync(smp, x);
 }
 console.log('event pages:', evPages.length, 'written/kept;', removed, 'stale files removed;', all.length - evPages.length, 'upcoming events without a checked source get no page');
