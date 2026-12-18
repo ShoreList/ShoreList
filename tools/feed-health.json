@@ -1,22 +1,22 @@
 {
- "updated": "2026-12-13T06:28:22.625Z",
+ "updated": "2026-12-18T11:16:23.891Z",
  "sources": {
   "cameron": {
    "name": "Cameron Art Museum events calendar",
    "url": "https://cameronartmuseum.org/events-calendar/list/?ical=1",
-   "lastAttempt": "2026-12-13T06:28:22.625Z",
-   "lastSuccess": "2026-12-13T06:28:22.625Z",
-   "count": 25,
+   "lastAttempt": "2026-12-18T11:16:23.891Z",
+   "lastSuccess": "2026-12-18T11:16:23.891Z",
+   "count": 20,
    "ok": true,
    "error": null,
-   "added": 21,
+   "added": 16,
    "duplicatesSkipped": 4
   },
   "fort-fisher": {
    "name": "NC DNCR events calendar: Fort Fisher State Historic Site",
    "url": "https://events.dncr.nc.gov/fort-fisher-historic-site/calendar/ics",
-   "lastAttempt": "2026-12-13T06:28:22.625Z",
-   "lastSuccess": "2026-12-13T06:28:22.625Z",
+   "lastAttempt": "2026-12-18T11:16:23.891Z",
+   "lastSuccess": "2026-12-18T11:16:23.891Z",
    "count": 1,
    "ok": true,
    "error": null,
@@ -26,24 +26,13 @@
   "battleship": {
    "name": "NC DNCR events calendar: Battleship North Carolina",
    "url": "https://events.dncr.nc.gov/battleship-north-carolina/calendar/ics",
-   "lastAttempt": "2026-12-13T06:28:22.625Z",
-   "lastSuccess": "2026-12-13T06:28:22.625Z",
+   "lastAttempt": "2026-12-18T11:16:23.891Z",
+   "lastSuccess": "2026-12-18T11:16:23.891Z",
    "count": 2,
    "ok": true,
    "error": null,
    "added": 1,
    "duplicatesSkipped": 1
-  },
-  "riverwatch": {
-   "name": "Cape Fear River Watch events calendar",
-   "url": "https://capefearriverwatch.org/?post_type=tribe_events&ical=1&eventDisplay=list",
-   "lastAttempt": "2026-12-13T06:28:22.625Z",
-   "lastSuccess": "2026-12-13T06:28:22.625Z",
-   "count": 0,
-   "ok": true,
-   "error": null,
-   "added": 0,
-   "duplicatesSkipped": 0
   }
  }
 }

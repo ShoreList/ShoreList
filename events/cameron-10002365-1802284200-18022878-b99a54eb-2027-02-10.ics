@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ShoreList//Events//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:cameron-10002365-1802284200-18022878-b99a54eb-2027-02-10@shorelist.net
+DTSTAMP:20261218T000000Z
+DTSTART:20270210T233000Z
+SUMMARY:Helen and Holly Hit the Books at CAM
+LOCATION:Cameron Art Museum\, Wilmington\, NC
+DESCRIPTION:Confirm details with the organizer: https://cameronartmuseum.org/event/helen-and-holly-hit-the-books-at-cam/
+URL:https://cameronartmuseum.org/event/helen-and-holly-hit-the-books-at-cam/
+END:VEVENT
+END:VCALENDAR
