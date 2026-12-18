@@ -238,6 +238,8 @@ const heroBlock = '<ul class="hero-facts"><li><b>' + all.length + '</b> upcoming
   '<ul class="wk-row">' + lead.slice(0, WK_MAX).map(tile).join('') + (lead.length > WK_MAX ? '<li class="wk-more"><a href="/events/this-weekend"><strong>' + (lead.length - WK_MAX) + ' more this weekend</strong><span class="wk-w">See the full weekend guide</span></a></li>' : '') + '</ul></section>';
 
 let ev = fs.readFileSync('events.html', 'utf8');
+// The hero "Updated" line sits outside EV-HERO. Rewrite it from the feed date on every run, same wording as the area pages.
+ev = between(ev, 'EV-UPDATED', '    <p class="ev-updated">Updated ' + esc(nice(data.updated || today)) + ' ET.</p>');
 ev = between(ev, 'EV-HERO', heroBlock);
 ev = between(ev, 'EV-STATIC', SPRITE + '<div class="ef-in"><p class="ef-eye"><i></i>Checked against organizer pages, refreshed daily</p><h2>Upcoming events in Wilmington, NC and the beaches</h2><p class="ef-sub">Every date below comes from an official or organizer page. Past events drop off on their own. Confirm details with the venue before you go.</p>' +
   feed(all, { areas: true, weekend: true, path: '/events' }) + '<p class="ef-note">Updated ' + esc(nice(data.updated || today)) + '. Confirm details with the venue before you go.</p></div>');
