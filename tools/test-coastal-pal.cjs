@@ -27,7 +27,7 @@ test('voice answers stay two sentences, with a real shop card', () => {
   assert.equal(a.cards[2].kind, 'shop');
   assert.match(a.cards[2].img, /180126218099143496_2048_1200x\.jpg/);
   assert.doesNotMatch(a.cards[2].img, /_640x\.webp/);
-  assert.match(a.cards[2].price, /\$72/);
+  assert.match(a.cards[2].price, /\$92/);
   assert.equal(a.cards[2].url, '/shop/products/the-sloop-embroidered-crewneck-wrightsville-beach');
   assert.doesNotMatch(JSON.stringify(a), /Cape Fear coast/i);
   assert.doesNotMatch(JSON.stringify(a), /\u2013|\u2014/);

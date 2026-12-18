@@ -1,221 +1,203 @@
 {
-  "note": "The list mirrors the live Shopify automatic discounts as of 2026-12-13. A set's percent is the discount when every piece is in the order. Sets without their own percent use the file percent. Kure Beach Lifeguard Set is expired. Carolina Beach Lifeguard Stand Weekender is the lifeguard tee and the dad hat, not the old rope cap and mug set. Sixteen more rows are the live 2-item 10% pair discounts. They do not replace the 15% Pelican Layers Set or the 12% Kure Beach Blue Crab Gift Set.",
-  "percent": 10,
-  "sets": [
-    {
-      "id": "wrightsville-beach-day-kit",
-      "name": "Wrightsville Beach Day Kit",
-      "handles": [
-        "wrightsville-beach-sailfish-printed-garment-dyed-tee",
-        "wrightsville-beach-sailfish-printed-canvas-tote"
-      ]
-    },
-    {
-      "id": "kure-beach-sea-turtle-set",
-      "name": "Kure Beach Sea Turtle Set",
-      "handles": [
-        "kure-beach-sea-turtle-printed-garment-dyed-tee",
-        "kure-beach-sea-turtle-printed-canvas-tote"
-      ]
-    },
-    {
-      "id": "airlie-oak-wilmington-set",
-      "name": "Airlie Oak Wilmington Set",
-      "handles": [
-        "airlie-oak-wilmington-all-over-print-tote-bag",
-        "airlie-oak-wilmington-printed-garment-dyed-tee",
-        "airlie-oak-framed-art-print-wrightsville-beach-and-wilmington",
-        "airlie-oak-wilmington-throw-pillow"
-      ]
-    },
-    {
-      "id": "carolina-beach-megalodon-set",
-      "name": "Carolina Beach Megalodon Set",
-      "handles": [
-        "carolina-beach-megalodon-tooth-printed-crewneck-sweatshirt",
-        "carolina-beach-megalodon-tooth-illustration-printed-garment-dyed-tee",
-        "carolina-beach-megalodon-tooth-printed-canvas-tote"
-      ]
-    },
-    {
-      "id": "carolina-coast-sea-oats-set",
-      "name": "Carolina Coast Sea Oats Set",
-      "handles": [
-        "wrightsville-beach-sea-oats-framed-art-print",
-        "sea-oats-carolina-coast-printed-garment-dyed-tee"
-      ]
-    },
-    {
-      "id": "pelican-layers-set",
-      "name": "Pelican Layers Set",
-      "percent": 15,
-      "handles": [
-        "the-pelican-embroidered-crewneck-carolina-beach",
-        "the-pelican-corduroy-cap-carolina-beach",
-        "the-pelican-cuffed-beanie-carolina-beach"
-      ]
-    },
-    {
-      "id": "kure-beach-blue-crab-gift-set",
-      "name": "Kure Beach Blue Crab Gift Set",
-      "percent": 12,
-      "handles": [
-        "the-blue-crab-dad-hat-kure-beach",
-        "the-blue-crab-canvas-tote-kure-beach",
-        "blue-crab-carolina-coast-insulated-stainless-water-bottle-20-oz"
-      ]
-    },
-    {
-      "id": "carolina-beach-lifeguard-stand-weekender",
-      "name": "Carolina Beach Lifeguard Stand Weekender",
-      "handles": [
-        "carolina-beach-lifeguard-stand-printed-garment-dyed-tee",
-        "the-lifeguard-stand-dad-hat-carolina-beach"
-      ]
-    },
-    {
-      "id": "pelican-print-tee",
-      "name": "Pelican Print and Tee",
-      "pair": true,
-      "handles": [
-        "carolina-beach-brown-pelican-framed-art-print",
-        "brown-pelican-carolina-coast-printed-garment-dyed-tee"
-      ]
-    },
-    {
-      "id": "pelican-print-beanie",
-      "name": "Pelican Print and Beanie",
-      "pair": true,
-      "handles": [
-        "carolina-beach-brown-pelican-framed-art-print",
-        "the-pelican-cuffed-beanie-carolina-beach"
-      ]
-    },
-    {
-      "id": "pelican-print-crewneck",
-      "name": "Pelican Print and Crewneck",
-      "pair": true,
-      "handles": [
-        "carolina-beach-brown-pelican-framed-art-print",
-        "the-pelican-embroidered-crewneck-carolina-beach"
-      ]
-    },
-    {
-      "id": "pelican-tee-beanie",
-      "name": "Pelican Tee and Beanie",
-      "pair": true,
-      "handles": [
-        "brown-pelican-carolina-coast-printed-garment-dyed-tee",
-        "the-pelican-cuffed-beanie-carolina-beach"
-      ]
-    },
-    {
-      "id": "pelican-tee-crewneck",
-      "name": "Pelican Tee and Crewneck",
-      "pair": true,
-      "handles": [
-        "brown-pelican-carolina-coast-printed-garment-dyed-tee",
-        "the-pelican-embroidered-crewneck-carolina-beach"
-      ]
-    },
-    {
-      "id": "blue-crab-print-tote",
-      "name": "Blue Crab Print and Tote",
-      "pair": true,
-      "handles": [
-        "kure-beach-blue-crab-framed-art-print",
-        "the-blue-crab-canvas-tote-kure-beach"
-      ]
-    },
-    {
-      "id": "blue-crab-print-dad-hat",
-      "name": "Blue Crab Print and Dad Hat",
-      "pair": true,
-      "handles": [
-        "kure-beach-blue-crab-framed-art-print",
-        "the-blue-crab-dad-hat-kure-beach"
-      ]
-    },
-    {
-      "id": "blue-crab-print-crewneck",
-      "name": "Blue Crab Print and Crewneck",
-      "pair": true,
-      "handles": [
-        "kure-beach-blue-crab-framed-art-print",
-        "the-blue-crab-embroidered-crewneck-kure-beach"
-      ]
-    },
-    {
-      "id": "blue-crab-tote-dad-hat",
-      "name": "Blue Crab Tote and Dad Hat",
-      "pair": true,
-      "handles": [
-        "the-blue-crab-canvas-tote-kure-beach",
-        "the-blue-crab-dad-hat-kure-beach"
-      ]
-    },
-    {
-      "id": "blue-crab-tote-crewneck",
-      "name": "Blue Crab Tote and Crewneck",
-      "pair": true,
-      "handles": [
-        "the-blue-crab-canvas-tote-kure-beach",
-        "the-blue-crab-embroidered-crewneck-kure-beach"
-      ]
-    },
-    {
-      "id": "scallop-sweatshirt-tote",
-      "name": "Scallop Sweatshirt and Tote",
-      "pair": true,
-      "handles": [
-        "carolina-beach-scallop-shell-printed-crewneck-sweatshirt",
-        "kure-beach-scallop-shell-printed-canvas-tote-bag"
-      ]
-    },
-    {
-      "id": "scallop-sweatshirt-tee",
-      "name": "Scallop Sweatshirt and Tee",
-      "pair": true,
-      "handles": [
-        "carolina-beach-scallop-shell-printed-crewneck-sweatshirt",
-        "wrightsville-beach-scallop-shell-printed-garment-dyed-tee"
-      ]
-    },
-    {
-      "id": "scallop-tote-tee",
-      "name": "Scallop Tote and Tee",
-      "pair": true,
-      "handles": [
-        "kure-beach-scallop-shell-printed-canvas-tote-bag",
-        "wrightsville-beach-scallop-shell-printed-garment-dyed-tee"
-      ]
-    },
-    {
-      "id": "blue-crab-print-beanie",
-      "name": "Blue Crab Print and Beanie",
-      "pair": true,
-      "handles": [
-        "kure-beach-blue-crab-framed-art-print",
-        "the-blue-crab-cuffed-beanie-kure-beach"
-      ]
-    },
-    {
-      "id": "blue-crab-tote-rope-cap",
-      "name": "Blue Crab Tote and Rope Cap",
-      "pair": true,
-      "handles": [
-        "the-blue-crab-canvas-tote-kure-beach",
-        "the-blue-crab-rope-cap-kure-beach"
-      ]
-    },
-    {
-      "id": "blue-crab-print-corduroy-cap",
-      "name": "Blue Crab Print and Corduroy Cap",
-      "pair": true,
-      "handles": [
-        "kure-beach-blue-crab-framed-art-print",
-        "the-blue-crab-corduroy-cap-kure-beach"
-      ]
-    }
-  ]
+ "note": "The list mirrors the live Shopify automatic discounts as of 2026-12-13. A set's percent is the discount when every piece is in the order. Sets without their own percent use the file percent. Kure Beach Lifeguard Set is expired. Carolina Beach Lifeguard Stand Weekender is the lifeguard tee and the dad hat, not the old rope cap and mug set. Sixteen more rows are the live 2-item 10% pair discounts. They do not replace the 15% Pelican Layers Set or the 12% Kure Beach Blue Crab Gift Set.",
+ "percent": 10,
+ "sets": [
+  {
+   "id": "wrightsville-beach-day-kit",
+   "name": "Wrightsville Beach Day Kit",
+   "handles": [
+    "wrightsville-beach-sailfish-printed-garment-dyed-tee",
+    "wrightsville-beach-sailfish-printed-canvas-tote"
+   ]
+  },
+  {
+   "id": "kure-beach-sea-turtle-set",
+   "name": "Kure Beach Sea Turtle Set",
+   "handles": [
+    "kure-beach-sea-turtle-printed-garment-dyed-tee",
+    "kure-beach-sea-turtle-printed-canvas-tote"
+   ]
+  },
+  {
+   "id": "airlie-oak-wilmington-set",
+   "name": "Airlie Oak Wilmington Set",
+   "handles": [
+    "airlie-oak-wilmington-all-over-print-tote-bag",
+    "airlie-oak-wilmington-printed-garment-dyed-tee",
+    "airlie-oak-framed-art-print-wrightsville-beach-and-wilmington",
+    "airlie-oak-wilmington-throw-pillow"
+   ]
+  },
+  {
+   "id": "carolina-beach-megalodon-set",
+   "name": "Carolina Beach Megalodon Set",
+   "handles": [
+    "carolina-beach-megalodon-tooth-printed-crewneck-sweatshirt",
+    "carolina-beach-megalodon-tooth-illustration-printed-garment-dyed-tee",
+    "carolina-beach-megalodon-tooth-printed-canvas-tote"
+   ]
+  },
+  {
+   "id": "carolina-coast-sea-oats-set",
+   "name": "Carolina Coast Sea Oats Set",
+   "handles": [
+    "wrightsville-beach-sea-oats-framed-art-print",
+    "sea-oats-carolina-coast-printed-garment-dyed-tee"
+   ]
+  },
+  {
+   "id": "pelican-layers-set",
+   "name": "Pelican Layers Set",
+   "percent": 15,
+   "handles": [
+    "the-pelican-embroidered-crewneck-carolina-beach",
+    "the-pelican-corduroy-cap-carolina-beach",
+    "the-pelican-cuffed-beanie-carolina-beach"
+   ]
+  },
+  {
+   "id": "kure-beach-blue-crab-gift-set",
+   "name": "Kure Beach Blue Crab Gift Set",
+   "percent": 12,
+   "handles": [
+    "the-blue-crab-dad-hat-kure-beach",
+    "the-blue-crab-canvas-tote-kure-beach",
+    "blue-crab-carolina-coast-insulated-stainless-water-bottle-20-oz"
+   ]
+  },
+  {
+   "id": "carolina-beach-lifeguard-stand-weekender",
+   "name": "Carolina Beach Lifeguard Stand Weekender",
+   "handles": [
+    "carolina-beach-lifeguard-stand-printed-garment-dyed-tee",
+    "the-lifeguard-stand-dad-hat-carolina-beach"
+   ]
+  },
+  {
+   "id": "pelican-print-tee",
+   "name": "Pelican Print and Tee",
+   "pair": true,
+   "handles": [
+    "carolina-beach-brown-pelican-framed-art-print",
+    "brown-pelican-carolina-coast-printed-garment-dyed-tee"
+   ]
+  },
+  {
+   "id": "pelican-print-beanie",
+   "name": "Pelican Print and Beanie",
+   "pair": true,
+   "handles": [
+    "carolina-beach-brown-pelican-framed-art-print",
+    "the-pelican-cuffed-beanie-carolina-beach"
+   ]
+  },
+  {
+   "id": "pelican-print-crewneck",
+   "name": "Pelican Print and Crewneck",
+   "pair": true,
+   "handles": [
+    "carolina-beach-brown-pelican-framed-art-print",
+    "the-pelican-embroidered-crewneck-carolina-beach"
+   ]
+  },
+  {
+   "id": "pelican-tee-beanie",
+   "name": "Pelican Tee and Beanie",
+   "pair": true,
+   "handles": [
+    "brown-pelican-carolina-coast-printed-garment-dyed-tee",
+    "the-pelican-cuffed-beanie-carolina-beach"
+   ]
+  },
+  {
+   "id": "pelican-tee-crewneck",
+   "name": "Pelican Tee and Crewneck",
+   "pair": true,
+   "handles": [
+    "brown-pelican-carolina-coast-printed-garment-dyed-tee",
+    "the-pelican-embroidered-crewneck-carolina-beach"
+   ]
+  },
+  {
+   "id": "blue-crab-print-tote",
+   "name": "Blue Crab Print and Tote",
+   "pair": true,
+   "handles": [
+    "kure-beach-blue-crab-framed-art-print",
+    "the-blue-crab-canvas-tote-kure-beach"
+   ]
+  },
+  {
+   "id": "blue-crab-print-dad-hat",
+   "name": "Blue Crab Print and Dad Hat",
+   "pair": true,
+   "handles": [
+    "kure-beach-blue-crab-framed-art-print",
+    "the-blue-crab-dad-hat-kure-beach"
+   ]
+  },
+  {
+   "id": "blue-crab-print-crewneck",
+   "name": "Blue Crab Print and Crewneck",
+   "pair": true,
+   "handles": [
+    "kure-beach-blue-crab-framed-art-print",
+    "the-blue-crab-embroidered-crewneck-kure-beach"
+   ]
+  },
+  {
+   "id": "blue-crab-tote-dad-hat",
+   "name": "Blue Crab Tote and Dad Hat",
+   "pair": true,
+   "handles": [
+    "the-blue-crab-canvas-tote-kure-beach",
+    "the-blue-crab-dad-hat-kure-beach"
+   ]
+  },
+  {
+   "id": "blue-crab-tote-crewneck",
+   "name": "Blue Crab Tote and Crewneck",
+   "pair": true,
+   "handles": [
+    "the-blue-crab-canvas-tote-kure-beach",
+    "the-blue-crab-embroidered-crewneck-kure-beach"
+   ]
+  },
+  {
+   "id": "scallop-sweatshirt-tee",
+   "name": "Scallop Sweatshirt and Tee",
+   "pair": true,
+   "handles": [
+    "carolina-beach-scallop-shell-printed-crewneck-sweatshirt",
+    "wrightsville-beach-scallop-shell-printed-garment-dyed-tee"
+   ]
+  },
+  {
+   "id": "blue-crab-print-beanie",
+   "name": "Blue Crab Print and Beanie",
+   "pair": true,
+   "handles": [
+    "kure-beach-blue-crab-framed-art-print",
+    "the-blue-crab-cuffed-beanie-kure-beach"
+   ]
+  },
+  {
+   "id": "blue-crab-tote-rope-cap",
+   "name": "Blue Crab Tote and Rope Cap",
+   "pair": true,
+   "handles": [
+    "the-blue-crab-canvas-tote-kure-beach",
+    "the-blue-crab-rope-cap-kure-beach"
+   ]
+  },
+  {
+   "id": "blue-crab-print-corduroy-cap",
+   "name": "Blue Crab Print and Corduroy Cap",
+   "pair": true,
+   "handles": [
+    "kure-beach-blue-crab-framed-art-print",
+    "the-blue-crab-corduroy-cap-kure-beach"
+   ]
+  }
+ ]
 }
