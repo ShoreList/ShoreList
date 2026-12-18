@@ -22,6 +22,7 @@ jobs:
       - run: node --test tools/test-waitlist-signups.mjs
       - run: node --test tools/test-weekly-signup.cjs
       - run: node --test tools/test-business-inquiry.cjs
+      - run: node --test tools/test-business-visibility.mjs
       - run: node --test tools/test-locals-signup.cjs
       - run: node --test tools/test-why-shorelist.cjs
       - run: node --test tools/test-build-llms-scoped.cjs

@@ -94,8 +94,8 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Carolina Beach boardwalk: Boardwalk notes from the Carolina Beach and Pleasure Island guides https://shorelist.net/carolina-beach-boardwalk
 - Kure Beach: Quiet beach town and Fort Fisher https://shorelist.net/kure-beach
 - List your business: Join ShoreList as a local operator https://shorelist.net/join
-- ShoreList Business: Social placements, content, websites, branding and practical business tools. Explore the $199 five-placement pilot or request a written project quote https://shorelist.net/business
-- ShoreList services and advertising: Thirteen enquiry options: Instagram, TikTok, sponsored website cards, content, websites, branding, local search and tools, including the $199 five-placement pilot https://shorelist.net/advertise
+- ShoreList Business: Local search, Google profile care, video placements and the Spotlight pilot. Packages are $199, $399, $499 a month and $899 a month, with a written scope before payment https://shorelist.net/business
+- ShoreList services and advertising: Social placements, the $199 Spotlight pilot, local search packages at $399, $499 a month and $899 a month, plus content, websites and tools. Written scope before payment https://shorelist.net/advertise
 - Wilmington web design enquiries: Describe a website project. Availability, scope, price and timing require written confirmation before new work is booked https://shorelist.net/wilmington-nc-web-design
 - Wilmington logo design enquiries: Describe a logo, brand kit or merch project. Availability, scope, price and timing require written confirmation before new work is booked https://shorelist.net/wilmington-nc-logo-design
 - Join the waitlist: Get updates when new experiences go live https://shorelist.net/waitlist
@@ -169,8 +169,6 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Jazz at CAM: James Fernando Trio: 7:00 PM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10001980-1806606000-18066132-8a7b4380-2027-04-01.html
 - Wrightsville Beach Crewneck, Sloop Embroidery: wrightsville-beach · $72 https://shorelist.net/shop/products/the-sloop-embroidered-crewneck-wrightsville-beach.html
 - Kure Beach Blue Crab Embroidered Crewneck: kure-beach · $72 https://shorelist.net/shop/products/the-blue-crab-embroidered-crewneck-kure-beach.html
-- Wrightsville Beach Hoodie, Varsity Fleece: wrightsville-beach · $73 https://shorelist.net/shop/products/wrightsville-beach-hoodie-varsity.html
-- Wrightsville Beach T-Shirt, Varsity Tee: wrightsville-beach · $41 https://shorelist.net/shop/products/wrightsville-beach-tee-varsity.html
 - Wrightsville Beach Blue Crab Embroidered Crewneck: wrightsville-beach · $72 https://shorelist.net/shop/products/wrightsville-beach-blue-crab-embroidered-crewneck.html
 - Carolina Beach Lifeguard Stand Embroidered Crewneck Sweatshirt: carolina-beach · $72 https://shorelist.net/shop/products/carolina-beach-lifeguard-stand-embroidered-crewneck-sweatshirt.html
 - Carolina Beach Blue Crab Embroidered Crewneck: carolina-beach · $72 https://shorelist.net/shop/products/carolina-beach-blue-crab-embroidered-crewneck.html
@@ -193,7 +191,6 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Carolina Beach Megalodon Tooth Printed Crewneck Sweatshirt: carolina-beach · $88 https://shorelist.net/shop/products/carolina-beach-megalodon-tooth-printed-crewneck-sweatshirt.html
 - Carolina Beach Megalodon Tooth Printed Canvas Tote: carolina-beach · $56 https://shorelist.net/shop/products/carolina-beach-megalodon-tooth-printed-canvas-tote.html
 - Kure Beach Blue Crab Dad Hat: kure-beach · $47 https://shorelist.net/shop/products/the-blue-crab-dad-hat-kure-beach.html
-- Kure Beach Scallop Shell Printed Canvas Tote Bag: kure-beach · $38 https://shorelist.net/shop/products/kure-beach-scallop-shell-printed-canvas-tote-bag.html
 - Kure Beach Blue Crab Canvas Tote: kure-beach · $56 https://shorelist.net/shop/products/the-blue-crab-canvas-tote-kure-beach.html
 - Kure Beach Lifeguard Stand Dad Hat: kure-beach · $47 https://shorelist.net/shop/products/the-lifeguard-stand-dad-hat-kure-beach.html
 - Kure Beach Sea Turtle Printed Crewneck Sweatshirt: kure-beach · $88 https://shorelist.net/shop/products/kure-beach-sea-turtle-printed-crewneck-sweatshirt.html
@@ -222,10 +219,6 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Kure Beach Blue Crab Cuffed Beanie: kure-beach · $41 https://shorelist.net/shop/products/the-blue-crab-cuffed-beanie-kure-beach.html
 - Daymark Blue Crab Crewneck: wilmington · $72 https://shorelist.net/shop/products/daymark-blue-crab-crewneck.html
 - Kure Beach Blue Crab Rope Cap: kure-beach · $47 https://shorelist.net/shop/products/the-blue-crab-rope-cap-kure-beach.html
-- Five Stripe Rope Basket, Navy and Seafoam: Gear and Home · $39.95 https://shorelist.net/shop/products/navy-blue-gray-seafoam-five-stripe-rope-basket.html
-- Ciragan Turkish Towel in Cotton and Linen: Gear and Home · $47.99 https://shorelist.net/shop/products/ciragan-turkish-towel-neutral-cotton-linen.html
-- Surf Changing Poncho in Turkish Cotton: Gear and Home · $54.99 https://shorelist.net/shop/products/surf-poncho-changing-robe-lightweight-turkish-towel.html
-- Ahlat Pinstripe Turkish Towel in Cotton and Linen: Gear and Home · $22.5 https://shorelist.net/shop/products/ahlat-cotton-linen-towel.html
 - Why ShoreList: Compare the Spotlight pilot with five sourced marketing options, including publisher placements, account management and paid advertising https://shorelist.net/why-shorelist
 
 ## Guides and answers by activity
@@ -680,8 +673,6 @@ Handpicked restaurants, coffee shops and bars. Picks are editorial and never pai
 ## Shop (original ShoreList designs, printed on demand)
 - Wrightsville Beach Crewneck, Sloop Embroidery ($72): A little sloop under sail stitched on the chest, with WB for Wrightsville Beach beneath it. https://shorelist.myshopify.com/products/the-sloop-embroidered-crewneck-wrightsville-beach
 - Kure Beach Blue Crab Embroidered Crewneck ($72): An Atlantic blue crab stitched small on the chest of a crewneck, in white or chalky mint. https://shorelist.myshopify.com/products/the-blue-crab-embroidered-crewneck-kure-beach
-- Wrightsville Beach Hoodie, Varsity Fleece ($73): A small crest on the left chest, with WRIGHTSVILLE BEACH around a sailboat and a red flag, on a garment-dyed heavyweight hoodie. True Navy or Denim. https://shorelist.myshopify.com/products/wrightsville-beach-hoodie-varsity
-- Wrightsville Beach T-Shirt, Varsity Tee ($41): A small crest on the left chest, with WRIGHTSVILLE BEACH around a sailboat and a red flag, on a garment-dyed tee. The back has a small flag with WRIGHTSVILLE BEACH under it. Blue Jean or Blue Spruce. https://shorelist.myshopify.com/products/wrightsville-beach-tee-varsity
 - Wrightsville Beach Blue Crab Embroidered Crewneck ($72): An Atlantic blue crab stitched small on the chest of a crewneck, with WB under it, in white or chalky mint. https://shorelist.myshopify.com/products/wrightsville-beach-blue-crab-embroidered-crewneck
 - Carolina Beach Lifeguard Stand Embroidered Crewneck Sweatshirt ($72): A small lifeguard stand with a red flag and the town name Carolina Beach, embroidered on the chest of a white crewneck sweatshirt. https://shorelist.myshopify.com/products/carolina-beach-lifeguard-stand-embroidered-crewneck-sweatshirt
 - Carolina Beach Blue Crab Embroidered Crewneck ($72): An Atlantic blue crab stitched small on the chest of a crewneck, with CB under it, in white or chalky mint. https://shorelist.myshopify.com/products/carolina-beach-blue-crab-embroidered-crewneck
@@ -704,7 +695,6 @@ Handpicked restaurants, coffee shops and bars. Picks are editorial and never pai
 - Carolina Beach Megalodon Tooth Printed Crewneck Sweatshirt ($88): A detailed megalodon tooth illustration with the town name Carolina Beach, printed on the chest of a garment-dyed crewneck sweatshirt. https://shorelist.myshopify.com/products/carolina-beach-megalodon-tooth-printed-crewneck-sweatshirt
 - Carolina Beach Megalodon Tooth Printed Canvas Tote ($56): A detailed megalodon tooth illustration with the town name Carolina Beach, printed on a heavy cotton canvas tote for towels, books and shells. https://shorelist.myshopify.com/products/carolina-beach-megalodon-tooth-printed-canvas-tote
 - Kure Beach Blue Crab Dad Hat ($47): An Atlantic blue crab, claws up, machine embroidered on a washed cotton twill dad hat with a brass buckle. Made for Kure Beach summers. https://shorelist.myshopify.com/products/the-blue-crab-dad-hat-kure-beach
-- Kure Beach Scallop Shell Printed Canvas Tote Bag ($38): A natural cotton canvas tote printed with one hand-inked navy and coral scallop shell. A Kure Beach tote for beach days and market trips. https://shorelist.myshopify.com/products/kure-beach-scallop-shell-printed-canvas-tote-bag
 - Kure Beach Blue Crab Canvas Tote ($56): An Atlantic blue crab, claws up, machine embroidered on a heavy 320 gsm cotton canvas tote for Kure Beach days. https://shorelist.myshopify.com/products/the-blue-crab-canvas-tote-kure-beach
 - Kure Beach Lifeguard Stand Dad Hat ($47): The Kure Beach lifeguard stand machine embroidered in navy on a washed cotton twill dad hat with a brass buckle. https://shorelist.myshopify.com/products/the-lifeguard-stand-dad-hat-kure-beach
 - Kure Beach Sea Turtle Printed Crewneck Sweatshirt ($88): A detailed sea turtle illustration with the town name Kure Beach, printed on the chest of a garment-dyed crewneck sweatshirt. https://shorelist.myshopify.com/products/kure-beach-sea-turtle-printed-crewneck-sweatshirt

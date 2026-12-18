@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shorelist.net/destinations/schema.json",
+  "title": "ShoreList destination",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "destinationSlug",
+    "displayName",
+    "shortMarketName",
+    "state",
+    "region",
+    "timezone",
+    "coordinates",
+    "beachesAndNeighborhoods",
+    "seasonalCalendar",
+    "localPartnerVerticals",
+    "shopCapsuleThemes",
+    "guidebooks",
+    "localSeoKeywordClusters",
+    "advertisingTiers",
+    "trademarkAndCopyGuardrails"
+  ],
+  "properties": {
+    "destinationSlug": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "displayName": { "type": "string", "minLength": 2 },
+    "shortMarketName": { "type": "string", "minLength": 2 },
+    "state": { "type": "string", "pattern": "^[A-Z]{2}$" },
+    "region": { "type": "string" },
+    "timezone": { "type": "string" },
+    "coordinates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lat", "lng"],
+      "properties": {
+        "lat": { "type": "number", "minimum": -90, "maximum": 90 },
+        "lng": { "type": "number", "minimum": -180, "maximum": 180 }
+      }
+    },
+    "beachesAndNeighborhoods": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["slug", "name", "vibe"],
+        "properties": {
+          "slug": { "type": "string" },
+          "name": { "type": "string" },
+          "vibe": { "type": "string" },
+          "activeNotice": { "type": "string" }
+        }
+      }
+    },
+    "seasonalCalendar": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["season", "months", "visitorFocus", "topMerchantVerticals", "promoHooks"],
+        "properties": {
+          "season": { "enum": ["spring", "summer", "fall", "winter"] },
+          "months": { "type": "string" },
+          "visitorFocus": { "type": "string" },
+          "topMerchantVerticals": { "type": "array", "items": { "type": "string" } },
+          "promoHooks": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "localPartnerVerticals": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["vertical", "avgTicketBand", "recommendedEntryTier"],
+        "properties": {
+          "vertical": { "type": "string" },
+          "avgTicketBand": { "type": "string" },
+          "recommendedEntryTier": { "enum": ["pilot", "foundation", "growth", "market_leader"] }
+        }
+      }
+    },
+    "shopCapsuleThemes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["capsuleName", "palette", "nonTrademarkedMotifs", "heroSkus"],
+        "properties": {
+          "capsuleName": { "type": "string" },
+          "palette": { "type": "array", "items": { "type": "string" } },
+          "nonTrademarkedMotifs": { "type": "array", "items": { "type": "string" } },
+          "heroSkus": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "guidebooks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title", "format", "author", "publisher"],
+        "properties": {
+          "title": { "type": "string" },
+          "format": {
+            "type": "array",
+            "items": { "enum": ["digital_14", "kdp_paperback", "newsletter_lead_magnet"] }
+          },
+          "author": { "const": "RJ Brideau" },
+          "publisher": { "const": "ShoreList (shorelist.net)" }
+        }
+      }
+    },
+    "localSeoKeywordClusters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["clusterName", "intent", "seedKeywords"],
+        "properties": {
+          "clusterName": { "type": "string" },
+          "intent": { "enum": ["visitor_booking", "local_service", "dining_nightlife", "shopping_gifts"] },
+          "seedKeywords": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "advertisingTiers": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pilotPrice", "foundationPrice", "growthMonthlyPrice", "marketLeaderMonthlyPrice", "marketLeaderTitle"],
+      "properties": {
+        "pilotPrice": { "const": 199 },
+        "foundationPrice": { "const": 399 },
+        "growthMonthlyPrice": { "const": 499 },
+        "marketLeaderMonthlyPrice": { "const": 899 },
+        "marketLeaderTitle": { "type": "string", "minLength": 2 }
+      }
+    },
+    "trademarkAndCopyGuardrails": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bannedPhrases", "bannedTrademarkNames", "requiredLocalTerms"],
+      "properties": {
+        "bannedPhrases": { "type": "array", "items": { "type": "string" } },
+        "bannedTrademarkNames": { "type": "array", "items": { "type": "string" } },
+        "requiredLocalTerms": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

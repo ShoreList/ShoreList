@@ -3,9 +3,7 @@
  "startHere": [
   "the-sloop-embroidered-crewneck-wrightsville-beach",
   "the-blue-crab-embroidered-crewneck-kure-beach",
-  "airlie-oak-framed-art-print-wrightsville-beach-and-wilmington",
-  "wrightsville-beach-hoodie-varsity",
-  "wrightsville-beach-tee-varsity"
+  "airlie-oak-framed-art-print-wrightsville-beach-and-wilmington"
  ],
  "note": "Only add an item here after it passes the shop gates: real supplier mockup of the exact colorway, lining/inside color checked, art at print resolution, product URL returns 200 signed out. Customer-facing fields (name, alt, meta, cta, collection blurbs, stores[].carries) must not name third-party blank brands; put those in the internal blank field. Run: node tools/check-shop-links.mjs",
  "collections": [
@@ -103,7 +101,7 @@
    "alt": "Studio photo of the Wrightsville Beach Crewneck, Sloop Embroidery.",
    "meta": "A little sloop under sail stitched on the chest, with WB for Wrightsville Beach beneath it.",
    "cta": "Choose color and size",
-   "price": 72,
+   "price": 92,
    "from": true,
    "scenes": [
     "beach"
@@ -142,7 +140,7 @@
    "alt": "Studio photo of the Kure Beach Blue Crab Embroidered Crewneck.",
    "meta": "An Atlantic blue crab stitched small on the chest of a crewneck, in white or chalky mint.",
    "cta": "Choose size",
-   "price": 72,
+   "price": 92,
    "from": true,
    "scenes": [
     "beach"
@@ -172,83 +170,6 @@
    "lookbook": ""
   },
   {
-   "id": "wrightsville-beach-hoodie-varsity",
-   "collection": "local-icons",
-   "name": "Wrightsville Beach Hoodie, Varsity Fleece",
-   "url": "https://shorelist.myshopify.com/products/wrightsville-beach-hoodie-varsity",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/2994141325846479500_2048.jpg?v=1795827218",
-   "alt": "Studio mockup of the Wrightsville Beach Hoodie, Varsity Fleece, with a small sailboat crest on the left chest.",
-   "meta": "A small crest on the left chest, with WRIGHTSVILLE BEACH around a sailboat and a red flag, on a garment-dyed heavyweight hoodie. True Navy or Denim.",
-   "cta": "Choose options",
-   "price": 73,
-   "from": true,
-   "scenes": [
-    "beach"
-   ],
-   "cut": "unisex",
-   "store": "shopify",
-   "buy": "https://shorelist.myshopify.com/cart/48762574536788:1?utm_source=shorelist.net&utm_medium=shop&utm_campaign=buy-now",
-   "studio": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/2994141325846479500_2048.jpg?v=1795827218",
-   "lookbook": "",
-   "shelf": "wrightsville-beach",
-   "town": "wrightsville-beach",
-   "type": "tops",
-   "added": "2026-11-28",
-   "facts": [
-    [
-     "Sizing",
-     "Relaxed fit. True Navy in S and XL. Denim in M, L and 2XL. 2XL is $80."
-    ],
-    [
-     "Fabric",
-     "Garment-dyed heavyweight ring-spun cotton blend fleece"
-    ],
-    [
-     "Print",
-     "A small crest on the left chest: WRIGHTSVILLE BEACH around a sailboat with a red flag"
-    ]
-   ]
-  },
-  {
-   "id": "wrightsville-beach-tee-varsity",
-   "collection": "local-icons",
-   "name": "Wrightsville Beach T-Shirt, Varsity Tee",
-   "url": "https://shorelist.myshopify.com/products/wrightsville-beach-tee-varsity",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/17468496152942394856_2048.jpg?v=1795827478",
-   "alt": "Studio mockup of the Wrightsville Beach T-Shirt, Varsity Tee in Blue Spruce, with a small sailboat crest on the left chest.",
-   "meta": "A small crest on the left chest, with WRIGHTSVILLE BEACH around a sailboat and a red flag, on a garment-dyed tee. The back has a small flag with WRIGHTSVILLE BEACH under it. Blue Jean or Blue Spruce.",
-   "cta": "Choose options",
-   "price": 41,
-   "from": true,
-   "scenes": [
-    "beach"
-   ],
-   "cut": "unisex",
-   "store": "shopify",
-   "buy": "https://shorelist.myshopify.com/cart/48762636271700:1?utm_source=shorelist.net&utm_medium=shop&utm_campaign=buy-now",
-   "studio": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/17468496152942394856_2048.jpg?v=1795827478",
-   "lookbook": "",
-   "shelf": "wrightsville-beach",
-   "town": "wrightsville-beach",
-   "type": "tops",
-   "color": "Blue Spruce",
-   "added": "2026-11-28",
-   "facts": [
-    [
-     "Sizing",
-     "Relaxed fit, sizes S to 4XL. S to XL are $41, 2XL is $43, 3XL is $45 and 4XL is $51."
-    ],
-    [
-     "Fabric",
-     "Garment-dyed ring-spun cotton"
-    ],
-    [
-     "Print",
-     "A small crest on the left chest, with WRIGHTSVILLE BEACH around a sailboat and a red flag. The back has a small flag with WRIGHTSVILLE BEACH under it."
-    ]
-   ]
-  },
-  {
    "id": "wrightsville-beach-blue-crab-embroidered-crewneck",
    "collection": "local-icons",
    "shelf": "wrightsville-beach",
@@ -258,7 +179,7 @@
    "alt": "Studio mockup of the Wrightsville Beach Blue Crab Embroidered Crewneck in white, with a small blue crab and WB on the chest.",
    "meta": "An Atlantic blue crab stitched small on the chest of a crewneck, with WB under it, in white or chalky mint.",
    "cta": "Choose size",
-   "price": 72,
+   "price": 92,
    "from": true,
    "scenes": [
     "beach"
@@ -302,7 +223,7 @@
    "alt": "Studio photo of the Carolina Beach Lifeguard Stand Embroidered Crewneck Sweatshirt.",
    "meta": "A small lifeguard stand with a red flag and the town name Carolina Beach, embroidered on the chest of a white crewneck sweatshirt.",
    "cta": "Choose size",
-   "price": 72,
+   "price": 92,
    "scenes": [
     "beach"
    ],
@@ -364,7 +285,7 @@
    "alt": "Studio mockup of the Carolina Beach Blue Crab Embroidered Crewneck in white, with a small blue crab and CB on the chest.",
    "meta": "An Atlantic blue crab stitched small on the chest of a crewneck, with CB under it, in white or chalky mint.",
    "cta": "Choose size",
-   "price": 72,
+   "price": 92,
    "from": true,
    "scenes": [
     "beach"
@@ -408,7 +329,7 @@
    "alt": "Studio photo of the Carolina Beach Pelican Embroidered Crewneck.",
    "meta": "A brown pelican stitched small on the chest in white, chestnut and gold thread, quiet on a blue jean crewneck.",
    "cta": "Choose color and size",
-   "price": 72,
+   "price": 92,
    "scenes": [
     "beach",
     "boardwalk"
@@ -477,7 +398,8 @@
      "Navy Blue, Olive"
     ]
    ],
-   "lookbook": ""
+   "lookbook": "",
+   "from": false
   },
   {
    "id": "the-pelican-cuffed-beanie-carolina-beach",
@@ -514,7 +436,8 @@
      "Navy, Spruce, Olive"
     ]
    ],
-   "lookbook": ""
+   "lookbook": "",
+   "from": false
   },
   {
    "id": "carolina-beach-lifeguard-stand-printed-garment-dyed-tee",
@@ -583,7 +506,8 @@
      "alt": "Carolina Beach T-Shirt, Lifeguard Stand in Ivory, back",
      "styled": false
     }
-   ]
+   ],
+   "from": false
   },
   {
    "id": "brown-pelican-carolina-coast-printed-garment-dyed-tee",
@@ -624,7 +548,8 @@
      "Colors",
      "Ivory or White"
     ]
-   ]
+   ],
+   "from": false
   },
   {
    "id": "kure-beach-lifeguard-stand-printed-garment-dyed-tee",
@@ -679,7 +604,8 @@
      "alt": "Kure Beach T-Shirt, Lifeguard Stand in Ivory, back",
      "styled": false
     }
-   ]
+   ],
+   "from": false
   },
   {
    "id": "airlie-oak-framed-art-print-wrightsville-beach-and-wilmington",
@@ -801,7 +727,8 @@
      "Colors",
      "Ivory or White"
     ]
-   ]
+   ],
+   "from": false
   },
   {
    "id": "azalea-wilmington-printed-garment-dyed-tee",
@@ -842,7 +769,8 @@
      "Colors",
      "Ivory or White"
     ]
-   ]
+   ],
+   "from": false
   },
   {
    "id": "blue-crab-carolina-coast-printed-garment-dyed-tee",
@@ -883,7 +811,8 @@
      "Colors",
      "Ivory or White"
     ]
-   ]
+   ],
+   "from": false
   },
   {
    "id": "sea-oats-carolina-coast-printed-garment-dyed-tee",
@@ -946,7 +875,8 @@
      "alt": "Carolina Coast Sea Oats T-Shirt in White, plain back",
      "styled": false
     }
-   ]
+   ],
+   "from": false
   },
   {
    "id": "camellia-wilmington-printed-garment-dyed-tee",
@@ -987,7 +917,8 @@
      "Colors",
      "Ivory or White"
     ]
-   ]
+   ],
+   "from": false
   },
   {
    "id": "airlie-oak-wilmington-throw-pillow",
@@ -1085,7 +1016,8 @@
      "alt": "Carolina Beach Scallop Shell Sweatshirt in White, fourth view",
      "styled": false
     }
-   ]
+   ],
+   "from": false
   },
   {
    "id": "the-lifeguard-stand-dad-hat-carolina-beach",
@@ -1126,7 +1058,8 @@
      "White, Stone, Khaki, Light Blue"
     ]
    ],
-   "lookbook": ""
+   "lookbook": "",
+   "from": false
   },
   {
    "id": "carolina-beach-megalodon-tooth-printed-crewneck-sweatshirt",
@@ -1167,7 +1100,8 @@
      "Machine wash cold inside out, tumble dry low, do not iron the print"
     ]
    ],
-   "lookbook": ""
+   "lookbook": "",
+   "from": false
   },
   {
    "id": "carolina-beach-megalodon-tooth-printed-canvas-tote",
@@ -1208,7 +1142,8 @@
      "Cream, Bone"
     ]
    ],
-   "lookbook": ""
+   "lookbook": "",
+   "from": false
   },
   {
    "id": "the-blue-crab-dad-hat-kure-beach",
@@ -1248,62 +1183,8 @@
      "Colors",
      "Stone, Khaki"
     ]
-   ]
-  },
-  {
-   "id": "kure-beach-scallop-shell-printed-canvas-tote-bag",
-   "collection": "shore-gear",
-   "shelf": "kure-beach",
-   "town": "kure-beach",
-   "name": "Kure Beach Scallop Shell Printed Canvas Tote Bag",
-   "url": "https://shorelist.myshopify.com/products/kure-beach-scallop-shell-printed-canvas-tote-bag",
-   "type": "beach",
-   "color": "Natural",
-   "added": "2026-11-23",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/15683278664081730040_2048.jpg?v=1795404394",
-   "alt": "Studio photo of the Kure Beach Scallop Shell Printed Canvas Tote Bag.",
-   "meta": "A natural cotton canvas tote printed with one hand-inked navy and coral scallop shell. A Kure Beach tote for beach days and market trips.",
-   "cta": "Shop tote bags",
-   "price": 38,
-   "scenes": [
-    "beach"
    ],
-   "cut": "unisex",
-   "store": "shopify",
-   "studio": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/15683278664081730040_2048.jpg?v=1795404394",
-   "lookbook": "",
-   "facts": [
-    [
-     "Size",
-     "About 15 x 16 in with 20 in handles"
-    ],
-    [
-     "Fabric",
-     "100% cotton canvas in natural"
-    ],
-    [
-     "Print",
-     "Scallop shell drawing about 7 in wide on the front, printed not embroidered"
-    ]
-   ],
-   "motif": "sea-life",
-   "gallery": [
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/15683278664081730040_2048.jpg?v=1795404394",
-     "alt": "Kure Beach Tote, Scallop Shell in Natural, front studio photo",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/4803230252665638232_2048.jpg?v=1795404396",
-     "alt": "Kure Beach Tote, Scallop Shell in Natural, carried, front",
-     "styled": false
-    },
-    {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/13741078968582916614_2048.jpg?v=1795404395",
-     "alt": "Kure Beach Tote, Scallop Shell in Natural, unprinted back",
-     "styled": false
-    }
-   ]
+   "from": false
   },
   {
    "id": "the-blue-crab-canvas-tote-kure-beach",
@@ -1344,7 +1225,8 @@
      "Cream, Bone"
     ]
    ],
-   "lookbook": ""
+   "lookbook": "",
+   "from": false
   },
   {
    "id": "the-lifeguard-stand-dad-hat-kure-beach",
@@ -1385,7 +1267,8 @@
      "White, Stone, Khaki, Light Blue"
     ]
    ],
-   "lookbook": ""
+   "lookbook": "",
+   "from": false
   },
   {
    "id": "kure-beach-sea-turtle-printed-crewneck-sweatshirt",
@@ -1425,7 +1308,8 @@
      "Care",
      "Machine wash cold inside out, tumble dry low, do not iron the print"
     ]
-   ]
+   ],
+   "from": false
   },
   {
    "id": "kure-beach-sea-turtle-printed-garment-dyed-tee",
@@ -1465,7 +1349,8 @@
      "Care",
      "Machine wash cold inside out, tumble dry low, do not iron the print"
     ]
-   ]
+   ],
+   "from": false
   },
   {
    "id": "kure-beach-sanderling-printed-garment-dyed-tee",
@@ -1528,7 +1413,8 @@
      "Care",
      "Machine wash cold, tumble dry low. Garment dye means the shade varies slightly from piece to piece"
     ]
-   ]
+   ],
+   "from": false
   },
   {
    "id": "kure-beach-sea-turtle-printed-canvas-tote",
@@ -1569,7 +1455,8 @@
      "Cream, Bone"
     ]
    ],
-   "lookbook": ""
+   "lookbook": "",
+   "from": false
   },
   {
    "id": "daymark-corduroy-cap-wrightsville-beach",
@@ -1607,7 +1494,8 @@
      "Adjustable strap with a brass buckle"
     ]
    ],
-   "lookbook": ""
+   "lookbook": "",
+   "from": false
   },
   {
    "id": "wrightsville-beach-scallop-shell-printed-garment-dyed-tee",
@@ -1671,7 +1559,8 @@
      "alt": "Wrightsville Beach T-Shirt, Scallop Shell in Ivory, back",
      "styled": false
     }
-   ]
+   ],
+   "from": false
   },
   {
    "id": "wrightsville-beach-oystercatcher-printed-garment-dyed-tee",
@@ -1723,7 +1612,8 @@
      "Care",
      "Machine wash cold, tumble dry low. Garment dye means the shade varies slightly from piece to piece"
     ]
-   ]
+   ],
+   "from": false
   },
   {
    "id": "wrightsville-beach-sailfish-printed-crewneck-sweatshirt",
@@ -1764,7 +1654,8 @@
      "Machine wash cold inside out, tumble dry low, do not iron the print"
     ]
    ],
-   "lookbook": ""
+   "lookbook": "",
+   "from": false
   },
   {
    "id": "wrightsville-beach-sailfish-printed-garment-dyed-tee",
@@ -1826,7 +1717,8 @@
      "alt": "Wrightsville Beach Sailfish T-Shirt in White, plain back",
      "styled": false
     }
-   ]
+   ],
+   "from": false
   },
   {
    "id": "wrightsville-beach-sailfish-printed-canvas-tote",
@@ -1867,7 +1759,8 @@
      "Cream, Bone"
     ]
    ],
-   "lookbook": ""
+   "lookbook": "",
+   "from": false
   },
   {
    "id": "wild-venus-flytrap-cape-fear-printed-garment-dyed-tee",
@@ -1904,7 +1797,8 @@
      "Art",
      "Wild Venus flytrap illustration printed on the chest"
     ]
-   ]
+   ],
+   "from": false
   },
   {
    "id": "carolina-beach-megalodon-tooth-framed-art-print",
@@ -2104,7 +1998,8 @@
      "Art",
      "Megalodon tooth illustration, about 7 in tall on the upper chest"
     ]
-   ]
+   ],
+   "from": false
   },
   {
    "id": "kure-beach-sea-turtle-framed-art-print",
@@ -2196,7 +2091,7 @@
    "alt": "Studio photo of the Blue Crab Carolina Coast Insulated Stainless Water Bottle, 20 oz.",
    "meta": "A 20 oz double-wall insulated stainless steel bottle printed with a lifelike painted blue crab and Carolina Coast. Made to order.",
    "cta": "Add to bag",
-   "price": 49,
+   "price": 60,
    "scenes": [
     "beach"
    ],
@@ -2234,7 +2129,8 @@
      "alt": "Blue Crab Carolina Coast Insulated Stainless Water Bottle, 20 oz, back",
      "styled": false
     }
-   ]
+   ],
+   "from": false
   },
   {
    "id": "wrightsville-beach-sailfish-framed-art-print",
@@ -2326,7 +2222,7 @@
    "alt": "Studio photo of the Sea Oats Carolina Coast Insulated Stainless Tumbler, 20 oz.",
    "meta": "A 20 oz double-wall insulated stainless tumbler with a clear lid, printed with a lifelike painted sea oats illustration and Carolina Coast. Made to order.",
    "cta": "Add to bag",
-   "price": 49,
+   "price": 60,
    "scenes": [
     "beach"
    ],
@@ -2347,7 +2243,8 @@
      "Art",
      "Sea oats illustration with the words Carolina Coast"
     ]
-   ]
+   ],
+   "from": false
   },
   {
    "id": "banks-channel-sunset-sail-crewneck",
@@ -2388,7 +2285,8 @@
      "Print",
      "Banks Channel sunset scene across the back, small red pennant on the chest"
     ]
-   ]
+   ],
+   "from": false
   },
   {
    "id": "the-blue-crab-corduroy-cap-kure-beach",
@@ -2425,7 +2323,8 @@
    "type": "hats",
    "color": "Navy Blue",
    "added": "2026-11-21",
-   "lookbook": ""
+   "lookbook": "",
+   "from": false
   },
   {
    "id": "daymark-cuffed-beanie-wrightsville-beach",
@@ -2465,7 +2364,8 @@
      "Colors",
      "Navy"
     ]
-   ]
+   ],
+   "from": false
   },
   {
    "id": "the-blue-crab-cuffed-beanie-kure-beach",
@@ -2502,7 +2402,8 @@
    "type": "hats",
    "color": "Navy",
    "added": "2026-11-21",
-   "lookbook": ""
+   "lookbook": "",
+   "from": false
   },
   {
    "id": "daymark-blue-crab-crewneck",
@@ -2514,7 +2415,7 @@
    "alt": "Studio photo of the Daymark Blue Crab Crewneck.",
    "meta": "A small navy blue crab with red claw tips at the left chest of a soft white garment-dyed crewneck. Made for Kure Beach and Carolina Beach days.",
    "cta": "Choose size",
-   "price": 72,
+   "price": 92,
    "scenes": [
     "beach"
    ],
@@ -2588,7 +2489,8 @@
      "alt": "Pirate History of Wilmington and the Cape Fear Coast, interior spread and archival map",
      "styled": false
     }
-   ]
+   ],
+   "from": false
   },
   {
    "id": "the-blue-crab-rope-cap-kure-beach",
@@ -2624,7 +2526,8 @@
      "Ivory, Peachy"
     ]
    ],
-   "studio": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/11942122253093304092_2048_1000x.jpg"
+   "studio": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/11942122253093304092_2048_1000x.jpg",
+   "from": false
   }
  ],
  "harborGoods_note": "ShoreList Harbor Goods. These pieces check out on shorelist-shop.fourthwall.com and are not in items[], so the shop page and the bag never treat them as Shopify lines. price is the lowest USD amount on the public Fourthwall product page, rechecked 2026-11-28. from is true when larger sizes cost more. An earlier read of the pickleball tee showed $46. The same page then showed $52, which is the price on the card. cut is unisex across Harbor Goods. dept is apparel on the tees and crewneck, and bags on the market tote.",

@@ -50,11 +50,8 @@
   <url><loc>https://shorelist.net/shop/christmas</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://shorelist.net/shop/azalea-festival</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://shorelist.net/shop/summer</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://shorelist.net/shop/gear-and-gifts</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://shorelist.net/shop/coastal-home-decor</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://shorelist.net/shop/winter-gear</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://shorelist.net/shop/surf</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://shorelist.net/shop/collections/gifts-under-50</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <!-- shop-categories:end -->
   <url><loc>https://shorelist.net/planner</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://shorelist.net/map</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
@@ -88,8 +85,8 @@
   <url><loc>https://shorelist.net/wilmington-nc-faq</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://shorelist.net/wilmington-weather</loc><lastmod>2026-12-13</lastmod><changefreq>hourly</changefreq><priority>0.9</priority></url>
   <url><loc>https://shorelist.net/cams</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://shorelist.net/advertise</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shorelist.net/business</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://shorelist.net/advertise</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://shorelist.net/business</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://shorelist.net/why-shorelist</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://shorelist.net/surf</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://shorelist.net/surf/first-surfboard</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
@@ -118,66 +115,59 @@
   <url><loc>https://shorelist.net/events/hidden-battleship-tour-2027-02-27</loc><lastmod>2026-12-13</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <!-- event-pages:end -->
   <!-- product-pages:start -->
-  <url><loc>https://shorelist.net/shop/products/the-sloop-embroidered-crewneck-wrightsville-beach</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shorelist.net/shop/products/the-blue-crab-embroidered-crewneck-kure-beach</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shorelist.net/shop/products/wrightsville-beach-hoodie-varsity</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shorelist.net/shop/products/wrightsville-beach-tee-varsity</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shorelist.net/shop/products/wrightsville-beach-blue-crab-embroidered-crewneck</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shorelist.net/shop/products/carolina-beach-lifeguard-stand-embroidered-crewneck-sweatshirt</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shorelist.net/shop/products/carolina-beach-blue-crab-embroidered-crewneck</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shorelist.net/shop/products/the-pelican-embroidered-crewneck-carolina-beach</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shorelist.net/shop/products/the-pelican-corduroy-cap-carolina-beach</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shorelist.net/shop/products/the-pelican-cuffed-beanie-carolina-beach</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shorelist.net/shop/products/carolina-beach-lifeguard-stand-printed-garment-dyed-tee</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shorelist.net/shop/products/brown-pelican-carolina-coast-printed-garment-dyed-tee</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shorelist.net/shop/products/kure-beach-lifeguard-stand-printed-garment-dyed-tee</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shorelist.net/shop/products/airlie-oak-framed-art-print-wrightsville-beach-and-wilmington</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shorelist.net/shop/products/airlie-oak-wilmington-all-over-print-tote-bag</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shorelist.net/shop/products/airlie-oak-wilmington-printed-garment-dyed-tee</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shorelist.net/shop/products/azalea-wilmington-printed-garment-dyed-tee</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shorelist.net/shop/products/blue-crab-carolina-coast-printed-garment-dyed-tee</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shorelist.net/shop/products/sea-oats-carolina-coast-printed-garment-dyed-tee</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shorelist.net/shop/products/camellia-wilmington-printed-garment-dyed-tee</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shorelist.net/shop/products/airlie-oak-wilmington-throw-pillow</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shorelist.net/shop/products/carolina-beach-scallop-shell-printed-crewneck-sweatshirt</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shorelist.net/shop/products/the-lifeguard-stand-dad-hat-carolina-beach</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shorelist.net/shop/products/carolina-beach-megalodon-tooth-printed-crewneck-sweatshirt</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shorelist.net/shop/products/carolina-beach-megalodon-tooth-printed-canvas-tote</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shorelist.net/shop/products/the-blue-crab-dad-hat-kure-beach</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shorelist.net/shop/products/kure-beach-scallop-shell-printed-canvas-tote-bag</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shorelist.net/shop/products/the-blue-crab-canvas-tote-kure-beach</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shorelist.net/shop/products/the-lifeguard-stand-dad-hat-kure-beach</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shorelist.net/shop/products/kure-beach-sea-turtle-printed-crewneck-sweatshirt</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shorelist.net/shop/products/kure-beach-sea-turtle-printed-garment-dyed-tee</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shorelist.net/shop/products/kure-beach-sanderling-printed-garment-dyed-tee</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shorelist.net/shop/products/kure-beach-sea-turtle-printed-canvas-tote</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shorelist.net/shop/products/daymark-corduroy-cap-wrightsville-beach</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shorelist.net/shop/products/wrightsville-beach-scallop-shell-printed-garment-dyed-tee</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shorelist.net/shop/products/wrightsville-beach-oystercatcher-printed-garment-dyed-tee</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shorelist.net/shop/products/wrightsville-beach-sailfish-printed-crewneck-sweatshirt</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shorelist.net/shop/products/wrightsville-beach-sailfish-printed-garment-dyed-tee</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shorelist.net/shop/products/wrightsville-beach-sailfish-printed-canvas-tote</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shorelist.net/shop/products/wild-venus-flytrap-cape-fear-printed-garment-dyed-tee</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shorelist.net/shop/products/carolina-beach-megalodon-tooth-framed-art-print</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shorelist.net/shop/products/carolina-beach-brown-pelican-framed-art-print</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shorelist.net/shop/products/carolina-beach-megalodon-tooth-illustration-printed-garment-dyed-tee</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shorelist.net/shop/products/kure-beach-sea-turtle-framed-art-print</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shorelist.net/shop/products/kure-beach-blue-crab-framed-art-print</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shorelist.net/shop/products/blue-crab-carolina-coast-insulated-stainless-water-bottle-20-oz</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shorelist.net/shop/products/wrightsville-beach-sailfish-framed-art-print</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shorelist.net/shop/products/wrightsville-beach-sea-oats-framed-art-print</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shorelist.net/shop/products/sea-oats-carolina-coast-insulated-stainless-tumbler-20-oz</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shorelist.net/shop/products/banks-channel-sunset-sail-crewneck</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shorelist.net/shop/products/the-blue-crab-corduroy-cap-kure-beach</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shorelist.net/shop/products/daymark-cuffed-beanie-wrightsville-beach</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shorelist.net/shop/products/the-blue-crab-cuffed-beanie-kure-beach</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shorelist.net/shop/products/daymark-blue-crab-crewneck</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shorelist.net/shop/products/the-blue-crab-rope-cap-kure-beach</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shorelist.net/shop/products/navy-blue-gray-seafoam-five-stripe-rope-basket</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shorelist.net/shop/products/ciragan-turkish-towel-neutral-cotton-linen</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shorelist.net/shop/products/surf-poncho-changing-robe-lightweight-turkish-towel</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shorelist.net/shop/products/ahlat-cotton-linen-towel</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shorelist.net/shop/products/pirate-history-wilmington-cape-fear</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://shorelist.net/shop/products/the-sloop-embroidered-crewneck-wrightsville-beach</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://shorelist.net/shop/products/the-blue-crab-embroidered-crewneck-kure-beach</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://shorelist.net/shop/products/wrightsville-beach-blue-crab-embroidered-crewneck</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://shorelist.net/shop/products/carolina-beach-lifeguard-stand-embroidered-crewneck-sweatshirt</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://shorelist.net/shop/products/carolina-beach-blue-crab-embroidered-crewneck</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://shorelist.net/shop/products/the-pelican-embroidered-crewneck-carolina-beach</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://shorelist.net/shop/products/the-pelican-corduroy-cap-carolina-beach</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://shorelist.net/shop/products/the-pelican-cuffed-beanie-carolina-beach</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://shorelist.net/shop/products/carolina-beach-lifeguard-stand-printed-garment-dyed-tee</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://shorelist.net/shop/products/brown-pelican-carolina-coast-printed-garment-dyed-tee</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://shorelist.net/shop/products/kure-beach-lifeguard-stand-printed-garment-dyed-tee</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://shorelist.net/shop/products/airlie-oak-framed-art-print-wrightsville-beach-and-wilmington</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://shorelist.net/shop/products/airlie-oak-wilmington-all-over-print-tote-bag</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://shorelist.net/shop/products/airlie-oak-wilmington-printed-garment-dyed-tee</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://shorelist.net/shop/products/azalea-wilmington-printed-garment-dyed-tee</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://shorelist.net/shop/products/blue-crab-carolina-coast-printed-garment-dyed-tee</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://shorelist.net/shop/products/sea-oats-carolina-coast-printed-garment-dyed-tee</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://shorelist.net/shop/products/camellia-wilmington-printed-garment-dyed-tee</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://shorelist.net/shop/products/airlie-oak-wilmington-throw-pillow</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://shorelist.net/shop/products/carolina-beach-scallop-shell-printed-crewneck-sweatshirt</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://shorelist.net/shop/products/the-lifeguard-stand-dad-hat-carolina-beach</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://shorelist.net/shop/products/carolina-beach-megalodon-tooth-printed-crewneck-sweatshirt</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://shorelist.net/shop/products/carolina-beach-megalodon-tooth-printed-canvas-tote</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://shorelist.net/shop/products/the-blue-crab-dad-hat-kure-beach</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://shorelist.net/shop/products/the-blue-crab-canvas-tote-kure-beach</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://shorelist.net/shop/products/the-lifeguard-stand-dad-hat-kure-beach</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://shorelist.net/shop/products/kure-beach-sea-turtle-printed-crewneck-sweatshirt</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://shorelist.net/shop/products/kure-beach-sea-turtle-printed-garment-dyed-tee</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://shorelist.net/shop/products/kure-beach-sanderling-printed-garment-dyed-tee</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://shorelist.net/shop/products/kure-beach-sea-turtle-printed-canvas-tote</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://shorelist.net/shop/products/daymark-corduroy-cap-wrightsville-beach</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://shorelist.net/shop/products/wrightsville-beach-scallop-shell-printed-garment-dyed-tee</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://shorelist.net/shop/products/wrightsville-beach-oystercatcher-printed-garment-dyed-tee</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://shorelist.net/shop/products/wrightsville-beach-sailfish-printed-crewneck-sweatshirt</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://shorelist.net/shop/products/wrightsville-beach-sailfish-printed-garment-dyed-tee</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://shorelist.net/shop/products/wrightsville-beach-sailfish-printed-canvas-tote</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://shorelist.net/shop/products/wild-venus-flytrap-cape-fear-printed-garment-dyed-tee</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://shorelist.net/shop/products/carolina-beach-megalodon-tooth-framed-art-print</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://shorelist.net/shop/products/carolina-beach-brown-pelican-framed-art-print</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://shorelist.net/shop/products/carolina-beach-megalodon-tooth-illustration-printed-garment-dyed-tee</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://shorelist.net/shop/products/kure-beach-sea-turtle-framed-art-print</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://shorelist.net/shop/products/kure-beach-blue-crab-framed-art-print</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://shorelist.net/shop/products/blue-crab-carolina-coast-insulated-stainless-water-bottle-20-oz</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://shorelist.net/shop/products/wrightsville-beach-sailfish-framed-art-print</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://shorelist.net/shop/products/wrightsville-beach-sea-oats-framed-art-print</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://shorelist.net/shop/products/sea-oats-carolina-coast-insulated-stainless-tumbler-20-oz</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://shorelist.net/shop/products/banks-channel-sunset-sail-crewneck</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://shorelist.net/shop/products/the-blue-crab-corduroy-cap-kure-beach</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://shorelist.net/shop/products/daymark-cuffed-beanie-wrightsville-beach</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://shorelist.net/shop/products/the-blue-crab-cuffed-beanie-kure-beach</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://shorelist.net/shop/products/daymark-blue-crab-crewneck</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://shorelist.net/shop/products/pirate-history-wilmington-cape-fear</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://shorelist.net/shop/products/the-blue-crab-rope-cap-kure-beach</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <!-- product-pages:end -->
 <!-- guide-hubs:start -->
   <url><loc>https://shorelist.net/guide</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
