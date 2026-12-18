@@ -60,6 +60,17 @@ function nowIn(tz) {
   try { return new Intl.DateTimeFormat('en-US', { timeZone: tz || 'America/New_York', weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' }).format(new Date()); } catch (e) { return S.todayNY(); }
 }
 
+// Whole clock times only. A substring check treats the 9 in "12:19 PM" as "9 pm".
+function clockMarks(s) {
+  const flat = String(s).toLowerCase().replace(/\./g, '').replace(/(\d)\s(am|pm)/g, '$1$2');
+  const marks = new Set();
+  for (const m of flat.matchAll(/(?:^|[^0-9:])(\d{1,2}(?::\d{2})?(?:am|pm))(?![a-z])/g)) {
+    marks.add(m[1]);
+    if (m[1].indexOf(':00') !== -1) marks.add(m[1].replace(':00', ''));
+  }
+  return marks;
+}
+
 // Accept the reply only if it reads clean and every price and clock time in it is in the listings or the question.
 function check(raw, factsText) {
   let t = clip(raw, 2000).replace(/[*_#`]/g, '').replace(/\s*[—–]\s*/g, ', ').trim();
@@ -67,10 +78,10 @@ function check(raw, factsText) {
   if (/https?:\/\/|www\.|\b[a-z0-9-]+\.(com|net|org)\b/i.test(t)) return '';
   const hay = String(factsText).toLowerCase().replace(/\s+/g, ' ');
   for (const m of t.match(/\$\s?\d[\d,]*(\.\d{2})?/g) || []) if (!hay.includes(m.replace(/\s/g, '').replace(/\.00$/, '').toLowerCase())) return '';
-  const flat = hay.replace(/\./g, '').replace(/(\d)\s(am|pm)/g, '$1$2');
+  const marks = clockMarks(factsText);
   for (const tm of t.match(/\b\d{1,2}(:\d{2})?\s?(am|pm|a\.m\.|p\.m\.)/gi) || []) {
     const h = tm.toLowerCase().replace(/[.\s]/g, '');
-    if (!flat.includes(h) && !flat.includes(h.replace(/:00/, ''))) return '';
+    if (!marks.has(h) && !marks.has(h.replace(/:00/, ''))) return '';
   }
   return t;
 }
