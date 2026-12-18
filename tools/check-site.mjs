@@ -350,5 +350,23 @@ try { const { execFileSync } = await import('node:child_process'); execFileSync(
   }
 }
 
+// events.html hero "Updated" line is generated from events-data.json. A date left outside EV-UPDATED goes stale.
+{
+  const evHtml = fs.readFileSync('events.html', 'utf8');
+  const a = evHtml.indexOf('<!--EV-UPDATED-->'), b = evHtml.indexOf('<!--/EV-UPDATED-->');
+  const iso = String(JSON.parse(fs.readFileSync('events-data.json', 'utf8')).updated || '');
+  if (a < 0 || b < a) bad('events.html: EV-UPDATED markers missing, so the hero Updated line can go stale');
+  else if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) bad('events-data.json: updated must be YYYY-MM-DD');
+  else {
+    const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const dows = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    const x = new Date(iso + 'T12:00:00Z');
+    const expect = dows[x.getUTCDay()] + ', ' + months[x.getUTCMonth()] + ' ' + x.getUTCDate() + ', ' + x.getUTCFullYear();
+    const m = evHtml.slice(a, b).match(/<p class="ev-updated">Updated ([A-Za-z]+, [A-Za-z]+ \d{1,2}, \d{4}) ET\.<\/p>/);
+    if (!m) bad('events.html: hero Updated line missing inside EV-UPDATED');
+    else if (m[1] !== expect) bad('events.html: hero Updated date is ' + m[1] + ' but events-data.json updated is ' + iso + ' (' + expect + ')');
+  }
+}
+
 if (fails.length) { console.error(fails.join('\n')); process.exit(1); }
 console.log(`ok: ${pages.length} pages, ${cat.items.length} products`);
