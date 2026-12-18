@@ -1,0 +1,141 @@
+{
+  "destinationSlug": "wilmington-nc",
+  "displayName": "Wilmington & the Beaches",
+  "shortMarketName": "Wilmington",
+  "state": "NC",
+  "region": "Southeast Coast",
+  "timezone": "America/New_York",
+  "coordinates": { "lat": 34.2257, "lng": -77.9447 },
+  "beachesAndNeighborhoods": [
+    {
+      "slug": "wrightsville-beach",
+      "name": "Wrightsville Beach",
+      "vibe": "Island beach town, docks and Banks Channel",
+      "activeNotice": "The Loop at Wrightsville Beach is closed for construction. Do not recommend walking it."
+    },
+    {
+      "slug": "carolina-beach",
+      "name": "Carolina Beach",
+      "vibe": "Boardwalk town on Pleasure Island"
+    },
+    {
+      "slug": "kure-beach",
+      "name": "Kure Beach",
+      "vibe": "Quieter beach beside Fort Fisher"
+    },
+    {
+      "slug": "downtown-wilmington",
+      "name": "Downtown Wilmington",
+      "vibe": "Riverfront streets, dining and shops"
+    }
+  ],
+  "seasonalCalendar": [
+    {
+      "season": "spring",
+      "months": "March to May",
+      "visitorFocus": "Beach weekends, dining and wedding travel",
+      "topMerchantVerticals": ["Restaurants", "Boutique stays", "Charters", "Local services"],
+      "promoHooks": ["Spring beach weekends", "Mother's Day weekend"]
+    },
+    {
+      "season": "summer",
+      "months": "June to August",
+      "visitorFocus": "Beach weeks, fishing charters and family trips",
+      "topMerchantVerticals": ["Charters and rentals", "Beach dining", "Vacation rentals", "Retail"],
+      "promoHooks": ["Summer beach weeks", "Fourth of July week"]
+    },
+    {
+      "season": "fall",
+      "months": "September to November",
+      "visitorFocus": "Shoulder-season weekends and local resident services",
+      "topMerchantVerticals": ["Dining", "Boutique retail", "Home services", "Tours"],
+      "promoHooks": ["Fall coastal weekends", "Holiday gifting"]
+    },
+    {
+      "season": "winter",
+      "months": "December to February",
+      "visitorFocus": "Holiday visits and year-round local services",
+      "topMerchantVerticals": ["Local services", "Gift retail", "Indoor dining", "Vacation rentals"],
+      "promoHooks": ["Holiday visits", "New year visibility tune-up"]
+    }
+  ],
+  "localPartnerVerticals": [
+    { "vertical": "Restaurant/Bar", "avgTicketBand": "$25 to $120", "recommendedEntryTier": "pilot" },
+    { "vertical": "Boutique/Retail", "avgTicketBand": "$40 to $180", "recommendedEntryTier": "foundation" },
+    { "vertical": "Charter/Tour/Rental", "avgTicketBand": "$150 to $1,200", "recommendedEntryTier": "growth" },
+    { "vertical": "Hotel/Vacation Rental", "avgTicketBand": "$180 to $700", "recommendedEntryTier": "market_leader" },
+    { "vertical": "Local Service", "avgTicketBand": "$120 to $2,500", "recommendedEntryTier": "growth" }
+  ],
+  "shopCapsuleThemes": [
+    {
+      "capsuleName": "Wilmington coastal capsule",
+      "palette": ["Harbor Navy", "Sailcloth", "Dune Sand", "Sea Glass"],
+      "nonTrademarkedMotifs": ["Fine-line sloop", "Coordinates", "Sea grass"],
+      "heroSkus": [
+        "Wrightsville Beach Crewneck, Sloop Embroidery",
+        "Kure Beach Blue Crab Embroidered Crewneck",
+        "Wrightsville Beach Hoodie, Varsity Fleece"
+      ]
+    }
+  ],
+  "guidebooks": [
+    {
+      "title": "The Beach Day Field Guide",
+      "format": ["digital_14"],
+      "author": "RJ Brideau",
+      "publisher": "ShoreList (shorelist.net)"
+    },
+    {
+      "title": "Wilmington in Three Days",
+      "format": ["digital_14"],
+      "author": "RJ Brideau",
+      "publisher": "ShoreList (shorelist.net)"
+    },
+    {
+      "title": "On the Water: Wilmington",
+      "format": ["digital_14"],
+      "author": "RJ Brideau",
+      "publisher": "ShoreList (shorelist.net)"
+    }
+  ],
+  "localSeoKeywordClusters": [
+    {
+      "clusterName": "Beach dining",
+      "intent": "dining_nightlife",
+      "seedKeywords": ["Wrightsville Beach restaurants", "Carolina Beach dinner", "Kure Beach breakfast"]
+    },
+    {
+      "clusterName": "Charters and time on the water",
+      "intent": "visitor_booking",
+      "seedKeywords": ["Wilmington fishing charter", "Wrightsville Beach boat tour", "Carolina Beach rental"]
+    },
+    {
+      "clusterName": "Stays",
+      "intent": "visitor_booking",
+      "seedKeywords": ["Wilmington vacation rental", "Wrightsville Beach hotel", "Carolina Beach stay"]
+    },
+    {
+      "clusterName": "Local services",
+      "intent": "local_service",
+      "seedKeywords": ["Wilmington home service", "Wrightsville Beach contractor", "Pleasure Island cleaning"]
+    }
+  ],
+  "advertisingTiers": {
+    "pilotPrice": 199,
+    "foundationPrice": 399,
+    "growthMonthlyPrice": 499,
+    "marketLeaderMonthlyPrice": 899,
+    "marketLeaderTitle": "Wilmington Market Leader"
+  },
+  "trademarkAndCopyGuardrails": {
+    "bannedPhrases": [
+      "ranking promise phrased as a sure outcome",
+      "income promise",
+      "page one promise"
+    ],
+    "bannedTrademarkNames": [
+      "Do not name a pier, club or private business without written permission"
+    ],
+    "requiredLocalTerms": ["Wilmington", "Wilmington & the Beaches"]
+  }
+}

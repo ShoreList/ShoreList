@@ -13,7 +13,13 @@ const script = readFileSync(join(root, 'business.js'), 'utf8');
 const shared = readFileSync(join(root, 'shore-plus.js'), 'utf8');
 // Exercise the real capture handler, not an imitation registered in the bubbling phase.
 const sharedSubmit = shared.match(/document\.addEventListener\('submit', function \(e\) \{[\s\S]*?\n  \}, true\);/)[0];
-function formMarkup(page) { return readFileSync(join(root, page + '.html'), 'utf8').match(/<form\b[^>]*data-bz-form\b[^>]*>[\s\S]*?<\/form>/)[0]; }
+function formMarkup(page) {
+  const html = readFileSync(join(root, page + '.html'), 'utf8');
+  const forms = [...html.matchAll(/<form\b[^>]*data-bz-form\b[^>]*>[\s\S]*?<\/form>/g)].map(match => match[0]);
+  const enquiry = forms.find(form => /\bid="enquire"/.test(form));
+  if (!enquiry) throw new Error(page + ' is missing #enquire');
+  return enquiry;
+}
 function attribute(tag, name) { const m = tag.match(new RegExp('(?:^|\\s)' + name + '="([^"]*)"')); return m ? m[1] : null; }
 function init(page = 'business', settings = {}) {
   const markup = formMarkup(page), tag = markup.slice(0, markup.indexOf('>') + 1), listeners = [], formListeners = {};
@@ -72,13 +78,20 @@ for (const page of ['business', 'advertise']) {
     assert.equal(attribute(tag, 'method'), 'post'); assert.equal(attribute(tag, 'action'), endpoint); assert.doesNotMatch(tag, /\bnovalidate\b/);
     const required = [...form.matchAll(/<input\b[^>]*>/g)].filter(m => /\srequired(?:\s|\/?>)/.test(m[0])).map(m => attribute(m[0], 'name'));
     assert.deepEqual(required, ['name', 'email']);
-    if (page === 'business') assert.match(form, /name="service" value="Spotlight founding pilot"/);
+    if (page === 'business') {
+      assert.match(form, /<select\b[^>]*name="service"/);
+      assert.match(form, /<option value="Spotlight founding pilot" selected>/);
+      assert.match(form, /Local Search and Maps Foundation/);
+      assert.match(form, /Local Search and Recommendation Growth/);
+      assert.match(form, /Wilmington Market Leader/);
+      assert.doesNotMatch(form, /type="hidden" name="service"/);
+    }
     else { assert.match(form, /<select\b[^>]*name="service"/); assert.match(form, /value="Help choosing a service" selected/); assert.doesNotMatch(form, /type="hidden" name="service"/); }
     assert.match(form, new RegExp('name="source" value="/' + page + '"'));
     assert.match(form, /name="list" value="Business inquiry"/); assert.match(form, /data-sl-lead-managed="true"/); assert.match(form, /aria-atomic="true"/);
     assert.doesNotMatch(form, /\bchecked\b|name="(?:consent|newsletter)"/); assert.match(form, /mailto:rj@shorelist\.net/);
     const picks = [...html.matchAll(/data-bz-pick="([^"]+)"/g)].map(m => m[1]); assert.ok(picks.length);
-    if (page === 'business') assert.deepEqual([...new Set(picks)].sort(), ['Spotlight founding pilot', 'Spotlight test placement']);
+    if (page === 'business') assert.deepEqual([...new Set(picks)].sort(), ['Local Search and Maps Foundation', 'Local Search and Recommendation Growth', 'Spotlight founding pilot', 'Spotlight test placement', 'Wilmington Market Leader']);
     else { const options = init(page).elements.service.options.map(o => o.value); assert.ok(picks.every(value => options.includes(value))); }
     assert.doesNotMatch(html, /\$229|guaranteed views|auto-renew/i);
   });
@@ -101,9 +114,9 @@ for (const page of ['business', 'advertise']) {
 test('Advertise exposes sixteen distinct enquiries with native options and matching card actions', () => {
   const html = readFileSync(join(root, 'advertise.html'), 'utf8');
   const offers = [...html.matchAll(/data-marketing-offer="([^"]+)"/g)].map(m => m[1]);
-  assert.equal(offers.length, 16); assert.equal(new Set(offers).size, 16);
+  assert.equal(offers.length, 19); assert.equal(new Set(offers).size, 19);
   const options = init('advertise').elements.service.options.map(o => o.value);
-  assert.equal(new Set(options).size, 17);
+  assert.equal(new Set(options).size, 20);
   assert.match(html, /<optgroup label="One-time packages">/);
   for (const service of ['Local Information Check', 'Mobile Enquiry Audit', 'Event Promotion Copy Kit']) {
     assert.ok(offers.includes(service), service + ' keeps a distinct card');
@@ -114,7 +127,7 @@ test('Advertise exposes sixteen distinct enquiries with native options and match
     if (service === 'Spotlight founding pilot') {
       assert.match(html, /<a[^>]*href="\/business#start"[^>]*>Enquire about the pilot<\/a>/);
       const business = readFileSync(join(root, 'business.html'), 'utf8');
-      assert.match(business, /id="start"[\s\S]*?name="service" value="Spotlight founding pilot"/);
+      assert.match(business, /id="enquire"[\s\S]*<option value="Spotlight founding pilot" selected>/);
     } else {
       assert.ok(html.includes('data-bz-pick="' + service + '"'), service + ' has a selecting action');
     }
