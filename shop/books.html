@@ -80,7 +80,7 @@ window.addEventListener('load',function(){
 .bk-buy:hover,.bk-detail:hover{opacity:.88}
 .bk-ai{margin:0;max-width:42rem;font:400 .88rem/1.5 'DM Sans',system-ui,sans-serif;color:#8A5A3B}
 .bk-ai a{color:#0E1F33;text-decoration:underline;text-underline-offset:3px}
-.bk-frame{background:#fff;border:1px solid rgba(14,31,51,.08);aspect-ratio:4/5;display:grid}
+.bk-frame{background:#fff;border:1px solid rgba(14,31,51,.08);aspect-ratio:4/5;display:grid;grid-template-rows:minmax(0,1fr)}
 .bk-frame img{display:none;width:100%;height:100%;object-fit:contain}
 .bk-frame .is-1{display:block}
 .bk-gal:has(#bkshot2:checked) .is-1,
@@ -89,9 +89,9 @@ window.addEventListener('load',function(){
 .bk-gal:has(#bkshot2:checked) .is-2,
 .bk-gal:has(#bkshot3:checked) .is-3,
 .bk-gal:has(#bkshot4:checked) .is-4{display:block}
-.bk-shot-in{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.bk-shot-in{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;scroll-margin-block:90px 12px}
 .bk-thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.bk-thumbs label{display:grid;width:64px;height:80px;padding:0;border:1px solid rgba(14,31,51,.2);background:#fff;cursor:pointer}
+.bk-thumbs label{position:relative;display:grid;width:64px;height:80px;padding:0;border:1px solid rgba(14,31,51,.2);background:#fff;cursor:pointer}
 .bk-thumbs img{width:100%;height:100%;object-fit:cover}
 .bk-gal:has(#bkshot1:checked) label[for="bkshot1"],
 .bk-gal:has(#bkshot2:checked) label[for="bkshot2"],
@@ -160,10 +160,6 @@ window.addEventListener('load',function(){
   <section data-fmt="digital" aria-labelledby="bkBookH">
     <article class="bk-feature">
       <div class="bk-gal" role="radiogroup" aria-label="Photos">
-        <input class="bk-shot-in" type="radio" name="bkshot" id="bkshot1" aria-label="Cover and interior pages" checked>
-        <input class="bk-shot-in" type="radio" name="bkshot" id="bkshot2" aria-label="Front cover">
-        <input class="bk-shot-in" type="radio" name="bkshot" id="bkshot3" aria-label="Digital edition overview">
-        <input class="bk-shot-in" type="radio" name="bkshot" id="bkshot4" aria-label="Interior spread and archival map">
         <div class="bk-frame">
           <img class="is-1" src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/03-cover-and-pages_1200x.jpg" alt="Pirate History of Wilmington and the Cape Fear Coast by RJ Brideau, cover and interior pages" width="800" height="1000" fetchpriority="high" decoding="async"/>
           <img class="is-2" src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/00-cover-flat_1200x.png" alt="Pirate History of Wilmington and the Cape Fear Coast book cover" width="800" height="1000" loading="lazy" decoding="async"/>
@@ -171,10 +167,10 @@ window.addEventListener('load',function(){
           <img class="is-4" src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/02-inside-pages-2880x1620_1200x.jpg" alt="Pirate History of Wilmington and the Cape Fear Coast, interior spread and archival map" width="1200" height="675" loading="lazy" decoding="async"/>
         </div>
         <div class="bk-thumbs">
-          <label for="bkshot1"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/03-cover-and-pages_160x.jpg" srcset="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/03-cover-and-pages_160x.jpg 2x, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/03-cover-and-pages_240x.jpg 3x" alt="" width="64" height="80" decoding="async"/></label>
-          <label for="bkshot2"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/00-cover-flat_160x.png" srcset="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/00-cover-flat_160x.png 2x, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/00-cover-flat_240x.png 3x" alt="" width="64" height="80" loading="lazy" decoding="async"/></label>
-          <label for="bkshot3"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/01-book-hero-2880x1620_160x.jpg" srcset="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/01-book-hero-2880x1620_160x.jpg 2x, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/01-book-hero-2880x1620_240x.jpg 3x" alt="" width="64" height="80" loading="lazy" decoding="async"/></label>
-          <label for="bkshot4"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/02-inside-pages-2880x1620_160x.jpg" srcset="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/02-inside-pages-2880x1620_160x.jpg 2x, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/02-inside-pages-2880x1620_240x.jpg 3x" alt="" width="64" height="80" loading="lazy" decoding="async"/></label>
+          <label for="bkshot1"><input class="bk-shot-in" type="radio" name="bkshot" id="bkshot1" aria-label="Cover and interior pages" checked><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/03-cover-and-pages_160x.jpg" srcset="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/03-cover-and-pages_160x.jpg 2x, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/03-cover-and-pages_240x.jpg 3x" alt="" width="64" height="80" decoding="async"/></label>
+          <label for="bkshot2"><input class="bk-shot-in" type="radio" name="bkshot" id="bkshot2" aria-label="Front cover"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/00-cover-flat_160x.png" srcset="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/00-cover-flat_160x.png 2x, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/00-cover-flat_240x.png 3x" alt="" width="64" height="80" loading="lazy" decoding="async"/></label>
+          <label for="bkshot3"><input class="bk-shot-in" type="radio" name="bkshot" id="bkshot3" aria-label="Digital edition overview"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/01-book-hero-2880x1620_160x.jpg" srcset="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/01-book-hero-2880x1620_160x.jpg 2x, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/01-book-hero-2880x1620_240x.jpg 3x" alt="" width="64" height="80" loading="lazy" decoding="async"/></label>
+          <label for="bkshot4"><input class="bk-shot-in" type="radio" name="bkshot" id="bkshot4" aria-label="Interior spread and archival map"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/02-inside-pages-2880x1620_160x.jpg" srcset="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/02-inside-pages-2880x1620_160x.jpg 2x, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/02-inside-pages-2880x1620_240x.jpg 3x" alt="" width="64" height="80" loading="lazy" decoding="async"/></label>
         </div>
       </div>
       <div class="bk-buycol">
