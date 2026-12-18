@@ -42,13 +42,19 @@ for (const set of setsFile.sets || []) for (const handle of set.handles || []) a
 
 async function statusOf(handle) {
   const url = `${STORE}/products/${handle}.js`;
-  try {
-    const response = await fetch(url, { redirect: 'follow', headers: { 'User-Agent': 'ShoreList-handle-check' }, signal: AbortSignal.timeout(20000) });
-    await response.body?.cancel();
-    return response.status;
-  } catch (err) {
-    return 'error:' + (err.name || 'fetch');
+  let last = 'error:fetch';
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const response = await fetch(url, { redirect: 'follow', headers: { 'User-Agent': 'ShoreList-handle-check' }, signal: AbortSignal.timeout(20000) });
+      await response.body?.cancel();
+      return response.status;
+    } catch (err) {
+      // HTTP 404 and 410 are returned above and are not retried. Only a dropped connection is.
+      last = 'error:' + (err.name || 'fetch');
+      if (attempt < 2) await new Promise((ok) => setTimeout(ok, 500));
+    }
   }
+  return last;
 }
 
 const list = [...handles];
