@@ -197,7 +197,7 @@ test('Native fallback, real suggestion links and revenue CTAs remain', () => {
 });
 test('Existing product imagery and shared knowledge engine remain external to the repair', () => {
   assert.match(html, /src="\/coastal-knowledge\.js"/);
-  assert.match(html, /\/assets\/hero\/home-wb-aerial-1920\.webp/);
+  assert.match(html, /\/assets\/hero\/home-wb-aerial-1920\.avif/);
 });
 test('Homepage shop photos ask Shopify for sized copies, not 2048px originals', () => {
   const merch = (html.match(/<a class="merch"[^>]*><img [^>]*>/g) || []).filter((t) => t.includes("cdn.shopify.com"));
@@ -213,7 +213,7 @@ test('Homepage shop photos ask Shopify for sized copies, not 2048px originals', 
 test('Homepage hero is a real, credited Wrightsville Beach photo', () => {
   assert.ok(!html.includes('hero-coastal'), 'old prepared scene is gone');
   assert.ok(!/prepared for ShoreList/i.test(html), 'no generic scene credit');
-  assert.match(html, /<source type="image\/avif" srcset="\/assets\/hero\/home-wb-aerial-960\.avif 960w/);
+  assert.match(html, /class="hero-photo"[^>]*srcset="\/assets\/hero\/home-wb-aerial-960\.avif 960w/);
   assert.match(html, /rel="preload" as="image" type="image\/avif"[^>]*home-wb-aerial-1920\.avif/);
   assert.match(html, /class="hero-photo"[^>]*alt="Aerial view of Wrightsville Beach at dusk/);
   assert.match(html, /class="lux-credit">[^<]*Photo: <a href="https:\/\/commons\.wikimedia\.org\/wiki\/File:Island_Life_in_Wrightsville_Beach\.jpg"/);

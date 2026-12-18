@@ -8,6 +8,7 @@ Format: newest first. Each future entry: date, PR or action, what changed, evide
 
 - /business and /advertise: four written packages at the locked prices ($199 Spotlight pilot, $399 Foundation, $499 a month Growth, $899 a month Wilmington Market Leader), a free snapshot enquiry, and in-browser visibility tools (illustrative reach calculator, 60-second check, package toggle). Wilmington & the Beaches stays the live market. Future markets are a file in `destinations/` plus `data-destination` on the page. The $59 placement form and the dated Instagram proof (November 14 to December 13, 2026) stay. Service worker `sl-v504-2026-12-18`. Open PR #740 also bumps `sw.js` to v502; this branch uses v504 so a rebase keeps the newer cache name. Cost: $0. Rollback: revert this PR's squash commit and bump `sw.js`.
 - Shop: nine unpublished Shopify products were still linked from the site and failed `check-shopify-handles` (HTTP 404). They are removed from the catalog, variants, sets, gift guide, and product pages. Shown prices on the remaining 53 products are synced to live Shopify. `/shop/surf` and `/shop/gear-and-gifts` stay, with copy that matches what is actually listed. Cost: $0.
+- Homepage speed: the hero photograph is the largest paint again. It sits in the page instead of behind the heading, one pixel short of the full screen so the browser counts it, and the launch photos below it wait until they are near the screen. Service worker `sl-v505-2026-12-18`.
 
 ## 2026-12-14
 
