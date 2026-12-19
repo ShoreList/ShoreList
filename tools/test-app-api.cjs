@@ -364,5 +364,10 @@ test('the reply check keeps prices and times that ShoreList lists and strips for
   assert.equal(AI.check('**Sunset** is lovely \u2014 go.', 'x'), 'Sunset is lovely, go.');
   assert.equal(AI.check('It is $25.', 'tour $25 per person'), 'It is $25.');
   assert.equal(AI.check('Starts at 6 pm.', 'candlelight 6 PM'), 'Starts at 6 pm.');
+  assert.equal(AI.check('Starts at 6 pm.', 'candlelight 6:00 PM'), 'Starts at 6 pm.');
   assert.equal(AI.check('Starts at 7 pm.', 'candlelight 6 PM'), '');
+  // The 9 in 12:19 PM is not 9 pm. This is the minute the check job failed on.
+  assert.equal(AI.check('Opens at 9 pm.', 'Now Friday, December 18, 2026 at 12:19 PM'), '');
+  assert.equal(AI.check('Opens at 9 pm.', 'Now Friday, December 18, 2026 at 9:19 PM'), '');
+  assert.equal(AI.check('It is 12:19 pm.', 'Now Friday, December 18, 2026 at 12:19 PM'), 'It is 12:19 pm.');
 });

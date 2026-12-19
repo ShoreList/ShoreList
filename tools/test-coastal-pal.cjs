@@ -27,7 +27,7 @@ test('voice answers stay two sentences, with a real shop card', () => {
   assert.equal(a.cards[2].kind, 'shop');
   assert.match(a.cards[2].img, /180126218099143496_2048_1200x\.jpg/);
   assert.doesNotMatch(a.cards[2].img, /_640x\.webp/);
-  assert.match(a.cards[2].price, /\$72/);
+  assert.match(a.cards[2].price, /\$92/);
   assert.equal(a.cards[2].url, '/shop/products/the-sloop-embroidered-crewneck-wrightsville-beach');
   assert.doesNotMatch(JSON.stringify(a), /Cape Fear coast/i);
   assert.doesNotMatch(JSON.stringify(a), /\u2013|\u2014/);
@@ -185,23 +185,59 @@ test('guide card photos ask Shopify for a small thumbnail', () => {
 });
 
 // ---- coastal-brain.js: the in-browser brain each animal guide answers with ----
+// Event cards come from events-data.json (the daily feed), not from a dated page name.
+// A clock pinned to an old day kept offering shows after the morning refresh deleted their files.
 global.CoastalKnowledge = knowledge;
 const brain = require('../coastal-brain.js');
+const eventFeed = JSON.parse(fs.readFileSync('events-data.json', 'utf8'));
+const feedDay = String(eventFeed.updated || '');
+if (!/^\d{4}-\d{2}-\d{2}$/.test(feedDay)) throw new Error('events-data.json updated must be YYYY-MM-DD');
+function at3pmEt(iso) {
+  for (let h = 0; h < 36; h++) {
+    const d = new Date(iso + 'T00:00:00Z');
+    d.setUTCHours(h);
+    const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23' }).formatToParts(d);
+    const get = (t) => parts.find((p) => p.type === t).value;
+    if (get('year') + '-' + get('month') + '-' + get('day') === iso && get('hour') === '15') return d;
+  }
+  throw new Error('no 3pm America/New_York on ' + iso);
+}
+const feedNow = at3pmEt(feedDay);
+const liveEvents = (eventFeed.events || []).filter((e) => e && e.id && e.title && e.start && (e.end || e.start) >= feedDay && fs.existsSync('events/' + e.id + '.html')).map((e) => ({
+  t: 'event',
+  title: e.title,
+  sub: [e.time, e.area, e.venue].filter(Boolean).join(' \u00b7 '),
+  kw: [e.cat, e.area, e.time, e.tickets, 'event'].filter(Boolean).join(' ').toLowerCase(),
+  url: '/events/' + e.id + '.html',
+  start: e.start,
+  end: e.end || e.start,
+  time: e.time || '',
+  cat: e.cat || '',
+  area: e.area || '',
+  tickets: String(e.tickets || '').slice(0, 120)
+}));
+if (!liveEvents.length) throw new Error('events-data.json has no current event with a page');
+const search = JSON.parse(fs.readFileSync('search-index.json', 'utf8'));
+search.items = (search.items || []).filter((it) => it.t !== 'event').concat(liveEvents);
 const brainIndex = brain.build({
-  search: JSON.parse(fs.readFileSync('search-index.json', 'utf8')),
+  search: search,
   catalog: catalog,
   directory: JSON.parse(fs.readFileSync('local-directory.json', 'utf8'))
 });
 const shopIds = new Set(catalog.items.map((it) => it.id));
+const liveEventUrls = new Set(liveEvents.map((e) => e.url));
 function brainAsk(q, palId, state, now) {
-  return brain.respond(q, { palId: palId || 'pelican', index: brainIndex, state: state || {}, now: now || new Date('2026-12-14T15:00:00Z'), knowledge });
+  return brain.respond(q, { palId: palId || 'pelican', index: brainIndex, state: state || {}, now: now || feedNow, knowledge });
 }
 function cardIsReal(c) {
   assert.ok(c.url.startsWith('/'), c.url);
   const m = c.url.match(/^\/shop\/products\/([^/?#]+)/);
   if (m) assert.ok(shopIds.has(m[1]), 'unknown product ' + m[1]);
   const e = c.url.match(/^\/events\/([^/?#]+\.html)$/);
-  if (e) assert.ok(fs.existsSync('events/' + e[1]), 'missing event page ' + e[1]);
+  if (e) {
+    assert.ok(liveEventUrls.has('/events/' + e[1]), 'event card is not a current feed page: ' + e[1]);
+    assert.ok(fs.existsSync('events/' + e[1]), 'missing event page ' + e[1]);
+  }
 }
 
 test('every guide has its own name, voice lines and facts', () => {
@@ -220,6 +256,8 @@ test('weekend events come from the calendar, inside the weekend, with real pages
   assert.equal(a.intent, 'events');
   assert.ok(a.cards.length >= 1);
   a.cards.forEach(cardIsReal);
+  assert.ok(a.cards.some((c) => liveEventUrls.has(c.url)), 'weekend answer should name a current event page');
+  // Monday 2026-12-14 is only a weekday check. It is not a published event file.
   const r = brain.dateRange('this weekend', '2026-12-14');
   assert.deepEqual([r.from, r.to], ['2026-12-18', '2026-12-20']);
   const more = brainAsk('more', 'pelican', (() => { const s = {}; brainAsk('whats on this weekend', 'pelican', s); return s; })());

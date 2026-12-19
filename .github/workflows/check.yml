@@ -15,6 +15,7 @@ jobs:
       - run: node tools/check-card-height.mjs
       - run: node tools/test-shop-first-screen.mjs
       - run: node tools/check-site.mjs
+      - run: node --test tools/test-dog-friendly.mjs
       - run: node tools/build-site-navigation.mjs --check
       - run: node tools/check-shopify-handles.mjs
       - run: node tools/check-shopify-prices.mjs
@@ -22,6 +23,7 @@ jobs:
       - run: node --test tools/test-waitlist-signups.mjs
       - run: node --test tools/test-weekly-signup.cjs
       - run: node --test tools/test-business-inquiry.cjs
+      - run: node --test tools/test-business-visibility.mjs
       - run: node --test tools/test-locals-signup.cjs
       - run: node --test tools/test-why-shorelist.cjs
       - run: node --test tools/test-build-llms-scoped.cjs

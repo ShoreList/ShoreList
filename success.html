@@ -124,7 +124,7 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV',{page_location:location.origi
 
   <div class="booking-card" id="booking-card">
     <div class="bc-loading">Loading your booking details&hellip;</div>
-    <noscript><div class="bc-operator">We could not confirm this booking on this page. Check your email for your confirmation, or write to shorelistwilmington@gmail.com.</div></noscript>
+    <noscript><div class="bc-operator">We could not confirm this booking on this page. Check your email for your confirmation, or write to rj@shorelist.net.</div></noscript>
   </div>
 
   <div class="action-row" id="action-row" style="display:none;">
@@ -148,7 +148,7 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV',{page_location:location.origi
     </div>
     <div class="info-item">
       <div class="info-icon">&#128666;</div>
-      <div class="info-text"><strong>Need to cancel?</strong> Cancel free of charge up to 24 hours before your experience for a full refund. Email <strong>shorelistwilmington@gmail.com</strong> before then.</div>
+      <div class="info-text"><strong>Need to cancel?</strong> Cancel free of charge up to 24 hours before your experience for a full refund. Email <strong>rj@shorelist.net</strong> before then.</div>
     </div>
   </div>
 
@@ -254,8 +254,8 @@ function renderUnconfirmed(){
   card.appendChild(el('div','bc-experience','Not confirmed on this page'));
   card.appendChild(el('div','bc-operator','If you finished paying, your booking is safe: look for the confirmation email and the receipt from Stripe (check spam too). If you did not finish checkout, no booking was made and you have not been charged.'));
   var help=el('div','bc-operator','Need help? Email ');
-  var mail=el('a',null,'shorelistwilmington@gmail.com');
-  mail.href='mailto:shorelistwilmington@gmail.com';mail.style.color='var(--coral)';
+  var mail=el('a',null,'rj@shorelist.net');
+  mail.href='mailto:rj@shorelist.net';mail.style.color='var(--coral)';
   help.appendChild(mail);
   help.appendChild(document.createTextNode(' and we will sort it out.'));
   help.style.marginTop='14px';
