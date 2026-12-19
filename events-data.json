@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "events": [
   {
    "id": "rooted-in-memory-the-gullah-geechee-visi-2026-06-19",
@@ -88,20 +88,6 @@
    "tickets": "$5 per person, advance tickets required; under 2 free",
    "verified": "https://www.wrrm.org/events-and-tours.html",
    "sched": "Dec 12, 13, 19, 20; sessions at 3:30, 4:30 and 5:30 pm"
-  },
-  {
-   "id": "kure-beach-holiday-whoobie-whatty-2026-12-18",
-   "title": "Kure Beach Holiday Whoobie Whatty",
-   "start": "2026-12-18",
-   "end": "2026-12-18",
-   "venue": "Ocean Front Park and Pavilion",
-   "area": "Kure Beach",
-   "cat": "Holiday",
-   "url": "https://www.townofkurebeach.org/recreation/ocean-front-park-and-pavilion/activities-events",
-   "source": "curated",
-   "time": "6:00 PM",
-   "tickets": "Free; donations go to the Help Center of Federal Point",
-   "verified": "https://www.townofkurebeach.org/recreation/ocean-front-park-and-pavilion/activities-events"
   },
   {
    "id": "holiday-story-time-by-the-sea-2026-12-19",
