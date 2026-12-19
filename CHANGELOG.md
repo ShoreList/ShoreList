@@ -4,6 +4,10 @@ Source: `git log origin/main` (308 non-automated commits as of 2026-11-25; the r
 
 Format: newest first. Each future entry: date, PR or action, what changed, evidence (command/exit code), rollback.
 
+## 2026-12-19
+
+- Dog-friendly guide: removed Seawitch Cafe and Tiki Bar after the October 2026 closure, corrected Big Daddy's, Java Dog, and Crush and Grind addresses, updated indoor and patio tags, added the Midtown and Greater Wilmington filter, compacted mobile filters, and repaired town source links. Spot count is 42. Open PR #740 holds `sw.js`, so this change does not bump the cache name; HTML is network first. Cost: $0. Rollback: revert this PR's squash commit.
+
 ## 2026-12-18
 
 - /business and /advertise: four written packages at the locked prices ($199 Spotlight pilot, $399 Foundation, $499 a month Growth, $899 a month Wilmington Market Leader), a free snapshot enquiry, and in-browser visibility tools (illustrative reach calculator, 60-second check, package toggle). Wilmington & the Beaches stays the live market. Future markets are a file in `destinations/` plus `data-destination` on the page. The $59 placement form and the dated Instagram proof (November 14 to December 13, 2026) stay. Service worker `sl-v504-2026-12-18`. Open PR #740 also bumps `sw.js` to v502; this branch uses v504 so a rebase keeps the newer cache name. Cost: $0. Rollback: revert this PR's squash commit and bump `sw.js`.
