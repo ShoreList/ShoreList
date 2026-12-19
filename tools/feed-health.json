@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-19T15:36:42.910Z",
+ "updated": "2026-12-19T19:51:38.534Z",
  "sources": {
   "cameron": {
    "name": "Cameron Art Museum events calendar",
    "url": "https://cameronartmuseum.org/events-calendar/list/?ical=1",
-   "lastAttempt": "2026-12-19T15:36:42.910Z",
-   "lastSuccess": "2026-12-19T15:36:42.910Z",
+   "lastAttempt": "2026-12-19T19:51:38.534Z",
+   "lastSuccess": "2026-12-19T19:51:38.534Z",
    "count": 20,
    "ok": true,
    "error": null,
@@ -15,8 +15,8 @@
   "fort-fisher": {
    "name": "NC DNCR events calendar: Fort Fisher State Historic Site",
    "url": "https://events.dncr.nc.gov/fort-fisher-historic-site/calendar/ics",
-   "lastAttempt": "2026-12-19T15:36:42.910Z",
-   "lastSuccess": "2026-12-19T15:36:42.910Z",
+   "lastAttempt": "2026-12-19T19:51:38.534Z",
+   "lastSuccess": "2026-12-19T19:51:38.534Z",
    "count": 1,
    "ok": true,
    "error": null,
@@ -26,8 +26,8 @@
   "battleship": {
    "name": "NC DNCR events calendar: Battleship North Carolina",
    "url": "https://events.dncr.nc.gov/battleship-north-carolina/calendar/ics",
-   "lastAttempt": "2026-12-19T15:36:42.910Z",
-   "lastSuccess": "2026-12-19T15:36:42.910Z",
+   "lastAttempt": "2026-12-19T19:51:38.534Z",
+   "lastSuccess": "2026-12-19T19:51:38.534Z",
    "count": 2,
    "ok": true,
    "error": null,
