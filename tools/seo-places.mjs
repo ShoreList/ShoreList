@@ -4,6 +4,7 @@
 //   Masonboro Island Reserve: deq.nc.gov (boat access only) and coastallandtrust.org (5,600 acres)
 //   Johnnie Mercer's Pier: johnniemercersfishingpier.com (1,200 feet, first concrete pier on the NC coast)
 //   The Loop and Wrightsville Beach Park: wrightsvillebeach.com (about 2.5 miles; playground, court, volleyball pits)
+//   Lee's Cut bridge on The Loop closed Nov 30, 2026 for construction; do not recommend walking or riding the full Loop until it reopens.
 //   Kure Beach pier and Ocean Front Park: townofkurebeach.org (visitor information)
 //   Fort Fisher State Recreation Area: ncparks.gov (pedestrian beach open year-round, 24 hours; 1000 Loggerhead Road)
 //   Carolina Beach State Park trails: ncparks.gov (about 9 miles of trails; Flytrap Trail 0.5-mile loop, hiking only)
@@ -87,7 +88,7 @@ export const PLACES = {
   },
   'bike-tours': {
     places: [
-      ['The Loop at Wrightsville Beach', 'The Loop is a roughly 2.5 mile path around the heart of Wrightsville Beach. It crosses Banks Channel and passes Wrightsville Beach Park, so it makes an easy flat ride with places to stop.'],
+      ['The Loop at Wrightsville Beach', 'The Loop is a roughly 2.5 mile path around the heart of Wrightsville Beach. It crosses Banks Channel and passes Wrightsville Beach Park. Lee\'s Cut bridge on The Loop is closed for construction, so do not plan to walk or ride the full Loop until it reopens.'],
       ['Greenfield Lake', 'A paved loop circles Greenfield Lake in the middle of Wilmington, past cypress trees and the park\'s gardens. It is a good fit for an easy ride with children.'],
       ['Carolina Beach State Park', 'The park, 12 miles south of Wilmington, has nearly 9 miles of trails, and bicyclists share some of them with hikers and are asked to yield. Check the park\'s trail list for which trails allow bikes.']
     ],
@@ -103,7 +104,7 @@ export const PLACES = {
   },
   'ebike-rentals': {
     places: [
-      ['The Loop at Wrightsville Beach', 'The Loop is a roughly 2.5 mile path around the heart of Wrightsville Beach, over Banks Channel and past Wrightsville Beach Park. It is flat, shaded in places and easy to ride at a relaxed pace.'],
+      ['The Loop at Wrightsville Beach', 'The Loop is a roughly 2.5 mile path around the heart of Wrightsville Beach, over Banks Channel and past Wrightsville Beach Park. Lee\'s Cut bridge on The Loop is closed for construction, so do not plan to walk or ride the full Loop until it reopens.'],
       ['Greenfield Lake', 'The paved loop around Greenfield Lake in Wilmington runs past cypress trees and the park\'s gardens. It is a good place to learn how an e-bike handles before heading farther.'],
       ['Airlie Gardens', 'Airlie Gardens is at 300 Airlie Road in Wilmington. Rules for bikes inside the gardens can differ from the public roads outside, so check at the gate before you ride in.']
     ],

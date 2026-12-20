@@ -4,6 +4,16 @@ Source: `git log origin/main` (308 non-automated commits as of 2026-11-25; the r
 
 Format: newest first. Each future entry: date, PR or action, what changed, evidence (command/exit code), rollback.
 
+## 2026-12-19
+
+- Dog-friendly guide: removed Seawitch Cafe and Tiki Bar after the October 2026 closure, corrected Big Daddy's, Java Dog, and Crush and Grind addresses, updated indoor and patio tags, added the Midtown and Greater Wilmington filter, compacted mobile filters, and repaired town source links. Spot count is 42. Open PR #740 holds `sw.js`, so this change does not bump the cache name; HTML is network first. Cost: $0. Rollback: revert this PR's squash commit.
+
+## 2026-12-18
+
+- /business and /advertise: four written packages at the locked prices ($199 Spotlight pilot, $399 Foundation, $499 a month Growth, $899 a month Wilmington Market Leader), a free snapshot enquiry, and in-browser visibility tools (illustrative reach calculator, 60-second check, package toggle). Wilmington & the Beaches stays the live market. Future markets are a file in `destinations/` plus `data-destination` on the page. The $59 placement form and the dated Instagram proof (November 14 to December 13, 2026) stay. Service worker `sl-v504-2026-12-18`. Open PR #740 also bumps `sw.js` to v502; this branch uses v504 so a rebase keeps the newer cache name. Cost: $0. Rollback: revert this PR's squash commit and bump `sw.js`.
+- Shop: nine unpublished Shopify products were still linked from the site and failed `check-shopify-handles` (HTTP 404). They are removed from the catalog, variants, sets, gift guide, and product pages. Shown prices on the remaining 53 products are synced to live Shopify. `/shop/surf` and `/shop/gear-and-gifts` stay, with copy that matches what is actually listed. Cost: $0.
+- Homepage speed: the hero photograph is the largest paint again. It sits in the page instead of behind the heading, one pixel short of the full screen so the browser counts it, and the launch photos below it wait until they are near the screen. Service worker `sl-v505-2026-12-18`.
+
 ## 2026-12-14
 
 - /business pilot section: the single follower line is now a dated Instagram panel read from Instagram's own insights for @shorelist (Windsor connector, November 14 to December 13, 2026): 1,602 followers on Dec 13, 20,591 total views, 69% of views from non-followers, median 536 views per reel across the 6 reels in that window (range 179 to 1,327). On phones the $199 card now comes before the panel, with matching focus order (no CSS reordering). The card's report line now names views, reach and interactions; "No video yet?" no longer leaves a tall gap. Evidence: Lighthouse mobile on /business median performance 98 (main 97), accessibility, best practices and SEO 100, CLS 0; check-site ok (180 pages), check-keywords ok, test-business-inquiry 48/48, test-why-shorelist 31/31; no overflow at 320, 390, 1440. Blind review of the section: 8.4, live version 8.0; still under the 9.5 bar, mainly for want of real client results. Rollback: revert this PR's squash commit.

@@ -25,7 +25,7 @@ const server = http.createServer((req, res) => {
 }).listen(0);
 await new Promise(ok => server.once('listening', ok));
 const base = 'http://127.0.0.1:' + server.address().port;
-const ID = 'wrightsville-beach-hoodie-varsity';
+const ID = 'the-sloop-embroidered-crewneck-wrightsville-beach';
 let browser;
 try {
   const puppeteer = (await import('puppeteer')).default;

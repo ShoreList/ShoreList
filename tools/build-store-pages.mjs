@@ -226,15 +226,15 @@ const giftFaq = [
  ]
 ];
 const sections = [
-  { id: 'lead', h: 'Start here', p: 'Five pieces from the shop, in the order we are featuring them: the Sloop crewneck, the Blue Crab crewneck, the Airlie Oak framed print, and the Wrightsville varsity hoodie and tee. Sizing help is on the <a href="/size-guide">size guide</a>.',
-    ids: ['the-sloop-embroidered-crewneck-wrightsville-beach', 'the-blue-crab-embroidered-crewneck-kure-beach', 'airlie-oak-framed-art-print-wrightsville-beach-and-wilmington', 'wrightsville-beach-hoodie-varsity', 'wrightsville-beach-tee-varsity'] },
+  { id: 'lead', h: 'Start here', p: 'Three pieces from the shop, in the order we are featuring them: the Sloop crewneck, the Blue Crab crewneck, and the Airlie Oak framed print. Sizing help is on the <a href="/size-guide">size guide</a>.',
+    ids: ['the-sloop-embroidered-crewneck-wrightsville-beach', 'the-blue-crab-embroidered-crewneck-kure-beach', 'airlie-oak-framed-art-print-wrightsville-beach-and-wilmington'] },
   { id: 'hats', h: 'Beanies and caps', p: 'Smaller than a sweatshirt, and the same stitched icon. Check each product page for sizing.',
     ids: ['the-blue-crab-cuffed-beanie-kure-beach', 'the-blue-crab-corduroy-cap-kure-beach'] },
   // By person: written around who the gift is for, never by gender. Gear and Home picks come from shop-beach-house.json.
-  { id: 'beach-day', short: 'Beach day regular', h: 'For the beach day regular', group: 'person', p: 'For the friend who is on the sand by nine and in the water by ten: a towel that dries fast, a poncho for changing on the beach, and a tumbler that keeps ice through a long afternoon.',
-    ids: ['ciragan-turkish-towel-neutral-cotton-linen', 'surf-poncho-changing-robe-lightweight-turkish-towel', 'sea-oats-carolina-coast-insulated-stainless-tumbler-20-oz', 'blue-crab-carolina-coast-insulated-stainless-water-bottle-20-oz'] },
-  { id: 'host', short: 'Beach house host', h: 'For the host with the beach house', group: 'person', p: 'For whoever has the porch everyone ends up on: a rope basket for the towels, and the Airlie Oak throw pillow.',
-    ids: ['navy-blue-gray-seafoam-five-stripe-rope-basket', 'airlie-oak-wilmington-throw-pillow'] },
+  { id: 'beach-day', short: 'Beach day regular', h: 'For the beach day regular', group: 'person', p: 'For the friend who is on the sand by nine and in the water by ten: a tumbler that keeps ice through a long afternoon.',
+    ids: ['sea-oats-carolina-coast-insulated-stainless-tumbler-20-oz', 'blue-crab-carolina-coast-insulated-stainless-water-bottle-20-oz'] },
+  { id: 'host', short: 'Beach house host', h: 'For the host with the beach house', group: 'person', p: 'For whoever has the porch everyone ends up on: the Airlie Oak throw pillow.',
+    ids: ['airlie-oak-wilmington-throw-pillow'] },
   { id: 'missing', short: 'Misses the coast', h: 'For someone who misses the coast', group: 'person', p: 'For the person who moved away, or only gets here once a summer. A framed print for the wall that carries a town they love.',
     ids: ['wrightsville-beach-sea-oats-framed-art-print', 'kure-beach-sea-turtle-framed-art-print'] },
   // By price: bands follow the live price, so a piece that moves price moves band (see PRICE_BANDS below).
@@ -307,7 +307,7 @@ const out = {
   'size-guide.html': page({ slug: 'size-guide', title: 'Size Guide | ShoreList Shop', desc: 'Garment measurements for ShoreList embroidered crewnecks in inches, how to measure a piece you own, and who to ask when a size is not listed.', eye: 'Size guide', h1: 'Fit, <em>measured</em>', lede: 'Every piece is made to order, so the right size matters. Here are the real numbers where we have them, and a straight answer where we do not.', body: sizeBody }),
   'shipping-returns.html': page({ slug: 'shipping-returns', title: 'Shipping and Returns | ShoreList Shop', desc: 'How ShoreList orders are made, how long they take, and what happens if a piece arrives damaged, defective or misprinted. Plain answers, nothing buried.', eye: 'Shipping and returns', h1: 'Shipping &amp; returns, <em>plainly</em>', lede: 'ShoreList Originals are made to order and shipped by our partners, Gear and Home pieces ship from their makers, and anything that arrives wrong gets fixed. Here is exactly how that works.', body: shipBody,
     ld: [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] }),
-  'gift-guide.html': page({ slug: 'gift-guide', title: 'Coastal Carolina Gift Guide | ShoreList Shop', desc: 'Coastal Carolina and Wilmington NC gift guide by person and price: embroidered crewnecks, caps, beach gear and beach house decor, under $25 to $100 and up.', eye: 'Gift guide', h1: 'Gifts for people who <em>love the coast</em>', lede: 'This Wilmington NC gift guide leads with eight coastal Carolina pieces: the Sloop crewneck and cap, the Blue Crab crewneck, the Kure Beach lifeguard crewneck, the Airlie Oak framed print, and the Wrightsville varsity hoodie, tee and signature crewneck. After those come gifts by person, for the beach day regular, the beach house host and someone who misses the coast, then gifts by price from under $25 to $100 and up. Every item is in the shop today at its current price.', body: giftBody, orderBy: true, ogImage: `${SITE}/img/hero/wb-banks-1920.webp`, ld: [...(giftLd ? [giftLd] : []), { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: giftFaq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) }], wide: true }),
+  'gift-guide.html': page({ slug: 'gift-guide', title: 'Coastal Carolina Gift Guide | ShoreList Shop', desc: 'Coastal Carolina and Wilmington NC gift guide by person and price: embroidered crewnecks, caps, beach gear and beach house decor, under $25 to $100 and up.', eye: 'Gift guide', h1: 'Gifts for people who <em>love the coast</em>', lede: 'This Wilmington NC gift guide leads with three coastal Carolina pieces: the Sloop crewneck, the Blue Crab crewneck, and the Airlie Oak framed print. After those come gifts by person, for the beach day regular, the beach house host and someone who misses the coast, then gifts by price from under $25 to $100 and up. Every item is in the shop today at its current price.', body: giftBody, orderBy: true, ogImage: `${SITE}/img/hero/wb-banks-1920.webp`, ld: [...(giftLd ? [giftLd] : []), { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: giftFaq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) }], wide: true }),
 };
 
 // ------------------------------------------------------------ town shop pages
@@ -584,9 +584,12 @@ const catCard = (i) => {
   const ai = i.lookbookGenerator === 'Higgsfield' || i.lookbookGenerator === 'ChatGPT' ? '<small class="gg-line">AI-generated lookbook</small>' : '';
   return `<li><a href="${esc(i.href)}" data-item-id="${esc(i.id)}"><img src="${esc(img)}" alt="${esc(i.alt || i.name)}"${fit} width="800" height="1000" loading="lazy" decoding="async"/>${ai}<span class="gg-name">${esc(i.name)}</span><span class="gg-price">${price(i)}</span><span class="gg-line">${i.store === 'house' ? `Gear and Home${i.maker ? ' &middot; ' + esc(i.maker) : ''}` : 'ShoreList Originals'}</span><span class="gg-line">${esc(line || '')}</span></a></li>`;
 };
+// /shop/surf and /shop/gear-and-gifts stay in the keyword map. When Gear and Home
+// stock falls under the category minimum, keep the hand-written pages instead of deleting the URLs.
+const keptWhenQuiet = new Set(['surf', 'gear-and-gifts']);
 for (const f of fs.existsSync(new URL('../shop/', import.meta.url)) ? fs.readdirSync(new URL('../shop/', import.meta.url)) : []) {
   const id = f.replace(/\.html$/, '');
-  if (f.endsWith('.html') && fs.readFileSync(new URL('../shop/' + f, import.meta.url), 'utf8').includes('data-shop-category=') && !cats.some((c) => c.id === id)) fs.unlinkSync(new URL('../shop/' + f, import.meta.url));
+  if (f.endsWith('.html') && fs.readFileSync(new URL('../shop/' + f, import.meta.url), 'utf8').includes('data-shop-category=') && !cats.some((c) => c.id === id) && !keptWhenQuiet.has(id)) fs.unlinkSync(new URL('../shop/' + f, import.meta.url));
 }
 for (const c of cats) {
   // a hand-picked category (ids) keeps its own order as one list; a rule category is grouped into sections by kind

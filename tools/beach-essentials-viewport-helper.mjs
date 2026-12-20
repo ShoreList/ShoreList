@@ -9,7 +9,6 @@ import path from 'node:path';
 const route = '/shop/beach-day-essentials';
 const shopifyAssets = new Set([
   "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/7066691774119677009_2048.jpg?v=1795405231&width=480",
-  "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/15683278664081730040_2048.jpg?v=1795404394&width=480",
   "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/9689393900630634296_2048.jpg?v=1795444779&width=480",
   "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/11495380665131246352_2048.jpg?v=1795451445&width=480",
   "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/13085431489695915564_2048.jpg?v=1795451430&width=480"
@@ -58,10 +57,10 @@ export async function checkBeachEssentials({ browser, root }) {
             cards:[...document.querySelectorAll('.product')].map(a=>[a.getAttribute('href'),a.querySelector('.price').textContent,a.querySelector('img').alt,getComputedStyle(a.querySelector('img')).objectFit])};
         });
         assert.deepEqual(top.viewport,[width,height]);assert.equal(top.clipped,false);assert.equal(top.heading,'Beach Day Essentials');assert.equal(top.canonical,'https://shorelist.net/shop/beach-day-essentials');
-        assert.equal(top.grid,width<700?1:4);assert.deepEqual(top.groups,[3,2]);assert.equal(top.cards.length,5);
-        assert.equal(new Set(top.cards.map(c=>c[0])).size,5);
+        assert.equal(top.grid,width<700?1:4);assert.deepEqual(top.groups,[2,2]);assert.equal(top.cards.length,4);
+        assert.equal(new Set(top.cards.map(c=>c[0])).size,4);
         assert(top.cards.every(c=>/^https:\/\/shorelist\.net\/shop\/products\/[a-z0-9-]+$/.test(c[0])&&c[2]&&c[3]==='contain'));
-        assert.deepEqual(top.cards.map(c=>c[1]),['$56','$38','$56','$49','$49']);
+        assert.deepEqual(top.cards.map(c=>c[1]),['$56','$56','$60','$60']);
         if (proof) await page.screenshot({path:path.join(proof,label+'-landing.png')});
         // Record known target issues, but collect the full matrix before failing the gate.
         for (const x of top.buttons) if(x.w<44||x.h<44) failures.push({label,criterion:'44px target',...x});
@@ -79,7 +78,7 @@ export async function checkBeachEssentials({ browser, root }) {
         assert(keyboardFocus, label+' expected visible 3px focus on a product');
         if (proof) await page.screenshot({path:path.join(proof,label+'-sleeves-focus.png')});
         // Only after visual and keyboard checks, naturally scroll each item into lazy-load range.
-        for (let i=0;i<5;i++) await page.$$eval('.product img',(a,index)=>a[index].scrollIntoView({block:'nearest'}),i);
+        for (let i=0;i<4;i++) await page.$$eval('.product img',(a,index)=>a[index].scrollIntoView({block:'nearest'}),i);
         await page.waitForFunction(()=>[...document.querySelectorAll('.product img')].every(i=>i.naturalWidth===480&&i.naturalHeight===480),{timeout:5000});
         console.log(JSON.stringify({label,grid:top.grid,groups:top.groups,dimensions:top.viewport,noHorizontalOverflow:!top.clipped,keyboardFocus,jump,photos:'dimension-matched mocks',buttons:top.buttons}));
       } finally {await ctx.close();}

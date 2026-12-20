@@ -78,9 +78,10 @@
       var value = function (name) { var field = form.elements[name]; return field ? String(field.value).trim() : ''; };
       var name = value('name'), email = value('email'), business = value('business'), message = value('message');
       ['name', 'email', 'business', 'message'].forEach(function (name) { if (form.elements[name]) form.elements[name].removeAttribute('aria-invalid'); });
-      var invalid = !name || name.length > 100 ? 'name' : !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || email.length > 254 || (form.elements.email.validity && form.elements.email.validity.typeMismatch) ? 'email' : business.length > 150 || (form.elements.business && form.elements.business.required && !business) ? 'business' : message.length > 2000 ? 'message' : null;
+      var messageMissing = form.elements.message && form.elements.message.required && !message;
+      var invalid = !name || name.length > 100 ? 'name' : !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || email.length > 254 || (form.elements.email.validity && form.elements.email.validity.typeMismatch) ? 'email' : business.length > 150 || (form.elements.business && form.elements.business.required && !business) ? 'business' : messageMissing || message.length > 2000 ? 'message' : null;
       if (invalid) {
-        var messages = { name: 'Please add your name using 100 characters or fewer.', email: 'Please add a valid email address.', business: 'Please check your business name. It can contain up to 150 characters.', message: 'Please shorten your message to 2,000 characters or fewer.' };
+        var messages = { name: 'Please add your name using 100 characters or fewer.', email: 'Please add a valid email address.', business: 'Please check your business name. It can contain up to 150 characters.', message: messageMissing ? 'Please add the public link.' : 'Please shorten your message to 2,000 characters or fewer.' };
         form.elements[invalid].setAttribute('aria-invalid', 'true');
         say(messages[invalid], false);
         form.elements[invalid].focus();

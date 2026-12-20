@@ -1,0 +1,5 @@
+{
+  "live": ["wilmington-nc"],
+  "schema": "schema.json",
+  "note": "Add a destination by creating destinations/<slug>.json that matches schema.json, then point a page at it with data-destination. Do not publish a public destination page until that market is approved."
+}
