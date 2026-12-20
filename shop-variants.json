@@ -7249,5 +7249,93 @@
     "image": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/03-book20-figures-and-ledgers-2880x1620.jpg"
    }
   ]
+ },
+ "wilmington-beaches-boating-fishing-almanac-2027": {
+  "options": [
+   {
+    "name": "Title",
+    "values": [
+     "Default Title"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "id": 49315418505300,
+    "title": "Default Title",
+    "options": [
+     "Default Title"
+    ],
+    "price": 14.99,
+    "available": true,
+    "image": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/01-cover-tablet-phone.jpg"
+   }
+  ]
+ },
+ "wilmington-beaches-coastal-field-guide-2027": {
+  "options": [
+   {
+    "name": "Title",
+    "values": [
+     "Default Title"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "id": 49315418538068,
+    "title": "Default Title",
+    "options": [
+     "Default Title"
+    ],
+    "price": 14.99,
+    "available": true,
+    "image": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/01-cover-tablet-phone_6fbdf600-2a55-47a0-9f85-98665aed7d22.jpg"
+   }
+  ]
+ },
+ "ultimate-wilmington-christmas-guide-2026": {
+  "options": [
+   {
+    "name": "Title",
+    "values": [
+     "Default Title"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "id": 49315418701908,
+    "title": "Default Title",
+    "options": [
+     "Default Title"
+    ],
+    "price": 14.99,
+    "available": true,
+    "image": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/01-cover-tablet-phone_c0b85822-ca0e-4b1a-bc72-2734f1e768ac.jpg"
+   }
+  ]
+ },
+ "ultimate-wilmington-new-years-guide-2026-27": {
+  "options": [
+   {
+    "name": "Title",
+    "values": [
+     "Default Title"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "id": 49315418734676,
+    "title": "Default Title",
+    "options": [
+     "Default Title"
+    ],
+    "price": 14.99,
+    "available": true,
+    "image": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/01-cover-tablet-phone_ca3cc34b-ad21-49eb-bb6d-8041dec79e74.jpg"
+   }
+  ]
  }
 }
