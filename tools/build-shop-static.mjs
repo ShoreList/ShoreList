@@ -46,13 +46,13 @@ const collections = BLOCKS.filter((b) => cat.collections.some((c) => c.id === b.
 // ShoreList. Shown as its own section on /shop after the Originals, never as an Originals collection tile.
 const house = Array.isArray(houseBook.items) ? houseBook.items : [];
 const houseById = new Map(house.map((i) => [i.id, i]));
-const HOUSE_BAND = ['ciragan-turkish-towel-neutral-cotton-linen', 'ahlat-cotton-linen-towel', 'surf-poncho-changing-robe-lightweight-turkish-towel', 'navy-blue-gray-seafoam-five-stripe-rope-basket'];
+const HOUSE_BAND = ['the-club', 'waterproof-floating-backpack-dry-bag-ocean-blue', 'porto-outdoor-club-chair-and-acacia-side-table-set-teak-and-beige', 'contemporary-rattan-table-lamp-with-linen-shade-natural-matte-black-white'];
 const houseHandle = (u) => (String(u || '').match(/\/products\/([a-z0-9-]+)/i) || [])[1] || '';
 const houseRooms = (houseBook.rooms || []).filter((r) => house.some((i) => i.room === r.id));
 // a group shows only when it has pieces
 const houseGroups = (houseBook.groups || []).map((g) => ({ ...g, n: house.filter((i) => houseRooms.some((r) => r.id === i.room && (r.group || 'beach-house') === g.id)).length })).filter((g) => g.n);
 // Name only the kinds of piece Gear and Home really carries, so the copy never lists retired items.
-const HOUSE_KINDS = [[/turkish towel/i, 'Turkish towels', 'a Turkish towel'], [/poncho/i, 'surf changing ponchos', 'a surf changing poncho'], [/throw/i, 'throws', 'a throw'], [/pillow/i, 'pillows', 'a pillow'], [/lamp/i, 'lamps', 'a lamp'], [/basket/i, 'rope baskets', 'a rope basket'], [/tote/i, 'beach totes', 'a beach tote'], [/snorkel/i, 'snorkel sets', 'a snorkel set'], [/backpack/i, 'dry backpacks', 'a dry backpack'], [/opener/i, 'bottle openers', 'a bottle opener']];
+const HOUSE_KINDS = [[/turkish(?: beach)? towel|cabana|waffle|the club/i, 'beach towels', 'a beach towel'], [/poncho|cover up/i, 'beach cover ups', 'a beach cover up'], [/throw/i, 'throws', 'a throw'], [/pillow/i, 'pillows', 'a pillow'], [/lantern/i, 'lanterns', 'a lantern'], [/lamp/i, 'lamps', 'a lamp'], [/hammock/i, 'hammocks', 'a hammock'], [/beach chair|club chair/i, 'chairs', 'a chair'], [/mirror/i, 'wall mirrors', 'a wall mirror'], [/tray|runner/i, 'table linens and trays', 'a tray or runner'], [/basket/i, 'baskets', 'a basket'], [/tote/i, 'totes', 'a tote'], [/snorkel/i, 'snorkel sets', 'a snorkel set'], [/backpack|dry bag/i, 'dry bags', 'a dry bag'], [/surfboard/i, 'surfboard bags', 'a surfboard bag'], [/cooler bag/i, 'cooler bags', 'a cooler bag'], [/opener/i, 'bottle openers', 'a bottle opener']];
 const houseKinds = HOUSE_KINDS.map(([re, many, one]) => { const n = house.filter((i) => re.test(i.name || '')).length; return n ? (n > 1 ? many : one) : ''; }).filter(Boolean);
 const andList = (a) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`);
 const houseWhat = houseKinds.length ? `: ${andList(houseKinds)}` : '';
@@ -115,7 +115,8 @@ const HOME = ['carolina-beach-lifeguard-stand-embroidered-crewneck-sweatshirt', 
 const homeBand = `<ul class="hx-shop-grid">${HOME.map((i) => `<li><a href="/shop/${esc(i.town || 'wilmington')}"><span class="hx-shop-ph"><img src="${esc(sized(i.studio || i.img, 800))}" alt="${esc(i.alt || i.name)}" loading="lazy" decoding="async" width="800" height="1000"/></span><span class="hx-shop-n">${esc(splitName(i.name))}</span></a></li>`).join('')}</ul>`;
 const put = (name, body) => { html = html.replace(new RegExp(`(<!--SHOP-STATIC:${name}-->)[\\s\\S]*?(<!--/SHOP-STATIC:${name}-->)`), (_, a, z) => `${a}\n${body}\n${z}`); };
 // Shop by category: a link per live category page (tools/shop-categories.mjs); empty categories never show.
-const catLinks = liveCategories().map((c) => `<a href="/shop/${esc(c.id)}">${esc(c.short)}</a>`).join('');
+const SHOP_NAV = ['apparel', 'beach-gear', 'surf', 'bags', 'coastal-home-decor', 'gifts', 'christmas'];
+const catLinks = SHOP_NAV.map((id) => liveCategories().find((c) => c.id === id)).filter(Boolean).map((c) => `<a href="/shop/${esc(c.id)}">${esc(c.short)}</a>`).join('');
 if (html.includes('<!--SHOP-STATIC:cats-->')) put('cats', catLinks ? `<nav class="shop-cats" aria-label="Shop by category"><span>Shop by</span>${catLinks}</nav>` : '');
 put('collections', `<div class="cblocks" id="cblocks">${collections.join('')}</div>`);
 put('wbfeat', wbCards.join('\n'));
