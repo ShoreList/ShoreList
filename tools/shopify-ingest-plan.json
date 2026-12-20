@@ -430,6 +430,60 @@
    ]
   },
   {
+   "shelf": "wilmington",
+   "town": "wilmington",
+   "collection": "books",
+   "type": "books",
+   "digital": true,
+   "cta": "Add to cart",
+   "scenes": [
+    "history"
+   ],
+   "imgIndex": 3,
+   "studioIndex": 0,
+   "handle": "politics-power-historic-figures-wilmington-cape-fear",
+   "name": "Politics, Power and Historic Figures of Wilmington and the Cape Fear: Statesmen, Jurists and Civic Leaders",
+   "alt": "Politics, Power and Historic Figures of Wilmington and the Cape Fear by RJ Brideau, cover and interior pages",
+   "meta": "A digital history of the statesmen, jurists and civic leaders of Wilmington and the Cape Fear, from Declaration signer William Hooper and Justice Alfred Moore to Abraham Galloway, the 1898 coup and modern Wilmington elections. EPUB and a print-ready 6x9 PDF. Download after checkout.",
+   "about": "Politics, Power and Historic Figures of Wilmington and the Cape Fear: Statesmen, Jurists and Civic Leaders is a digital book from ShoreList by RJ Brideau. It traces three centuries of the statesmen, jurists, reformers and civic leaders who shaped the Lower Cape Fear from 1726 to 2026, from Declaration signer William Hooper, Justice Alfred Moore and Gov. Edward Bishop Dudley to Abraham Galloway, Rose O'Neal Greenhow, the 1898 coup, Henry Bacon, Minnie Evans and modern Wilmington elections. Its 13 researched chapters draw on state archives, federal congressional and judicial directories, official municipal records and contemporary reporting. It includes 10 public-domain archival portraits and photos from the Library of Congress, State Archives of NC and Musee d'Orsay, 8 quick-reference boxes with officeholder ledgers, historical timelines and a civic walking guide, and 248 numbered endnotes with 77 dated sources. The 6x9 interior is 101 pages. You get an EPUB ebook and a print-ready 6x9 PDF. Both files download after checkout.",
+   "gallery": [
+    {
+     "file": "03-book19-cover-and-pages.jpg",
+     "alt": "Politics, Power and Historic Figures of Wilmington and the Cape Fear by RJ Brideau, cover and interior pages"
+    },
+    {
+     "file": "00-book19-cover-flat.png",
+     "alt": "Front cover of Politics, Power and Historic Figures of Wilmington and the Cape Fear by RJ Brideau, a neoclassical columned courthouse lit at dusk beside a wet brick street and the river"
+    },
+    {
+     "file": "01-book19-hero-2880x1620.jpg",
+     "alt": "Politics, Power and Historic Figures of Wilmington and the Cape Fear, front cover beside the book's contents and source counts"
+    },
+    {
+     "file": "02-book19-inside-pages-2880x1620.jpg",
+     "alt": "Politics, Power and Historic Figures of Wilmington and the Cape Fear, interior pages with the Chapter 2 archival portrait of William Hooper"
+    }
+   ],
+   "facts": [
+    [
+     "Format",
+     "EPUB ebook and a print-ready 6x9 PDF, 101 pages"
+    ],
+    [
+     "Sources",
+     "248 numbered endnotes and 77 dated sources"
+    ],
+    [
+     "Figures",
+     "10 public-domain archival portraits and photos and 8 quick-reference boxes"
+    ],
+    [
+     "1726",
+     "Colonel Maurice Moore founded Brunswick Town on the Lower Cape Fear in 1726."
+    ]
+   ]
+  },
+  {
    "handle": "brown-pelican-carolina-coast-printed-garment-dyed-tee",
    "shelf": "carolina-beach",
    "collection": "local-icons",

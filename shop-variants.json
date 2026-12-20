@@ -7205,5 +7205,27 @@
     "image": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/03-book18-cover-and-pages.jpg"
    }
   ]
+ },
+ "politics-power-historic-figures-wilmington-cape-fear": {
+  "options": [
+   {
+    "name": "Title",
+    "values": [
+     "Default Title"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "id": 49306702151764,
+    "title": "Default Title",
+    "options": [
+     "Default Title"
+    ],
+    "price": 13.99,
+    "available": true,
+    "image": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/03-book19-cover-and-pages.jpg"
+   }
+  ]
  }
 }
