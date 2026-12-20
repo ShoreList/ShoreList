@@ -104,9 +104,10 @@
    "url": "https://shorelist.myshopify.com/products/oversized-striped-turkish-beach-towel",
    "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/d156d41b-d4a1-4a3a-8b6c-074b0cff156d.jpg?v=1797697226",
    "alt": "Charcoal and white striped beach towel with knotted fringe, folded on white",
-   "meta": "A flat woven striped beach towel, 39 x 71 in, with knotted fringe. Six colorways. Packs flat for the sand, the boat or the porch.",
+   "meta": "A flat woven striped beach towel, 39 x 71 in, with knotted fringe. Packs flat for the sand, the boat or the porch.",
    "price": 68,
    "variantCount": 6,
+   "purchaseHold": true,
    "gallery": [
     {
      "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/9600cc31-b449-48b0-ba10-15dbe2654e04.jpg?v=1797697226",
@@ -144,17 +145,13 @@
      "Flat woven, about 14 oz, with knotted fringe on both ends"
     ],
     [
-     "Colors",
-     "Harbor Blue Stripe, Sea Pine Green Stripe, Coral Stripe, Driftwood Charcoal Stripe, Sunlit Gold Stripe, Terracotta Sunset Stripe"
-    ],
-    [
      "Ships",
      "From a US warehouse"
     ]
    ],
    "store": "shopify",
    "added": "2026-12-19",
-   "about": "This oversized striped beach towel is flat woven, about 39 x 71 in, with knotted tassel fringe on both ends. It packs flatter than terry cloth and is meant for a beach chair, a boat deck or a dock after a swim. Six colorways are listed on the live product: Harbor Blue Stripe, Sea Pine Green Stripe, Coral Stripe, Driftwood Charcoal Stripe, Sunlit Gold Stripe and Terracotta Sunset Stripe. Choose the color on this page before you add it to the bag. The gallery shows the six towel photos from the live listing. The cloth is light, about 14 oz, so it rolls into a weekend tote and shakes free of sand more easily than a thick terry towel. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from a US warehouse. Free US shipping applies on orders of $75 or more, Gear and Home included."
+   "about": "This oversized striped beach towel is flat woven, about 39 x 71 in, with knotted tassel fringe on both ends. It packs flatter than terry cloth and is meant for a beach chair, a boat deck or a dock after a swim. The gallery shows listing photos while the supplier verifies which stripe colors match the order options. The cloth is light, about 14 oz, so it rolls into a weekend tote and shakes free of sand more easily than a thick terry towel. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from a US warehouse."
   },
   {
    "id": "coastal-wood-galvanized-hurricane-lantern",
