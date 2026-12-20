@@ -37,44 +37,21 @@ window.addEventListener('load',function(){
 <link rel="stylesheet" href="/store-pages.css"/>
 <script src="/site-header.js" data-sl-src="/site-header.js" defer></script>
 <script data-idle="/luxe.js"></script>
-
-<style id="size-ocean-local">
-/* Size Guide only: ocean chrome on controls, opaque sizing content. */
-.sl-size-screen .sz-hero{padding-top:clamp(28px,5vw,65px);padding-bottom:clamp(24px,4vw,54px);background:#102d44;background-image:linear-gradient(117deg,#163c50,#102d44 53%,#0e1f33)}
-.sl-size-screen .sz-hero::before,.sl-size-screen .sz-hero::after{display:none}
-.sl-size-screen .sz-jumps{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
-.sl-size-screen .sz-jumps a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:7px 12px;border:1px solid #79aeb3;border-radius:999px;background:#17384c;color:#f4f1ea;text-decoration:none;font-size:.91rem;line-height:1.25}
-.sl-size-screen .sz-jumps a:first-child{background:#b9dede;border-color:#b9dede;color:#0e1f33;font-weight:700}
-.sl-size-screen .sz-jumps a:active{text-decoration:underline;text-underline-offset:3px}
-.sl-size-screen .sz-jumps a:focus-visible{outline:2px solid #f4f1ea;outline-offset:3px}
-.sl-size-screen :is(#fit-measure,#crewneck-chart,#fit-questions){scroll-margin-top:96px}
-.sl-size-screen :is(#fit-measure,#crewneck-chart,#fit-questions):target{text-decoration:underline;text-decoration-thickness:.09em;text-underline-offset:.18em;text-decoration-color:#347481}
-.sl-size-screen .tp-tbl{max-width:100%;padding:9px 12px;border:1px solid #83a8aa;border-radius:14px;background:#fffdf6}
-.sl-size-screen .tp-tbl:focus-visible{outline:2px solid #164c57;outline-offset:3px}
-.sl-size-screen .tp-tbl caption{color:#0e1f33}
-.sl-size-screen .tp-tbl thead th{color:#204456}
-@media(max-width:390px){.sl-size-screen .tp-tbl{padding-inline:4px}.sl-size-screen .tp-tbl :is(th,td){padding-inline:5px}.sl-size-screen .tp-tbl thead th{letter-spacing:.03em}}
-@media(hover:hover) and (pointer:fine){.sl-size-screen .sz-jumps a:hover{text-decoration:underline;text-underline-offset:3px;border-color:#b9dede}}
-@media(prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine){.sl-size-screen .sz-jumps [aria-hidden="true"]{transition:transform 140ms ease-out}.sl-size-screen .sz-jumps a:hover [aria-hidden="true"]{transform:translateY(2px)}}
-@media(prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active){.sl-size-screen .sz-hero{background:#0e1f33}.sl-size-screen .sz-jumps a:not(:first-child){background:#0e1f33;border-color:#f4f1ea}}
-@media(forced-colors:active){.sl-size-screen .sz-jumps a:first-child{border:2px solid ButtonText}.sl-size-screen .tp-tbl{border:1px solid CanvasText}}
-</style>
 </head>
-<body class="ev-page sl-size-screen">
+<body class="ev-page">
 <a class="skip-link" href="#main">Skip to content</a>
 <nav class="ev-nav" aria-label="Primary"><a class="nav-logo" href="/" aria-label="ShoreList home">Shore<span>List</span></a><div class="nav-right"><a href="/shop">Shop</a><a href="/events">Events</a><a href="/things-to-do">Things to Do</a><a class="nav-book" href="/things-to-do">Book Experiences</a></div></nav>
 <main id="main">
-<header class="ev-hero ev-hero-sub sz-hero">
+<header class="ev-hero ev-hero-sub">
   <div class="ev-wrap">
     <p class="ev-eye"><i></i>Size guide</p>
     <h1>Fit, <em>measured</em></h1>
     <p class="ev-lede">Every piece is made to order, so the right size matters. Here are the real numbers where we have them, and a straight answer where we do not.</p>
-    <nav class="sz-jumps" aria-label="Size guide shortcuts"><a href="#crewneck-chart">Crewneck size chart <span aria-hidden="true">&#8595;</span></a><a href="#fit-measure">How to measure <span aria-hidden="true">&#8595;</span></a><a href="#fit-questions">Other fits <span aria-hidden="true">&#8595;</span></a></nav>
   </div>
 </header>
 <section id="events-feed" aria-label="Size guide">
 <div class="ef-in"><div class="tp-in">
-<h2 id="fit-measure" tabindex="-1">How to measure</h2>
+<h2>How to measure</h2>
 <p>The most reliable method is also the least glamorous. Lay a crewneck or sweatshirt you already like flat on a bed, and measure it the way the chart does.</p>
 <ul>
 <li><strong>Chest, flat.</strong> Straight across the chest, one inch below the underarm seam.</li>
@@ -82,7 +59,7 @@ window.addEventListener('load',function(){
 </ul>
 <p>Match those numbers to the chart. If you land between two sizes, choose by the garment you love, not by the size on its tag.</p>
 
-<h2 id="crewneck-chart" tabindex="-1">Embroidered crewnecks</h2>
+<h2>Embroidered crewnecks</h2>
 <p>These are garment measurements: the piece laid flat, not your body. Chest, around is simply the flat width doubled, so you can compare it to a tape measure worn around the chest with room to move.</p>
 <div class="tp-tbl" role="region" aria-label="Size chart, scrolls sideways on small screens" tabindex="0"><table>
 <caption>Embroidered crewnecks, garment measurements in inches</caption>
@@ -99,7 +76,7 @@ window.addEventListener('load',function(){
 <p class="tp-note">Allow about an inch either way. The pieces are garment-dyed, which means they are dyed after they are sewn, so color and size both move a little from one piece to the next.</p>
 <p class="tp-src">This chart is for the four embroidered crewnecks. If a product page shows its own size information, that page wins.</p>
 
-<h2 id="fit-questions" tabindex="-1">Everything else</h2>
+<h2>Everything else</h2>
 <p>Corduroy caps, cuffed beanies, printed tees, totes and beach gear do not have a chart here yet. We would rather leave a gap than print a number we could not source to the maker. Sizing for each piece is shown on its product page.</p>
 <p>If it is not there, or you are deciding between two sizes, write to us with the piece and your usual size, and we will answer with what we can confirm.</p>
 <p><a class="tp-mail" href="mailto:rj@shorelist.net?subject=Fit%20question">Ask about fit: rj@shorelist.net</a></p>

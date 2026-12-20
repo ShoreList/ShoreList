@@ -9,10 +9,36 @@ import { pathToFileURL } from 'node:url';
 const root = path.join(import.meta.dirname, '..');
 const STORE = 'https://shorelist.myshopify.com';
 
+function waitMs(header, attempt) {
+  const backoff = Math.min(20000, 1000 * 2 ** attempt);
+  const raw = String(header || '').trim();
+  if (/^\d+$/.test(raw)) return Math.min(60000, Number(raw) * 1000);
+  const when = Date.parse(raw);
+  if (raw && !Number.isNaN(when)) return Math.min(60000, Math.max(0, when - Date.now()));
+  return backoff;
+}
+
+async function fetchCatalogPage(page) {
+  const url = `${STORE}/products.json?limit=250&page=${page}`;
+  let last = '';
+  for (let attempt = 0; attempt < 5; attempt++) {
+    const response = await fetch(url, {
+      headers: { 'User-Agent': 'ShoreList-handle-check' },
+      signal: AbortSignal.timeout(30000),
+    });
+    if (response.status !== 429) return response;
+    const wait = waitMs(response.headers.get('retry-after'), attempt);
+    await response.body?.cancel();
+    last = '429';
+    if (attempt < 4) await new Promise((ok) => setTimeout(ok, wait));
+  }
+  throw new Error(`products.json page ${page} returned ${last}`);
+}
+
 export async function loadProducts() {
   const products = [];
   for (let page = 1; page <= 8; page++) {
-    const response = await fetch(`${STORE}/products.json?limit=250&page=${page}`, { signal: AbortSignal.timeout(30000) });
+    const response = await fetchCatalogPage(page);
     if (!response.ok) throw new Error(`products.json page ${page} returned ${response.status}`);
     const body = await response.json();
     if (!body.products?.length) break;

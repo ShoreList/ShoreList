@@ -1,0 +1,125 @@
+/* Shared visibility tools for /business and /advertise.
+   Frosted Harbor Navy glass on sunlit coast photography. Sailcloth type, Dune Sand prices. */
+
+.sl-proof-band{background:#f4f1ea;color:#0e1f33}
+.sl-proof-band .sb-wrap{padding-top:clamp(28px,4vw,48px);padding-bottom:clamp(8px,2vw,20px)}
+.sl-proof-band .sf-proof{max-width:none;margin:0}
+
+.sl-matcher{scroll-margin-top:88px}
+.sl-matcher-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px 48px;align-items:end;margin-bottom:28px}
+.sl-matcher-head p{margin:0;max-width:52ch;line-height:1.65}
+.sl-toggle{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.sl-toggle button{min-height:48px;padding:10px 18px;border-radius:999px;border:1px solid rgba(14,31,51,.28);background:transparent;color:#0e1f33;font:inherit;font-size:.92rem;font-weight:500;cursor:pointer;text-align:center}
+.sl-toggle button[aria-pressed="true"]{background:#0e1f33;border-color:#0e1f33;color:#f4f1ea}
+.sl-toggle button:focus-visible{outline:2px solid #9fc3b8;outline-offset:3px}
+
+.sl-tier-grid{display:grid;grid-template-columns:1fr;gap:18px}
+.sl-tier{position:relative;isolation:isolate;display:flex;flex-direction:column;gap:12px;min-width:0;padding:clamp(20px,2.4vw,28px);border-radius:18px;color:#f4f1ea;background:linear-gradient(165deg,rgba(23,48,73,.94),rgba(8,22,38,.96));border:1px solid rgba(159,195,184,.38);box-shadow:inset 0 1px rgba(255,255,255,.14),0 28px 60px -36px rgba(8,22,38,.85)}
+.sl-tier h3{margin:0;font-family:"Libre Caslon Display",Georgia,serif;font-weight:400;font-size:clamp(1.7rem,2.4vw,2.15rem);line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+.sl-tier-kicker,.sl-flag{margin:0;font-family:"DM Mono",ui-monospace,monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#9fc3b8}
+.sl-flag{display:inline-flex;align-items:center;min-height:28px;width:max-content;padding:0 10px;border-radius:999px;border:1px solid rgba(217,199,163,.7);color:#d9c7a3}
+.sl-tier.is-complete{border-color:rgba(217,199,163,.72);box-shadow:inset 0 1px rgba(255,255,255,.16),0 0 0 1px rgba(217,199,163,.25),0 32px 70px -36px rgba(8,22,38,.9)}
+.sl-tier-for{margin:0;color:#d5e0dc;line-height:1.55}
+.sl-tier-price{margin:4px 0 0;font-family:"Libre Caslon Display",Georgia,serif;font-size:clamp(2.6rem,4vw,3.4rem);line-height:.95;letter-spacing:-.03em;color:#d9c7a3}
+.sl-tier-price small{display:block;margin-top:8px;font-family:"DM Sans",system-ui,sans-serif;font-size:.84rem;letter-spacing:0;color:#c9d8d6}
+.sl-tier ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.sl-tier li{position:relative;padding-left:22px;line-height:1.45;font-size:.95rem}
+.sl-tier li::before{content:"";position:absolute;left:1px;top:.55em;width:10px;height:6px;border-left:1.5px solid #9fc3b8;border-bottom:1.5px solid #9fc3b8;transform:rotate(-45deg)}
+.sl-tier .sb-button{margin-top:auto;border-radius:999px;background:#f4f1ea;border-color:#f4f1ea;color:#0e1f33;width:100%}
+.sl-tier .sb-button:hover{background:#d9c7a3;border-color:#d9c7a3;color:#0e1f33}
+.sl-tier-fine{margin:0;font-size:.82rem;line-height:1.5;color:#c9d8d6}
+.sl-tier-fine a{color:inherit}
+
+.sl-compare{display:none}
+.sl-compare table{width:100%;border-collapse:collapse;margin-top:28px;font-size:.95rem}
+.sl-compare th,.sl-compare td{text-align:left;vertical-align:top;padding:16px 14px;border-bottom:1px solid rgba(14,31,51,.12);line-height:1.5}
+.sl-compare th{font-family:"Libre Caslon Display",Georgia,serif;font-weight:400;font-size:1.25rem}
+.sl-compare caption{caption-side:bottom;text-align:left;padding-top:12px;font-size:.84rem;color:#3d5560}
+.sl-compare .sl-compare-price{color:#8a5a3b;font-weight:500;white-space:nowrap}
+
+.sl-vis{position:relative;isolation:isolate;color:#f4f1ea;background:#081626 center/cover no-repeat;background-image:linear-gradient(180deg,rgba(8,22,38,.9),rgba(8,22,38,.82)),url("/img/hero/sl-wb-aerial2-1920.webp")}
+.sl-vis .sb-kicker{color:#9fc3b8}
+.sl-vis-grid{display:grid;grid-template-columns:1fr;gap:22px;margin-top:28px}
+.sl-panel{padding:clamp(18px,2.4vw,28px);border-radius:18px;background:linear-gradient(160deg,rgba(28,54,77,.78),rgba(10,24,40,.84));border:1px solid rgba(244,241,234,.18);box-shadow:inset 0 1px rgba(255,255,255,.12),0 24px 60px -32px rgba(0,0,0,.65);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%)}
+.sl-business .sl-panel h2,.sl-business .sl-panel h3{font-family:"Libre Caslon Display",Georgia,serif;font-weight:400;letter-spacing:-.02em;color:#f4f1ea}
+.sl-business .sl-panel h2{margin:0 0 8px;font-size:clamp(1.7rem,2.6vw,2.15rem);line-height:1.08;max-width:22ch}
+.sl-business .sl-panel .sb-button{border-radius:999px;background:#f4f1ea;border-color:#f4f1ea;color:#0e1f33}
+.sl-business .sl-panel .sb-button:hover{background:#d9c7a3;border-color:#d9c7a3;color:#0e1f33}
+.sl-panel h3{margin:18px 0 8px;font-size:1.35rem}
+.sl-panel p{line-height:1.6}
+.sl-vis-note{margin:14px 0 0;font-size:.84rem;line-height:1.55;color:#c9d8d6}
+.sl-vis fieldset{border:0;margin:0 0 16px;padding:0;min-width:0}
+.sl-vis legend{padding:0;margin-bottom:8px;font-size:.9rem;font-weight:500}
+.sl-choice{display:flex;flex-wrap:wrap;gap:8px}
+.sl-choice label{position:relative}
+.sl-choice input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.sl-choice span{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(244,241,234,.28);color:#d5e0dc;font-size:.88rem}
+.sl-choice input:checked+span{background:#f4f1ea;border-color:#f4f1ea;color:#0e1f33}
+.sl-choice input:focus-visible+span{outline:2px solid #9fc3b8;outline-offset:3px}
+.sl-field{display:block;margin:0 0 16px;font-size:.9rem;font-weight:500}
+.sl-field input[type="number"],.sl-field input[type="text"],.sl-field input[type="email"]{display:block;width:100%;margin-top:6px;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid rgba(244,241,234,.28);background:rgba(244,241,234,.06);color:#f4f1ea;font:inherit;font-weight:400}
+.sl-field input:focus-visible{outline:2px solid #9fc3b8;outline-offset:2px}
+.sl-range{display:flex;align-items:center;gap:12px;margin-top:8px}
+.sl-range input[type="range"]{flex:1;min-height:44px;accent-color:#d9c7a3}
+.sl-range output{min-width:3ch;font-family:"Libre Caslon Display",Georgia,serif;font-size:1.6rem;color:#d9c7a3}
+.sl-vis-out{display:grid;gap:12px;margin-top:8px}
+.sl-vis-stat{display:grid;gap:2px;margin:0;padding-top:10px;border-top:1px solid rgba(244,241,234,.14)}
+.sl-vis-num{font-family:"Libre Caslon Display",Georgia,serif;font-size:clamp(2rem,4vw,2.8rem);line-height:1;color:#d9c7a3;font-variant-numeric:tabular-nums}
+.sl-vis-label,.sl-vis-why,.sl-vis-empty{color:#d5e0dc;font-size:.92rem;font-weight:400}
+.sl-vis-suggest{margin:0;font-size:1.05rem}
+.sl-vis-wins{margin:0;padding-left:1.1em;display:grid;gap:8px}
+.sl-vis-out .sb-button{border-radius:999px;background:#f4f1ea;color:#0e1f33;border-color:#f4f1ea;justify-self:start}
+.sl-q{margin:0 0 14px;padding:0;border:0}
+.sl-q legend{font-family:"Libre Caslon Display",Georgia,serif;font-size:1.15rem;font-weight:400;margin-bottom:8px}
+.sl-q label{display:flex;gap:10px;align-items:flex-start;min-height:44px;margin:0 0 6px;font-weight:400;line-height:1.4;cursor:pointer}
+.sl-q input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:#d9c7a3}
+
+.sl-report{background:#f4f1ea;color:#0e1f33}
+.sl-report-sheet{max-width:680px;margin-top:28px;padding:clamp(22px,3vw,36px);border-radius:18px;background:linear-gradient(180deg,#fbfaf6,#f3efe6);border:1px solid rgba(14,31,51,.12);box-shadow:0 30px 60px -40px rgba(14,31,51,.45)}
+.sl-report-sheet p{margin:0;padding:12px 0;border-top:1px solid rgba(14,31,51,.1);line-height:1.5}
+.sl-report-sheet strong{font-weight:500}
+.sl-report-mark{margin:0 0 8px;font-family:"DM Mono",ui-monospace,monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#8a5a3b}
+.sl-phases{display:grid;grid-template-columns:1fr;gap:16px;margin-top:28px}
+.sl-phase{padding:22px;border-radius:18px;background:#fffdf8;border:1px solid rgba(14,31,51,.1)}
+.sl-phase h3{margin:0 0 8px;font-family:"Libre Caslon Display",Georgia,serif;font-weight:400;font-size:1.45rem}
+.sl-phase p{margin:0;line-height:1.6}
+
+.sl-offer-bar{display:none}
+.sl-snapshot .bz-form{margin-top:22px}
+
+@media (min-width:800px){
+  .sl-tier-grid{grid-template-columns:1fr 1fr}
+  .sl-vis-grid{grid-template-columns:1.05fr .95fr;align-items:start}
+  .sl-phases{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (min-width:900px){
+  .sl-compare{display:block;overflow-x:auto}
+  html.js .sl-matcher:not(.is-month) [data-tier-group="once"],
+  html.js .sl-matcher.is-month [data-tier-group="month"]{box-shadow:inset 0 1px rgba(255,255,255,.18),0 0 0 1px rgba(217,199,163,.65),0 32px 70px -36px rgba(8,22,38,.9)}
+}
+.sl-future .sf-hero h1{max-width:14ch;font-size:clamp(2.45rem,4.6vw,4.15rem)}
+.sl-future .sf-hero .sl-ghost{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 22px;border-radius:999px;border:1px solid rgba(244,241,234,.5);color:#f4f1ea;text-decoration:none}
+.sl-future .sf-hero .sl-ghost:hover{background:rgba(244,241,234,.12);color:#f4f1ea}
+#packages,#snapshot,#faq,#how-it-works,#local-search,#planner,#enquire,#start{scroll-margin-top:96px}
+@media (max-width:899px){
+  .sl-future .sf-hero .sb-kicker{display:block;max-width:34ch}
+  .sl-matcher-head{grid-template-columns:1fr;gap:14px}
+  html.js .sl-matcher:not(.is-month) [data-tier-group="month"]{display:none}
+  html.js .sl-matcher.is-month [data-tier-group="once"]{display:none}
+  .sl-offer-bar{position:fixed;left:0;right:0;bottom:0;z-index:180;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(14,31,51,.96);border-top:1px solid rgba(217,199,163,.28);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+  .sl-offer-bar a{flex:1;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 10px;border-radius:999px;text-decoration:none;font-weight:500;text-align:center}
+  .sl-offer-bar a:first-child{background:#f4f1ea;color:#0e1f33}
+  .sl-offer-bar a:last-child{background:transparent;color:#f4f1ea;border:1px solid rgba(244,241,234,.45)}
+  body.sl-business{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+  body.sb-enquiry-in-view .sl-offer-bar,.sl-offer-bar.is-hidden{display:none}
+}
+@media (prefers-reduced-transparency:reduce){
+  .sl-panel,.sl-tier,.sl-offer-bar{-webkit-backdrop-filter:none;backdrop-filter:none}
+  .sl-panel{background:#10263c}
+}
+@media (forced-colors:active){
+  .sl-tier,.sl-panel,.sl-offer-bar{border:1px solid CanvasText}
+}
+@media print{
+  .sl-offer-bar,.sl-vis{display:none}
+}
