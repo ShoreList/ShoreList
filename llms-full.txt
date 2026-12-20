@@ -108,9 +108,9 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - ShoreList Books: Digital editions (EPUB and a 6x9 PDF) ready after checkout, and paperback editions in production. Wilmington and the beaches history, coastal guides and collectibles. https://shorelist.net/shop/books
 - Shop Christmas: 7 pieces: Coastal Christmas gifts from Wilmington NC and Wrightsville Beach: embroidered crewnecks, a beanie, framed prints and the Airlie Oak throw pillow https://shorelist.net/shop/christmas
 - Shop Azalea Festival: 5 pieces: Azalea Festival apparel and spring gifts for Wilmington NC: the Azalea and Camellia tees, and Airlie Oak tees, a tote and a framed print from ShoreList https://shorelist.net/shop/azalea-festival
-- Shop Summer: 26 pieces: Summer beach apparel and gear for Wrightsville Beach, Carolina Beach and Kure Beach: garment-dyed tees, caps, totes, can coolers, Turkish towels and tumblers https://shorelist.net/shop/summer
-- Shop Home Decor: 8 pieces: Coastal home decor for a Wilmington or Wrightsville Beach house: handwoven throws, pillows, a rattan lamp, rope baskets, framed prints, mugs and tea towels https://shorelist.net/shop/coastal-home-decor
-- Shop Winter Gear: 18 pieces: Winter coastal apparel from Wilmington NC: embroidered crewnecks, varsity hoodies, cuffed beanies, corduroy caps, alpaca throws and a surf poncho for cold water https://shorelist.net/shop/winter-gear
+- Shop Summer: 27 pieces: Summer beach apparel and gear for Wrightsville Beach, Carolina Beach and Kure Beach: garment-dyed tees, caps, totes, can coolers, Turkish towels and tumblers https://shorelist.net/shop/summer
+- Shop Home Decor: 10 pieces: Coastal home decor for a Wilmington or Wrightsville Beach house: handwoven throws, pillows, a rattan lamp, rope baskets, framed prints, mugs and tea towels https://shorelist.net/shop/coastal-home-decor
+- Shop Winter Gear: 18 pieces: Winter coastal apparel from Wilmington NC: embroidered crewnecks, cuffed beanies and corduroy caps https://shorelist.net/shop/winter-gear
 - Gifts under $50: Tees, caps, beanies, a tote and towels from Wilmington and Wrightsville Beach, priced under $50 https://shorelist.net/shop/collections/gifts-under-50
 - Rooted in Memory: The Gullah Geechee Vision of Jonathan Green: Greater Wilmington · Cameron Art Museum https://shorelist.net/events/rooted-in-memory-the-gullah-geechee-visi-2026-06-19.html
 - Enchanted Airlie: 5:30 PM · Greater Wilmington · Airlie Gardens https://shorelist.net/events/enchanted-airlie-2026-11-27.html
@@ -118,7 +118,6 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Holiday Light Spectacular at the Wilmington Railroad Museum: 6:30 PM · Downtown · Wilmington Railroad Museum https://shorelist.net/events/holiday-light-spectacular-at-the-wilming-2026-12-11.html
 - Miracle on 34th Street (Thalian Association Community Theatre): 7:30 PM · Downtown · Thalian Hall Main Stage https://shorelist.net/events/miracle-on-34th-street-thalian-associati-2026-12-11.html
 - Polar Express Reading with Santa: 3:30 PM · Downtown · Wilmington Railroad Museum https://shorelist.net/events/polar-express-reading-with-santa-2026-12-12.html
-- Kure Beach Holiday Whoobie Whatty: 6:00 PM · Kure Beach · Ocean Front Park and Pavilion https://shorelist.net/events/kure-beach-holiday-whoobie-whatty-2026-12-18.html
 - Holiday Story Time by the Sea: 11:00 AM · Kure Beach · Ocean Front Park and Pavilion https://shorelist.net/events/holiday-story-time-by-the-sea-2026-12-19.html
 - Home Alone in Concert (Wilmington Symphony Orchestra): 2:30 PM · Downtown · Wilson Center at Cape Fear Community College https://shorelist.net/events/home-alone-in-concert-wilmington-symphon-2026-12-19.html
 - Santa by the Sea: 5:00 PM · Carolina Beach · Carolina Beach Lake Park https://shorelist.net/events/santa-by-the-sea-2026-12-19.html
@@ -212,6 +211,16 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Daymark Blue Crab Crewneck: wilmington · $92 https://shorelist.net/shop/products/daymark-blue-crab-crewneck.html
 - Pirate History of Wilmington and the Cape Fear Coast: wilmington · $13.99 https://shorelist.net/shop/products/pirate-history-wilmington-cape-fear.html
 - Kure Beach Blue Crab Rope Cap: kure-beach · $47 https://shorelist.net/shop/products/the-blue-crab-rope-cap-kure-beach.html
+- Oversized Striped Turkish Beach Towel: Gear and Home · $68 https://shorelist.net/shop/products/oversized-striped-turkish-beach-towel.html
+- Coastal Wood and Galvanized Hurricane Lantern: Gear and Home · $92 https://shorelist.net/shop/products/coastal-wood-galvanized-hurricane-lantern.html
+- Blue and Cream Striped Two Person Hammock: Gear and Home · $168 https://shorelist.net/shop/products/blue-cream-striped-two-person-hammock.html
+- Woven Water Hyacinth Round Tray, 16 Inch: Gear and Home · $98 https://shorelist.net/shop/products/woven-water-hyacinth-round-tray.html
+- Round Rope Texture Wall Mirror, 23.6 Inch: Gear and Home · $128 https://shorelist.net/shop/products/round-rope-texture-wall-mirror.html
+- Round Natural Tone Wall Mirror, 31.5 Inch: Gear and Home · $188 https://shorelist.net/shop/products/round-natural-tone-wood-frame-wall-mirror.html
+- Blue Stripe Reclining Beach Chair: Gear and Home · $138 https://shorelist.net/shop/products/blue-stripe-reclining-beach-chair.html
+- Seagrass Lidded Basket Set, 2 Pieces: Gear and Home · $112 https://shorelist.net/shop/products/seagrass-lidded-basket-set.html
+- White Cotton Rope Storage Basket: Gear and Home · $88 https://shorelist.net/shop/products/white-cotton-rope-storage-basket.html
+- Round Mango Wood Serving Tray, 18 Inch: Gear and Home · $98 https://shorelist.net/shop/products/round-mango-wood-serving-tray.html
 
 ## Guides and answers by activity
 

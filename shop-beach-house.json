@@ -4,7 +4,7 @@
   {
    "id": "beach-house",
    "name": "The Beach House",
-   "blurb": "Throws, pillows, a lamp and baskets for a house near the water."
+   "blurb": "A lantern, wall mirrors and baskets for a house near the water."
   },
   {
    "id": "beach-towels",
@@ -19,12 +19,12 @@
   {
    "id": "beach-adventure",
    "name": "Beach and Adventure",
-   "blurb": "Snorkel sets, a floating dry backpack and a surf poncho for the beach, the boat and the water."
+   "blurb": "A hammock and a reclining beach chair for the porch, the sand and the boat."
   },
   {
    "id": "coastal-kitchen",
    "name": "Coastal Kitchen and Gifts",
-   "blurb": "Small pieces for the bar cart and the kitchen."
+   "blurb": "Serving trays for the bar cart and the kitchen."
   }
  ],
  "rooms": [
@@ -38,19 +38,19 @@
    "id": "lighting",
    "group": "beach-house",
    "name": "Lighting",
-   "blurb": "A woven rattan table lamp with a linen shade, for the hour after sunset."
+   "blurb": "A hurricane lantern with weathered wood and galvanized bands, for a covered porch or a table after sunset."
   },
   {
    "id": "baskets-storage",
    "group": "beach-house",
    "name": "Baskets and Storage",
-   "blurb": "Rope and seagrass baskets for towels, blankets and everything that comes in from the beach."
+   "blurb": "Seagrass and cotton rope baskets for towels, blankets and everything that comes in from the beach."
   },
   {
    "id": "towels-throws",
    "group": "beach-towels",
    "name": "Beach Towels",
-   "blurb": "Flat woven Turkish towels that dry fast, fold small and double as a light throw when the evening cools off."
+   "blurb": "A flat woven striped Turkish towel that packs flat for the sand, the boat and the porch."
   },
   {
    "id": "beach-bags",
@@ -80,10 +80,555 @@
    "id": "kitchen-gifts",
    "group": "coastal-kitchen",
    "name": "Coastal Kitchen and Gifts",
-   "blurb": "Small pieces for the bar cart and the kitchen counter, and easy to give."
+   "blurb": "Woven and mango wood trays for the coffee table, the counter and easy gifts."
+  },
+  {
+   "id": "mirrors",
+   "group": "beach-house",
+   "name": "Wall Mirrors",
+   "blurb": "Round wall mirrors for an entry, a bath vanity or a console."
+  },
+  {
+   "id": "porch-beach",
+   "group": "beach-adventure",
+   "name": "Hammocks and Beach Chairs",
+   "blurb": "A striped hammock for the porch and a reclining chair for the sand."
   }
  ],
- "items": [],
+ "items": [
+  {
+   "id": "oversized-striped-turkish-beach-towel",
+   "room": "towels-throws",
+   "name": "Oversized Striped Turkish Beach Towel",
+   "vendor": "",
+   "url": "https://shorelist.myshopify.com/products/oversized-striped-turkish-beach-towel",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/d156d41b-d4a1-4a3a-8b6c-074b0cff156d.jpg?v=1797697226",
+   "alt": "Charcoal and white striped beach towel with knotted fringe, folded on white",
+   "meta": "A flat woven striped beach towel, 39 x 71 in, with knotted fringe. Six colorways. Packs flat for the sand, the boat or the porch.",
+   "price": 68,
+   "variantCount": 6,
+   "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/9600cc31-b449-48b0-ba10-15dbe2654e04.jpg?v=1797697226",
+     "alt": "Blue and white striped beach towel with knotted fringe, folded on white",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/9bffddb0-6520-4bf1-adf7-115a71039dab.jpg?v=1797697226",
+     "alt": "Yellow and white striped beach towel with knotted fringe, folded on white",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/fbc5164a-c1d5-4270-84d1-c263c6d4495f.jpg?v=1797697226",
+     "alt": "Red and white striped beach towel with knotted fringe, folded on white",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/8b7f14c2-2d36-4c2a-98f5-d0a66154ca89.jpg?v=1797697226",
+     "alt": "Orange and white striped beach towel with knotted fringe, folded on white",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/307b18be-90ac-4361-95d8-3b08e256a8be.jpg?v=1797697226",
+     "alt": "Green and white striped beach towel with knotted fringe, laid flat on white",
+     "styled": false
+    }
+   ],
+   "facts": [
+    [
+     "Size",
+     "39 x 71 in"
+    ],
+    [
+     "Cloth",
+     "Flat woven, about 14 oz, with knotted fringe on both ends"
+    ],
+    [
+     "Colors",
+     "Harbor Blue Stripe, Sea Pine Green Stripe, Coral Stripe, Driftwood Charcoal Stripe, Sunlit Gold Stripe, Terracotta Sunset Stripe"
+    ],
+    [
+     "Ships",
+     "From a US warehouse"
+    ]
+   ],
+   "store": "shopify",
+   "added": "2026-12-19",
+   "about": "This oversized striped beach towel is flat woven, about 39 x 71 in, with knotted tassel fringe on both ends. It packs flatter than terry cloth and is meant for a beach chair, a boat deck or a dock after a swim. Six colorways are listed on the live product: Harbor Blue Stripe, Sea Pine Green Stripe, Coral Stripe, Driftwood Charcoal Stripe, Sunlit Gold Stripe and Terracotta Sunset Stripe. Choose the color on this page before you add it to the bag. The gallery shows the six towel photos from the live listing. The cloth is light, about 14 oz, so it rolls into a weekend tote and shakes free of sand more easily than a thick terry towel. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from a US warehouse. Free US shipping applies on orders of $75 or more, Gear and Home included."
+  },
+  {
+   "id": "coastal-wood-galvanized-hurricane-lantern",
+   "room": "lighting",
+   "name": "Coastal Wood and Galvanized Hurricane Lantern",
+   "vendor": "",
+   "url": "https://shorelist.myshopify.com/products/coastal-wood-galvanized-hurricane-lantern",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/ead2d043-14af-4c51-832c-de4ffd645181.jpg?v=1797697225",
+   "alt": "Hurricane lantern with weathered wood slats, galvanized bands, glass insert and a top handle",
+   "meta": "An 18.1 in hurricane lantern with weathered wood slats, galvanized iron bands, a clear glass insert and a carry handle. Candle not included.",
+   "price": 92,
+   "variantCount": 1,
+   "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/b5c26f8e-7459-4975-a5a3-411f986978a2.jpg?v=1797697226",
+     "alt": "The lantern on a porch floor against white shiplap, beside a bench and a plant",
+     "styled": false,
+     "fit": "cover",
+     "pos": "50% 45%"
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/a8349bca-4ecc-4ab1-89cb-0cddf7253d78.jpg?v=1797697225",
+     "alt": "The lantern on weathered porch boards beside greenery",
+     "styled": false,
+     "fit": "cover",
+     "pos": "50% 45%"
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/6ebe5b6e-58a6-4429-96fe-d072babf7e7b.jpg?v=1797697225",
+     "alt": "The lantern held by its top handle with a lit pillar candle inside",
+     "styled": false,
+     "fit": "cover",
+     "pos": "50% 45%"
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/ced706dd-c8a9-4d01-82b1-16f3a889f17e.jpg?v=1797697225",
+     "alt": "Top view of the lantern showing the clear glass insert and wood collar",
+     "styled": false
+    }
+   ],
+   "facts": [
+    [
+     "Size",
+     "9.5 x 9.5 x 18.1 in"
+    ],
+    [
+     "Weight",
+     "2.6 lb"
+    ],
+    [
+     "Materials",
+     "Weathered wood slats, galvanized iron bands, clear glass insert, metal carry handle"
+    ],
+    [
+     "Candle",
+     "Not included"
+    ],
+    [
+     "Ships",
+     "From a US warehouse"
+    ]
+   ],
+   "store": "shopify",
+   "added": "2026-12-19",
+   "about": "This hurricane lantern stands 18.1 in tall, with weathered wood slats banded in galvanized iron, a removable clear glass cylinder and a metal carry handle. The base is 9.5 in by 9.5 in, and the piece weighs 2.6 lb, so it can sit on a table or the floor. It is sized for a pillar candle or a flameless LED. The candle is not included. Use it on a covered porch, a dining table or an entry when the evening cools. The studio photo shows the lantern on white. Other photos show it on a porch and held by the handle. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from a US warehouse. Free US shipping applies on orders of $75 or more, Gear and Home included."
+  },
+  {
+   "id": "blue-cream-striped-two-person-hammock",
+   "room": "porch-beach",
+   "name": "Blue and Cream Striped Two Person Hammock",
+   "vendor": "",
+   "url": "https://shorelist.myshopify.com/products/blue-cream-striped-two-person-hammock",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/cdfc5a1b1bbb46b89b3aaaf9d8e36f3c.jpg?v=1797740817",
+   "alt": "Blue and cream striped hammock with wooden spreader bars and rope loops, on white",
+   "meta": "A two person hammock in blue and cream stripes, with wooden spreader bars. The stand and hanging hardware are not included.",
+   "price": 168,
+   "variantCount": 1,
+   "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/3ccc7852a5ea44d5870224858183a659.jpg?v=1797740817",
+     "alt": "Side view of the blue and cream striped hammock showing the wooden spreader bars",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/486b0d5b501c4c2fb442c7cdcd03bcff.jpg?v=1797740817",
+     "alt": "The striped hammock hung on a porch with a person reading",
+     "styled": false,
+     "fit": "cover",
+     "pos": "50% 45%"
+    }
+   ],
+   "facts": [
+    [
+     "Size",
+     "Overall 108 x 56 in; bed 77 x 55 in"
+    ],
+    [
+     "Capacity",
+     "400 lb"
+    ],
+    [
+     "Build",
+     "Quilted striped bed, wooden spreader bars, braided rope loops"
+    ],
+    [
+     "Not included",
+     "Hammock stand and hanging hardware"
+    ],
+    [
+     "Ships",
+     "From a US warehouse"
+    ]
+   ],
+   "store": "shopify",
+   "added": "2026-12-19",
+   "about": "This two person hammock has a quilted blue and cream striped bed, wooden spreader bars and braided rope loops. Overall size is 108 in long by 56 in wide. The bed itself is 77 in long by 55 in wide. Weight capacity is 400 lb. The hammock stand and hanging hardware are not included, so you need a stand, posts or trees and the hardware to hang it. The studio photos show the hammock on white. Another photo shows it hung on a porch. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from a US warehouse. Free US shipping applies on orders of $75 or more, Gear and Home included."
+  },
+  {
+   "id": "woven-water-hyacinth-round-tray",
+   "room": "kitchen-gifts",
+   "name": "Woven Water Hyacinth Round Tray, 16 Inch",
+   "vendor": "",
+   "url": "https://shorelist.myshopify.com/products/woven-water-hyacinth-round-tray",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/44e5faaba19d4c15b5b6381ae6227463.png?v=1797740850",
+   "alt": "Round woven water hyacinth tray with side handles, seen from above on white",
+   "meta": "A 16 in round tray woven from water hyacinth, with side handles and a removable clear acrylic insert.",
+   "price": 98,
+   "variantCount": 1,
+   "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/5bbdf830431141f49354fe91dbdf352c.png?v=1797740850",
+     "alt": "Angled view of the woven tray showing a side handle",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/b95540043da2412d90d9bcbea18e6b86.png?v=1797740850",
+     "alt": "The woven tray on a coffee table with books and a small plant",
+     "styled": false,
+     "fit": "cover",
+     "pos": "50% 45%"
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/702ef869f3b942b1ba40d804e0cc0ab6.png?v=1797740850",
+     "alt": "Close view of the woven handle and clear acrylic insert",
+     "styled": false
+    }
+   ],
+   "facts": [
+    [
+     "Size",
+     "Round, 16 in diameter"
+    ],
+    [
+     "Materials",
+     "Handwoven water hyacinth, removable clear acrylic insert"
+    ],
+    [
+     "Care",
+     "Wipe clean as needed"
+    ],
+    [
+     "Ships",
+     "From a US warehouse"
+    ]
+   ],
+   "store": "shopify",
+   "added": "2026-12-19",
+   "about": "This round tray is woven from natural water hyacinth, 16 in across, with cutout side handles. A clear acrylic insert lifts out for cleaning, which helps if the tray holds drinks or candles. Use it on a coffee table, an ottoman or a kitchen counter to gather books, glasses or small decor. Wipe it clean as needed. The lead photo shows the woven top on white. Other photos show the side handle, a styled table setting and the acrylic insert. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from a US warehouse. Free US shipping applies on orders of $75 or more, Gear and Home included."
+  },
+  {
+   "id": "round-rope-texture-wall-mirror",
+   "room": "mirrors",
+   "name": "Round Rope Texture Wall Mirror, 23.6 Inch",
+   "vendor": "",
+   "url": "https://shorelist.myshopify.com/products/round-rope-texture-wall-mirror",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/a65bc834-1bd8-4d98-bb56-1e0bcda852e4.jpg?v=1797740854",
+   "alt": "Round wall mirror with a rope texture frame above a bath vanity",
+   "meta": "A 23.6 in round wall mirror with a rope texture frame. Frame materials are metal, synthetic wood, and mirror.",
+   "price": 128,
+   "variantCount": 1,
+   "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/fe765383-0853-459f-a965-6492ab5734e3.jpg?v=1797740854",
+     "alt": "The round rope texture mirror leaning on a console with a vase and woven basket",
+     "styled": false,
+     "fit": "cover",
+     "pos": "50% 45%"
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/28ad5239-0c98-4dc9-abcc-9482a8a187fc.jpg?v=1797740854",
+     "alt": "The round rope texture mirror above a bath vanity beside a window",
+     "styled": false,
+     "fit": "cover",
+     "pos": "50% 45%"
+    }
+   ],
+   "facts": [
+    [
+     "Size",
+     "Round, 23.62 in diameter; frame depth about 0.98 in"
+    ],
+    [
+     "Materials",
+     "Metal, synthetic wood, and mirror"
+    ],
+    [
+     "Mounting",
+     "Designed for wall mounting"
+    ],
+    [
+     "Weight",
+     "About 8 lb"
+    ],
+    [
+     "Ships",
+     "From a US warehouse"
+    ]
+   ],
+   "store": "shopify",
+   "added": "2026-12-19",
+   "about": "This round wall mirror is 23.62 in across, with a rope texture frame in a warm natural tone. The listing states the frame materials as metal, synthetic wood, and mirror. Frame depth is about 0.98 in, and the piece weighs about 8 lb. It is designed for wall mounting in an entry, a bath or a living room. The photos show the mirror in rooms, not on a plain white sweep. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from a US warehouse. Free US shipping applies on orders of $75 or more, Gear and Home included. Contact ShoreList before any return, because Gear and Home returns depend on the maker.",
+   "fit": "cover",
+   "pos": "50% 40%"
+  },
+  {
+   "id": "round-natural-tone-wood-frame-wall-mirror",
+   "room": "mirrors",
+   "name": "Round Natural Tone Wall Mirror, 31.5 Inch",
+   "vendor": "",
+   "url": "https://shorelist.myshopify.com/products/round-natural-tone-wood-frame-wall-mirror",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/bc214c57-e122-4236-bfeb-021fdada363a.jpg?v=1797740858",
+   "alt": "Round wall mirror with a natural tone frame above a console, lamp and plants",
+   "meta": "A 31.5 in round wall mirror with a natural tone frame. Frame materials are metal, synthetic wood, and mirror.",
+   "price": 188,
+   "variantCount": 1,
+   "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/1cccc046-d72e-419b-afaa-93ecc3ec4477.jpg?v=1797740858",
+     "alt": "The round natural tone mirror on a white brick wall above a console",
+     "styled": false,
+     "fit": "cover",
+     "pos": "50% 45%"
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/ac9ecf6f-b01d-4ec4-97bb-d728ec33a601.jpg?v=1797740858",
+     "alt": "The round natural tone mirror above a wood bath vanity",
+     "styled": false,
+     "fit": "cover",
+     "pos": "50% 45%"
+    }
+   ],
+   "facts": [
+    [
+     "Size",
+     "Round, 31.50 in diameter; frame depth about 0.98 in"
+    ],
+    [
+     "Materials",
+     "Metal, synthetic wood, and mirror"
+    ],
+    [
+     "Mounting",
+     "Designed for wall mounting"
+    ],
+    [
+     "Weight",
+     "About 13 lb"
+    ],
+    [
+     "Ships",
+     "From a US warehouse"
+    ]
+   ],
+   "store": "shopify",
+   "added": "2026-12-19",
+   "about": "This large round wall mirror is 31.50 in across, with a smooth natural tone frame. The listing states the frame materials as metal, synthetic wood, and mirror. Frame depth is about 0.98 in, and the piece weighs about 13 lb. It is designed for wall mounting over a console, in an entry or above a bath vanity. The photos show the mirror in rooms, not on a plain white sweep. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from a US warehouse. Free US shipping applies on orders of $75 or more, Gear and Home included. Contact ShoreList before any return, because Gear and Home returns depend on the maker.",
+   "fit": "cover",
+   "pos": "50% 40%"
+  },
+  {
+   "id": "blue-stripe-reclining-beach-chair",
+   "room": "porch-beach",
+   "name": "Blue Stripe Reclining Beach Chair",
+   "vendor": "",
+   "url": "https://shorelist.myshopify.com/products/blue-stripe-reclining-beach-chair",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/70169f84247048cc8a48a215297571dc.jpg?v=1797740862",
+   "alt": "Blue and white striped reclining beach chair with a padded headrest, on white",
+   "meta": "A blue and white striped beach chair with four reclining positions, a padded headrest and side pockets.",
+   "price": 138,
+   "variantCount": 1,
+   "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/24cb1acbfeb6433997e7e53c15232fc8.jpg?v=1797740862",
+     "alt": "Front view of the blue stripe reclining beach chair",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/4e946c7dca214c94a2ff652ad3afec74.jpg?v=1797740862",
+     "alt": "Angled view of the blue stripe reclining beach chair",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/ce882841bb384a33bb7598714b37323e.jpg?v=1797740863",
+     "alt": "The chair side pocket holding a water bottle and sunglasses",
+     "styled": false
+    }
+   ],
+   "facts": [
+    [
+     "Recline",
+     "Four positions, with an adjustable padded headrest"
+    ],
+    [
+     "Frame",
+     "Powder coated steel, 50% recycled polyester fabric"
+    ],
+    [
+     "Size",
+     "Seat height 16.5 in; overall 25.2 x 26.2 x 41.2 in; weight 11.2 lb"
+    ],
+    [
+     "Folded",
+     "37.8 x 26.4 x 3.94 in"
+    ],
+    [
+     "Ships",
+     "From a US warehouse"
+    ]
+   ],
+   "store": "shopify",
+   "added": "2026-12-19",
+   "about": "This oversized beach chair has blue and white stripes, four reclining positions, an adjustable padded headrest, a rear mesh pocket, two side pockets and a padded carry strap. The frame is powder coated steel, and the fabric is 50 percent recycled polyester. Seat height is 16.5 in. Overall size is 25.2 x 26.2 x 41.2 in, and the chair weighs 11.2 lb. Folded, it measures 37.8 x 26.4 x 3.94 in. The studio photos show the chair on white, including the side pocket. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from a US warehouse. Free US shipping applies on orders of $75 or more, Gear and Home included."
+  },
+  {
+   "id": "seagrass-lidded-basket-set",
+   "room": "baskets-storage",
+   "name": "Seagrass Lidded Basket Set, 2 Pieces",
+   "vendor": "",
+   "url": "https://shorelist.myshopify.com/products/seagrass-lidded-basket-set",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/7647ea06-21b1-4490-ac02-67dbf7165cd6.jpg?v=1797740876",
+   "alt": "Two seagrass baskets, the smaller one nested inside the larger open basket",
+   "meta": "Two handwoven seagrass baskets with lids and toggle closures. The smaller basket nests inside the larger one.",
+   "price": 112,
+   "variantCount": 1,
+   "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/b3ea0b57-921f-4db6-ad76-6ce962b565ec.jpg?v=1797740876",
+     "alt": "The smaller seagrass basket open, showing folded linens",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/3a4030a8-f6d2-4c6b-bed5-7de9a130c013.jpg?v=1797740876",
+     "alt": "Close view of the handwoven seagrass texture and toggle closure",
+     "styled": false
+    }
+   ],
+   "facts": [
+    [
+     "Set",
+     "2 baskets in two sizes"
+    ],
+    [
+     "Materials",
+     "Natural seagrass, handwoven, with natural color variation"
+    ],
+    [
+     "Lids",
+     "Each basket has a lid with a toggle closure"
+    ],
+    [
+     "Size",
+     "Small about 11 x 9.25 x 2.5 in; baskets nest when not in use"
+    ],
+    [
+     "Ships",
+     "From a US warehouse"
+    ]
+   ],
+   "store": "shopify",
+   "added": "2026-12-19",
+   "about": "This set is two flat handwoven seagrass baskets with lids and toggle closures, in a natural tone. Color varies from piece to piece, which is normal for seagrass. The small basket is about 11 x 9.25 x 2.5 in. The baskets nest inside each other when not in use, so they store flat on a shelf. Use them on a coastal shelf, a vanity or a coffee table for small linens or remotes. The lead photo shows the smaller basket nested in the larger open basket. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from a US warehouse. Free US shipping applies on orders of $75 or more, Gear and Home included."
+  },
+  {
+   "id": "white-cotton-rope-storage-basket",
+   "room": "baskets-storage",
+   "name": "White Cotton Rope Storage Basket",
+   "vendor": "",
+   "url": "https://shorelist.myshopify.com/products/white-cotton-rope-storage-basket",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/3b5a1e3f31fc496b8385a51c26e95835.png?v=1797740881",
+   "alt": "White cotton rope storage basket with tan handles, on white",
+   "meta": "A white cotton rope basket with tan faux leather handles, about 12.4 x 12.5 x 14 in, for throws, pillows or towels.",
+   "price": 88,
+   "variantCount": 1,
+   "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/5760f1334ce84223b8320d8005d650a6.png?v=1797740881",
+     "alt": "Top view of the white cotton rope basket showing the coiled interior",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/7662b9712b094a698a30f72a1c1e7f40.png?v=1797740881",
+     "alt": "The white rope basket filled with pillows on a wood floor",
+     "styled": false,
+     "fit": "cover",
+     "pos": "50% 45%"
+    }
+   ],
+   "facts": [
+    [
+     "Size",
+     "About 12.4 x 12.5 x 14 in"
+    ],
+    [
+     "Materials",
+     "Cotton rope, tan faux leather handles"
+    ],
+    [
+     "Use",
+     "Throws, pillows, towels or toys"
+    ],
+    [
+     "Ships",
+     "From a US warehouse"
+    ]
+   ],
+   "store": "shopify",
+   "added": "2026-12-19",
+   "about": "This large white cotton rope basket has tan faux leather handles. The rope holds its shape, and the basket is about 12.4 in long, 12.5 in wide and 14 in tall. Use it for throws, pillows, towels or toys beside a sofa or in a bright room. The lead photo shows the empty basket on white. Other photos show the coiled rope interior and the basket filled with pillows. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from a US warehouse. Free US shipping applies on orders of $75 or more, Gear and Home included. Contact ShoreList before any return, because Gear and Home returns depend on the maker."
+  },
+  {
+   "id": "round-mango-wood-serving-tray",
+   "room": "kitchen-gifts",
+   "name": "Round Mango Wood Serving Tray, 18 Inch",
+   "vendor": "",
+   "url": "https://shorelist.myshopify.com/products/round-mango-wood-serving-tray",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/caeeb069-9ca4-4d9e-9d41-7a781257a4a5.jpg?v=1797740884",
+   "alt": "Round mango wood serving tray with cutout handles and a carved center, on white",
+   "meta": "A round mango wood serving tray, 18 in across, with cutout handles and a carved medallion in the center.",
+   "price": 98,
+   "variantCount": 1,
+   "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/fc95f2ac-75c6-4351-9372-11d97b4d1fe5.jpg?v=1797740884",
+     "alt": "Close angled view of the carved center and rim of the mango wood tray",
+     "styled": false
+    }
+   ],
+   "facts": [
+    [
+     "Size",
+     "Round, 18 in diameter, about 2 in high"
+    ],
+    [
+     "Materials",
+     "Mango wood"
+    ],
+    [
+     "Handles",
+     "Cutout handles on two sides"
+    ],
+    [
+     "Weight",
+     "About 6.4 lb"
+    ],
+    [
+     "Ships",
+     "From a US warehouse"
+    ]
+   ],
+   "store": "shopify",
+   "added": "2026-12-19",
+   "about": "This round serving tray is mango wood, 18 in across and about 2 in high, with cutout handles on two sides and a carved medallion in the center. The finish is a rustic brown tone. Weight is about 6.4 lb. Use it to carry drinks or to hold fruit and small dishes on a table. The lead photo shows the tray on white. Another photo shows the carved center and rim. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from a US warehouse. Free US shipping applies on orders of $75 or more, Gear and Home included. Contact ShoreList before any return, because Gear and Home returns depend on the maker."
+  }
+ ],
  "retiredNote": "Removed because Shopify public product JSON returns HTTP 404. Dec 13, 2026 batch, plus Dec 18, 2026: the rope basket, Ciragan towel, surf poncho, Ahlat towel, striped Turkish towel and fringe free Turkish towel.",
  "retired": [
   "handwoven-alpaca-throw-blanket-lustrous-blue-nawi-collection",
