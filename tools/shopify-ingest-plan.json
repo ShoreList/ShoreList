@@ -56,6 +56,488 @@
    ]
   },
   {
+   "handle": "war-history-wilmington-cape-fear",
+   "shelf": "wilmington",
+   "town": "wilmington",
+   "collection": "books",
+   "name": "War History of Wilmington and the Cape Fear",
+   "type": "books",
+   "digital": true,
+   "alt": "War History of Wilmington and the Cape Fear by RJ Brideau, cover and interior pages",
+   "meta": "A digital history of the wars that reached the lower Cape Fear, from the Stamp Act and Moores Creek to Fort Fisher and Battleship North Carolina. EPUB and a print-ready 6x9 PDF. Download after checkout.",
+   "cta": "Add to cart",
+   "scenes": [
+    "history"
+   ],
+   "imgIndex": 3,
+   "studioIndex": 0,
+   "about": "War History of Wilmington and the Cape Fear is a digital book from ShoreList by RJ Brideau. The book follows that thread from the Stamp Act protests of 1765 and 1766, when Wilmington crowds defied the stamped paper, through the Patriot victory at Moores Creek Bridge in February 1776, the British occupation of Wilmington in 1781. In the Civil War, Wilmington became the Confederacy's great blockade-running port. The book covers the river forts, the runners lost and caught, and the fall of Fort Fisher in January 1865, followed by Fort Anderson and Wilmington that February. It then covers the World War I shipyards and their concrete ships, the World War II Liberty ships and the boomtown home front, Camp Davis and Fort Fisher in World War II, the battleship North Carolina's tow to Wilmington in 1961, and Operation Bumblebee on Topsail Island. A final chapter guides you to the places where this story can still be seen. There are 12 archival maps, photographs and engravings with sourced captions, and 482 numbered endnotes with a Credits and Sources section. The manuscript is 26,307 words, and the 6x9 interior is 108 pages. You get an EPUB ebook and a print-ready 6x9 PDF. The cover illustration is AI-generated. The text was researched and written with AI assistance and checked against the cited sources. Both files download after checkout.",
+   "gallery": [
+    {
+     "file": "03-cover-and-pages_3b9e417c-e847-4e70-9aac-78e650d5d9d3.jpg",
+     "alt": "War History of Wilmington and the Cape Fear by RJ Brideau, cover and interior pages"
+    },
+    {
+     "file": "00-cover-flat_b3e4c82c-512e-4e8a-abd3-51e4e6758a2e.png",
+     "alt": "Front cover of War History of Wilmington and the Cape Fear by RJ Brideau, the sand ramparts of Fort Fisher at dawn with warships offshore"
+    },
+    {
+     "file": "02-inside-pages-2880x1620_3456629a-4b3a-4fdc-ae02-a88a179b5ce6.jpg",
+     "alt": "War History of Wilmington and the Cape Fear, interior pages with Fort Fisher images and the 1862 map of the Cape Fear defenses"
+    }
+   ],
+   "facts": [
+    [
+     "Format",
+     "EPUB ebook and a print-ready 6x9 PDF, 108 pages"
+    ],
+    [
+     "Length",
+     "26,307 words in the manuscript"
+    ],
+    [
+     "Sources",
+     "482 numbered endnotes and a Credits and Sources section"
+    ],
+    [
+     "1865",
+     "Fort Fisher fell in January 1865, and Fort Anderson and Wilmington followed that February."
+    ]
+   ]
+  },
+  {
+   "shelf": "wilmington",
+   "town": "wilmington",
+   "collection": "books",
+   "type": "books",
+   "digital": true,
+   "cta": "Add to cart",
+   "scenes": [
+    "history"
+   ],
+   "imgIndex": 3,
+   "studioIndex": 0,
+   "handle": "native-american-history-lower-cape-fear",
+   "name": "Native American History of the Lower Cape Fear",
+   "alt": "Native American History of the Lower Cape Fear by RJ Brideau, cover and interior pages",
+   "meta": "A digital history of Native American life on the lower Cape Fear, from Woodland villages to the Waccamaw Siouan today. EPUB and a print-ready 6x9 PDF. Download after checkout.",
+   "about": "Native American History of the Lower Cape Fear is a digital book from ShoreList by RJ Brideau. It traces twelve thousand years of coastal history using state archaeological surveys, colonial voyage narratives, museum collections and primary records from 1524 to the present. The story runs from Ice Age shorelines and Woodland pottery to Giovanni da Verrazzano, William Hilton's 1662 and 1663 expeditions, the short-lived Barbadian settlement at Charles Town, Governor John Archdale's 1695 diplomatic agreement, the Tuscarora and Yamasee wars, Orton Plantation and Sugar Loaf, modern coastal archaeology, and the living history of the Waccamaw Siouan Tribe. There are 13 chapters, 10 public-domain archival maps, watercolors and plates with sourced captions, and 268 numbered endnotes with 44 cited sources. A final chapter guides you to regional museums, historic sites and tribal cultural resources, with details checked December 18, 2026. The manuscript is 22,804 words, and the 6x9 interior is 103 pages. You get an EPUB ebook and a print-ready 6x9 PDF. The cover illustration is AI-generated. The text was researched and written with AI assistance and checked against the cited sources. Both files download after checkout.",
+   "gallery": [
+    {
+     "file": "03-cover-and-pages_f82ac41d-ba7c-4c98-acfc-f349b7ebd836.jpg",
+     "alt": "Native American History of the Lower Cape Fear by RJ Brideau, cover and interior pages"
+    },
+    {
+     "file": "00-cover-flat_ae4d9172-4125-4cc7-8775-5de7898eded5.png",
+     "alt": "Front cover of Native American History of the Lower Cape Fear by RJ Brideau, a dugout canoe on a misty cypress river at sunrise"
+    },
+    {
+     "file": "01-book3-hero-2880x1620.jpg",
+     "alt": "Native American History of the Lower Cape Fear, front cover beside an open interior spread"
+    },
+    {
+     "file": "02-inside-pages-2880x1620_4fda6aaa-cc12-4d5e-a40a-615039b3cfb0.jpg",
+     "alt": "Native American History of the Lower Cape Fear, interior pages with the Hilton 1664 plate and the 1733 Moseley coastal map"
+    }
+   ],
+   "facts": [
+    [
+     "Format",
+     "EPUB ebook and a print-ready 6x9 PDF, 103 pages"
+    ],
+    [
+     "Length",
+     "22,804 words in the manuscript"
+    ],
+    [
+     "Sources",
+     "268 numbered endnotes and 44 cited sources"
+    ],
+    [
+     "Plates",
+     "10 public-domain archival maps, watercolors and plates"
+    ]
+   ]
+  },
+  {
+   "shelf": "wilmington",
+   "town": "wilmington",
+   "collection": "books",
+   "type": "books",
+   "digital": true,
+   "cta": "Add to cart",
+   "scenes": [
+    "history"
+   ],
+   "imgIndex": 3,
+   "studioIndex": 0,
+   "handle": "african-american-history-wilmington-cape-fear",
+   "name": "African American History of Wilmington and the Cape Fear",
+   "alt": "African American History of Wilmington and the Cape Fear by RJ Brideau, cover and interior pages",
+   "meta": "A digital history of Black labor, Reconstruction, the 1898 coup and civil rights along the lower Cape Fear. EPUB and a print-ready 6x9 PDF. Download after checkout.",
+   "about": "African American History of Wilmington and the Cape Fear is a digital book from ShoreList by RJ Brideau. It draws on federal census returns from 1860 to 1900, the 2006 1898 Wilmington Race Riot Commission Report, state archives and period newspapers. It covers the rice fields, naval stores and the skilled Black builders of the Bellamy Mansion, Abraham Galloway's escape and Union espionage, and the U.S. Colored Troops regiments that entered Wilmington in 1865. It follows Reconstruction churches, Williston and Gregory schools, and the Fusion politics of the 1890s, then the November 10, 1898 coup, disfranchisement, and the civil rights struggle through the 2012 pardons of the Wilmington Ten. A final guide lists places to learn this history today across Wilmington and the lower Cape Fear. There are 9 public-domain archival figures, 8 sourced data and archive callout boxes, and 279 numbered endnotes with 39 sources. The 6x9 interior is 92 pages. You get an EPUB ebook and a print-ready 6x9 PDF. The cover illustration is AI-generated. The text was researched and written with AI assistance and checked against the cited sources. Both files download after checkout.",
+   "gallery": [
+    {
+     "file": "03-cover-and-pages_fd3f017a-5166-454b-8ac8-434be27297e3.jpg",
+     "alt": "African American History of Wilmington and the Cape Fear by RJ Brideau, cover and interior pages"
+    },
+    {
+     "file": "00-cover-flat_9dc6f2da-b910-4036-a06b-ff70b1dfd940.png",
+     "alt": "Front cover of African American History of Wilmington and the Cape Fear by RJ Brideau, a golden sunset over the Cape Fear riverfront"
+    },
+    {
+     "file": "01-book4-hero-2880x1620.jpg",
+     "alt": "African American History of Wilmington and the Cape Fear, front cover beside the book's contents and source counts"
+    },
+    {
+     "file": "02-inside-pages-2880x1620_70b25aa4-4e1f-448c-8258-905298a59a76.jpg",
+     "alt": "African American History of Wilmington and the Cape Fear, interior pages with the Chapter 1 archival plate and the Chapter 11 tables on 1898"
+    }
+   ],
+   "facts": [
+    [
+     "Format",
+     "EPUB ebook and a print-ready 6x9 PDF, 92 pages"
+    ],
+    [
+     "Sources",
+     "279 numbered endnotes and 39 sources"
+    ],
+    [
+     "Figures",
+     "9 public-domain archival figures and 8 sourced callout boxes"
+    ],
+    [
+     "1898",
+     "On November 10, 1898, an armed coup overthrew Wilmington's elected government."
+    ]
+   ]
+  },
+  {
+   "shelf": "wilmington",
+   "town": "wilmington",
+   "collection": "books",
+   "type": "books",
+   "digital": true,
+   "cta": "Add to cart",
+   "scenes": [
+    "history"
+   ],
+   "imgIndex": 3,
+   "studioIndex": 0,
+   "handle": "ghost-stories-wilmington-cape-fear",
+   "name": "Ghost Stories of Wilmington and the Cape Fear",
+   "alt": "Ghost Stories of Wilmington and the Cape Fear by RJ Brideau, cover and interior pages",
+   "meta": "A digital guide to the battlefields, cemeteries and haunted landmarks of Wilmington and the lower Cape Fear, separating history from folklore. EPUB and a print-ready 6x9 PDF. Download after checkout.",
+   "about": "Ghost Stories of Wilmington and the Cape Fear is a digital book from ShoreList by RJ Brideau. It separates documented history from generations of folklore, drawing on state and federal archives, historic site records, period newspapers and local reporting. It covers the USS North Carolina and Fort Fisher, the battlegrounds at Moores Creek Bridge, Brunswick Town and Fort Anderson, Fort Caswell and Forks Road, and six historic burial grounds, including Oakdale Cemetery and Old Smithville Burying Ground in Southport. Downtown chapters visit the Bellamy Mansion, the Burgwin-Wright House, Latimer House, Thalian Hall, the Cotton Exchange and Water Street. Later chapters look at the Maco Light, Orton Plantation and Old Baldy Lighthouse, then at local fieldwork and ghost science, including infrasound, drafts and coastal acoustics. There are 11 public-domain and CC0 archival photographs, sketches and drawings, 8 sourced callout boxes, and 245 numbered endnotes with 63 dated sources. The 6x9 interior is 98 pages. You get an EPUB ebook and a print-ready 6x9 PDF. The cover illustration is AI-generated. The text was researched and written with AI assistance and checked against the cited sources. Both files download after checkout.",
+   "gallery": [
+    {
+     "file": "03-cover-and-pages_92e79277-2c66-46dc-a668-5a9e3e009afb.jpg",
+     "alt": "Ghost Stories of Wilmington and the Cape Fear by RJ Brideau, cover and interior pages"
+    },
+    {
+     "file": "00-cover-flat_738bd0da-1eec-41fd-b4c8-bac8422208e9.png",
+     "alt": "Front cover of Ghost Stories of Wilmington and the Cape Fear by RJ Brideau, a moonlit cobblestone street with a gas lamp and Spanish moss"
+    },
+    {
+     "file": "01-book15-hero-2880x1620.jpg",
+     "alt": "Ghost Stories of Wilmington and the Cape Fear, front cover beside the book's contents and source counts"
+    },
+    {
+     "file": "02-inside-pages-2880x1620_ec22c022-4a6c-4d4f-8e23-6df5f9c17928.jpg",
+     "alt": "Ghost Stories of Wilmington and the Cape Fear, interior pages with the Chapter 2 archival photograph of the USS North Carolina"
+    }
+   ],
+   "facts": [
+    [
+     "Format",
+     "EPUB ebook and a print-ready 6x9 PDF, 98 pages"
+    ],
+    [
+     "Sources",
+     "245 numbered endnotes and 63 dated sources"
+    ],
+    [
+     "Figures",
+     "11 public-domain and CC0 archival photographs, sketches and drawings"
+    ],
+    [
+     "Approach",
+     "Documented history set beside generations of local folklore"
+    ]
+   ]
+  },
+  {
+   "shelf": "wilmington",
+   "town": "wilmington",
+   "collection": "books",
+   "type": "books",
+   "digital": true,
+   "cta": "Add to cart",
+   "scenes": [
+    "history"
+   ],
+   "imgIndex": 3,
+   "studioIndex": 0,
+   "handle": "hollywood-east-wilmington-cape-fear",
+   "name": "Hollywood East: The Film and Television History of Wilmington, North Carolina",
+   "alt": "Hollywood East by RJ Brideau, cover and interior pages",
+   "meta": "A digital history of film and television production in Wilmington, North Carolina, from Firestarter and Blue Velvet to Dawson's Creek and The Summer I Turned Pretty. EPUB and a print-ready 6x9 PDF. Download after checkout.",
+   "about": "Hollywood East: The Film and Television History of Wilmington, North Carolina is a digital book from ShoreList by RJ Brideau. It traces the documented story from 1858 Thalian Hall and Front Street's nickelodeon tents to Dino De Laurentiis bringing Firestarter to the Cape Fear River in 1983 and turning a warehouse near the airport into a permanent studio. It follows local crews through Blue Velvet, Maximum Overdrive, Manhunter and Teenage Mutant Ninja Turtles, then four decades of soundstages, riverfront streets and beaches that hosted Dawson's Creek, One Tree Hill, Iron Man 3, The Conjuring, Safe Haven and The Summer I Turned Pretty. Later chapters cover studio bankruptcies, the tragedy on the set of The Crow, the Cinespace and Dark Horse era, UNCW, Cucalorus, and the legislative battles over North Carolina film incentives. It includes 9 archival figures, 8 sourced timelines and economic data callouts, 252 numbered endnotes and 92 dated sources, plus a filming-location visitor guide covering downtown Wilmington, Wrightsville Beach and Southport. The 6x9 interior is 93 pages. You get an EPUB ebook and a print-ready 6x9 PDF. Both files download after checkout.",
+   "gallery": [
+    {
+     "file": "03-book16-cover-and-pages.jpg",
+     "alt": "Hollywood East by RJ Brideau, cover and interior pages"
+    },
+    {
+     "file": "00-book16-cover-flat.png",
+     "alt": "Front cover of Hollywood East by RJ Brideau, a vintage film camera beside a lit theater marquee on the Wilmington riverfront at twilight"
+    },
+    {
+     "file": "01-book16-hero-2880x1620.jpg",
+     "alt": "Hollywood East, front cover beside the book's contents and source counts"
+    },
+    {
+     "file": "02-book16-inside-pages-2880x1620.jpg",
+     "alt": "Hollywood East, interior pages with the Chapter 1 archival photograph of Thalian Hall and the Chapter 9 Hard Data callout"
+    }
+   ],
+   "facts": [
+    [
+     "Format",
+     "EPUB ebook and a print-ready 6x9 PDF, 93 pages"
+    ],
+    [
+     "Sources",
+     "252 numbered endnotes and 92 dated sources"
+    ],
+    [
+     "Figures",
+     "9 archival figures and 8 sourced timelines and economic data callouts"
+    ],
+    [
+     "1983",
+     "Dino De Laurentiis brought Firestarter to Wilmington in the summer of 1983."
+    ]
+   ]
+  },
+  {
+   "shelf": "wilmington",
+   "town": "wilmington",
+   "collection": "books",
+   "type": "books",
+   "digital": true,
+   "cta": "Add to cart",
+   "scenes": [
+    "history"
+   ],
+   "imgIndex": 3,
+   "studioIndex": 0,
+   "handle": "historic-mansions-architecture-wilmington-cape-fear",
+   "name": "Historic Mansions and Architecture of Wilmington and the Cape Fear: Colonial Homes, Grand Mansions and Preservation",
+   "alt": "Historic Mansions and Architecture of Wilmington and the Cape Fear by RJ Brideau, cover and interior pages",
+   "meta": "A digital history of the colonial homes, grand mansions and preservation of Wilmington and the Cape Fear, from the 1770 Burgwin-Wright House to the Bellamy Mansion. EPUB and a print-ready 6x9 PDF. Download after checkout.",
+   "about": "Historic Mansions and Architecture of Wilmington and the Cape Fear: Colonial Homes, Grand Mansions and Preservation is a digital book from ShoreList by RJ Brideau. It traces the landmarks, architects, builders and preservation battles that shaped the port city from 1737 to the present, from the 1770 Burgwin-Wright House built atop the colony's first stone jail to the 1859 Bellamy Mansion raised by enslaved and free Black master carpenters and plasterers. Its 13 researched chapters and visitor guide cover colonial townhouses, antebellum mansions, civic halls, houses of worship, country estates, streetcar suburbs, and 60 years of local preservation. Every construction date, designer attribution, acreage figure and tour policy is checked against National Register nominations, Historic American Buildings Survey drawings, state preservation archives and museum records. There are 11 archival photographs and HABS measured drawings, 8 quick-reference callout boxes, including a style timeline, an artisan ledger, Guastavino vault engineering, historic district data, tour hours and a self-guided walking route, and 276 numbered endnotes with 79 dated sources. The 6x9 interior is 108 pages. You get an EPUB ebook and a print-ready 6x9 PDF. Both files download after checkout.",
+   "gallery": [
+    {
+     "file": "03-book17-cover-and-pages.jpg",
+     "alt": "Historic Mansions and Architecture of Wilmington and the Cape Fear by RJ Brideau, cover and interior pages"
+    },
+    {
+     "file": "00-book17-cover-flat.png",
+     "alt": "Front cover of Historic Mansions and Architecture of Wilmington and the Cape Fear by RJ Brideau, a white columned mansion lit at dusk behind an iron fence"
+    },
+    {
+     "file": "01-book17-hero-2880x1620.jpg",
+     "alt": "Historic Mansions and Architecture of Wilmington and the Cape Fear, front cover beside the book's contents and source counts"
+    },
+    {
+     "file": "02-book17-inside-pages-2880x1620.jpg",
+     "alt": "Historic Mansions and Architecture of Wilmington and the Cape Fear, interior pages with the Chapter 4 archival photograph of the Bellamy Mansion"
+    }
+   ],
+   "facts": [
+    [
+     "Format",
+     "EPUB ebook and a print-ready 6x9 PDF, 108 pages"
+    ],
+    [
+     "Sources",
+     "276 numbered endnotes and 79 dated sources"
+    ],
+    [
+     "Figures",
+     "11 archival photographs and HABS measured drawings, and 8 quick-reference callout boxes"
+    ],
+    [
+     "1770",
+     "The Burgwin-Wright House was built in 1770 atop the colony's first stone jail."
+    ]
+   ]
+  },
+  {
+   "shelf": "wilmington",
+   "town": "wilmington",
+   "collection": "books",
+   "type": "books",
+   "digital": true,
+   "cta": "Add to cart",
+   "scenes": [
+    "history"
+   ],
+   "imgIndex": 3,
+   "studioIndex": 0,
+   "handle": "sports-history-wilmington-cape-fear",
+   "name": "Sports History of Wilmington and the Cape Fear: Legends, Teams and Coastal Sports from the 1860s to Today",
+   "alt": "Sports History of Wilmington and the Cape Fear by RJ Brideau, cover and interior pages",
+   "meta": "A digital history of sports in Wilmington and the Cape Fear, from the 1867 Osceola Base Ball Club and the Williston dynasties to Michael Jordan's Laney years, UNCW Seahawks and Wrightsville Beach surfing. EPUB and a print-ready 6x9 PDF. Download after checkout.",
+   "about": "Sports History of Wilmington and the Cape Fear: Legends, Teams and Coastal Sports from the 1860s to Today is a digital book from ShoreList by RJ Brideau. It tells the story of the athletes, coaches, ballparks and watermen who shaped North Carolina's Port City over more than a century and a half, from the 1867 Osceola Base Ball Club and the Williston dynasties to Sonny Jurgensen, Roman Gabriel, Meadowlark Lemon, Michael Jordan's Laney years, the UNCW Seahawks, Wrightsville Beach surfing and Donald Ross golf. Its 13 researched chapters cover baseball, football, basketball, college sports, surfing, sailing, golf, offshore fishing, soccer and endurance racing. It includes 10 public-domain archival photos from the State Archives of NC, City of Greenville and U.S. Navy archives, 8 quick-reference boxes with timelines, championship ledgers, the Michael Jordan Laney myth-vs-fact breakdown and a visitor guide, and 279 numbered endnotes with 106 dated sources. The 6x9 interior is 102 pages. You get an EPUB ebook and a print-ready 6x9 PDF. Both files download after checkout.",
+   "gallery": [
+    {
+     "file": "03-book18-cover-and-pages.jpg",
+     "alt": "Sports History of Wilmington and the Cape Fear by RJ Brideau, cover and interior pages"
+    },
+    {
+     "file": "00-book18-cover-flat.png",
+     "alt": "Front cover of Sports History of Wilmington and the Cape Fear by RJ Brideau, a baseball diamond beside a wooden fishing pier at sunset"
+    },
+    {
+     "file": "01-book18-hero-2880x1620.jpg",
+     "alt": "Sports History of Wilmington and the Cape Fear, front cover beside the book's contents and source counts"
+    },
+    {
+     "file": "02-book18-inside-pages-2880x1620.jpg",
+     "alt": "Sports History of Wilmington and the Cape Fear, interior pages with the Chapter 10 archival photograph of a UNCW Seahawks baseball crowd"
+    }
+   ],
+   "facts": [
+    [
+     "Format",
+     "EPUB ebook and a print-ready 6x9 PDF, 102 pages"
+    ],
+    [
+     "Sources",
+     "279 numbered endnotes and 106 dated sources"
+    ],
+    [
+     "Figures",
+     "10 public-domain archival photos and 8 quick-reference boxes"
+    ],
+    [
+     "1867",
+     "The Osceola Base Ball Club was organized in Wilmington in 1867."
+    ]
+   ]
+  },
+  {
+   "shelf": "wilmington",
+   "town": "wilmington",
+   "collection": "books",
+   "type": "books",
+   "digital": true,
+   "cta": "Add to cart",
+   "scenes": [
+    "history"
+   ],
+   "imgIndex": 3,
+   "studioIndex": 0,
+   "handle": "politics-power-historic-figures-wilmington-cape-fear",
+   "name": "Politics, Power and Historic Figures of Wilmington and the Cape Fear: Statesmen, Jurists and Civic Leaders",
+   "alt": "Politics, Power and Historic Figures of Wilmington and the Cape Fear by RJ Brideau, cover and interior pages",
+   "meta": "A digital history of the statesmen, jurists and civic leaders of Wilmington and the Cape Fear, from Declaration signer William Hooper and Justice Alfred Moore to Abraham Galloway, the 1898 coup and modern Wilmington elections. EPUB and a print-ready 6x9 PDF. Download after checkout.",
+   "about": "Politics, Power and Historic Figures of Wilmington and the Cape Fear: Statesmen, Jurists and Civic Leaders is a digital book from ShoreList by RJ Brideau. It traces three centuries of the statesmen, jurists, reformers and civic leaders who shaped the Lower Cape Fear from 1726 to 2026, from Declaration signer William Hooper, Justice Alfred Moore and Gov. Edward Bishop Dudley to Abraham Galloway, Rose O'Neal Greenhow, the 1898 coup, Henry Bacon, Minnie Evans and modern Wilmington elections. Its 13 researched chapters draw on state archives, federal congressional and judicial directories, official municipal records and contemporary reporting. It includes 10 public-domain archival portraits and photos from the Library of Congress, State Archives of NC and Musee d'Orsay, 8 quick-reference boxes with officeholder ledgers, historical timelines and a civic walking guide, and 248 numbered endnotes with 77 dated sources. The 6x9 interior is 101 pages. You get an EPUB ebook and a print-ready 6x9 PDF. Both files download after checkout.",
+   "gallery": [
+    {
+     "file": "03-book19-cover-and-pages.jpg",
+     "alt": "Politics, Power and Historic Figures of Wilmington and the Cape Fear by RJ Brideau, cover and interior pages"
+    },
+    {
+     "file": "00-book19-cover-flat.png",
+     "alt": "Front cover of Politics, Power and Historic Figures of Wilmington and the Cape Fear by RJ Brideau, a neoclassical columned courthouse lit at dusk beside a wet brick street and the river"
+    },
+    {
+     "file": "01-book19-hero-2880x1620.jpg",
+     "alt": "Politics, Power and Historic Figures of Wilmington and the Cape Fear, front cover beside the book's contents and source counts"
+    },
+    {
+     "file": "02-book19-inside-pages-2880x1620.jpg",
+     "alt": "Politics, Power and Historic Figures of Wilmington and the Cape Fear, interior pages with the Chapter 2 archival portrait of William Hooper"
+    }
+   ],
+   "facts": [
+    [
+     "Format",
+     "EPUB ebook and a print-ready 6x9 PDF, 101 pages"
+    ],
+    [
+     "Sources",
+     "248 numbered endnotes and 77 dated sources"
+    ],
+    [
+     "Figures",
+     "10 public-domain archival portraits and photos and 8 quick-reference boxes"
+    ],
+    [
+     "1726",
+     "Colonel Maurice Moore founded Brunswick Town on the Lower Cape Fear in 1726."
+    ]
+   ]
+  },
+  {
+   "shelf": "wilmington",
+   "town": "wilmington",
+   "collection": "books",
+   "type": "books",
+   "digital": true,
+   "cta": "Add to cart",
+   "scenes": [
+    "history"
+   ],
+   "imgIndex": 3,
+   "studioIndex": 0,
+   "handle": "hurricanes-shipwrecks-disasters-wilmington-cape-fear",
+   "name": "Hurricanes, Shipwrecks and Historic Disasters of Wilmington and the Cape Fear: A History of Storms, Wrecks and Fires",
+   "alt": "Hurricanes, Shipwrecks and Historic Disasters of Wilmington and the Cape Fear by RJ Brideau, cover and interior pages",
+   "meta": "A digital history of the hurricanes, shipwrecks and historic disasters of Wilmington and the Cape Fear, from Frying Pan Shoals and Civil War blockade runners off Fort Fisher to WWII U-boat losses, Hurricane Hazel, Hurricane Florence and Wilmington's waterfront fires. EPUB and a print-ready 6x9 PDF. Download after checkout.",
+   "about": "Hurricanes, Shipwrecks and Historic Disasters of Wilmington and the Cape Fear: A History of Storms, Wrecks and Fires is a digital book from ShoreList by RJ Brideau. It chronicles the storms, wrecks and civic crises that shaped southeastern North Carolina from 1713 to 2026, from Frying Pan Shoals and Civil War blockade runners off Fort Fisher to WWII U-boat losses, Hurricane Hazel's 18-foot surge, the 1990s storms, Hurricane Florence and Wilmington's waterfront fires. Its 13 researched chapters draw on National Weather Service and National Hurricane Center archives, U.S. Navy historical archives, Coast Guard logs and state underwater archaeology records. It includes 10 public-domain archival charts, weather maps and photos from NOAA, FEMA, NASA and the Library of Congress, 8 reference boxes with storm ledgers, wreck registers and a visitor guide, and 280 endnotes with 89 dated sources. The 6x9 interior is 101 pages. You get an EPUB ebook and a print-ready 6x9 PDF. Both files download after checkout.",
+   "gallery": [
+    {
+     "file": "03-book20-figures-and-ledgers-2880x1620.jpg",
+     "alt": "Hurricanes, Shipwrecks and Historic Disasters of Wilmington and the Cape Fear by RJ Brideau, cover and interior pages"
+    },
+    {
+     "file": "00-book20-cover-flat.jpg",
+     "alt": "Front cover of Hurricanes, Shipwrecks and Historic Disasters of Wilmington and the Cape Fear by RJ Brideau, a wrecked sailing ship in storm surf below a lighthouse on a rocky cliff, with lightning over the sea at dusk"
+    },
+    {
+     "file": "01-book20-cover-showcase-2880x1620.jpg",
+     "alt": "Hurricanes, Shipwrecks and Historic Disasters of Wilmington and the Cape Fear, front cover beside the book's contents and source counts"
+    },
+    {
+     "file": "02-book20-interior-spread-2880x1620.jpg",
+     "alt": "Hurricanes, Shipwrecks and Historic Disasters of Wilmington and the Cape Fear, interior pages with the Chapter 1 opener The Geography of Danger"
+    }
+   ],
+   "facts": [
+    [
+     "Format",
+     "EPUB ebook and a print-ready 6x9 PDF, 101 pages"
+    ],
+    [
+     "Sources",
+     "280 endnotes and 89 dated sources"
+    ],
+    [
+     "Figures",
+     "10 public-domain archival charts, weather maps and photos and 8 reference boxes"
+    ],
+    [
+     "1713",
+     "During the hurricane of September 16 and 17, 1713, storm tides drove ships from their anchors and carried one North Carolina sloop three miles inland."
+    ]
+   ]
+  },
+  {
    "handle": "brown-pelican-carolina-coast-printed-garment-dyed-tee",
    "shelf": "carolina-beach",
    "collection": "local-icons",
@@ -97,25 +579,25 @@
     "id": "throws-pillows",
     "group": "beach-house",
     "name": "Throws and Pillows",
-    "blurb": "Alpaca and cotton throws for a cool night on the porch, and pillows in sea blues, ivory and sage."
+    "blurb": "Alpaca and cotton throws for a cool night on the porch, and pillows in sea blues, ivory and black."
    },
    {
     "id": "lighting",
     "group": "beach-house",
     "name": "Lighting",
-    "blurb": "A woven rattan table lamp with a linen shade, for the hour after sunset."
+    "blurb": "Lanterns and a rattan lamp for a covered porch or a table after sunset."
    },
    {
     "id": "baskets-storage",
     "group": "beach-house",
     "name": "Baskets and Storage",
-    "blurb": "Rope and seagrass baskets for towels, blankets and everything that comes in from the beach."
+    "blurb": "Seagrass and rope baskets for towels, blankets and everything that comes in from the beach."
    },
    {
     "id": "towels-throws",
     "group": "beach-towels",
     "name": "Beach Towels",
-    "blurb": "Flat woven Turkish towels that dry fast, fold small and double as a light throw when the evening cools off."
+    "blurb": "Turkish, waffle and cabana towels that pack for the sand, the boat and the porch."
    },
    {
     "id": "beach-bags",
@@ -126,8 +608,8 @@
    {
     "id": "surf-changing",
     "group": "beach-adventure",
-    "name": "Surf Changing",
-    "blurb": "A cotton changing poncho for getting out of a wetsuit after a morning in the water."
+    "name": "Cover Ups",
+    "blurb": "A hooded cotton cover up for getting dry after a morning in the water."
    },
    {
     "id": "snorkel",
@@ -145,16 +627,726 @@
     "id": "kitchen-gifts",
     "group": "coastal-kitchen",
     "name": "Coastal Kitchen and Gifts",
-    "blurb": "Small pieces for the bar cart and the kitchen counter, and easy to give."
+    "blurb": "Table runners, trays, bookends and a travel tin for the house and easy gifts."
+   },
+   {
+    "id": "mirrors",
+    "group": "beach-house",
+    "name": "Wall Mirrors",
+    "blurb": "Round wall mirrors for an entry, a bath vanity or a console."
+   },
+   {
+    "id": "porch-beach",
+    "group": "beach-adventure",
+    "name": "Hammocks and Beach Chairs",
+    "blurb": "A striped hammock for the porch and a reclining chair for the sand."
+   },
+   {
+    "id": "furniture",
+    "group": "porch-patio",
+    "name": "Porch and Patio",
+    "blurb": "An acacia club chair and side table for a covered porch or patio."
+   },
+   {
+    "id": "water-bags",
+    "group": "beach-adventure",
+    "name": "Water Bags",
+    "blurb": "A kayak cooler bag and a three board travel bag for the water and the trip."
+   },
+   {
+    "id": "sculpture",
+    "group": "beach-house",
+    "name": "Sculpture",
+    "blurb": "A white resin coral form for a console, a shelf or a mantel."
    }
   ],
   "items": [
    {
+    "handle": "oversized-striped-turkish-beach-towel",
+    "room": "towels-throws",
+    "name": "Oversized Striped Turkish Beach Towel",
+    "alt": "Charcoal and white striped beach towel with knotted fringe, folded on white",
+    "meta": "A flat woven striped beach towel, 39 x 71 in, with knotted fringe. Six colorways. Packs flat for the sand, the boat or the porch.",
+    "facts": [
+     [
+      "Size",
+      "39 x 71 in"
+     ],
+     [
+      "Cloth",
+      "Flat woven, about 14 oz, with knotted fringe on both ends"
+     ],
+     [
+      "Colors",
+      "Harbor Blue Stripe, Sea Pine Green Stripe, Coral Stripe, Driftwood Charcoal Stripe, Sunlit Gold Stripe, Terracotta Sunset Stripe"
+     ],
+     [
+      "Ships",
+      "From a US warehouse"
+     ]
+    ],
+    "lead": "d156d41b-d4a1-4a3a-8b6c-074b0cff156d.jpg",
+    "gallery": [
+     {
+      "file": "9600cc31-b449-48b0-ba10-15dbe2654e04.jpg",
+      "alt": "Blue and white striped beach towel with knotted fringe, folded on white"
+     },
+     {
+      "file": "9bffddb0-6520-4bf1-adf7-115a71039dab.jpg",
+      "alt": "Yellow and white striped beach towel with knotted fringe, folded on white"
+     },
+     {
+      "file": "fbc5164a-c1d5-4270-84d1-c263c6d4495f.jpg",
+      "alt": "Red and white striped beach towel with knotted fringe, folded on white"
+     },
+     {
+      "file": "8b7f14c2-2d36-4c2a-98f5-d0a66154ca89.jpg",
+      "alt": "Orange and white striped beach towel with knotted fringe, folded on white"
+     },
+     {
+      "file": "307b18be-90ac-4361-95d8-3b08e256a8be.jpg",
+      "alt": "Green and white striped beach towel with knotted fringe, laid flat on white"
+     }
+    ],
+    "about": "This oversized striped beach towel is flat woven, about 39 x 71 in, with knotted tassel fringe on both ends. It packs flatter than terry cloth and is meant for a beach chair, a boat deck or a dock after a swim. Six colorways are listed on the live product: Harbor Blue Stripe, Sea Pine Green Stripe, Coral Stripe, Driftwood Charcoal Stripe, Sunlit Gold Stripe and Terracotta Sunset Stripe. Choose the color on this page before you add it to the bag. The gallery shows the six towel photos from the live listing. The cloth is light, about 14 oz, so it rolls into a weekend tote and shakes free of sand more easily than a thick terry towel. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from a US warehouse. Free US shipping applies on orders of $75 or more, Gear and Home included."
+   },
+   {
+    "handle": "coastal-wood-galvanized-hurricane-lantern",
+    "room": "lighting",
+    "name": "Coastal Wood and Galvanized Hurricane Lantern",
+    "alt": "Hurricane lantern with weathered wood slats, galvanized bands, glass insert and a top handle",
+    "meta": "An 18.1 in hurricane lantern with weathered wood slats, galvanized iron bands, a clear glass insert and a carry handle. Candle not included.",
+    "facts": [
+     [
+      "Size",
+      "9.5 x 9.5 x 18.1 in"
+     ],
+     [
+      "Weight",
+      "2.6 lb"
+     ],
+     [
+      "Materials",
+      "Weathered wood slats, galvanized iron bands, clear glass insert, metal carry handle"
+     ],
+     [
+      "Candle",
+      "Not included"
+     ],
+     [
+      "Ships",
+      "From a US warehouse"
+     ]
+    ],
+    "lead": "ead2d043-14af-4c51-832c-de4ffd645181.jpg",
+    "gallery": [
+     {
+      "file": "b5c26f8e-7459-4975-a5a3-411f986978a2.jpg",
+      "alt": "The lantern on a porch floor against white shiplap, beside a bench and a plant",
+      "fit": "cover",
+      "pos": "50% 45%"
+     },
+     {
+      "file": "a8349bca-4ecc-4ab1-89cb-0cddf7253d78.jpg",
+      "alt": "The lantern on weathered porch boards beside greenery",
+      "fit": "cover",
+      "pos": "50% 45%"
+     },
+     {
+      "file": "6ebe5b6e-58a6-4429-96fe-d072babf7e7b.jpg",
+      "alt": "The lantern held by its top handle with a lit pillar candle inside",
+      "fit": "cover",
+      "pos": "50% 45%"
+     },
+     {
+      "file": "ced706dd-c8a9-4d01-82b1-16f3a889f17e.jpg",
+      "alt": "Top view of the lantern showing the clear glass insert and wood collar"
+     }
+    ],
+    "about": "This hurricane lantern stands 18.1 in tall, with weathered wood slats banded in galvanized iron, a removable clear glass cylinder and a metal carry handle. The base is 9.5 in by 9.5 in, and the piece weighs 2.6 lb, so it can sit on a table or the floor. It is sized for a pillar candle or a flameless LED. The candle is not included. Use it on a covered porch, a dining table or an entry when the evening cools. The studio photo shows the lantern on white. Other photos show it on a porch and held by the handle. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from a US warehouse. Free US shipping applies on orders of $75 or more, Gear and Home included."
+   },
+   {
+    "handle": "blue-cream-striped-two-person-hammock",
+    "room": "porch-beach",
+    "name": "Blue and Cream Striped Two Person Hammock",
+    "alt": "Blue and cream striped hammock with wooden spreader bars and rope loops, on white",
+    "meta": "A two person hammock in blue and cream stripes, with wooden spreader bars. The stand and hanging hardware are not included.",
+    "facts": [
+     [
+      "Size",
+      "Overall 108 x 56 in; bed 77 x 55 in"
+     ],
+     [
+      "Capacity",
+      "400 lb"
+     ],
+     [
+      "Build",
+      "Quilted striped bed, wooden spreader bars, braided rope loops"
+     ],
+     [
+      "Not included",
+      "Hammock stand and hanging hardware"
+     ],
+     [
+      "Ships",
+      "From a US warehouse"
+     ]
+    ],
+    "lead": "cdfc5a1b1bbb46b89b3aaaf9d8e36f3c.jpg",
+    "gallery": [
+     {
+      "file": "3ccc7852a5ea44d5870224858183a659.jpg",
+      "alt": "Side view of the blue and cream striped hammock showing the wooden spreader bars"
+     },
+     {
+      "file": "486b0d5b501c4c2fb442c7cdcd03bcff.jpg",
+      "alt": "The striped hammock hung on a porch with a person reading",
+      "fit": "cover",
+      "pos": "50% 45%"
+     }
+    ],
+    "about": "This two person hammock has a quilted blue and cream striped bed, wooden spreader bars and braided rope loops. Overall size is 108 in long by 56 in wide. The bed itself is 77 in long by 55 in wide. Weight capacity is 400 lb. The hammock stand and hanging hardware are not included, so you need a stand, posts or trees and the hardware to hang it. The studio photos show the hammock on white. Another photo shows it hung on a porch. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from a US warehouse. Free US shipping applies on orders of $75 or more, Gear and Home included."
+   },
+   {
+    "handle": "woven-water-hyacinth-round-tray",
+    "room": "kitchen-gifts",
+    "name": "Woven Water Hyacinth Round Tray, 16 Inch",
+    "alt": "Round woven water hyacinth tray with side handles, seen from above on white",
+    "meta": "A 16 in round tray woven from water hyacinth, with side handles and a removable clear acrylic insert.",
+    "facts": [
+     [
+      "Size",
+      "Round, 16 in diameter"
+     ],
+     [
+      "Materials",
+      "Handwoven water hyacinth, removable clear acrylic insert"
+     ],
+     [
+      "Care",
+      "Wipe clean as needed"
+     ],
+     [
+      "Ships",
+      "From a US warehouse"
+     ]
+    ],
+    "lead": "44e5faaba19d4c15b5b6381ae6227463.png",
+    "gallery": [
+     {
+      "file": "5bbdf830431141f49354fe91dbdf352c.png",
+      "alt": "Angled view of the woven tray showing a side handle"
+     },
+     {
+      "file": "b95540043da2412d90d9bcbea18e6b86.png",
+      "alt": "The woven tray on a coffee table with books and a small plant",
+      "fit": "cover",
+      "pos": "50% 45%"
+     },
+     {
+      "file": "702ef869f3b942b1ba40d804e0cc0ab6.png",
+      "alt": "Close view of the woven handle and clear acrylic insert"
+     }
+    ],
+    "about": "This round tray is woven from natural water hyacinth, 16 in across, with cutout side handles. A clear acrylic insert lifts out for cleaning, which helps if the tray holds drinks or candles. Use it on a coffee table, an ottoman or a kitchen counter to gather books, glasses or small decor. Wipe it clean as needed. The lead photo shows the woven top on white. Other photos show the side handle, a styled table setting and the acrylic insert. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from a US warehouse. Free US shipping applies on orders of $75 or more, Gear and Home included."
+   },
+   {
+    "handle": "round-rope-texture-wall-mirror",
+    "room": "mirrors",
+    "name": "Round Rope Texture Wall Mirror, 23.6 Inch",
+    "alt": "Round wall mirror with a rope texture frame above a bath vanity",
+    "meta": "A 23.6 in round wall mirror with a rope texture frame. Frame materials are metal, synthetic wood, and mirror.",
+    "facts": [
+     [
+      "Size",
+      "Round, 23.62 in diameter; frame depth about 0.98 in"
+     ],
+     [
+      "Materials",
+      "Metal, synthetic wood, and mirror"
+     ],
+     [
+      "Mounting",
+      "Designed for wall mounting"
+     ],
+     [
+      "Weight",
+      "About 8 lb"
+     ],
+     [
+      "Ships",
+      "From a US warehouse"
+     ]
+    ],
+    "lead": "a65bc834-1bd8-4d98-bb56-1e0bcda852e4.jpg",
+    "gallery": [
+     {
+      "file": "fe765383-0853-459f-a965-6492ab5734e3.jpg",
+      "alt": "The round rope texture mirror leaning on a console with a vase and woven basket",
+      "fit": "cover",
+      "pos": "50% 45%"
+     },
+     {
+      "file": "28ad5239-0c98-4dc9-abcc-9482a8a187fc.jpg",
+      "alt": "The round rope texture mirror above a bath vanity beside a window",
+      "fit": "cover",
+      "pos": "50% 45%"
+     }
+    ],
+    "about": "This round wall mirror is 23.62 in across, with a rope texture frame in a warm natural tone. The listing states the frame materials as metal, synthetic wood, and mirror. Frame depth is about 0.98 in, and the piece weighs about 8 lb. It is designed for wall mounting in an entry, a bath or a living room. The photos show the mirror in rooms, not on a plain white sweep. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from a US warehouse. Free US shipping applies on orders of $75 or more, Gear and Home included. Contact ShoreList before any return, because Gear and Home returns depend on the maker.",
+    "leadFit": "cover",
+    "leadPos": "50% 40%"
+   },
+   {
+    "handle": "round-natural-tone-wood-frame-wall-mirror",
+    "room": "mirrors",
+    "name": "Round Natural Tone Wall Mirror, 31.5 Inch",
+    "alt": "Round wall mirror with a natural tone frame above a console, lamp and plants",
+    "meta": "A 31.5 in round wall mirror with a natural tone frame. Frame materials are metal, synthetic wood, and mirror.",
+    "facts": [
+     [
+      "Size",
+      "Round, 31.50 in diameter; frame depth about 0.98 in"
+     ],
+     [
+      "Materials",
+      "Metal, synthetic wood, and mirror"
+     ],
+     [
+      "Mounting",
+      "Designed for wall mounting"
+     ],
+     [
+      "Weight",
+      "About 13 lb"
+     ],
+     [
+      "Ships",
+      "From a US warehouse"
+     ]
+    ],
+    "lead": "bc214c57-e122-4236-bfeb-021fdada363a.jpg",
+    "gallery": [
+     {
+      "file": "1cccc046-d72e-419b-afaa-93ecc3ec4477.jpg",
+      "alt": "The round natural tone mirror on a white brick wall above a console",
+      "fit": "cover",
+      "pos": "50% 45%"
+     },
+     {
+      "file": "ac9ecf6f-b01d-4ec4-97bb-d728ec33a601.jpg",
+      "alt": "The round natural tone mirror above a wood bath vanity",
+      "fit": "cover",
+      "pos": "50% 45%"
+     }
+    ],
+    "about": "This large round wall mirror is 31.50 in across, with a smooth natural tone frame. The listing states the frame materials as metal, synthetic wood, and mirror. Frame depth is about 0.98 in, and the piece weighs about 13 lb. It is designed for wall mounting over a console, in an entry or above a bath vanity. The photos show the mirror in rooms, not on a plain white sweep. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from a US warehouse. Free US shipping applies on orders of $75 or more, Gear and Home included. Contact ShoreList before any return, because Gear and Home returns depend on the maker.",
+    "leadFit": "cover",
+    "leadPos": "50% 40%"
+   },
+   {
+    "handle": "blue-stripe-reclining-beach-chair",
+    "room": "porch-beach",
+    "name": "Blue Stripe Reclining Beach Chair",
+    "alt": "Blue and white striped reclining beach chair with a padded headrest, on white",
+    "meta": "A blue and white striped beach chair with four reclining positions, a padded headrest and side pockets.",
+    "facts": [
+     [
+      "Recline",
+      "Four positions, with an adjustable padded headrest"
+     ],
+     [
+      "Frame",
+      "Powder coated steel, 50% recycled polyester fabric"
+     ],
+     [
+      "Size",
+      "Seat height 16.5 in; overall 25.2 x 26.2 x 41.2 in; weight 11.2 lb"
+     ],
+     [
+      "Folded",
+      "37.8 x 26.4 x 3.94 in"
+     ],
+     [
+      "Ships",
+      "From a US warehouse"
+     ]
+    ],
+    "lead": "70169f84247048cc8a48a215297571dc.jpg",
+    "gallery": [
+     {
+      "file": "24cb1acbfeb6433997e7e53c15232fc8.jpg",
+      "alt": "Front view of the blue stripe reclining beach chair"
+     },
+     {
+      "file": "4e946c7dca214c94a2ff652ad3afec74.jpg",
+      "alt": "Angled view of the blue stripe reclining beach chair"
+     },
+     {
+      "file": "ce882841bb384a33bb7598714b37323e.jpg",
+      "alt": "The chair side pocket holding a water bottle and sunglasses"
+     }
+    ],
+    "about": "This oversized beach chair has blue and white stripes, four reclining positions, an adjustable padded headrest, a rear mesh pocket, two side pockets and a padded carry strap. The frame is powder coated steel, and the fabric is 50 percent recycled polyester. Seat height is 16.5 in. Overall size is 25.2 x 26.2 x 41.2 in, and the chair weighs 11.2 lb. Folded, it measures 37.8 x 26.4 x 3.94 in. The studio photos show the chair on white, including the side pocket. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from a US warehouse. Free US shipping applies on orders of $75 or more, Gear and Home included."
+   },
+   {
+    "handle": "seagrass-lidded-basket-set",
+    "room": "baskets-storage",
+    "name": "Seagrass Lidded Basket Set, 2 Pieces",
+    "alt": "Two seagrass baskets, the smaller one nested inside the larger open basket",
+    "meta": "Two handwoven seagrass baskets with lids and toggle closures. The smaller basket nests inside the larger one.",
+    "facts": [
+     [
+      "Set",
+      "2 baskets in two sizes"
+     ],
+     [
+      "Materials",
+      "Natural seagrass, handwoven, with natural color variation"
+     ],
+     [
+      "Lids",
+      "Each basket has a lid with a toggle closure"
+     ],
+     [
+      "Size",
+      "Small about 11 x 9.25 x 2.5 in; baskets nest when not in use"
+     ],
+     [
+      "Ships",
+      "From a US warehouse"
+     ]
+    ],
+    "lead": "7647ea06-21b1-4490-ac02-67dbf7165cd6.jpg",
+    "gallery": [
+     {
+      "file": "b3ea0b57-921f-4db6-ad76-6ce962b565ec.jpg",
+      "alt": "The smaller seagrass basket open, showing folded linens"
+     },
+     {
+      "file": "3a4030a8-f6d2-4c6b-bed5-7de9a130c013.jpg",
+      "alt": "Close view of the handwoven seagrass texture and toggle closure"
+     }
+    ],
+    "about": "This set is two flat handwoven seagrass baskets with lids and toggle closures, in a natural tone. Color varies from piece to piece, which is normal for seagrass. The small basket is about 11 x 9.25 x 2.5 in. The baskets nest inside each other when not in use, so they store flat on a shelf. Use them on a coastal shelf, a vanity or a coffee table for small linens or remotes. The lead photo shows the smaller basket nested in the larger open basket. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from a US warehouse. Free US shipping applies on orders of $75 or more, Gear and Home included."
+   },
+   {
+    "handle": "white-cotton-rope-storage-basket",
+    "room": "baskets-storage",
+    "name": "White Cotton Rope Storage Basket",
+    "alt": "White cotton rope storage basket with tan handles, on white",
+    "meta": "A white cotton rope basket with tan faux leather handles, about 12.4 x 12.5 x 14 in, for throws, pillows or towels.",
+    "facts": [
+     [
+      "Size",
+      "About 12.4 x 12.5 x 14 in"
+     ],
+     [
+      "Materials",
+      "Cotton rope, tan faux leather handles"
+     ],
+     [
+      "Use",
+      "Throws, pillows, towels or toys"
+     ],
+     [
+      "Ships",
+      "From a US warehouse"
+     ]
+    ],
+    "lead": "3b5a1e3f31fc496b8385a51c26e95835.png",
+    "gallery": [
+     {
+      "file": "5760f1334ce84223b8320d8005d650a6.png",
+      "alt": "Top view of the white cotton rope basket showing the coiled interior"
+     },
+     {
+      "file": "7662b9712b094a698a30f72a1c1e7f40.png",
+      "alt": "The white rope basket filled with pillows on a wood floor",
+      "fit": "cover",
+      "pos": "50% 45%"
+     }
+    ],
+    "about": "This large white cotton rope basket has tan faux leather handles. The rope holds its shape, and the basket is about 12.4 in long, 12.5 in wide and 14 in tall. Use it for throws, pillows, towels or toys beside a sofa or in a bright room. The lead photo shows the empty basket on white. Other photos show the coiled rope interior and the basket filled with pillows. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from a US warehouse. Free US shipping applies on orders of $75 or more, Gear and Home included. Contact ShoreList before any return, because Gear and Home returns depend on the maker."
+   },
+   {
+    "handle": "round-mango-wood-serving-tray",
+    "room": "kitchen-gifts",
+    "name": "Round Mango Wood Serving Tray, 18 Inch",
+    "alt": "Round mango wood serving tray with cutout handles and a carved center, on white",
+    "meta": "A round mango wood serving tray, 18 in across, with cutout handles and a carved medallion in the center.",
+    "facts": [
+     [
+      "Size",
+      "Round, 18 in diameter, about 2 in high"
+     ],
+     [
+      "Materials",
+      "Mango wood"
+     ],
+     [
+      "Handles",
+      "Cutout handles on two sides"
+     ],
+     [
+      "Weight",
+      "About 6.4 lb"
+     ],
+     [
+      "Ships",
+      "From a US warehouse"
+     ]
+    ],
+    "lead": "caeeb069-9ca4-4d9e-9d41-7a781257a4a5.jpg",
+    "gallery": [
+     {
+      "file": "fc95f2ac-75c6-4351-9372-11d97b4d1fe5.jpg",
+      "alt": "Close angled view of the carved center and rim of the mango wood tray"
+     }
+    ],
+    "about": "This round serving tray is mango wood, 18 in across and about 2 in high, with cutout handles on two sides and a carved medallion in the center. The finish is a rustic brown tone. Weight is about 6.4 lb. Use it to carry drinks or to hold fruit and small dishes on a table. The lead photo shows the tray on white. Another photo shows the carved center and rim. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from a US warehouse. Free US shipping applies on orders of $75 or more, Gear and Home included. Contact ShoreList before any return, because Gear and Home returns depend on the maker."
+   },
+   {
+    "handle": "blue-cross-hatch-linen-table-runner-16x90-goldie-home",
+    "room": "kitchen-gifts",
+    "maker": "Goldie Home",
+    "name": "Blue Cross Hatch Linen Table Runner, 16 x 90",
+    "alt": "Blue grey cross hatch linen table runner on a dark table with citrus in a mesh bag",
+    "meta": "A 16 x 90 in linen table runner with a painted blue grey cross hatch. The live listing offers lavender trim.",
+    "facts": [
+     [
+      "Size",
+      "16 x 90 in"
+     ],
+     [
+      "Cloth",
+      "100% European linen"
+     ],
+     [
+      "Trim",
+      "Lavender trim on the live listing"
+     ],
+     [
+      "Care",
+      "Machine wash cold, lay flat to dry"
+     ],
+     [
+      "Made in",
+      "Portugal"
+     ]
+    ],
+    "lead": "3_85477de5-7c78-44f1-bbf9-c1b0d7cf1fba.jpg",
+    "leadFit": "cover",
+    "leadPos": "50% 55%",
+    "gallery": [],
+    "offer": {
+     "Trim Color": [
+      "Lavender Trim"
+     ]
+    },
+    "about": "This linen table runner is 16 by 90 inches, with a painted blue grey cross hatch and lavender trim on the live listing. Goldie Home designed it in New York and the listing says it is made in Portugal from 100 percent European linen. The photo shows the runner on a dark table with citrus, so you can see the check and the hem. Wash it cold, lay it flat to dry, and iron it if you need to. Use it down a kitchen table, a porch table or a holiday board in a Wilmington house. Blue trim is listed on Shopify and is not available right now, so this page offers lavender trim only. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from its maker. Free US shipping applies on orders of $75 or more, Gear and Home included."
+   },
+   {
+    "handle": "lisbon-stripe-linen-table-runner-hand-painted-goldie-home",
+    "room": "kitchen-gifts",
+    "maker": "Goldie Home",
+    "name": "Lisbon Stripe Linen Table Runner",
+    "alt": "Striped linen table runner in plum, rust and cream on a dark table with tomatoes",
+    "meta": "A 16 x 90 in linen table runner with hand painted stripes in plum, rust, pink and cream.",
+    "facts": [
+     [
+      "Size",
+      "16 x 90 in"
+     ],
+     [
+      "Cloth",
+      "100% European linen"
+     ],
+     [
+      "Pattern",
+      "Hand painted stripes in pink, plum, maroon, brown and rust"
+     ],
+     [
+      "Care",
+      "Machine wash cold, lay flat to dry"
+     ],
+     [
+      "Made in",
+      "Portugal"
+     ]
+    ],
+    "lead": "ScreenShot2025-03-07at4.01.14PM.png",
+    "leadFit": "cover",
+    "leadPos": "50% 45%",
+    "gallery": [
+     {
+      "file": "ScreenShot2025-03-07at4.01.44PM.png",
+      "alt": "Closer view of the striped runner with a dish of tomatoes and an amber glass",
+      "fit": "cover",
+      "pos": "50% 45%"
+     },
+     {
+      "file": "ScreenShot2025-03-07at4.00.43PM.png",
+      "alt": "The striped linen runner laid along a dark table, stripes running the length",
+      "fit": "cover",
+      "pos": "50% 40%"
+     }
+    ],
+    "about": "This linen table runner is 16 by 90 inches, with hand painted stripes in pink, plum, maroon, brown and rust. Goldie Home designed it in New York and the listing says it is made in Portugal from 100 percent European linen. The photos show the runner on a dark table with tomatoes and an amber glass. Wash it cold, lay it flat to dry, and iron it if you need to. The warm stripe reads well on a kitchen table or a porch supper in Wilmington, and it is a useful host gift when you do not know someone's pattern. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from its maker. Free US shipping applies on orders of $75 or more, Gear and Home included."
+   },
+   {
+    "handle": "open-wood-lantern-with-glass-hurricane-set-of-2",
+    "room": "lighting",
+    "maker": "House of Zazla",
+    "name": "Open Wood Lanterns with Glass Hurricanes, Set of 2",
+    "alt": "Two hanging open wood lanterns with glass hurricane inserts and pillar candles",
+    "meta": "A set of two open wood lanterns with glass hurricane inserts. Two sizes, for a covered porch or a table. Candles not included.",
+    "facts": [
+     [
+      "Set",
+      "Two lanterns"
+     ],
+     [
+      "Sizes",
+      "About 10 x 10 x 21 in and 13 x 13 x 28 in"
+     ],
+     [
+      "Materials",
+      "Wood with metal accents and glass hurricane inserts"
+     ],
+     [
+      "Candles",
+      "Not included"
+     ]
+    ],
+    "lead": "melrose-international-open-wood-lantern-glass-hurricane-2-brown-1.jpg",
+    "leadFit": "cover",
+    "leadPos": "50% 40%",
+    "gallery": [
+     {
+      "file": "melrose-international-open-wood-lantern-glass-hurricane-2-2.jpg",
+      "alt": "The pair of wood and glass lanterns hanging against stone and greenery",
+      "fit": "cover",
+      "pos": "50% 40%"
+     }
+    ],
+    "about": "This set is two open wood lanterns with glass hurricane inserts, metal caps and hanging rings. The listing gives two sizes, about 10 by 10 by 21 inches and 13 by 13 by 28 inches. The photos show both lanterns hung with pillar candles inside. Candles are not included. Use real wax or LED candles on a covered porch, a dining table or an entry when the evening cools. The wood is a warm brown, and the open cage keeps the glass easy to lift. Hang them as a pair, or set one on a table if you prefer not to hang it. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from its maker. Free US shipping applies on orders of $75 or more, Gear and Home included."
+   },
+   {
+    "handle": "blue-floral-jacquard-woven-throw-blanket-reversible-cotton-throw-made-in-usa-addy-delft",
+    "room": "throws-pillows",
+    "maker": "Kindly Woven",
+    "name": "Addy Delft Floral Cotton Throw",
+    "alt": "Close view of the reversible cotton throw: ivory flowers on Delft blue with a blue fringe",
+    "meta": "A reversible jacquard cotton throw with a painterly floral in layered Delft blues. Machine washable. 50 x 70 in.",
+    "facts": [
+     [
+      "Material",
+      "100% cotton, reversible jacquard weave"
+     ],
+     [
+      "Size",
+      "50 x 70 in"
+     ],
+     [
+      "Care",
+      "Machine washable"
+     ],
+     [
+      "Color",
+      "Delft"
+     ]
+    ],
+    "lead": "Addy_Delft_Closeup.jpg",
+    "leadFit": "cover",
+    "leadPos": "50% 100%",
+    "gallery": [
+     {
+      "file": "Addy_Delft_Sideways.jpg",
+      "alt": "The Delft throw folded on a white table, ivory flowers on blue and a fringed edge"
+     },
+     {
+      "file": "Addy_Delft_Front.jpg",
+      "alt": "Front view of the folded throw, showing the woven floral pattern and the fringed end"
+     }
+    ],
+    "about": "Addy began as a floral painting by the artist Melissa McKeagney and is woven from 100 percent cotton. The Delft colorway layers shades of blue, and the jacquard weave is reversible, so the back carries the same flowers in reverse. Size is 50 by 70 inches, with a soft fringe. It is machine washable, which matters on a throw that will end up on a porch swing or a boat cushion. The listing says it is woven at a family mill in the Carolinas. Fold it at the end of a bed or over a chair in a Wilmington house. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from its maker. Free US shipping applies on orders of $75 or more, Gear and Home included."
+   },
+   {
+    "handle": "handwoven-storage-basket-savar-basket-with-handle-l",
+    "room": "baskets-storage",
+    "name": "Savar Seagrass Basket with Handle, Large",
+    "alt": "Rectangular natural seagrass basket with a cream jute handle, on white",
+    "meta": "A large seagrass basket with a jute handle, about 6 x 16 x 14 in, for books, throws or a picnic.",
+    "facts": [
+     [
+      "Size",
+      "About 6 x 16 x 14 in"
+     ],
+     [
+      "Material",
+      "Seagrass with a jute handle"
+     ],
+     [
+      "Color",
+      "Natural and white"
+     ]
+    ],
+    "lead": "f972f7400f9f1e546fb8aa24d6afd76f355ea42f0f9706c8f7bec304fa47db22.jpg",
+    "gallery": [
+     {
+      "file": "896049c83c2a140f8c2983fb37ae4598002d7972c80365f1d0bdbe4db920df88.jpg",
+      "alt": "The large Savar basket carried by its handle, with cloth and greenery inside",
+      "fit": "cover",
+      "pos": "45% 50%"
+     }
+    ],
+    "about": "The Savar basket is seagrass with a jute handle, about 6 inches tall, 16 inches wide and 14 inches deep, in natural and white. The listing says it is made by Fair Trade artisans in Bangladesh for KORISSA. That shallow, wide shape works as a picnic basket, a tray for books, or a place for throws at the end of a bed. Each one varies a little in color and size. Dust it or wipe it with a damp cloth, do not rub a spill, and keep it out of direct sun so the color holds. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from its maker. Free US shipping applies on orders of $75 or more, Gear and Home included."
+   },
+   {
+    "handle": "reversible-handwoven-alpaca-throw-blanket-geometric-blue-gray-cream-yachana-collection",
+    "room": "throws-pillows",
+    "maker": "Purple Nest Design",
+    "name": "Reversible Alpaca Throw, Geometric Blue Grey and Cream",
+    "alt": "Geometric alpaca throw in blue, grey and cream draped over a grey chair by a window",
+    "meta": "A reversible alpaca throw in geometric blue, grey and cream. The listing says it is made to order and ships in 4 weeks.",
+    "facts": [
+     [
+      "Pattern",
+      "Geometric blue, grey and cream, reversible"
+     ],
+     [
+      "Made",
+      "Made to order, ships in 4 weeks per the listing"
+     ],
+     [
+      "Woven in",
+      "Ecuador"
+     ]
+    ],
+    "lead": "PurpleNest-2025-09-10T151400.829.jpg",
+    "leadFit": "cover",
+    "leadPos": "50% 45%",
+    "gallery": [
+     {
+      "file": "yachana-view-01_11223889-554f-4ab7-9809-2463fe2796c0.jpg",
+      "alt": "The geometric throw laid to show the blue grey face"
+     },
+     {
+      "file": "YachanaCollection_GeometricBlueandGray_EAP_YAC080_GEOGRBL_9480a.jpg",
+      "alt": "Full view of the reversible geometric alpaca throw"
+     }
+    ],
+    "about": "This Yachana throw is a reversible alpaca blanket in geometric blue, grey and cream. The listing says it is woven in Ecuador and made to order, with shipping in 4 weeks. One face is deep blue, grey and cream. The reverse is light cream with grey and blue accents. The photo shows it draped over a grey chair by a window, with a woven basket beside it. Use it on a porch chair on a cool night, or at the end of a bed. Because it is made to order, plan for the maker's 4 week ship window. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from its maker. Free US shipping applies on orders of $75 or more, Gear and Home included."
+   },
+   {
     "handle": "handwoven-alpaca-throw-blanket-lustrous-blue-nawi-collection",
     "room": "throws-pillows",
+    "maker": "Purple Nest Design",
     "name": "Handwoven Alpaca Throw, Lustrous Blue",
     "alt": "Turquoise and marine blue striped alpaca throw draped over a black metal patio table",
-    "meta": "A handwoven alpaca blend throw in turquoise and marine blue stripes, woven by one family of weavers in Otavalo, Ecuador.",
+    "meta": "A handwoven alpaca blend throw in turquoise and marine blue stripes, woven in Otavalo, Ecuador.",
     "facts": [
      [
       "Fiber",
@@ -162,7 +1354,7 @@
      ],
      [
       "Size",
-      "92 x 65 inches"
+      "92 x 65 in"
      ],
      [
       "Woven in",
@@ -170,6 +1362,8 @@
      ]
     ],
     "lead": "PurpleNest-2025-09-10T143338.497.jpg",
+    "leadFit": "cover",
+    "leadPos": "75% 50%",
     "gallery": [
      {
       "file": "vibrant-blue-nawi-image-1.jpg",
@@ -181,90 +1375,26 @@
      },
      {
       "file": "5R5A8899-Edit.jpg",
-      "alt": "The throw folded into a square on white, with the soft sheen of the brushed turquoise yarn"
-     },
-     {
-      "file": "5R5A8903-Edit.jpg",
-      "alt": "The throw folded lengthwise on white, its finished edge and narrow stripes in view"
-     },
-     {
-      "file": "vibrant-blue-nawi-image-3.jpg",
-      "alt": "Close view of the weave where the turquoise and marine blue stripes meet",
-      "fit": "cover",
-      "pos": "50% 50%"
+      "alt": "The throw folded into a square on white, with the sheen of the brushed turquoise yarn"
      }
     ],
-    "source": "Maker's listing in Shopify (Admin API, read 2026-12-02), maker Purple Nest Design: \"Woven by hand in Otavalo, Ecuador, by one family of four artisan weavers\"; \"Made with 60% alpaca and 40% acrylic\"; \"Measures 92 x 65 inches\".",
-    "leadFit": "cover",
-    "leadPos": "75% 50%"
-   },
-   {
-    "handle": "handwoven-alpaca-throw-blanket-copper-navy-camilo-kallpa-collection",
-    "room": "throws-pillows",
-    "name": "Handwoven Alpaca Throw, Copper and Navy",
-    "alt": "Navy, copper and white striped alpaca throw with a white fringe over a wood armchair",
-    "meta": "A handwoven alpaca blend throw in navy, copper and white with a hand knotted white fringe, woven in Otavalo, Ecuador.",
-    "facts": [
-     [
-      "Fiber",
-      "70% alpaca, 30% acrylic"
-     ],
-     [
-      "Size",
-      "90 x 45 inches"
-     ],
-     [
-      "Woven in",
-      "Otavalo, Ecuador"
-     ]
-    ],
-    "lead": "PurpleNest_98.jpg",
-    "gallery": [
-     {
-      "file": "PurpleNest_1.jpg",
-      "alt": "The throw over the arm of a wood chair, its navy end and white fringe resting on the seat",
-      "fit": "cover",
-      "pos": "50% 50%"
-     },
-     {
-      "file": "square-kallpa-camilo-hanging-throw.jpg",
-      "alt": "The whole throw hung from a line: navy body, copper bands, one white stripe and a white fringe"
-     },
-     {
-      "file": "PurpleNest_2.jpg",
-      "alt": "Close view of the hand knotted white fringe falling over a cream chair seat",
-      "fit": "cover",
-      "pos": "50% 50%"
-     },
-     {
-      "file": "square-kallpa-camilo-textile-detail.jpg",
-      "alt": "Detail of the brushed weave across the navy, copper and white stripes",
-      "fit": "cover",
-      "pos": "50% 50%"
-     },
-     {
-      "file": "square-kallpa-camilo-folded-throw.jpg",
-      "alt": "The throw folded on white, copper and white bands above the navy and the fringed end"
-     }
-    ],
-    "source": "Maker's listing in Shopify (Admin API, read 2026-12-02), maker Purple Nest Design: \"Woven by hand in Otavalo, Ecuador, by one family of four artisan weavers\"; \"hand-knotted white fringe on the long ends\"; \"Made with 70% alpaca and 30% acrylic\"; \"Measures 90 x 45 inches\".",
-    "leadFit": "cover",
-    "leadPos": "50% 50%"
+    "about": "This throw is woven in Otavalo, Ecuador, by four artisans, a brother, a sister and their spouses. They choose the alpaca yarns by hand, map the stripes on a wooden frame, then weave it on the loom. After weaving it is brushed with a teasel plant, which raises the silky surface and gives the turquoise and marine blue stripes their sheen. Size is 92 by 65 inches. Fiber is 60 percent alpaca and 40 percent acrylic. It is the throw for a cool evening on a Wrightsville Beach porch, or the end of a bed in a sound side house. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from its maker. Free US shipping applies on orders of $75 or more, Gear and Home included."
    },
    {
     "handle": "coastal-blue-silk-velvet-ikat-throw-pillow-cover-16-x-24",
     "room": "throws-pillows",
+    "maker": "Chouchou Touch",
     "name": "Coastal Blue Silk Velvet Ikat Pillow Cover, 16 x 24",
     "alt": "Lumbar pillow cover in teal blue and ivory silk velvet ikat with a chevron pattern",
-    "meta": "A lumbar pillow cover with a handwoven silk velvet ikat front in teal blue and ivory. Cover only, insert not included.",
+    "meta": "A lumbar pillow cover with a silk velvet ikat front in teal blue and ivory. Cover only, insert not included.",
     "facts": [
      [
       "Size",
-      "16 x 24 inches"
+      "16 x 24 in"
      ],
      [
       "Front",
-      "Handwoven silk velvet ikat"
+      "Silk velvet ikat"
      ],
      [
       "Insert",
@@ -278,19 +1408,57 @@
       "alt": "Side view of the cover: teal and ivory velvet front over a plain linen colored back"
      }
     ],
-    "reason": "Room scenes 1 and 5 left out as likely generated images; back view 3 left out because another colorway shows at its corners.",
-    "source": "Maker's listing in Shopify (Admin API, read 2026-12-02), maker Chouchou Touch: \"Handwoven silk velvet front for a luxurious texture and sheen\"; size 16 x 24 inches; \"Insert not included\"."
+    "about": "Ikat is a technique where the threads are dyed before they are woven, so the pattern lands slightly blurred rather than printed and sharp. This cover has a silk velvet front in calm blues on ivory, with a geometric pattern. Size is 16 by 24 inches as a lumbar. Weight is 5.3 oz. The insert is not included. The velvet catches light differently through the day, which is why it reads well in a bright room near the water. Pair it with plain linen on a sofa in a Wrightsville Beach living room. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from its maker. Free US shipping applies on orders of $75 or more, Gear and Home included."
+   },
+   {
+    "handle": "santorini-throw-pillow-cover-22-x-22",
+    "room": "throws-pillows",
+    "maker": "Chouchou Touch",
+    "name": "Santorini Pillow Cover, 22 x 22",
+    "alt": "Square pillow cover in black and ivory geometric patchwork, on white",
+    "meta": "A 22 x 22 in cotton and linen pillow cover in black and ivory geometric patchwork. Cover only, insert not included.",
+    "facts": [
+     [
+      "Size",
+      "22 x 22 in"
+     ],
+     [
+      "Material",
+      "Cotton and linen patchwork"
+     ],
+     [
+      "Colors",
+      "Black and ivory"
+     ],
+     [
+      "Insert",
+      "Not included"
+     ]
+    ],
+    "lead": "Santorini-throw-pillow-22-X-22_1.jpg",
+    "gallery": [
+     {
+      "file": "Santorini-throw-pillow-22-X-22_2.jpg",
+      "alt": "The Santorini cover seen at an angle, black bands around an ivory center"
+     },
+     {
+      "file": "Santorini-throw-pillow-22-X-22_3.jpg",
+      "alt": "Closer view of the black and ivory patchwork and the hidden zipper edge"
+     }
+    ],
+    "about": "The Santorini cover is a 22 by 22 inch square in black and ivory geometric patchwork. The listing says it is cotton and linen, with a hidden zipper, and that the insert is not included. Weight is 10.5 oz. The lead photo shows the full face on white: an ivory center, a black frame, and ivory corner blocks. Use it on a sofa, an accent chair or a bed. The high contrast reads as a quiet graphic, not a souvenir print, and it sits well with navy or cream linen in a Wilmington house. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from its maker. Free US shipping applies on orders of $75 or more, Gear and Home included."
    },
    {
     "handle": "chios-throw-pillow-cover-16-x-24",
     "room": "throws-pillows",
+    "maker": "Chouchou Touch",
     "name": "Chios Blue Pillow Cover, 16 x 24",
     "alt": "Navy blue textured lumbar pillow cover with two offset ivory bands",
-    "meta": "A navy cotton lumbar pillow cover with two offset ivory bands, inspired by the Greek islands. Cover only, insert not included.",
+    "meta": "A navy cotton lumbar pillow cover with two offset ivory bands. Cover only, insert not included.",
     "facts": [
      [
       "Size",
-      "16 x 24 inches"
+      "16 x 24 in"
      ],
      [
       "Fabric",
@@ -310,99 +1478,17 @@
      {
       "file": "chios-throw-pillow-16-x-24_3.jpg",
       "alt": "Closer view of the two ivory bands stitched onto the textured blue cotton"
-     },
-     {
-      "file": "chios-throw-pillow-16-x-24_4.jpg",
-      "alt": "Corner detail of the woven navy cotton and the stitched edges of the bands"
      }
     ],
-    "reason": "Image _1 left out: a near copy of the lead photo."
-   },
-   {
-    "handle": "urchin-sage-tufted-pillow",
-    "room": "throws-pillows",
-    "name": "Urchin Sage Tufted Wool Pillow",
-    "alt": "Square tufted wool pillow with a deep sage sea urchin on a light sage field",
-    "meta": "A tufted pillow with a sea urchin motif in dense New Zealand wool pile. Square or round.",
-    "facts": [
-     [
-      "Front",
-      "100% New Zealand wool pile"
-     ],
-     [
-      "Sizes",
-      "18 inch round or 20 x 20 inch square"
-     ],
-     [
-      "Insert",
-      "Cotton insert included"
-     ]
-    ],
-    "lead": "UrchinSagePillowHero.png",
-    "gallery": [
-     {
-      "file": "UrchinSageBack.png",
-      "alt": "Back of the square pillow: natural cotton canvas with a zip and a small suede label"
-     },
-     {
-      "file": "ANGELA_ADAMS-07.24.26-2533-4x5.jpg",
-      "alt": "Corner close up of the dense sage wool pile beside the cotton canvas back"
-     },
-     {
-      "file": "UrchinSageRound.png",
-      "alt": "The 18 inch round size, with the same sage urchin tufted in wool"
-     },
-     {
-      "file": "ANGELA_ADAMS-07.24.26-2535-4x5.jpg",
-      "alt": "The metal zip on the canvas back, open to show the white cotton insert"
-     },
-     {
-      "file": "ANGELA_ADAMS-07.24.26-2519-4x5.jpg",
-      "alt": "The maker's suede label, stitched in orange thread on the canvas back"
-     }
-    ]
-   },
-   {
-    "handle": "blue-floral-jacquard-woven-throw-blanket-reversible-cotton-throw-made-in-usa-addy-delft",
-    "room": "throws-pillows",
-    "name": "Addy Delft Floral Cotton Throw",
-    "alt": "Close view of the reversible cotton throw: ivory flowers on Delft blue with a blue fringe",
-    "meta": "A reversible jacquard cotton throw with a painterly floral in layered Delft blues, from an artist designed series. Machine washable.",
-    "facts": [
-     [
-      "Material",
-      "100% cotton, reversible jacquard weave"
-     ],
-     [
-      "Size",
-      "50 x 70 inches"
-     ],
-     [
-      "Care",
-      "Machine washable"
-     ]
-    ],
-    "lead": "Addy_Delft_Closeup.jpg",
-    "gallery": [
-     {
-      "file": "Addy_Delft_Sideways.jpg",
-      "alt": "The Delft throw folded on a white table, ivory flowers on blue and a fringed edge"
-     },
-     {
-      "file": "Addy_Delft_Front.jpg",
-      "alt": "Side view of the folded throw, showing the woven floral pattern and the fringed end"
-     }
-    ],
-    "reason": "Addy_All_Colors left out (other colorways). Addy_folded_over_arm_of_chair left out (shows the charcoal colorway, not Delft). The dog room scene left out as a likely generated image.",
-    "leadFit": "cover",
-    "leadPos": "50% 100%"
+    "about": "The Chios cover is a navy cotton lumbar with two offset ivory bands. Size is 16 by 24 inches. Weight is 10.5 oz. The insert is not included. It is the simplest pillow in this group, made to sit against busier patterns or to calm a striped sofa. Navy and ivory are the colors of boats and docks along Banks Channel, so it works in a beach house without a printed slogan. Pair it with the silk velvet ikat cover, or use two of them on a white slipcovered sofa. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from its maker. Free US shipping applies on orders of $75 or more, Gear and Home included."
    },
    {
     "handle": "neutral-herringbone-jacquard-woven-throw-blanket-reversible-cotton-throw-made-in-usa-henry-stone",
     "room": "throws-pillows",
+    "maker": "Kindly Woven",
     "name": "Henry Stone Herringbone Cotton Throw",
     "alt": "Close view of the cream and charcoal herringbone weave and its two tone fringe",
-    "meta": "A reversible jacquard cotton throw with a loose herringbone in cream and charcoal. Machine washable.",
+    "meta": "A reversible jacquard cotton throw with a loose herringbone in cream and charcoal. Machine washable. 50 x 70 in.",
     "facts": [
      [
       "Material",
@@ -410,14 +1496,20 @@
      ],
      [
       "Size",
-      "50 x 70 inches"
+      "50 x 70 in"
      ],
      [
       "Care",
       "Machine washable"
+     ],
+     [
+      "Color",
+      "Stone"
      ]
     ],
     "lead": "Henry_Stone_Closeup_1.jpg",
+    "leadFit": "cover",
+    "leadPos": "50% 100%",
     "gallery": [
      {
       "file": "Henry_Stone_Side.jpg",
@@ -432,16 +1524,99 @@
       "alt": "The throw folded open to show both faces of the reversible herringbone"
      }
     ],
-    "reason": "Henry_All_Colors_Square left out (other colorways). The guest room scene left out as a likely generated image.",
+    "about": "Henry Stone takes classic herringbone and gives it an irregular rhythm, so the pattern feels relaxed rather than tailored. It is woven from 100 percent cotton in charcoal and warm cream, fully reversible, 50 by 70 inches, with a charcoal fringe. It is machine washable. The listing says it is woven at a family mill in the Carolinas. Because it is neutral, it is a safe gift when you do not know someone's colors, and it suits a den or a downtown Wilmington loft as easily as a beach house. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from its maker. Free US shipping applies on orders of $75 or more, Gear and Home included."
+   },
+   {
+    "handle": "handwoven-alpaca-throw-blanket-copper-navy-camilo-kallpa-collection",
+    "room": "throws-pillows",
+    "maker": "Purple Nest Design",
+    "name": "Handwoven Alpaca Throw, Copper and Navy",
+    "alt": "Navy, copper and white striped alpaca throw with a white fringe over a wood armchair",
+    "meta": "A handwoven alpaca blend throw in navy, copper and white with a hand knotted white fringe, woven in Otavalo, Ecuador.",
+    "facts": [
+     [
+      "Fiber",
+      "70% alpaca, 30% acrylic"
+     ],
+     [
+      "Size",
+      "90 x 45 in"
+     ],
+     [
+      "Woven in",
+      "Otavalo, Ecuador"
+     ]
+    ],
+    "lead": "PurpleNest_98.jpg",
     "leadFit": "cover",
-    "leadPos": "50% 100%"
+    "leadPos": "50% 50%",
+    "gallery": [
+     {
+      "file": "square-kallpa-camilo-hanging-throw.jpg",
+      "alt": "The whole throw hung from a line: navy body, copper bands, one white stripe and a white fringe"
+     },
+     {
+      "file": "square-kallpa-camilo-folded-throw.jpg",
+      "alt": "The throw folded on white, copper and white bands above the navy and the fringed end"
+     }
+    ],
+    "about": "This Kallpa throw is woven in Otavalo, Ecuador, by the same family of four artisans who hand select the alpaca yarns and weave them on the loom. After weaving it is brushed with a teasel plant, which gives alpaca its soft hand. Fiber is 70 percent alpaca and 30 percent acrylic. Size is 90 by 45 inches, with a hand tied fringe. The copper and navy pairing is warmer than most coastal palettes. It suits a leather chair, a dark wood bench or a guest room in a Wilmington house. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from its maker. Free US shipping applies on orders of $75 or more, Gear and Home included."
+   },
+   {
+    "handle": "white-resin-coral-tree",
+    "room": "sculpture",
+    "maker": "Decorbites",
+    "name": "White Resin Coral Sculpture",
+    "alt": "White resin coral sculpture on a black marble base, on white",
+    "meta": "A white resin coral sculpture. Four forms, with black or clear bases. Choose the form on this page.",
+    "facts": [
+     [
+      "Material",
+      "White resin"
+     ],
+     [
+      "Forms",
+      "Four listed forms, labeled A, B, C and D on Shopify"
+     ],
+     [
+      "Bases",
+      "Black square base or clear base, depending on the form"
+     ]
+    ],
+    "lead": "modern-white-coral-tree-resin-sculpture-living-room-decor-black-marble-332.webp",
+    "gallery": [
+     {
+      "file": "modern-white-coral-tree-resin-sculpture-living-room-decor-black-601.webp",
+      "alt": "The white coral sculpture on a console in front of a framed seascape",
+      "fit": "cover",
+      "pos": "50% 55%"
+     },
+     {
+      "file": "modern-white-coral-tree-resin-sculpture-living-room-decor-black-base-782.webp",
+      "alt": "Branching white coral sculpture on a black square base, on white"
+     },
+     {
+      "file": "modern-white-coral-tree-resin-sculpture-living-room-decor-black-marble-864.webp",
+      "alt": "Ruffled white coral sculpture on a black marble base against a grey wall"
+     }
+    ],
+    "labels": {
+     "Color": {
+      "A": "Ruffled coral, black base",
+      "B": "Branching coral, black base",
+      "C": "Branching coral, clear base",
+      "D": "Tall finger coral"
+     }
+    },
+    "about": "This is a white resin coral sculpture for a console, a shelf or a mantel. The listing offers four forms, named A, B, C and D on Shopify. Form A is a ruffled coral on a black square base. Form B is a branching coral on a black base. Form C is a branching coral on a clear base. Form D is a tall finger coral. Choose the form on this page before you add it to the bag. The lead photo shows the ruffled form on white. Another photo shows a coral form on a console in front of a framed seascape. Prices differ by form. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from its maker. Free US shipping applies on orders of $75 or more, Gear and Home included."
    },
    {
     "handle": "contemporary-rattan-table-lamp-with-linen-shade-natural-matte-black-white",
     "room": "lighting",
+    "maker": "House of Zazla",
     "name": "Rattan Table Lamp with Linen Shade",
     "alt": "Table lamp with a woven natural rattan body, a black metal neck and a white drum shade",
-    "meta": "A natural rattan table lamp with matte black metal details and a crisp white linen shade.",
+    "meta": "A natural rattan table lamp with matte black metal details and a white linen shade. LED bulb included.",
     "facts": [
      [
       "Materials",
@@ -449,7 +1624,7 @@
      ],
      [
       "Size",
-      "20 x 20 x 28.75 inches high"
+      "20 x 20 x 28.75 in high"
      ],
      [
       "Includes",
@@ -467,23 +1642,145 @@
       "alt": "Detail of the twisted rattan weave beside the white linen shade"
      }
     ],
-    "reason": "Image 2c2a8c15 left out: a copy of the lead photo. The sideboard scene f657d4ab left out: it may be a supplier composite.",
-    "maker": "House of Zazla"
+    "about": "This table lamp has a natural rattan body, matte black metal details and a white linen shade that softens the light. It has a 3 way rotary switch, so it moves from a reading light to a low glow, and it arrives with an LED bulb. Size is 20 by 20 by 28.75 inches high. Weight is 4 lb. Indoor use only. Assembly is required. Rattan and linen look right in salt air and sun, which is why they show up in houses on Wrightsville Beach. The black metal keeps it from looking like a souvenir. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from its maker. Free US shipping applies on orders of $75 or more, Gear and Home included."
    },
    {
-    "handle": "navy-blue-gray-seafoam-five-stripe-rope-basket",
+    "handle": "white-wood-sail-boat-decorative-bookends",
+    "room": "kitchen-gifts",
+    "maker": "Loving Coastal Living",
+    "name": "White Wood Sailboat Bookends, Pair",
+    "alt": "Pair of white wood sailboat bookends with canvas sails on a pale table",
+    "meta": "A pair of pine and canvas sailboat bookends, about 6 x 4 x 9 in each, with a distressed white finish.",
+    "facts": [
+     [
+      "Size",
+      "About 6 x 4 x 9 in each"
+     ],
+     [
+      "Materials",
+      "Pine wood and canvas"
+     ],
+     [
+      "Set",
+      "Two bookends"
+     ]
+    ],
+    "lead": "white-wood-sail-boat-decorative-bookends-748397.jpg",
+    "leadFit": "cover",
+    "leadPos": "50% 55%",
+    "gallery": [
+     {
+      "file": "white-wood-sail-boat-decorative-bookends-857864.jpg",
+      "alt": "Side view of one sailboat bookend showing the hull, sails and L shaped base",
+      "fit": "cover",
+      "pos": "50% 50%"
+     }
+    ],
+    "about": "These bookends are a pair of sailboat sculptures cut at the midsection and set on L shaped wood platforms. Each is about 6 inches long, 4 inches wide and 9 inches tall. Total weight is about 1.98 lb. The listing says they are pine wood and canvas, with a distressed white finish and beige, red, blue, green and black detailing, plus small rigging lines. The lead photo shows the pair holding books on a pale table. Use them on a shelf, a desk or a mantel in a Wilmington house. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from its maker. Free US shipping applies on orders of $75 or more, Gear and Home included."
+   },
+   {
+    "handle": "tan-navy-blue-rope-basket",
     "room": "baskets-storage",
-    "name": "Five Stripe Rope Basket, Navy and Seafoam",
-    "alt": "Rope basket with rope handles: navy top and base around bands of gray and seafoam, on white",
-    "meta": "A rope basket woven by hand in Maine from marine grade rope, in navy, soft gray and seafoam. Three sizes or a set of all three.",
+    "maker": "Little Salty Rope",
+    "name": "Tan and Navy Rope Basket",
+    "alt": "Tan rope basket with a navy band and rope handles, on a wood floor",
+    "meta": "A rope basket in tan with a navy band, woven in Maine from marine grade rope. Three sizes or a set of all three.",
     "facts": [
      [
       "Sizes",
-      "9 x 9, 16 x 12 or 16 x 18 inches, or one of each"
+      "9 x 9, 16 x 12 or 16 x 18 in, or one of each"
      ],
      [
       "Rope",
       "Marine grade polypropylene, rinses clean"
+     ],
+     [
+      "Woven in",
+      "Coastal Maine"
+     ]
+    ],
+    "lead": "Tan-_-Navy-Blue-Rope-Basket-Little-Salty-Rope-101659156.jpg",
+    "leadFit": "cover",
+    "leadPos": "50% 55%",
+    "gallery": [
+     {
+      "file": "Untitleddesign_11.jpg",
+      "alt": "The tan and navy rope basket from another angle"
+     },
+     {
+      "file": "Untitleddesign_9.jpg",
+      "alt": "Close view of the tan rope and navy band"
+     }
+    ],
+    "labels": {
+     "Size": {
+      "9x9 Inches": "Small, 9 x 9 in",
+      "16x12 Inches": "Medium, 16 x 12 in",
+      "16x18 Inches": "Tall, 16 x 18 in",
+      "Bundle of 1 of each Size 9x9 16x12 16x18": "Set of all three"
+     }
+    },
+    "about": "Tan and Navy Rope Basket is woven one at a time in a workshop on the coast of Maine, from marine grade polypropylene rope. That rope rinses clean and stands up to damp, sand and a wet towel. Sizes are 9 by 9 inches, 16 by 12 inches and 16 by 18 inches, or a set of all three. Choose the size on this page. Use it by the door for beach towels, on a porch for packages, or beside a sofa for throws. The lead photo shows the basket as listed. Care is a rinse with a hose, or mild soap and water. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from its maker. Free US shipping applies on orders of $75 or more, Gear and Home included."
+   },
+   {
+    "handle": "navy-blue-blue-light-blue-five-stripe-rope-basket",
+    "room": "baskets-storage",
+    "maker": "Little Salty Rope",
+    "name": "Five Stripe Rope Basket, Navy and Light Blue",
+    "alt": "Navy, blue and light blue striped rope basket with tall handles, on a wood floor",
+    "meta": "A five stripe rope basket in navy, blue and light blue, woven in Maine. Three sizes or a set of all three.",
+    "facts": [
+     [
+      "Sizes",
+      "9 x 9, 16 x 12 or 16 x 18 in, or one of each"
+     ],
+     [
+      "Rope",
+      "Marine grade polypropylene, rinses clean"
+     ],
+     [
+      "Woven in",
+      "Coastal Maine"
+     ]
+    ],
+    "lead": "Navy-Blue_-Blue-_-Light-Blue-Five-Stripe-Rope-Basket-Little-Salty-Rope-101656027.jpg",
+    "leadFit": "cover",
+    "leadPos": "50% 55%",
+    "gallery": [
+     {
+      "file": "Five-Stripe-Rope-Storage-Basket-Navy-Blue_-Blue_-Light-Blue-Little-Salty-Rope-64002676.jpg",
+      "alt": "The navy and light blue stripe basket from another angle"
+     }
+    ],
+    "labels": {
+     "Size": {
+      "9x9 inches": "Small, 9 x 9 in",
+      "16x12 inches": "Medium, 16 x 12 in",
+      "16x18 inches": "Tall, 16 x 18 in",
+      "BUNDLE: includes 1 of each size : 9x9 16x12 16x18": "Set of all three"
+     }
+    },
+    "about": "Five Stripe Rope Basket, Navy and Light Blue is woven one at a time in a workshop on the coast of Maine, from marine grade polypropylene rope. That rope rinses clean and stands up to damp, sand and a wet towel. Sizes are 9 by 9 inches, 16 by 12 inches and 16 by 18 inches, or a set of all three. Choose the size on this page. Use it by the door for beach towels, on a porch for packages, or beside a sofa for throws. The lead photo shows the basket as listed. Care is a rinse with a hose, or mild soap and water. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from its maker. Free US shipping applies on orders of $75 or more, Gear and Home included."
+   },
+   {
+    "handle": "navy-blue-gray-seafoam-five-stripe-rope-basket",
+    "room": "baskets-storage",
+    "maker": "Little Salty Rope",
+    "name": "Five Stripe Rope Basket, Navy and Seafoam",
+    "alt": "Rope basket with rope handles: navy top and base around bands of gray and seafoam, on white",
+    "meta": "A rope basket woven in Maine from marine grade rope, in navy, soft gray and seafoam. Three sizes or a set of all three.",
+    "facts": [
+     [
+      "Sizes",
+      "9 x 9, 16 x 12 or 16 x 18 in, or one of each"
+     ],
+     [
+      "Rope",
+      "Marine grade polypropylene, rinses clean"
+     ],
+     [
+      "Woven in",
+      "Coastal Maine"
      ]
     ],
     "lead": "Navygrayseafoam5stripebasketregular.jpg",
@@ -501,7 +1798,6 @@
       "alt": "The small 9 x 9 inch basket with short navy rope handles, on white"
      }
     ],
-    "reason": "Kept only with the real studio photo as its lead (brand review). The porch scene left out as a likely generated image.",
     "labels": {
      "Size": {
       "9x9 inches": "Small, 9 x 9 in",
@@ -510,304 +1806,437 @@
       "BUNDLE: includes 1 of each size : 9x9 16x12 16x18": "Set of all three"
      }
     },
-    "source": "Maker's listing in Shopify (Admin API, read 2026-12-02), maker Little Salty Rope: \"Every basket is woven by hand, one at a time, in our coastal Maine workshop using marine-grade polypropylene rope\"; \"Origin: Handwoven in coastal Maine, USA\"."
+    "about": "Five Stripe Rope Basket, Navy and Seafoam is woven one at a time in a workshop on the coast of Maine, from marine grade polypropylene rope. That rope rinses clean and stands up to damp, sand and a wet towel. Sizes are 9 by 9 inches, 16 by 12 inches and 16 by 18 inches, or a set of all three. Choose the size on this page. Use it by the door for beach towels, on a porch for packages, or beside a sofa for throws. The lead photo shows the basket as listed. Care is a rinse with a hose, or mild soap and water. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from its maker. Free US shipping applies on orders of $75 or more, Gear and Home included."
    },
    {
-    "handle": "handwoven-storage-basket-savar-basket-with-handle-l",
-    "room": "baskets-storage",
-    "name": "Savar Seagrass Basket with Handle, Large",
-    "alt": "Rectangular natural seagrass basket with a cream jute handle, on white",
-    "meta": "A large seagrass basket with a jute handle, handmade by Fair Trade artisans in Bangladesh.",
+    "handle": "conch-republic-escape-travel-tin",
+    "room": "kitchen-gifts",
+    "maker": "Key West Candle and Bath Co.",
+    "name": "Conch Republic Escape Travel Tin Candle",
+    "alt": "Round travel tin candle with a pink shell pattern lid, on white",
+    "meta": "A travel tin candle with sea salt, sage and musk. Soy wax and a cotton wick, poured in Key West.",
     "facts": [
      [
-      "Size",
-      "About 6 x 16 x 14 inches"
+      "Scent",
+      "Sea salt, sage and musk"
      ],
      [
-      "Material",
-      "Seagrass with a jute handle"
+      "Wax",
+      "Soy wax, cotton wick"
+     ],
+     [
+      "Vessel",
+      "Travel tin"
      ]
     ],
-    "lead": "f972f7400f9f1e546fb8aa24d6afd76f355ea42f0f9706c8f7bec304fa47db22.jpg",
+    "lead": "Conchrepublictin2.jpg",
     "gallery": [
      {
-      "file": "896049c83c2a140f8c2983fb37ae4598002d7972c80365f1d0bdbe4db920df88.jpg",
-      "alt": "The large Savar basket carried by its handle across a lawn, eucalyptus and a cloth inside",
-      "fit": "cover",
-      "pos": "45% 50%"
+      "file": "conchrepublictin1.jpg",
+      "alt": "The travel tin from the side, showing the shell pattern around the tin"
+     },
+     {
+      "file": "conchrepublictin3.jpg",
+      "alt": "The open tin showing the candle wax and cotton wick"
      }
     ],
-    "reason": "Studio photo now leads. The picnic photo left out because it also shows a smaller size this shop does not sell.",
-    "source": "Maker's listing in Shopify (Admin API, read 2026-12-02): \"designed and curated by KORISSA, sustainably handmade by Fair Trade artisans in Bangladesh\"; size \"Approximately 6 tall x 16 wide x 14 deep\"."
+    "about": "This travel tin candle is Conch Republic Escape, a blend of sea salt, sage and musk. The listing says it is poured in Key West with soy wax and a cotton wick. The tin is round, with a pink and cream shell pattern on the lid. The photos show the closed tin, the side pattern, and the open tin with the wick. It is a small gift for a host, a weekend bag or a bath shelf. Burn it on a stable surface and keep the tin away from drafts. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from its maker. Free US shipping applies on orders of $75 or more, Gear and Home included."
    },
    {
-    "handle": "ciragan-turkish-towel-neutral-cotton-linen",
+    "handle": "oversized-striped-border-cabana-beach-towels-santa-cruz",
     "room": "towels-throws",
-    "name": "Ciragan Turkish Towel in Cotton and Linen",
-    "alt": "The Ciragan cotton and linen towel hung on a wooden ladder with straw slides",
-    "meta": "A flat woven Turkish peshtemal in undyed cotton and linen with a soft tonal stripe and knotted fringe, woven in Antioch, Turkey. Pick a hand towel, a bath and beach towel, an oversized towel or a bath and hand set.",
+    "maker": "Great Bay Home",
+    "name": "Santa Cruz Striped Cabana Beach Towels",
+    "alt": "Two black and white striped cabana towels hanging on a pale wall beside a wood stool",
+    "meta": "Cotton velour cabana towels with a striped border. Sold as a 2 pack or a 4 pack, in several colorways.",
     "facts": [
      [
-      "Fiber",
-      "Undyed cotton and linen blend"
+      "Cloth",
+      "100% cotton velour"
      ],
      [
-      "Sizes",
-      "Hand 17 x 30 in, bath and beach 37 x 73 in, oversized 63 x 79 in"
-     ],
-     [
-      "Woven in",
-      "Antioch, Turkey"
+      "Packs",
+      "2 pack 35 x 70 in, or 4 pack 30 x 60 in or 35 x 70 in"
      ],
      [
       "Care",
-      "Machine wash cool, tumble dry low"
+      "Machine wash with like colors, tumble dry low"
      ]
     ],
-    "lead": "EW-4669.jpg",
+    "lead": "qhdnjgodmos6vf6l12jr.jpg",
+    "leadFit": "cover",
+    "leadPos": "50% 45%",
     "gallery": [
      {
-      "file": "35790191-6FBC-4141-8563-18874EFFC9B2.jpg",
-      "alt": "The Ciragan towel laid out on the sand with a straw hat",
+      "file": "e3d1vsalbknfycgn5imf.jpg",
+      "alt": "Marigold and dusty rose striped cabana towels",
+      "fit": "cover",
+      "pos": "50% 45%"
+     },
+     {
+      "file": "ztue9kqudhu6vciyj7dr.jpg",
+      "alt": "Mineral blue and blush striped cabana towels",
+      "fit": "cover",
+      "pos": "50% 45%"
+     }
+    ],
+    "labels": {
+     "Size": {
+      "2 Pack- 35\" x 70\"": "2 pack, 35 x 70 in",
+      "4 Pack- 30\" x 60\"": "4 pack, 30 x 60 in",
+      "4 Pack- 35\" x 70\"": "4 pack, 35 x 70 in"
+     }
+    },
+    "about": "These Santa Cruz cabana towels are 100 percent cotton velour with a striped border. The listing sells a 2 pack at 35 by 70 inches, and 4 packs at 30 by 60 inches or 35 by 70 inches. Colorways include black and grey, marigold and dusty rose, stone blue and clay, mineral blue and blush, rainbow, blue and yellow, and an assorted 4 pack. Choose the pack and color on this page. The lead photo shows the black and white pair. Wash with like colors and tumble dry low. Use them on the sand, by a pool or on a boat. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from its maker. Free US shipping applies on orders of $75 or more, Gear and Home included."
+   },
+   {
+    "handle": "cotton-velour-cabana-stripe-beach-towel-novia-collection",
+    "room": "towels-throws",
+    "maker": "Great Bay Home",
+    "name": "Novia Cabana Stripe Beach Towel",
+    "alt": "Navy and white cabana stripe beach towel folded on white",
+    "meta": "A 100% cotton velour cabana stripe towel. Sold as a single oversized towel or as a 4 pack, in several colors.",
+    "facts": [
+     [
+      "Cloth",
+      "100% cotton velour"
+     ],
+     [
+      "Sizes",
+      "Single oversized 35 x 70 in, or 4 pack 30 x 60 in or 35 x 70 in"
+     ],
+     [
+      "Care",
+      "Machine wash with like colors, tumble dry low"
+     ]
+    ],
+    "lead": "tahowib4wsyymqn64aen.jpg",
+    "gallery": [
+     {
+      "file": "mt8hjqqfegc1tf9tlk63.jpg",
+      "alt": "Air blue and white cabana stripe towel"
+     },
+     {
+      "file": "ylemsako1qtxycp9zddc.jpg",
+      "alt": "Orange and white cabana stripe towel"
+     }
+    ],
+    "labels": {
+     "Size": {
+      "4 Pack- 30\" x 60\"": "4 pack, 30 x 60 in",
+      "4 Pack- 35\" x 70\"": "4 pack, 35 x 70 in",
+      "Single Oversized- 35\" x 70\"": "Single oversized, 35 x 70 in"
+     }
+    },
+    "about": "The Novia towel is 100 percent cotton velour with a classic cabana stripe. The listing sells a single oversized towel at 35 by 70 inches, and 4 packs at 30 by 60 inches or 35 by 70 inches. Colors still available include navy, air blue, teal, orange, green, yellow, bright pink, light grey and three multi packs. Charcoal grey and red are listed and not available in every size. Choose size and color on this page. The lead photo shows the navy single. Wash with like colors and tumble dry low. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from its maker. Free US shipping applies on orders of $75 or more, Gear and Home included."
+   },
+   {
+    "handle": "waffle-soft-turkish-towel-sand",
+    "room": "towels-throws",
+    "maker": "Tranquil USA",
+    "name": "Waffle Soft Turkish Towel, Sand",
+    "alt": "Sand colored waffle weave Turkish towel with fringe, close view of the weave",
+    "meta": "A pre washed waffle weave Turkish cotton towel in sand, 39 x 72 in, with fringe. For the bath or the beach.",
+    "facts": [
+     [
+      "Size",
+      "39 x 72 in"
+     ],
+     [
+      "Cloth",
+      "Turkish cotton, 300 gsm, waffle weave"
+     ],
+     [
+      "Color",
+      "Sand"
+     ],
+     [
+      "Care",
+      "Machine wash, tumble dry low"
+     ]
+    ],
+    "lead": "waffle6_5925d362-2dcf-48a4-af7e-16981ed9b792.jpg",
+    "leadFit": "cover",
+    "leadPos": "50% 50%",
+    "gallery": [
+     {
+      "file": "IMG-3553_e006ed14-54ec-4be4-b968-fab003ad5624.jpg",
+      "alt": "The sand waffle towel folded to show the fringe and waffle face",
+      "fit": "cover",
+      "pos": "50% 50%"
+     }
+    ],
+    "about": "This waffle towel is Turkish cotton, 300 gsm, pre washed for softness, in sand. Size is 39 by 72 inches, with fringe. The listing says it is Oeko tex certified. Use it as a bath towel or a beach towel. It packs flatter than terry and dries with a light waffle face. The lead photo is a close view of the sand weave and fringe. Wash it, tumble dry low, and the listing says the color does not bleed. Pair it with the five color waffle towel if you want more than sand. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from its maker. Free US shipping applies on orders of $75 or more, Gear and Home included."
+   },
+   {
+    "handle": "waffle-soft-turkish-towel-5-colors",
+    "room": "towels-throws",
+    "maker": "Tranquil USA",
+    "name": "Waffle Soft Turkish Towel, Five Colors",
+    "alt": "White waffle weave Turkish towel with fringe draped over a rustic wood stool",
+    "meta": "A pre washed waffle weave Turkish cotton towel, 39 x 72 in, in charcoal, white, sand, mustard or olive.",
+    "facts": [
+     [
+      "Size",
+      "39 x 72 in"
+     ],
+     [
+      "Cloth",
+      "Turkish cotton, 300 gsm, waffle weave"
+     ],
+     [
+      "Colors",
+      "Charcoal, white, sand, mustard, olive"
+     ],
+     [
+      "Care",
+      "Machine wash, tumble dry low"
+     ]
+    ],
+    "lead": "IMG-2418_3.jpg",
+    "leadFit": "cover",
+    "leadPos": "50% 40%",
+    "gallery": [
+     {
+      "file": "waffle14.jpg",
+      "alt": "Mustard waffle towel with fringe beside a straw hat",
+      "fit": "cover",
+      "pos": "40% 50%"
+     },
+     {
+      "file": "IMG-2404.jpg",
+      "alt": "Charcoal waffle towel close view of the weave and fringe",
       "fit": "cover",
       "pos": "50% 50%"
      },
      {
-      "file": "3CA6CB41-5B13-4614-834D-FB5D7187C270.jpg",
-      "alt": "The cotton and linen towel draped over a stone wall",
+      "file": "wqffw193.jpg",
+      "alt": "Olive waffle towel close view of the weave and fringe",
+      "fit": "cover",
+      "pos": "50% 50%"
+     },
+     {
+      "file": "waffle6.jpg",
+      "alt": "Sand waffle towel close view of the weave and fringe",
       "fit": "cover",
       "pos": "50% 50%"
      }
     ],
-    "offer": {
-     "Size": [
-      "Hand Towel 17'' x 30'' (44 cm x 76 cm)",
-      "Bath/Beach Towel 37'' x 73'' (94 cm x 186 cm)",
-      "Oversized Towel 63'' x 79'' (160 cm x 200 cm)",
-      "Bath & Hand Towel Set"
-     ]
-    },
-    "labels": {
-     "Size": {
-      "Hand Towel 17'' x 30'' (44 cm x 76 cm)": "Hand, 17 x 30 in",
-      "Bath/Beach Towel 37'' x 73'' (94 cm x 186 cm)": "Bath and Beach, 37 x 73 in",
-      "Oversized Towel 63'' x 79'' (160 cm x 200 cm)": "Oversized, 63 x 79 in",
-      "Bath & Hand Towel Set": "Bath and Hand Set"
-     }
-    },
-    "reason": "Gallery keeps only photos the Dec 2 photo review described. IMG_2553-2 left out (not described). The terrace photo 6052059E left out: it is the listing photo of the Oversized (No Tassel) size, which is unavailable and not offered here.",
-    "leadFit": "cover",
-    "leadPos": "50% 35%"
+    "about": "This waffle towel is Turkish cotton, 300 gsm, pre washed, 39 by 72 inches, with fringe. Colors are charcoal, white, sand, mustard and olive. Charcoal and mustard are priced lower than white, sand and olive on the live listing. Choose the color on this page. The lead photo shows the white towel on a wood stool. Other photos show mustard, charcoal, olive and sand. Use it as a bath towel or a beach towel. Wash it and tumble dry low. The listing says it is Oeko tex certified. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from its maker. Free US shipping applies on orders of $75 or more, Gear and Home included."
    },
    {
-    "handle": "extra-large-canvas-tote",
-    "room": "beach-bags",
-    "name": "Extra Large Zip Top Canvas Beach Tote",
-    "alt": "Natural canvas zip top tote with gray straps and base",
-    "meta": "An extra large tote in organic cotton canvas with a zip top and two reinforced handles, 16 by 21 by 5 inches, with room for towels, sunscreen and a paperback. Machine washable.",
+    "handle": "the-club",
+    "room": "towels-throws",
+    "maker": "KTTYHWK",
+    "name": "The Club Waffle Beach Towel",
+    "alt": "Deep teal and cream striped waffle beach towel laid flat on cream",
+    "meta": "A reversible waffle beach towel, about 6 ft by 2.8 ft, with a hidden zip pocket. Comes with a cotton canvas tote.",
     "facts": [
      [
-      "Material",
-      "100% organic cotton canvas"
+      "Size",
+      "About 6 ft x 2.8 ft"
      ],
+     [
+      "Cloth",
+      "350 gsm waffle weave, post consumer recycled materials"
+     ],
+     [
+      "Includes",
+      "Cotton canvas beach tote"
+     ],
+     [
+      "Pocket",
+      "Hidden zipper pocket"
+     ]
+    ],
+    "lead": "ClubFront.jpg",
+    "gallery": [
+     {
+      "file": "ClubFrontBack.jpg",
+      "alt": "Front and reverse of the striped waffle towel, cream reverse with a small pocket"
+     },
+     {
+      "file": "ClubBack.jpg",
+      "alt": "Reverse of the towel in cream and teal stripes with a small KTTYHWK mark"
+     }
+    ],
+    "about": "The Club is a reversible waffle beach towel, about 6 feet by 2.8 feet, in deep teal and cream stripes. The listing says it is 350 gsm, sand free, quick drying, and made from post consumer recycled materials. A hidden zipper pocket holds small valuables. Five utility loops let you strap it down or hang it. It comes in a cotton canvas beach tote. The lead photo shows the striped face. Another photo shows the reverse. Fold it small for a beach bag or a boat. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from its maker. Free US shipping applies on orders of $75 or more, Gear and Home included."
+   },
+   {
+    "handle": "beaded-beach-basket-tote",
+    "room": "beach-bags",
+    "maker": "By Jenna Lee",
+    "name": "Beaded Beach Basket Tote",
+    "alt": "Natural straw basket tote with a multicolor beaded top handle, held at the hip",
+    "meta": "A woven straw beach tote with a multicolor beaded top handle. About 16 x 6 x 11.75 in. Top handle carry, not a shoulder bag.",
+    "facts": [
      [
       "Size",
-      "16 x 21 x 5 inches"
+      "16 x 6 x 11.75 in"
      ],
      [
-      "Closure",
-      "Zip top, two reinforced handles"
+      "Handle drop",
+      "About 6 in"
      ],
      [
-      "Color",
-      "Gray: natural canvas with gray straps and base"
-     ],
-     [
-      "Care",
-      "Machine washable"
+      "Carry",
+      "Top handle, not a shoulder bag"
      ]
+    ],
+    "lead": "SIDEBAG.png",
+    "leadFit": "cover",
+    "leadPos": "50% 45%",
+    "gallery": [
+     {
+      "file": "beachbagnopeople.png",
+      "alt": "The straw basket tote standing on white, beaded handle in view"
+     },
+     {
+      "file": "BOOKBAG.png",
+      "alt": "The beaded basket tote with a book and beach pieces inside",
+      "fit": "cover",
+      "pos": "50% 40%"
+     }
+    ],
+    "about": "This beach tote is a woven natural straw basket with a multicolor beaded top handle. Size is about 16 inches long, 6 inches wide and 11.75 inches tall. Handle drop is about 6 inches. It is a top handle carry, not a shoulder bag. The listing says the interior is reinforced so it holds towels, sunscreen and a book. Each handle is beaded by hand, so bead colors and strap length vary a little. The lead photo shows the tote held at the hip. Another photo shows it standing on white. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from its maker. Free US shipping applies on orders of $75 or more, Gear and Home included."
+   },
+   {
+    "handle": "beach-cover-up-poncho-with-hood",
+    "room": "surf-changing",
+    "maker": "buldano",
+    "name": "Hooded Beach Cover Up Poncho",
+    "alt": "Almond green hooded beach poncho with white hem stripes, studio photo on white",
+    "meta": "A hooded Turkish cotton beach poncho with pockets and a striped hem. Two sizes, several colors. Navy is sold out.",
+    "facts": [
+     [
+      "Cloth",
+      "Turkish cotton towel fabric"
+     ],
+     [
+      "Sizes",
+      "Small / Medium, Large / X-Large"
+     ],
+     [
+      "Colors",
+      "Yellow, black, almond green, melon, burgundy, light grey, petrol blue, fanfare green, light blue, fuschia"
+     ]
+    ],
+    "lead": "PANKKLCB-AlmondGreen.jpg",
+    "gallery": [
+     {
+      "file": "01PANKKL-fuschia4_1_d4da26d7-7d66-4b8d-bd6b-b9317af85927.png",
+      "alt": "Fuschia hooded beach poncho worn on the sand with sailboats offshore",
+      "fit": "cover",
+      "pos": "50% 30%"
+     },
+     {
+      "file": "PANKKLCB-Black2.jpg",
+      "alt": "Black hooded beach poncho, studio photo on white"
+     }
     ],
     "offer": {
      "Color": [
-      "Gray"
+      "Yellow",
+      "Black",
+      "Almond Green",
+      "Melon",
+      "Burgundy",
+      "Light Grey",
+      "Petrol Blue",
+      "Fanfare Green",
+      "Light Blue",
+      "Fuschia"
      ]
     },
-    "lead": "extra-large-gray-canvas-tote-bags.jpg",
-    "gallery": [],
-    "reason": "Only the reviewed studio photo is shown, and only the Gray variant is offered: the photo shows natural canvas with gray straps and base, and no checked photo shows Navy or Sage Green. Gallery #2 to #4 left out because their colors were not checked; canvas_tote_with_zipper-min is the Black variant photo, and Black and Purple are not offered."
+    "about": "This hooded poncho is Turkish cotton towel fabric, meant to wear after a swim or over a swimsuit. It has a hood, pockets and a striped hem. Sizes are Small / Medium and Large / X-Large. Colors on this page are yellow, black, almond green, melon, burgundy, light grey, petrol blue, fanfare green, light blue and fuschia. Navy is listed on Shopify and is sold out, so it is not offered here. The lead photo shows almond green on white. Another photo shows fuschia on the sand. Choose color and size before you add it to the bag. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from its maker. Free US shipping applies on orders of $75 or more, Gear and Home included."
    },
    {
     "handle": "balance-point-handwoven-straw-sisal-basket-tote-bag",
     "room": "beach-bags",
-    "name": "Handwoven Sisal Market Tote with Leather Handles",
-    "alt": "A model with the black and white handwoven sisal tote, studio photo",
-    "meta": "A sisal market tote handwoven by women artisans in Kenya, with leather handles and a button closure. About 19 inches long and 14 inches tall, roomy enough for a beach day or a market run.",
+    "maker": "Sawa Sawa",
+    "name": "Balance Point Sisal Market Tote",
+    "alt": "Cream sisal market tote with black bands, tan leather handles and a small leather patch",
+    "meta": "A sisal market tote with leather handles and a button closure, woven in Kenya. Cream with black bands.",
     "facts": [
      [
       "Material",
       "Sisal with leather handles"
      ],
      [
-      "Size",
-      "About 19 in long and 14 in tall, with a 14 in base"
-     ],
-     [
-      "Woven in",
-      "Kenya"
+      "Color",
+      "Cream with black bands"
      ],
      [
       "Closure",
       "Button"
      ],
      [
-      "Color",
-      "Black and white"
+      "Woven in",
+      "Kenya"
      ]
     ],
     "lead": "27398949_fpx2104659420513360928.webp",
     "gallery": [
      {
-      "file": "71KMi8bgLpL._SL1500.jpg",
-      "alt": "The black and white sisal tote photographed outdoors",
-      "fit": "cover",
-      "pos": "50% 20%"
+      "file": "Screenshot-20241012-212423-517.png",
+      "alt": "The cream and black sisal tote on white, handles upright"
      },
      {
-      "file": "1000016588.webp",
-      "alt": "Artisans who weave the sisal totes"
+      "file": "71KMi8bgLpL._SL1500.jpg",
+      "alt": "A person holding the cream and black sisal tote at the hip",
+      "fit": "cover",
+      "pos": "50% 35%"
      }
     ],
-    "reason": "Screenshot crops (#1, #3, #5), the size chart, the infographic and the collage are left out.",
-    "maker": "Sawa Sawa",
-    "source": "Maker's listing in Shopify (Admin API, read 2026-12-02), maker SAWA SAWA: \"handwoven by Kenyan women artisans\"; size \"19 in length, 14 in height, and with a bottom diameter of 14\". The listing's size table also gives a 22 inch top length; the page uses the 19 by 14 inch figures."
+    "about": "This market tote is woven from sisal, with leather handles and a button closure. The live photos show a cream body with black bands and a small leather patch. The listing says it is woven by women artisans in Kenya for Sawa Sawa. The weave is stiff enough that the tote stands on its own. Use it for a beach day, a market run or as a planter cover at home. Each one varies a little because it is woven by hand. The listing notes a button closure and leather handles. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from its maker. Free US shipping applies on orders of $75 or more, Gear and Home included."
    },
    {
-    "handle": "surf-poncho-changing-robe-lightweight-turkish-towel",
-    "room": "surf-changing",
-    "name": "Surf Changing Poncho in Turkish Cotton",
-    "alt": "A man on an ocean bluff wearing the diamond print surf changing poncho",
-    "meta": "A lightweight Turkish towel poncho in 100% cotton for changing out of a wetsuit at the beach, about 40 inches long, in a southwestern diamond print. Unisex.",
+    "handle": "ripples-of-nourishment-handmade-sisal-straw-basket-tote-bag",
+    "room": "beach-bags",
+    "maker": "Sawa Sawa",
+    "name": "Ripples Sisal Basket Tote, Blue and Ivory",
+    "alt": "Blue and ivory wave pattern sisal tote with tan leather handles, on white",
+    "meta": "A sisal tote in a blue and ivory wave pattern, with leather handles and a button closure. No long strap.",
     "facts": [
      [
-      "Fabric",
-      "100% cotton Turkish towel"
+      "Material",
+      "Sisal with leather handles"
      ],
      [
-      "Length",
-      "About 40 inches"
+      "Color",
+      "Blue and ivory wave pattern"
      ],
      [
-      "Fit",
-      "Unisex"
+      "Closure",
+      "Button"
      ],
      [
-      "Print",
-      "Southwestern diamond"
+      "Strap",
+      "Ring loops only, no long strap"
      ]
     ],
-    "lead": "411f7406e600cb1a48828f99c73e5a6312d3fead064a5bb5b448e25c7c9fb737.webp",
+    "lead": "5_96a670ef-c482-4a10-9bdf-7ba2bee2573a.jpg",
     "gallery": [
      {
-      "file": "turkish_towel_poncho_7273607c-6e86-4b4e-94ea-78b8d4401936.jpg",
-      "alt": "Close-up of the Turkish cotton surf poncho",
+      "file": "4_abf397de-ea2a-4ba3-b2d5-aeeb0233ada9.jpg",
+      "alt": "The blue and ivory sisal tote from another angle on white"
+     },
+     {
+      "file": "Screenshot-20250505-190345_Canva.jpg",
+      "alt": "The blue wave tote shown in a styled crop on white",
       "fit": "cover",
       "pos": "50% 50%"
      }
     ],
-    "reason": "The two Golden Gate Bridge photos and the photos the Dec 2 review did not describe (the two women's photos and Surf_poncho_turkish_towel.jpg) are left out.",
-    "leadFit": "cover",
-    "leadPos": "30% 50%"
-   },
-   {
-    "handle": "adventure-set",
-    "room": "snorkel",
-    "name": "Cressi Adventure Snorkel Set",
-    "maker": "Cressi",
-    "alt": "Cressi Adventure snorkel set in clear and navy: mask, dry top snorkel and short fins, on white",
-    "meta": "A Tino mask with a tempered glass lens and a dual edge silicone skirt, a Scilla dry top snorkel with a purge valve, and short adjustable Tonga fins that pack small for the beach bag or the boat.",
-    "facts": [
-     [
-      "Mask",
-      "Tino, tempered glass, silicone skirt"
-     ],
-     [
-      "Snorkel",
-      "Scilla dry top with purge valve"
-     ],
-     [
-      "Fins",
-      "Tonga, short and adjustable"
-     ],
-     [
-      "Sizes",
-      "S/M or L/XL"
-     ]
-    ],
-    "labels": {
-     "Color": {
-      "Clear/Blue Navy": "Clear and Navy",
-      "Clear/Ice Cyan": "Clear and Ice Cyan",
-      "Black/Graphite": "Black and Graphite"
-     }
-    },
-    "lead": "gwmh6aa1zu54zdca84u2.jpg",
-    "gallery": [
-     {
-      "file": "lmczjydu8z6xtowozxbr.jpg",
-      "alt": "The Adventure snorkel set in clear and ice cyan, on white"
-     },
-     {
-      "file": "izwlgrbgjm11sbgizxxr.jpg",
-      "alt": "The Adventure snorkel set in black and graphite, on white"
-     }
-    ],
-    "reason": "Dec 2 gear review: one studio photo per color. aksp6, pbeu0 and aijnos left out (not reviewed)."
-   },
-   {
-    "handle": "explorer-set",
-    "room": "snorkel",
-    "name": "Cressi Explorer Snorkel Set",
-    "maker": "Cressi",
-    "alt": "Cressi Explorer snorkel set in aqua green with mask, dry snorkel and open heel fins, on white",
-    "meta": "A single lens tempered glass mask in hypoallergenic silicone, a dry valve snorkel that keeps the water out, and Tonga open heel fins for longer swims along the beach.",
-    "facts": [
-     [
-      "Mask",
-      "Single tempered glass lens, hypoallergenic silicone"
-     ],
-     [
-      "Snorkel",
-      "Dry valve"
-     ],
-     [
-      "Fins",
-      "Tonga, open heel"
-     ],
-     [
-      "Sizes",
-      "S/M or L/XL"
-     ]
-    ],
-    "lead": "ojoyzjarnupi7cuiekph.jpg",
-    "gallery": [
-     {
-      "file": "gyk3f8szh46y9jycciof.jpg",
-      "alt": "The Explorer snorkel set in black, on white"
-     },
-     {
-      "file": "gaev15tt3wkjwvx96uxg.jpg",
-      "alt": "The Explorer snorkel set in rose gold, on white"
-     }
-    ],
-    "reason": "Dec 2 gear review: one studio photo per color."
+    "about": "The Ripples tote is sisal in a blue and ivory wave pattern, with tan leather handles, a tan rim and a button closure. The listing says it is woven by women artisans in Kenya. Ring loops are part of the design. A long strap is not included. Use it for the beach, a market or a weekend bag. The lead photo shows the full tote on white. The wave pattern is the reason to pick this one over a plain market basket. Each tote varies a little in the weave. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from its maker. Free US shipping applies on orders of $75 or more, Gear and Home included."
    },
    {
     "handle": "waterproof-floating-backpack-dry-bag-desert-sage",
     "room": "dry-bags",
-    "name": "Floating Dry Backpack in Desert Sage",
     "maker": "Dry Pocket",
+    "name": "Floating Dry Backpack in Desert Sage",
     "alt": "The desert sage floating dry backpack from the front, on white",
-    "meta": "A 25 liter TPU backpack with a magnetic closure that seals itself, rated IPX8, and it floats if it goes over the side. A removable padded laptop pouch, padded straps and a chest strap carry it from the dock to the office.",
+    "meta": "A 25 liter TPU backpack with a magnetic closure, rated IPX8, that floats if it goes over the side.",
     "facts": [
      [
       "Capacity",
@@ -822,10 +2251,6 @@
       "TPU, floats"
      ],
      [
-      "Size",
-      "About 22 x 17 x 7 in, 2.4 lb"
-     ],
-     [
       "Includes",
       "Removable padded laptop pouch"
      ]
@@ -837,240 +2262,249 @@
       "alt": "The dry backpack with its removable padded laptop pouch beside it"
      }
     ],
-    "reason": "Dec 2 gear review: front and laptop pouch photos only. bottomland_dry_bag_8 (another bag) and photos 2, 4 and 5 left out (not reviewed). Ocean Blue colorway dropped (loud print)."
+    "about": "This dry backpack has a TPU shell and a magnetic auto sealing closure, held by two Fidlock buckles. The maker rates it IPX8 to 100 feet and says it floats. Capacity is 25 liters. It has a waterproof front pouch, padded straps, a chest strap and a removable laptop pouch. Color is desert sage. The maker offers free U.S. exchanges and returns and a limited lifetime warranty. Use it on a paddle, a boat day or a kayak trip when a phone and a dry shirt need to stay dry. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from its maker. Free US shipping applies on orders of $75 or more, Gear and Home included."
    },
    {
-    "handle": "antique-gold-aluminum-fish-bottle-opener",
-    "room": "kitchen-gifts",
-    "name": "Antique Gold Fish Bottle Opener",
-    "alt": "The antique gold fish bottle opener, studio photo",
-    "meta": "A cast aluminum fish with an antique gold finish, sculpted scales and fins, and a bottle opener in the tail. About 7 inches long, with enough weight to leave out on the bar cart.",
+    "handle": "waterproof-floating-backpack-dry-bag-ocean-blue",
+    "room": "dry-bags",
+    "maker": "Dry Pocket",
+    "name": "Floating Dry Backpack in Ocean Blue",
+    "alt": "Ocean blue marbled dry backpack with a Dry Pocket front pouch, on white",
+    "meta": "A 25 liter TPU backpack in ocean blue, with a magnetic closure, rated IPX8, that floats. About 22 x 17 x 7 in.",
     "facts": [
      [
-      "Material",
-      "Cast aluminum, antique gold finish"
+      "Capacity",
+      "25 liters"
      ],
      [
-      "Length",
-      "7 inches"
+      "Size",
+      "About 22 x 17 x 7 in when full, 2.4 lb empty"
      ],
      [
-      "Opener",
-      "Built into the tail"
+      "Closure",
+      "Magnetic, self sealing, IPX8"
+     ],
+     [
+      "Shell",
+      "TPU, floats"
      ]
     ],
-    "lead": "antique-gold-fish-bottle-opener.jpg",
+    "lead": "Aqua_Blue_dry_bag.jpg",
     "gallery": [
      {
-      "file": "DF6832_1.jpg",
-      "alt": "The gold fish opener with a bottle of tonic water",
+      "file": "Aqua_Blue_dry_bag_1.jpg",
+      "alt": "The ocean blue dry backpack from another angle on white"
+     },
+     {
+      "file": "Aqua_Blue_dry_bag_2.jpg",
+      "alt": "Side view of the ocean blue dry backpack and padded straps"
+     }
+    ],
+    "about": "This dry backpack is the ocean blue version of the Dry Pocket floating pack. The shell is TPU with a blue water pattern. The maker rates the magnetic closure IPX8 to 100 feet and says the bag floats. Capacity is 25 liters. Size is about 22 by 17 by 7 inches when full, and 2.4 lb empty. It has a front pouch, padded straps and a removable laptop pouch. The maker offers free U.S. exchanges and returns and a limited lifetime warranty. Use it on the boat, the paddleboard or the ride home. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from its maker. Free US shipping applies on orders of $75 or more, Gear and Home included."
+   },
+   {
+    "handle": "25-kayak-fish-cooler-bag-with-shoulder-strap",
+    "room": "water-bags",
+    "maker": "Buffalo Gear",
+    "name": "Kayak Fish Cooler Bag, 25 Inch",
+    "alt": "White and black kayak fish cooler bag with carry handles and a Buffalo Gear mark",
+    "meta": "A 25 inch leakproof fish cooler bag with a shoulder strap, drain plug and closed cell foam. About 24.8 x 9.25 x 16.34 in.",
+    "facts": [
+     [
+      "Size",
+      "About 24.8 x 9.25 x 16.34 in"
+     ],
+     [
+      "Insulation",
+      "0.5 in closed cell foam"
+     ],
+     [
+      "Drain",
+      "Screw on drain plug"
+     ],
+     [
+      "Note",
+      "Zipper is water resistant, not fully waterproof"
+     ]
+    ],
+    "lead": "25-Kayak-Fish-Cooler-Bag-with-Shoulder-Strap-Buffalo-Gear-38464710836481.jpg",
+    "gallery": [
+     {
+      "file": "25-Kayak-Fish-Cooler-Bag-with-Shoulder-Strap-Buffalo-Gear-38464720601345.jpg",
+      "alt": "The kayak cooler bag opened to show the white interior"
+     },
+     {
+      "file": "25-Kayak-Fish-Cooler-Bag-with-Shoulder-Strap-Buffalo-Gear-38464720634113.jpg",
+      "alt": "The cooler bag with the shoulder strap attached"
+     }
+    ],
+    "about": "This fish cooler bag is sized for a kayak. The listing gives about 24.8 inches long, 9.25 inches high and 16.34 inches wide. Insulation is 0.5 inch closed cell foam. The liner is heat sealed and leakproof. A screw on drain plug lets meltwater out. The nylon zipper is water resistant, not fully waterproof, so drain the bag before you carry it. A padded shoulder strap is included. The lead photo shows the white bag with black trim. Rinse the interior after a trip. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from its maker. Free US shipping applies on orders of $75 or more, Gear and Home included."
+   },
+   {
+    "handle": "3-surfboard-travel-bag",
+    "room": "water-bags",
+    "maker": "Ho Stevie!",
+    "name": "Three Surfboard Travel Bag",
+    "alt": "Navy three board travel bag shown from three sides on white",
+    "meta": "A padded travel bag for up to three surfboards, with 10 mm foam, YKK zippers and a shoulder strap. 6 ft 0 in or 6 ft 6 in.",
+    "facts": [
+     [
+      "Capacity",
+      "Up to 3 surfboards"
+     ],
+     [
+      "Padding",
+      "10 mm foam"
+     ],
+     [
+      "Sizes",
+      "6 ft 0 in or 6 ft 6 in available"
+     ],
+     [
+      "Zippers",
+      "YKK"
+     ]
+    ],
+    "lead": "3-surfboard-travel-bag-main-image.webp",
+    "gallery": [
+     {
+      "file": "3-surfboard-travel-bag-unzips-easy-loading.webp",
+      "alt": "The travel bag unzipped for loading boards"
+     },
+     {
+      "file": "3-surfboard-coffin-bag-dividers-straps.webp",
+      "alt": "Interior dividers and straps inside the board bag"
+     }
+    ],
+    "labels": {
+     "Size": {
+      "6'0\"": "6 ft 0 in",
+      "6'6\"": "6 ft 6 in"
+     }
+    },
+    "offer": {
+     "Size": [
+      "6'0\"",
+      "6'6\""
+     ]
+    },
+    "about": "This travel bag holds up to three surfboards. Padding is 10 mm foam. It has a padded shoulder strap, handles, interior dividers and YKK zippers. Available sizes on this page are 6 ft 0 in and 6 ft 6 in. The 7 ft 0 in size is listed on Shopify and is sold out, so it is not offered here. The lead photo shows the navy bag from three sides on white. Use it to fly with boards or to keep boards apart in a car. Choose the length that matches your longest board. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from its maker. Free US shipping applies on orders of $75 or more, Gear and Home included."
+   },
+   {
+    "handle": "vibhsa-navy-ivory-jacquard-woven-throw-pillow-14x20-100-cotton",
+    "room": "throws-pillows",
+    "maker": "Vibhsa",
+    "name": "Navy and Ivory Jacquard Lumbar Pillow, 14 x 20",
+    "alt": "Ivory lumbar pillow with navy jacquard stripes and diamond motifs, on white",
+    "meta": "A 14 x 20 in cotton jacquard lumbar pillow in navy and ivory. Insert included.",
+    "facts": [
+     [
+      "Size",
+      "14 x 20 in"
+     ],
+     [
+      "Material",
+      "100% cotton jacquard"
+     ],
+     [
+      "Insert",
+      "Included"
+     ],
+     [
+      "Care",
+      "Spot clean only"
+     ]
+    ],
+    "lead": "jacquard-woven-decorative-throw-pillow-14x-20-square.jpg",
+    "gallery": [
+     {
+      "file": "810043929998_3.jpg",
+      "alt": "The navy and ivory lumbar pillow on a sofa",
+      "fit": "cover",
+      "pos": "50% 45%"
+     },
+     {
+      "file": "810043929998_2.jpg",
+      "alt": "Close view of the navy jacquard diamonds and stripes"
+     }
+    ],
+    "about": "This lumbar pillow is 14 by 20 inches, in navy and ivory cotton jacquard. The listing says the insert is included and the cover zips off. The back is a solid color. Care is spot clean only. Indoor use. The lead photo shows the full face on white: ivory cloth, navy stripes and diamond motifs. Use it on a sofa, an accent chair or a bed. Pair it with solid navy or white square pillows. Unlike the Chios and ikat covers, this one arrives with the insert. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from its maker. Free US shipping applies on orders of $75 or more, Gear and Home included."
+   },
+   {
+    "handle": "porto-outdoor-club-chair-and-acacia-side-table-set-teak-and-beige",
+    "room": "furniture",
+    "maker": "House of Zazla",
+    "name": "Porto Outdoor Chair and Acacia Side Table Set",
+    "alt": "Teak tone acacia outdoor chair with beige cushions beside a round wood side table on a patio",
+    "meta": "An acacia outdoor club chair with beige cushions and a matching side table. Chair holds up to 400 lb. Assembly required.",
+    "facts": [
+     [
+      "Chair",
+      "About 27.5 x 29.5 x 24.75 in, up to 400 lb"
+     ],
+     [
+      "Set weight",
+      "About 34.17 lb"
+     ],
+     [
+      "Materials",
+      "Kiln dried acacia, beige cushions"
+     ],
+     [
+      "Assembly",
+      "Required, tools included"
+     ]
+    ],
+    "lead": "1dec983f14a9a91a756feeecf282c7ec.jpg",
+    "leadFit": "cover",
+    "leadPos": "50% 55%",
+    "gallery": [
+     {
+      "file": "16ca330415619f814f0401f8e4711286.jpg",
+      "alt": "The acacia chair and side table from another patio angle",
+      "fit": "cover",
+      "pos": "50% 50%"
+     },
+     {
+      "file": "bc41dd148116578170cb64e0918025c4.jpg",
+      "alt": "Close view of the chair cushion and woven side panel",
       "fit": "cover",
       "pos": "50% 50%"
      }
     ],
-    "reason": "Only photos the Dec 2 review described are shown. DF6832_2 left out (the same tonic water setting, no separate description); DF6832_3, _4 and _5 left out."
-   },
-   {
-    "handle": "camp-coast",
-    "name": "Camp Coast Striped Throw Blanket",
-    "room": "throws-pillows",
-    "maker": "Sackcloth & Ashes",
-    "meta": "A soft throw blanket in warm sand with navy, coral, gold and sea blue stripes and fringed ends, made from recycled fibers by Sackcloth & Ashes. 72 x 60 inches.",
-    "lead": "lifestyle-camp-coast-1.jpg",
-    "leadFit": "cover",
-    "leadPos": "50% 60%",
-    "alt": "A woman wrapped in the Camp Coast striped throw blanket on a bluff above a calm sea",
-    "gallery": [
-     {
-      "file": "blanket-camp-coast-front.png",
-      "alt": "The whole Camp Coast blanket hung flat, sand with navy, coral, gold and sea blue stripes and fringed ends"
-     }
-    ],
-    "facts": [
-     [
-      "Fiber",
-      "50% recycled acrylic, 25% recycled polyester, 20% recycled wool, 5% other fibers"
-     ],
-     [
-      "Size",
-      "72 x 60 inches"
-     ],
-     [
-      "Weight",
-      "2.5 pounds"
-     ],
-     [
-      "Care",
-      "Wash cool on gentle, tumble dry low"
-     ]
-    ],
-    "source": "Maker's listing in Shopify (Admin API, read 2026-12-02), maker Sackcloth & Ashes: \"Size: 72” L x 60” W\"; \"Weight: 2.5 lbs\"; \"50% Recycled Acrylic, 25% Recycled Polyester, 20% Recycled Wool, 5% Other Fibers\"; \"Wash Cool, Gentle Cycle, Tumble Dry Low\".",
-    "reason": "Passed the Dec 2 blind review at 8.33 (no score under 7). Lead is the real lifestyle photo the review suggested, studio shot second; the other photos, including two packaging images, were not reviewed and are left out."
-   },
-   {
-    "handle": "ahlat-cotton-linen-towel",
-    "room": "towels-throws",
-    "name": "Ahlat Pinstripe Turkish Towel in Cotton and Linen",
-    "maker": "Eastern Woven",
-    "alt": "The Ahlat off-white pinstripe Turkish towel laid on a stone quay beside clear sea water with a straw hat",
-    "meta": "A flat woven Turkish peshtemal in off-white cotton and linen with a fine charcoal pinstripe and hand-knotted fringe, woven in Antioch, Turkey. Pick a bath and beach towel or a hand towel.",
-    "facts": [
-     [
-      "Fiber",
-      "Cotton and linen blend"
-     ],
-     [
-      "Sizes",
-      "Bath and beach 37 x 73 in, hand 23 x 30 in"
-     ],
-     [
-      "Woven in",
-      "Antioch, Turkey, per the maker"
-     ],
-     [
-      "Care",
-      "Machine wash cool, tumble dry low, no bleach or softener"
-     ]
-    ],
-    "lead": "image00036.jpg",
-    "leadFit": "cover",
-    "leadPos": "50% 50%",
-    "gallery": [
-     {
-      "file": "DSCF2381.jpg",
-      "alt": "The Ahlat towel folded to show its fine charcoal pinstripe and hand-knotted fringe"
-     }
-    ],
-    "offer": {
-     "Size": [
-      "Bath/Beach Towel 37'' x 73'' (90 cm x 180 cm)",
-      "Hand/Hair Towel 23'' x 30'' (55 cm x 76 cm)"
-     ]
-    },
-    "labels": {
-     "Size": {
-      "Bath/Beach Towel 37'' x 73'' (90 cm x 180 cm)": "Bath and Beach, 37 x 73 in",
-      "Hand/Hair Towel 23'' x 30'' (55 cm x 76 cm)": "Hand, 23 x 30 in"
-     }
-    },
-    "reason": "Passed the Dec 2 mid-price blind review at 8.60 (lowest criterion 8). Gallery keeps the two photos the reviewer named: the seaside lead and the folded studio shot. Woven texture and fringe vary piece to piece; the maker gives no blend percentage, so none is stated."
-   },
-   {
-    "handle": "striped-turkish-towel",
-    "room": "towels-throws",
-    "name": "Classic Striped Turkish Beach Towel",
-    "maker": "buldano",
-    "alt": "Two swimmers at the water's edge with striped Turkish towels wrapped over their hair",
-    "meta": "A handwoven Turkish towel in 100% Turkish cotton with a classic wide stripe and hand-tied fringe, 37 x 67 inches. Light, quick to dry and easy to shake free of sand. Pick navy, blue or latte.",
-    "facts": [
-     [
-      "Fiber",
-      "100% Turkish cotton"
-     ],
-     [
-      "Size",
-      "37 x 67 in"
-     ],
-     [
-      "Woven in",
-      "Turkey, per the maker"
-     ],
-     [
-      "Finish",
-      "Hand-tied fringe, pre-washed"
-     ]
-    ],
-    "lead": "aca-lfstyle-924x784.jpg",
-    "leadFit": "cover",
-    "leadPos": "55% 50%",
-    "gallery": [
-     {
-      "file": "ACA-Lifestyle-1-924x784.jpg",
-      "alt": "The latte striped towel wrapped around a woman's shoulders among pine trees",
-      "fit": "cover",
-      "pos": "45% 40%"
-     }
-    ],
-    "offer": {
-     "Color": [
-      "Navy",
-      "Blue",
-      "Latte"
-     ]
-    },
-    "source": "Maker's listing in Shopify (Admin API, read 2026-12-15), maker buldano: \"100% Turkish cotton\"; \"Handwoven in Turkey\"; \"Size: 37\\\" x 67\\\"\"; \"Traditional hand-tied fringe\"; \"Pre-washed for softness\".",
-    "reason": "Put back on sale Dec 15 at RJ's word (\"Put both back\") after the Dec 14 beach towel review scored it about 8 of 10. Colors limited to the coastal blues and latte; the lead is the maker's beach photo and the gallery the latte lifestyle photo, both looked at Dec 15."
-   },
-   {
-    "handle": "farm-house-turkish-towel-without-fringe",
-    "room": "towels-throws",
-    "name": "Fringe Free Turkish Beach Towel",
-    "maker": "buldano",
-    "alt": "A woman wrapped in the navy fringe free Turkish towel under palm trees",
-    "meta": "A handwoven Turkish towel in 100% Turkish cotton with stitched edges in place of fringe, so nothing tangles in the wash, and an oversized 39 x 70 inches. Pick navy, blue or mint.",
-    "facts": [
-     [
-      "Fiber",
-      "100% Turkish cotton"
-     ],
-     [
-      "Size",
-      "39 x 70 in"
-     ],
-     [
-      "Woven in",
-      "Turkey, per the maker"
-     ],
-     [
-      "Finish",
-      "Stitched edges, no fringe, pre-washed"
-     ]
-    ],
-    "lead": "SUFRM-NVY-LIFE-scaled.jpg",
-    "leadFit": "cover",
-    "leadPos": "50% 40%",
-    "gallery": [
-     {
-      "file": "SuFRM-NVY-2-scaled.jpg",
-      "alt": "The navy towel folded on white to show its cream stripes and stitched edge"
-     }
-    ],
-    "offer": {
-     "Color": [
-      "Navy",
-      "Blue",
-      "Mint"
-     ]
-    },
-    "source": "Maker's listing in Shopify (Admin API, read 2026-12-15), maker buldano: \"100% Turkish cotton\"; \"Handwoven in Turkey\"; \"Oversized: 39\\\" x 70\\\"\"; \"Custom-stitched edges\"; \"Pre-washed for softness\".",
-    "reason": "Put back on sale Dec 15 at RJ's word (\"Put both back\") after the Dec 14 beach towel review scored it about 7.5 of 10. Colors limited to navy, blue and mint; lead is the maker's navy lifestyle photo, gallery the navy studio photo, both looked at Dec 15."
+    "about": "This set is an outdoor club chair and a matching acacia side table, in teak tones with beige cushions. The chair is about 27.5 inches wide, 29.5 inches deep and 24.75 inches tall, and holds up to 400 lb. The set weighs about 34.17 lb. Assembly is required and tools are included. Cushion covers are water resistant, not fully waterproof. Cover or store the set in harsh weather. The lead photo shows the chair and table on a patio. Use it on a covered porch in Wilmington or at the beach house. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from its maker. Free US shipping applies on orders of $75 or more, Gear and Home included."
    }
   ],
   "groups": [
    {
     "id": "beach-house",
     "name": "The Beach House",
-    "blurb": "Throws, pillows, a lamp and baskets for a house near the water."
+    "blurb": "Throws, pillows, lighting, baskets, mirrors and a coral sculpture for a house near the water."
    },
    {
     "id": "beach-towels",
     "name": "Beach Towels",
-    "blurb": "Flat woven Turkish towels for the sand, the boat and the porch."
+    "blurb": "Turkish, waffle and cabana towels for the sand, the boat and the porch."
    },
    {
     "id": "beach-day",
     "name": "Beach Day",
-    "blurb": "Totes for the walk over the dune."
+    "blurb": "Totes and a hooded cover up for the walk over the dune."
    },
    {
     "id": "beach-adventure",
     "name": "Beach and Adventure",
-    "blurb": "Snorkel sets, a floating dry backpack and a surf poncho for the beach, the boat and the water."
+    "blurb": "A hammock, a beach chair, dry bags, a cooler bag and a surfboard bag."
    },
    {
     "id": "coastal-kitchen",
     "name": "Coastal Kitchen and Gifts",
-    "blurb": "Small pieces for the bar cart and the kitchen."
+    "blurb": "Table runners, serving trays, bookends and a travel tin."
+   },
+   {
+    "id": "porch-patio",
+    "name": "Porch and Patio",
+    "blurb": "An outdoor chair and side table for a covered porch."
    }
   ]
  },

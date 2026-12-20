@@ -51,6 +51,24 @@ Rules: `AGENTS.md`. Each task is independently testable. "Files" lists the only 
 ### T-book-1 Ingest Book 1, Pirate History
 - Owner: Grok/cursor/book-1-pirate-history-14d4. Live on shorelist.myshopify.com as pirate-history-wilmington-cape-fear, $13.99, digital EPUB and PDF, four gallery images. Ingested with `--allow-no-lookbook` into the Books collection on /shop. Not a physical made-to-order piece.
 
+### T-books-2-3-4-15 Sync Books 2, 3, 4 and 15 to /shop
+- Owner: ShoreList Shop & Merch/shop-merch/sync-books-2-3-4-15. Live on shorelist.myshopify.com at $13.99 each. Ingested with the no-lookbook override into the Books collection on /shop, with product pages, sitemap and search index entries. /shop/books is left unchanged because open PR #726 touches shop/books.html.
+
+### T-book-20 Sync Book 20 Hurricanes, Shipwrecks and Historic Disasters to /shop
+- Owner: ShoreList Shop & Merch/feat/book-20-hurricanes-shipwrecks-disasters. Claim shop-catalog.json, shop-variants.json, tools/shopify-ingest-plan.json, shop/products/hurricanes-shipwrecks-disasters-wilmington-cape-fear.html, sitemap.xml, search-index.json and sw.js. Shopify product 10587859124308 at $13.99. Ingested with the no-lookbook override into the Books collection on /shop, right after Book 19, with product page, sitemap and search index entries. Merge only after the EPUB and PDF are attached in Digital Downloads.
+
+### T-book-19 Sync Book 19 Politics, Power and Historic Figures to /shop
+- Owner: ShoreList Shop & Merch/feat/book-19-politics-historic-figures. Claim shop-catalog.json, shop-variants.json, tools/shopify-ingest-plan.json, shop/products/politics-power-historic-figures-wilmington-cape-fear.html, sitemap.xml, search-index.json and sw.js. Shopify product 10587654586452 at $13.99. Ingested with the no-lookbook override into the Books collection on /shop, right after Book 18, with product page, sitemap and search index entries. The Digital Products EPUB and PDF are already attached and verified.
+
+### T-book-18 Sync Book 18 Sports History to /shop
+- Owner: ShoreList Shop & Merch/feat/book-18-sports-history. Claim shop-catalog.json, shop-variants.json, tools/shopify-ingest-plan.json, shop/products/sports-history-wilmington-cape-fear.html, sitemap.xml, search-index.json and sw.js. Shopify product 10587615101012 at $13.99. Ingested with the no-lookbook override into the Books collection on /shop, with product page, sitemap and search index entries. Merge only after the EPUB and PDF are attached in Digital Downloads.
+
+### T-book-17 Sync Book 17 Historic Mansions and Architecture to /shop
+- Owner: ShoreList Shop & Merch/shop-merch/sync-book-17-historic-mansions. Claim shop-catalog.json, shop-variants.json, tools/shopify-ingest-plan.json, shop/products/historic-mansions-architecture-wilmington-cape-fear.html, sitemap.xml, search-index.json and sw.js. Shopify draft product 10587391328340 at $13.99. Ingested with the no-lookbook override into the Books collection on /shop, with product page, sitemap and search index entries.
+
+### T-book-16 Sync Book 16 Hollywood East to /shop
+- Owner: ShoreList Shop & Merch/shop-merch/sync-book-16-hollywood-east. Claim shop-catalog.json, shop-variants.json, tools/shopify-ingest-plan.json, shop/products/hollywood-east-wilmington-cape-fear.html, sitemap.xml, search-index.json and sw.js. Shopify draft product 10587265630292 at $13.99. Ingested with the no-lookbook override into the Books collection on /shop, with product page, sitemap and search index entries.
+
 Legend: P0 launch-critical (do before 5 PM Thu), P1 this week, P2 soon, P3 hygiene. Approval column: **none** (engineering, merge per AGENTS rule 1), **owner** (needs RJ), **authorized** (reversible Shopify copy/SEO/merchandising).
 
 ### T-books Dedicated Books storefront at /shop/books

@@ -287,6 +287,7 @@ if (bh) {
     it.variantCount = vars.length;
     if (rest.length) it.gallery = rest.map(({ m, alt, look }) => ({ src: raw(m.file), alt, styled: false, ...look }));
     if (Array.isArray(e.facts) && e.facts.length) it.facts = e.facts;
+    if (e.about) { clean(`${L} about`, e.about); it.about = e.about; }
     it.store = 'shopify';
     it.added = (houseBook.items || []).find((x) => x.id === e.handle)?.added || new Date().toISOString().slice(0, 10);
     Object.assign(it, leadLook);
@@ -362,11 +363,15 @@ if (WRITE) {
     const order = new Map((bh.items || []).map((e, k) => [e.handle, k]));
     const merged = new Map((houseBook.items || []).map((x) => [x.id, x]));
     for (const it of house) merged.set(it.id, it);
+    const listed = new Set(order.keys());
+    const retired = (houseBook.retired || []).filter((id) => !listed.has(id));
     const out = {
       note: plan.beachHouse_note || houseBook.note,
       groups: (bh.groups || []).map((g) => ({ id: g.id, name: g.name, blurb: g.blurb })),
       rooms: (bh.rooms || []).map((r) => ({ id: r.id, group: r.group, name: r.name, blurb: r.blurb })),
       items: [...merged.values()].filter((x) => order.has(x.id)).sort((a, b) => order.get(a.id) - order.get(b.id)),
+      ...(houseBook.retiredNote ? { retiredNote: houseBook.retiredNote } : {}),
+      ...(retired.length ? { retired } : {}),
     };
     fs.writeFileSync(HOUSE_FILE, JSON.stringify(out, null, 1) + '\n');
     const book = JSON.parse(fs.readFileSync(VAR_FILE, 'utf8'));
