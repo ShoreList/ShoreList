@@ -2736,6 +2736,68 @@
       ]
     },
     {
+      "id": "hollywood-east-wilmington-cape-fear",
+      "collection": "books",
+      "shelf": "wilmington",
+      "town": "wilmington",
+      "name": "Hollywood East: The Film and Television History of Wilmington, North Carolina",
+      "url": "https://shorelist.myshopify.com/products/hollywood-east-wilmington-cape-fear",
+      "type": "books",
+      "added": "2026-12-20",
+      "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/03-book16-cover-and-pages_1000x.jpg",
+      "alt": "Hollywood East by RJ Brideau, cover and interior pages",
+      "meta": "A digital history of film and television production in Wilmington, North Carolina, from Firestarter and Blue Velvet to Dawson's Creek and The Summer I Turned Pretty. EPUB and a print-ready 6x9 PDF. Download after checkout.",
+      "cta": "Add to cart",
+      "price": 13.99,
+      "scenes": [
+        "history"
+      ],
+      "store": "shopify",
+      "studio": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/00-book16-cover-flat.png",
+      "facts": [
+        [
+          "Format",
+          "EPUB ebook and a print-ready 6x9 PDF, 93 pages"
+        ],
+        [
+          "Sources",
+          "252 numbered endnotes and 92 dated sources"
+        ],
+        [
+          "Figures",
+          "9 archival figures and 8 sourced timelines and economic data callouts"
+        ],
+        [
+          "1983",
+          "Dino De Laurentiis brought Firestarter to Wilmington in the summer of 1983."
+        ]
+      ],
+      "digital": true,
+      "about": "Hollywood East: The Film and Television History of Wilmington, North Carolina is a digital book from ShoreList by RJ Brideau. It traces the documented story from 1858 Thalian Hall and Front Street's nickelodeon tents to Dino De Laurentiis bringing Firestarter to the Cape Fear River in 1983 and turning a warehouse near the airport into a permanent studio. It follows local crews through Blue Velvet, Maximum Overdrive, Manhunter and Teenage Mutant Ninja Turtles, then four decades of soundstages, riverfront streets and beaches that hosted Dawson's Creek, One Tree Hill, Iron Man 3, The Conjuring, Safe Haven and The Summer I Turned Pretty. Later chapters cover studio bankruptcies, the tragedy on the set of The Crow, the Cinespace and Dark Horse era, UNCW, Cucalorus, and the legislative battles over North Carolina film incentives. It includes 9 archival figures, 8 sourced timelines and economic data callouts, 252 numbered endnotes and 92 dated sources, plus a filming-location visitor guide covering downtown Wilmington, Wrightsville Beach and Southport. The 6x9 interior is 93 pages. You get an EPUB ebook and a print-ready 6x9 PDF. Both files download after checkout.",
+      "gallery": [
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/03-book16-cover-and-pages.jpg",
+          "alt": "Hollywood East by RJ Brideau, cover and interior pages",
+          "styled": false
+        },
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/00-book16-cover-flat.png",
+          "alt": "Front cover of Hollywood East by RJ Brideau, a vintage film camera beside a lit theater marquee on the Wilmington riverfront at twilight",
+          "styled": false
+        },
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/01-book16-hero-2880x1620.jpg",
+          "alt": "Hollywood East, front cover beside the book's contents and source counts",
+          "styled": false
+        },
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/02-book16-inside-pages-2880x1620.jpg",
+          "alt": "Hollywood East, interior pages with the Chapter 1 archival photograph of Thalian Hall and the Chapter 9 Hard Data callout",
+          "styled": false
+        }
+      ]
+    },
+    {
       "id": "the-blue-crab-rope-cap-kure-beach",
       "collection": "local-icons",
       "shelf": "kure-beach",

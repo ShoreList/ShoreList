@@ -7139,5 +7139,27 @@
     "image": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/03-cover-and-pages_92e79277-2c66-46dc-a668-5a9e3e009afb.jpg"
    }
   ]
+ },
+ "hollywood-east-wilmington-cape-fear": {
+  "options": [
+   {
+    "name": "Title",
+    "values": [
+     "Default Title"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "id": 49304882380884,
+    "title": "Default Title",
+    "options": [
+     "Default Title"
+    ],
+    "price": 13.99,
+    "available": true,
+    "image": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/03-book16-cover-and-pages.jpg"
+   }
+  ]
  }
 }
