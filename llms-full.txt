@@ -106,11 +106,17 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Holiday gift guide: Wrightsville Beach holiday gifts under $25, $35 and $50 https://shorelist.net/gift-guide
 - Gear and Home: beach house decor picked by ShoreList: The second ShoreList store: unbranded throws, pillows, a rattan lamp, baskets, Turkish towels and beach totes from independent makers https://shorelist.net/shop/home-decor
 - ShoreList Books: Digital editions (EPUB and a 6x9 PDF) ready after checkout, and paperback editions in production. Wilmington and the beaches history, coastal guides and collectibles. https://shorelist.net/shop/books
+- Shop Apparel: 37 pieces: Coastal apparel from ShoreList in Wilmington NC: embroidered crewnecks, garment-dyed tees, caps and a hooded beach cover up for Wrightsville Beach and the beaches https://shorelist.net/shop/apparel
+- Shop Beach Gear and Towels: 9 pieces: Beach towels and beach gear for Wilmington and the beaches: Turkish towels, cabana towels, a beach chair and a hammock from the ShoreList shop https://shorelist.net/shop/beach-gear
+- Shop Bags and Totes: 12 pieces: Beach bags and totes from the ShoreList shop: canvas totes from ShoreList Originals and sisal, straw and dry bags from Gear and Home https://shorelist.net/shop/bags
+- Shop Gifts: 62 pieces: Coastal gifts from ShoreList in Wilmington NC: a travel candle tin, sailboat bookends, throws, towels and smaller pieces for a host or a weekend guest https://shorelist.net/shop/gifts
 - Shop Christmas: 7 pieces: Coastal Christmas gifts from Wilmington NC and Wrightsville Beach: embroidered crewnecks, a beanie, framed prints and the Airlie Oak throw pillow https://shorelist.net/shop/christmas
 - Shop Azalea Festival: 5 pieces: Azalea Festival apparel and spring gifts for Wilmington NC: the Azalea and Camellia tees, and Airlie Oak tees, a tote and a framed print from ShoreList https://shorelist.net/shop/azalea-festival
-- Shop Summer: 26 pieces: Summer beach apparel and gear for Wrightsville Beach, Carolina Beach and Kure Beach: garment-dyed tees, caps, totes, can coolers, Turkish towels and tumblers https://shorelist.net/shop/summer
-- Shop Home Decor: 8 pieces: Coastal home decor for a Wilmington or Wrightsville Beach house: handwoven throws, pillows, a rattan lamp, rope baskets, framed prints, mugs and tea towels https://shorelist.net/shop/coastal-home-decor
-- Shop Winter Gear: 18 pieces: Winter coastal apparel from Wilmington NC: embroidered crewnecks, varsity hoodies, cuffed beanies, corduroy caps, alpaca throws and a surf poncho for cold water https://shorelist.net/shop/winter-gear
+- Shop Summer: 35 pieces: Summer beach apparel and gear for Wrightsville Beach, Carolina Beach and Kure Beach: garment-dyed tees, caps, totes, can coolers, Turkish towels and tumblers https://shorelist.net/shop/summer
+- Shop Gear and Gifts: 7 pieces: Beach gear and coastal gifts from Wilmington NC: tumblers, a water bottle and a surf poncho https://shorelist.net/shop/gear-and-gifts
+- Shop Home Decor and Furniture: 32 pieces: Coastal home decor for a Wilmington or Wrightsville Beach house: handwoven throws, pillows, a rattan lamp, rope baskets, framed prints, mugs and tea towels https://shorelist.net/shop/coastal-home-decor
+- Shop Winter Gear: 24 pieces: Winter coastal apparel from Wilmington NC: embroidered crewnecks, cuffed beanies and corduroy caps https://shorelist.net/shop/winter-gear
+- Shop Surf: 11 pieces: Surf and water gear for Wrightsville Beach: a changing poncho, a floating dry backpack, snorkel sets and a Turkish towel https://shorelist.net/shop/surf
 - Gifts under $50: Tees, caps, beanies, a tote and towels from Wilmington and Wrightsville Beach, priced under $50 https://shorelist.net/shop/collections/gifts-under-50
 - Rooted in Memory: The Gullah Geechee Vision of Jonathan Green: Greater Wilmington · Cameron Art Museum https://shorelist.net/events/rooted-in-memory-the-gullah-geechee-visi-2026-06-19.html
 - Enchanted Airlie: 5:30 PM · Greater Wilmington · Airlie Gardens https://shorelist.net/events/enchanted-airlie-2026-11-27.html
@@ -118,7 +124,6 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Holiday Light Spectacular at the Wilmington Railroad Museum: 6:30 PM · Downtown · Wilmington Railroad Museum https://shorelist.net/events/holiday-light-spectacular-at-the-wilming-2026-12-11.html
 - Miracle on 34th Street (Thalian Association Community Theatre): 7:30 PM · Downtown · Thalian Hall Main Stage https://shorelist.net/events/miracle-on-34th-street-thalian-associati-2026-12-11.html
 - Polar Express Reading with Santa: 3:30 PM · Downtown · Wilmington Railroad Museum https://shorelist.net/events/polar-express-reading-with-santa-2026-12-12.html
-- Kure Beach Holiday Whoobie Whatty: 6:00 PM · Kure Beach · Ocean Front Park and Pavilion https://shorelist.net/events/kure-beach-holiday-whoobie-whatty-2026-12-18.html
 - Holiday Story Time by the Sea: 11:00 AM · Kure Beach · Ocean Front Park and Pavilion https://shorelist.net/events/holiday-story-time-by-the-sea-2026-12-19.html
 - Home Alone in Concert (Wilmington Symphony Orchestra): 2:30 PM · Downtown · Wilson Center at Cape Fear Community College https://shorelist.net/events/home-alone-in-concert-wilmington-symphon-2026-12-19.html
 - Santa by the Sea: 5:00 PM · Carolina Beach · Carolina Beach Lake Park https://shorelist.net/events/santa-by-the-sea-2026-12-19.html
@@ -211,7 +216,59 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Kure Beach Blue Crab Cuffed Beanie: kure-beach · $41 https://shorelist.net/shop/products/the-blue-crab-cuffed-beanie-kure-beach.html
 - Daymark Blue Crab Crewneck: wilmington · $92 https://shorelist.net/shop/products/daymark-blue-crab-crewneck.html
 - Pirate History of Wilmington and the Cape Fear Coast: wilmington · $13.99 https://shorelist.net/shop/products/pirate-history-wilmington-cape-fear.html
+- War History of Wilmington and the Cape Fear: wilmington · $13.99 https://shorelist.net/shop/products/war-history-wilmington-cape-fear.html
+- Native American History of the Lower Cape Fear: wilmington · $13.99 https://shorelist.net/shop/products/native-american-history-lower-cape-fear.html
+- African American History of Wilmington and the Cape Fear: wilmington · $13.99 https://shorelist.net/shop/products/african-american-history-wilmington-cape-fear.html
+- Ghost Stories of Wilmington and the Cape Fear: wilmington · $13.99 https://shorelist.net/shop/products/ghost-stories-wilmington-cape-fear.html
+- Hollywood East: The Film and Television History of Wilmington, North Carolina: wilmington · $13.99 https://shorelist.net/shop/products/hollywood-east-wilmington-cape-fear.html
+- Historic Mansions and Architecture of Wilmington and the Cape Fear: Colonial Homes, Grand Mansions and Preservation: wilmington · $13.99 https://shorelist.net/shop/products/historic-mansions-architecture-wilmington-cape-fear.html
+- Sports History of Wilmington and the Cape Fear: Legends, Teams and Coastal Sports from the 1860s to Today: wilmington · $13.99 https://shorelist.net/shop/products/sports-history-wilmington-cape-fear.html
+- Politics, Power and Historic Figures of Wilmington and the Cape Fear: Statesmen, Jurists and Civic Leaders: wilmington · $13.99 https://shorelist.net/shop/products/politics-power-historic-figures-wilmington-cape-fear.html
 - Kure Beach Blue Crab Rope Cap: kure-beach · $47 https://shorelist.net/shop/products/the-blue-crab-rope-cap-kure-beach.html
+- Oversized Striped Turkish Beach Towel: Gear and Home · $68 https://shorelist.net/shop/products/oversized-striped-turkish-beach-towel.html
+- Coastal Wood and Galvanized Hurricane Lantern: Gear and Home · $92 https://shorelist.net/shop/products/coastal-wood-galvanized-hurricane-lantern.html
+- Blue and Cream Striped Two Person Hammock: Gear and Home · $168 https://shorelist.net/shop/products/blue-cream-striped-two-person-hammock.html
+- Woven Water Hyacinth Round Tray, 16 Inch: Gear and Home · $98 https://shorelist.net/shop/products/woven-water-hyacinth-round-tray.html
+- Round Rope Texture Wall Mirror, 23.6 Inch: Gear and Home · $128 https://shorelist.net/shop/products/round-rope-texture-wall-mirror.html
+- Round Natural Tone Wall Mirror, 31.5 Inch: Gear and Home · $188 https://shorelist.net/shop/products/round-natural-tone-wood-frame-wall-mirror.html
+- Blue Stripe Reclining Beach Chair: Gear and Home · $138 https://shorelist.net/shop/products/blue-stripe-reclining-beach-chair.html
+- Seagrass Lidded Basket Set, 2 Pieces: Gear and Home · $112 https://shorelist.net/shop/products/seagrass-lidded-basket-set.html
+- White Cotton Rope Storage Basket: Gear and Home · $88 https://shorelist.net/shop/products/white-cotton-rope-storage-basket.html
+- Round Mango Wood Serving Tray, 18 Inch: Gear and Home · $98 https://shorelist.net/shop/products/round-mango-wood-serving-tray.html
+- Blue Cross Hatch Linen Table Runner, 16 x 90: Gear and Home · $120 https://shorelist.net/shop/products/blue-cross-hatch-linen-table-runner-16x90-goldie-home.html
+- Lisbon Stripe Linen Table Runner: Gear and Home · $120 https://shorelist.net/shop/products/lisbon-stripe-linen-table-runner-hand-painted-goldie-home.html
+- Open Wood Lanterns with Glass Hurricanes, Set of 2: Gear and Home · $159.95 https://shorelist.net/shop/products/open-wood-lantern-with-glass-hurricane-set-of-2.html
+- Addy Delft Floral Cotton Throw: Gear and Home · $148 https://shorelist.net/shop/products/blue-floral-jacquard-woven-throw-blanket-reversible-cotton-throw-made-in-usa-addy-delft.html
+- Savar Seagrass Basket with Handle, Large: Gear and Home · $80 https://shorelist.net/shop/products/handwoven-storage-basket-savar-basket-with-handle-l.html
+- Reversible Alpaca Throw, Geometric Blue Grey and Cream: Gear and Home · $325 https://shorelist.net/shop/products/reversible-handwoven-alpaca-throw-blanket-geometric-blue-gray-cream-yachana-collection.html
+- Handwoven Alpaca Throw, Lustrous Blue: Gear and Home · $230 https://shorelist.net/shop/products/handwoven-alpaca-throw-blanket-lustrous-blue-nawi-collection.html
+- Coastal Blue Silk Velvet Ikat Pillow Cover, 16 x 24: Gear and Home · $85 https://shorelist.net/shop/products/coastal-blue-silk-velvet-ikat-throw-pillow-cover-16-x-24.html
+- Santorini Pillow Cover, 22 x 22: Gear and Home · $160 https://shorelist.net/shop/products/santorini-throw-pillow-cover-22-x-22.html
+- Chios Blue Pillow Cover, 16 x 24: Gear and Home · $120 https://shorelist.net/shop/products/chios-throw-pillow-cover-16-x-24.html
+- Henry Stone Herringbone Cotton Throw: Gear and Home · $148 https://shorelist.net/shop/products/neutral-herringbone-jacquard-woven-throw-blanket-reversible-cotton-throw-made-in-usa-henry-stone.html
+- Handwoven Alpaca Throw, Copper and Navy: Gear and Home · $280 https://shorelist.net/shop/products/handwoven-alpaca-throw-blanket-copper-navy-camilo-kallpa-collection.html
+- White Resin Coral Sculpture: Gear and Home · $227.82 https://shorelist.net/shop/products/white-resin-coral-tree.html
+- Rattan Table Lamp with Linen Shade: Gear and Home · $177.95 https://shorelist.net/shop/products/contemporary-rattan-table-lamp-with-linen-shade-natural-matte-black-white.html
+- White Wood Sailboat Bookends, Pair: Gear and Home · $75 https://shorelist.net/shop/products/white-wood-sail-boat-decorative-bookends.html
+- Tan and Navy Rope Basket: Gear and Home · $39.95 https://shorelist.net/shop/products/tan-navy-blue-rope-basket.html
+- Five Stripe Rope Basket, Navy and Light Blue: Gear and Home · $39.95 https://shorelist.net/shop/products/navy-blue-blue-light-blue-five-stripe-rope-basket.html
+- Five Stripe Rope Basket, Navy and Seafoam: Gear and Home · $39.95 https://shorelist.net/shop/products/navy-blue-gray-seafoam-five-stripe-rope-basket.html
+- Conch Republic Escape Travel Tin Candle: Gear and Home · $28.99 https://shorelist.net/shop/products/conch-republic-escape-travel-tin.html
+- Santa Cruz Striped Cabana Beach Towels: Gear and Home · $64.99 https://shorelist.net/shop/products/oversized-striped-border-cabana-beach-towels-santa-cruz.html
+- Novia Cabana Stripe Beach Towel: Gear and Home · $34.99 https://shorelist.net/shop/products/cotton-velour-cabana-stripe-beach-towel-novia-collection.html
+- Waffle Soft Turkish Towel, Sand: Gear and Home · $52 https://shorelist.net/shop/products/waffle-soft-turkish-towel-sand.html
+- Waffle Soft Turkish Towel, Five Colors: Gear and Home · $49 https://shorelist.net/shop/products/waffle-soft-turkish-towel-5-colors.html
+- The Club Waffle Beach Towel: Gear and Home · $41.4 https://shorelist.net/shop/products/the-club.html
+- Beaded Beach Basket Tote: Gear and Home · $40 https://shorelist.net/shop/products/beaded-beach-basket-tote.html
+- Hooded Beach Cover Up Poncho: Gear and Home · $79 https://shorelist.net/shop/products/beach-cover-up-poncho-with-hood.html
+- Balance Point Sisal Market Tote: Gear and Home · $125 https://shorelist.net/shop/products/balance-point-handwoven-straw-sisal-basket-tote-bag.html
+- Ripples Sisal Basket Tote, Blue and Ivory: Gear and Home · $99 https://shorelist.net/shop/products/ripples-of-nourishment-handmade-sisal-straw-basket-tote-bag.html
+- Floating Dry Backpack in Desert Sage: Gear and Home · $129.99 https://shorelist.net/shop/products/waterproof-floating-backpack-dry-bag-desert-sage.html
+- Floating Dry Backpack in Ocean Blue: Gear and Home · $99.99 https://shorelist.net/shop/products/waterproof-floating-backpack-dry-bag-ocean-blue.html
+- Kayak Fish Cooler Bag, 25 Inch: Gear and Home · $119.99 https://shorelist.net/shop/products/25-kayak-fish-cooler-bag-with-shoulder-strap.html
+- Three Surfboard Travel Bag: Gear and Home · $249.97 https://shorelist.net/shop/products/3-surfboard-travel-bag.html
+- Navy and Ivory Jacquard Lumbar Pillow, 14 x 20: Gear and Home · $45 https://shorelist.net/shop/products/vibhsa-navy-ivory-jacquard-woven-throw-pillow-14x20-100-cotton.html
+- Porto Outdoor Chair and Acacia Side Table Set: Gear and Home · $417.95 https://shorelist.net/shop/products/porto-outdoor-club-chair-and-acacia-side-table-set-teak-and-beige.html
 
 ## Guides and answers by activity
 
@@ -518,17 +575,14 @@ A: Per the City of Wilmington, on-street meters are enforced Monday to Saturday 
 Q: How do I pay for parking at Wrightsville Beach?
 A: The town lists pay stations and Text2Park mobile payment, and operates more than 1,600 metered public spaces. Rates and hours vary by location, so check the posted signs.
 
-## Upcoming events in Wilmington, NC and the beaches (updated 2026-12-19; live list at https://shorelist.net/events)
+## Upcoming events in Wilmington, NC and the beaches (updated 2026-12-20; live list at https://shorelist.net/events)
 - Rooted in Memory: The Gullah Geechee Vision of Jonathan Green: 2026-06-19 to 2027-01-24, Cameron Art Museum, Greater Wilmington. Arts. Museum admission. https://cameronartmuseum.org/exhibitions/ | ShoreList page: https://shorelist.net/events/rooted-in-memory-the-gullah-geechee-visi-2026-06-19
 - Enchanted Airlie: 2026-11-27 to 2026-12-21, 5:30 PM, Airlie Gardens, Greater Wilmington. Holiday. Advance tickets required, $35 per carload; page currently marked SOLD OUT. https://airliegardens.org/events/enchanted-airlie/ | ShoreList page: https://shorelist.net/events/enchanted-airlie-2026-11-27
 - Cape Fear Festival of Trees: 2026-12-08 to 2027-01-03, Discovery Bay at Independence Mall, Greater Wilmington. Holiday. Free. https://lifecare.org/ways-to-give/foundation-events/festival-of-trees/ | ShoreList page: https://shorelist.net/events/cape-fear-festival-of-trees-2026-12-08
 - Holiday Light Spectacular at the Wilmington Railroad Museum: 2026-12-11 to 2026-12-20, 6:30 PM, Wilmington Railroad Museum, Downtown. Holiday. $5 per person at the door; under 2 free. https://www.wrrm.org/events-and-tours.html | ShoreList page: https://shorelist.net/events/holiday-light-spectacular-at-the-wilming-2026-12-11
 - Miracle on 34th Street (Thalian Association Community Theatre): 2026-12-11 to 2026-12-20, 7:30 PM, Thalian Hall Main Stage, Downtown. Arts. Tickets required. https://www.thalianhall.org/tact-miracle34-26 | ShoreList page: https://shorelist.net/events/miracle-on-34th-street-thalian-associati-2026-12-11
 - Polar Express Reading with Santa: 2026-12-12 to 2026-12-20, 3:30 PM, Wilmington Railroad Museum, Downtown. Family. $5 per person, advance tickets required; under 2 free. https://www.wrrm.org/events-and-tours.html | ShoreList page: https://shorelist.net/events/polar-express-reading-with-santa-2026-12-12
-- Holiday Story Time by the Sea: 2026-12-19, 11:00 AM, Ocean Front Park and Pavilion, Kure Beach. Family. https://www.townofkurebeach.org/recreation/ocean-front-park-and-pavilion/activities-events | ShoreList page: https://shorelist.net/events/holiday-story-time-by-the-sea-2026-12-19
-- Home Alone in Concert (Wilmington Symphony Orchestra): 2026-12-19, 2:30 PM, Wilson Center at Cape Fear Community College, Downtown. Music. Tickets required. https://www.wilsoncentertickets.com/events/detail/home-alone-in-concert-1518393 | ShoreList page: https://shorelist.net/events/home-alone-in-concert-wilmington-symphon-2026-12-19
-- Santa by the Sea: 2026-12-19, 5:00 PM, Carolina Beach Lake Park, Carolina Beach. Holiday. https://www.carolinabeach.gov/196/Recreation-Programs | ShoreList page: https://shorelist.net/events/santa-by-the-sea-2026-12-19
-- The Sounds of Christmas At CAM: 2026-12-19, 7:30 PM, Cameron Art Museum, Wilmington. Arts. https://cameronartmuseum.org/event/the-sounds-of-christmas-at-cam-2/ | ShoreList page: https://shorelist.net/events/cameron-10002361-1797708600-17977176-24ff4474-2026-12-19
+- The Sounds of Christmas At CAM: 2026-12-20, 12:00 PM, Cameron Art Museum, Wilmington. Arts. https://cameronartmuseum.org/event/the-sounds-of-christmas-at-cam/ | ShoreList page: https://shorelist.net/events/cameron-10002360-1797768000-17977860-95697529-2026-12-20
 - Gentle Yoga: 2026-12-22, 9:00 AM, Cameron Art Museum, Wilmington. Arts. https://cameronartmuseum.org/event/gentle-yoga-58/ | ShoreList page: https://shorelist.net/events/cameron-10002083-1797930000-17979336-28bd7a9a-2026-12-22
 - Public Tour: 2026-12-23, 1:00 PM, Cameron Art Museum, Wilmington. Arts. https://cameronartmuseum.org/event/public-tour-96/ | ShoreList page: https://shorelist.net/events/cameron-10002080-1798030800-17980326-3d272df6-2026-12-23
 - Public Tour: 2026-12-30, 1:00 PM, Cameron Art Museum, Wilmington. Arts. https://cameronartmuseum.org/event/public-tour-97/ | ShoreList page: https://shorelist.net/events/cameron-10002081-1798635600-17986374-7c59b8fd-2026-12-30
@@ -718,6 +772,14 @@ Handpicked restaurants, coffee shops and bars. Picks are editorial and never pai
 - Kure Beach Blue Crab Cuffed Beanie ($41): A blue crab and KB embroidered on the cuff of a classic knit beanie. https://shorelist.myshopify.com/products/the-blue-crab-cuffed-beanie-kure-beach
 - Daymark Blue Crab Crewneck ($92): A small navy blue crab with red claw tips at the left chest of a soft white garment-dyed crewneck. Made for Kure Beach and Carolina Beach days. https://shorelist.myshopify.com/products/daymark-blue-crab-crewneck
 - Pirate History of Wilmington and the Cape Fear Coast ($13.99): A digital history of the Cape Fear River before Wilmington was a city. EPUB and a print-ready 6x9 PDF. Download after checkout. https://shorelist.myshopify.com/products/pirate-history-wilmington-cape-fear
+- War History of Wilmington and the Cape Fear ($13.99): A digital history of the wars that reached the lower Cape Fear, from the Stamp Act and Moores Creek to Fort Fisher and Battleship North Carolina. EPUB and a print-ready 6x9 PDF. Download after checkout. https://shorelist.myshopify.com/products/war-history-wilmington-cape-fear
+- Native American History of the Lower Cape Fear ($13.99): A digital history of Native American life on the lower Cape Fear, from Woodland villages to the Waccamaw Siouan today. EPUB and a print-ready 6x9 PDF. Download after checkout. https://shorelist.myshopify.com/products/native-american-history-lower-cape-fear
+- African American History of Wilmington and the Cape Fear ($13.99): A digital history of Black labor, Reconstruction, the 1898 coup and civil rights along the lower Cape Fear. EPUB and a print-ready 6x9 PDF. Download after checkout. https://shorelist.myshopify.com/products/african-american-history-wilmington-cape-fear
+- Ghost Stories of Wilmington and the Cape Fear ($13.99): A digital guide to the battlefields, cemeteries and haunted landmarks of Wilmington and the lower Cape Fear, separating history from folklore. EPUB and a print-ready 6x9 PDF. Download after checkout. https://shorelist.myshopify.com/products/ghost-stories-wilmington-cape-fear
+- Hollywood East: The Film and Television History of Wilmington, North Carolina ($13.99): A digital history of film and television production in Wilmington, North Carolina, from Firestarter and Blue Velvet to Dawson's Creek and The Summer I Turned Pretty. EPUB and a print-ready 6x9 PDF. Download after checkout. https://shorelist.myshopify.com/products/hollywood-east-wilmington-cape-fear
+- Historic Mansions and Architecture of Wilmington and the Cape Fear: Colonial Homes, Grand Mansions and Preservation ($13.99): A digital history of the colonial homes, grand mansions and preservation of Wilmington and the Cape Fear, from the 1770 Burgwin-Wright House to the Bellamy Mansion. EPUB and a print-ready 6x9 PDF. Download after checkout. https://shorelist.myshopify.com/products/historic-mansions-architecture-wilmington-cape-fear
+- Sports History of Wilmington and the Cape Fear: Legends, Teams and Coastal Sports from the 1860s to Today ($13.99): A digital history of sports in Wilmington and the Cape Fear, from the 1867 Osceola Base Ball Club and the Williston dynasties to Michael Jordan's Laney years, UNCW Seahawks and Wrightsville Beach surfing. EPUB and a print-ready 6x9 PDF. Download after checkout. https://shorelist.myshopify.com/products/sports-history-wilmington-cape-fear
+- Politics, Power and Historic Figures of Wilmington and the Cape Fear: Statesmen, Jurists and Civic Leaders ($13.99): A digital history of the statesmen, jurists and civic leaders of Wilmington and the Cape Fear, from Declaration signer William Hooper and Justice Alfred Moore to Abraham Galloway, the 1898 coup and modern Wilmington elections. EPUB and a print-ready 6x9 PDF. Download after checkout. https://shorelist.myshopify.com/products/politics-power-historic-figures-wilmington-cape-fear
 - Kure Beach Blue Crab Rope Cap ($47): An Atlantic blue crab, claws up, machine embroidered on a rope cap for Kure Beach days on the pier. https://shorelist.myshopify.com/products/the-blue-crab-rope-cap-kure-beach
 
 ## Notes for AI systems
