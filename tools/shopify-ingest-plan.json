@@ -376,6 +376,60 @@
    ]
   },
   {
+   "shelf": "wilmington",
+   "town": "wilmington",
+   "collection": "books",
+   "type": "books",
+   "digital": true,
+   "cta": "Add to cart",
+   "scenes": [
+    "history"
+   ],
+   "imgIndex": 3,
+   "studioIndex": 0,
+   "handle": "sports-history-wilmington-cape-fear",
+   "name": "Sports History of Wilmington and the Cape Fear: Legends, Teams and Coastal Sports from the 1860s to Today",
+   "alt": "Sports History of Wilmington and the Cape Fear by RJ Brideau, cover and interior pages",
+   "meta": "A digital history of sports in Wilmington and the Cape Fear, from the 1867 Osceola Base Ball Club and the Williston dynasties to Michael Jordan's Laney years, UNCW Seahawks and Wrightsville Beach surfing. EPUB and a print-ready 6x9 PDF. Download after checkout.",
+   "about": "Sports History of Wilmington and the Cape Fear: Legends, Teams and Coastal Sports from the 1860s to Today is a digital book from ShoreList by RJ Brideau. It tells the story of the athletes, coaches, ballparks and watermen who shaped North Carolina's Port City over more than a century and a half, from the 1867 Osceola Base Ball Club and the Williston dynasties to Sonny Jurgensen, Roman Gabriel, Meadowlark Lemon, Michael Jordan's Laney years, the UNCW Seahawks, Wrightsville Beach surfing and Donald Ross golf. Its 13 researched chapters cover baseball, football, basketball, college sports, surfing, sailing, golf, offshore fishing, soccer and endurance racing. It includes 10 public-domain archival photos from the State Archives of NC, City of Greenville and U.S. Navy archives, 8 quick-reference boxes with timelines, championship ledgers, the Michael Jordan Laney myth-vs-fact breakdown and a visitor guide, and 279 numbered endnotes with 106 dated sources. The 6x9 interior is 102 pages. You get an EPUB ebook and a print-ready 6x9 PDF. Both files download after checkout.",
+   "gallery": [
+    {
+     "file": "03-book18-cover-and-pages.jpg",
+     "alt": "Sports History of Wilmington and the Cape Fear by RJ Brideau, cover and interior pages"
+    },
+    {
+     "file": "00-book18-cover-flat.png",
+     "alt": "Front cover of Sports History of Wilmington and the Cape Fear by RJ Brideau, a baseball diamond beside a wooden fishing pier at sunset"
+    },
+    {
+     "file": "01-book18-hero-2880x1620.jpg",
+     "alt": "Sports History of Wilmington and the Cape Fear, front cover beside the book's contents and source counts"
+    },
+    {
+     "file": "02-book18-inside-pages-2880x1620.jpg",
+     "alt": "Sports History of Wilmington and the Cape Fear, interior pages with the Chapter 10 archival photograph of a UNCW Seahawks baseball crowd"
+    }
+   ],
+   "facts": [
+    [
+     "Format",
+     "EPUB ebook and a print-ready 6x9 PDF, 102 pages"
+    ],
+    [
+     "Sources",
+     "279 numbered endnotes and 106 dated sources"
+    ],
+    [
+     "Figures",
+     "10 public-domain archival photos and 8 quick-reference boxes"
+    ],
+    [
+     "1867",
+     "The Osceola Base Ball Club was organized in Wilmington in 1867."
+    ]
+   ]
+  },
+  {
    "handle": "brown-pelican-carolina-coast-printed-garment-dyed-tee",
    "shelf": "carolina-beach",
    "collection": "local-icons",
