@@ -54,6 +54,9 @@ Rules: `AGENTS.md`. Each task is independently testable. "Files" lists the only 
 ### T-books-2-3-4-15 Sync Books 2, 3, 4 and 15 to /shop
 - Owner: ShoreList Shop & Merch/shop-merch/sync-books-2-3-4-15. Live on shorelist.myshopify.com at $13.99 each. Ingested with the no-lookbook override into the Books collection on /shop, with product pages, sitemap and search index entries. /shop/books is left unchanged because open PR #726 touches shop/books.html.
 
+### T-book-17 Sync Book 17 Historic Mansions and Architecture to /shop
+- Owner: ShoreList Shop & Merch/shop-merch/sync-book-17-historic-mansions. Claim shop-catalog.json, shop-variants.json, tools/shopify-ingest-plan.json, shop/products/historic-mansions-architecture-wilmington-cape-fear.html, sitemap.xml, search-index.json and sw.js. Shopify draft product 10587391328340 at $13.99. Ingested with the no-lookbook override into the Books collection on /shop, with product page, sitemap and search index entries.
+
 ### T-book-16 Sync Book 16 Hollywood East to /shop
 - Owner: ShoreList Shop & Merch/shop-merch/sync-book-16-hollywood-east. Claim shop-catalog.json, shop-variants.json, tools/shopify-ingest-plan.json, shop/products/hollywood-east-wilmington-cape-fear.html, sitemap.xml, search-index.json and sw.js. Shopify draft product 10587265630292 at $13.99. Ingested with the no-lookbook override into the Books collection on /shop, with product page, sitemap and search index entries.
 

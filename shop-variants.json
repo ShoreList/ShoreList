@@ -7161,5 +7161,27 @@
     "image": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/03-book16-cover-and-pages.jpg"
    }
   ]
+ },
+ "historic-mansions-architecture-wilmington-cape-fear": {
+  "options": [
+   {
+    "name": "Title",
+    "values": [
+     "Default Title"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "id": 49305537511508,
+    "title": "Default Title",
+    "options": [
+     "Default Title"
+    ],
+    "price": 13.99,
+    "available": true,
+    "image": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/03-book17-cover-and-pages.jpg"
+   }
+  ]
  }
 }
