@@ -563,7 +563,7 @@ ${roomHtml}
   out['shop/home-decor.html'] = page({
     slug: 'shop/home-decor',
     title: 'Beach House Decor and Coastal Home Decor | ShoreList',
-    desc: 'Beach house decor and beach gear for Wilmington and Wrightsville Beach from ShoreList Gear and Home: Turkish towels, a surf poncho and a rope basket.',
+    desc: 'Gear and Home from ShoreList: a Turkish towel, baskets, trays, mirrors, a lantern, a hammock and a beach chair for Wilmington and the beaches.',
     eye: 'Gear and Home',
     h1: 'Beach house decor, <em>picked by ShoreList</em>',
     lede: `Gear and Home is the second ShoreList store: unbranded coastal home decor and beach gear from independent makers and suppliers, picked by ShoreList for a house near the water and the days on the sand, in Wilmington, Wrightsville Beach or farther up the coast. ${houseItems.length} pieces in ${groupList}.`,

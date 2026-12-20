@@ -730,54 +730,6 @@
   force = true
 
 [[redirects]]
-  from = "/shop/products/handwoven-alpaca-throw-blanket-lustrous-blue-nawi-collection"
-  to = "/shop/home-decor"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/shop/products/handwoven-alpaca-throw-blanket-lustrous-blue-nawi-collection.html"
-  to = "/shop/home-decor"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/shop/products/handwoven-alpaca-throw-blanket-copper-navy-camilo-kallpa-collection"
-  to = "/shop/home-decor"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/shop/products/handwoven-alpaca-throw-blanket-copper-navy-camilo-kallpa-collection.html"
-  to = "/shop/home-decor"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/shop/products/coastal-blue-silk-velvet-ikat-throw-pillow-cover-16-x-24"
-  to = "/shop/home-decor"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/shop/products/coastal-blue-silk-velvet-ikat-throw-pillow-cover-16-x-24.html"
-  to = "/shop/home-decor"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/shop/products/chios-throw-pillow-cover-16-x-24"
-  to = "/shop/home-decor"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/shop/products/chios-throw-pillow-cover-16-x-24.html"
-  to = "/shop/home-decor"
-  status = 301
-  force = true
-
-[[redirects]]
   from = "/shop/products/urchin-sage-tufted-pillow"
   to = "/shop/home-decor"
   status = 301
@@ -790,54 +742,6 @@
   force = true
 
 [[redirects]]
-  from = "/shop/products/blue-floral-jacquard-woven-throw-blanket-reversible-cotton-throw-made-in-usa-addy-delft"
-  to = "/shop/home-decor"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/shop/products/blue-floral-jacquard-woven-throw-blanket-reversible-cotton-throw-made-in-usa-addy-delft.html"
-  to = "/shop/home-decor"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/shop/products/neutral-herringbone-jacquard-woven-throw-blanket-reversible-cotton-throw-made-in-usa-henry-stone"
-  to = "/shop/home-decor"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/shop/products/neutral-herringbone-jacquard-woven-throw-blanket-reversible-cotton-throw-made-in-usa-henry-stone.html"
-  to = "/shop/home-decor"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/shop/products/contemporary-rattan-table-lamp-with-linen-shade-natural-matte-black-white"
-  to = "/shop/home-decor"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/shop/products/contemporary-rattan-table-lamp-with-linen-shade-natural-matte-black-white.html"
-  to = "/shop/home-decor"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/shop/products/handwoven-storage-basket-savar-basket-with-handle-l"
-  to = "/shop/home-decor"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/shop/products/handwoven-storage-basket-savar-basket-with-handle-l.html"
-  to = "/shop/home-decor"
-  status = 301
-  force = true
-
-[[redirects]]
   from = "/shop/products/extra-large-canvas-tote"
   to = "/shop/home-decor"
   status = 301
@@ -845,18 +749,6 @@
 
 [[redirects]]
   from = "/shop/products/extra-large-canvas-tote.html"
-  to = "/shop/home-decor"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/shop/products/balance-point-handwoven-straw-sisal-basket-tote-bag"
-  to = "/shop/home-decor"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/shop/products/balance-point-handwoven-straw-sisal-basket-tote-bag.html"
   to = "/shop/home-decor"
   status = 301
   force = true
@@ -881,18 +773,6 @@
 
 [[redirects]]
   from = "/shop/products/explorer-set.html"
-  to = "/shop/home-decor"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/shop/products/waterproof-floating-backpack-dry-bag-desert-sage"
-  to = "/shop/home-decor"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/shop/products/waterproof-floating-backpack-dry-bag-desert-sage.html"
   to = "/shop/home-decor"
   status = 301
   force = true

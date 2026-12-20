@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "events": [
   {
    "id": "rooted-in-memory-the-gullah-geechee-visi-2026-06-19",
@@ -90,59 +90,18 @@
    "sched": "Dec 12, 13, 19, 20; sessions at 3:30, 4:30 and 5:30 pm"
   },
   {
-   "id": "holiday-story-time-by-the-sea-2026-12-19",
-   "title": "Holiday Story Time by the Sea",
-   "start": "2026-12-19",
-   "end": "2026-12-19",
-   "venue": "Ocean Front Park and Pavilion",
-   "area": "Kure Beach",
-   "cat": "Family",
-   "url": "https://www.townofkurebeach.org/recreation/ocean-front-park-and-pavilion/activities-events",
-   "source": "curated",
-   "time": "11:00 AM",
-   "verified": "https://www.townofkurebeach.org/recreation/ocean-front-park-and-pavilion/activities-events"
-  },
-  {
-   "id": "home-alone-in-concert-wilmington-symphon-2026-12-19",
-   "title": "Home Alone in Concert (Wilmington Symphony Orchestra)",
-   "start": "2026-12-19",
-   "end": "2026-12-19",
-   "venue": "Wilson Center at Cape Fear Community College",
-   "area": "Downtown",
-   "cat": "Music",
-   "url": "https://www.wilsoncentertickets.com/events/detail/home-alone-in-concert-1518393",
-   "source": "curated",
-   "time": "2:30 PM",
-   "tickets": "Tickets required",
-   "verified": "https://www.wilmingtonsymphony.org/concerts",
-   "sched": "Two performances, 2:30 pm and 7:30 pm"
-  },
-  {
-   "id": "santa-by-the-sea-2026-12-19",
-   "title": "Santa by the Sea",
-   "start": "2026-12-19",
-   "end": "2026-12-19",
-   "venue": "Carolina Beach Lake Park",
-   "area": "Carolina Beach",
-   "cat": "Holiday",
-   "url": "https://www.carolinabeach.gov/196/Recreation-Programs",
-   "source": "curated",
-   "time": "5:00 PM",
-   "verified": "https://www.carolinabeach.gov/196/Recreation-Programs"
-  },
-  {
-   "id": "cameron-10002361-1797708600-17977176-24ff4474-2026-12-19",
+   "id": "cameron-10002360-1797768000-17977860-95697529-2026-12-20",
    "title": "The Sounds of Christmas At CAM",
-   "start": "2026-12-19",
-   "end": "2026-12-19",
+   "start": "2026-12-20",
+   "end": "2026-12-20",
    "venue": "Cameron Art Museum",
    "area": "Wilmington",
    "cat": "Arts",
-   "url": "https://cameronartmuseum.org/event/the-sounds-of-christmas-at-cam-2/",
+   "url": "https://cameronartmuseum.org/event/the-sounds-of-christmas-at-cam/",
    "source": "cameron",
-   "sourceUrl": "https://cameronartmuseum.org/event/the-sounds-of-christmas-at-cam-2/",
+   "sourceUrl": "https://cameronartmuseum.org/event/the-sounds-of-christmas-at-cam/",
    "via": "Cameron Art Museum events calendar",
-   "time": "7:30 PM"
+   "time": "12:00 PM"
   },
   {
    "id": "cameron-10002083-1797930000-17979336-28bd7a9a-2026-12-22",
