@@ -56,6 +56,218 @@
    ]
   },
   {
+   "handle": "war-history-wilmington-cape-fear",
+   "shelf": "wilmington",
+   "town": "wilmington",
+   "collection": "books",
+   "name": "War History of Wilmington and the Cape Fear",
+   "type": "books",
+   "digital": true,
+   "alt": "War History of Wilmington and the Cape Fear by RJ Brideau, cover and interior pages",
+   "meta": "A digital history of the wars that reached the lower Cape Fear, from the Stamp Act and Moores Creek to Fort Fisher and Battleship North Carolina. EPUB and a print-ready 6x9 PDF. Download after checkout.",
+   "cta": "Add to cart",
+   "scenes": [
+    "history"
+   ],
+   "imgIndex": 3,
+   "studioIndex": 0,
+   "about": "War History of Wilmington and the Cape Fear is a digital book from ShoreList by RJ Brideau. The book follows that thread from the Stamp Act protests of 1765 and 1766, when Wilmington crowds defied the stamped paper, through the Patriot victory at Moores Creek Bridge in February 1776, the British occupation of Wilmington in 1781. In the Civil War, Wilmington became the Confederacy's great blockade-running port. The book covers the river forts, the runners lost and caught, and the fall of Fort Fisher in January 1865, followed by Fort Anderson and Wilmington that February. It then covers the World War I shipyards and their concrete ships, the World War II Liberty ships and the boomtown home front, Camp Davis and Fort Fisher in World War II, the battleship North Carolina's tow to Wilmington in 1961, and Operation Bumblebee on Topsail Island. A final chapter guides you to the places where this story can still be seen. There are 12 archival maps, photographs and engravings with sourced captions, and 482 numbered endnotes with a Credits and Sources section. The manuscript is 26,307 words, and the 6x9 interior is 108 pages. You get an EPUB ebook and a print-ready 6x9 PDF. The cover illustration is AI-generated. The text was researched and written with AI assistance and checked against the cited sources. Both files download after checkout.",
+   "gallery": [
+    {
+     "file": "03-cover-and-pages_3b9e417c-e847-4e70-9aac-78e650d5d9d3.jpg",
+     "alt": "War History of Wilmington and the Cape Fear by RJ Brideau, cover and interior pages"
+    },
+    {
+     "file": "00-cover-flat_b3e4c82c-512e-4e8a-abd3-51e4e6758a2e.png",
+     "alt": "Front cover of War History of Wilmington and the Cape Fear by RJ Brideau, the sand ramparts of Fort Fisher at dawn with warships offshore"
+    },
+    {
+     "file": "02-inside-pages-2880x1620_3456629a-4b3a-4fdc-ae02-a88a179b5ce6.jpg",
+     "alt": "War History of Wilmington and the Cape Fear, interior pages with Fort Fisher images and the 1862 map of the Cape Fear defenses"
+    }
+   ],
+   "facts": [
+    [
+     "Format",
+     "EPUB ebook and a print-ready 6x9 PDF, 108 pages"
+    ],
+    [
+     "Length",
+     "26,307 words in the manuscript"
+    ],
+    [
+     "Sources",
+     "482 numbered endnotes and a Credits and Sources section"
+    ],
+    [
+     "1865",
+     "Fort Fisher fell in January 1865, and Fort Anderson and Wilmington followed that February."
+    ]
+   ]
+  },
+  {
+   "shelf": "wilmington",
+   "town": "wilmington",
+   "collection": "books",
+   "type": "books",
+   "digital": true,
+   "cta": "Add to cart",
+   "scenes": [
+    "history"
+   ],
+   "imgIndex": 3,
+   "studioIndex": 0,
+   "handle": "native-american-history-lower-cape-fear",
+   "name": "Native American History of the Lower Cape Fear",
+   "alt": "Native American History of the Lower Cape Fear by RJ Brideau, cover and interior pages",
+   "meta": "A digital history of Native American life on the lower Cape Fear, from Woodland villages to the Waccamaw Siouan today. EPUB and a print-ready 6x9 PDF. Download after checkout.",
+   "about": "Native American History of the Lower Cape Fear is a digital book from ShoreList by RJ Brideau. It traces twelve thousand years of coastal history using state archaeological surveys, colonial voyage narratives, museum collections and primary records from 1524 to the present. The story runs from Ice Age shorelines and Woodland pottery to Giovanni da Verrazzano, William Hilton's 1662 and 1663 expeditions, the short-lived Barbadian settlement at Charles Town, Governor John Archdale's 1695 diplomatic agreement, the Tuscarora and Yamasee wars, Orton Plantation and Sugar Loaf, modern coastal archaeology, and the living history of the Waccamaw Siouan Tribe. There are 13 chapters, 10 public-domain archival maps, watercolors and plates with sourced captions, and 268 numbered endnotes with 44 cited sources. A final chapter guides you to regional museums, historic sites and tribal cultural resources, with details checked December 18, 2026. The manuscript is 22,804 words, and the 6x9 interior is 103 pages. You get an EPUB ebook and a print-ready 6x9 PDF. The cover illustration is AI-generated. The text was researched and written with AI assistance and checked against the cited sources. Both files download after checkout.",
+   "gallery": [
+    {
+     "file": "03-cover-and-pages_f82ac41d-ba7c-4c98-acfc-f349b7ebd836.jpg",
+     "alt": "Native American History of the Lower Cape Fear by RJ Brideau, cover and interior pages"
+    },
+    {
+     "file": "00-cover-flat_ae4d9172-4125-4cc7-8775-5de7898eded5.png",
+     "alt": "Front cover of Native American History of the Lower Cape Fear by RJ Brideau, a dugout canoe on a misty cypress river at sunrise"
+    },
+    {
+     "file": "01-book3-hero-2880x1620.jpg",
+     "alt": "Native American History of the Lower Cape Fear, front cover beside an open interior spread"
+    },
+    {
+     "file": "02-inside-pages-2880x1620_4fda6aaa-cc12-4d5e-a40a-615039b3cfb0.jpg",
+     "alt": "Native American History of the Lower Cape Fear, interior pages with the Hilton 1664 plate and the 1733 Moseley coastal map"
+    }
+   ],
+   "facts": [
+    [
+     "Format",
+     "EPUB ebook and a print-ready 6x9 PDF, 103 pages"
+    ],
+    [
+     "Length",
+     "22,804 words in the manuscript"
+    ],
+    [
+     "Sources",
+     "268 numbered endnotes and 44 cited sources"
+    ],
+    [
+     "Plates",
+     "10 public-domain archival maps, watercolors and plates"
+    ]
+   ]
+  },
+  {
+   "shelf": "wilmington",
+   "town": "wilmington",
+   "collection": "books",
+   "type": "books",
+   "digital": true,
+   "cta": "Add to cart",
+   "scenes": [
+    "history"
+   ],
+   "imgIndex": 3,
+   "studioIndex": 0,
+   "handle": "african-american-history-wilmington-cape-fear",
+   "name": "African American History of Wilmington and the Cape Fear",
+   "alt": "African American History of Wilmington and the Cape Fear by RJ Brideau, cover and interior pages",
+   "meta": "A digital history of Black labor, Reconstruction, the 1898 coup and civil rights along the lower Cape Fear. EPUB and a print-ready 6x9 PDF. Download after checkout.",
+   "about": "African American History of Wilmington and the Cape Fear is a digital book from ShoreList by RJ Brideau. It draws on federal census returns from 1860 to 1900, the 2006 1898 Wilmington Race Riot Commission Report, state archives and period newspapers. It covers the rice fields, naval stores and the skilled Black builders of the Bellamy Mansion, Abraham Galloway's escape and Union espionage, and the U.S. Colored Troops regiments that entered Wilmington in 1865. It follows Reconstruction churches, Williston and Gregory schools, and the Fusion politics of the 1890s, then the November 10, 1898 coup, disfranchisement, and the civil rights struggle through the 2012 pardons of the Wilmington Ten. A final guide lists places to learn this history today across Wilmington and the lower Cape Fear. There are 9 public-domain archival figures, 8 sourced data and archive callout boxes, and 279 numbered endnotes with 39 sources. The 6x9 interior is 92 pages. You get an EPUB ebook and a print-ready 6x9 PDF. The cover illustration is AI-generated. The text was researched and written with AI assistance and checked against the cited sources. Both files download after checkout.",
+   "gallery": [
+    {
+     "file": "03-cover-and-pages_fd3f017a-5166-454b-8ac8-434be27297e3.jpg",
+     "alt": "African American History of Wilmington and the Cape Fear by RJ Brideau, cover and interior pages"
+    },
+    {
+     "file": "00-cover-flat_9dc6f2da-b910-4036-a06b-ff70b1dfd940.png",
+     "alt": "Front cover of African American History of Wilmington and the Cape Fear by RJ Brideau, a golden sunset over the Cape Fear riverfront"
+    },
+    {
+     "file": "01-book4-hero-2880x1620.jpg",
+     "alt": "African American History of Wilmington and the Cape Fear, front cover beside the book's contents and source counts"
+    },
+    {
+     "file": "02-inside-pages-2880x1620_70b25aa4-4e1f-448c-8258-905298a59a76.jpg",
+     "alt": "African American History of Wilmington and the Cape Fear, interior pages with the Chapter 1 archival plate and the Chapter 11 tables on 1898"
+    }
+   ],
+   "facts": [
+    [
+     "Format",
+     "EPUB ebook and a print-ready 6x9 PDF, 92 pages"
+    ],
+    [
+     "Sources",
+     "279 numbered endnotes and 39 sources"
+    ],
+    [
+     "Figures",
+     "9 public-domain archival figures and 8 sourced callout boxes"
+    ],
+    [
+     "1898",
+     "On November 10, 1898, an armed coup overthrew Wilmington's elected government."
+    ]
+   ]
+  },
+  {
+   "shelf": "wilmington",
+   "town": "wilmington",
+   "collection": "books",
+   "type": "books",
+   "digital": true,
+   "cta": "Add to cart",
+   "scenes": [
+    "history"
+   ],
+   "imgIndex": 3,
+   "studioIndex": 0,
+   "handle": "ghost-stories-wilmington-cape-fear",
+   "name": "Ghost Stories of Wilmington and the Cape Fear",
+   "alt": "Ghost Stories of Wilmington and the Cape Fear by RJ Brideau, cover and interior pages",
+   "meta": "A digital guide to the battlefields, cemeteries and haunted landmarks of Wilmington and the lower Cape Fear, separating history from folklore. EPUB and a print-ready 6x9 PDF. Download after checkout.",
+   "about": "Ghost Stories of Wilmington and the Cape Fear is a digital book from ShoreList by RJ Brideau. It separates documented history from generations of folklore, drawing on state and federal archives, historic site records, period newspapers and local reporting. It covers the USS North Carolina and Fort Fisher, the battlegrounds at Moores Creek Bridge, Brunswick Town and Fort Anderson, Fort Caswell and Forks Road, and six historic burial grounds, including Oakdale Cemetery and Old Smithville Burying Ground in Southport. Downtown chapters visit the Bellamy Mansion, the Burgwin-Wright House, Latimer House, Thalian Hall, the Cotton Exchange and Water Street. Later chapters look at the Maco Light, Orton Plantation and Old Baldy Lighthouse, then at local fieldwork and ghost science, including infrasound, drafts and coastal acoustics. There are 11 public-domain and CC0 archival photographs, sketches and drawings, 8 sourced callout boxes, and 245 numbered endnotes with 63 dated sources. The 6x9 interior is 98 pages. You get an EPUB ebook and a print-ready 6x9 PDF. The cover illustration is AI-generated. The text was researched and written with AI assistance and checked against the cited sources. Both files download after checkout.",
+   "gallery": [
+    {
+     "file": "03-cover-and-pages_92e79277-2c66-46dc-a668-5a9e3e009afb.jpg",
+     "alt": "Ghost Stories of Wilmington and the Cape Fear by RJ Brideau, cover and interior pages"
+    },
+    {
+     "file": "00-cover-flat_738bd0da-1eec-41fd-b4c8-bac8422208e9.png",
+     "alt": "Front cover of Ghost Stories of Wilmington and the Cape Fear by RJ Brideau, a moonlit cobblestone street with a gas lamp and Spanish moss"
+    },
+    {
+     "file": "01-book15-hero-2880x1620.jpg",
+     "alt": "Ghost Stories of Wilmington and the Cape Fear, front cover beside the book's contents and source counts"
+    },
+    {
+     "file": "02-inside-pages-2880x1620_ec22c022-4a6c-4d4f-8e23-6df5f9c17928.jpg",
+     "alt": "Ghost Stories of Wilmington and the Cape Fear, interior pages with the Chapter 2 archival photograph of the USS North Carolina"
+    }
+   ],
+   "facts": [
+    [
+     "Format",
+     "EPUB ebook and a print-ready 6x9 PDF, 98 pages"
+    ],
+    [
+     "Sources",
+     "245 numbered endnotes and 63 dated sources"
+    ],
+    [
+     "Figures",
+     "11 public-domain and CC0 archival photographs, sketches and drawings"
+    ],
+    [
+     "Approach",
+     "Documented history set beside generations of local folklore"
+    ]
+   ]
+  },
+  {
    "handle": "brown-pelican-carolina-coast-printed-garment-dyed-tee",
    "shelf": "carolina-beach",
    "collection": "local-icons",

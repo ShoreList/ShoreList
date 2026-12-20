@@ -7051,5 +7051,93 @@
     "image": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/1dec983f14a9a91a756feeecf282c7ec.jpg"
    }
   ]
+ },
+ "war-history-wilmington-cape-fear": {
+  "options": [
+   {
+    "name": "Title",
+    "values": [
+     "Default Title"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "id": 49255533674580,
+    "title": "Default Title",
+    "options": [
+     "Default Title"
+    ],
+    "price": 13.99,
+    "available": true,
+    "image": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/03-cover-and-pages_3b9e417c-e847-4e70-9aac-78e650d5d9d3.jpg"
+   }
+  ]
+ },
+ "native-american-history-lower-cape-fear": {
+  "options": [
+   {
+    "name": "Title",
+    "values": [
+     "Default Title"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "id": 49257709142100,
+    "title": "Default Title",
+    "options": [
+     "Default Title"
+    ],
+    "price": 13.99,
+    "available": true,
+    "image": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/03-cover-and-pages_f82ac41d-ba7c-4c98-acfc-f349b7ebd836.jpg"
+   }
+  ]
+ },
+ "african-american-history-wilmington-cape-fear": {
+  "options": [
+   {
+    "name": "Title",
+    "values": [
+     "Default Title"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "id": 49259552309332,
+    "title": "Default Title",
+    "options": [
+     "Default Title"
+    ],
+    "price": 13.99,
+    "available": true,
+    "image": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/03-cover-and-pages_fd3f017a-5166-454b-8ac8-434be27297e3.jpg"
+   }
+  ]
+ },
+ "ghost-stories-wilmington-cape-fear": {
+  "options": [
+   {
+    "name": "Title",
+    "values": [
+     "Default Title"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "id": 49259759730772,
+    "title": "Default Title",
+    "options": [
+     "Default Title"
+    ],
+    "price": 13.99,
+    "available": true,
+    "image": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/03-cover-and-pages_92e79277-2c66-46dc-a668-5a9e3e009afb.jpg"
+   }
+  ]
  }
 }

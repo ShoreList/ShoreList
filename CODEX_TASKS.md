@@ -51,6 +51,9 @@ Rules: `AGENTS.md`. Each task is independently testable. "Files" lists the only 
 ### T-book-1 Ingest Book 1, Pirate History
 - Owner: Grok/cursor/book-1-pirate-history-14d4. Live on shorelist.myshopify.com as pirate-history-wilmington-cape-fear, $13.99, digital EPUB and PDF, four gallery images. Ingested with `--allow-no-lookbook` into the Books collection on /shop. Not a physical made-to-order piece.
 
+### T-books-2-3-4-15 Sync Books 2, 3, 4 and 15 to /shop
+- Owner: ShoreList Shop & Merch/shop-merch/sync-books-2-3-4-15. Live on shorelist.myshopify.com at $13.99 each. Ingested with the no-lookbook override into the Books collection on /shop, with product pages, sitemap and search index entries. /shop/books is left unchanged because open PR #726 touches shop/books.html.
+
 Legend: P0 launch-critical (do before 5 PM Thu), P1 this week, P2 soon, P3 hygiene. Approval column: **none** (engineering, merge per AGENTS rule 1), **owner** (needs RJ), **authorized** (reversible Shopify copy/SEO/merchandising).
 
 ### T-books Dedicated Books storefront at /shop/books
