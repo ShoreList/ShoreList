@@ -48,6 +48,9 @@ Rules: `AGENTS.md`. Each task is independently testable. "Files" lists the only 
 - Scope: native POST, explicit email opt-in, request receipt without a subscription claim, duplicate/timeout/late-response recovery, accepted-request analytics without personal data, accessible signup text and a smaller rendition of the existing licensed mobile photo. No provider, account, subscription or pricing change.
 - Acceptance: reproduce baseline defects, dedicated 17-case tests, actual shared capture-listener check, mobile/keyboard/contrast review, matched performance evidence, independent exact-revision review, CI and fresh production parity. Newsletter enrollment and welcome delivery remain unverified.
 
+### T-guides-2026 Sync four 2026 and 2027 digital guides and list all 14 books on /shop/books
+- Owner: Grok/cursor/sync-digital-guides-books-ab58. Claim shop-catalog.json, shop-variants.json, tools/shopify-ingest-plan.json, shop/books.html, shop/products/wilmington-beaches-boating-fishing-almanac-2027.html, shop/products/wilmington-beaches-coastal-field-guide-2027.html, shop/products/ultimate-wilmington-christmas-guide-2026.html, shop/products/ultimate-wilmington-new-years-guide-2026-27.html, sitemap.xml, search-index.json, tools/build-search-index.mjs, sw.js, CHANGELOG.md and CODEX_TASKS.md. Four live Shopify digital guides at $14.99. /shop/books lists Books 1-4, Books 15-20 and these four guides. Open PR #726 also touches shop/books.html.
+
 ### T-book-1 Ingest Book 1, Pirate History
 - Owner: Grok/cursor/book-1-pirate-history-14d4. Live on shorelist.myshopify.com as pirate-history-wilmington-cape-fear, $13.99, digital EPUB and PDF, four gallery images. Ingested with `--allow-no-lookbook` into the Books collection on /shop. Not a physical made-to-order piece.
 

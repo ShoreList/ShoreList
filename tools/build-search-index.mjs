@@ -78,7 +78,7 @@ const pages = [
   ['Gift finder', 'Ask Wrighty for ShoreList gifts under $25, $35 or $50', '/gift-guide', 'gift finder wrighty presents under 25 35 50 for him for her for the home'],
   ['Holiday gift guide', 'Wrightsville Beach holiday gifts under $25, $35 and $50', '/gift-guide', 'holiday christmas gift guide ornament wrightsville'],
   ['Gear and Home: beach house decor picked by ShoreList', 'The second ShoreList store: unbranded throws, pillows, a rattan lamp, baskets, Turkish towels and beach totes from independent makers', '/shop/home-decor', 'gear and home beach house home decor coastal decor alpaca throw blanket pillow lamp rope basket seagrass basket turkish towel beach towel beach tote surf poncho bottle opener'],
-  ['ShoreList Books', 'Digital editions (EPUB and a 6x9 PDF) ready after checkout, and paperback editions in production. Wilmington and the beaches history, coastal guides and collectibles.', '/shop/books', 'books book ebook epub pdf paperback digital edition pirate history wilmington beaches coastal guide collectible'],
+  ['ShoreList Books', 'Digital history books and coastal guides ready after checkout, and paperback editions in production. Wilmington and the beaches history, almanacs and holiday guides.', '/shop/books', 'books book ebook epub pdf paperback digital edition pirate history wilmington beaches coastal guide almanac christmas new year collectible'],
 ];
 // Shop category pages: one entry per live category (tools/shop-categories.mjs), so search never points at an empty one.
 const { liveCategories } = await import('./shop-categories.mjs');
