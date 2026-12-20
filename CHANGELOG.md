@@ -6,6 +6,7 @@ Format: newest first. Each future entry: date, PR or action, what changed, evide
 
 ## 2026-12-20
 
+- Shop: listed 34 live Shopify Collective pieces in Gear and Home (`shop-beach-house.json`), not in ShoreList Originals. Product pages, `/shop/home-decor`, search and the sitemap include them. `/shop` category pills now lead with Apparel, Towels, Surf, Bags, Home Decor, Gifts and Christmas. The Gear and Home store card opens `/shop/home-decor`. On phones the first product stays above those pills, so the first-screen shop test still holds. Open PRs #725 and #749 also touch `shop.html` and `sitemap.xml`; this change updates the category row, the Gear and Home band, and the new product URLs. `sw.js` is unchanged because open PR #740 holds it. Cost: $0. Rollback: revert this PR's squash commit.
 - Shop: listed 10 live US-warehouse Shopify pieces in Gear and Home (`shop-beach-house.json`), not in ShoreList Originals, so they stay off the made-to-order town shelves. Product pages, the `/shop` Gear and Home band, `/shop/home-decor`, search and the sitemap now include them. Mirror facts state metal, synthetic wood, and mirror. The hammock page says the stand and hanging hardware are not included. Open PRs #725 and #749 also touch `shop.html` and `sitemap.xml`; this change only fills the empty Gear and Home band and adds the 10 product URLs. `sw.js` is unchanged because open PR #740 holds it. Cost: $0. Rollback: revert this PR's squash commit.
 
 ## 2026-12-19
