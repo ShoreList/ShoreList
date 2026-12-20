@@ -95,7 +95,7 @@
       if (biz && !biz.value && value('biz')) biz.value = value('biz');
       target.dispatchEvent(new Event('input', { bubbles: true }));
       track('business_preview_use', { page: location.pathname, category: cat ? cat.value : '' });
-      if (note) note.textContent = 'Added to the pilot enquiry below. Nothing has been sent.';
+      if (note) note.textContent = 'Added to your enquiry below. Nothing has been sent.';
       var start = d.getElementById('start');
       if (start) start.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
       if (name) setTimeout(function () { name.focus({ preventScroll: true }); }, 450);

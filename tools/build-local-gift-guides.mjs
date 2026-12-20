@@ -9,70 +9,23 @@ const HOLIDAY = 'Past the Christmas order-by date? Give the ShoreList Gift Card.
 const CHECKOUT = 'Shipping cost and the delivery estimate for your address are shown at checkout, before you pay.';
 
 const HANDLES = {
-  sticker: 'sea-oats-carolina-coast-kiss-cut-vinyl-sticker-3-inch',
-  cooler: 'wrightsville-beach-can-cooler',
-  sleeve: 'wrightsville-beach-sloop-can-cooler-sleeve',
-  ornament: 'wrightsville-beach-christmas-ornament-2026',
-  sloopMug: 'wrightsville-beach-sloop-printed-mug',
-  scallopMug: 'wrightsville-beach-scallop-shell-printed-mug',
-  sloopBeanie: 'the-sloop-cuffed-beanie-wrightsville-beach',
-  daymarkBeanie: 'daymark-cuffed-beanie-wrightsville-beach',
-  towel: 'wrightsville-beach-sloop-printed-tea-towel',
-  airlieOrn: 'airlie-oak-wilmington-ceramic-ornament',
-  airlieMug: 'airlie-oak-wilmington-printed-mug',
+  beanie: 'daymark-cuffed-beanie-wrightsville-beach',
+  cap: 'daymark-corduroy-cap-wrightsville-beach',
+  pillow: 'airlie-oak-wilmington-throw-pillow',
+  airlieTee: 'airlie-oak-wilmington-printed-garment-dyed-tee',
+  azaleaTee: 'azalea-wilmington-printed-garment-dyed-tee',
+  camelliaTee: 'camellia-wilmington-printed-garment-dyed-tee',
+  airlieTote: 'airlie-oak-wilmington-all-over-print-tote-bag',
+  scallopTee: 'wrightsville-beach-scallop-shell-printed-garment-dyed-tee',
+  sailfishTee: 'wrightsville-beach-sailfish-printed-garment-dyed-tee',
+  sailfishTote: 'wrightsville-beach-sailfish-printed-canvas-tote',
+  tumbler: 'sea-oats-carolina-coast-insulated-stainless-tumbler-20-oz',
   crew: 'the-sloop-embroidered-crewneck-wrightsville-beach',
 };
 
 const BLOCKED = /varsity hoodie|varsity tee|heavyweight hoodie|beach chair|megalodon|umbrella/i;
 
-const FACTS = {
-  [HANDLES.sticker]: [
-    ['kiss-cut', 'Kiss-cut vinyl sticker with a sea oats illustration.'],
-    ['3 x 3', 'The listing describes it as 3 x 3 in.'],
-  ],
-  [HANDLES.cooler]: [
-    ['both sides', 'The town name is printed on both sides.'],
-    ['12 oz', 'It fits a 12 oz can and folds flat.'],
-  ],
-  [HANDLES.sleeve]: [
-    ['sailboat', 'Soft sleeve with a repeating sailboat print.'],
-    ['regular can', 'Made for a regular can.'],
-  ],
-  [HANDLES.ornament]: [
-    ['christmas 2026', 'Lettering includes Wrightsville Beach and Christmas 2026.'],
-    ['2.9', 'About 2.9 inches across, with a gold hanging cord.'],
-    ['ceramic', 'Round ceramic ornament, printed on one side.'],
-  ],
-  [HANDLES.sloopMug]: [
-    ['11 oz', '11 oz ceramic mug.'],
-    ['sailboat', 'Navy sailboat pattern wraps the mug.'],
-  ],
-  [HANDLES.scallopMug]: [
-    ['11 oz', '11 oz white ceramic mug.'],
-    ['scallop', 'One scallop shell drawing is printed on the side.'],
-  ],
-  [HANDLES.sloopBeanie]: [
-    ['wb', 'A small sloop and the letters WB are embroidered on the cuff.'],
-  ],
-  [HANDLES.daymarkBeanie]: [
-    ['wb', 'One small sloop and WB are stitched on the cuff.'],
-    ['navy', 'The knit listed on the product page is navy.'],
-  ],
-  [HANDLES.towel]: [
-    ['tea towel', 'Printed tea towel with the sloop pattern.'],
-  ],
-  [HANDLES.airlieOrn]: [
-    ['airlie oak', 'Ceramic ornament with an illustration of the Airlie Oak.'],
-    ['ceramic', 'Round ceramic ornament.'],
-  ],
-  [HANDLES.airlieMug]: [
-    ['11 oz', '11 oz ceramic mug.'],
-    ['airlie oak', 'Illustration of the Airlie Oak wraps the mug.'],
-  ],
-  [HANDLES.crew]: [
-    ['embroidered', 'A sloop and the letters WB are embroidered on the chest.'],
-  ],
-};
+const FACTS = {};
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const strip = (html) => String(html || '').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
@@ -97,6 +50,7 @@ async function load(handle) {
   return body.product;
 }
 
+const SIZE_ORDER = ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL', '5XL'];
 function optionSummary(product, variants) {
   const parts = [];
   for (const opt of product.options || []) {
@@ -105,6 +59,16 @@ function optionSummary(product, variants) {
     for (const v of variants) {
       const val = v[key];
       if (val && !values.includes(val)) values.push(val);
+    }
+    if (/size/i.test(opt.name)) {
+      values.sort((a, b) => {
+        const ia = SIZE_ORDER.indexOf(String(a).toUpperCase());
+        const ib = SIZE_ORDER.indexOf(String(b).toUpperCase());
+        if (ia === -1 && ib === -1) return 0;
+        if (ia === -1) return 1;
+        if (ib === -1) return -1;
+        return ia - ib;
+      });
     }
     if (values.length) parts.push(opt.name + ': ' + values.join(', '));
   }
@@ -154,6 +118,7 @@ function card(item) {
 }
 
 function section(id, heading, intro, items) {
+  if (!items.length) return '';
   return `<section class="gg-sec" id="${id}" aria-labelledby="${id}-h"><h2 id="${id}-h">${heading}</h2><p>${intro}</p><ul class="gg-grid">${items.map(card).join('')}</ul></section>`;
 }
 
@@ -267,39 +232,38 @@ const get = (key) => {
   return item;
 };
 
-// Prices moved on Dec 1, 2026 (beanies $41, tea towel $39), so only these stay under $35.
-const underKeys = ['sticker', 'cooler', 'sleeve', 'ornament', 'sloopMug', 'scallopMug'];
-for (const key of underKeys) if (!(get(key).max < 35)) throw new Error(key + ' is not under $35: ' + get(key).priceText);
-if (!(get('crew').min > 35)) throw new Error('crewneck expected above $35, got ' + get('crew').priceText);
+for (const item of by.values()) {
+  if (!(item.min > 0)) throw new Error(item.handle + ' has no live price');
+}
 
 for (const item of by.values()) {
   const head = await fetch(item.image, { method: 'HEAD' });
   if (!head.ok) throw new Error(item.handle + ' image HTTP ' + head.status + ' ' + item.image);
 }
 
-const ornamentPrice = get('ornament').priceText;
 const note = `${HOLIDAY} ${CHECKOUT}`;
+const under50 = (list) => list.filter((i) => i.max < 50);
+const over50 = (list) => list.filter((i) => i.max >= 50);
 
-const wilmingtonProducts = ['sticker', 'airlieOrn', 'ornament', 'cooler', 'sleeve', 'airlieMug', 'sloopMug', 'scallopMug', 'sloopBeanie', 'daymarkBeanie', 'towel', 'crew'].map(get);
-const souvenirProducts = ['sticker', 'cooler', 'sleeve', 'ornament', 'sloopMug', 'scallopMug', 'sloopBeanie', 'daymarkBeanie', 'towel', 'crew'].map(get);
-const ornamentProducts = ['ornament', 'sticker', 'cooler', 'sleeve', 'sloopMug', 'scallopMug', 'sloopBeanie', 'daymarkBeanie', 'towel', 'crew'].map(get);
+const wilmingtonProducts = ['beanie', 'pillow', 'airlieTee', 'azaleaTee', 'camelliaTee', 'airlieTote', 'crew'].map(get);
+const beachProducts = ['beanie', 'scallopTee', 'sailfishTee', 'cap', 'tumbler', 'sailfishTote', 'crew'].map(get);
 
 const pages = [
   {
     slug: 'wilmington-nc-gifts',
     title: 'Wilmington NC Gifts | ShoreList Shop',
-    desc: 'Wilmington NC gifts from ShoreList with live shop prices. Under $35: a sticker, can coolers, the 2026 ornament and mugs, then beanies, a tea towel and a crewneck.',
+    desc: 'Wilmington NC gifts from ShoreList at the current shop price. A beanie, the Airlie Oak pillow, printed tees and a tote, then an embroidered crewneck.',
     eye: 'Wilmington NC gifts',
     h1: 'Wilmington NC gifts from ShoreList',
-    lede: 'A Wilmington NC gift that names a real place is easier to give than a generic shell. This page starts with pieces under $35, then beanies, a tea towel and one embroidered crewneck. Every price is the current item price from the shop.',
+    lede: 'A Wilmington NC gift that names a real place is easier to give than a generic shell. This page lists pieces that are on the public shop today. Every price is the current item price from the shop.',
     products: wilmingtonProducts,
-    html: `<p>People usually want a Wilmington NC gift for a host on Front Street, a neighbor, or a visitor who walked the Wilmington Riverwalk and still has room in a suitcase. The useful ones name the city or the beach a short drive east. Airlie Gardens is a public garden at 300 Airlie Road in Wilmington, a few minutes northeast of downtown and close to Wrightsville Beach. The Airlie Oak ornament and mug on this page show an illustration of that oak. ShoreList is an independent company and is not affiliated with, sponsored by or endorsed by Airlie Gardens. Visit details are on <a href="https://www.airliegardens.org/plan-your-visit">the garden's own site</a>.</p>
-<p>Wrightsville Beach is the strand most of these gifts point to. Banks Channel is the sheltered water on the sound side. Johnnie Mercer's Pier is the fishing pier on the ocean side. The pier's own site describes it as the first concrete fishing pier in North Carolina, in the heart of Wrightsville Beach, extending more than 1,200 feet into the Atlantic. ShoreList is not affiliated with the pier and does not use its logo. Hours and rules are on <a href="https://johnniemercersfishingpier.com">the pier's own site</a>. South of the strand, Masonboro Inlet lies between Wrightsville Beach and Masonboro Island. Masonboro Island is undeveloped and reached by boat, not by a road from the beach.</p>
+    html: `<p>People usually want a Wilmington NC gift for a host on Front Street, a neighbor, or a visitor who walked the Wilmington Riverwalk and still has room in a suitcase. The useful ones name the city or the beach a short drive east. Airlie Gardens is a public garden at 300 Airlie Road in Wilmington, a few minutes northeast of downtown and close to Wrightsville Beach. The Airlie Oak on the tee, pillow and tote is an illustration of that tree. ShoreList is an independent company and is not affiliated with, sponsored by or endorsed by Airlie Gardens. Visit details are on <a href="https://www.airliegardens.org/plan-your-visit">the garden's own site</a>.</p>
+<p>Wrightsville Beach is the strand the beanie and the crewneck point to. Banks Channel is the sheltered water on the sound side. Johnnie Mercer's Pier is the fishing pier on the ocean side. The pier's own site describes it as the first concrete fishing pier in North Carolina, in the heart of Wrightsville Beach, extending more than 1,200 feet into the Atlantic. ShoreList is not affiliated with the pier and does not use its logo. Hours and rules are on <a href="https://johnniemercersfishingpier.com">the pier's own site</a>. South of the strand, Masonboro Inlet lies between Wrightsville Beach and Masonboro Island. Masonboro Island is undeveloped and reached by boat, not by a road from the beach.</p>
 ${guides('wilmington-nc-gifts')}
-${section('under-35', 'Gifts under $35', 'Sticker, can coolers, ornaments and mugs. Colors and sizes are the ones currently on each product page.', wilmingtonProducts.filter((i) => i.max < 35))}
-${section('larger', 'A larger gift', 'Beanies, the tea towel and one embroidered crewneck, after the smaller gifts. The colors listed on the card are the colors in the live product data.', wilmingtonProducts.filter((i) => i.min >= 35))}`,
+${section('under-50', 'Under $50', 'Colors and sizes are the ones currently on each product page.', under50(wilmingtonProducts))}
+${section('larger', 'A larger gift', 'The colors listed on the card are the colors in the live product data.', over50(wilmingtonProducts))}`,
     faqs: [
-      ['What is a useful Wilmington NC gift under $35?', 'A sticker, can cooler, ornament or mug from this page. The price on the card is the current item price, before shipping and tax.'],
+      ['What Wilmington NC gifts are on this page?', 'A beanie, the Airlie Oak pillow, printed tees, a tote and one embroidered crewneck. The price on the card is the current item price, before shipping and tax.'],
       ['When should a Christmas gift be ordered?', HOLIDAY + ' ' + CHECKOUT],
       ['Is ShoreList part of Airlie Gardens or the fishing pier?', 'No. ShoreList is an independent Wilmington company. Naming Airlie Gardens or the pier describes the place. ShoreList is not affiliated with, sponsored by or endorsed by either of them.'],
     ],
@@ -307,38 +271,37 @@ ${section('larger', 'A larger gift', 'Beanies, the tea towel and one embroidered
   {
     slug: 'wrightsville-beach-souvenirs',
     title: 'Wrightsville Beach Souvenirs | ShoreList Shop',
-    desc: 'Wrightsville Beach souvenirs from ShoreList. Under $35 first: can coolers, the 2026 ornament, a sticker and mugs, then beanies, a tea towel and a crewneck.',
+    desc: 'Wrightsville Beach pieces from ShoreList: a beanie, printed tees, a cap, a tumbler, a tote and an embroidered crewneck, at the current shop price.',
     eye: 'Wrightsville Beach',
-    h1: 'Wrightsville Beach souvenirs to take home',
-    lede: 'Wrightsville Beach souvenirs on this page name the beach in a small way: a sloop, the letters WB, the town name on a can cooler, or the year on an ornament. Gifts under $35 come first. Beanies, the tea towel and the embroidered crewneck follow.',
-    products: souvenirProducts,
-    html: `<p>A Wrightsville Beach souvenir works when the person who gets it can tell where it is from without a long explanation. The can cooler and the can cooler sleeve are the beach-day pieces. The ornament is the dated keepsake. Mugs, beanies and the tea towel cover the kitchen and the head. The sea oats sticker is the smallest of the set. None of these is a town seal or a photo of a landmark.</p>
-<p>On the ocean side, Johnnie Mercer's Pier is the fishing pier in the heart of Wrightsville Beach. Its own site says it was the first concrete fishing pier in North Carolina and that it extends more than 1,200 feet into the Atlantic. That is a landmark, not a partnership. ShoreList does not use the pier's logo. Check hours on <a href="https://johnniemercersfishingpier.com">the pier's own site</a>. Banks Channel is the calmer water on the sound side. The Loop at Wrightsville Beach crosses Banks Channel and passes Wrightsville Beach Park, an easy walk if the gift is for someone who already spends mornings there. Masonboro Inlet is the inlet south of the strand, between Wrightsville Beach and Masonboro Island. The island is undeveloped and reached by boat.</p>
+    h1: 'Wrightsville Beach pieces to take home',
+    lede: 'These Wrightsville Beach pieces name the beach in a small way: a sloop, the letters WB, or a printed shorebird. The price on each card is the current shop price.',
+    products: beachProducts,
+    html: `<p>A Wrightsville Beach piece works when the person who gets it can tell where it is from without a long explanation. The beanie, the printed tees, the cap and the tumbler are the smaller gifts. The sailfish tote and the sloop crewneck are the larger ones. None of these is a town seal or a photo of a landmark.</p>
+<p>On the ocean side, Johnnie Mercer's Pier is the fishing pier in the heart of Wrightsville Beach. Its own site says it was the first concrete fishing pier in North Carolina and that it extends more than 1,200 feet into the Atlantic. That is a landmark, not a partnership. ShoreList does not use the pier's logo. Check hours on <a href="https://johnniemercersfishingpier.com">the pier's own site</a>. Banks Channel is the calmer water on the sound side. Lees Cut Bridge on the Loop at Wrightsville Beach is closed for construction, so that route is not a walk right now. Wrightsville Beach Park is still on the sound side of Banks Channel. Masonboro Inlet is the inlet south of the strand, between Wrightsville Beach and Masonboro Island. The island is undeveloped and reached by boat.</p>
 ${guides('wrightsville-beach-souvenirs')}
-${section('under-35', 'Gifts under $35', 'The sticker, both can coolers, the ornament and both mugs. Each card lists the colors and sizes available right now.', souvenirProducts.filter((i) => i.max < 35))}
-${section('larger', 'A larger gift', 'Both beanies, the tea towel and the sloop crewneck, for someone who wants the beach on a sweatshirt. Card colors come from the live product, not from a fixed list.', souvenirProducts.filter((i) => i.min >= 35))}`,
+${section('under-50', 'Under $50', 'Each card lists the colors and sizes available right now.', under50(beachProducts))}
+${section('larger', 'A larger gift', 'Card colors come from the live product, not from a fixed list.', over50(beachProducts))}`,
     faqs: [
-      ['What should I look for in Wrightsville Beach souvenirs?', 'A piece that names Wrightsville Beach, uses the letters WB, or carries the sloop used on these goods. This page leads with gifts under $35, then beanies, a tea towel and one crewneck.'],
+      ['What should I look for in a Wrightsville Beach gift?', 'A piece that names Wrightsville Beach, uses the letters WB, or carries the sloop used on these goods. This page lists a beanie, printed tees, a cap, a tumbler, a tote and one crewneck.'],
       ['Will a gift arrive by Christmas?', HOLIDAY + ' ' + CHECKOUT],
     ],
   },
   {
     slug: 'wrightsville-beach-christmas-ornament',
     title: 'Wrightsville Beach Christmas Ornament | ShoreList',
-    desc: `The Wrightsville Beach Christmas ornament for 2026 is a round ceramic keepsake from ShoreList at ${ornamentPrice}. See the printed year and the smaller gifts that pair with it.`,
+    desc: 'The Wrightsville Beach Christmas ornament is not on the public shop right now. These Wrightsville Beach pieces are, at the current shop price.',
     eye: 'Christmas ornament',
-    h1: 'Wrightsville Beach Christmas ornament for 2026',
-    lede: `The Wrightsville Beach Christmas ornament for 2026 is ${ornamentPrice} today. It is the small dated gift on this page. The sticker, can coolers and mugs sit with it, all under $35. Beanies, a tea towel and one crewneck follow if you want something larger.`,
-    products: ornamentProducts,
-    html: `<p>This ornament is for a tree in town or for a household that spends a week at Wrightsville Beach and wants the year written on the gift. It is not a shirt and it does not pretend to be a photo of the strand. The card below uses the live product title, price, photo and the options currently for sale. Open the product page before you pay. The delivery estimate there is for your address, and this page does not add one.</p>
-<p>Wrightsville Beach in December is quieter than July, which is why a dated ornament makes more sense than another beach towel for some people. Banks Channel is still the sheltered water on the sound side of the island. Johnnie Mercer's Pier is still the fishing pier on the strand. The pier's own site is the place to see whether it is open. ShoreList is not affiliated with the pier. Airlie Gardens, at 300 Airlie Road in Wilmington, is a separate stop a few minutes northeast of downtown and close to the beach. The garden publishes its own visit details. ShoreList is not affiliated with Airlie Gardens. Masonboro Inlet and Masonboro Island are south of the strand. The island is undeveloped and reached by boat.</p>
+    h1: 'Wrightsville Beach Christmas ornament',
+    lede: 'The Wrightsville Beach Christmas ornament is not on the public shop right now. The cards below are Wrightsville Beach pieces that are, at today\'s shop price.',
+    products: beachProducts,
+    html: `<p>The 2026 ceramic ornament is not on the public shop, so this page does not link to it and does not quote a price for it. The cards below are Wrightsville Beach pieces that are for sale. Open a product page before you pay. The delivery estimate there is for your address, and this page does not add one.</p>
+<p>Wrightsville Beach in December is quieter than July. Banks Channel is still the sheltered water on the sound side of the island. Johnnie Mercer's Pier is still the fishing pier on the strand. The pier's own site is the place to see whether it is open. ShoreList is not affiliated with the pier. Airlie Gardens, at 300 Airlie Road in Wilmington, is a separate stop a few minutes northeast of downtown and close to the beach. The garden publishes its own visit details. ShoreList is not affiliated with Airlie Gardens. Lees Cut Bridge on the Loop is closed for construction, so that route is not a walk right now. Masonboro Inlet and Masonboro Island are south of the strand. The island is undeveloped and reached by boat.</p>
 ${guides('wrightsville-beach-christmas-ornament')}
-${section('ornament', 'The 2026 ornament', 'One round ceramic ornament. The price and the photo are from the live product.', [get('ornament')])}
-${section('pair', 'Small gifts to give with it', 'Each of these is under $35. Colors and sizes are whatever the product page lists as available.', ornamentProducts.filter((i) => i.handle !== HANDLES.ornament && i.max < 35))}
-${section('larger', 'If the ornament is not enough', 'Both beanies, the tea towel and the embroidered sloop crewneck are the larger pieces on this page.', ornamentProducts.filter((i) => i.min >= 35))}`,
+${section('pair', 'Wrightsville Beach pieces', 'Each card uses the live product title, price, photo and the options currently for sale.', under50(beachProducts))}
+${section('larger', 'If you want something larger', 'The larger pieces on this page, at the current shop price.', over50(beachProducts))}`,
     faqs: [
-      ['What is printed on the Wrightsville Beach Christmas ornament?', 'A sloop, the words Wrightsville Beach, and Christmas 2026, on a round ceramic ornament with a gold cord. The price on this page is the current shop price.'],
-      ['What else is under $35 on this page?', 'The sea oats sticker, the Wrightsville Beach can cooler, the sloop can cooler sleeve and two mugs, at the prices shown.'],
+      ['Is the Wrightsville Beach Christmas ornament for sale here?', 'Not on the public shop right now. This page does not link to it. The cards are other Wrightsville Beach pieces that are for sale, at the prices shown.'],
+      ['What is on this page instead?', 'A beanie, two printed tees, a cap, a tumbler, a tote and one crewneck, at the prices shown.'],
       ['Can you promise Christmas delivery?', HOLIDAY + ' ' + CHECKOUT],
     ],
   },
