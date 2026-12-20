@@ -17,24 +17,66 @@ export const KINDS = [
   ['hat', 'Caps, beanies and hats', /beanie|\bcap\b|dad hat|bucket hat/],
   ['throw', 'Throws and pillows', /throw|pillow/],
   ['print', 'Framed prints', /framed|art print/],
-  ['water', 'Water gear', /snorkel|dry bag|backpack|poncho|changing robe|explorer set|adventure set/],
+  ['water', 'Water gear', /snorkel|dry bag|backpack|poncho|changing robe|cover up|explorer set|adventure set|surfboard|cooler bag/],
   ['towel', 'Beach towels', /towel(?!.*tea)|turkish/],
   ['bag', 'Totes and bags', /tote|pouch|bag/],
   ['drink', 'Mugs, tumblers and coolers', /mug|tumbler|water bottle|can cooler|cooler sleeve|bottle opener/],
-  ['kitchen', 'Kitchen', /tea towel/],
-  ['light', 'Lighting', /lamp/],
+  ['kitchen', 'Kitchen', /tea towel|table runner|serving tray/],
+  ['light', 'Lighting', /lamp|lantern/],
   ['basket', 'Baskets and storage', /basket/],
   ['sticker', 'Stickers', /sticker/],
+  ['seat', 'Porch and patio', /hammock|beach chair|club chair|side table/],
 ];
 export const kindOf = (name) => {
   const n = String(name || '').toLowerCase();
   if (/tea towel/.test(n)) return 'kitchen';
+  if (/basket/.test(n) && /tote/.test(n)) return 'bag';
   for (const [k, , re] of KINDS) if (re.test(n)) return k;
   return 'other';
 };
 
 // The categories, in the order they show. `rule` sees one piece: { kind, store ('originals' | 'house'), room, name, ... }.
 export const CATEGORIES = [
+  {
+    id: 'apparel', name: 'Apparel', short: 'Apparel',
+    title: 'Coastal Apparel from Wilmington NC | ShoreList',
+    desc: 'Coastal apparel from ShoreList in Wilmington NC: embroidered crewnecks, garment-dyed tees, caps and a hooded beach cover up for Wrightsville Beach and the beaches.',
+    h1: 'Coastal <em>apparel</em>',
+    lede: 'Coastal apparel for Wilmington and the beaches: ShoreList crewnecks, tees and caps, plus a hooded beach cover up from Gear and Home.',
+    rule: (i) => !/cape fear/i.test(`${i.name} ${i.meta || ''} ${i.id}`) && (['crewneck', 'tee', 'hat'].includes(i.kind) || /poncho|cover up/i.test(i.name)),
+    about: 'ShoreList Originals are made to order. The beach cover up comes from Gear and Home and ships from its maker.',
+    faq: [],
+  },
+  {
+    id: 'beach-gear', name: 'Beach Gear and Towels', short: 'Towels',
+    title: 'Beach Towels and Beach Gear, Wilmington NC | ShoreList',
+    desc: 'Beach towels and beach gear for Wilmington and the beaches: Turkish towels, cabana towels, a beach chair and a hammock from the ShoreList shop.',
+    h1: 'Beach towels and <em>beach gear</em>',
+    lede: 'Beach towels and beach gear for a day on the sand at Wrightsville Beach, Carolina Beach or Kure Beach.',
+    rule: (i) => i.kind === 'towel' || i.kind === 'seat' || /beach chair|hammock/i.test(i.name),
+    about: 'These pieces come from Gear and Home. They ship from their makers and check out in the same bag as ShoreList Originals.',
+    faq: [],
+  },
+  {
+    id: 'bags', name: 'Bags and Totes', short: 'Bags',
+    title: 'Beach Bags and Totes, Wilmington NC | ShoreList',
+    desc: 'Beach bags and totes from the ShoreList shop: canvas totes from ShoreList Originals and sisal, straw and dry bags from Gear and Home.',
+    h1: 'Bags and <em>totes</em>',
+    lede: 'Bags and totes for the walk over the dune, the market and the boat, from ShoreList Originals and Gear and Home.',
+    rule: (i) => i.kind === 'bag' || /tote|backpack|dry bag|surfboard|cooler bag/i.test(i.name),
+    about: 'Originals totes are made to order. Gear and Home bags ship from their makers.',
+    faq: [],
+  },
+  {
+    id: 'gifts', name: 'Gifts', short: 'Gifts',
+    title: 'Coastal Gifts from Wilmington NC | ShoreList',
+    desc: 'Coastal gifts from ShoreList in Wilmington NC: a travel candle tin, sailboat bookends, throws, towels and smaller pieces for a host or a weekend guest.',
+    h1: 'Coastal <em>gifts</em>',
+    lede: 'Coastal gifts from the ShoreList shop, from a travel tin and bookends to a throw or a towel for someone who loves the water.',
+    rule: (i) => !i.digital && !/cape fear/i.test(`${i.name} ${i.meta || ''} ${i.id}`) && (/tin|bookend|pillow|towel|tote|print|throw/i.test(i.name) || (i.store === 'originals' && i.price <= 50)),
+    about: 'Every gift here is in the shop today at its current price. Open a piece for photos, size and the maker.',
+    faq: [],
+  },
   {
     id: 'christmas', name: 'Christmas', short: 'Christmas',
     title: 'Coastal Christmas Gifts from Wilmington NC | ShoreList',
@@ -92,8 +134,8 @@ export const CATEGORIES = [
     desc: 'Coastal home decor for a Wilmington or Wrightsville Beach house: handwoven throws, pillows, a rattan lamp, rope baskets, framed prints, mugs and tea towels.',
     h1: 'Coastal home <em>decor</em>',
     lede: 'Coastal home decor for a house near the water in Wilmington or Wrightsville Beach: handwoven throws and pillows, a rattan lamp and rope baskets from Gear and Home, with ShoreList framed prints, printed pillows, mugs and tea towels.',
-    rule: (i) => ['throw', 'print', 'light', 'basket', 'kitchen'].includes(i.kind) || (i.kind === 'drink' && /mug|bottle opener/i.test(i.name)) || i.room === 'furniture',
-    furniture: (i) => i.room === 'furniture',
+    rule: (i) => ['throw', 'print', 'light', 'basket', 'kitchen'].includes(i.kind) || (i.kind === 'drink' && /mug|bottle opener/i.test(i.name)) || i.room === 'furniture' || /coral|bookend|runner|club chair/i.test(i.name),
+    furniture: (i) => i.room === 'furniture' || /club chair/i.test(i.name),
     about: 'Two stores on one page. Gear and Home pieces come from independent makers and ship directly from them; ShoreList Originals are printed to order.',
     faq: [],
   },
@@ -113,7 +155,7 @@ export const CATEGORIES = [
     desc: 'Surf and water gear for Wrightsville Beach: a changing poncho, a floating dry backpack, snorkel sets and a Turkish towel.',
     h1: 'Surf and <em>water gear</em>',
     lede: 'Surf and water gear for Wrightsville Beach, picked by ShoreList: a changing poncho, a floating dry backpack, snorkel sets and a Turkish towel that dries fast.',
-    rule: (i) => i.kind === 'water' || (i.kind === 'towel' && i.store === 'house'),
+    rule: (i) => i.kind === 'water' || /surfboard|dry bag|cooler bag|poncho|cover up/i.test(i.name) || (i.kind === 'towel' && i.store === 'house'),
     about: 'These pieces come from independent makers and ship directly from them, in the same bag as ShoreList Originals.',
     faq: [],
   },
