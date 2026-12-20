@@ -103,19 +103,19 @@
     "id": "lighting",
     "group": "beach-house",
     "name": "Lighting",
-    "blurb": "A woven rattan table lamp with a linen shade, for the hour after sunset."
+    "blurb": "A hurricane lantern with weathered wood and galvanized bands, for a covered porch or a table after sunset."
    },
    {
     "id": "baskets-storage",
     "group": "beach-house",
     "name": "Baskets and Storage",
-    "blurb": "Rope and seagrass baskets for towels, blankets and everything that comes in from the beach."
+    "blurb": "Seagrass and cotton rope baskets for towels, blankets and everything that comes in from the beach."
    },
    {
     "id": "towels-throws",
     "group": "beach-towels",
     "name": "Beach Towels",
-    "blurb": "Flat woven Turkish towels that dry fast, fold small and double as a light throw when the evening cools off."
+    "blurb": "A flat woven striped Turkish towel that packs flat for the sand, the boat and the porch."
    },
    {
     "id": "beach-bags",
@@ -145,912 +145,474 @@
     "id": "kitchen-gifts",
     "group": "coastal-kitchen",
     "name": "Coastal Kitchen and Gifts",
-    "blurb": "Small pieces for the bar cart and the kitchen counter, and easy to give."
+    "blurb": "Woven and mango wood trays for the coffee table, the counter and easy gifts."
+   },
+   {
+    "id": "mirrors",
+    "group": "beach-house",
+    "name": "Wall Mirrors",
+    "blurb": "Round wall mirrors for an entry, a bath vanity or a console."
+   },
+   {
+    "id": "porch-beach",
+    "group": "beach-adventure",
+    "name": "Hammocks and Beach Chairs",
+    "blurb": "A striped hammock for the porch and a reclining chair for the sand."
    }
   ],
   "items": [
    {
-    "handle": "handwoven-alpaca-throw-blanket-lustrous-blue-nawi-collection",
-    "room": "throws-pillows",
-    "name": "Handwoven Alpaca Throw, Lustrous Blue",
-    "alt": "Turquoise and marine blue striped alpaca throw draped over a black metal patio table",
-    "meta": "A handwoven alpaca blend throw in turquoise and marine blue stripes, woven by one family of weavers in Otavalo, Ecuador.",
-    "facts": [
-     [
-      "Fiber",
-      "60% alpaca, 40% acrylic"
-     ],
-     [
-      "Size",
-      "92 x 65 inches"
-     ],
-     [
-      "Woven in",
-      "Otavalo, Ecuador"
-     ]
-    ],
-    "lead": "PurpleNest-2025-09-10T143338.497.jpg",
-    "gallery": [
-     {
-      "file": "vibrant-blue-nawi-image-1.jpg",
-      "alt": "The whole throw hung from a line, in wide stripes of turquoise and deep marine blue"
-     },
-     {
-      "file": "vibrant-blue-nawi-image-2.jpg",
-      "alt": "The throw laid flat and folded in half on white, showing its vertical blue stripes"
-     },
-     {
-      "file": "5R5A8899-Edit.jpg",
-      "alt": "The throw folded into a square on white, with the soft sheen of the brushed turquoise yarn"
-     },
-     {
-      "file": "5R5A8903-Edit.jpg",
-      "alt": "The throw folded lengthwise on white, its finished edge and narrow stripes in view"
-     },
-     {
-      "file": "vibrant-blue-nawi-image-3.jpg",
-      "alt": "Close view of the weave where the turquoise and marine blue stripes meet",
-      "fit": "cover",
-      "pos": "50% 50%"
-     }
-    ],
-    "source": "Maker's listing in Shopify (Admin API, read 2026-12-02), maker Purple Nest Design: \"Woven by hand in Otavalo, Ecuador, by one family of four artisan weavers\"; \"Made with 60% alpaca and 40% acrylic\"; \"Measures 92 x 65 inches\".",
-    "leadFit": "cover",
-    "leadPos": "75% 50%"
-   },
-   {
-    "handle": "handwoven-alpaca-throw-blanket-copper-navy-camilo-kallpa-collection",
-    "room": "throws-pillows",
-    "name": "Handwoven Alpaca Throw, Copper and Navy",
-    "alt": "Navy, copper and white striped alpaca throw with a white fringe over a wood armchair",
-    "meta": "A handwoven alpaca blend throw in navy, copper and white with a hand knotted white fringe, woven in Otavalo, Ecuador.",
-    "facts": [
-     [
-      "Fiber",
-      "70% alpaca, 30% acrylic"
-     ],
-     [
-      "Size",
-      "90 x 45 inches"
-     ],
-     [
-      "Woven in",
-      "Otavalo, Ecuador"
-     ]
-    ],
-    "lead": "PurpleNest_98.jpg",
-    "gallery": [
-     {
-      "file": "PurpleNest_1.jpg",
-      "alt": "The throw over the arm of a wood chair, its navy end and white fringe resting on the seat",
-      "fit": "cover",
-      "pos": "50% 50%"
-     },
-     {
-      "file": "square-kallpa-camilo-hanging-throw.jpg",
-      "alt": "The whole throw hung from a line: navy body, copper bands, one white stripe and a white fringe"
-     },
-     {
-      "file": "PurpleNest_2.jpg",
-      "alt": "Close view of the hand knotted white fringe falling over a cream chair seat",
-      "fit": "cover",
-      "pos": "50% 50%"
-     },
-     {
-      "file": "square-kallpa-camilo-textile-detail.jpg",
-      "alt": "Detail of the brushed weave across the navy, copper and white stripes",
-      "fit": "cover",
-      "pos": "50% 50%"
-     },
-     {
-      "file": "square-kallpa-camilo-folded-throw.jpg",
-      "alt": "The throw folded on white, copper and white bands above the navy and the fringed end"
-     }
-    ],
-    "source": "Maker's listing in Shopify (Admin API, read 2026-12-02), maker Purple Nest Design: \"Woven by hand in Otavalo, Ecuador, by one family of four artisan weavers\"; \"hand-knotted white fringe on the long ends\"; \"Made with 70% alpaca and 30% acrylic\"; \"Measures 90 x 45 inches\".",
-    "leadFit": "cover",
-    "leadPos": "50% 50%"
-   },
-   {
-    "handle": "coastal-blue-silk-velvet-ikat-throw-pillow-cover-16-x-24",
-    "room": "throws-pillows",
-    "name": "Coastal Blue Silk Velvet Ikat Pillow Cover, 16 x 24",
-    "alt": "Lumbar pillow cover in teal blue and ivory silk velvet ikat with a chevron pattern",
-    "meta": "A lumbar pillow cover with a handwoven silk velvet ikat front in teal blue and ivory. Cover only, insert not included.",
-    "facts": [
-     [
-      "Size",
-      "16 x 24 inches"
-     ],
-     [
-      "Front",
-      "Handwoven silk velvet ikat"
-     ],
-     [
-      "Insert",
-      "Not included"
-     ]
-    ],
-    "lead": "Coastal-Blue-Silk-Velvet-Ikat-Throw-Pillow-Cover-16-X-24.jpg",
-    "gallery": [
-     {
-      "file": "coastal-Blue-Silk-Velvet-Ikat-Throw-Pillow-Cover-16-X-24-6.jpg",
-      "alt": "Side view of the cover: teal and ivory velvet front over a plain linen colored back"
-     }
-    ],
-    "reason": "Room scenes 1 and 5 left out as likely generated images; back view 3 left out because another colorway shows at its corners.",
-    "source": "Maker's listing in Shopify (Admin API, read 2026-12-02), maker Chouchou Touch: \"Handwoven silk velvet front for a luxurious texture and sheen\"; size 16 x 24 inches; \"Insert not included\"."
-   },
-   {
-    "handle": "chios-throw-pillow-cover-16-x-24",
-    "room": "throws-pillows",
-    "name": "Chios Blue Pillow Cover, 16 x 24",
-    "alt": "Navy blue textured lumbar pillow cover with two offset ivory bands",
-    "meta": "A navy cotton lumbar pillow cover with two offset ivory bands, inspired by the Greek islands. Cover only, insert not included.",
-    "facts": [
-     [
-      "Size",
-      "16 x 24 inches"
-     ],
-     [
-      "Fabric",
-      "Cotton"
-     ],
-     [
-      "Insert",
-      "Not included"
-     ]
-    ],
-    "lead": "Duz_1-3187_3f94968e-4479-4fa5-a24c-006790e108e9.jpg",
-    "gallery": [
-     {
-      "file": "chios-throw-pillow-16-x-24_2.jpg",
-      "alt": "The Chios cover seen at an angle, two ivory bands across its textured navy face"
-     },
-     {
-      "file": "chios-throw-pillow-16-x-24_3.jpg",
-      "alt": "Closer view of the two ivory bands stitched onto the textured blue cotton"
-     },
-     {
-      "file": "chios-throw-pillow-16-x-24_4.jpg",
-      "alt": "Corner detail of the woven navy cotton and the stitched edges of the bands"
-     }
-    ],
-    "reason": "Image _1 left out: a near copy of the lead photo."
-   },
-   {
-    "handle": "urchin-sage-tufted-pillow",
-    "room": "throws-pillows",
-    "name": "Urchin Sage Tufted Wool Pillow",
-    "alt": "Square tufted wool pillow with a deep sage sea urchin on a light sage field",
-    "meta": "A tufted pillow with a sea urchin motif in dense New Zealand wool pile. Square or round.",
-    "facts": [
-     [
-      "Front",
-      "100% New Zealand wool pile"
-     ],
-     [
-      "Sizes",
-      "18 inch round or 20 x 20 inch square"
-     ],
-     [
-      "Insert",
-      "Cotton insert included"
-     ]
-    ],
-    "lead": "UrchinSagePillowHero.png",
-    "gallery": [
-     {
-      "file": "UrchinSageBack.png",
-      "alt": "Back of the square pillow: natural cotton canvas with a zip and a small suede label"
-     },
-     {
-      "file": "ANGELA_ADAMS-07.24.26-2533-4x5.jpg",
-      "alt": "Corner close up of the dense sage wool pile beside the cotton canvas back"
-     },
-     {
-      "file": "UrchinSageRound.png",
-      "alt": "The 18 inch round size, with the same sage urchin tufted in wool"
-     },
-     {
-      "file": "ANGELA_ADAMS-07.24.26-2535-4x5.jpg",
-      "alt": "The metal zip on the canvas back, open to show the white cotton insert"
-     },
-     {
-      "file": "ANGELA_ADAMS-07.24.26-2519-4x5.jpg",
-      "alt": "The maker's suede label, stitched in orange thread on the canvas back"
-     }
-    ]
-   },
-   {
-    "handle": "blue-floral-jacquard-woven-throw-blanket-reversible-cotton-throw-made-in-usa-addy-delft",
-    "room": "throws-pillows",
-    "name": "Addy Delft Floral Cotton Throw",
-    "alt": "Close view of the reversible cotton throw: ivory flowers on Delft blue with a blue fringe",
-    "meta": "A reversible jacquard cotton throw with a painterly floral in layered Delft blues, from an artist designed series. Machine washable.",
-    "facts": [
-     [
-      "Material",
-      "100% cotton, reversible jacquard weave"
-     ],
-     [
-      "Size",
-      "50 x 70 inches"
-     ],
-     [
-      "Care",
-      "Machine washable"
-     ]
-    ],
-    "lead": "Addy_Delft_Closeup.jpg",
-    "gallery": [
-     {
-      "file": "Addy_Delft_Sideways.jpg",
-      "alt": "The Delft throw folded on a white table, ivory flowers on blue and a fringed edge"
-     },
-     {
-      "file": "Addy_Delft_Front.jpg",
-      "alt": "Side view of the folded throw, showing the woven floral pattern and the fringed end"
-     }
-    ],
-    "reason": "Addy_All_Colors left out (other colorways). Addy_folded_over_arm_of_chair left out (shows the charcoal colorway, not Delft). The dog room scene left out as a likely generated image.",
-    "leadFit": "cover",
-    "leadPos": "50% 100%"
-   },
-   {
-    "handle": "neutral-herringbone-jacquard-woven-throw-blanket-reversible-cotton-throw-made-in-usa-henry-stone",
-    "room": "throws-pillows",
-    "name": "Henry Stone Herringbone Cotton Throw",
-    "alt": "Close view of the cream and charcoal herringbone weave and its two tone fringe",
-    "meta": "A reversible jacquard cotton throw with a loose herringbone in cream and charcoal. Machine washable.",
-    "facts": [
-     [
-      "Material",
-      "100% cotton, reversible jacquard weave"
-     ],
-     [
-      "Size",
-      "50 x 70 inches"
-     ],
-     [
-      "Care",
-      "Machine washable"
-     ]
-    ],
-    "lead": "Henry_Stone_Closeup_1.jpg",
-    "gallery": [
-     {
-      "file": "Henry_Stone_Side.jpg",
-      "alt": "The Henry Stone throw folded on white, seen from the corner with its charcoal fringe"
-     },
-     {
-      "file": "Henry_Stone_Front.jpg",
-      "alt": "Front view of the folded throw and its irregular herringbone in cream and charcoal"
-     },
-     {
-      "file": "Henry_Stone_Reversible.jpg",
-      "alt": "The throw folded open to show both faces of the reversible herringbone"
-     }
-    ],
-    "reason": "Henry_All_Colors_Square left out (other colorways). The guest room scene left out as a likely generated image.",
-    "leadFit": "cover",
-    "leadPos": "50% 100%"
-   },
-   {
-    "handle": "contemporary-rattan-table-lamp-with-linen-shade-natural-matte-black-white",
-    "room": "lighting",
-    "name": "Rattan Table Lamp with Linen Shade",
-    "alt": "Table lamp with a woven natural rattan body, a black metal neck and a white drum shade",
-    "meta": "A natural rattan table lamp with matte black metal details and a crisp white linen shade.",
-    "facts": [
-     [
-      "Materials",
-      "Rattan body, metal details, linen shade"
-     ],
-     [
-      "Size",
-      "20 x 20 x 28.75 inches high"
-     ],
-     [
-      "Includes",
-      "LED bulb, 3 way rotary switch, indoor use"
-     ]
-    ],
-    "lead": "26a8dcf9-d957-45fb-b5fc-951d2691675e_7d116ca3-0b70-4b60-883e-478051fb7624.jpg",
-    "gallery": [
-     {
-      "file": "5d58d751-c264-405a-bb2d-1f8e45188a7b_f78c3469-ead6-4cb8-9863-b8ab21e4a736.jpg",
-      "alt": "Close view of the open woven rattan base below the black metal neck"
-     },
-     {
-      "file": "d8d4e4f8-5a64-4044-af82-c162cf685a55_2ae7fc9d-fadb-4b63-b7e4-40a28ba3d4a2.jpg",
-      "alt": "Detail of the twisted rattan weave beside the white linen shade"
-     }
-    ],
-    "reason": "Image 2c2a8c15 left out: a copy of the lead photo. The sideboard scene f657d4ab left out: it may be a supplier composite.",
-    "maker": "House of Zazla"
-   },
-   {
-    "handle": "navy-blue-gray-seafoam-five-stripe-rope-basket",
-    "room": "baskets-storage",
-    "name": "Five Stripe Rope Basket, Navy and Seafoam",
-    "alt": "Rope basket with rope handles: navy top and base around bands of gray and seafoam, on white",
-    "meta": "A rope basket woven by hand in Maine from marine grade rope, in navy, soft gray and seafoam. Three sizes or a set of all three.",
-    "facts": [
-     [
-      "Sizes",
-      "9 x 9, 16 x 12 or 16 x 18 inches, or one of each"
-     ],
-     [
-      "Rope",
-      "Marine grade polypropylene, rinses clean"
-     ]
-    ],
-    "lead": "Navygrayseafoam5stripebasketregular.jpg",
-    "gallery": [
-     {
-      "file": "NavyGraySeafoam5Stripebasketset.jpg",
-      "alt": "All three sizes together: the tall, medium and small baskets in navy, gray and seafoam"
-     },
-     {
-      "file": "5StripeBasket_NavyGrayandSeafoamTall.jpg",
-      "alt": "The tall 16 x 18 inch basket with long navy rope handles, on white"
-     },
-     {
-      "file": "navygrayseafoam5stripebasketsmall.jpg",
-      "alt": "The small 9 x 9 inch basket with short navy rope handles, on white"
-     }
-    ],
-    "reason": "Kept only with the real studio photo as its lead (brand review). The porch scene left out as a likely generated image.",
-    "labels": {
-     "Size": {
-      "9x9 inches": "Small, 9 x 9 in",
-      "16x12 inches": "Medium, 16 x 12 in",
-      "16x18 inches": "Tall, 16 x 18 in",
-      "BUNDLE: includes 1 of each size : 9x9 16x12 16x18": "Set of all three"
-     }
-    },
-    "source": "Maker's listing in Shopify (Admin API, read 2026-12-02), maker Little Salty Rope: \"Every basket is woven by hand, one at a time, in our coastal Maine workshop using marine-grade polypropylene rope\"; \"Origin: Handwoven in coastal Maine, USA\"."
-   },
-   {
-    "handle": "handwoven-storage-basket-savar-basket-with-handle-l",
-    "room": "baskets-storage",
-    "name": "Savar Seagrass Basket with Handle, Large",
-    "alt": "Rectangular natural seagrass basket with a cream jute handle, on white",
-    "meta": "A large seagrass basket with a jute handle, handmade by Fair Trade artisans in Bangladesh.",
-    "facts": [
-     [
-      "Size",
-      "About 6 x 16 x 14 inches"
-     ],
-     [
-      "Material",
-      "Seagrass with a jute handle"
-     ]
-    ],
-    "lead": "f972f7400f9f1e546fb8aa24d6afd76f355ea42f0f9706c8f7bec304fa47db22.jpg",
-    "gallery": [
-     {
-      "file": "896049c83c2a140f8c2983fb37ae4598002d7972c80365f1d0bdbe4db920df88.jpg",
-      "alt": "The large Savar basket carried by its handle across a lawn, eucalyptus and a cloth inside",
-      "fit": "cover",
-      "pos": "45% 50%"
-     }
-    ],
-    "reason": "Studio photo now leads. The picnic photo left out because it also shows a smaller size this shop does not sell.",
-    "source": "Maker's listing in Shopify (Admin API, read 2026-12-02): \"designed and curated by KORISSA, sustainably handmade by Fair Trade artisans in Bangladesh\"; size \"Approximately 6 tall x 16 wide x 14 deep\"."
-   },
-   {
-    "handle": "ciragan-turkish-towel-neutral-cotton-linen",
+    "handle": "oversized-striped-turkish-beach-towel",
     "room": "towels-throws",
-    "name": "Ciragan Turkish Towel in Cotton and Linen",
-    "alt": "The Ciragan cotton and linen towel hung on a wooden ladder with straw slides",
-    "meta": "A flat woven Turkish peshtemal in undyed cotton and linen with a soft tonal stripe and knotted fringe, woven in Antioch, Turkey. Pick a hand towel, a bath and beach towel, an oversized towel or a bath and hand set.",
+    "name": "Oversized Striped Turkish Beach Towel",
+    "alt": "Charcoal and white striped beach towel with knotted fringe, folded on white",
+    "meta": "A flat woven striped beach towel, 39 x 71 in, with knotted fringe. Six colorways. Packs flat for the sand, the boat or the porch.",
     "facts": [
-     [
-      "Fiber",
-      "Undyed cotton and linen blend"
-     ],
-     [
-      "Sizes",
-      "Hand 17 x 30 in, bath and beach 37 x 73 in, oversized 63 x 79 in"
-     ],
-     [
-      "Woven in",
-      "Antioch, Turkey"
-     ],
-     [
-      "Care",
-      "Machine wash cool, tumble dry low"
-     ]
-    ],
-    "lead": "EW-4669.jpg",
-    "gallery": [
-     {
-      "file": "35790191-6FBC-4141-8563-18874EFFC9B2.jpg",
-      "alt": "The Ciragan towel laid out on the sand with a straw hat",
-      "fit": "cover",
-      "pos": "50% 50%"
-     },
-     {
-      "file": "3CA6CB41-5B13-4614-834D-FB5D7187C270.jpg",
-      "alt": "The cotton and linen towel draped over a stone wall",
-      "fit": "cover",
-      "pos": "50% 50%"
-     }
-    ],
-    "offer": {
-     "Size": [
-      "Hand Towel 17'' x 30'' (44 cm x 76 cm)",
-      "Bath/Beach Towel 37'' x 73'' (94 cm x 186 cm)",
-      "Oversized Towel 63'' x 79'' (160 cm x 200 cm)",
-      "Bath & Hand Towel Set"
-     ]
-    },
-    "labels": {
-     "Size": {
-      "Hand Towel 17'' x 30'' (44 cm x 76 cm)": "Hand, 17 x 30 in",
-      "Bath/Beach Towel 37'' x 73'' (94 cm x 186 cm)": "Bath and Beach, 37 x 73 in",
-      "Oversized Towel 63'' x 79'' (160 cm x 200 cm)": "Oversized, 63 x 79 in",
-      "Bath & Hand Towel Set": "Bath and Hand Set"
-     }
-    },
-    "reason": "Gallery keeps only photos the Dec 2 photo review described. IMG_2553-2 left out (not described). The terrace photo 6052059E left out: it is the listing photo of the Oversized (No Tassel) size, which is unavailable and not offered here.",
-    "leadFit": "cover",
-    "leadPos": "50% 35%"
-   },
-   {
-    "handle": "extra-large-canvas-tote",
-    "room": "beach-bags",
-    "name": "Extra Large Zip Top Canvas Beach Tote",
-    "alt": "Natural canvas zip top tote with gray straps and base",
-    "meta": "An extra large tote in organic cotton canvas with a zip top and two reinforced handles, 16 by 21 by 5 inches, with room for towels, sunscreen and a paperback. Machine washable.",
-    "facts": [
-     [
-      "Material",
-      "100% organic cotton canvas"
-     ],
      [
       "Size",
-      "16 x 21 x 5 inches"
+      "39 x 71 in"
      ],
      [
-      "Closure",
-      "Zip top, two reinforced handles"
+      "Cloth",
+      "Flat woven, about 14 oz, with knotted fringe on both ends"
      ],
      [
-      "Color",
-      "Gray: natural canvas with gray straps and base"
+      "Colors",
+      "Harbor Blue Stripe, Sea Pine Green Stripe, Coral Stripe, Driftwood Charcoal Stripe, Sunlit Gold Stripe, Terracotta Sunset Stripe"
      ],
      [
-      "Care",
-      "Machine washable"
+      "Ships",
+      "From a US warehouse"
      ]
     ],
-    "offer": {
-     "Color": [
-      "Gray"
-     ]
-    },
-    "lead": "extra-large-gray-canvas-tote-bags.jpg",
-    "gallery": [],
-    "reason": "Only the reviewed studio photo is shown, and only the Gray variant is offered: the photo shows natural canvas with gray straps and base, and no checked photo shows Navy or Sage Green. Gallery #2 to #4 left out because their colors were not checked; canvas_tote_with_zipper-min is the Black variant photo, and Black and Purple are not offered."
-   },
-   {
-    "handle": "balance-point-handwoven-straw-sisal-basket-tote-bag",
-    "room": "beach-bags",
-    "name": "Handwoven Sisal Market Tote with Leather Handles",
-    "alt": "A model with the black and white handwoven sisal tote, studio photo",
-    "meta": "A sisal market tote handwoven by women artisans in Kenya, with leather handles and a button closure. About 19 inches long and 14 inches tall, roomy enough for a beach day or a market run.",
-    "facts": [
-     [
-      "Material",
-      "Sisal with leather handles"
-     ],
-     [
-      "Size",
-      "About 19 in long and 14 in tall, with a 14 in base"
-     ],
-     [
-      "Woven in",
-      "Kenya"
-     ],
-     [
-      "Closure",
-      "Button"
-     ],
-     [
-      "Color",
-      "Black and white"
-     ]
-    ],
-    "lead": "27398949_fpx2104659420513360928.webp",
+    "lead": "1/0686/5213/8580",
     "gallery": [
      {
-      "file": "71KMi8bgLpL._SL1500.jpg",
-      "alt": "The black and white sisal tote photographed outdoors",
-      "fit": "cover",
-      "pos": "50% 20%"
+      "file": "1/0686/5213/8580",
+      "alt": "Blue and white striped beach towel with knotted fringe, folded on white"
      },
      {
-      "file": "1000016588.webp",
-      "alt": "Artisans who weave the sisal totes"
-     }
-    ],
-    "reason": "Screenshot crops (#1, #3, #5), the size chart, the infographic and the collage are left out.",
-    "maker": "Sawa Sawa",
-    "source": "Maker's listing in Shopify (Admin API, read 2026-12-02), maker SAWA SAWA: \"handwoven by Kenyan women artisans\"; size \"19 in length, 14 in height, and with a bottom diameter of 14\". The listing's size table also gives a 22 inch top length; the page uses the 19 by 14 inch figures."
-   },
-   {
-    "handle": "surf-poncho-changing-robe-lightweight-turkish-towel",
-    "room": "surf-changing",
-    "name": "Surf Changing Poncho in Turkish Cotton",
-    "alt": "A man on an ocean bluff wearing the diamond print surf changing poncho",
-    "meta": "A lightweight Turkish towel poncho in 100% cotton for changing out of a wetsuit at the beach, about 40 inches long, in a southwestern diamond print. Unisex.",
-    "facts": [
-     [
-      "Fabric",
-      "100% cotton Turkish towel"
-     ],
-     [
-      "Length",
-      "About 40 inches"
-     ],
-     [
-      "Fit",
-      "Unisex"
-     ],
-     [
-      "Print",
-      "Southwestern diamond"
-     ]
-    ],
-    "lead": "411f7406e600cb1a48828f99c73e5a6312d3fead064a5bb5b448e25c7c9fb737.webp",
-    "gallery": [
-     {
-      "file": "turkish_towel_poncho_7273607c-6e86-4b4e-94ea-78b8d4401936.jpg",
-      "alt": "Close-up of the Turkish cotton surf poncho",
-      "fit": "cover",
-      "pos": "50% 50%"
-     }
-    ],
-    "reason": "The two Golden Gate Bridge photos and the photos the Dec 2 review did not describe (the two women's photos and Surf_poncho_turkish_towel.jpg) are left out.",
-    "leadFit": "cover",
-    "leadPos": "30% 50%"
-   },
-   {
-    "handle": "adventure-set",
-    "room": "snorkel",
-    "name": "Cressi Adventure Snorkel Set",
-    "maker": "Cressi",
-    "alt": "Cressi Adventure snorkel set in clear and navy: mask, dry top snorkel and short fins, on white",
-    "meta": "A Tino mask with a tempered glass lens and a dual edge silicone skirt, a Scilla dry top snorkel with a purge valve, and short adjustable Tonga fins that pack small for the beach bag or the boat.",
-    "facts": [
-     [
-      "Mask",
-      "Tino, tempered glass, silicone skirt"
-     ],
-     [
-      "Snorkel",
-      "Scilla dry top with purge valve"
-     ],
-     [
-      "Fins",
-      "Tonga, short and adjustable"
-     ],
-     [
-      "Sizes",
-      "S/M or L/XL"
-     ]
-    ],
-    "labels": {
-     "Color": {
-      "Clear/Blue Navy": "Clear and Navy",
-      "Clear/Ice Cyan": "Clear and Ice Cyan",
-      "Black/Graphite": "Black and Graphite"
-     }
-    },
-    "lead": "gwmh6aa1zu54zdca84u2.jpg",
-    "gallery": [
-     {
-      "file": "lmczjydu8z6xtowozxbr.jpg",
-      "alt": "The Adventure snorkel set in clear and ice cyan, on white"
+      "file": "1/0686/5213/8580",
+      "alt": "Yellow and white striped beach towel with knotted fringe, folded on white"
      },
      {
-      "file": "izwlgrbgjm11sbgizxxr.jpg",
-      "alt": "The Adventure snorkel set in black and graphite, on white"
-     }
-    ],
-    "reason": "Dec 2 gear review: one studio photo per color. aksp6, pbeu0 and aijnos left out (not reviewed)."
-   },
-   {
-    "handle": "explorer-set",
-    "room": "snorkel",
-    "name": "Cressi Explorer Snorkel Set",
-    "maker": "Cressi",
-    "alt": "Cressi Explorer snorkel set in aqua green with mask, dry snorkel and open heel fins, on white",
-    "meta": "A single lens tempered glass mask in hypoallergenic silicone, a dry valve snorkel that keeps the water out, and Tonga open heel fins for longer swims along the beach.",
-    "facts": [
-     [
-      "Mask",
-      "Single tempered glass lens, hypoallergenic silicone"
-     ],
-     [
-      "Snorkel",
-      "Dry valve"
-     ],
-     [
-      "Fins",
-      "Tonga, open heel"
-     ],
-     [
-      "Sizes",
-      "S/M or L/XL"
-     ]
-    ],
-    "lead": "ojoyzjarnupi7cuiekph.jpg",
-    "gallery": [
-     {
-      "file": "gyk3f8szh46y9jycciof.jpg",
-      "alt": "The Explorer snorkel set in black, on white"
+      "file": "1/0686/5213/8580",
+      "alt": "Red and white striped beach towel with knotted fringe, folded on white"
      },
      {
-      "file": "gaev15tt3wkjwvx96uxg.jpg",
-      "alt": "The Explorer snorkel set in rose gold, on white"
+      "file": "1/0686/5213/8580",
+      "alt": "Orange and white striped beach towel with knotted fringe, folded on white"
+     },
+     {
+      "file": "1/0686/5213/8580",
+      "alt": "Green and white striped beach towel with knotted fringe, laid flat on white"
      }
     ],
-    "reason": "Dec 2 gear review: one studio photo per color."
+    "about": "This oversized striped beach towel is flat woven, about 39 x 71 in, with knotted tassel fringe on both ends. It packs flatter than terry cloth and is meant for a beach chair, a boat deck or a dock after a swim. Six colorways are listed on the live product: Harbor Blue Stripe, Sea Pine Green Stripe, Coral Stripe, Driftwood Charcoal Stripe, Sunlit Gold Stripe and Terracotta Sunset Stripe. Choose the color on this page before you add it to the bag. The gallery shows the six towel photos from the live listing. The cloth is light, about 14 oz, so it rolls into a weekend tote and shakes free of sand more easily than a thick terry towel. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from a US warehouse. Free US shipping applies on orders of $75 or more, Gear and Home included."
    },
    {
-    "handle": "waterproof-floating-backpack-dry-bag-desert-sage",
-    "room": "dry-bags",
-    "name": "Floating Dry Backpack in Desert Sage",
-    "maker": "Dry Pocket",
-    "alt": "The desert sage floating dry backpack from the front, on white",
-    "meta": "A 25 liter TPU backpack with a magnetic closure that seals itself, rated IPX8, and it floats if it goes over the side. A removable padded laptop pouch, padded straps and a chest strap carry it from the dock to the office.",
+    "handle": "coastal-wood-galvanized-hurricane-lantern",
+    "room": "lighting",
+    "name": "Coastal Wood and Galvanized Hurricane Lantern",
+    "alt": "Hurricane lantern with weathered wood slats, galvanized bands, glass insert and a top handle",
+    "meta": "An 18.1 in hurricane lantern with weathered wood slats, galvanized iron bands, a clear glass insert and a carry handle. Candle not included.",
     "facts": [
-     [
-      "Capacity",
-      "25 liters"
-     ],
-     [
-      "Closure",
-      "Magnetic, self sealing, IPX8"
-     ],
-     [
-      "Shell",
-      "TPU, floats"
-     ],
      [
       "Size",
-      "About 22 x 17 x 7 in, 2.4 lb"
-     ],
-     [
-      "Includes",
-      "Removable padded laptop pouch"
-     ]
-    ],
-    "lead": "Desert_Sage_dry_bag.jpg",
-    "gallery": [
-     {
-      "file": "Desert_Sage_dry_bag_1_f236e8e1-fca6-40b9-8182-4996bb558899.jpg",
-      "alt": "The dry backpack with its removable padded laptop pouch beside it"
-     }
-    ],
-    "reason": "Dec 2 gear review: front and laptop pouch photos only. bottomland_dry_bag_8 (another bag) and photos 2, 4 and 5 left out (not reviewed). Ocean Blue colorway dropped (loud print)."
-   },
-   {
-    "handle": "antique-gold-aluminum-fish-bottle-opener",
-    "room": "kitchen-gifts",
-    "name": "Antique Gold Fish Bottle Opener",
-    "alt": "The antique gold fish bottle opener, studio photo",
-    "meta": "A cast aluminum fish with an antique gold finish, sculpted scales and fins, and a bottle opener in the tail. About 7 inches long, with enough weight to leave out on the bar cart.",
-    "facts": [
-     [
-      "Material",
-      "Cast aluminum, antique gold finish"
-     ],
-     [
-      "Length",
-      "7 inches"
-     ],
-     [
-      "Opener",
-      "Built into the tail"
-     ]
-    ],
-    "lead": "antique-gold-fish-bottle-opener.jpg",
-    "gallery": [
-     {
-      "file": "DF6832_1.jpg",
-      "alt": "The gold fish opener with a bottle of tonic water",
-      "fit": "cover",
-      "pos": "50% 50%"
-     }
-    ],
-    "reason": "Only photos the Dec 2 review described are shown. DF6832_2 left out (the same tonic water setting, no separate description); DF6832_3, _4 and _5 left out."
-   },
-   {
-    "handle": "camp-coast",
-    "name": "Camp Coast Striped Throw Blanket",
-    "room": "throws-pillows",
-    "maker": "Sackcloth & Ashes",
-    "meta": "A soft throw blanket in warm sand with navy, coral, gold and sea blue stripes and fringed ends, made from recycled fibers by Sackcloth & Ashes. 72 x 60 inches.",
-    "lead": "lifestyle-camp-coast-1.jpg",
-    "leadFit": "cover",
-    "leadPos": "50% 60%",
-    "alt": "A woman wrapped in the Camp Coast striped throw blanket on a bluff above a calm sea",
-    "gallery": [
-     {
-      "file": "blanket-camp-coast-front.png",
-      "alt": "The whole Camp Coast blanket hung flat, sand with navy, coral, gold and sea blue stripes and fringed ends"
-     }
-    ],
-    "facts": [
-     [
-      "Fiber",
-      "50% recycled acrylic, 25% recycled polyester, 20% recycled wool, 5% other fibers"
-     ],
-     [
-      "Size",
-      "72 x 60 inches"
+      "9.5 x 9.5 x 18.1 in"
      ],
      [
       "Weight",
-      "2.5 pounds"
+      "2.6 lb"
      ],
      [
-      "Care",
-      "Wash cool on gentle, tumble dry low"
+      "Materials",
+      "Weathered wood slats, galvanized iron bands, clear glass insert, metal carry handle"
+     ],
+     [
+      "Candle",
+      "Not included"
+     ],
+     [
+      "Ships",
+      "From a US warehouse"
      ]
     ],
-    "source": "Maker's listing in Shopify (Admin API, read 2026-12-02), maker Sackcloth & Ashes: \"Size: 72” L x 60” W\"; \"Weight: 2.5 lbs\"; \"50% Recycled Acrylic, 25% Recycled Polyester, 20% Recycled Wool, 5% Other Fibers\"; \"Wash Cool, Gentle Cycle, Tumble Dry Low\".",
-    "reason": "Passed the Dec 2 blind review at 8.33 (no score under 7). Lead is the real lifestyle photo the review suggested, studio shot second; the other photos, including two packaging images, were not reviewed and are left out."
-   },
-   {
-    "handle": "ahlat-cotton-linen-towel",
-    "room": "towels-throws",
-    "name": "Ahlat Pinstripe Turkish Towel in Cotton and Linen",
-    "maker": "Eastern Woven",
-    "alt": "The Ahlat off-white pinstripe Turkish towel laid on a stone quay beside clear sea water with a straw hat",
-    "meta": "A flat woven Turkish peshtemal in off-white cotton and linen with a fine charcoal pinstripe and hand-knotted fringe, woven in Antioch, Turkey. Pick a bath and beach towel or a hand towel.",
-    "facts": [
-     [
-      "Fiber",
-      "Cotton and linen blend"
-     ],
-     [
-      "Sizes",
-      "Bath and beach 37 x 73 in, hand 23 x 30 in"
-     ],
-     [
-      "Woven in",
-      "Antioch, Turkey, per the maker"
-     ],
-     [
-      "Care",
-      "Machine wash cool, tumble dry low, no bleach or softener"
-     ]
-    ],
-    "lead": "image00036.jpg",
-    "leadFit": "cover",
-    "leadPos": "50% 50%",
+    "lead": "1/0686/5213/8580",
     "gallery": [
      {
-      "file": "DSCF2381.jpg",
-      "alt": "The Ahlat towel folded to show its fine charcoal pinstripe and hand-knotted fringe"
-     }
-    ],
-    "offer": {
-     "Size": [
-      "Bath/Beach Towel 37'' x 73'' (90 cm x 180 cm)",
-      "Hand/Hair Towel 23'' x 30'' (55 cm x 76 cm)"
-     ]
-    },
-    "labels": {
-     "Size": {
-      "Bath/Beach Towel 37'' x 73'' (90 cm x 180 cm)": "Bath and Beach, 37 x 73 in",
-      "Hand/Hair Towel 23'' x 30'' (55 cm x 76 cm)": "Hand, 23 x 30 in"
-     }
-    },
-    "reason": "Passed the Dec 2 mid-price blind review at 8.60 (lowest criterion 8). Gallery keeps the two photos the reviewer named: the seaside lead and the folded studio shot. Woven texture and fringe vary piece to piece; the maker gives no blend percentage, so none is stated."
-   },
-   {
-    "handle": "striped-turkish-towel",
-    "room": "towels-throws",
-    "name": "Classic Striped Turkish Beach Towel",
-    "maker": "buldano",
-    "alt": "Two swimmers at the water's edge with striped Turkish towels wrapped over their hair",
-    "meta": "A handwoven Turkish towel in 100% Turkish cotton with a classic wide stripe and hand-tied fringe, 37 x 67 inches. Light, quick to dry and easy to shake free of sand. Pick navy, blue or latte.",
-    "facts": [
-     [
-      "Fiber",
-      "100% Turkish cotton"
-     ],
-     [
-      "Size",
-      "37 x 67 in"
-     ],
-     [
-      "Woven in",
-      "Turkey, per the maker"
-     ],
-     [
-      "Finish",
-      "Hand-tied fringe, pre-washed"
-     ]
-    ],
-    "lead": "aca-lfstyle-924x784.jpg",
-    "leadFit": "cover",
-    "leadPos": "55% 50%",
-    "gallery": [
-     {
-      "file": "ACA-Lifestyle-1-924x784.jpg",
-      "alt": "The latte striped towel wrapped around a woman's shoulders among pine trees",
+      "file": "1/0686/5213/8580",
+      "alt": "The lantern on a porch floor against white shiplap, beside a bench and a plant",
       "fit": "cover",
-      "pos": "45% 40%"
+      "pos": "50% 45%"
+     },
+     {
+      "file": "1/0686/5213/8580",
+      "alt": "The lantern on weathered porch boards beside greenery",
+      "fit": "cover",
+      "pos": "50% 45%"
+     },
+     {
+      "file": "1/0686/5213/8580",
+      "alt": "The lantern held by its top handle with a lit pillar candle inside",
+      "fit": "cover",
+      "pos": "50% 45%"
+     },
+     {
+      "file": "1/0686/5213/8580",
+      "alt": "Top view of the lantern showing the clear glass insert and wood collar"
      }
     ],
-    "offer": {
-     "Color": [
-      "Navy",
-      "Blue",
-      "Latte"
-     ]
-    },
-    "source": "Maker's listing in Shopify (Admin API, read 2026-12-15), maker buldano: \"100% Turkish cotton\"; \"Handwoven in Turkey\"; \"Size: 37\\\" x 67\\\"\"; \"Traditional hand-tied fringe\"; \"Pre-washed for softness\".",
-    "reason": "Put back on sale Dec 15 at RJ's word (\"Put both back\") after the Dec 14 beach towel review scored it about 8 of 10. Colors limited to the coastal blues and latte; the lead is the maker's beach photo and the gallery the latte lifestyle photo, both looked at Dec 15."
+    "about": "This hurricane lantern stands 18.1 in tall, with weathered wood slats banded in galvanized iron, a removable clear glass cylinder and a metal carry handle. The base is 9.5 in by 9.5 in, and the piece weighs 2.6 lb, so it can sit on a table or the floor. It is sized for a pillar candle or a flameless LED. The candle is not included. Use it on a covered porch, a dining table or an entry when the evening cools. The studio photo shows the lantern on white. Other photos show it on a porch and held by the handle. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from a US warehouse. Free US shipping applies on orders of $75 or more, Gear and Home included."
    },
    {
-    "handle": "farm-house-turkish-towel-without-fringe",
-    "room": "towels-throws",
-    "name": "Fringe Free Turkish Beach Towel",
-    "maker": "buldano",
-    "alt": "A woman wrapped in the navy fringe free Turkish towel under palm trees",
-    "meta": "A handwoven Turkish towel in 100% Turkish cotton with stitched edges in place of fringe, so nothing tangles in the wash, and an oversized 39 x 70 inches. Pick navy, blue or mint.",
+    "handle": "blue-cream-striped-two-person-hammock",
+    "room": "porch-beach",
+    "name": "Blue and Cream Striped Two Person Hammock",
+    "alt": "Blue and cream striped hammock with wooden spreader bars and rope loops, on white",
+    "meta": "A two person hammock in blue and cream stripes, with wooden spreader bars. The stand and hanging hardware are not included.",
     "facts": [
      [
-      "Fiber",
-      "100% Turkish cotton"
+      "Size",
+      "Overall 108 x 56 in; bed 77 x 55 in"
+     ],
+     [
+      "Capacity",
+      "400 lb"
+     ],
+     [
+      "Build",
+      "Quilted striped bed, wooden spreader bars, braided rope loops"
+     ],
+     [
+      "Not included",
+      "Hammock stand and hanging hardware"
+     ],
+     [
+      "Ships",
+      "From a US warehouse"
+     ]
+    ],
+    "lead": "1/0686/5213/8580",
+    "gallery": [
+     {
+      "file": "1/0686/5213/8580",
+      "alt": "Side view of the blue and cream striped hammock showing the wooden spreader bars"
+     },
+     {
+      "file": "1/0686/5213/8580",
+      "alt": "The striped hammock hung on a porch with a person reading",
+      "fit": "cover",
+      "pos": "50% 45%"
+     }
+    ],
+    "about": "This two person hammock has a quilted blue and cream striped bed, wooden spreader bars and braided rope loops. Overall size is 108 in long by 56 in wide. The bed itself is 77 in long by 55 in wide. Weight capacity is 400 lb. The hammock stand and hanging hardware are not included, so you need a stand, posts or trees and the hardware to hang it. The studio photos show the hammock on white. Another photo shows it hung on a porch. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from a US warehouse. Free US shipping applies on orders of $75 or more, Gear and Home included."
+   },
+   {
+    "handle": "woven-water-hyacinth-round-tray",
+    "room": "kitchen-gifts",
+    "name": "Woven Water Hyacinth Round Tray, 16 Inch",
+    "alt": "Round woven water hyacinth tray with side handles, seen from above on white",
+    "meta": "A 16 in round tray woven from water hyacinth, with side handles and a removable clear acrylic insert.",
+    "facts": [
+     [
+      "Size",
+      "Round, 16 in diameter"
+     ],
+     [
+      "Materials",
+      "Handwoven water hyacinth, removable clear acrylic insert"
+     ],
+     [
+      "Care",
+      "Wipe clean as needed"
+     ],
+     [
+      "Ships",
+      "From a US warehouse"
+     ]
+    ],
+    "lead": "1/0686/5213/8580",
+    "gallery": [
+     {
+      "file": "1/0686/5213/8580",
+      "alt": "Angled view of the woven tray showing a side handle"
+     },
+     {
+      "file": "1/0686/5213/8580",
+      "alt": "The woven tray on a coffee table with books and a small plant",
+      "fit": "cover",
+      "pos": "50% 45%"
+     },
+     {
+      "file": "1/0686/5213/8580",
+      "alt": "Close view of the woven handle and clear acrylic insert"
+     }
+    ],
+    "about": "This round tray is woven from natural water hyacinth, 16 in across, with cutout side handles. A clear acrylic insert lifts out for cleaning, which helps if the tray holds drinks or candles. Use it on a coffee table, an ottoman or a kitchen counter to gather books, glasses or small decor. Wipe it clean as needed. The lead photo shows the woven top on white. Other photos show the side handle, a styled table setting and the acrylic insert. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from a US warehouse. Free US shipping applies on orders of $75 or more, Gear and Home included."
+   },
+   {
+    "handle": "round-rope-texture-wall-mirror",
+    "room": "mirrors",
+    "name": "Round Rope Texture Wall Mirror, 23.6 Inch",
+    "alt": "Round wall mirror with a rope texture frame above a bath vanity",
+    "meta": "A 23.6 in round wall mirror with a rope texture frame. Frame materials are metal, synthetic wood, and mirror.",
+    "facts": [
+     [
+      "Size",
+      "Round, 23.62 in diameter; frame depth about 0.98 in"
+     ],
+     [
+      "Materials",
+      "Metal, synthetic wood, and mirror"
+     ],
+     [
+      "Mounting",
+      "Designed for wall mounting"
+     ],
+     [
+      "Weight",
+      "About 8 lb"
+     ],
+     [
+      "Ships",
+      "From a US warehouse"
+     ]
+    ],
+    "lead": "1/0686/5213/8580",
+    "gallery": [
+     {
+      "file": "1/0686/5213/8580",
+      "alt": "The round rope texture mirror leaning on a console with a vase and woven basket",
+      "fit": "cover",
+      "pos": "50% 45%"
+     },
+     {
+      "file": "1/0686/5213/8580",
+      "alt": "The round rope texture mirror above a bath vanity beside a window",
+      "fit": "cover",
+      "pos": "50% 45%"
+     }
+    ],
+    "about": "This round wall mirror is 23.62 in across, with a rope texture frame in a warm natural tone. The listing states the frame materials as metal, synthetic wood, and mirror. Frame depth is about 0.98 in, and the piece weighs about 8 lb. It is designed for wall mounting in an entry, a bath or a living room. The photos show the mirror in rooms, not on a plain white sweep. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from a US warehouse. Free US shipping applies on orders of $75 or more, Gear and Home included. Contact ShoreList before any return, because Gear and Home returns depend on the maker.",
+    "leadFit": "cover",
+    "leadPos": "50% 40%"
+   },
+   {
+    "handle": "round-natural-tone-wood-frame-wall-mirror",
+    "room": "mirrors",
+    "name": "Round Natural Tone Wall Mirror, 31.5 Inch",
+    "alt": "Round wall mirror with a natural tone frame above a console, lamp and plants",
+    "meta": "A 31.5 in round wall mirror with a natural tone frame. Frame materials are metal, synthetic wood, and mirror.",
+    "facts": [
+     [
+      "Size",
+      "Round, 31.50 in diameter; frame depth about 0.98 in"
+     ],
+     [
+      "Materials",
+      "Metal, synthetic wood, and mirror"
+     ],
+     [
+      "Mounting",
+      "Designed for wall mounting"
+     ],
+     [
+      "Weight",
+      "About 13 lb"
+     ],
+     [
+      "Ships",
+      "From a US warehouse"
+     ]
+    ],
+    "lead": "1/0686/5213/8580",
+    "gallery": [
+     {
+      "file": "1/0686/5213/8580",
+      "alt": "The round natural tone mirror on a white brick wall above a console",
+      "fit": "cover",
+      "pos": "50% 45%"
+     },
+     {
+      "file": "1/0686/5213/8580",
+      "alt": "The round natural tone mirror above a wood bath vanity",
+      "fit": "cover",
+      "pos": "50% 45%"
+     }
+    ],
+    "about": "This large round wall mirror is 31.50 in across, with a smooth natural tone frame. The listing states the frame materials as metal, synthetic wood, and mirror. Frame depth is about 0.98 in, and the piece weighs about 13 lb. It is designed for wall mounting over a console, in an entry or above a bath vanity. The photos show the mirror in rooms, not on a plain white sweep. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from a US warehouse. Free US shipping applies on orders of $75 or more, Gear and Home included. Contact ShoreList before any return, because Gear and Home returns depend on the maker.",
+    "leadFit": "cover",
+    "leadPos": "50% 40%"
+   },
+   {
+    "handle": "blue-stripe-reclining-beach-chair",
+    "room": "porch-beach",
+    "name": "Blue Stripe Reclining Beach Chair",
+    "alt": "Blue and white striped reclining beach chair with a padded headrest, on white",
+    "meta": "A blue and white striped beach chair with four reclining positions, a padded headrest and side pockets.",
+    "facts": [
+     [
+      "Recline",
+      "Four positions, with an adjustable padded headrest"
+     ],
+     [
+      "Frame",
+      "Powder coated steel, 50% recycled polyester fabric"
      ],
      [
       "Size",
-      "39 x 70 in"
+      "Seat height 16.5 in; overall 25.2 x 26.2 x 41.2 in; weight 11.2 lb"
      ],
      [
-      "Woven in",
-      "Turkey, per the maker"
+      "Folded",
+      "37.8 x 26.4 x 3.94 in"
      ],
      [
-      "Finish",
-      "Stitched edges, no fringe, pre-washed"
+      "Ships",
+      "From a US warehouse"
      ]
     ],
-    "lead": "SUFRM-NVY-LIFE-scaled.jpg",
-    "leadFit": "cover",
-    "leadPos": "50% 40%",
+    "lead": "1/0686/5213/8580",
     "gallery": [
      {
-      "file": "SuFRM-NVY-2-scaled.jpg",
-      "alt": "The navy towel folded on white to show its cream stripes and stitched edge"
+      "file": "1/0686/5213/8580",
+      "alt": "Front view of the blue stripe reclining beach chair"
+     },
+     {
+      "file": "1/0686/5213/8580",
+      "alt": "Angled view of the blue stripe reclining beach chair"
+     },
+     {
+      "file": "1/0686/5213/8580",
+      "alt": "The chair side pocket holding a water bottle and sunglasses"
      }
     ],
-    "offer": {
-     "Color": [
-      "Navy",
-      "Blue",
-      "Mint"
+    "about": "This oversized beach chair has blue and white stripes, four reclining positions, an adjustable padded headrest, a rear mesh pocket, two side pockets and a padded carry strap. The frame is powder coated steel, and the fabric is 50 percent recycled polyester. Seat height is 16.5 in. Overall size is 25.2 x 26.2 x 41.2 in, and the chair weighs 11.2 lb. Folded, it measures 37.8 x 26.4 x 3.94 in. The studio photos show the chair on white, including the side pocket. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from a US warehouse. Free US shipping applies on orders of $75 or more, Gear and Home included."
+   },
+   {
+    "handle": "seagrass-lidded-basket-set",
+    "room": "baskets-storage",
+    "name": "Seagrass Lidded Basket Set, 2 Pieces",
+    "alt": "Two seagrass baskets, the smaller one nested inside the larger open basket",
+    "meta": "Two handwoven seagrass baskets with lids and toggle closures. The smaller basket nests inside the larger one.",
+    "facts": [
+     [
+      "Set",
+      "2 baskets in two sizes"
+     ],
+     [
+      "Materials",
+      "Natural seagrass, handwoven, with natural color variation"
+     ],
+     [
+      "Lids",
+      "Each basket has a lid with a toggle closure"
+     ],
+     [
+      "Size",
+      "Small about 11 x 9.25 x 2.5 in; baskets nest when not in use"
+     ],
+     [
+      "Ships",
+      "From a US warehouse"
      ]
-    },
-    "source": "Maker's listing in Shopify (Admin API, read 2026-12-15), maker buldano: \"100% Turkish cotton\"; \"Handwoven in Turkey\"; \"Oversized: 39\\\" x 70\\\"\"; \"Custom-stitched edges\"; \"Pre-washed for softness\".",
-    "reason": "Put back on sale Dec 15 at RJ's word (\"Put both back\") after the Dec 14 beach towel review scored it about 7.5 of 10. Colors limited to navy, blue and mint; lead is the maker's navy lifestyle photo, gallery the navy studio photo, both looked at Dec 15."
+    ],
+    "lead": "1/0686/5213/8580",
+    "gallery": [
+     {
+      "file": "1/0686/5213/8580",
+      "alt": "The smaller seagrass basket open, showing folded linens"
+     },
+     {
+      "file": "1/0686/5213/8580",
+      "alt": "Close view of the handwoven seagrass texture and toggle closure"
+     }
+    ],
+    "about": "This set is two flat handwoven seagrass baskets with lids and toggle closures, in a natural tone. Color varies from piece to piece, which is normal for seagrass. The small basket is about 11 x 9.25 x 2.5 in. The baskets nest inside each other when not in use, so they store flat on a shelf. Use them on a coastal shelf, a vanity or a coffee table for small linens or remotes. The lead photo shows the smaller basket nested in the larger open basket. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from a US warehouse. Free US shipping applies on orders of $75 or more, Gear and Home included."
+   },
+   {
+    "handle": "white-cotton-rope-storage-basket",
+    "room": "baskets-storage",
+    "name": "White Cotton Rope Storage Basket",
+    "alt": "White cotton rope storage basket with tan handles, on white",
+    "meta": "A white cotton rope basket with tan faux leather handles, about 12.4 x 12.5 x 14 in, for throws, pillows or towels.",
+    "facts": [
+     [
+      "Size",
+      "About 12.4 x 12.5 x 14 in"
+     ],
+     [
+      "Materials",
+      "Cotton rope, tan faux leather handles"
+     ],
+     [
+      "Use",
+      "Throws, pillows, towels or toys"
+     ],
+     [
+      "Ships",
+      "From a US warehouse"
+     ]
+    ],
+    "lead": "1/0686/5213/8580",
+    "gallery": [
+     {
+      "file": "1/0686/5213/8580",
+      "alt": "Top view of the white cotton rope basket showing the coiled interior"
+     },
+     {
+      "file": "1/0686/5213/8580",
+      "alt": "The white rope basket filled with pillows on a wood floor",
+      "fit": "cover",
+      "pos": "50% 45%"
+     }
+    ],
+    "about": "This large white cotton rope basket has tan faux leather handles. The rope holds its shape, and the basket is about 12.4 in long, 12.5 in wide and 14 in tall. Use it for throws, pillows, towels or toys beside a sofa or in a bright room. The lead photo shows the empty basket on white. Other photos show the coiled rope interior and the basket filled with pillows. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from a US warehouse. Free US shipping applies on orders of $75 or more, Gear and Home included. Contact ShoreList before any return, because Gear and Home returns depend on the maker."
+   },
+   {
+    "handle": "round-mango-wood-serving-tray",
+    "room": "kitchen-gifts",
+    "name": "Round Mango Wood Serving Tray, 18 Inch",
+    "alt": "Round mango wood serving tray with cutout handles and a carved center, on white",
+    "meta": "A round mango wood serving tray, 18 in across, with cutout handles and a carved medallion in the center.",
+    "facts": [
+     [
+      "Size",
+      "Round, 18 in diameter, about 2 in high"
+     ],
+     [
+      "Materials",
+      "Mango wood"
+     ],
+     [
+      "Handles",
+      "Cutout handles on two sides"
+     ],
+     [
+      "Weight",
+      "About 6.4 lb"
+     ],
+     [
+      "Ships",
+      "From a US warehouse"
+     ]
+    ],
+    "lead": "1/0686/5213/8580",
+    "gallery": [
+     {
+      "file": "1/0686/5213/8580",
+      "alt": "Close angled view of the carved center and rim of the mango wood tray"
+     }
+    ],
+    "about": "This round serving tray is mango wood, 18 in across and about 2 in high, with cutout handles on two sides and a carved medallion in the center. The finish is a rustic brown tone. Weight is about 6.4 lb. Use it to carry drinks or to hold fruit and small dishes on a table. The lead photo shows the tray on white. Another photo shows the carved center and rim. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from a US warehouse. Free US shipping applies on orders of $75 or more, Gear and Home included. Contact ShoreList before any return, because Gear and Home returns depend on the maker."
    }
   ],
   "groups": [
    {
     "id": "beach-house",
     "name": "The Beach House",
-    "blurb": "Throws, pillows, a lamp and baskets for a house near the water."
+    "blurb": "A lantern, wall mirrors and baskets for a house near the water."
    },
    {
     "id": "beach-towels",
@@ -1065,12 +627,12 @@
    {
     "id": "beach-adventure",
     "name": "Beach and Adventure",
-    "blurb": "Snorkel sets, a floating dry backpack and a surf poncho for the beach, the boat and the water."
+    "blurb": "A hammock and a reclining beach chair for the porch, the sand and the boat."
    },
    {
     "id": "coastal-kitchen",
     "name": "Coastal Kitchen and Gifts",
-    "blurb": "Small pieces for the bar cart and the kitchen."
+    "blurb": "Serving trays for the bar cart and the kitchen."
    }
   ]
  },

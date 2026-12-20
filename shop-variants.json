@@ -4985,5 +4985,280 @@
     "image": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/03-cover-and-pages.jpg"
    }
   ]
+ },
+ "oversized-striped-turkish-beach-towel": {
+  "options": [
+   {
+    "name": "Color",
+    "values": [
+     "Harbor Blue Stripe",
+     "Sea Pine Green Stripe",
+     "Coral Stripe",
+     "Driftwood Charcoal Stripe",
+     "Sunlit Gold Stripe",
+     "Terracotta Sunset Stripe"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "id": 49281247379540,
+    "title": "Harbor Blue Stripe",
+    "options": [
+     "Harbor Blue Stripe"
+    ],
+    "price": 68,
+    "available": true,
+    "image": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/d156d41b-d4a1-4a3a-8b6c-074b0cff156d.jpg?v=1797697226"
+   },
+   {
+    "id": 49281247412308,
+    "title": "Sea Pine Green Stripe",
+    "options": [
+     "Sea Pine Green Stripe"
+    ],
+    "price": 68,
+    "available": true,
+    "image": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/9600cc31-b449-48b0-ba10-15dbe2654e04.jpg?v=1797697226"
+   },
+   {
+    "id": 49281247445076,
+    "title": "Coral Stripe",
+    "options": [
+     "Coral Stripe"
+    ],
+    "price": 68,
+    "available": true,
+    "image": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/9bffddb0-6520-4bf1-adf7-115a71039dab.jpg?v=1797697226"
+   },
+   {
+    "id": 49281247477844,
+    "title": "Driftwood Charcoal Stripe",
+    "options": [
+     "Driftwood Charcoal Stripe"
+    ],
+    "price": 68,
+    "available": true,
+    "image": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/fbc5164a-c1d5-4270-84d1-c263c6d4495f.jpg?v=1797697226"
+   },
+   {
+    "id": 49281247510612,
+    "title": "Sunlit Gold Stripe",
+    "options": [
+     "Sunlit Gold Stripe"
+    ],
+    "price": 68,
+    "available": true,
+    "image": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/8b7f14c2-2d36-4c2a-98f5-d0a66154ca89.jpg?v=1797697226"
+   },
+   {
+    "id": 49281247543380,
+    "title": "Terracotta Sunset Stripe",
+    "options": [
+     "Terracotta Sunset Stripe"
+    ],
+    "price": 68,
+    "available": true,
+    "image": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/307b18be-90ac-4361-95d8-3b08e256a8be.jpg?v=1797697226"
+   }
+  ]
+ },
+ "coastal-wood-galvanized-hurricane-lantern": {
+  "options": [
+   {
+    "name": "Finish",
+    "values": [
+     "Weathered Wood & Galvanized Silver"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "id": 49281245544532,
+    "title": "Weathered Wood & Galvanized Silver",
+    "options": [
+     "Weathered Wood & Galvanized Silver"
+    ],
+    "price": 92,
+    "available": true,
+    "image": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/ead2d043-14af-4c51-832c-de4ffd645181.jpg?v=1797697225"
+   }
+  ]
+ },
+ "blue-cream-striped-two-person-hammock": {
+  "options": [
+   {
+    "name": "Title",
+    "values": [
+     "Default Title"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "id": 49295885992020,
+    "title": "Default Title",
+    "options": [
+     "Default Title"
+    ],
+    "price": 168,
+    "available": true,
+    "image": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/cdfc5a1b1bbb46b89b3aaaf9d8e36f3c.jpg?v=1797740817"
+   }
+  ]
+ },
+ "woven-water-hyacinth-round-tray": {
+  "options": [
+   {
+    "name": "Title",
+    "values": [
+     "Default Title"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "id": 49295886680148,
+    "title": "Default Title",
+    "options": [
+     "Default Title"
+    ],
+    "price": 98,
+    "available": true,
+    "image": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/44e5faaba19d4c15b5b6381ae6227463.png?v=1797740850"
+   }
+  ]
+ },
+ "round-rope-texture-wall-mirror": {
+  "options": [
+   {
+    "name": "Title",
+    "values": [
+     "Default Title"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "id": 49295886778452,
+    "title": "Default Title",
+    "options": [
+     "Default Title"
+    ],
+    "price": 128,
+    "available": true,
+    "image": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/a65bc834-1bd8-4d98-bb56-1e0bcda852e4.jpg?v=1797740854"
+   }
+  ]
+ },
+ "round-natural-tone-wood-frame-wall-mirror": {
+  "options": [
+   {
+    "name": "Title",
+    "values": [
+     "Default Title"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "id": 49295886909524,
+    "title": "Default Title",
+    "options": [
+     "Default Title"
+    ],
+    "price": 188,
+    "available": true,
+    "image": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/bc214c57-e122-4236-bfeb-021fdada363a.jpg?v=1797740858"
+   }
+  ]
+ },
+ "blue-stripe-reclining-beach-chair": {
+  "options": [
+   {
+    "name": "Title",
+    "values": [
+     "Default Title"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "id": 49295887073364,
+    "title": "Default Title",
+    "options": [
+     "Default Title"
+    ],
+    "price": 138,
+    "available": true,
+    "image": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/70169f84247048cc8a48a215297571dc.jpg?v=1797740862"
+   }
+  ]
+ },
+ "seagrass-lidded-basket-set": {
+  "options": [
+   {
+    "name": "Title",
+    "values": [
+     "Default Title"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "id": 49295887597652,
+    "title": "Default Title",
+    "options": [
+     "Default Title"
+    ],
+    "price": 112,
+    "available": true,
+    "image": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/7647ea06-21b1-4490-ac02-67dbf7165cd6.jpg?v=1797740876"
+   }
+  ]
+ },
+ "white-cotton-rope-storage-basket": {
+  "options": [
+   {
+    "name": "Title",
+    "values": [
+     "Default Title"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "id": 49295887728724,
+    "title": "Default Title",
+    "options": [
+     "Default Title"
+    ],
+    "price": 88,
+    "available": true,
+    "image": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/3b5a1e3f31fc496b8385a51c26e95835.png?v=1797740881"
+   }
+  ]
+ },
+ "round-mango-wood-serving-tray": {
+  "options": [
+   {
+    "name": "Title",
+    "values": [
+     "Default Title"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "id": 49295887827028,
+    "title": "Default Title",
+    "options": [
+     "Default Title"
+    ],
+    "price": 98,
+    "available": true,
+    "image": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/caeeb069-9ca4-4d9e-9d41-7a781257a4a5.jpg?v=1797740884"
+   }
+  ]
  }
 }

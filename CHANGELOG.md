@@ -4,6 +4,10 @@ Source: `git log origin/main` (308 non-automated commits as of 2026-11-25; the r
 
 Format: newest first. Each future entry: date, PR or action, what changed, evidence (command/exit code), rollback.
 
+## 2026-12-20
+
+- Shop: listed 10 live US-warehouse Shopify pieces in Gear and Home (`shop-beach-house.json`), not in ShoreList Originals, so they stay off the made-to-order town shelves. Product pages, the `/shop` Gear and Home band, `/shop/home-decor`, search and the sitemap now include them. Mirror facts state metal, synthetic wood, and mirror. The hammock page says the stand and hanging hardware are not included. Open PRs #725 and #749 also touch `shop.html` and `sitemap.xml`; this change only fills the empty Gear and Home band and adds the 10 product URLs. `sw.js` is unchanged because open PR #740 holds it. Cost: $0. Rollback: revert this PR's squash commit.
+
 ## 2026-12-19
 
 - Dog-friendly guide: removed Seawitch Cafe and Tiki Bar after the October 2026 closure, corrected Big Daddy's, Java Dog, and Crush and Grind addresses, updated indoor and patio tags, added the Midtown and Greater Wilmington filter, compacted mobile filters, and repaired town source links. Spot count is 42. Open PR #740 holds `sw.js`, so this change does not bump the cache name; HTML is network first. Cost: $0. Rollback: revert this PR's squash commit.
