@@ -322,6 +322,60 @@
    ]
   },
   {
+   "shelf": "wilmington",
+   "town": "wilmington",
+   "collection": "books",
+   "type": "books",
+   "digital": true,
+   "cta": "Add to cart",
+   "scenes": [
+    "history"
+   ],
+   "imgIndex": 3,
+   "studioIndex": 0,
+   "handle": "historic-mansions-architecture-wilmington-cape-fear",
+   "name": "Historic Mansions and Architecture of Wilmington and the Cape Fear: Colonial Homes, Grand Mansions and Preservation",
+   "alt": "Historic Mansions and Architecture of Wilmington and the Cape Fear by RJ Brideau, cover and interior pages",
+   "meta": "A digital history of the colonial homes, grand mansions and preservation of Wilmington and the Cape Fear, from the 1770 Burgwin-Wright House to the Bellamy Mansion. EPUB and a print-ready 6x9 PDF. Download after checkout.",
+   "about": "Historic Mansions and Architecture of Wilmington and the Cape Fear: Colonial Homes, Grand Mansions and Preservation is a digital book from ShoreList by RJ Brideau. It traces the landmarks, architects, builders and preservation battles that shaped the port city from 1737 to the present, from the 1770 Burgwin-Wright House built atop the colony's first stone jail to the 1859 Bellamy Mansion raised by enslaved and free Black master carpenters and plasterers. Its 13 researched chapters and visitor guide cover colonial townhouses, antebellum mansions, civic halls, houses of worship, country estates, streetcar suburbs, and 60 years of local preservation. Every construction date, designer attribution, acreage figure and tour policy is checked against National Register nominations, Historic American Buildings Survey drawings, state preservation archives and museum records. There are 11 archival photographs and HABS measured drawings, 8 quick-reference callout boxes, including a style timeline, an artisan ledger, Guastavino vault engineering, historic district data, tour hours and a self-guided walking route, and 276 numbered endnotes with 79 dated sources. The 6x9 interior is 108 pages. You get an EPUB ebook and a print-ready 6x9 PDF. Both files download after checkout.",
+   "gallery": [
+    {
+     "file": "03-book17-cover-and-pages.jpg",
+     "alt": "Historic Mansions and Architecture of Wilmington and the Cape Fear by RJ Brideau, cover and interior pages"
+    },
+    {
+     "file": "00-book17-cover-flat.png",
+     "alt": "Front cover of Historic Mansions and Architecture of Wilmington and the Cape Fear by RJ Brideau, a white columned mansion lit at dusk behind an iron fence"
+    },
+    {
+     "file": "01-book17-hero-2880x1620.jpg",
+     "alt": "Historic Mansions and Architecture of Wilmington and the Cape Fear, front cover beside the book's contents and source counts"
+    },
+    {
+     "file": "02-book17-inside-pages-2880x1620.jpg",
+     "alt": "Historic Mansions and Architecture of Wilmington and the Cape Fear, interior pages with the Chapter 4 archival photograph of the Bellamy Mansion"
+    }
+   ],
+   "facts": [
+    [
+     "Format",
+     "EPUB ebook and a print-ready 6x9 PDF, 108 pages"
+    ],
+    [
+     "Sources",
+     "276 numbered endnotes and 79 dated sources"
+    ],
+    [
+     "Figures",
+     "11 archival photographs and HABS measured drawings, and 8 quick-reference callout boxes"
+    ],
+    [
+     "1770",
+     "The Burgwin-Wright House was built in 1770 atop the colony's first stone jail."
+    ]
+   ]
+  },
+  {
    "handle": "brown-pelican-carolina-coast-printed-garment-dyed-tee",
    "shelf": "carolina-beach",
    "collection": "local-icons",
