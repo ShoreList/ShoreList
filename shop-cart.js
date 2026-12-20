@@ -633,13 +633,16 @@
     var sl = shopLines(); if (!sl.length) return '';
     var gone = sl.some(function (l) { return l.gone; }), n = buyable().reduce(function (a, l) { return a + l.qty; }, 0);
     var solo = !outLines().length && !goodsLines().length;
+    var oceanBlue = sl.some(function (l) { return !l.gone && String(l.id) === '48825679806548'; });
     return '<section class="slbag-grp" aria-label="ShoreList Shop">' + (solo ? '' : '<h4>ShoreList Shop</h4><p class="slbag-gsub">These pieces check out together in one secure checkout.</p>') + '<ul class="slbag-lines">' + sl.map(function (l) {
       var k = bag.indexOf(l);
       return '<li class="slbag-line">' + (l.img ? '<img alt="" src="' + esc(l.img) + '"/>' : '') + '<div><strong>' + esc(l.name) + '</strong><span>' + esc(l.variant || '') + '</span>' +
         (l.gone ? '<span class="warn">No longer available</span>' : (l.moved ? '<span>Price updated to ' + money(l.price) + '</span>' : '')) +
         '<div class="slbag-qty">' + (l.gone ? '' : '<button type="button" data-d="-1" data-k="' + k + '" aria-label="One fewer">&minus;</button><b>' + l.qty + '</b><button type="button" data-d="1" data-k="' + k + '" aria-label="One more">+</button>') + '<button type="button" class="rm" data-rm="' + k + '">Remove</button></div></div><b>' + (l.gone ? '' : money(l.price * l.qty)) + '</b></li>';
     }).join('') + '</ul>' +
-      (n ? '<div class="slbag-sum"><span>Subtotal</span><span>' + money(total()) + '</span></div>' + freeShipLine(total()) + setLines() + giftHtml() + '<a class="slbag-go" id="slbagPay" href="' + esc(checkoutUrl()) + '">Checkout</a><p class="slbag-note">Secure checkout by Shopify. Free US standard shipping on orders $75+; tax and any shipping are added there before you pay.</p>' : '<p class="slbag-note">Nothing here can be checked out right now. Remove the unavailable pieces to continue.</p>') +
+      (n ? '<div class="slbag-sum"><span>Subtotal</span><span>' + money(total()) + '</span></div>' + freeShipLine(total()) + setLines() + giftHtml() +
+        (oceanBlue ? '<p class="slbag-note" id="slbagOceanBlueTiming">Ocean Blue backpack: Dry Pocket lists it for preorder only, with restock expected at the end of December. ShoreList ship date unconfirmed.</p>' : '') +
+        '<a class="slbag-go" id="slbagPay"' + (oceanBlue ? ' aria-describedby="slbagOceanBlueTiming"' : '') + ' href="' + esc(checkoutUrl()) + '">Checkout</a><p class="slbag-note">Secure checkout by Shopify. Free US standard shipping on orders $75+; tax and any shipping are added there before you pay.</p>' : '<p class="slbag-note">Nothing here can be checked out right now. Remove the unavailable pieces to continue.</p>') +
       (gone ? '<button type="button" class="slbag-go ghost" data-gone="1">Remove unavailable pieces</button>' : '') + '</section>';
   }
   function goodsHtml() {

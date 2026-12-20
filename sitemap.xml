@@ -44,7 +44,7 @@
   <url><loc>https://shorelist.net/shop/kure-beach</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://shorelist.net/shop/wilmington</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://shorelist.net/shop/harbor-goods</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://shorelist.net/shop/books</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://shorelist.net/shop/books</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://shorelist.net/shop/home-decor</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <!-- shop-categories:start (written by tools/build-store-pages.mjs) -->
   <url><loc>https://shorelist.net/shop/apparel</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -89,8 +89,9 @@
   <url><loc>https://shorelist.net/wilmington-nc-faq</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://shorelist.net/wilmington-weather</loc><lastmod>2026-12-13</lastmod><changefreq>hourly</changefreq><priority>0.9</priority></url>
   <url><loc>https://shorelist.net/cams</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://shorelist.net/advertise</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shorelist.net/business</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://shorelist.net/advertise</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://shorelist.net/business</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://shorelist.net/business/ai</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://shorelist.net/why-shorelist</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://shorelist.net/surf</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://shorelist.net/surf/first-surfboard</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
@@ -220,6 +221,10 @@
   <url><loc>https://shorelist.net/shop/products/sports-history-wilmington-cape-fear</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://shorelist.net/shop/products/politics-power-historic-figures-wilmington-cape-fear</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://shorelist.net/shop/products/hurricanes-shipwrecks-disasters-wilmington-cape-fear</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://shorelist.net/shop/products/wilmington-beaches-boating-fishing-almanac-2027</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://shorelist.net/shop/products/wilmington-beaches-coastal-field-guide-2027</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://shorelist.net/shop/products/ultimate-wilmington-christmas-guide-2026</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://shorelist.net/shop/products/ultimate-wilmington-new-years-guide-2026-27</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <!-- product-pages:end -->
 <!-- guide-hubs:start -->
   <url><loc>https://shorelist.net/guide</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
