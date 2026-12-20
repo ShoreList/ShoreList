@@ -2984,6 +2984,68 @@
       ]
     },
     {
+      "id": "hurricanes-shipwrecks-disasters-wilmington-cape-fear",
+      "collection": "books",
+      "shelf": "wilmington",
+      "town": "wilmington",
+      "name": "Hurricanes, Shipwrecks and Historic Disasters of Wilmington and the Cape Fear: A History of Storms, Wrecks and Fires",
+      "url": "https://shorelist.myshopify.com/products/hurricanes-shipwrecks-disasters-wilmington-cape-fear",
+      "type": "books",
+      "added": "2026-12-20",
+      "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/03-book20-figures-and-ledgers-2880x1620_1000x.jpg",
+      "alt": "Hurricanes, Shipwrecks and Historic Disasters of Wilmington and the Cape Fear by RJ Brideau, cover and interior pages",
+      "meta": "A digital history of the hurricanes, shipwrecks and historic disasters of Wilmington and the Cape Fear, from Frying Pan Shoals and Civil War blockade runners off Fort Fisher to WWII U-boat losses, Hurricane Hazel, Hurricane Florence and Wilmington's waterfront fires. EPUB and a print-ready 6x9 PDF. Download after checkout.",
+      "cta": "Add to cart",
+      "price": 13.99,
+      "scenes": [
+        "history"
+      ],
+      "store": "shopify",
+      "studio": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/00-book20-cover-flat.jpg",
+      "facts": [
+        [
+          "Format",
+          "EPUB ebook and a print-ready 6x9 PDF, 101 pages"
+        ],
+        [
+          "Sources",
+          "280 endnotes and 89 dated sources"
+        ],
+        [
+          "Figures",
+          "10 public-domain archival charts, weather maps and photos and 8 reference boxes"
+        ],
+        [
+          "1713",
+          "During the hurricane of September 16 and 17, 1713, storm tides drove ships from their anchors and carried one North Carolina sloop three miles inland."
+        ]
+      ],
+      "digital": true,
+      "about": "Hurricanes, Shipwrecks and Historic Disasters of Wilmington and the Cape Fear: A History of Storms, Wrecks and Fires is a digital book from ShoreList by RJ Brideau. It chronicles the storms, wrecks and civic crises that shaped southeastern North Carolina from 1713 to 2026, from Frying Pan Shoals and Civil War blockade runners off Fort Fisher to WWII U-boat losses, Hurricane Hazel's 18-foot surge, the 1990s storms, Hurricane Florence and Wilmington's waterfront fires. Its 13 researched chapters draw on National Weather Service and National Hurricane Center archives, U.S. Navy historical archives, Coast Guard logs and state underwater archaeology records. It includes 10 public-domain archival charts, weather maps and photos from NOAA, FEMA, NASA and the Library of Congress, 8 reference boxes with storm ledgers, wreck registers and a visitor guide, and 280 endnotes with 89 dated sources. The 6x9 interior is 101 pages. You get an EPUB ebook and a print-ready 6x9 PDF. Both files download after checkout.",
+      "gallery": [
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/03-book20-figures-and-ledgers-2880x1620.jpg",
+          "alt": "Hurricanes, Shipwrecks and Historic Disasters of Wilmington and the Cape Fear by RJ Brideau, cover and interior pages",
+          "styled": false
+        },
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/00-book20-cover-flat.jpg",
+          "alt": "Front cover of Hurricanes, Shipwrecks and Historic Disasters of Wilmington and the Cape Fear by RJ Brideau, a wrecked sailing ship in storm surf below a lighthouse on a rocky cliff, with lightning over the sea at dusk",
+          "styled": false
+        },
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/01-book20-cover-showcase-2880x1620.jpg",
+          "alt": "Hurricanes, Shipwrecks and Historic Disasters of Wilmington and the Cape Fear, front cover beside the book's contents and source counts",
+          "styled": false
+        },
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/02-book20-interior-spread-2880x1620.jpg",
+          "alt": "Hurricanes, Shipwrecks and Historic Disasters of Wilmington and the Cape Fear, interior pages with the Chapter 1 opener The Geography of Danger",
+          "styled": false
+        }
+      ]
+    },
+    {
       "id": "the-blue-crab-rope-cap-kure-beach",
       "collection": "local-icons",
       "shelf": "kure-beach",

@@ -7227,5 +7227,27 @@
     "image": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/03-book19-cover-and-pages.jpg"
    }
   ]
+ },
+ "hurricanes-shipwrecks-disasters-wilmington-cape-fear": {
+  "options": [
+   {
+    "name": "Title",
+    "values": [
+     "Default Title"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "id": 49307935113300,
+    "title": "Default Title",
+    "options": [
+     "Default Title"
+    ],
+    "price": 13.99,
+    "available": true,
+    "image": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/03-book20-figures-and-ledgers-2880x1620.jpg"
+   }
+  ]
  }
 }
