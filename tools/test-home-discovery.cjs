@@ -37,12 +37,13 @@ function fixture(options = {}) {
   }
   const motion = { calls: 0, cancelled: 0 };
   const elements = {};
-  ['hero', 'deck-ask', 'deck-q', 'deck-results', 'deck-answers', 'deck-back', 'deck-answer-title', 'deck-reply', 'deck-note', 'deck-status', 'submit'].forEach(id => { elements[id] = new Element(); elements[id].id = id; });
+  ['hero', 'deck-ask', 'deck-q', 'deck-fallback', 'deck-results', 'deck-answers', 'deck-back', 'deck-answer-title', 'deck-reply', 'deck-note', 'deck-status', 'submit'].forEach(id => { elements[id] = new Element(); elements[id].id = id; });
   elements['deck-answers'].hidden = true;
+  elements['deck-ask'].hidden = true;
   elements.submit.setAttribute('aria-expanded', 'false');
   const requests = [];
   let intersectionCallback;
-  doc = { body: new Element('body'), activeElement: null, listeners: {}, getElementById: id => elements[id] || null, querySelector: () => null, querySelectorAll: () => [], createElement: tag => new Element(tag), createTextNode: text => ({ textContent: text }), addEventListener(name, fn) { this.listeners[name] = fn; } };
+  doc = { body: new Element('body'), activeElement: options.fallbackFocused ? elements['deck-fallback'] : null, listeners: {}, getElementById: id => elements[id] || null, querySelector: () => null, querySelectorAll: () => [], createElement: tag => new Element(tag), createTextNode: text => ({ textContent: text }), addEventListener(name, fn) { this.listeners[name] = fn; } };
   const win = { document: doc, CoastalKnowledge: options.knowledge || knowledge, matchMedia: () => ({ matches: !!options.reduce }) };
   if (options.observer) win.IntersectionObserver = class { constructor(callback) { intersectionCallback = callback; } observe() {} };
   const context = { window: win, document: doc, matchMedia: win.matchMedia, Date, Intl, console, setTimeout() {}, clearTimeout() {}, fetch(url) { requests.push(url); return Promise.resolve({ ok: true, json: () => Promise.resolve({ events: [] }) }); } };
@@ -63,6 +64,13 @@ function fixture(options = {}) {
   function links() { return cards().flatMap(x => x.children.filter(y => y.tagName === 'a').map(y => y.href)); }
   return { elements, document: doc, window: win, requests, motion, submit, cards, links, intersect: entries => intersectionCallback(entries) };
 }
+
+test('Search enhancement replaces the browse link and retains keyboard focus', () => {
+  const f = fixture({ fallbackFocused: true });
+  assert.equal(f.elements['deck-fallback'].hidden, true);
+  assert.equal(f.elements['deck-ask'].hidden, false);
+  assert.equal(f.document.activeElement.id, 'deck-q');
+});
 
 test('Field guides stay reachable without repeating offers on the homepage', () => {
   assert.match(html, /<a href="\/guides">Field guides<\/a>/);
@@ -182,7 +190,9 @@ test('Requested results move into reading position without animated scrolling', 
   assert.equal(f.elements['deck-answers'].scrollSettings.behavior, 'instant');
 });
 test('Homepage keeps native search and direct links to the main visitor journeys', () => {
-  assert.match(html, /id="deck-ask" action="\/planner" method="get"/);
+  assert.match(html, /id="deck-ask" action="\/guide" method="get" hidden/);
+  assert.match(html, /id="deck-fallback" href="\/guide">Browse local guides/);
+  assert.doesNotMatch(html, /id="deck-q"[^>]*name=/);
   assert.match(html, /class="btn-plan hero-link" href="#book"/);
   for (const href of ['/shop', '/shop#gift-card', '/events', '/wilmington-weather', '/things-to-do', '/shore-picks']) {
     assert.ok(html.includes(`href="${href}"`), href);

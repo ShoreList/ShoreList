@@ -198,6 +198,7 @@
   }).catch(function () {});
 
   var form = d.getElementById('deck-ask');
+  var fallback = d.getElementById('deck-fallback');
   var input = d.getElementById('deck-q');
   var status = d.getElementById('deck-status');
   var submit = form && form.querySelector('button[type="submit"]');
@@ -290,9 +291,17 @@
       }
     });
   }
-  if (form) form.addEventListener('submit', function (e) {
-    e.preventDefault(); showAsk(input && input.value);
-  });
+  if (form && input) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault(); showAsk(input.value);
+    });
+    form.hidden = false;
+    if (fallback) {
+      var restoreFocus = d.activeElement === fallback;
+      fallback.hidden = true;
+      if (restoreFocus) input.focus();
+    }
+  }
   d.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('[data-deck]');
     if (!a) return;
