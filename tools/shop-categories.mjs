@@ -26,12 +26,15 @@ export const KINDS = [
   ['basket', 'Baskets and storage', /basket/],
   ['sticker', 'Stickers', /sticker/],
   ['seat', 'Porch and patio', /hammock|beach chair|club chair|side table/],
+  ['candle', 'Candles', /\bcandles?\b/],
+  ['accent', 'Décor accents', /\bbookends?\b|\bcoral (?:sculpture|tree)\b/],
+  ['other', 'More finds', null],
 ];
 export const kindOf = (name) => {
   const n = String(name || '').toLowerCase();
   if (/tea towel/.test(n)) return 'kitchen';
   if (/basket/.test(n) && /tote/.test(n)) return 'bag';
-  for (const [k, , re] of KINDS) if (re.test(n)) return k;
+  for (const [k, , re] of KINDS) if (re?.test(n)) return k;
   return 'other';
 };
 
