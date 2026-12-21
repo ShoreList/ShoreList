@@ -308,6 +308,73 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
   .lux-hero h1, .lux-hero p, .hero-link, .lx-nav a, .lux-ask input, .lux-ask input::placeholder, .lx-logo span { color: CanvasText; }
   :focus-visible, .lx-nav :focus-visible, .lux-hero :focus-visible, .day-band :focus-visible, .lx-foot :focus-visible { outline-color: Highlight; }
 }
+
+/* The topic rail stays quiet on desktop and wraps into two rows on phones. */
+.lx-nav { gap: 9px; }
+.lx-links { margin-left: auto; }
+.hero-topics { display: flex; align-items: center; flex-wrap: wrap; gap: 1px; }
+.lx-links .hero-topics a { border-radius: 100px; padding-inline: clamp(7px, 1vw, 14px); white-space: nowrap; }
+.hero-topics a[aria-selected="true"] {
+  background: rgb(255 255 255 / .16); box-shadow: inset 0 0 0 1px rgb(244 249 245 / .38);
+}
+.hero-play {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px; flex: none;
+  min-height: 44px; min-width: 62px; padding-inline: 9px; border-radius: 50px;
+  border: 1px solid rgb(255 255 255 / .3); background: transparent; color: var(--paper);
+  font-size: .8rem; cursor: pointer;
+}
+.hero-play svg { fill: currentColor; flex: none; }
+.hero-play .pause-mark { display: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.tour-playing .hero-play .play-mark { display: none; }
+.tour-playing .hero-play .pause-mark { display: block; }
+.hero-play:hover, .hero-topics a:hover { background-color: rgb(255 255 255 / .12); }
+.hero-play:active { transform: scale(.98); }
+.hero-scenes h2 {
+  font: 400 clamp(4.1rem, 8.4vw, 8.7rem)/.9 var(--serif);
+  letter-spacing: -.05em; text-wrap: balance; margin-left: -.04em;
+}
+.hero-scenes .hero-link { margin-top: 11px; }
+.lux-copy .lux-ask { margin-top: 10px; }
+.hero-photo[data-scene-image="shop"] { object-position: center 49%; }
+.hero-photo[data-scene-image="business"] { object-position: 62% 55%; }
+.scene-arriving { animation: scene-appear 260ms ease-out both; }
+@keyframes scene-appear { from { opacity: .48; } to { opacity: 1; } }
+
+@media (max-width: 1000px) {
+  .lx-nav {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 2px 8px; border-radius: 25px; padding: 7px 10px;
+  }
+  .lx-logo { padding-left: 6px; }
+  .lx-nav > .lx-logo { grid-area: 1 / 1; }
+  .lx-nav > .hero-play { grid-area: 1 / 2; }
+  .lx-nav > .sl-directory { grid-area: 1 / 3; }
+  .lx-nav > .lx-links {
+    display: block; grid-area: 2 / 1 / 3 / -1; margin: 0; min-width: 0;
+    border-top: 1px solid rgb(255 255 255 / .16); padding-top: 3px;
+  }
+  .hero-topics { justify-content: center; }
+  .lx-links .hero-topics a { font-size: .82rem; padding-inline: 8px; }
+  .hero-inner { padding-top: max(156px, calc(env(safe-area-inset-top) + 143px)); }
+}
+@media (max-width: 740px) {
+  .lx-nav { width: min(100% - 26px, 1320px); }
+  .hero-scenes h2 { font-size: clamp(3.45rem, 12vw, 5.7rem); }
+  .hero-inner {
+    min-height: clamp(590px, 85svh, 720px);
+    padding-top: max(170px, calc(env(safe-area-inset-top) + 158px));
+    padding-bottom: 83px;
+  }
+}
+@media (max-width: 350px) {
+  .hero-scenes h2 { font-size: 3.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-play:active { transform: none; }
+}
+@media (forced-colors: active) {
+  .hero-play, .hero-topics a[aria-selected="true"] { color: CanvasText; border: 1px solid CanvasText; }
+}
 /* A native, nonmodal directory shared by the four ShoreList header families. */
 .sl-directory{flex:0 0 auto;margin-left:0;color:#F4F1EA;font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 .sl-directory>.sl-directory-toggle{display:flex;align-items:center;justify-content:center;gap:10px;box-sizing:border-box;min-width:86px;min-height:44px;padding:0 14px;border:1px solid rgba(244,241,234,.55);border-radius:2px;background:#0E1F33;color:#F4F1EA;font:500 14px/1.2 "DM Sans",system-ui,sans-serif;letter-spacing:.03em;cursor:pointer;list-style:none;white-space:nowrap}
@@ -383,18 +450,28 @@ nav.sl-hdr.shop-nav.sl-directory-header>.sl-tools{margin-left:0}
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is ShoreList?","acceptedAnswer":{"@type":"Answer","text":"ShoreList is a hyperlocal experience booking platform for Wilmington, built specifically for the Wilmington & the Beaches area. We connect visitors and locals with locally-owned operators offering everything from ghost tours and surf lessons to kayak tours, film location experiences, and coastal nature walks. ShoreList lists Wilmington-area operators only."}},{"@type":"Question","name":"What is there to do in Wilmington this weekend?","acceptedAnswer":{"@type":"Answer","text":"The weekend list is on the events page for this weekend. It is updated from official calendars for Wilmington, Wrightsville Beach, Carolina Beach and Kure Beach. Confirm the time on the listing before you go."}},{"@type":"Question","name":"Which beaches are near Wilmington?","acceptedAnswer":{"@type":"Answer","text":"ShoreList does not rank the beaches. Wrightsville Beach is the closest, about 20 minutes east of downtown. Carolina Beach is about 30 minutes south, and Kure Beach is just past it on the same island."}}]}</script>
 
 <script src="/site-navigation.js" defer></script>
+<script src="/home-scenes.js" defer></script>
 <script src="/attrib.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="lx-nav glass" id="nav">
   <a class="lx-logo" href="/">Shore<span>List</span></a>
-  <nav class="lx-links" aria-label="Primary">
-    <a href="#guides">Explore</a>
-    <a href="/events">Events</a>
-    <a href="#book">Plan a trip</a>
-    <a href="/shop">Shop</a>
+  <nav class="lx-links" aria-label="Homepage topics">
+    <div class="hero-topics" id="hero-topics">
+      <a href="#guides" data-scene="explore">Explore</a>
+      <a href="/events" data-scene="events">Events</a>
+      <a href="/things-to-do" data-scene="things">Things to do</a>
+      <a href="/where-to-stay" data-scene="stay">Stay</a>
+      <a href="/shore-picks" data-scene="dine">Eat &amp; drink</a>
+      <a href="/shop" data-scene="shop">Shop</a>
+      <a href="/business" data-scene="business">Business</a>
+    </div>
   </nav>
+  <button class="hero-play" id="hero-play" type="button" aria-label="Play homepage tour" hidden>
+    <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path class="play-mark" d="m7 4 9 6-9 6z"/><path class="pause-mark" d="M6 4v12m8-12v12"/></svg>
+    <span>Play</span>
+  </button>
   <!--SITE-NAVIGATION:home-->
 <details class="sl-directory" data-site-navigation="home">
   <summary class="sl-directory-toggle"><span>Menu</span><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary>
@@ -475,14 +552,61 @@ nav.sl-hdr.shop-nav.sl-directory-header>.sl-tools{margin-left:0}
 </header>
 
 <main id="main">
-  <section class="lux-hero" id="hero" aria-labelledby="home-title">
+  <section class="lux-hero" id="hero" aria-label="Explore ShoreList">
     <img class="hero-photo" src="/assets/hero/home-wb-aerial-960.webp" srcset="/assets/hero/home-wb-aerial-960.avif 960w, /assets/hero/home-wb-aerial-1440.avif 1440w, /assets/hero/home-wb-aerial-1920.avif 1920w" sizes="100vw" alt="Aerial view of Wrightsville Beach at dusk, with Banks Channel, the docks and the marsh" width="960" height="540" fetchpriority="high"/>
     <div class="lux-scrim" aria-hidden="true"></div>
     <div class="hero-inner shell">
       <div class="lux-copy">
-        <p class="eyebrow">North Carolina’s coast</p>
-        <h1 id="home-title">Wilmington &amp;<br class="hero-break"/> the beaches.</h1>
-        <p class="lux-sub">Find a stretch of sand, a table by the water, or something worth staying out for.</p>
+        <div class="hero-scenes">
+          <article class="hero-scene" id="scene-explore">
+            <p class="eyebrow">North Carolina’s coast</p>
+            <h1 id="home-title">Wilmington &amp;<br class="hero-break"/> the beaches.</h1>
+            <p class="lux-sub">Find a stretch of sand, a table by the water, or something worth staying out for.</p>
+            <a class="btn-plan hero-link" href="#book">Plan your visit <span class="link-arrow arrow-down" aria-hidden="true"></span></a>
+          </article>
+          <article class="hero-scene" id="scene-events" data-src="/img/hero/riverwalk-bridge-1080.webp" data-srcset="/img/hero/riverwalk-bridge-720.webp 720w, /img/hero/riverwalk-bridge-1080.webp 1080w" data-photo-alt="The Wilmington Riverwalk and Cape Fear Memorial Bridge at sunset" hidden>
+            <p class="eyebrow">Events</p>
+            <h2>What’s on<br/> by the water.</h2>
+            <p class="lux-sub">Find festivals, live music, and weekend events around Wilmington and the beaches.</p>
+            <a class="hero-link" href="/events">See the event calendar <span class="link-arrow" aria-hidden="true"></span></a>
+            <template class="scene-credit">Wilmington Riverwalk. Photo: <a href="https://commons.wikimedia.org/wiki/File:Wilmington,_NC_Riverwalk_and_Cape_Fear_Memorial_Bridge_at_Sunset.jpg" rel="noopener">Unexpected Snacks</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a>, cropped.</template>
+          </article>
+          <article class="hero-scene" id="scene-things" data-src="/img/plan/rj-surfer-800.webp" data-srcset="/img/plan/rj-surfer-640.avif 640w, /img/plan/rj-surfer-800.avif 800w" data-photo-alt="A surfer carrying a board at the water’s edge at dusk" hidden>
+            <p class="eyebrow">Things to do</p>
+            <h2>Get out on<br/> the water.</h2>
+            <p class="lux-sub">Take a surf lesson, get out on the river, or see Wilmington on foot with a local guide.</p>
+            <a class="hero-link" href="/things-to-do">Explore things to do <span class="link-arrow" aria-hidden="true"></span></a>
+            <template class="scene-credit">Photo: ShoreList.</template>
+          </article>
+          <article class="hero-scene" id="scene-stay" data-src="/img/rotate/rj-dune-path-1080.webp" data-srcset="/img/rotate/rj-dune-path-1080.webp 1080w, /img/rotate/rj-dune-path-1452.webp 1452w" data-photo-alt="A sandy path through dune grass to the ocean" hidden>
+            <p class="eyebrow">Places to stay</p>
+            <h2>Stay a little<br/> longer.</h2>
+            <p class="lux-sub">Compare walkable downtown, the island’s beach towns, and quieter places near Fort Fisher.</p>
+            <a class="hero-link" href="/where-to-stay">Find your home base <span class="link-arrow" aria-hidden="true"></span></a>
+            <template class="scene-credit">Photo: RJ Brideau for ShoreList.</template>
+          </article>
+          <article class="hero-scene" id="scene-dine" data-src="/img/plan/dt-riverwalk-800.webp" data-srcset="/img/plan/dt-riverwalk-640.avif 640w, /img/plan/dt-riverwalk-800.avif 800w" data-photo-alt="Shops and outdoor tables along the Wilmington Riverwalk" hidden>
+            <p class="eyebrow">Eat &amp; drink</p>
+            <h2>A table by<br/> the water.</h2>
+            <p class="lux-sub">Find riverfront restaurants, beach-town seafood, and coffee worth a detour in Shore Picks.</p>
+            <a class="hero-link" href="/shore-picks">Browse Shore Picks <span class="link-arrow" aria-hidden="true"></span></a>
+            <template class="scene-credit">Wilmington Riverwalk. Photo: Jason W. Smith, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener license">CC BY-SA 3.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Wilmington_Riverwalk.jpg" rel="noopener">Wikimedia Commons</a>, cropped.</template>
+          </article>
+          <article class="hero-scene" id="scene-shop" data-src="/img/shop/shorelist-photo-shore-800-a04ec452.webp" data-srcset="/img/shop/shorelist-photo-shore-800-86efc71a.avif 800w, /img/shop/shorelist-photo-shore-1133-526435c5.avif 1133w" data-photo-alt="Seabirds and waves beneath a peach and lavender sky" hidden>
+            <p class="eyebrow">ShoreList Shop</p>
+            <h2>Bring a piece<br/> of it home.</h2>
+            <p class="lux-sub">Explore coastal apparel, ShoreList prints, thoughtful gifts, and Wilmington field guides.</p>
+            <a class="hero-link" href="/shop">Visit the Shop <span class="link-arrow" aria-hidden="true"></span></a>
+            <template class="scene-credit">Photo: ShoreList.</template>
+          </article>
+          <article class="hero-scene" id="scene-business" data-src="/img/plan/rj-live-oak-800.webp" data-srcset="/img/plan/rj-live-oak-640.avif 640w, /img/plan/rj-live-oak-800.avif 800w" data-photo-alt="A Wilmington live oak draped in Spanish moss" hidden>
+            <p class="eyebrow">For local businesses</p>
+            <h2>Get found<br/> close to home.</h2>
+            <p class="lux-sub">Explore local search, Google Maps profile care, and ShoreList placements for Wilmington businesses.</p>
+            <a class="hero-link" href="/business">Explore ShoreList Business <span class="link-arrow" aria-hidden="true"></span></a>
+            <template class="scene-credit">Photo: RJ Brideau for ShoreList.</template>
+          </article>
+        </div>
         <a class="lux-ask glass search-fallback" id="deck-fallback" href="/guide">Browse local guides <span class="link-arrow" aria-hidden="true"></span></a>
         <form class="lux-ask glass" id="deck-ask" action="/guide" method="get" hidden>
           <label class="sr" for="deck-q">Search ShoreList</label>
@@ -491,7 +615,6 @@ nav.sl-hdr.shop-nav.sl-directory-header>.sl-tools{margin-left:0}
           <button type="submit" aria-controls="deck-answers" aria-expanded="false">Find</button>
         </form>
         <p class="sr deck-status" id="deck-status" role="status" aria-live="polite" aria-atomic="true"></p>
-        <a class="btn-plan hero-link" href="#book">Plan your visit <span class="link-arrow arrow-down" aria-hidden="true"></span></a>
       </div>
       <p class="lux-credit">Wrightsville Beach at dusk. Photo: <a href="https://commons.wikimedia.org/wiki/File:Island_Life_in_Wrightsville_Beach.jpg" rel="noopener">FOCIIS Photography</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a>, cropped and resized.</p>
     </div>

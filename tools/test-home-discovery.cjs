@@ -210,6 +210,19 @@ test('Homepage devotes the hero to one search and uses the approved print artwor
   assert.match(html, /'\/coastal-knowledge\.js'/);
 });
 
+test('The homepage tour has native destinations and loads individual scene images on demand', () => {
+  const topics = [['explore', '#guides'], ['events', '/events'], ['things', '/things-to-do'],
+    ['stay', '/where-to-stay'], ['dine', '/shore-picks'], ['shop', '/shop'], ['business', '/business']];
+  for (const [name, href] of topics) {
+    assert.ok(html.includes(`href="${href}" data-scene="${name}"`), name);
+    assert.ok(html.includes(`id="scene-${name}"`), name);
+  }
+  const images = Array.from(html.matchAll(/data-src="(\/img\/[^"]+)" data-srcset=/g), match => match[1]);
+  assert.equal(images.length, topics.length - 1);
+  for (const image of images) assert.ok(fs.existsSync(path.join(root, image)), image);
+  assert.match(html, /id="hero-play" type="button" aria-label="Play homepage tour" hidden/);
+});
+
 test('Homepage hero is a real, credited Wrightsville Beach photo', () => {
   assert.ok(!html.includes('hero-coastal'), 'old prepared scene is gone');
   assert.ok(!/prepared for ShoreList/i.test(html), 'no generic scene credit');
