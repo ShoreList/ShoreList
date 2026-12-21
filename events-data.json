@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20",
+ "updated": "2026-12-21",
  "events": [
   {
    "id": "rooted-in-memory-the-gullah-geechee-visi-2026-06-19",
@@ -43,65 +43,6 @@
    "tickets": "Free",
    "verified": "https://lifecare.org/ways-to-give/foundation-events/festival-of-trees/",
    "sched": "Daily during mall hours"
-  },
-  {
-   "id": "holiday-light-spectacular-at-the-wilming-2026-12-11",
-   "title": "Holiday Light Spectacular at the Wilmington Railroad Museum",
-   "start": "2026-12-11",
-   "end": "2026-12-20",
-   "venue": "Wilmington Railroad Museum",
-   "area": "Downtown",
-   "cat": "Holiday",
-   "url": "https://www.wrrm.org/events-and-tours.html",
-   "source": "curated",
-   "time": "6:30 PM",
-   "tickets": "$5 per person at the door; under 2 free",
-   "verified": "https://www.wrrm.org/events-and-tours.html",
-   "sched": "Dec 11, 12, 13, 18, 19, 20; 6:30 to 8:00 pm"
-  },
-  {
-   "id": "miracle-on-34th-street-thalian-associati-2026-12-11",
-   "title": "Miracle on 34th Street (Thalian Association Community Theatre)",
-   "start": "2026-12-11",
-   "end": "2026-12-20",
-   "venue": "Thalian Hall Main Stage",
-   "area": "Downtown",
-   "cat": "Arts",
-   "url": "https://www.thalianhall.org/tact-miracle34-26",
-   "source": "curated",
-   "time": "7:30 PM",
-   "tickets": "Tickets required",
-   "verified": "https://www.thalian.org/?p=13713",
-   "sched": "Fri and Sat 7:30 pm, Sun 2:00 pm; extra shows Sat Dec 12 2 pm, Thu Dec 17 7:30 pm, Sat Dec 19 2 pm"
-  },
-  {
-   "id": "polar-express-reading-with-santa-2026-12-12",
-   "title": "Polar Express Reading with Santa",
-   "start": "2026-12-12",
-   "end": "2026-12-20",
-   "venue": "Wilmington Railroad Museum",
-   "area": "Downtown",
-   "cat": "Family",
-   "url": "https://www.wrrm.org/events-and-tours.html",
-   "source": "curated",
-   "time": "3:30 PM",
-   "tickets": "$5 per person, advance tickets required; under 2 free",
-   "verified": "https://www.wrrm.org/events-and-tours.html",
-   "sched": "Dec 12, 13, 19, 20; sessions at 3:30, 4:30 and 5:30 pm"
-  },
-  {
-   "id": "cameron-10002360-1797768000-17977860-95697529-2026-12-20",
-   "title": "The Sounds of Christmas At CAM",
-   "start": "2026-12-20",
-   "end": "2026-12-20",
-   "venue": "Cameron Art Museum",
-   "area": "Wilmington",
-   "cat": "Arts",
-   "url": "https://cameronartmuseum.org/event/the-sounds-of-christmas-at-cam/",
-   "source": "cameron",
-   "sourceUrl": "https://cameronartmuseum.org/event/the-sounds-of-christmas-at-cam/",
-   "via": "Cameron Art Museum events calendar",
-   "time": "12:00 PM"
   },
   {
    "id": "cameron-10002083-1797930000-17979336-28bd7a9a-2026-12-22",
