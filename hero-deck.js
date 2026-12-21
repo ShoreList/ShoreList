@@ -155,7 +155,7 @@
   function pickTonight(events, today, tomorrow, nowMin) {
     function on(day) { return function (e) { return e && e.title && e.start && e.start <= day && (e.end || e.start) >= day; }; }
     function byClock(a, b) { return clock(a.time) - clock(b.time) || String(a.start).localeCompare(String(b.start)); }
-    var list = events || [];
+    var list = (events || []).filter(function (e) { return e && !/sold out/i.test(e.tickets || ''); });
     var todays = list.filter(on(today));
     var ahead = todays.filter(function (e) { return e.time && clock(e.time) < 2400 && clock(e.time) + 45 >= nowMin; }).sort(byClock);
     if (ahead.length) return { e: ahead[0], when: 'today' };
@@ -186,7 +186,6 @@
     var bits = [];
     if (e.venue) bits.push(e.venue);
     if (e.time) bits.push((later ? 'Tomorrow at ' : '') + e.time);
-    if (e.tickets && /sold out/i.test(e.tickets)) bits.push('Listing marked sold out.');
     if (tnText) tnText.textContent = bits.join('. ');
     if (/^https?:\/\//.test(e.url || '') && tnText && tnText.parentNode) {
       var ext = d.createElement('a');
