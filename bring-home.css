@@ -1,0 +1,147 @@
+/* Compact Liquid Glass conversion band for discovery pages.
+   A real Wrightsville photograph sits behind a Harbor Navy frost, with Sailcloth type and Dune Sand labels.
+   Solid fallbacks when blur is unavailable. */
+.sl-bring{
+  box-sizing:border-box;
+  padding:clamp(36px,5.5vw,68px) clamp(16px,4vw,40px);
+  background:
+    linear-gradient(180deg,rgba(244,241,234,.55),rgba(217,199,163,.42)),
+    url("/img/hero/wb-banks-1280.webp") center 58%/cover no-repeat;
+}
+.sl-bring *,.sl-bring *::before,.sl-bring *::after{box-sizing:border-box}
+.sl-bring-panel{
+  max-width:1180px;
+  margin:0 auto;
+  padding:clamp(26px,3.6vw,42px);
+  color:#F4F1EA;
+  background:#0E1F33;
+  border:1px solid rgba(217,199,163,.38);
+  border-radius:18px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -1px 0 rgba(217,199,163,.18),0 18px 40px -24px rgba(4,10,18,.55);
+}
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+  .sl-bring-panel{
+    background:rgba(14,31,51,.82);
+    -webkit-backdrop-filter:blur(24px) saturate(180%);
+    backdrop-filter:blur(24px) saturate(180%);
+  }
+}
+.sl-bring-head{
+  display:grid;
+  grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+  gap:18px 40px;
+  align-items:end;
+}
+.sl-bring-eye{
+  margin:0 0 10px;
+  font-family:"DM Sans",system-ui,sans-serif;
+  font-size:.74rem;
+  font-weight:500;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:#D9C7A3;
+}
+.sl-bring h2{
+  margin:0;
+  max-width:16ch;
+  font-family:"Libre Caslon Display",Georgia,serif;
+  font-weight:400;
+  font-size:clamp(1.85rem,3.4vw,2.7rem);
+  line-height:1.08;
+  letter-spacing:-.02em;
+  color:#F4F1EA;
+  text-wrap:balance;
+}
+.sl-bring-lede{
+  margin:0;
+  max-width:36rem;
+  font-family:"DM Sans",system-ui,sans-serif;
+  font-size:1.02rem;
+  line-height:1.6;
+  color:rgba(244,241,234,.92);
+}
+.sl-bring-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  align-items:stretch;
+  gap:12px;
+  margin:26px 0 0;
+  padding:0;
+  list-style:none;
+}
+.sl-bring-grid li{display:flex;min-width:0}
+.sl-bring-grid a{
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:18px;
+  width:100%;
+  min-height:148px;
+  padding:20px 20px 18px;
+  color:#F4F1EA;
+  text-decoration:none;
+  background:rgba(244,241,234,.08);
+  border:1px solid rgba(217,199,163,.32);
+  border-radius:14px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1);
+  transition:background-color .25s,border-color .25s,transform .35s cubic-bezier(.32,1.28,.54,1);
+}
+.sl-bring-grid a:hover,
+.sl-bring-grid a:focus-visible{
+  background:rgba(244,241,234,.14);
+  border-color:rgba(217,199,163,.68);
+}
+.sl-bring-grid a:focus-visible{
+  outline:2px solid #D9C7A3;
+  outline-offset:3px;
+}
+.sl-bring-k{
+  display:block;
+  font-family:"Libre Caslon Text",Georgia,serif;
+  font-size:1.18rem;
+  line-height:1.25;
+  color:#F4F1EA;
+}
+.sl-bring-d{
+  display:block;
+  margin-top:8px;
+  font-family:"DM Sans",system-ui,sans-serif;
+  font-size:.92rem;
+  line-height:1.5;
+  color:rgba(244,241,234,.86);
+}
+.sl-bring-go{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  font-family:"DM Sans",system-ui,sans-serif;
+  font-size:.84rem;
+  font-weight:500;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:#D9C7A3;
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .sl-bring-grid a:hover{transform:translateY(-2px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .sl-bring-grid a{transition:none}
+}
+@media (prefers-reduced-transparency:reduce){
+  .sl-bring-panel{
+    background:#0E1F33;
+    -webkit-backdrop-filter:none;
+    backdrop-filter:none;
+  }
+}
+@media (forced-colors:active){
+  .sl-bring{background:Canvas}
+  .sl-bring-panel,.sl-bring-grid a{border:1px solid CanvasText;background:Canvas;color:CanvasText;box-shadow:none}
+  .sl-bring-eye,.sl-bring-go,.sl-bring h2,.sl-bring-k,.sl-bring-d,.sl-bring-lede{color:CanvasText}
+}
+@media (max-width:820px){
+  .sl-bring-head{grid-template-columns:1fr;gap:12px}
+  .sl-bring-grid{grid-template-columns:1fr}
+  .sl-bring-grid a{min-height:0}
+  .sl-bring h2{max-width:none}
+}
