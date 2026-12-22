@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-22",
  "events": [
   {
    "id": "rooted-in-memory-the-gullah-geechee-visi-2026-06-19",
@@ -14,21 +14,6 @@
    "tickets": "Museum admission",
    "verified": "https://cameronartmuseum.org/?c=future_exhibitions",
    "sched": "Open during museum hours through Jan 24, 2027"
-  },
-  {
-   "id": "enchanted-airlie-2026-11-27",
-   "title": "Enchanted Airlie",
-   "start": "2026-11-27",
-   "end": "2026-12-21",
-   "venue": "Airlie Gardens",
-   "area": "Greater Wilmington",
-   "cat": "Holiday",
-   "url": "https://airliegardens.org/events/enchanted-airlie/",
-   "source": "curated",
-   "time": "5:30 PM",
-   "tickets": "Advance tickets required, $35 per carload; page currently marked SOLD OUT",
-   "verified": "https://airliegardens.org/events/enchanted-airlie/",
-   "sched": "Nightly Nov 27 to 28 and Dec 1 to 21 (not Nov 29 or 30); timed entry 5:30, 6:30, 7:30, 8:30 pm"
   },
   {
    "id": "cape-fear-festival-of-trees-2026-12-08",
