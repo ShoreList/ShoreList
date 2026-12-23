@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ShoreList//Events//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:cameron-10002366-1798884000-17988984-d4e0604a-2027-01-02@shorelist.net
+DTSTAMP:20261223T000000Z
+DTSTART:20270102T150000Z
+SUMMARY:Music & Mimosas at CAM Café with Roger Davis
+LOCATION:Cameron Art Museum\, Wilmington\, NC
+DESCRIPTION:Confirm details with the organizer: https://cameronartmuseum.org/event/music-mimosas-at-cam-cafe-with-roger-davis-2/
+URL:https://cameronartmuseum.org/event/music-mimosas-at-cam-cafe-with-roger-davis-2/
+END:VEVENT
+END:VCALENDAR

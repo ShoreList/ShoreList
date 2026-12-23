@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "events": [
   {
    "id": "rooted-in-memory-the-gullah-geechee-visi-2026-06-19",
@@ -97,6 +97,20 @@
    "source": "curated",
    "tickets": "Registration required; price not listed",
    "verified": "https://runsignup.com/Race/NC/CarolinaBeach/CarolinaBeachStateParkTrailRace"
+  },
+  {
+   "id": "cameron-10002366-1798884000-17988984-d4e0604a-2027-01-02",
+   "title": "Music & Mimosas at CAM Café with Roger Davis",
+   "start": "2027-01-02",
+   "end": "2027-01-02",
+   "venue": "Cameron Art Museum",
+   "area": "Wilmington",
+   "cat": "Arts",
+   "url": "https://cameronartmuseum.org/event/music-mimosas-at-cam-cafe-with-roger-davis-2/",
+   "source": "cameron",
+   "sourceUrl": "https://cameronartmuseum.org/event/music-mimosas-at-cam-cafe-with-roger-davis-2/",
+   "via": "Cameron Art Museum events calendar",
+   "time": "10:00 AM"
   },
   {
    "id": "jazz-at-cam-le-andra-mcphatter-2027-01-07",
@@ -351,7 +365,7 @@
    "title": "Helen and Holly Hit the Books at CAM",
    "start": "2027-02-10",
    "end": "2027-02-10",
-   "venue": "Cameron Art Museum",
+   "venue": "NC",
    "area": "Wilmington",
    "cat": "Arts",
    "url": "https://cameronartmuseum.org/event/helen-and-holly-hit-the-books-at-cam/",
