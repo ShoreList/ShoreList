@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ShoreList//Events//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:battleship-tag-localist-com-2008-EventI-37c72136-2027-04-24@shorelist.net
+DTSTAMP:20261225T000000Z
+DTSTART:20270424T150000Z
+SUMMARY:Hidden Battleship Tour
+LOCATION:Battleship North Carolina\, Wilmington\, NC
+DESCRIPTION:Confirm details with the organizer: https://events.dncr.nc.gov/event/hidden-battleship-tour-9482
+URL:https://events.dncr.nc.gov/event/hidden-battleship-tour-9482
+END:VEVENT
+END:VCALENDAR

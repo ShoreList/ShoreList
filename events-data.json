@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "events": [
   {
    "id": "rooted-in-memory-the-gullah-geechee-visi-2026-06-19",
@@ -508,6 +508,20 @@
    "sourceUrl": "https://cameronartmuseum.org/event/jazz-at-cam-james-fernando-trio/",
    "via": "Cameron Art Museum events calendar",
    "time": "7:00 PM"
+  },
+  {
+   "id": "battleship-tag-localist-com-2008-EventI-37c72136-2027-04-24",
+   "title": "Hidden Battleship Tour",
+   "start": "2027-04-24",
+   "end": "2027-04-24",
+   "venue": "Battleship North Carolina",
+   "area": "Greater Wilmington",
+   "cat": "History",
+   "url": "https://events.dncr.nc.gov/event/hidden-battleship-tour-9482",
+   "source": "battleship",
+   "sourceUrl": "https://events.dncr.nc.gov/event/hidden-battleship-tour-9482",
+   "via": "NC DNCR events calendar: Battleship North Carolina",
+   "time": "11:00 AM"
   }
  ]
 }
