@@ -87,6 +87,48 @@ try{
       assert.ok(marketing.cleared&&marketing.checkboxReset,'successful request clears personal input');
       assert.equal(marketing.tracked,1,'shore-plus generate_lead listener still receives sl:shop-signup-complete');
       console.log('MARKETING_PASS '+JSON.stringify({count:marketing.count,explicitConsent:true,honestCopy:true}));
+      await page.evaluate(() => {
+        const handle = 'test-refresh-item';
+        localStorage.setItem('slBag', JSON.stringify([
+          { id: '1234', handle, qty: 1, price: 79, name: 'Test crewneck' },
+          { id: '48825679806548', handle: 'waterproof-floating-backpack-dry-bag-ocean-blue', qty: 1, price: 99.99, name: 'Ocean Blue backpack' }
+        ]));
+        const fetchProduct = window.fetch;
+        const priceUpdate = new Promise(resolve => { window.releaseBagPriceUpdate = resolve; });
+        window.fetch = (url, options) => String(url).includes('shop-product?handle=' + handle)
+          ? priceUpdate
+          : fetchProduct(url, options);
+      });
+      await page.click('nav button.sl-bag');
+      await page.click('.slbag-gift summary');
+      await page.$eval('#slbagGiftNote', note => {
+        note.focus();
+        note.value = '\nMock gift note';
+        note.dispatchEvent(new Event('input', { bubbles: true }));
+        note.setSelectionRange(2, 6, 'forward');
+      });
+      await page.evaluate(() => window.releaseBagPriceUpdate({
+        ok: true,
+        json: async () => ({ variants: [{ id: '1234', price: 80, available: true }] })
+      }));
+      await page.waitForFunction(() => document.querySelector('.slbag-sum')?.textContent.includes('$179.99'));
+      const giftAfterRefresh = await page.$eval('#slbagGiftNote', note => ({
+        open: note.closest('details').open,
+        focused: document.activeElement === note,
+        value: note.value,
+        selection: [note.selectionStart, note.selectionEnd, note.selectionDirection],
+        checkoutPath: new URL(document.querySelector('#slbagPay').href).pathname
+      }));
+      assert.deepEqual(giftAfterRefresh, {
+        open: true, focused: true, value: '\nMock gift note', selection: [2, 6, 'forward'], checkoutPath: '/cart/1234:1,48825679806548:1'
+      }, 'a passive price update preserves gift editing and updates the bag');
+      const timingText = await page.$eval('#slbagPay', link => document.getElementById(link.getAttribute('aria-describedby'))?.textContent);
+      assert.match(timingText, /Ocean Blue backpack.*preorder only.*ship date unconfirmed/);
+      await page.click('.slbag-line:nth-child(2) button.rm');
+      assert.equal(await page.$('#slbagOceanBlueTiming'), null, 'removing Ocean Blue removes its checkout timing');
+      assert.equal(await page.$eval('#slbagPay', link => new URL(link.href).pathname), '/cart/1234:1');
+
+      await page.keyboard.press('Escape');
     }
     await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
     await new Promise(resolve=>setTimeout(resolve,90));

@@ -551,7 +551,7 @@
         return true;
       });
     });
-    if (changed && drawer.open) paintDrawer();
+    if (changed && drawer.open) paintRefreshedDrawer();
   }
   function refresh() {
     variantWait.then(function (book) {
@@ -585,7 +585,7 @@
               return true;
             });
           });
-          if (changed && drawer.open) { paintDrawer(); }
+          if (changed && drawer.open) paintRefreshedDrawer();
         })
         .catch(function () { /* offline or function down: keep the bag as it is */ });
       });
@@ -622,23 +622,27 @@
   /* ---------- drawer ---------- */
   function giftHtml() {
     loadGift();
+    // HTML removes the first newline inside a textarea. Leave the saved note intact.
     return '<details class="slbag-gift"' + (gift.on ? ' open' : '') + '><summary>Sending it as a gift?</summary>' +
       '<label class="slbag-gchk"><input type="checkbox" id="slbagGiftOn"' + (gift.on ? ' checked' : '') + '/> This order is a gift</label>' +
       '<label class="slbag-glbl" for="slbagGiftNote">Gift note <span>(optional, up to ' + GIFT_MAX + ' characters)</span></label>' +
-      '<textarea id="slbagGiftNote" maxlength="' + GIFT_MAX + '" rows="3" placeholder="Merry Christmas from the beach. Love, Sam">' + esc(gift.note) + '</textarea>' +
+      '<textarea id="slbagGiftNote" maxlength="' + GIFT_MAX + '" rows="3" placeholder="Merry Christmas from the beach. Love, Sam">\n' + esc(gift.note) + '</textarea>' +
       '<p class="slbag-note">We save it on your order and mark the order as a gift. Makers print their own packing slips, so the note may not be printed in the box. Ship to the recipient\'s address at checkout.</p></details>';
   }
   function shopHtml() {
     var sl = shopLines(); if (!sl.length) return '';
     var gone = sl.some(function (l) { return l.gone; }), n = buyable().reduce(function (a, l) { return a + l.qty; }, 0);
     var solo = !outLines().length && !goodsLines().length;
+    var oceanBlue = sl.some(function (l) { return !l.gone && String(l.id) === '48825679806548'; });
     return '<section class="slbag-grp" aria-label="ShoreList Shop">' + (solo ? '' : '<h4>ShoreList Shop</h4><p class="slbag-gsub">These pieces check out together in one secure checkout.</p>') + '<ul class="slbag-lines">' + sl.map(function (l) {
       var k = bag.indexOf(l);
       return '<li class="slbag-line">' + (l.img ? '<img alt="" src="' + esc(l.img) + '"/>' : '') + '<div><strong>' + esc(l.name) + '</strong><span>' + esc(l.variant || '') + '</span>' +
         (l.gone ? '<span class="warn">No longer available</span>' : (l.moved ? '<span>Price updated to ' + money(l.price) + '</span>' : '')) +
         '<div class="slbag-qty">' + (l.gone ? '' : '<button type="button" data-d="-1" data-k="' + k + '" aria-label="One fewer">&minus;</button><b>' + l.qty + '</b><button type="button" data-d="1" data-k="' + k + '" aria-label="One more">+</button>') + '<button type="button" class="rm" data-rm="' + k + '">Remove</button></div></div><b>' + (l.gone ? '' : money(l.price * l.qty)) + '</b></li>';
     }).join('') + '</ul>' +
-      (n ? '<div class="slbag-sum"><span>Subtotal</span><span>' + money(total()) + '</span></div>' + freeShipLine(total()) + setLines() + giftHtml() + '<a class="slbag-go" id="slbagPay" href="' + esc(checkoutUrl()) + '">Checkout</a><p class="slbag-note">Secure checkout by Shopify. Free US standard shipping on orders $75+; tax and any shipping are added there before you pay.</p>' : '<p class="slbag-note">Nothing here can be checked out right now. Remove the unavailable pieces to continue.</p>') +
+      (n ? '<div class="slbag-sum"><span>Subtotal</span><span>' + money(total()) + '</span></div>' + freeShipLine(total()) + setLines() + giftHtml() +
+        (oceanBlue ? '<p class="slbag-note" id="slbagOceanBlueTiming">Ocean Blue backpack: Dry Pocket lists it for preorder only, with restock expected at the end of December. ShoreList ship date unconfirmed.</p>' : '') +
+        '<a class="slbag-go" id="slbagPay"' + (oceanBlue ? ' aria-describedby="slbagOceanBlueTiming"' : '') + ' href="' + esc(checkoutUrl()) + '">Checkout</a><p class="slbag-note">Secure checkout by Shopify. Free US standard shipping on orders $75+; tax and any shipping are added there before you pay.</p>' : '<p class="slbag-note">Nothing here can be checked out right now. Remove the unavailable pieces to continue.</p>') +
       (gone ? '<button type="button" class="slbag-go ghost" data-gone="1">Remove unavailable pieces</button>' : '') + '</section>';
   }
   function goodsHtml() {
@@ -667,6 +671,29 @@
       (groups > 1 ? '<p class="slbag-two">Your bag has pieces from ' + (groups === 2 ? 'two' : 'three') + ' stores. They check out separately and can arrive separately.</p>' : '') +
       goodsHtml() + shopHtml() + outHtml() +
       preBlock(bag.map(function (l) { return l.name; }).filter(wearable).join(' '), true) + '</div>';
+  }
+  function paintRefreshedDrawer() {
+    var giftDetails = drawer.querySelector('.slbag-gift');
+    var active = document.activeElement;
+    var editingGift = giftDetails && active && giftDetails.contains(active);
+    var expanded = giftDetails && giftDetails.open;
+    var selection = editingGift && active.id === 'slbagGiftNote' && [active.selectionStart, active.selectionEnd, active.selectionDirection];
+    var noteScrollTop = selection && active.scrollTop;
+    var scroller = drawer.querySelector('.slbag-scroll');
+    var scrollTop = scroller && scroller.scrollTop;
+    paintDrawer();
+    var updated = drawer.querySelector('.slbag-gift');
+    if (giftDetails && updated) updated.open = expanded;
+    scroller = drawer.querySelector('.slbag-scroll');
+    if (scroller) scroller.scrollTop = scrollTop || 0;
+    if (editingGift) {
+      var target = updated && (active.id ? document.getElementById(active.id) : updated.querySelector('summary'));
+      (target || drawer.querySelector('.slbag-x')).focus({ preventScroll: true });
+      if (target && selection) {
+        target.setSelectionRange(selection[0], selection[1], selection[2]);
+        target.scrollTop = noteScrollTop;
+      }
+    }
   }
   /* the drawer was rebuilt: put focus back on the same control, or on Close if its line is gone */
   function refocus(sel) { var el = sel ? drawer.querySelector(sel) : null; (el || drawer.querySelector('.slbag-x')).focus(); }
@@ -734,7 +761,7 @@
       .catch(function () { var m3 = drawer.querySelector('#slbagGoodsMsg'); if (m3) m3.textContent = 'We could not reach checkout. Check your connection and try again.'; btnEl.disabled = false; });
   }
   /* A change in another tab shows up here without a reload. */
-  window.addEventListener('storage', function (e) { if (e.key !== KEY && e.key !== null) return; load(); paintBtn(); if (drawer.open) paintDrawer(); });
+  window.addEventListener('storage', function (e) { if (e.key !== KEY && e.key !== null) return; load(); paintBtn(); if (drawer.open) paintRefreshedDrawer(); });
 
   /* ---------- take over buy clicks for Shopify products ---------- */
   document.addEventListener('click', function (e) {
