@@ -37,12 +37,13 @@ function fixture(options = {}) {
   }
   const motion = { calls: 0, cancelled: 0 };
   const elements = {};
-  ['hero', 'deck-ask', 'deck-q', 'deck-results', 'deck-answers', 'deck-back', 'deck-answer-title', 'deck-reply', 'deck-note', 'deck-status', 'submit'].forEach(id => { elements[id] = new Element(); elements[id].id = id; });
+  ['hero', 'deck-ask', 'deck-q', 'deck-fallback', 'deck-results', 'deck-answers', 'deck-back', 'deck-answer-title', 'deck-reply', 'deck-note', 'deck-status', 'submit'].forEach(id => { elements[id] = new Element(); elements[id].id = id; });
   elements['deck-answers'].hidden = true;
+  elements['deck-ask'].hidden = true;
   elements.submit.setAttribute('aria-expanded', 'false');
   const requests = [];
   let intersectionCallback;
-  doc = { body: new Element('body'), activeElement: null, listeners: {}, getElementById: id => elements[id] || null, querySelector: () => null, querySelectorAll: () => [], createElement: tag => new Element(tag), createTextNode: text => ({ textContent: text }), addEventListener(name, fn) { this.listeners[name] = fn; } };
+  doc = { body: new Element('body'), activeElement: options.fallbackFocused ? elements['deck-fallback'] : null, listeners: {}, getElementById: id => elements[id] || null, querySelector: () => null, querySelectorAll: () => [], createElement: tag => new Element(tag), createTextNode: text => ({ textContent: text }), addEventListener(name, fn) { this.listeners[name] = fn; } };
   const win = { document: doc, CoastalKnowledge: options.knowledge || knowledge, matchMedia: () => ({ matches: !!options.reduce }) };
   if (options.observer) win.IntersectionObserver = class { constructor(callback) { intersectionCallback = callback; } observe() {} };
   const context = { window: win, document: doc, matchMedia: win.matchMedia, Date, Intl, console, setTimeout() {}, clearTimeout() {}, fetch(url) { requests.push(url); return Promise.resolve({ ok: true, json: () => Promise.resolve({ events: [] }) }); } };
@@ -64,15 +65,16 @@ function fixture(options = {}) {
   return { elements, document: doc, window: win, requests, motion, submit, cards, links, intersect: entries => intersectionCallback(entries) };
 }
 
-test('Paid guide tile shows its original cover without dimming, cropping, or changing offer', () => {
-  const css = fs.readFileSync(path.join(root, 'luxury-home.css'), 'utf8');
-  const coverRule = /\.tile-pdf \.tile-photo\{inset:0 0 auto auto;[^}]+\}/;
-  const inline = html.match(coverRule)?.[0];
-  assert.ok(inline);
-  assert.equal(css.match(coverRule)?.[0], inline);
-  assert.match(inline, /object-fit:contain/);
-  assert.doesNotMatch(inline, /brightness/);
-  assert.match(html, /class="launch-tile tile-pdf" href="\/guides">[\s\S]{0,450}<img class="tile-photo" src="\/img\/guides\/beach-day-field-guide\.webp"[^>]+>[\s\S]{0,500}\$14 Field Guides[\s\S]{0,80}3 Guides for \$35/);
+test('Search enhancement replaces the browse link and retains keyboard focus', () => {
+  const f = fixture({ fallbackFocused: true });
+  assert.equal(f.elements['deck-fallback'].hidden, true);
+  assert.equal(f.elements['deck-ask'].hidden, false);
+  assert.equal(f.document.activeElement.id, 'deck-q');
+});
+
+test('Field guides stay reachable without repeating offers on the homepage', () => {
+  assert.match(html, /<a href="\/guides">Field guides<\/a>/);
+  assert.doesNotMatch(html, /tile-pdf|3 Guides for \$35/);
 });
 
 const routes = [
@@ -187,27 +189,38 @@ test('Requested results move into reading position without animated scrolling', 
   assert.equal(f.elements['deck-answers'].scrollSettings.block, 'start');
   assert.equal(f.elements['deck-answers'].scrollSettings.behavior, 'instant');
 });
-test('Native fallback, real suggestion links and revenue CTAs remain', () => {
-  assert.match(html, /id="deck-ask" action="\/planner" method="get"/);
-  assert.match(html, /class="btn-shop" href="\/shop"/);
-  assert.match(html, /class="btn-plan" href="#book"/);
-  assert.match(html, /href="\/shop#gift-card"><svg[^]*?<\/svg>Gift Cards<\/a>/);
-  assert.match(html, /href="\/wilmington-weather" data-deck=/);
+test('Homepage keeps native search and direct links to the main visitor journeys', () => {
+  assert.match(html, /id="deck-ask" action="\/guide" method="get" hidden/);
+  assert.match(html, /id="deck-fallback" href="\/guide">Browse local guides/);
+  assert.doesNotMatch(html, /id="deck-q"[^>]*name=/);
+  assert.match(html, /class="btn-plan hero-link" href="#book"/);
+  for (const href of ['/shop', '/shop#gift-card', '/events', '/wilmington-weather', '/things-to-do', '/shore-picks']) {
+    assert.ok(html.includes(`href="${href}"`), href);
+  }
   assert.ok(!html.includes('Ask Wilmington anything'));
 });
-test('Existing product imagery and shared knowledge engine remain external to the repair', () => {
-  assert.match(html, /src="\/coastal-knowledge\.js"|'\/coastal-knowledge\.js'/);
-  assert.match(html, /\/assets\/hero\/home-wb-aerial-1920\.avif/);
+
+test('Homepage devotes the hero to one search and uses the approved print artwork below it', () => {
+  const hero = html.match(/<section class="lux-hero"[^]*?<\/section>/)[0];
+  assert.equal((hero.match(/<form\b/g) || []).length, 1);
+  assert.doesNotMatch(hero, /lux-dock|lux-chips|hero-hud/);
+  assert.match(html, /class="shop-art" href="\/shop\/products\/wrightsville-beach-sailfish-framed-art-print"/);
+  assert.match(html, /\/img\/shop\/shorelist-print-sailfish-505-6814aa48\.avif/);
+  assert.match(html, /\/img\/shop\/shorelist-print-sailfish-505-d750ba24\.webp/);
+  assert.match(html, /'\/coastal-knowledge\.js'/);
 });
-test('Homepage shop photos ask Shopify for sized copies, not 2048px originals', () => {
-  const merch = (html.match(/<a class="merch"[^>]*><img [^>]*>/g) || []).filter((t) => t.includes("cdn.shopify.com"));
-  assert.ok(merch.length >= 9, 'merch cards found');
-  for (const tag of merch) {
-    assert.match(tag, /src="https:\/\/cdn\.shopify\.com\/[^"]*[?&](amp;)?width=640"/, tag);
-    assert.match(tag, /srcset="[^"]*width=400 400w, [^"]*width=640 640w, [^"]*width=960 960w"/, tag);
-    assert.match(tag, /sizes="\(min-width: 1025px\) 33vw/, tag);
+
+test('The homepage tour has native destinations and loads individual scene images on demand', () => {
+  const topics = [['explore', '#guides'], ['events', '/events'], ['things', '/things-to-do'],
+    ['stay', '/where-to-stay'], ['dine', '/shore-picks'], ['shop', '/shop'], ['business', '/business']];
+  for (const [name, href] of topics) {
+    assert.ok(html.includes(`href="${href}" data-scene="${name}"`), name);
+    assert.ok(html.includes(`id="scene-${name}"`), name);
   }
-  assert.match(html, /class="tile-photo" src="[^"]*180126218099143496_2048_1200x\.jpg\?v=1795318122&amp;width=640"/);
+  const images = Array.from(html.matchAll(/data-src="(\/img\/[^"]+)" data-srcset=/g), match => match[1]);
+  assert.equal(images.length, topics.length - 1);
+  for (const image of images) assert.ok(fs.existsSync(path.join(root, image)), image);
+  assert.match(html, /id="hero-play" type="button" aria-label="Play homepage tour" hidden/);
 });
 
 test('Homepage hero is a real, credited Wrightsville Beach photo', () => {
@@ -247,6 +260,9 @@ test('Tonight card drops events that have ended and falls back to tomorrow', () 
   const noneTimed = ev.filter(e => e.title === 'Exhibit');
   assert.equal(pickTonight(noneTimed, '2026-12-14', '2026-12-15', at(15, 0)).e.title, 'Exhibit');
   assert.equal(pickTonight([{ title: 'Over', start: '2026-12-13', end: '2026-12-13', time: '7:00 PM' }], '2026-12-14', '2026-12-15', at(12, 0)), null);
+  const soldOut = { title: 'Sold-out show', start: '2026-12-14', time: '12:30 PM', tickets: 'Sold out' };
+  assert.equal(pickTonight([soldOut, ...ev], '2026-12-14', '2026-12-15', at(12, 0)).e.title, 'Lights show');
+  assert.equal(pickTonight([soldOut], '2026-12-14', '2026-12-15', at(12, 0)), null);
 });
 const failed = checks.filter(x => !x.pass);
 console.log(JSON.stringify({ suite: 'home-discovery', method: 'actual runtime in isolated DOM-model fixture; full browser review separate', network: 'mocked existing event-feed read; search module and CSS simulated locally, no query requests', passed: checks.length - failed.length, failed: failed.length, checks }, null, 2));
