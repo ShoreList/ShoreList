@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { answer, intent, tokens } from '../www/js/ask.js';
+import { answer, intent, tokens, serverAnswer } from '../www/js/ask.js';
 
 const index = JSON.parse(readFileSync(new URL('../../search-index.json', import.meta.url)));
 const feed = {
@@ -42,4 +42,25 @@ test('search finds real listings and never invents', () => {
   const none = answer('zzqx unicorn submarine', { feed, index });
   assert.equal(none.items.length, 0);
   assert.equal(none.source, 'From ShoreList listings');
+});
+
+
+test('serverAnswer keeps the label as sent and maps items to cards', () => {
+  const s = serverAnswer({ mode: 'ai', label: 'AI answer by Claude (Anthropic).', text: ' Try the museum. ', items: [
+    { id: 'cameron-art-museum', name: 'Cameron Art Museum', area: 'Greater Wilmington', url: '/landmarks/cam', rating: { count: 3, average: 4.67 } },
+    { id: 'x', name: 'Elsewhere', website: 'https://example.com/a' },
+    { id: 'y', name: 'Bad link', website: 'javascript:alert(1)' },
+  ] }, { known: new Set(['cameron-art-museum']) });
+  assert.equal(s.label, 'AI answer by Claude (Anthropic).');
+  assert.equal(s.text, 'Try the museum.');
+  assert.deepEqual(s.items[0], { title: 'Cameron Art Museum', sub: 'Greater Wilmington · 4.7 stars', url: 'https://shorelist.net/landmarks/cam', place: 'cameron-art-museum' });
+  assert.equal(s.items[1].url, 'https://example.com/a');
+  assert.equal(s.items[2].url, 'https://shorelist.net');
+});
+
+test('serverAnswer refuses malformed or error replies', () => {
+  assert.equal(serverAnswer(null), null);
+  assert.equal(serverAnswer({ error: 'Too many questions' }), null);
+  assert.equal(serverAnswer({ text: 'x', items: [] }), null);
+  assert.equal(serverAnswer({ text: '', label: 'l', items: [] }), null);
 });
