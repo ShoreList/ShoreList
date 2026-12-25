@@ -76,6 +76,7 @@ const keep = new Set();
 
 function page(i) {
   const handle = handleOf(i.url);
+  const purchaseHold = i.house && i.purchaseHold === true;
   const seo = seoProducts[handle] || {};
   const SHORT_TITLE = {
     'wrightsville-beach-blue-crab-embroidered-crewneck': 'Blue Crab Crewneck, Wrightsville Beach NC | ShoreList',
@@ -138,11 +139,11 @@ function page(i) {
     name: plain(i.name),
     image: i.img,
     description: metaText,
-    brand: { '@type': 'Brand', name: i.house && makerOf(i) ? makerOf(i) : 'ShoreList' },
+    ...(purchaseHold ? {} : { brand: { '@type': 'Brand', name: i.house && makerOf(i) ? makerOf(i) : 'ShoreList' } }),
     url: canon,
-    offers: offer,
+    ...(purchaseHold ? {} : { offers: offer }),
   };
-  const facts = (i.house && makerOf(i) ? [['Maker', makerOf(i)]] : []).concat(Array.isArray(i.facts) ? i.facts.filter((f) => Array.isArray(f) && f[0] && f[1]) : []);
+  const facts = (!purchaseHold && i.house && makerOf(i) ? [['Maker', makerOf(i)]] : []).concat(Array.isArray(i.facts) ? i.facts.filter((f) => Array.isArray(f) && f[0] && f[1]) : []);
   const factHtml = facts.length
     ? `<dl class="tp-facts">${facts.map(([k, v]) => `<div><dt>${esc(plain(k))}</dt><dd>${esc(plain(v))}</dd></div>`).join('')}</dl>`
     : '';
@@ -333,18 +334,20 @@ window.addEventListener('load',function(){
 <div class="pp-gal">
 <div class="pp-main"><img id="ppImg" src="${esc(sized(pics[0].src, 1200))}" alt="${esc(plain(pics[0].alt || i.alt || i.name))}"${i.house ? lookAttr(pics[0]) : ''} width="800" height="1000" fetchpriority="high" decoding="async"/></div>
 ${thumbHtml}
-${aiNote}
+${purchaseHold ? '<p class="pp-ai">The listing photos do not confirm which color would ship.</p>' : aiNote}
 </div>
 <div class="pp-buy">
 <p class="pp-town">${esc(i.house && rooms.get(i.room) ? 'Gear and Home: ' + rooms.get(i.room).name : townName)}</p>
 <h1>${esc(plain(i.name))}</h1>
-<p class="pp-price" id="ppPrice">${shown}</p>
+${purchaseHold ? `${i.meta ? `<p class="pp-lede">${esc(plain(i.meta))}</p>` : ''}
+<p><strong>Ordering paused.</strong> We’re checking which stripe color ships with each option.</p>
+<p class="pp-pick"><a class="nav-book" href="${HOUSE_URL}">Browse Gear and Home</a></p>` : `<p class="pp-price" id="ppPrice">${shown}</p>
 ${price >= FREE_SHIP && !i.digital ? '<p class="pp-free">Free US shipping</p>\n' : ''}${i.meta ? `<p class="pp-lede">${esc(plain(i.meta))}</p>` : ''}
 <div class="pp-pick" data-slbag-pick data-handle="${esc(handle)}" data-name="${esc(plain(i.name))}" data-img="${esc(i.img)}">
 ${optionHtml}
 ${pairAboveButton ? `<div class="pp-pair">${pairHtml}</div>\n` : ''}<p><a class="nav-book buy" href="${esc(buy)}" data-handle="${esc(handle)}" rel="noopener">${esc(buyLabel)}</a></p>
 </div>
-${shipHtml}
+${shipHtml}`}
 ${factHtml}
 <p class="pp-help">Questions? Email <a href="mailto:rj@shorelist.net">rj@shorelist.net</a>. See <a href="/shipping-returns">delivery and returns</a>.</p>
 </div>
