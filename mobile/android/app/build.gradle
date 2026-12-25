@@ -13,7 +13,8 @@ android {
     defaultConfig {
         applicationId "net.shorelist.app"
         minSdkVersion rootProject.ext.minSdkVersion
-        versionCode 1
+        // Phone and watch share one id on Play, so their version codes differ by one.
+        versionCode((System.getenv("SHORE_BUILD") ?: "0").toInteger() * 10 + 10)
         versionName "1.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
@@ -22,8 +23,20 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    // Release signing comes only from CI secrets (the mobile-release workflow); local builds stay unsigned.
+    signingConfigs {
+        release {
+            if (System.getenv("SHORE_KEYSTORE")) {
+                storeFile file(System.getenv("SHORE_KEYSTORE"))
+                storePassword System.getenv("SHORE_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("SHORE_KEY_ALIAS")
+                keyPassword System.getenv("SHORE_KEY_PASSWORD")
+            }
+        }
+    }
     buildTypes {
         release {
+            if (System.getenv("SHORE_KEYSTORE")) signingConfig signingConfigs.release
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }

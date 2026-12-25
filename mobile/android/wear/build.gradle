@@ -9,8 +9,25 @@ android {
         applicationId "net.shorelist.app"
         minSdkVersion 30
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
+        // Phone and watch share one id on Play, so their version codes differ by one.
+        versionCode((System.getenv("SHORE_BUILD") ?: "0").toInteger() * 10 + 11)
         versionName "1.0"
+    }
+    // Release signing comes only from CI secrets (the mobile-release workflow); local builds stay unsigned.
+    signingConfigs {
+        release {
+            if (System.getenv("SHORE_KEYSTORE")) {
+                storeFile file(System.getenv("SHORE_KEYSTORE"))
+                storePassword System.getenv("SHORE_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("SHORE_KEY_ALIAS")
+                keyPassword System.getenv("SHORE_KEY_PASSWORD")
+            }
+        }
+    }
+    buildTypes {
+        release {
+            if (System.getenv("SHORE_KEYSTORE")) signingConfig signingConfigs.release
+        }
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_21

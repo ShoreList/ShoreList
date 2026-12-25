@@ -1,0 +1,84 @@
+name: store-screenshots
+# App Store screenshots at the sizes Apple asks for: 6.9" iPhone (Pro Max) and 13" iPad,
+# light mode, clean 9:41 status bar, framed with a headline. Output goes in mobile/fastlane/screenshots/en-US,
+# the folder fastlane deliver uploads. No signing and no secrets.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ['.github/workflows/store-screenshots.yml', 'mobile/scripts/frame-store-shots.py']
+permissions:
+  contents: read
+jobs:
+  shots:
+    runs-on: macos-latest
+    defaults: { run: { working-directory: mobile } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: brew install xcodegen
+      - run: npm ci
+      - run: npm run assets
+      - run: npx cap sync ios
+      - run: xcodegen generate --spec ios/App/project.yml
+      - name: Build for the simulator (unsigned)
+        shell: bash
+        run: |
+          xcodebuild -project ios/App/App.xcodeproj -scheme App \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -n 20
+          test ${PIPESTATUS[0]} -eq 0
+      - name: Shoot the store screenshots
+        shell: bash
+        run: |
+          set -euo pipefail
+          OUT=shots-raw
+          mkdir -p "$OUT"
+          APP=build/Build/Products/Debug-iphonesimulator/App.app
+          pick() {
+            xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; p=[x for r in sorted(d, reverse=True) if 'iOS' in r for x in d[r] if x['name'].startswith('$1')]; m=[x for x in p if '$2' in x['name']]; print((m or p)[0]['udid'])"
+          }
+          prep() {
+            xcrun simctl boot "$1"
+            xcrun simctl bootstatus "$1" -b
+            xcrun simctl status_bar "$1" override --time 9:41 --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100
+            xcrun simctl ui "$1" appearance light
+            xcrun simctl install "$1" "$APP"
+            TRIP_DATE=$(date -v+3d +%F)
+            xcrun simctl spawn "$1" defaults write net.shorelist.app CapacitorStorage.trips -string "[{\"session\":\"cs_test_shot0001\",\"url\":\"https://checkout.stripe.com/c/pay/cs_test_shot0001\",\"tour\":\"wwt-original\",\"place\":\"wilmington-walking-tours\",\"date\":\"$TRIP_DATE\",\"slot\":\"10:00 AM\",\"party\":2,\"at\":0,\"paid\":true,\"amount\":5350}]"
+            # First launch on a fresh simulator is slow; warm it up before the shots.
+            xcrun simctl launch "$1" net.shorelist.app
+            sleep 20
+          }
+          tab() { xcrun simctl launch --terminate-running-process "$1" net.shorelist.app ${2:+-ShoreTab "$2"}; sleep 9; xcrun simctl io "$1" screenshot "$OUT/$3.png"; }
+          url() { xcrun simctl launch --terminate-running-process "$1" net.shorelist.app -ShoreOpen "shorelist://$2"; sleep 11; xcrun simctl io "$1" screenshot "$OUT/$3.png"; }
+          shoot() {
+            D=$1; P=$2
+            tab "$D" "" "${P}_01_today"
+            url "$D" "search?q=rainy%20day%20ideas%20for%20kids" "${P}_02_ask"
+            url "$D" "book?tour=wwt-original&place=wilmington-walking-tours" "${P}_03_book"
+            url "$D" "trip?session=cs_test_shot0001" "${P}_04_booked"
+            tab "$D" explore "${P}_05_explore"
+            xcrun simctl ui "$D" appearance dark
+            tab "$D" "" "${P}_06_today-dark"
+            xcrun simctl shutdown "$D" || true
+          }
+          PHONE=$(pick iPhone "Pro Max"); prep "$PHONE"; shoot "$PHONE" iphone69
+          IPAD=$(pick "iPad Pro" 13); prep "$IPAD"; shoot "$IPAD" ipad13
+          python3 -m venv /tmp/frame && /tmp/frame/bin/pip install -q pillow fonttools brotli
+          /tmp/frame/bin/python -I scripts/frame-store-shots.py "$OUT" fastlane/screenshots/en-US www/fonts
+          OUT=fastlane/screenshots/en-US
+          for f in "$OUT"/*.png; do echo "$(basename "$f") $(sips -g pixelWidth -g pixelHeight "$f" | awk '/pixel/{printf "%s ", $2}')"; done
+          # Small JPEG copies in the log, for reviewers who can't fetch artifacts.
+          mkdir -p small
+          for f in "$OUT"/*.png; do
+            j="small/$(basename "${f%.png}").jpg"
+            sips -s format jpeg -s formatOptions 70 --resampleWidth 540 "$f" --out "$j" >/dev/null
+            echo "SHOT $j $(base64 -i "$j" | tr -d '\n')"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: app-store-screenshots
+          path: mobile/fastlane/screenshots/
+          if-no-files-found: ignore

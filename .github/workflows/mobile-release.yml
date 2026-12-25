@@ -1,0 +1,96 @@
+name: mobile-release
+# Signed store builds, run by hand from the Actions tab. Every key comes from repository
+# secrets (see mobile/STORE.md). Nothing here submits an app for review.
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: What to send
+        type: choice
+        options: [ios-testflight, ios-listing, android-internal, android-wear]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: mobile-release-${{ inputs.target }}
+jobs:
+  ios:
+    if: startsWith(inputs.target, 'ios-')
+    runs-on: macos-latest
+    defaults: { run: { working-directory: mobile } }
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      SHORE_BUILD: ${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - name: App Store Connect key to a temporary file
+        shell: bash
+        env: { ASC_KEY_P8: '${{ secrets.ASC_KEY_P8 }}' }
+        run: |
+          test -n "$ASC_KEY_ID" && test -n "$ASC_ISSUER_ID" && test -n "$ASC_KEY_P8" || { echo "::error::App Store Connect secrets are not set yet (mobile/STORE.md, step 2)"; exit 1; }
+          printf '%s' "$ASC_KEY_P8" | base64 --decode > "$RUNNER_TEMP/AuthKey.p8"
+          echo "ASC_KEY_PATH=$RUNNER_TEMP/AuthKey.p8" >> "$GITHUB_ENV"
+      - run: brew install xcodegen
+      - run: npm ci
+      - run: npm run assets
+      - run: npx cap sync ios
+      - run: xcodegen generate --spec ios/App/project.yml
+      - if: inputs.target == 'ios-testflight'
+        run: fastlane ios beta
+      - if: inputs.target == 'ios-listing'
+        name: Latest approved store screenshots (from the store-screenshots workflow)
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          RUN=$(gh run list -R "$GITHUB_REPOSITORY" --workflow store-screenshots.yml --branch main --status success -L 1 --json databaseId --jq '.[0].databaseId')
+          test -n "$RUN" || { echo "::error::Run the store-screenshots workflow on main first"; exit 1; }
+          gh run download "$RUN" -R "$GITHUB_REPOSITORY" --name app-store-screenshots --dir fastlane/screenshots
+          ls fastlane/screenshots/en-US | wc -l
+      - if: inputs.target == 'ios-listing'
+        run: fastlane ios listing
+      - if: always()
+        run: rm -f "$RUNNER_TEMP/AuthKey.p8"
+  android:
+    if: startsWith(inputs.target, 'android-')
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: mobile } }
+    env:
+      SHORE_BUILD: ${{ github.run_number }}
+      SHORE_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      SHORE_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      SHORE_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+      PLAY_JSON_KEY: ${{ secrets.PLAY_JSON_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: ruby/setup-ruby@v1
+        with: { ruby-version: '3.3' }
+      - name: Upload keystore to a temporary file
+        shell: bash
+        env: { KEYSTORE_B64: '${{ secrets.ANDROID_KEYSTORE_B64 }}' }
+        run: |
+          test -n "$KEYSTORE_B64" && test -n "$SHORE_KEYSTORE_PASSWORD" || { echo "::error::Android signing secrets are not set yet (mobile/STORE.md, step 4)"; exit 1; }
+          printf '%s' "$KEYSTORE_B64" | base64 --decode > "$RUNNER_TEMP/upload.jks"
+          echo "SHORE_KEYSTORE=$RUNNER_TEMP/upload.jks" >> "$GITHUB_ENV"
+      - run: npm ci
+      - run: npm run assets
+      - run: npx cap sync android
+      - run: ./gradlew ${{ inputs.target == 'android-wear' && ':wear:bundleRelease' || ':app:bundleRelease' }} --no-daemon
+        working-directory: mobile/android
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shorelist-${{ inputs.target }}-${{ github.run_number }}
+          path: mobile/android/*/build/outputs/bundle/release/*.aab
+          retention-days: 30
+      - name: Send to Play (skipped until the Play service account secret exists)
+        if: env.PLAY_JSON_KEY != ''
+        run: |
+          gem install fastlane --no-document --quiet
+          fastlane android ${{ inputs.target == 'android-wear' && 'wear' || 'internal' }}
+      - if: always()
+        run: rm -f "$RUNNER_TEMP/upload.jks"
