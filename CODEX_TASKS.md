@@ -256,6 +256,9 @@ Evaluate a Shopify custom domain/checkout on a shorelist.net subdomain (L3). Nee
 - Owner: Grok/cursor/local-gift-guides-49e1
 - Files: `wilmington-nc-gifts.html`, `wrightsville-beach-souvenirs.html`, `wrightsville-beach-christmas-ornament.html`, `tools/build-local-gift-guides.mjs`. Not `shop.html` or `shop-catalog.json`.
 
+### T-gift-shelf-completeness Restore missing cards on Gifts and Coastal Home Décor
+- Owner: ChatGPT/root on `fix/gift-shelf-missing-cards`. Owns the category taxonomy, its regression tests and the two affected generated shelves. Generator and worker stay with existing writers.
+
 ### T-shop-lead-order Shop lead order
 - Owner: Grok/shop-merch/shop-lead-order
 - Files: `shop-catalog.json`, `shop.html`, `tools/build-shop-static.mjs`, `sw.js`, `CHANGELOG.md`. Lead the catalog and the shop's first row with the eight named pieces. Move the thirteen named goods to the end.

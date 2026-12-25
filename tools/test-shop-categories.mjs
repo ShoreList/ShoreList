@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { CATEGORIES, MIN, allPieces, kindOf, liveCategories } from './shop-categories.mjs';
+import { CATEGORIES, KINDS, MIN, allPieces, kindOf, liveCategories } from './shop-categories.mjs';
 
 const live = liveCategories();
 
@@ -37,4 +38,25 @@ test('seasonal sorting keeps cold-weather caps out of Summer', () => {
 
 test('a tea towel sorts as kitchen, not as a beach towel', () => {
   assert.equal(kindOf('Airlie Oak Tea Towel'), 'kitchen');
+});
+
+test('candles and small décor have a section, and unclassified pieces have a fallback', () => {
+  assert.equal(kindOf('Conch Republic Escape Travel Tin Candle'), 'candle');
+  assert.equal(kindOf('White Wood Sailboat Bookends, Pair'), 'accent');
+  assert.equal(kindOf('White Resin Coral Sculpture'), 'accent');
+  assert.equal(kindOf('Ceramic Display Weight'), 'other');
+  assert.ok(KINDS.some(([id]) => id === 'other'));
+});
+
+test('Gifts and Coastal Home Décor show each piece advertised in their structured lists', () => {
+  for (const slug of ['gifts', 'coastal-home-decor']) {
+    const html = readFileSync(new URL(`../shop/${slug}.html`, import.meta.url), 'utf8');
+    const cardUrls = [...html.matchAll(/href="([^"]+)" data-item-id=/g)].map(match => new URL(match[1], 'https://shorelist.net').href);
+    const metadata = [...html.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)]
+      .map(match => JSON.parse(match[1]))
+      .find(value => value['@type'] === 'CollectionPage').mainEntity;
+    const advertisedUrls = metadata.itemListElement.map(item => item.url);
+    assert.equal(cardUrls.length, metadata.numberOfItems, slug);
+    assert.deepEqual(cardUrls, advertisedUrls, slug);
+  }
 });
