@@ -219,8 +219,15 @@ test('Homepage hero is a real, credited Wrightsville Beach photo', () => {
   assert.match(html, /class="hero-photo"[^>]*srcset="\/img\/hero-mobile\/wb-banks\.webp 960w/);
   assert.match(html, /rel="preload" as="image" type="image\/avif"[^>]*wb-banks-1600\.avif/);
   assert.match(html, /class="hero-photo"[^>]*alt="Banks Channel and the pier at Wrightsville Beach under a blue sky"/);
-  assert.match(html, /class="lux-credit">[^<]*Photo: Gerry Dincher/);
+  assert.match(html, /class="lux-credit">Photo: <a href="https:\/\/commons\.wikimedia\.org\/wiki\/File:Banks_Channel_\(24123830773\)\.jpg"/);
+  assert.match(html, /Gerry Dincher/);
   assert.match(html, /creativecommons\.org\/licenses\/by-sa\/2\.0\//);
+  assert.match(html, /Andre Carrotflower/);
+  assert.match(html, /Melizabethi123/);
+  assert.match(html, /Greyfiveys/);
+  assert.match(html, /Peter H\. Dreyer/);
+  assert.match(html, /TampaThings\.com/);
+  assert.match(html, /Preview listing, no photograph yet/);
   assert.match(html, /og:image" content="https:\/\/shorelist\.net\/img\/hero\/wb-banks-1920\.webp"/);
   const fs = require('fs'), path = require('path');
   for (const f of ['img/hero-mobile/wb-banks.avif','img/hero-mobile/wb-banks.webp','img/hero/wb-banks-1600.avif','img/hero/wb-banks-1280.webp','img/hero/wb-banks-1920.webp']) {
