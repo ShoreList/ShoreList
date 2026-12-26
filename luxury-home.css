@@ -59,13 +59,18 @@ a{color:inherit}
 .dest-rail .sl-dest-card,.dest-card{flex:0 0 min(280px,78vw);scroll-snap-align:start;position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:320px;padding:0;overflow:hidden;border-radius:4px;text-decoration:none;color:#F4F1EA;background:#0E1F33;border:1px solid rgba(14,31,51,.08);box-shadow:0 12px 28px rgba(14,31,51,.08)}
 .dest-card img,.dest-rail .sl-dest-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .dest-card .dest-copy,.dest-rail .sl-dest-card .dest-copy{position:relative;z-index:1;display:flex;flex-direction:column;gap:8px;padding:18px;background:linear-gradient(180deg,rgba(14,31,51,0),rgba(14,31,51,.82))}
-.dest-card.no-photo,.dest-rail .sl-dest-card.no-photo{background:linear-gradient(165deg,#1b3a56,#0E1F33)}
+.dest-card.no-photo,.dest-rail .sl-dest-card.no-photo{background:linear-gradient(165deg,#1b3a56,#0E1F33);border-color:rgba(217,199,163,.45)}
+.dest-card.no-photo .dest-copy,.dest-rail .sl-dest-card.no-photo .dest-copy{background:none;min-height:100%;justify-content:flex-end}
+.dest-note{display:block;margin-top:4px;color:#D9C7A3;font-size:.78rem;letter-spacing:.04em}
 .dest-pill{align-self:flex-start;display:inline-flex;align-items:center;min-height:28px;padding:0 10px;border-radius:999px;background:rgba(244,241,234,.16);border:1px solid rgba(217,199,163,.5);color:#F4F1EA;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
 .dest-card b,.dest-rail .sl-dest-card b{display:block;margin:0;font-family:'Libre Caslon Display',Georgia,serif;font-size:1.55rem;font-weight:400;color:#F4F1EA}
 .dest-card span.dest-region,.dest-rail .sl-dest-card span.dest-region{display:block;margin:0;color:rgba(244,241,234,.88);font-size:.9rem;line-height:1.4}
 .dest-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}
 .dest-tools a{display:inline-flex;align-items:center;min-height:44px;color:#8A5A3B}
 .dest-credit{padding:0 48px 8px}
+.dest-credit ul{margin:8px 0 0;padding:0 0 0 18px}
+.dest-credit li{margin:0 0 6px;line-height:1.45}
+.dest-credit a{color:#8A5A3B}
 
 .band{padding:72px 48px;scroll-margin-top:88px}
 .band-h{margin:0 0 8px;font-family:'Libre Caslon Display',Georgia,serif;font-weight:400;font-size:clamp(2rem,4vw,3.2rem);letter-spacing:-.02em}

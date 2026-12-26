@@ -86,13 +86,18 @@ a{color:inherit}
 .dest-rail .sl-dest-card,.dest-card{flex:0 0 min(280px,78vw);scroll-snap-align:start;position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:320px;padding:0;overflow:hidden;border-radius:4px;text-decoration:none;color:#F4F1EA;background:#0E1F33;border:1px solid rgba(14,31,51,.08);box-shadow:0 12px 28px rgba(14,31,51,.08)}
 .dest-card img,.dest-rail .sl-dest-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .dest-card .dest-copy,.dest-rail .sl-dest-card .dest-copy{position:relative;z-index:1;display:flex;flex-direction:column;gap:8px;padding:18px;background:linear-gradient(180deg,rgba(14,31,51,0),rgba(14,31,51,.82))}
-.dest-card.no-photo,.dest-rail .sl-dest-card.no-photo{background:linear-gradient(165deg,#1b3a56,#0E1F33)}
+.dest-card.no-photo,.dest-rail .sl-dest-card.no-photo{background:linear-gradient(165deg,#1b3a56,#0E1F33);border-color:rgba(217,199,163,.45)}
+.dest-card.no-photo .dest-copy,.dest-rail .sl-dest-card.no-photo .dest-copy{background:none;min-height:100%;justify-content:flex-end}
+.dest-note{display:block;margin-top:4px;color:#D9C7A3;font-size:.78rem;letter-spacing:.04em}
 .dest-pill{align-self:flex-start;display:inline-flex;align-items:center;min-height:28px;padding:0 10px;border-radius:999px;background:rgba(244,241,234,.16);border:1px solid rgba(217,199,163,.5);color:#F4F1EA;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
 .dest-card b,.dest-rail .sl-dest-card b{display:block;margin:0;font-family:'Libre Caslon Display',Georgia,serif;font-size:1.55rem;font-weight:400;color:#F4F1EA}
 .dest-card span.dest-region,.dest-rail .sl-dest-card span.dest-region{display:block;margin:0;color:rgba(244,241,234,.88);font-size:.9rem;line-height:1.4}
 .dest-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}
 .dest-tools a{display:inline-flex;align-items:center;min-height:44px;color:#8A5A3B}
 .dest-credit{padding:0 48px 8px}
+.dest-credit ul{margin:8px 0 0;padding:0 0 0 18px}
+.dest-credit li{margin:0 0 6px;line-height:1.45}
+.dest-credit a{color:#8A5A3B}
 
 .band{padding:72px 48px;scroll-margin-top:88px}
 .band-h{margin:0 0 8px;font-family:'Libre Caslon Display',Georgia,serif;font-weight:400;font-size:clamp(2rem,4vw,3.2rem);letter-spacing:-.02em}
@@ -392,7 +397,7 @@ nav.sl-hdr.shop-nav.sl-directory-header>.sl-tools{margin-left:0}
       <a class="btn-plan" href="#homeDestinations">Explore Destinations</a>
       <a class="btn-shop" href="/shop">Shop the Coast</a>
     </div>
-    <p class="lux-credit">Banks Channel, Wrightsville Beach. Photo: Gerry Dincher, <a href="https://creativecommons.org/licenses/by-sa/2.0/" rel="noopener license">CC BY-SA 2.0</a>, via Wikimedia Commons, cropped and resized.</p>
+    <p class="lux-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Banks_Channel_(24123830773).jpg" rel="noopener">Banks Channel</a> by Gerry Dincher, <a href="https://creativecommons.org/licenses/by-sa/2.0/" rel="noopener license">CC BY-SA 2.0</a>, via Wikimedia Commons. Cropped and resized.</p>
   </div>
 </section>
 
@@ -404,17 +409,28 @@ nav.sl-hdr.shop-nav.sl-directory-header>.sl-tools{margin-left:0}
     <a class="sl-dest-card dest-card live" href="/destinations/wilmington"><img src="/img/hero/wb-banks-1280.webp" alt="Banks Channel and the pier at Wrightsville Beach under a blue sky" width="1280" height="960"/><span class="dest-copy"><span class="dest-pill">Live Flagship</span><b>Wilmington &amp; the Beaches</b><span class="dest-region">North Carolina</span></span></a>
     <a class="sl-dest-card dest-card" href="/destinations/nantucket"><img src="/img/destinations/nantucket-960.webp" alt="Surfside Beach on Nantucket" width="960" height="720" loading="lazy" decoding="async"/><span class="dest-copy"><span class="dest-pill">Preview</span><b>Nantucket</b><span class="dest-region">Massachusetts</span></span></a>
     <a class="sl-dest-card dest-card" href="/destinations/charleston"><img src="/img/destinations/charleston-960.webp" alt="Rainbow Row in Charleston" width="960" height="720" loading="lazy" decoding="async"/><span class="dest-copy"><span class="dest-pill">Preview</span><b>Charleston</b><span class="dest-region">South Carolina</span></span></a>
-    <a class="sl-dest-card dest-card no-photo" href="/destinations/marthas-vineyard"><span class="dest-copy"><span class="dest-pill">Preview</span><b>Martha's Vineyard</b><span class="dest-region">Massachusetts</span></span></a>
-    <a class="sl-dest-card dest-card no-photo" href="/destinations/jersey-shore"><span class="dest-copy"><span class="dest-pill">Preview</span><b>Jersey Shore</b><span class="dest-region">New Jersey</span></span></a>
-    <a class="sl-dest-card dest-card no-photo" href="/destinations/myrtle-beach"><span class="dest-copy"><span class="dest-pill">Preview</span><b>Myrtle Beach</b><span class="dest-region">South Carolina</span></span></a>
+    <a class="sl-dest-card dest-card no-photo" href="/destinations/marthas-vineyard"><span class="dest-copy"><span class="dest-pill">Preview</span><b>Martha's Vineyard</b><span class="dest-region">Massachusetts</span><span class="dest-note">Preview listing, no photograph yet</span></span></a>
+    <a class="sl-dest-card dest-card no-photo" href="/destinations/jersey-shore"><span class="dest-copy"><span class="dest-pill">Preview</span><b>Jersey Shore</b><span class="dest-region">New Jersey</span><span class="dest-note">Preview listing, no photograph yet</span></span></a>
+    <a class="sl-dest-card dest-card no-photo" href="/destinations/myrtle-beach"><span class="dest-copy"><span class="dest-pill">Preview</span><b>Myrtle Beach</b><span class="dest-region">South Carolina</span><span class="dest-note">Preview listing, no photograph yet</span></span></a>
     <a class="sl-dest-card dest-card" href="/destinations/virginia-beach"><img src="/img/destinations/virginia-beach-960.webp" alt="The oceanfront beach at Virginia Beach" width="960" height="720" loading="lazy" decoding="async"/><span class="dest-copy"><span class="dest-pill">Preview</span><b>Virginia Beach</b><span class="dest-region">Virginia</span></span></a>
-    <a class="sl-dest-card dest-card no-photo" href="/destinations/maine"><span class="dest-copy"><span class="dest-pill">Preview</span><b>Maine</b><span class="dest-region">Maine coast</span></span></a>
+    <a class="sl-dest-card dest-card no-photo" href="/destinations/maine"><span class="dest-copy"><span class="dest-pill">Preview</span><b>Maine</b><span class="dest-region">Maine coast</span><span class="dest-note">Preview listing, no photograph yet</span></span></a>
     <a class="sl-dest-card dest-card" href="/destinations/boston"><img src="/img/destinations/boston-960.webp" alt="Boston waterfront seen from Boston Harbor" width="960" height="720" loading="lazy" decoding="async"/><span class="dest-copy"><span class="dest-pill">Preview</span><b>Boston</b><span class="dest-region">Massachusetts</span></span></a>
-    <a class="sl-dest-card dest-card no-photo" href="/destinations/maryland"><span class="dest-copy"><span class="dest-pill">Preview</span><b>Maryland</b><span class="dest-region">Maryland coast and Chesapeake</span></span></a>
+    <a class="sl-dest-card dest-card no-photo" href="/destinations/maryland"><span class="dest-copy"><span class="dest-pill">Preview</span><b>Maryland</b><span class="dest-region">Maryland coast and Chesapeake</span><span class="dest-note">Preview listing, no photograph yet</span></span></a>
     <a class="sl-dest-card dest-card" href="/destinations/florida"><img src="/img/destinations/florida-960.webp" alt="The Gulf beach at Clearwater Beach, Florida" width="960" height="720" loading="lazy" decoding="async"/><span class="dest-copy"><span class="dest-pill">Preview</span><b>Florida</b><span class="dest-region">Florida coast</span></span></a>
   </div>
   <p class="dest-tools"><a href="/destinations">Open the destinations hub</a></p>
-  <p class="sale-note dest-credit">Destination photographs from Wikimedia Commons, cropped and resized. Nantucket: CC BY-SA 4.0. Charleston: CC BY-SA 3.0. Virginia Beach: CC BY-SA 4.0. Boston: CC BY 2.0. Florida: Clearwater Beach, CC BY-SA 4.0.</p>
+  <div class="sale-note dest-credit">
+    <p>Destination photographs, cropped and resized from the source files:</p>
+    <ul>
+      <li>Wilmington: <a href="https://commons.wikimedia.org/wiki/File:Banks_Channel_(24123830773).jpg" rel="noopener">Banks Channel</a> by Gerry Dincher, <a href="https://creativecommons.org/licenses/by-sa/2.0/" rel="noopener license">CC BY-SA 2.0</a>.</li>
+      <li>Nantucket: <a href="https://commons.wikimedia.org/wiki/File:20180524_-_10_-_Nantucket,_MA_(Surfside_Beach).jpg" rel="noopener">20180524 - 10 - Nantucket, MA (Surfside Beach)</a> by Andre Carrotflower, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a>.</li>
+      <li>Charleston: <a href="https://commons.wikimedia.org/wiki/File:Rainbow_Row_Charleston.jpg" rel="noopener">Rainbow Row Charleston</a> by Melizabethi123, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener license">CC BY-SA 3.0</a>.</li>
+      <li>Virginia Beach: <a href="https://commons.wikimedia.org/wiki/File:Beach_at_Virginia_Beach_Oceanfront_01.jpg" rel="noopener">Beach at Virginia Beach Oceanfront 01</a> by Greyfiveys, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a>.</li>
+      <li>Boston: <a href="https://commons.wikimedia.org/wiki/File:View_of_Boston_waterfront,_from_Boston_Harbor_(8637014181).jpg" rel="noopener">View of Boston waterfront, from Boston Harbor</a>, photographer Peter H. Dreyer, listed on Commons by City of Boston Archives, <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener license">CC BY 2.0</a>.</li>
+      <li>Florida: <a href="https://commons.wikimedia.org/wiki/File:Clearwater-beach-florida-oceanview.jpg" rel="noopener">Clearwater-beach-florida-oceanview</a> by TampaThings.com, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a>.</li>
+    </ul>
+    <p>Martha's Vineyard, Jersey Shore, Myrtle Beach, Maine, and Maryland use preview listing cards with no photograph.</p>
+  </div>
 </section>
 
 <section class="band sail" id="wilmington-live" aria-labelledby="live-h">
