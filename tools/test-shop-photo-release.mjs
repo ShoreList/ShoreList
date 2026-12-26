@@ -87,6 +87,8 @@ test('town and gift guide cards visibly disclose Higgsfield lookbooks', (t) => {
   const generator = join(fixture, 'tools', 'build-store-pages.mjs');
   copyFileSync(new URL('../tools/build-store-pages.mjs', import.meta.url), generator);
   copyFileSync(new URL('../tools/shop-categories.mjs', import.meta.url), join(fixture, 'tools', 'shop-categories.mjs'));
+  copyFileSync(new URL('../tools/aggregate-offer.mjs', import.meta.url), join(fixture, 'tools', 'aggregate-offer.mjs'));
+  copyFileSync(new URL('../shop-variants.json', import.meta.url), join(fixture, 'shop-variants.json'));
   const catalog = load('shop-catalog.json');
   const item = catalog.items.find((entry) => entry.id === 'the-blue-crab-embroidered-crewneck-kure-beach');
   item.img = item.lookbook = '/fixtures/synthetic-lookbook.webp';

@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { designEssay, designWordCount } from './product-design-copy.mjs';
 import { tidySizes } from './tidy-sizes.mjs';
+import { aggregateOffer } from './aggregate-offer.mjs';
 
 const SITE = 'https://shorelist.net';
 const todayNY = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
@@ -77,6 +78,8 @@ const keep = new Set();
 function page(i) {
   const handle = handleOf(i.url);
   const purchaseHold = i.house && i.purchaseHold === true;
+  const fulfillmentHold = purchaseHold && Boolean(i.purchaseHoldReason);
+  const purchaseHoldReason = i.purchaseHoldReason || 'We’re checking which stripe color ships with each option.';
   const seo = seoProducts[handle] || {};
   const SHORT_TITLE = {
     'wrightsville-beach-blue-crab-embroidered-crewneck': 'Blue Crab Crewneck, Wrightsville Beach NC | ShoreList',
@@ -93,10 +96,10 @@ function page(i) {
   const from = !!i.from;
   const offer = i.house
     ? (from
-      ? { '@type': 'AggregateOffer', priceCurrency: 'USD', lowPrice: price, offerCount: i.variantCount || 1, url: canon }
+      ? aggregateOffer(i, { book: variants, url: canon, offerCount: i.variantCount || 1 })
       : { '@type': 'Offer', priceCurrency: 'USD', price, url: canon })
     : from
-      ? { '@type': 'AggregateOffer', priceCurrency: 'USD', lowPrice: price, offerCount: 1, availability: 'https://schema.org/InStock', url: canon }
+      ? aggregateOffer(i, { book: variants, url: canon, offerCount: 1, availability: 'https://schema.org/InStock' })
       : { '@type': 'Offer', priceCurrency: 'USD', price, availability: 'https://schema.org/InStock', url: canon };
   const rowsForSku = Array.isArray(variants[handle]?.variants) ? variants[handle].variants : [];
   const skuRow = rowsForSku.find((v) => v && v.available && v.id) || rowsForSku.find((v) => v && v.id);
@@ -334,13 +337,13 @@ window.addEventListener('load',function(){
 <div class="pp-gal">
 <div class="pp-main"><img id="ppImg" src="${esc(sized(pics[0].src, 1200))}" alt="${esc(plain(pics[0].alt || i.alt || i.name))}"${i.house ? lookAttr(pics[0]) : ''} width="800" height="1000" fetchpriority="high" decoding="async"/></div>
 ${thumbHtml}
-${purchaseHold ? '<p class="pp-ai">The listing photos do not confirm which color would ship.</p>' : aiNote}
+${purchaseHold && !fulfillmentHold ? '<p class="pp-ai">The listing photos do not confirm which color would ship.</p>' : aiNote}
 </div>
 <div class="pp-buy">
 <p class="pp-town">${esc(i.house && rooms.get(i.room) ? 'Gear and Home: ' + rooms.get(i.room).name : townName)}</p>
 <h1>${esc(plain(i.name))}</h1>
 ${purchaseHold ? `${i.meta ? `<p class="pp-lede">${esc(plain(i.meta))}</p>` : ''}
-<p><strong>Ordering paused.</strong> We’re checking which stripe color ships with each option.</p>
+<p><strong>Ordering paused.</strong> ${esc(plain(purchaseHoldReason))}</p>
 <p class="pp-pick"><a class="nav-book" href="${HOUSE_URL}">Browse Gear and Home</a></p>` : `<p class="pp-price" id="ppPrice">${shown}</p>
 ${price >= FREE_SHIP && !i.digital ? '<p class="pp-free">Free US shipping</p>\n' : ''}${i.meta ? `<p class="pp-lede">${esc(plain(i.meta))}</p>` : ''}
 <div class="pp-pick" data-slbag-pick data-handle="${esc(handle)}" data-name="${esc(plain(i.name))}" data-img="${esc(i.img)}">
@@ -356,7 +359,7 @@ ${factHtml}
 <h2 class="pp-h">${i.house ? 'About this piece' : i.digital ? 'About this book' : 'About the design'}</h2>
 <p>${esc(designText)}</p>
 <h2 class="pp-h">About ${i.house ? 'Gear and Home' : esc(townName)}</h2>
-<p>${esc(TOWN[0])} <a href="${TOWN[1]}">${esc(TOWN[2])}</a>.</p>
+<p>${esc(fulfillmentHold ? "Gear and Home is ShoreList’s collection of pieces for the house and the beach." : TOWN[0])} <a href="${TOWN[1]}">${esc(TOWN[2])}</a>.</p>
 ${setHtml ? setHtml + '\n' : ''}${pairAboveButton ? '' : (pairHtml ? pairHtml + '\n' : '')}${giftHtml ? giftHtml + '\n' : ''}${guideHtml ? guideHtml + '\n' : ''}${relatedHtml}
 </section>
 </main>
