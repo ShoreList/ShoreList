@@ -268,6 +268,476 @@
    ]
   },
   {
+   "shelf": "wilmington",
+   "town": "wilmington",
+   "collection": "books",
+   "type": "books",
+   "digital": true,
+   "cta": "Add to cart",
+   "scenes": [
+    "history"
+   ],
+   "imgIndex": 3,
+   "studioIndex": 0,
+   "handle": "hollywood-east-wilmington-cape-fear",
+   "name": "Hollywood East: The Film and Television History of Wilmington, North Carolina",
+   "alt": "Hollywood East by RJ Brideau, cover and interior pages",
+   "meta": "A digital history of film and television production in Wilmington, North Carolina, from Firestarter and Blue Velvet to Dawson's Creek and The Summer I Turned Pretty. EPUB and a print-ready 6x9 PDF. Download after checkout.",
+   "about": "Hollywood East: The Film and Television History of Wilmington, North Carolina is a digital book from ShoreList by RJ Brideau. It traces the documented story from 1858 Thalian Hall and Front Street's nickelodeon tents to Dino De Laurentiis bringing Firestarter to the Cape Fear River in 1983 and turning a warehouse near the airport into a permanent studio. It follows local crews through Blue Velvet, Maximum Overdrive, Manhunter and Teenage Mutant Ninja Turtles, then four decades of soundstages, riverfront streets and beaches that hosted Dawson's Creek, One Tree Hill, Iron Man 3, The Conjuring, Safe Haven and The Summer I Turned Pretty. Later chapters cover studio bankruptcies, the tragedy on the set of The Crow, the Cinespace and Dark Horse era, UNCW, Cucalorus, and the legislative battles over North Carolina film incentives. It includes 9 archival figures, 8 sourced timelines and economic data callouts, 252 numbered endnotes and 92 dated sources, plus a filming-location visitor guide covering downtown Wilmington, Wrightsville Beach and Southport. The 6x9 interior is 93 pages. You get an EPUB ebook and a print-ready 6x9 PDF. Both files download after checkout.",
+   "gallery": [
+    {
+     "file": "03-book16-cover-and-pages.jpg",
+     "alt": "Hollywood East by RJ Brideau, cover and interior pages"
+    },
+    {
+     "file": "00-book16-cover-flat.png",
+     "alt": "Front cover of Hollywood East by RJ Brideau, a vintage film camera beside a lit theater marquee on the Wilmington riverfront at twilight"
+    },
+    {
+     "file": "01-book16-hero-2880x1620.jpg",
+     "alt": "Hollywood East, front cover beside the book's contents and source counts"
+    },
+    {
+     "file": "02-book16-inside-pages-2880x1620.jpg",
+     "alt": "Hollywood East, interior pages with the Chapter 1 archival photograph of Thalian Hall and the Chapter 9 Hard Data callout"
+    }
+   ],
+   "facts": [
+    [
+     "Format",
+     "EPUB ebook and a print-ready 6x9 PDF, 93 pages"
+    ],
+    [
+     "Sources",
+     "252 numbered endnotes and 92 dated sources"
+    ],
+    [
+     "Figures",
+     "9 archival figures and 8 sourced timelines and economic data callouts"
+    ],
+    [
+     "1983",
+     "Dino De Laurentiis brought Firestarter to Wilmington in the summer of 1983."
+    ]
+   ]
+  },
+  {
+   "shelf": "wilmington",
+   "town": "wilmington",
+   "collection": "books",
+   "type": "books",
+   "digital": true,
+   "cta": "Add to cart",
+   "scenes": [
+    "history"
+   ],
+   "imgIndex": 3,
+   "studioIndex": 0,
+   "handle": "historic-mansions-architecture-wilmington-cape-fear",
+   "name": "Historic Mansions and Architecture of Wilmington and the Cape Fear: Colonial Homes, Grand Mansions and Preservation",
+   "alt": "Historic Mansions and Architecture of Wilmington and the Cape Fear by RJ Brideau, cover and interior pages",
+   "meta": "A digital history of the colonial homes, grand mansions and preservation of Wilmington and the Cape Fear, from the 1770 Burgwin-Wright House to the Bellamy Mansion. EPUB and a print-ready 6x9 PDF. Download after checkout.",
+   "about": "Historic Mansions and Architecture of Wilmington and the Cape Fear: Colonial Homes, Grand Mansions and Preservation is a digital book from ShoreList by RJ Brideau. It traces the landmarks, architects, builders and preservation battles that shaped the port city from 1737 to the present, from the 1770 Burgwin-Wright House built atop the colony's first stone jail to the 1859 Bellamy Mansion raised by enslaved and free Black master carpenters and plasterers. Its 13 researched chapters and visitor guide cover colonial townhouses, antebellum mansions, civic halls, houses of worship, country estates, streetcar suburbs, and 60 years of local preservation. Every construction date, designer attribution, acreage figure and tour policy is checked against National Register nominations, Historic American Buildings Survey drawings, state preservation archives and museum records. There are 11 archival photographs and HABS measured drawings, 8 quick-reference callout boxes, including a style timeline, an artisan ledger, Guastavino vault engineering, historic district data, tour hours and a self-guided walking route, and 276 numbered endnotes with 79 dated sources. The 6x9 interior is 108 pages. You get an EPUB ebook and a print-ready 6x9 PDF. Both files download after checkout.",
+   "gallery": [
+    {
+     "file": "03-book17-cover-and-pages.jpg",
+     "alt": "Historic Mansions and Architecture of Wilmington and the Cape Fear by RJ Brideau, cover and interior pages"
+    },
+    {
+     "file": "00-book17-cover-flat.png",
+     "alt": "Front cover of Historic Mansions and Architecture of Wilmington and the Cape Fear by RJ Brideau, a white columned mansion lit at dusk behind an iron fence"
+    },
+    {
+     "file": "01-book17-hero-2880x1620.jpg",
+     "alt": "Historic Mansions and Architecture of Wilmington and the Cape Fear, front cover beside the book's contents and source counts"
+    },
+    {
+     "file": "02-book17-inside-pages-2880x1620.jpg",
+     "alt": "Historic Mansions and Architecture of Wilmington and the Cape Fear, interior pages with the Chapter 4 archival photograph of the Bellamy Mansion"
+    }
+   ],
+   "facts": [
+    [
+     "Format",
+     "EPUB ebook and a print-ready 6x9 PDF, 108 pages"
+    ],
+    [
+     "Sources",
+     "276 numbered endnotes and 79 dated sources"
+    ],
+    [
+     "Figures",
+     "11 archival photographs and HABS measured drawings, and 8 quick-reference callout boxes"
+    ],
+    [
+     "1770",
+     "The Burgwin-Wright House was built in 1770 atop the colony's first stone jail."
+    ]
+   ]
+  },
+  {
+   "shelf": "wilmington",
+   "town": "wilmington",
+   "collection": "books",
+   "type": "books",
+   "digital": true,
+   "cta": "Add to cart",
+   "scenes": [
+    "history"
+   ],
+   "imgIndex": 3,
+   "studioIndex": 0,
+   "handle": "sports-history-wilmington-cape-fear",
+   "name": "Sports History of Wilmington and the Cape Fear: Legends, Teams and Coastal Sports from the 1860s to Today",
+   "alt": "Sports History of Wilmington and the Cape Fear by RJ Brideau, cover and interior pages",
+   "meta": "A digital history of sports in Wilmington and the Cape Fear, from the 1867 Osceola Base Ball Club and the Williston dynasties to Michael Jordan's Laney years, UNCW Seahawks and Wrightsville Beach surfing. EPUB and a print-ready 6x9 PDF. Download after checkout.",
+   "about": "Sports History of Wilmington and the Cape Fear: Legends, Teams and Coastal Sports from the 1860s to Today is a digital book from ShoreList by RJ Brideau. It tells the story of the athletes, coaches, ballparks and watermen who shaped North Carolina's Port City over more than a century and a half, from the 1867 Osceola Base Ball Club and the Williston dynasties to Sonny Jurgensen, Roman Gabriel, Meadowlark Lemon, Michael Jordan's Laney years, the UNCW Seahawks, Wrightsville Beach surfing and Donald Ross golf. Its 13 researched chapters cover baseball, football, basketball, college sports, surfing, sailing, golf, offshore fishing, soccer and endurance racing. It includes 10 public-domain archival photos from the State Archives of NC, City of Greenville and U.S. Navy archives, 8 quick-reference boxes with timelines, championship ledgers, the Michael Jordan Laney myth-vs-fact breakdown and a visitor guide, and 279 numbered endnotes with 106 dated sources. The 6x9 interior is 102 pages. You get an EPUB ebook and a print-ready 6x9 PDF. Both files download after checkout.",
+   "gallery": [
+    {
+     "file": "03-book18-cover-and-pages.jpg",
+     "alt": "Sports History of Wilmington and the Cape Fear by RJ Brideau, cover and interior pages"
+    },
+    {
+     "file": "00-book18-cover-flat.png",
+     "alt": "Front cover of Sports History of Wilmington and the Cape Fear by RJ Brideau, a baseball diamond beside a wooden fishing pier at sunset"
+    },
+    {
+     "file": "01-book18-hero-2880x1620.jpg",
+     "alt": "Sports History of Wilmington and the Cape Fear, front cover beside the book's contents and source counts"
+    },
+    {
+     "file": "02-book18-inside-pages-2880x1620.jpg",
+     "alt": "Sports History of Wilmington and the Cape Fear, interior pages with the Chapter 10 archival photograph of a UNCW Seahawks baseball crowd"
+    }
+   ],
+   "facts": [
+    [
+     "Format",
+     "EPUB ebook and a print-ready 6x9 PDF, 102 pages"
+    ],
+    [
+     "Sources",
+     "279 numbered endnotes and 106 dated sources"
+    ],
+    [
+     "Figures",
+     "10 public-domain archival photos and 8 quick-reference boxes"
+    ],
+    [
+     "1867",
+     "The Osceola Base Ball Club was organized in Wilmington in 1867."
+    ]
+   ]
+  },
+  {
+   "shelf": "wilmington",
+   "town": "wilmington",
+   "collection": "books",
+   "type": "books",
+   "digital": true,
+   "cta": "Add to cart",
+   "scenes": [
+    "history"
+   ],
+   "imgIndex": 3,
+   "studioIndex": 0,
+   "handle": "politics-power-historic-figures-wilmington-cape-fear",
+   "name": "Politics, Power and Historic Figures of Wilmington and the Cape Fear: Statesmen, Jurists and Civic Leaders",
+   "alt": "Politics, Power and Historic Figures of Wilmington and the Cape Fear by RJ Brideau, cover and interior pages",
+   "meta": "A digital history of the statesmen, jurists and civic leaders of Wilmington and the Cape Fear, from Declaration signer William Hooper and Justice Alfred Moore to Abraham Galloway, the 1898 coup and modern Wilmington elections. EPUB and a print-ready 6x9 PDF. Download after checkout.",
+   "about": "Politics, Power and Historic Figures of Wilmington and the Cape Fear: Statesmen, Jurists and Civic Leaders is a digital book from ShoreList by RJ Brideau. It traces three centuries of the statesmen, jurists, reformers and civic leaders who shaped the Lower Cape Fear from 1726 to 2026, from Declaration signer William Hooper, Justice Alfred Moore and Gov. Edward Bishop Dudley to Abraham Galloway, Rose O'Neal Greenhow, the 1898 coup, Henry Bacon, Minnie Evans and modern Wilmington elections. Its 13 researched chapters draw on state archives, federal congressional and judicial directories, official municipal records and contemporary reporting. It includes 10 public-domain archival portraits and photos from the Library of Congress, State Archives of NC and Musee d'Orsay, 8 quick-reference boxes with officeholder ledgers, historical timelines and a civic walking guide, and 248 numbered endnotes with 77 dated sources. The 6x9 interior is 101 pages. You get an EPUB ebook and a print-ready 6x9 PDF. Both files download after checkout.",
+   "gallery": [
+    {
+     "file": "03-book19-cover-and-pages.jpg",
+     "alt": "Politics, Power and Historic Figures of Wilmington and the Cape Fear by RJ Brideau, cover and interior pages"
+    },
+    {
+     "file": "00-book19-cover-flat.png",
+     "alt": "Front cover of Politics, Power and Historic Figures of Wilmington and the Cape Fear by RJ Brideau, a neoclassical columned courthouse lit at dusk beside a wet brick street and the river"
+    },
+    {
+     "file": "01-book19-hero-2880x1620.jpg",
+     "alt": "Politics, Power and Historic Figures of Wilmington and the Cape Fear, front cover beside the book's contents and source counts"
+    },
+    {
+     "file": "02-book19-inside-pages-2880x1620.jpg",
+     "alt": "Politics, Power and Historic Figures of Wilmington and the Cape Fear, interior pages with the Chapter 2 archival portrait of William Hooper"
+    }
+   ],
+   "facts": [
+    [
+     "Format",
+     "EPUB ebook and a print-ready 6x9 PDF, 101 pages"
+    ],
+    [
+     "Sources",
+     "248 numbered endnotes and 77 dated sources"
+    ],
+    [
+     "Figures",
+     "10 public-domain archival portraits and photos and 8 quick-reference boxes"
+    ],
+    [
+     "1726",
+     "Colonel Maurice Moore founded Brunswick Town on the Lower Cape Fear in 1726."
+    ]
+   ]
+  },
+  {
+   "shelf": "wilmington",
+   "town": "wilmington",
+   "collection": "books",
+   "type": "books",
+   "digital": true,
+   "cta": "Add to cart",
+   "scenes": [
+    "history"
+   ],
+   "imgIndex": 3,
+   "studioIndex": 0,
+   "handle": "hurricanes-shipwrecks-disasters-wilmington-cape-fear",
+   "name": "Hurricanes, Shipwrecks and Historic Disasters of Wilmington and the Cape Fear: A History of Storms, Wrecks and Fires",
+   "alt": "Hurricanes, Shipwrecks and Historic Disasters of Wilmington and the Cape Fear by RJ Brideau, cover and interior pages",
+   "meta": "A digital history of the hurricanes, shipwrecks and historic disasters of Wilmington and the Cape Fear, from Frying Pan Shoals and Civil War blockade runners off Fort Fisher to WWII U-boat losses, Hurricane Hazel, Hurricane Florence and Wilmington's waterfront fires. EPUB and a print-ready 6x9 PDF. Download after checkout.",
+   "about": "Hurricanes, Shipwrecks and Historic Disasters of Wilmington and the Cape Fear: A History of Storms, Wrecks and Fires is a digital book from ShoreList by RJ Brideau. It chronicles the storms, wrecks and civic crises that shaped southeastern North Carolina from 1713 to 2026, from Frying Pan Shoals and Civil War blockade runners off Fort Fisher to WWII U-boat losses, Hurricane Hazel's 18-foot surge, the 1990s storms, Hurricane Florence and Wilmington's waterfront fires. Its 13 researched chapters draw on National Weather Service and National Hurricane Center archives, U.S. Navy historical archives, Coast Guard logs and state underwater archaeology records. It includes 10 public-domain archival charts, weather maps and photos from NOAA, FEMA, NASA and the Library of Congress, 8 reference boxes with storm ledgers, wreck registers and a visitor guide, and 280 endnotes with 89 dated sources. The 6x9 interior is 101 pages. You get an EPUB ebook and a print-ready 6x9 PDF. Both files download after checkout.",
+   "gallery": [
+    {
+     "file": "03-book20-figures-and-ledgers-2880x1620.jpg",
+     "alt": "Hurricanes, Shipwrecks and Historic Disasters of Wilmington and the Cape Fear by RJ Brideau, cover and interior pages"
+    },
+    {
+     "file": "00-book20-cover-flat.jpg",
+     "alt": "Front cover of Hurricanes, Shipwrecks and Historic Disasters of Wilmington and the Cape Fear by RJ Brideau, a wrecked sailing ship in storm surf below a lighthouse on a rocky cliff, with lightning over the sea at dusk"
+    },
+    {
+     "file": "01-book20-cover-showcase-2880x1620.jpg",
+     "alt": "Hurricanes, Shipwrecks and Historic Disasters of Wilmington and the Cape Fear, front cover beside the book's contents and source counts"
+    },
+    {
+     "file": "02-book20-interior-spread-2880x1620.jpg",
+     "alt": "Hurricanes, Shipwrecks and Historic Disasters of Wilmington and the Cape Fear, interior pages with the Chapter 1 opener The Geography of Danger"
+    }
+   ],
+   "facts": [
+    [
+     "Format",
+     "EPUB ebook and a print-ready 6x9 PDF, 101 pages"
+    ],
+    [
+     "Sources",
+     "280 endnotes and 89 dated sources"
+    ],
+    [
+     "Figures",
+     "10 public-domain archival charts, weather maps and photos and 8 reference boxes"
+    ],
+    [
+     "1713",
+     "During the hurricane of September 16 and 17, 1713, storm tides drove ships from their anchors and carried one North Carolina sloop three miles inland."
+    ]
+   ]
+  },
+  {
+   "handle": "wilmington-beaches-boating-fishing-almanac-2027",
+   "shelf": "wilmington",
+   "town": "wilmington",
+   "collection": "books",
+   "name": "Wilmington & the Beaches: 2027 Boating, Inshore Fishing & Waterway Almanac",
+   "type": "books",
+   "digital": true,
+   "cta": "Add to cart",
+   "scenes": [
+    "history"
+   ],
+   "imgIndex": 1,
+   "studioIndex": 0,
+   "alt": "Wilmington and the Beaches 2027 Boating, Inshore Fishing and Waterway Almanac by RJ Brideau, shown on a tablet and phone",
+   "meta": "A digital boating and inshore fishing almanac for Wilmington and the beaches. Letter and phone PDFs. Download after checkout.",
+   "about": "Wilmington and the Beaches: 2027 Boating, Inshore Fishing and Waterway Almanac is a digital guide from ShoreList by RJ Brideau. It covers Wrightsville Beach, Banks Channel, Masonboro Inlet, Snow's Cut, Carolina Beach and Kure Beach. Inside are NC fishing license fees, NC Division of Marine Fisheries size and creel limits, public boat ramps, the C. Heide Trask Drawbridge schedule, NOAA tide stations for Wrightsville Beach and Wilmington, and three ready-made weekend water plans. You get a print-ready US Letter PDF of 11 pages and a phone PDF of 20 pages. Both files download after checkout. Nothing ships.",
+   "gallery": [
+    {
+     "file": "01-cover-tablet-phone.jpg",
+     "alt": "Wilmington and the Beaches 2027 Boating, Inshore Fishing and Waterway Almanac on a tablet and phone, with the contents page on the phone"
+    },
+    {
+     "file": "00-cover-flat_4e5c27d4-4f82-4f96-b7aa-9680bbfd6746.png",
+     "alt": "Front cover of the 2027 Boating, Inshore Fishing and Waterway Almanac, an aerial view of a coastal inlet, marsh and beach houses"
+    },
+    {
+     "file": "02-inside-pages.jpg",
+     "alt": "Inside pages of the 2027 Boating, Inshore Fishing and Waterway Almanac, with the short list, fishing license table, boat ramps and weekend water plans"
+    }
+   ],
+   "facts": [
+    [
+     "Format",
+     "Print-ready US Letter PDF, 11 pages, plus a phone PDF, 20 pages"
+    ],
+    [
+     "Verified",
+     "License fees, size and creel limits, ramp fees, drawbridge rules and NOAA tide stations checked December 20, 2026"
+    ],
+    [
+     "Waters",
+     "Wrightsville Beach, Banks Channel, Masonboro Inlet, Snow's Cut, Carolina Beach and Kure Beach"
+    ],
+    [
+     "Plans",
+     "Three weekend water plans, including Banks Channel and Masonboro, Snow's Cut and Pleasure Island, and a no-boat pier and Riverwalk day"
+    ]
+   ]
+  },
+  {
+   "handle": "wilmington-beaches-coastal-field-guide-2027",
+   "shelf": "wilmington",
+   "town": "wilmington",
+   "collection": "books",
+   "name": "Wilmington & the Beaches: 2027 Coastal Field Guide & Printable Weekend Pack",
+   "type": "books",
+   "digital": true,
+   "cta": "Add to cart",
+   "scenes": [
+    "history"
+   ],
+   "imgIndex": 1,
+   "studioIndex": 0,
+   "alt": "Wilmington and the Beaches 2027 Coastal Field Guide and Printable Weekend Pack by RJ Brideau, shown on a tablet and phone",
+   "meta": "A digital coastal field guide for Wilmington and the beaches, with printable weekend plans. Letter and phone PDFs. Download after checkout.",
+   "about": "Wilmington and the Beaches: 2027 Coastal Field Guide and Printable Weekend Pack is a digital guide from ShoreList by RJ Brideau. It covers Wrightsville Beach, Masonboro Island, Carolina Beach, Kure Beach and Airlie Gardens. Inside are beach rules, seasonal windows, tide notes, Masonboro Island Reserve access, shark tooth and sea turtle notes, and four printable checklists. You get a print-ready US Letter PDF of 11 pages and a phone PDF of 20 pages. Both files download after checkout. Nothing ships. Beach rules and hours can change, so confirm with the managing agency before you go.",
+   "gallery": [
+    {
+     "file": "01-cover-tablet-phone_6fbdf600-2a55-47a0-9f85-98665aed7d22.jpg",
+     "alt": "Wilmington and the Beaches 2027 Coastal Field Guide on a tablet and phone, with the contents page on the phone"
+    },
+    {
+     "file": "00-cover-flat_ce1e0ef5-9a01-4829-a7fa-32f9fadb2f8e.png",
+     "alt": "Front cover of the 2027 Coastal Field Guide, a dusk ocean horizon with a fishing pier at the right"
+    },
+    {
+     "file": "02-inside-pages_003d1f79-68dd-45f3-a95b-42aad62a8aa1.jpg",
+     "alt": "Inside pages of the 2027 Coastal Field Guide, with how to use the guide, Wrightsville Beach dunes, Carolina Beach shark teeth and packing checklists"
+    }
+   ],
+   "facts": [
+    [
+     "Format",
+     "Print-ready US Letter PDF, 11 pages, plus a phone PDF, 20 pages"
+    ],
+    [
+     "Verified",
+     "Beach rules, seasonal windows, tide notes and local addresses checked December 18, 2026"
+    ],
+    [
+     "Places",
+     "Wrightsville Beach, Masonboro Island, Carolina Beach, Kure Beach and Airlie Gardens"
+    ],
+    [
+     "Pack",
+     "Three coastal weekend plans and four printable checklists"
+    ]
+   ]
+  },
+  {
+   "handle": "ultimate-wilmington-christmas-guide-2026",
+   "shelf": "wilmington",
+   "town": "wilmington",
+   "collection": "books",
+   "name": "The Ultimate Wilmington Christmas Guide 2026",
+   "type": "books",
+   "digital": true,
+   "cta": "Add to cart",
+   "scenes": [
+    "history"
+   ],
+   "imgIndex": 1,
+   "studioIndex": 0,
+   "alt": "The Ultimate Wilmington Christmas Guide 2026 by RJ Brideau, shown on a tablet and phone",
+   "meta": "A digital Christmas guide for Wilmington, Wrightsville Beach, Carolina Beach and Kure Beach. Letter and phone PDFs. Download after checkout.",
+   "about": "The Ultimate Wilmington Christmas Guide 2026 is a digital guide from ShoreList by RJ Brideau. It covers Christmas in Wilmington, Wrightsville Beach, Carolina Beach and Kure Beach from December 8, 2026 to January 3, 2027. Inside are lights, Santa visits, shows, markets, Christmas Eve hours, a one-page calendar, a simple map, and five ready-made plans. You get a print-ready US Letter PDF of 32 pages and a phone PDF of 53 pages. Both files download after checkout. Nothing ships. Dates, times and prices were checked December 3 and 4, 2026. Event details can change, so confirm with the organizer before you go.",
+   "gallery": [
+    {
+     "file": "01-cover-tablet-phone_c0b85822-ca0e-4b1a-bc72-2734f1e768ac.jpg",
+     "alt": "The Ultimate Wilmington Christmas Guide 2026 on a tablet and phone, with the contents page on the phone"
+    },
+    {
+     "file": "00-cover-flat_cd71f017-a931-45db-ab9e-6633b34a39bd.png",
+     "alt": "Front cover of The Ultimate Wilmington Christmas Guide 2026, with nutcrackers, wrapped gifts and string lights under a tent"
+    },
+    {
+     "file": "02-inside-pages_88f3643c-a329-4319-96f3-d74870380bf6.jpg",
+     "alt": "Inside pages of The Ultimate Wilmington Christmas Guide 2026, with the season calendar, map and lights listings"
+    }
+   ],
+   "facts": [
+    [
+     "Format",
+     "Print-ready US Letter PDF, 32 pages, plus a phone PDF, 53 pages"
+    ],
+    [
+     "Season",
+     "December 8, 2026 to January 3, 2027"
+    ],
+    [
+     "Verified",
+     "Dates, times, prices and addresses checked December 3 and 4, 2026"
+    ],
+    [
+     "Places",
+     "Downtown Wilmington, Wrightsville Beach, Carolina Beach and Kure Beach"
+    ]
+   ]
+  },
+  {
+   "handle": "ultimate-wilmington-new-years-guide-2026-27",
+   "shelf": "wilmington",
+   "town": "wilmington",
+   "collection": "books",
+   "name": "The Ultimate Wilmington New Year's Guide 2026-27",
+   "type": "books",
+   "digital": true,
+   "cta": "Add to cart",
+   "scenes": [
+    "history"
+   ],
+   "imgIndex": 1,
+   "studioIndex": 0,
+   "alt": "The Ultimate Wilmington New Year's Guide 2026 to 2027 by RJ Brideau, shown on a tablet and phone",
+   "meta": "A digital New Year's guide for Wilmington and the beaches, from December 26, 2026 to January 10, 2027. Letter and phone PDFs. Download after checkout.",
+   "about": "The Ultimate Wilmington New Year's Guide 2026-27 is a digital guide from ShoreList by RJ Brideau. It covers New Year's events in Wilmington and the beaches from December 26, 2026 to January 10, 2027. Inside are the Carolina Beach Boardwalk ball drop, the Thalian Hall gala, a river cruise, New Year's Noon for kids, the Wrightsville Plunge, First Day Hikes, a one-page calendar, and an hour-by-hour December 31 to January 1 timeline. You get a print-ready US Letter PDF of 23 pages and a phone PDF of 39 pages. Both files download after checkout. Nothing ships. Details were checked December 3 and 4, 2026. Events can change, so confirm with the organizer before you go.",
+   "gallery": [
+    {
+     "file": "01-cover-tablet-phone_ca3cc34b-ad21-49eb-bb6d-8041dec79e74.jpg",
+     "alt": "The Ultimate Wilmington New Year's Guide 2026 to 2027 on a tablet and phone, with the contents page on the phone"
+    },
+    {
+     "file": "00-cover-flat_2d1870ea-bfcd-4af9-b99c-13c4eca0acd9.png",
+     "alt": "Front cover of The Ultimate Wilmington New Year's Guide, a sunrise over the ocean with a fishing pier at the right"
+    },
+    {
+     "file": "02-inside-pages_32ef0a62-1c7d-4629-8e37-4131ed1a7a61.jpg",
+     "alt": "Inside pages of The Ultimate Wilmington New Year's Guide, with the week calendar, map and ticketed nights"
+    }
+   ],
+   "facts": [
+    [
+     "Format",
+     "Print-ready US Letter PDF, 23 pages, plus a phone PDF, 39 pages"
+    ],
+    [
+     "Season",
+     "December 26, 2026 to January 10, 2027"
+    ],
+    [
+     "Verified",
+     "Dates, times, prices and addresses checked December 3 and 4, 2026"
+    ],
+    [
+     "Events",
+     "Ball drop, gala, river cruise, kids noon countdown, Wrightsville Plunge and First Day Hikes"
+    ]
+   ]
+  },
+  {
    "handle": "brown-pelican-carolina-coast-printed-garment-dyed-tee",
    "shelf": "carolina-beach",
    "collection": "local-icons",

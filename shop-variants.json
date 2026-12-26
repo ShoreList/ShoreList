@@ -5327,50 +5327,6 @@
    }
   ]
  },
- "blue-floral-jacquard-woven-throw-blanket-reversible-cotton-throw-made-in-usa-addy-delft": {
-  "options": [
-   {
-    "name": "Color",
-    "values": [
-     "Delft"
-    ]
-   }
-  ],
-  "variants": [
-   {
-    "id": 48825313525844,
-    "title": "Delft",
-    "options": [
-     "Delft"
-    ],
-    "price": 148,
-    "available": true,
-    "image": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/Addy_Delft_Closeup.jpg"
-   }
-  ]
- },
- "handwoven-storage-basket-savar-basket-with-handle-l": {
-  "options": [
-   {
-    "name": "Title",
-    "values": [
-     "Default Title"
-    ]
-   }
-  ],
-  "variants": [
-   {
-    "id": 48825314017364,
-    "title": "Default Title",
-    "options": [
-     "Default Title"
-    ],
-    "price": 80,
-    "available": true,
-    "image": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/f972f7400f9f1e546fb8aa24d6afd76f355ea42f0f9706c8f7bec304fa47db22.jpg"
-   }
-  ]
- },
  "reversible-handwoven-alpaca-throw-blanket-geometric-blue-gray-cream-yachana-collection": {
   "options": [
    {
@@ -5478,28 +5434,6 @@
     "price": 120,
     "available": true,
     "image": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/Duz_1-3187_3f94968e-4479-4fa5-a24c-006790e108e9.jpg"
-   }
-  ]
- },
- "neutral-herringbone-jacquard-woven-throw-blanket-reversible-cotton-throw-made-in-usa-henry-stone": {
-  "options": [
-   {
-    "name": "Color",
-    "values": [
-     "Stone"
-    ]
-   }
-  ],
-  "variants": [
-   {
-    "id": 48825320538196,
-    "title": "Stone",
-    "options": [
-     "Stone"
-    ],
-    "price": 148,
-    "available": true,
-    "image": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/Henry_Stone_Closeup_1.jpg"
    }
   ]
  },
@@ -6337,7 +6271,7 @@
      "Navy"
     ],
     "price": 34.99,
-    "available": true,
+    "available": false,
     "image": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/tahowib4wsyymqn64aen.jpg"
    },
    {
@@ -7137,6 +7071,204 @@
     "price": 13.99,
     "available": true,
     "image": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/03-cover-and-pages_92e79277-2c66-46dc-a668-5a9e3e009afb.jpg"
+   }
+  ]
+ },
+ "hollywood-east-wilmington-cape-fear": {
+  "options": [
+   {
+    "name": "Title",
+    "values": [
+     "Default Title"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "id": 49304882380884,
+    "title": "Default Title",
+    "options": [
+     "Default Title"
+    ],
+    "price": 13.99,
+    "available": true,
+    "image": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/03-book16-cover-and-pages.jpg"
+   }
+  ]
+ },
+ "historic-mansions-architecture-wilmington-cape-fear": {
+  "options": [
+   {
+    "name": "Title",
+    "values": [
+     "Default Title"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "id": 49305537511508,
+    "title": "Default Title",
+    "options": [
+     "Default Title"
+    ],
+    "price": 13.99,
+    "available": true,
+    "image": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/03-book17-cover-and-pages.jpg"
+   }
+  ]
+ },
+ "sports-history-wilmington-cape-fear": {
+  "options": [
+   {
+    "name": "Title",
+    "values": [
+     "Default Title"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "id": 49306438172756,
+    "title": "Default Title",
+    "options": [
+     "Default Title"
+    ],
+    "price": 13.99,
+    "available": true,
+    "image": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/03-book18-cover-and-pages.jpg"
+   }
+  ]
+ },
+ "politics-power-historic-figures-wilmington-cape-fear": {
+  "options": [
+   {
+    "name": "Title",
+    "values": [
+     "Default Title"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "id": 49306702151764,
+    "title": "Default Title",
+    "options": [
+     "Default Title"
+    ],
+    "price": 13.99,
+    "available": true,
+    "image": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/03-book19-cover-and-pages.jpg"
+   }
+  ]
+ },
+ "hurricanes-shipwrecks-disasters-wilmington-cape-fear": {
+  "options": [
+   {
+    "name": "Title",
+    "values": [
+     "Default Title"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "id": 49307935113300,
+    "title": "Default Title",
+    "options": [
+     "Default Title"
+    ],
+    "price": 13.99,
+    "available": true,
+    "image": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/03-book20-figures-and-ledgers-2880x1620.jpg"
+   }
+  ]
+ },
+ "wilmington-beaches-boating-fishing-almanac-2027": {
+  "options": [
+   {
+    "name": "Title",
+    "values": [
+     "Default Title"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "id": 49315418505300,
+    "title": "Default Title",
+    "options": [
+     "Default Title"
+    ],
+    "price": 14.99,
+    "available": true,
+    "image": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/01-cover-tablet-phone.jpg"
+   }
+  ]
+ },
+ "wilmington-beaches-coastal-field-guide-2027": {
+  "options": [
+   {
+    "name": "Title",
+    "values": [
+     "Default Title"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "id": 49315418538068,
+    "title": "Default Title",
+    "options": [
+     "Default Title"
+    ],
+    "price": 14.99,
+    "available": true,
+    "image": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/01-cover-tablet-phone_6fbdf600-2a55-47a0-9f85-98665aed7d22.jpg"
+   }
+  ]
+ },
+ "ultimate-wilmington-christmas-guide-2026": {
+  "options": [
+   {
+    "name": "Title",
+    "values": [
+     "Default Title"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "id": 49315418701908,
+    "title": "Default Title",
+    "options": [
+     "Default Title"
+    ],
+    "price": 14.99,
+    "available": true,
+    "image": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/01-cover-tablet-phone_c0b85822-ca0e-4b1a-bc72-2734f1e768ac.jpg"
+   }
+  ]
+ },
+ "ultimate-wilmington-new-years-guide-2026-27": {
+  "options": [
+   {
+    "name": "Title",
+    "values": [
+     "Default Title"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "id": 49315418734676,
+    "title": "Default Title",
+    "options": [
+     "Default Title"
+    ],
+    "price": 14.99,
+    "available": true,
+    "image": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/01-cover-tablet-phone_ca3cc34b-ad21-49eb-bb6d-8041dec79e74.jpg"
    }
   ]
  }

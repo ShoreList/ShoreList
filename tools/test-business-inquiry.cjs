@@ -91,7 +91,7 @@ for (const page of ['business', 'advertise']) {
     assert.match(form, /name="list" value="Business inquiry"/); assert.match(form, /data-sl-lead-managed="true"/); assert.match(form, /aria-atomic="true"/);
     assert.doesNotMatch(form, /\bchecked\b|name="(?:consent|newsletter)"/); assert.match(form, /mailto:rj@shorelist\.net/);
     const picks = [...html.matchAll(/data-bz-pick="([^"]+)"/g)].map(m => m[1]); assert.ok(picks.length);
-    if (page === 'business') assert.deepEqual([...new Set(picks)].sort(), ['Local Search and Maps Foundation', 'Local Search and Recommendation Growth', 'Spotlight founding pilot', 'Spotlight test placement', 'Wilmington Market Leader']);
+    if (page === 'business') assert.deepEqual([...new Set(picks)].sort(), ['Local Search and Maps Foundation', 'Local Search and Recommendation Growth', 'New Year Local Search Foundation', 'New Year Spotlight Pilot', 'New Year video placement', 'Spotlight founding pilot', 'Spotlight test placement', 'Wilmington Market Leader']);
     else { const options = init(page).elements.service.options.map(o => o.value); assert.ok(picks.every(value => options.includes(value))); }
     assert.doesNotMatch(html, /\$229|guaranteed views|auto-renew/i);
   });
@@ -114,9 +114,9 @@ for (const page of ['business', 'advertise']) {
 test('Advertise exposes sixteen distinct enquiries with native options and matching card actions', () => {
   const html = readFileSync(join(root, 'advertise.html'), 'utf8');
   const offers = [...html.matchAll(/data-marketing-offer="([^"]+)"/g)].map(m => m[1]);
-  assert.equal(offers.length, 19); assert.equal(new Set(offers).size, 19);
+  assert.equal(offers.length, 22); assert.equal(new Set(offers).size, 22);
   const options = init('advertise').elements.service.options.map(o => o.value);
-  assert.equal(new Set(options).size, 20);
+  assert.equal(new Set(options).size, 24);
   assert.match(html, /<optgroup label="One-time packages">/);
   for (const service of ['Local Information Check', 'Mobile Enquiry Audit', 'Event Promotion Copy Kit']) {
     assert.ok(offers.includes(service), service + ' keeps a distinct card');
