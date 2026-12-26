@@ -83,6 +83,19 @@
   status = 301
   force = true
 
+# /tours is not a page. Individual tours live under /tours/<slug>; the hub section is Things to Do.
+[[redirects]]
+  from = "/tours"
+  to = "/things-to-do#tours-and-history"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/tours/"
+  to = "/things-to-do#tours-and-history"
+  status = 301
+  force = true
+
 # Shopify hosts checkout. These addresses are the ShoreList product pages.
 [[redirects]]
   from = "/products/:handle"

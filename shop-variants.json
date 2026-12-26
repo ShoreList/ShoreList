@@ -7271,5 +7271,49 @@
     "image": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/01-cover-tablet-phone_ca3cc34b-ad21-49eb-bb6d-8041dec79e74.jpg"
    }
   ]
+ },
+ "striped-fringe-beach-patio-umbrella-dune-sand": {
+  "options": [
+   {
+    "name": "Title",
+    "values": [
+     "Default Title"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "id": 49510234816596,
+    "title": "Default Title",
+    "options": [
+     "Default Title"
+    ],
+    "price": 138,
+    "available": true,
+    "image": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/6053140ed1914c30b00eaaff893d3d8f.jpg"
+   }
+  ]
+ },
+ "weathered-fir-wood-coastal-floor-lantern-set": {
+  "options": [
+   {
+    "name": "Title",
+    "values": [
+     "Default Title"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "id": 49510297731156,
+    "title": "Default Title",
+    "options": [
+     "Default Title"
+    ],
+    "price": 148,
+    "available": true,
+    "image": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/3ac8ae3c4dd040eb8897b7b368c5df81.jpg"
+   }
+  ]
  }
 }

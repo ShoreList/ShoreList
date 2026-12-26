@@ -29,7 +29,7 @@
   {
    "id": "porch-patio",
    "name": "Porch and Patio",
-   "blurb": "An outdoor chair and side table for a covered porch."
+   "blurb": "An outdoor chair, a side table and a striped fringe umbrella for a covered porch."
   }
  ],
  "rooms": [
@@ -43,7 +43,7 @@
    "id": "lighting",
    "group": "beach-house",
    "name": "Lighting",
-   "blurb": "Lanterns and a rattan lamp for a covered porch or a table after sunset."
+   "blurb": "Lanterns, a floor lantern pair and a rattan lamp for a covered porch or a table after sunset."
   },
   {
    "id": "baskets-storage",
@@ -103,7 +103,7 @@
    "id": "furniture",
    "group": "porch-patio",
    "name": "Porch and Patio",
-   "blurb": "An acacia club chair and side table for a covered porch or patio."
+   "blurb": "An acacia club chair and side table, and a striped fringe umbrella, for a covered porch or patio."
   },
   {
    "id": "water-bags",
@@ -2199,6 +2199,137 @@
    "destinations": [
     "all"
    ]
+  },
+  {
+   "id": "striped-fringe-beach-patio-umbrella-dune-sand",
+   "room": "furniture",
+   "name": "7 Ft Striped Fringe Beach and Patio Umbrella, Dune Sand",
+   "vendor": "ShoreList",
+   "url": "https://shorelist.myshopify.com/products/striped-fringe-beach-patio-umbrella-dune-sand",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/6053140ed1914c30b00eaaff893d3d8f_1000x.jpg",
+   "alt": "Dune sand patio umbrella with knotted fringe, shown open, from above, and closed",
+   "meta": "A 7 ft dune sand umbrella with knotted cotton fringe and a wood grain pole. Weighted stand and carrying bag are not included.",
+   "price": 138,
+   "variantCount": 1,
+   "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/67c48f9e1d684fe1b44bfde5046e1c12.jpg",
+     "alt": "The open umbrella beside two lounge chairs on a pool terrace",
+     "styled": false,
+     "fit": "cover",
+     "pos": "50% 40%"
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/d7c866dad00248c8ae77f00aa8f8bb51.jpg",
+     "alt": "The open umbrella on a stone patio between two lounge chairs",
+     "styled": false,
+     "fit": "cover",
+     "pos": "50% 40%"
+    }
+   ],
+   "facts": [
+    [
+     "Canopy",
+     "7 ft outer diameter, 6.5 ft inner diameter"
+    ],
+    [
+     "Height",
+     "7.6 ft overall, 6.5 ft edge clearance"
+    ],
+    [
+     "Cloth",
+     "230G polyester with a vented top"
+    ],
+    [
+     "Pole",
+     "1.3 in aluminum with wood grain finish, two sections"
+    ],
+    [
+     "Weight",
+     "7.5 lb"
+    ],
+    [
+     "Not included",
+     "Weighted stand and carrying bag"
+    ],
+    [
+     "Ships",
+     "From a US warehouse"
+    ]
+   ],
+   "about": "This umbrella has a 7 ft outer canopy in dune sand with knotted cotton fringe, a vented top, and a 1.3 in aluminum pole with a wood grain finish. Overall height is 7.6 ft, with 6.5 ft of edge clearance. The canopy cloth is 230G polyester. The pole comes in two sections with a push-button connector, and the piece weighs 7.5 lb. A weighted stand and a carrying bag are not included. The lifestyle photos show a stand that is not part of this listing. Close it and store it indoors in harsh weather. The lead photo shows the umbrella open, from above, and closed, on white. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from a US warehouse. Free US shipping applies on orders of $75 or more, Gear and Home included.",
+   "store": "shopify",
+   "added": "2026-12-26",
+   "destinations": [
+    "all"
+   ]
+  },
+  {
+   "id": "weathered-fir-wood-coastal-floor-lantern-set",
+   "room": "lighting",
+   "name": "Weathered Fir Wood Coastal Floor Lantern Set, 2 Pieces",
+   "vendor": "ShoreList",
+   "url": "https://shorelist.myshopify.com/products/weathered-fir-wood-coastal-floor-lantern-set",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/3ac8ae3c4dd040eb8897b7b368c5df81_1000x.jpg",
+   "alt": "Two weathered fir floor lanterns with open panes, metal caps and side latches, on white",
+   "meta": "A pair of weathered fir floor lanterns, 27.5 in and 19.75 in tall, with open panes and metal latches. Candles not included.",
+   "price": 148,
+   "variantCount": 1,
+   "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/cfe6419ea2444104b04b5ae0aa0e9be4.jpg",
+     "alt": "The larger lantern on a wood bench and the smaller one on the floor, against brick",
+     "styled": false,
+     "fit": "cover",
+     "pos": "50% 45%"
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/960b3c55de3d4add8c85cd09b63354ba.jpg",
+     "alt": "The larger lantern with its door open and pillar candles inside",
+     "styled": false,
+     "fit": "cover",
+     "pos": "50% 45%"
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/c228d61f4e604edb9e7ebaace1cb11e5.jpg",
+     "alt": "The pair of lanterns on a hearth in front of a lit fireplace",
+     "styled": false,
+     "fit": "cover",
+     "pos": "50% 50%"
+    }
+   ],
+   "facts": [
+    [
+     "Large",
+     "11.75 x 11.75 x 27.5 in"
+    ],
+    [
+     "Small",
+     "7.5 x 7.5 x 19.75 in"
+    ],
+    [
+     "Materials",
+     "Weathered fir frames with metal top caps"
+    ],
+    [
+     "Panes",
+     "Open, no glass"
+    ],
+    [
+     "Candles",
+     "Not included"
+    ],
+    [
+     "Ships",
+     "From a US warehouse"
+    ]
+   ],
+   "about": "This set is two weathered fir floor lanterns. The large lantern is 11.75 in long, 11.75 in wide and 27.5 in tall. The small lantern is 7.5 in long, 7.5 in wide and 19.75 in tall. Both have open panes with no glass, metal top caps, 180 degree metal hinges and side latches. They arrive assembled. Candles and decorative accents are not included. The lifestyle photos show candles that are not part of this listing. Use the pair in an entry, on a covered porch, or beside a hearth. The lead photo shows both lanterns on white. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from a US warehouse. Free US shipping applies on orders of $75 or more, Gear and Home included.",
+   "store": "shopify",
+   "added": "2026-12-26",
+   "destinations": [
+    "all"
+   ]
   }
  ],
  "retiredNote": "Removed because Shopify public product JSON returns HTTP 404. Dec 13, 2026 batch, plus Dec 18, 2026: the rope basket, Ciragan towel, surf poncho, Ahlat towel, striped Turkish towel and fringe free Turkish towel. Dec 26, 2026: Addy Delft throw, Savar seagrass basket and Henry Stone throw, which Shopify now lists as draft.",
@@ -2213,9 +2344,6 @@
   "surf-poncho-changing-robe-lightweight-turkish-towel",
   "ahlat-cotton-linen-towel",
   "striped-turkish-towel",
-  "farm-house-turkish-towel-without-fringe",
-  "blue-floral-jacquard-woven-throw-blanket-reversible-cotton-throw-made-in-usa-addy-delft",
-  "handwoven-storage-basket-savar-basket-with-handle-l",
-  "neutral-herringbone-jacquard-woven-throw-blanket-reversible-cotton-throw-made-in-usa-henry-stone"
+  "farm-house-turkish-towel-without-fringe"
  ]
 }

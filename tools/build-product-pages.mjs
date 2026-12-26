@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { designEssay, designWordCount } from './product-design-copy.mjs';
 import { tidySizes } from './tidy-sizes.mjs';
+import { aggregateOffer } from './aggregate-offer.mjs';
 
 const SITE = 'https://shorelist.net';
 const todayNY = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
@@ -92,10 +93,10 @@ function page(i) {
   const from = !!i.from;
   const offer = i.house
     ? (from
-      ? { '@type': 'AggregateOffer', priceCurrency: 'USD', lowPrice: price, offerCount: i.variantCount || 1, url: canon }
+      ? aggregateOffer(i, { book: variants, url: canon, offerCount: i.variantCount || 1 })
       : { '@type': 'Offer', priceCurrency: 'USD', price, url: canon })
     : from
-      ? { '@type': 'AggregateOffer', priceCurrency: 'USD', lowPrice: price, offerCount: 1, availability: 'https://schema.org/InStock', url: canon }
+      ? aggregateOffer(i, { book: variants, url: canon, offerCount: 1, availability: 'https://schema.org/InStock' })
       : { '@type': 'Offer', priceCurrency: 'USD', price, availability: 'https://schema.org/InStock', url: canon };
   const rowsForSku = Array.isArray(variants[handle]?.variants) ? variants[handle].variants : [];
   const skuRow = rowsForSku.find((v) => v && v.available && v.id) || rowsForSku.find((v) => v && v.id);
