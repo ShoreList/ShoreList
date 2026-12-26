@@ -13,20 +13,19 @@
 <meta property="og:description" content="Book local tours and adventures in Wilmington, NC and the surrounding beaches. Instant booking, local operators, secure Stripe checkout."/>
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="https://shorelist.net"/>
-<meta property="og:image" content="https://shorelist.net/assets/hero/home-wb-aerial-og-1200.jpg"/>
-<meta property="og:image:width" content="1200"/>
-<meta property="og:image:height" content="630"/>
-<meta property="og:image:alt" content="Aerial view of Wrightsville Beach at dusk, with Banks Channel, the docks and the marsh"/>
+<meta property="og:image" content="https://shorelist.net/img/hero/wb-banks-1920.webp"/>
+<meta property="og:image:alt" content="Banks Channel and the pier at Wrightsville Beach under a blue sky"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:image" content="https://shorelist.net/assets/hero/home-wb-aerial-og-1200.jpg"/>
-<meta name="twitter:image:alt" content="Aerial view of Wrightsville Beach at dusk, with Banks Channel, the docks and the marsh"/>
-<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="/assets/hero/home-wb-aerial-960.avif 960w, /assets/hero/home-wb-aerial-1440.avif 1440w, /assets/hero/home-wb-aerial-1920.avif 1920w" imagesizes="100vw"/>
+<meta name="twitter:image" content="https://shorelist.net/img/hero/wb-banks-1920.webp"/>
+<meta name="twitter:image:alt" content="Banks Channel and the pier at Wrightsville Beach under a blue sky"/>
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" href="/img/hero-mobile/wb-banks.avif" media="(max-width:899px)"/>
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" href="/img/hero/wb-banks-1600.avif" media="(min-width:900px)"/>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/libre-caslon-display-400-latin.woff2" crossorigin/>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/dm-sans-400-latin.woff2" crossorigin/>
 <link rel="stylesheet" href="/destinations.css"/>
 <style id="home-fonts">@font-face{font-family:"DM Sans";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/dm-sans-400-latin.woff2") format("woff2")}@font-face{font-family:"DM Sans";font-style:normal;font-weight:500;font-display:swap;src:url("/fonts/dm-sans-500-latin.woff2") format("woff2")}@font-face{font-family:"Libre Caslon Display";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/libre-caslon-display-400-latin.woff2") format("woff2")}</style>
 <!--HOME-CSS:start--><style id="home-css" data-site-navigation-styles>
-/* ShoreList homepage: editorial coast, chart, shop, guides. */
+/* ShoreList homepage: sunlit flagship, destinations, live hub, shop. */
 :root{--navy:#0E1F33;--ink:#0B1828;--sail:#F4F1EA;--sand:#D9C7A3;--glass:#9FC3B8;--teak:#8A5A3B}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;background:var(--sail);color:var(--navy)}
@@ -37,151 +36,120 @@ a{color:inherit}
 .skip{position:absolute;left:12px;top:-40px;background:var(--navy);color:var(--sail);padding:8px 12px;z-index:100}
 .skip:focus{top:12px}
 
-.lx-nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 40px;color:var(--sail);background:linear-gradient(180deg,rgba(10,22,36,.55),rgba(10,22,36,0))}
-.lx-nav.scrolled{background:rgba(14,31,51,.92);backdrop-filter:blur(16px)}
+.lx-nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 28px;color:var(--sail);background:linear-gradient(180deg,rgba(14,31,51,.42),rgba(14,31,51,0))}
+.lx-nav.scrolled,.lx-nav.is-solid{background:rgba(14,31,51,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
 .lx-logo{font-family:'Libre Caslon Display',Georgia,serif;font-size:1.7rem;letter-spacing:.01em;text-decoration:none;color:var(--sail)}
 .lx-logo span{color:var(--sand)}
-.lx-links{display:flex;align-items:center;gap:22px}
-.lx-links a{color:rgba(244,241,234,.88);text-decoration:none;font-size:.92rem;letter-spacing:.04em}
-.lx-links a:hover{color:#fff}
-.lx-book{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--sail);color:var(--navy)!important;font-weight:500}
+.lx-tools{display:flex;align-items:center;gap:8px;margin-left:auto}
+.lx-icon,.lx-shop{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;padding:0 12px;border:1px solid rgba(244,241,234,.42);border-radius:2px;background:rgba(14,31,51,.28);color:var(--sail);text-decoration:none;font:500 .88rem/1 'DM Sans',system-ui,sans-serif;cursor:pointer}
+.lx-icon svg,.lx-shop svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6}
+.lx-shop{padding:0 14px}
+.lx-icon:hover,.lx-shop:hover{border-color:#F4F1EA;background:rgba(14,31,51,.5)}
+.lx-links{display:none}
 
-.lux-hero{position:relative;min-height:100svh;display:block;color:var(--sail);background:#0A1624;overflow:hidden}
-.lux-hero .hero-photo{position:static;display:block;width:100%;height:calc(100svh - 1px);object-fit:cover;object-position:72% 50%}
-.lux-scrim{position:absolute;inset:0;background:linear-gradient(95deg,rgba(10,22,36,.92) 0%,rgba(10,22,36,.76) 48%,rgba(10,22,36,.3) 100%)}
-.lux-copy{position:absolute;z-index:2;top:0;left:0;width:min(720px,100%);margin:0;padding:128px 48px 18px}
-.lux-eye{margin:0 0 16px;font:500 .78rem/1.2 'DM Sans',system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#F4F1EA}
-.lux-hero h1{margin:0 0 14px;max-width:11ch;font-family:'Libre Caslon Display',Georgia,serif;font-weight:400;font-size:clamp(3.1rem,5.4vw,5.4rem);line-height:.96;letter-spacing:-.03em;color:#F4F1EA}
-.lux-sub{margin:0 0 22px;max-width:36rem;font-size:1.12rem;line-height:1.45;color:#F4F1EA}
-.lux-ask{display:flex;align-items:center;gap:8px;max-width:560px;min-height:58px;padding:6px 6px 6px 18px;border-radius:999px;background:rgba(14,31,51,.84);border:1px solid rgba(244,241,234,.45);box-shadow:inset 0 1px 0 rgba(244,241,234,.14),0 12px 30px rgba(5,16,28,.16);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
-.lux-ask input{flex:1;min-width:0;min-height:44px;border:0;border-radius:6px;background:transparent;color:#F4F1EA;font:500 1rem 'DM Sans',system-ui,sans-serif}
-.lux-ask input::placeholder{color:#E3EAE6;opacity:1}
-.lux-ask:focus-within{border-color:#9FC3B8;box-shadow:0 0 0 3px rgba(159,195,184,.35),inset 0 1px 0 rgba(244,241,234,.14)}
-.lux-ask button{min-height:46px;padding:0 20px;border:0;border-radius:999px;background:#F4F1EA;color:#0E1F33;font:500 .95rem 'DM Sans',system-ui,sans-serif;cursor:pointer}
-.lux-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
-.lux-chips a{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border-radius:999px;text-decoration:none;color:#F4F1EA;background:rgba(14,31,51,.78);border:1px solid rgba(244,241,234,.38);box-shadow:inset 0 1px 0 rgba(244,241,234,.1);font-size:.88rem;line-height:1.35}
-.lux-chips a:hover{background:#16374A;text-decoration:underline;text-underline-offset:3px}
-.lux-hud{display:flex;flex-wrap:wrap;align-items:center;gap:0;max-width:640px;margin:18px 0 0;padding:8px 8px;border-radius:18px;text-decoration:none;color:#F4F1EA;background:rgba(10,22,36,.82);border:1px solid rgba(159,195,184,.4);box-shadow:inset 0 1px 0 rgba(244,241,234,.1);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-.lux-hud .hud-live{display:flex;align-items:center;gap:8px;padding:8px 12px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
-.lux-hud .hud-live i{width:8px;height:8px;border-radius:50%;background:#9FC3B8;box-shadow:0 0 0 4px rgba(159,195,184,.25)}
-.lux-hud .hud-cell{display:flex;flex-direction:column;gap:2px;padding:6px 14px;border-left:1px solid rgba(244,241,234,.16)}
-.lux-hud .hud-cell small{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:#DCE7E2}
-.lux-hud .hud-cell b{font-weight:500;font-size:1rem}
-.lux-hud .hud-verdict{flex:1 0 100%;min-height:2.7em;padding:4px 14px 8px;color:#9FC3B8;font-size:.86rem}
-.lux-hud .hud-tide b{display:inline-block;min-width:6.6em}
-.cc-fab,.cc,.snd{display:none!important}
-.lux-cta{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+.lux-hero{position:relative;min-height:min(68svh,640px);display:flex;align-items:flex-end;color:var(--sail);background:#7aa7c4;overflow:hidden}
+.lux-hero .hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 58%}
+.lux-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,31,51,.22) 0%,rgba(14,31,51,.08) 38%,rgba(14,31,51,.58) 100%)}
+.lux-copy{position:relative;z-index:2;width:min(760px,100%);margin:0;padding:108px 48px 36px}
+.lux-eye{margin:0 0 12px;font:500 .74rem/1.2 'DM Sans',system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#F4F1EA}
+.lux-hero h1{margin:0 0 12px;max-width:12ch;font-family:'Libre Caslon Display',Georgia,serif;font-weight:400;font-size:clamp(2.8rem,6vw,5.2rem);line-height:.96;letter-spacing:-.03em;color:#F4F1EA;text-shadow:0 1px 18px rgba(14,31,51,.28)}
+.lux-sub{margin:0 0 22px;max-width:34rem;font-size:1.08rem;line-height:1.45;color:#F4F1EA;text-shadow:0 1px 12px rgba(14,31,51,.28)}
+.lux-cta{display:flex;flex-wrap:wrap;gap:10px;margin:0}
 .lux-cta a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:999px;text-decoration:none;font-weight:500}
 .btn-shop{background:#F4F1EA;color:#0E1F33}
-.btn-plan{background:#0E1F33;color:#F4F1EA;border:1px solid rgba(244,241,234,.55)}
+.btn-plan{background:rgba(14,31,51,.42);color:#F4F1EA;border:1px solid rgba(244,241,234,.7)}
 .lux-cta a:focus-visible{outline:2px solid #0E1F33;outline-offset:2px;box-shadow:0 0 0 2px #F4F1EA}
-#book{scroll-margin-top:96px}
-.lux-credit{margin:14px 0 0;font-size:.72rem;letter-spacing:.04em;color:#F4F1EA}
-.lux-credit a{color:inherit;text-decoration:underline;text-decoration-color:rgba(244,241,234,.5);text-underline-offset:2px}
+.lux-credit{margin:16px 0 0;font-size:.72rem;letter-spacing:.04em;color:#F4F1EA}
+.lux-credit a{color:inherit;text-decoration:underline;text-decoration-color:rgba(244,241,234,.55);text-underline-offset:2px}
 .lux-credit a:hover{text-decoration-color:#F4F1EA}
-.lux-answers[hidden]{display:none}
-.deck-status:not(.sr){max-width:560px;margin:12px 0;padding:12px 16px;border-radius:12px;background:#0E1F33;color:#F4F1EA;line-height:1.5}
-.deck-status a{display:inline-flex;align-items:center;min-height:44px}
-.band a:focus-visible,.band button:focus-visible,.band summary:focus-visible{outline:3px solid #0E1F33;outline-offset:4px}
-.lux-dock{position:absolute;z-index:2;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:0;padding-right:120px;background:rgba(10,22,36,.82);border-top:1px solid rgba(159,195,184,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.sp-fab,.sp-fab:hover{position:fixed !important;left:auto !important;right:22px !important;bottom:118px !important;transform:none !important;width:48px !important;height:48px !important;min-height:48px !important;padding:0 !important;justify-content:center;z-index:80 !important}
-.sp-fab span,.sp-fab kbd{position:absolute !important;width:1px !important;height:1px !important;overflow:hidden !important;clip:rect(0 0 0 0) !important}
-.cpal{right:16px !important;bottom:16px !important}
-body.home-reading .cpal-launch:not(:focus-within):not(:has([aria-expanded="true"])),
-body:has(#hero.is-ask) .cpal-launch:not(:focus-within):not(:has([aria-expanded="true"])),
-body:has(.band:focus-within,.lx-foot:focus-within) .cpal-launch:not(:focus-within):not(:has([aria-expanded="true"])){opacity:0;pointer-events:none}
-.lux-dock a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:78px;padding:10px 6px;color:#F4F1EA;text-decoration:none;font-size:.84rem;text-align:center}
-.lux-dock a:hover{background:rgba(159,195,184,.14)}
-.lux-dock svg{width:22px;height:22px;stroke:#9FC3B8;fill:none;stroke-width:1.6}
 
-.band{padding:96px 132px 96px 48px;scroll-margin-top:96px}
-.band-h{margin:0 0 8px;font-family:'Libre Caslon Display',Georgia,serif;font-weight:400;font-size:clamp(2.2rem,4vw,3.4rem);letter-spacing:-.02em}
+.home-search{position:fixed;inset:0;z-index:80;display:none;align-items:flex-start;justify-content:center;padding:88px 16px 24px;background:rgba(14,31,51,.46)}
+.home-search.is-open{display:flex}
+.home-search-panel{width:min(720px,100%);max-height:calc(100dvh - 112px);overflow:auto;padding:22px;border-radius:4px;background:#F4F1EA;color:#0E1F33;border:1px solid #D9C7A3;box-shadow:0 18px 45px rgba(0,0,0,.22)}
+.home-search-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}
+.home-search-head h2{margin:0;font-family:'Libre Caslon Display',Georgia,serif;font-weight:400;font-size:1.6rem}
+.home-search-close{min-width:44px;min-height:44px;border:1px solid rgba(14,31,51,.2);background:#fff;color:#0E1F33;cursor:pointer}
+.lux-ask{display:flex;align-items:center;gap:8px;min-height:58px;padding:6px;border-radius:999px;background:#fff;border:1px solid rgba(14,31,51,.18)}
+.lux-ask input{padding:0 12px}
+.lux-ask input{flex:1;min-width:0;min-height:44px;border:0;background:transparent;color:#0E1F33;font:500 1rem 'DM Sans',system-ui,sans-serif}
+.lux-ask input::placeholder{color:#3D5366;opacity:1}
+.lux-ask:focus-within{border-color:#0E1F33;box-shadow:0 0 0 3px rgba(159,195,184,.45)}
+.lux-ask button{min-height:46px;padding:0 20px;border:0;border-radius:999px;background:#0E1F33;color:#F4F1EA;font:500 .95rem 'DM Sans',system-ui,sans-serif;cursor:pointer}
+.lux-answers[hidden]{display:none}
+.deck-status:not(.sr){margin:12px 0 0;padding:12px 16px;border-radius:12px;background:#0E1F33;color:#F4F1EA;line-height:1.5}
+.deck-status a{display:inline-flex;align-items:center;min-height:44px}
+
+.sl-home-dest{padding:28px 0 8px;background:var(--sail);scroll-margin-top:84px}
+.sl-home-dest .band-k,.sl-home-dest .band-h,.sl-home-dest .lede,.sl-home-dest .dest-tools{padding-left:48px;padding-right:48px}
+.sl-home-dest .band-h{margin-bottom:8px}
+.dest-rail{display:flex;gap:14px;margin:18px 0 0;padding:4px 48px 18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.dest-rail .sl-dest-card,.dest-card{flex:0 0 min(280px,78vw);scroll-snap-align:start;position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:320px;padding:0;overflow:hidden;border-radius:4px;text-decoration:none;color:#F4F1EA;background:#0E1F33;border:1px solid rgba(14,31,51,.08);box-shadow:0 12px 28px rgba(14,31,51,.08)}
+.dest-card img,.dest-rail .sl-dest-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dest-card .dest-copy,.dest-rail .sl-dest-card .dest-copy{position:relative;z-index:1;display:flex;flex-direction:column;gap:8px;padding:18px;background:linear-gradient(180deg,rgba(14,31,51,0),rgba(14,31,51,.82))}
+.dest-card.no-photo,.dest-rail .sl-dest-card.no-photo{background:linear-gradient(165deg,#1b3a56,#0E1F33)}
+.dest-pill{align-self:flex-start;display:inline-flex;align-items:center;min-height:28px;padding:0 10px;border-radius:999px;background:rgba(244,241,234,.16);border:1px solid rgba(217,199,163,.5);color:#F4F1EA;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
+.dest-card b,.dest-rail .sl-dest-card b{display:block;margin:0;font-family:'Libre Caslon Display',Georgia,serif;font-size:1.55rem;font-weight:400;color:#F4F1EA}
+.dest-card span.dest-region,.dest-rail .sl-dest-card span.dest-region{display:block;margin:0;color:rgba(244,241,234,.88);font-size:.9rem;line-height:1.4}
+.dest-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}
+.dest-tools a{display:inline-flex;align-items:center;min-height:44px;color:#8A5A3B}
+.dest-credit{padding:0 48px 8px}
+
+.band{padding:72px 48px;scroll-margin-top:88px}
+.band-h{margin:0 0 8px;font-family:'Libre Caslon Display',Georgia,serif;font-weight:400;font-size:clamp(2rem,4vw,3.2rem);letter-spacing:-.02em}
 .band-k{margin:0 0 10px;letter-spacing:.18em;text-transform:uppercase;font-size:.75rem;color:#8A5A3B}
 .band p.lede{max-width:40rem;line-height:1.6;color:rgba(14,31,51,.78)}
-.band.tight{padding-top:12px}
+.band.tight{padding-top:28px}
 .sale-note{margin:22px 0 0;color:rgba(14,31,51,.72);font-size:.95rem}
 .sale-cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin-top:18px;padding:0 22px;border-radius:999px;border:0;background:#0E1F33;color:#F4F1EA;text-decoration:none;font:500 .95rem 'DM Sans',system-ui,sans-serif;cursor:pointer}
-.launch-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:8px}
-.launch-tile{position:relative;overflow:hidden;display:block;min-height:210px;border-radius:22px;color:#F4F1EA;text-decoration:none;border:1px solid rgba(217,199,163,.35);box-shadow:0 10px 30px rgba(14,31,51,.06);transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease}
-.tile-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.02);transition:transform .6s ease}
-.tile-glass{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:16px;background:linear-gradient(180deg,rgba(14,31,51,.12) 0%,rgba(14,31,51,.18) 42%,rgba(14,31,51,.84) 100%)}
-.tile-surf .tile-glass{background:linear-gradient(165deg,rgba(14,31,51,.55),rgba(8,24,36,.82));backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.tile-copy{align-self:flex-start;max-width:100%;padding:8px 10px;border-radius:14px;background:rgba(14,31,51,.84);border:1px solid rgba(217,199,163,.4)}
-.app-ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 16px rgba(8,18,32,.28);background:linear-gradient(145deg,#0E1F33,#1b3a56)}
-.app-ico svg{width:26px;height:26px;stroke:#D9C7A3;fill:none;stroke-width:1.6}
-.tile-tour .app-ico{background:linear-gradient(145deg,#8A5A3B,#d7a15a)}
-.tile-tour .app-ico svg{stroke:#F4F1EA}
-.tile-surf .app-ico{background:linear-gradient(145deg,#0a3038,#9FC3B8)}
-.tile-gift .app-ico{background:linear-gradient(145deg,#0E1F33,#2a4a68)}
-.tile-night .app-ico{background:linear-gradient(160deg,#071422,#243e5c)}
-.launch-intro{margin:8px 0 18px;color:#374657;font-size:1rem;line-height:1.45}
-.launch-tile::after{content:"";position:absolute;inset:16px 16px auto auto;width:32px;height:32px;border-radius:50%;background-color:#122538;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F4F1EA' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14m-6-6 6 6-6 6'/%3E%3C/svg%3E");background-size:17px;background-position:center;background-repeat:no-repeat;border:1px solid rgba(244,241,234,.45);pointer-events:none}
-.launch-tile:focus-visible{outline:3px solid #17665e;outline-offset:4px}
-.launch-tile.tile-surf::after,.launch-tile.tile-pdf::after{content:none}
-.tile-pdf{display:flex;background:radial-gradient(ellipse at 90% 5%,#355c6f 0%,#19364b 53%,#0e1f33 100%)}
-.tile-pdf .tile-glass{position:relative;inset:auto;flex:1;min-width:0;display:grid;grid-template-rows:minmax(54px,1fr) auto;gap:8px;background:none}
-.tile-pdf .tile-top{position:relative;align-items:start;min-height:54px}
-.tile-pdf .tile-photo{inset:0 0 auto auto;width:calc(100% - 56px);height:100%;object-fit:contain;object-position:top right;transform:none;filter:drop-shadow(0 5px 8px rgba(4,17,28,.48))}
-.launch-tile.tile-pdf:hover .tile-photo{transform:none}
-@media(min-width:701px) and (max-width:880px){
-  .tile-pdf .tile-glass{padding:12px}
-  .tile-pdf .app-ico{width:33px;height:33px;border-radius:10px}
-  .tile-pdf .app-ico svg{width:20px;height:20px}
-  .tile-pdf .tile-photo{width:calc(100% - 39px)}
-  .tile-pdf .tile-copy{padding:6px}
-  .tile-pdf .tile-copy b{font-size:1.13rem;line-height:1.13}
-  .tile-pdf .launch-badge{padding:3px 5px;font-size:.69rem;letter-spacing:0}
-}
-.tile-pdf .tile-copy{background:rgba(14,31,51,.96)}
-.tile-pdf .app-ico{background:linear-gradient(145deg,#F4F1EA,#e4dccb)}
-.tile-pdf .app-ico svg{stroke:#0E1F33}
-.tile-day .app-ico{background:linear-gradient(145deg,#9FC3B8,#0E1F33)}
-.tile-day .app-ico svg{stroke:#F4F1EA}
-.tile-free .app-ico{background:linear-gradient(145deg,#D9C7A3,#0E1F33)}
-.tile-free .app-ico svg{stroke:#0E1F33}
-.tile-copy b,.tile-name{display:block;font-family:'Libre Caslon Display',Georgia,serif;font-weight:400;font-size:1.35rem;color:#F4F1EA}
-.launch-badge{display:inline-flex;margin-top:8px;padding:4px 10px;border-radius:999px;background:rgba(217,199,163,.22);color:#F4F1EA;font-size:.75rem;letter-spacing:.03em}
-.tile-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.live-beacon{display:inline-flex;align-items:center;gap:8px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#9FC3B8}
-.live-beacon::before{content:"";width:8px;height:8px;border-radius:50%;background:#BAC4C4;box-shadow:0 0 0 3px rgba(186,196,196,.25)}
-.live-beacon[data-loaded]::before{background:#9FC3B8;box-shadow:0 0 0 4px rgba(159,195,184,.28)}
-.telem{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;width:100%}
-.telem > span{min-width:0}
-.telem b{display:block;font-family:'Libre Caslon Display',Georgia,serif;font-weight:400;font-size:1.35rem;color:#F4F1EA;white-space:nowrap}
-.telem small{display:block;margin-top:2px;letter-spacing:.02em;text-transform:uppercase;font-size:.62rem;color:rgba(244,241,234,.82);white-space:nowrap}
-.launch-tile:hover{transform:translateY(-4px) scale(1.01);border-color:rgba(217,199,163,.8);box-shadow:0 18px 40px rgba(14,31,51,.16),0 0 0 1px rgba(217,199,163,.25)}
-.launch-tile:hover .tile-photo{transform:scale(1.05)}
-#day-builder{scroll-margin-top:110px}
-.pills{display:flex;flex-wrap:wrap;gap:8px}
-.pills button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(14,31,51,.16);background:#fff;color:#0E1F33;cursor:pointer;font:500 .92rem 'DM Sans',system-ui,sans-serif;transition:background .2s ease,color .2s ease,border-color .2s ease}
+
+.live-strip{display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));gap:0;margin:22px 0 0;padding:18px 10px;border-radius:4px;background:#0E1F33;color:#F4F1EA;border:1px solid rgba(159,195,184,.35);text-decoration:none}
+.live-strip .hud-live{display:flex;align-items:center;gap:8px;padding:8px 16px;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:#F4F1EA}
+.live-strip .hud-live i{width:8px;height:8px;border-radius:50%;background:#9FC3B8;box-shadow:0 0 0 4px rgba(159,195,184,.25)}
+.live-strip .hud-cell{display:flex;flex-direction:column;gap:4px;padding:8px 16px;border-left:1px solid rgba(244,241,234,.16)}
+.live-strip .hud-cell small{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:#D9C7A3}
+.live-strip .hud-cell b{font-weight:500;font-size:1.15rem;color:#F4F1EA}
+.live-strip .hud-verdict,.live-stamp{grid-column:1/-1;margin:0;padding:10px 16px 4px;color:#F4F1EA;font-size:.9rem;line-height:1.45}
+.live-stamp{color:#D9C7A3;font-size:.8rem}
+.hero-hud{text-decoration:none;color:inherit}
+
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}
+.pills button,.pills a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(14,31,51,.16);background:#fff;color:#0E1F33;cursor:pointer;font:500 .92rem 'DM Sans',system-ui,sans-serif;text-decoration:none}
 .pills button[aria-pressed="true"],.pills button[aria-selected="true"]{background:#0E1F33;color:#F4F1EA;border-color:#0E1F33}
-.merch img{transition:transform .45s ease}
-.merch:hover img{transform:scale(1.04)}
-.tonight-lite{background:#fff;border-radius:22px;padding:28px 26px;box-shadow:0 16px 40px rgba(14,31,51,.06)}
+.live-panel{margin-top:22px}
+.live-panel[hidden]{display:none !important}
+.event-list,.xp-grid,.merch-grid,.guide-grid,.offer-grid{display:grid;gap:16px;margin-top:8px}
+.event-list{grid-template-columns:1fr}
+.event-card,.xp,.merch,.guide-card,.offer-card{display:flex;flex-direction:column;text-decoration:none;border-radius:4px;overflow:hidden;background:#fff;border:1px solid rgba(14,31,51,.08);box-shadow:0 10px 28px rgba(14,31,51,.05)}
+.event-card{padding:18px 18px 16px}
+.event-card b,.xp b,.merch b,.offer-card b{display:block;font-family:'Libre Caslon Display',Georgia,serif;font-size:1.3rem;font-weight:400;margin-bottom:6px}
+.event-card span,.offer-card span{color:#304355;line-height:1.5}
+.event-card em,.xp em,.merch em,.offer-card em{font-style:normal;color:#8A5A3B}
+.xp-grid{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:18px}
+.xp img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.xp span,.merch span,.offer-card span.pad{display:block;padding:16px}
+.merch-grid{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:22px}
+.merch img{width:100%;height:320px;object-fit:contain;background:#fff}
+.merch-actions{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 16px}
+.merch-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:999px;text-decoration:none;font:500 .88rem 'DM Sans',system-ui,sans-serif}
+.merch-actions .quick{background:#0E1F33;color:#F4F1EA}
+.merch-actions .view{border:1px solid rgba(14,31,51,.2);color:#0E1F33}
+.offer-grid{grid-template-columns:1.1fr .9fr;margin-top:28px}
+.offer-card{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:stretch}
+.offer-card img{width:100%;height:100%;min-height:180px;object-fit:cover}
+.offer-card div{padding:22px}
+.tonight-lite{background:#fff;border-radius:4px;padding:24px;border:1px solid rgba(14,31,51,.08);margin-top:18px}
 .tonight-lite .kicker{margin:0;letter-spacing:.16em;text-transform:uppercase;font-size:.72rem;color:#8A5A3B}
 .tonight-lite h3{margin:10px 0 8px;font-family:'Libre Caslon Display',Georgia,serif;font-weight:400;font-size:1.7rem}
 .tonight-lite p{margin:0 0 14px;line-height:1.5;color:rgba(14,31,51,.78)}
 .tonight-lite a{color:#8A5A3B}
 
 .sail{background:#F4F1EA;color:#0E1F33}
-.xp-grid,.merch-grid,.guide-grid{display:grid;gap:18px;margin-top:28px}
-.xp-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-.xp,.merch,.guide-card{display:flex;flex-direction:column;text-decoration:none;border-radius:20px;overflow:hidden;background:#fff;border:0;box-shadow:0 14px 36px rgba(14,31,51,.06);transition:transform .25s ease,box-shadow .25s ease}
-.xp:hover,.merch:hover,.guide-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(14,31,51,.08)}
-.xp img{width:100%;aspect-ratio:16/10;object-fit:cover}
-.xp span,.merch span{display:block;padding:16px 16px 18px}
-.xp b,.merch b{display:block;font-family:'Libre Caslon Display',Georgia,serif;font-size:1.35rem;font-weight:400;margin-bottom:6px}
-.xp em,.merch em{font-style:normal;color:#8A5A3B}
-.merch-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-[data-shop-panel="cards"]{grid-template-columns:minmax(0,380px)}
-[data-shop-panel][hidden]{display:none !important}
-.merch img{width:100%;height:320px;object-fit:contain;background:#fff}
-.guide-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-.guide-card{padding:22px;border:1px solid rgba(14,31,51,.1)}
+.guide-grid{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:28px}
+.guide-card{padding:22px}
 .guide-card h3{margin:0 0 8px;font-family:'Libre Caslon Display',Georgia,serif;font-weight:400;font-size:1.45rem}
 .guide-card span{display:block;padding:0;color:#304355;line-height:1.55}
 
-.lx-foot{background:#0E1F33;color:#F4F1EA;padding:72px 132px 28px 48px}
+.lx-foot{background:#0E1F33;color:#F4F1EA;padding:72px 48px 28px}
 .lx-foot-grid{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:28px}
 .lx-foot h2{font-family:'Libre Caslon Display',Georgia,serif;font-weight:400;font-size:1.2rem;margin:0 0 12px}
 .lx-foot a{color:rgba(244,241,234,.82);text-decoration:none;display:inline-flex;min-height:44px;align-items:center}
@@ -195,54 +163,54 @@ body:has(.band:focus-within,.lx-foot:focus-within) .cpal-launch:not(:focus-withi
 .faq-plus{color:#8A5A3B}
 .faq-a-inner{padding:0 0 16px;line-height:1.6;color:rgba(14,31,51,.8);max-width:46rem}
 
+.cc-fab,.cc,.snd,.sp-fab,.cpal,.lux-dock,.lux-chips,.lux-hud.hero-hud-legacy{display:none!important}
+body.home .cpal,body.home .sp-fab{display:none!important}
+
+@media(min-width:1025px){
+  .dest-rail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;padding-bottom:8px}
+  .dest-rail .sl-dest-card,.dest-card{flex:none;min-height:280px}
+  .dest-rail .dest-card:first-child,.dest-rail .sl-dest-card:first-child{grid-column:span 2;min-height:360px}
+}
 @media(max-width:1024px){
-  .lx-links{display:none}
-  .xp-grid,.merch-grid,.guide-grid,.lx-foot-grid,.launch-grid{grid-template-columns:1fr 1fr}
-  .launch-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .xp-grid{grid-template-columns:1fr 1fr}
-  .lux-copy{padding:112px 28px 12px}
+  .xp-grid,.merch-grid,.guide-grid,.lx-foot-grid,.offer-grid{grid-template-columns:1fr 1fr}
+  .offer-card{grid-template-columns:1fr}
+  .lux-copy{padding:96px 28px 28px}
+  .sl-home-dest .band-k,.sl-home-dest .band-h,.sl-home-dest .lede,.sl-home-dest .dest-tools{padding-left:28px;padding-right:28px}
+  .dest-rail{padding-left:28px;padding-right:28px}
+  .live-strip{grid-template-columns:1fr 1fr}
+  .live-strip .hud-live{grid-column:1/-1}
+  .live-strip .hud-cell{border-left:0;border-top:1px solid rgba(244,241,234,.12)}
 }
 @media(max-width:700px){
-  .lux-scrim{background:linear-gradient(180deg,rgba(10,22,36,.82) 0%,rgba(10,22,36,.72) 48%,rgba(10,22,36,.84) 100%)}
-  .lux-hero h1{font-size:clamp(2.5rem,11vw,3.4rem)}
-  .lux-copy{top:0;padding:72px 20px 120px}
-  .lux-hero h1{font-size:2.45rem;margin-bottom:8px}
-  .lux-sub{font-size:1rem;margin-bottom:12px}
-  .lux-eye{margin-bottom:8px}
-  .lux-hud{margin-top:10px}
-  .lux-cta{margin-bottom:12px}
-  .lux-cta a{flex:1 1 auto;min-width:0;padding-inline:10px;text-align:center;font-size:.92rem;line-height:1.2}
-  .lux-credit{margin-top:6px}
-  .lux-hero .hero-photo{object-position:38% 50%}
-  .lux-dock{grid-template-columns:repeat(3,minmax(0,1fr));padding:6px 88px 10px 8px}
-  .cpal{right:10px !important;bottom:12px !important}
-  .cpal-panel{bottom:92px !important}
-  .sp-fab,.sp-fab:hover{right:14px !important;bottom:92px !important}
-  .lux-dock a{min-height:64px;padding:6px 4px}
-  .band{padding:64px 16px}
-  .lx-foot{padding:64px 16px 28px}
-  .xp-grid,.merch-grid,.guide-grid,.lx-foot-grid{grid-template-columns:1fr}
-  .launch-grid{grid-template-columns:1fr 1fr;padding-right:0}
-  .launch-tile{min-height:236px}
-  .tile-glass{padding:14px}
-  .tile-top{flex-wrap:wrap}
-  .telem b{font-size:1.05rem}
-  .lx-nav{padding:14px 16px}
+  .lx-nav{padding:10px 14px}
+  .lx-logo{font-size:1.45rem}
+  .lx-shop span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .lux-hero{min-height:min(62svh,560px)}
+  .lux-hero .hero-photo{object-position:38% 62%}
+  .lux-hero h1{font-size:clamp(2.35rem,11vw,3.1rem);max-width:11ch}
+  .lux-copy{padding:88px 18px 22px}
+  .lux-sub{font-size:1rem;margin-bottom:16px}
+  .lux-cta a{flex:1 1 auto;min-width:0;padding-inline:12px;text-align:center}
+  .band{padding:52px 16px}
+  .lx-foot{padding:56px 16px 28px}
+  .sl-home-dest{padding-top:22px}
+  .sl-home-dest .band-k,.sl-home-dest .band-h,.sl-home-dest .lede,.sl-home-dest .dest-tools{padding-left:16px;padding-right:16px}
+  .dest-rail{padding-left:16px;padding-right:16px}
+  .dest-credit{padding-left:16px;padding-right:16px}
+  .xp-grid,.merch-grid,.guide-grid,.lx-foot-grid,.offer-grid{grid-template-columns:1fr}
+  .lux-ask{padding-left:12px}
+  .lux-ask button{padding:0 14px}
+  .home-search{padding:76px 12px 16px}
 }
 @media(prefers-reduced-motion:reduce){
-  .xp,.merch,.guide-card,.launch-tile,.tile-photo,.merch img{transition:none}
-  .live-beacon::before{animation:none}
-  .xp:hover,.merch:hover,.guide-card:hover,.launch-tile:hover,.tile-photo,.launch-tile:hover .tile-photo,.merch:hover img{transform:none}
+  .xp,.merch,.guide-card,.dest-card,.merch img{transition:none}
 }
 @media(forced-colors:active){
   .lux-scrim{background:Canvas}
-  .lux-hero,.lux-hero h1,.lux-eye,.lux-sub,.lux-credit,.lux-hud .hud-cell small,.lux-hud .hud-verdict{color:CanvasText}
-  .lux-ask,.lux-chips a,.lux-hud,.lux-dock,.lux-cta a{background:Canvas;color:CanvasText;border:1px solid CanvasText;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+  .lux-hero,.lux-hero h1,.lux-eye,.lux-sub,.lux-credit{color:CanvasText}
+  .lux-ask,.lux-cta a,.live-strip,.dest-card,.lx-icon,.lx-shop{background:Canvas;color:CanvasText;border:1px solid CanvasText;box-shadow:none;backdrop-filter:none}
   .lux-ask input{color:CanvasText}
-  .lux-ask input::placeholder{color:GrayText}
-  .lux-ask button{background:ButtonFace;color:ButtonText;border:1px solid ButtonText}
-  .lux-chips a,.lux-dock a,.lux-cta a{color:LinkText;text-decoration:underline}
-  .lux-cta a:focus-visible,.lux-ask input:focus-visible,.band a:focus-visible,.band button:focus-visible,.band summary:focus-visible{outline:3px solid Highlight;box-shadow:none}
+  .lux-cta a:focus-visible,.lux-ask input:focus-visible{outline:3px solid Highlight;box-shadow:none}
 }
 /* A native, nonmodal directory shared by the four ShoreList header families. */
 .sl-directory{flex:0 0 auto;margin-left:0;color:#F4F1EA;font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -317,22 +285,18 @@ nav.sl-hdr.shop-nav.sl-directory-header>.sl-tools{margin-left:0}
 {"@context":"https://schema.org","@type":"TravelAgency","@id":"https://shorelist.net/#org","name":"ShoreList","legalName":"ShoreList LLC","url":"https://shorelist.net/","logo":"https://shorelist.net/apple-touch-icon.png","email":"rj@shorelist.net","foundingDate":"2026","areaServed":[{"@type":"City","name":"Wilmington","containedInPlace":{"@type":"State","name":"North Carolina"}},{"@type":"City","name":"Wrightsville Beach","containedInPlace":{"@type":"State","name":"North Carolina"}},{"@type":"City","name":"Carolina Beach","containedInPlace":{"@type":"State","name":"North Carolina"}},{"@type":"City","name":"Kure Beach","containedInPlace":{"@type":"State","name":"North Carolina"}}],"sameAs":["https://www.instagram.com/shorelist","https://www.tiktok.com/@shorelist"]}
 </script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is ShoreList?","acceptedAnswer":{"@type":"Answer","text":"ShoreList is a hyperlocal experience booking platform for Wilmington, built specifically for the Wilmington & the Beaches area. We connect visitors and locals with locally-owned operators offering everything from ghost tours and surf lessons to kayak tours, film location experiences, and coastal nature walks. ShoreList lists Wilmington-area operators only."}},{"@type":"Question","name":"Is ShoreList live?","acceptedAnswer":{"@type":"Answer","text":"Yes. ShoreList is live, and some experiences can be booked today: walking tours in downtown Wilmington and Carolina Beach, with secure checkout. Other experiences, including the ghost walk, film location tours, surf lessons and nature walks, are listed as coming soon and cannot be booked yet. You can join the waitlist to hear when one opens."}},{"@type":"Question","name":"Is there a cost to book an experience?","acceptedAnswer":{"@type":"Answer","text":"You pay the full price at booking: no surprises, no hidden fees, no second charge later. Secure checkout through Stripe takes under 60 seconds. Your booking is instantly confirmed and the operator is notified. You will never be charged anything beyond the price shown at checkout."}},{"@type":"Question","name":"Are the operators verified?","acceptedAnswer":{"@type":"Answer","text":"Every operator signs the ShoreList operator listing agreement before going live. As a condition of listing, operators certify that they carry commercial general liability insurance of at least $1,000,000 per occurrence and $2,000,000 aggregate, and they must provide a current certificate of insurance on request. Operators are responsible for holding the licenses and permits their business needs in North Carolina. ShoreList lists Wilmington-area operators only."}},{"@type":"Question","name":"What types of experiences are available?","acceptedAnswer":{"@type":"Answer","text":"ShoreList has guide pages for 23 categories of local coastal experiences, including ghost and history tours, surf lessons, film and TV location tours, kayak and paddleboard tours, sunset sails, fishing charters, nature walks (including wild Venus flytraps), e-bike rentals, beach photography and wildlife tours. Walking tours can be booked on ShoreList today. Other categories are listed as coming soon, with a waitlist. ShoreList lists Wilmington-area operators only: no national chains."}},{"@type":"Question","name":"What is your cancellation policy?","acceptedAnswer":{"@type":"Answer","text":"Cancel at least 24 hours before your experience and you receive a full refund, no questions asked. Cancellations made less than 24 hours before the experience are non-refundable. Weather-related cancellations, including operator-initiated cancellations due to unsafe conditions, always receive a full refund. All refunds are processed through Stripe and typically appear within 5 to 10 business days."}},{"@type":"Question","name":"What is there to do in Wilmington this weekend?","acceptedAnswer":{"@type":"Answer","text":"The weekend list is on the events page for this weekend. It is updated from official calendars for Wilmington, Wrightsville Beach, Carolina Beach and Kure Beach. Confirm the time on the listing before you go."}},{"@type":"Question","name":"Which beaches are near Wilmington?","acceptedAnswer":{"@type":"Answer","text":"ShoreList does not rank the beaches. Wrightsville Beach is the closest, about 20 minutes east of downtown. Carolina Beach is about 30 minutes south, and Kure Beach is just past it on the same island."}},{"@type":"Question","name":"Do you have to pay to park at the beach?","acceptedAnswer":{"@type":"Answer","text":"Often, yes. Wrightsville Beach, Carolina Beach and Kure Beach each set their own paid parking seasons, hours and rates, usually paid by app or kiosk. Check the town website before you go, and arrive early on summer weekends."}},{"@type":"Question","name":"Is shop shipping free?","acceptedAnswer":{"@type":"Answer","text":"Free US shipping on shop orders of $75 or more, Gear and Home pieces included, applied automatically at checkout to any shipping rate up to $25. Below $75, the shipping cost for your address is shown at checkout before you pay."}}]}</script>
-
 <script src="/site-navigation.js" defer></script>
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">Skip to content</a>
 <header class="lx-nav" id="nav">
   <a class="lx-logo" href="/">Shore<span>List</span></a>
-  <nav class="lx-links" aria-label="Primary">
-    <a href="/shop">The Shop</a>
-    <a href="/beaches">Beaches</a>
-    <a href="/guides">Field Guides</a>
-    <a href="/events">Events</a>
-    <a href="/business">For Businesses</a>
-    <a class="lx-book" href="/things-to-do">Book an Experience</a>
-  </nav>
-  <!--SITE-NAVIGATION:home-->
+  <div class="lx-tools">
+    <button class="lx-icon" type="button" id="home-search-open" aria-expanded="false" aria-controls="home-search" aria-label="Search ShoreList">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+    </button>
+    <a class="lx-shop" href="/shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></svg><span>Shop</span></a>
+    <!--SITE-NAVIGATION:home-->
 <details class="sl-directory" data-site-navigation="home">
   <summary class="sl-directory-toggle"><span>Menu</span><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary>
   <div class="sl-directory-panel" role="navigation" aria-label="All ShoreList sections">
@@ -409,145 +373,137 @@ nav.sl-hdr.shop-nav.sl-directory-header>.sl-tools{margin-left:0}
   </div>
 </details>
 <!--/SITE-NAVIGATION:home-->
+  </div>
 </header>
 
 <main id="main">
 <section class="lux-hero" id="hero" aria-label="Wilmington and the beaches">
-  <img class="hero-photo" src="/assets/hero/home-wb-aerial-960.webp" srcset="/assets/hero/home-wb-aerial-960.avif 960w, /assets/hero/home-wb-aerial-1440.avif 1440w, /assets/hero/home-wb-aerial-1920.avif 1920w" sizes="100vw" alt="Aerial view of Wrightsville Beach at dusk, with Banks Channel, the docks and the marsh" width="960" height="540" fetchpriority="high"/>
+  <picture>
+    <source type="image/avif" media="(max-width:899px)" srcset="/img/hero-mobile/wb-banks.avif"/>
+    <source type="image/avif" media="(min-width:900px)" srcset="/img/hero/wb-banks-1600.avif"/>
+    <img class="hero-photo" src="/img/hero-mobile/wb-banks.webp" srcset="/img/hero-mobile/wb-banks.webp 960w, /img/hero/wb-banks-1280.webp 1280w, /img/hero/wb-banks-1600.webp 1600w, /img/hero/wb-banks-1920.webp 1920w" sizes="100vw" alt="Banks Channel and the pier at Wrightsville Beach under a blue sky" width="960" height="720" fetchpriority="high"/>
+  </picture>
   <div class="lux-scrim" aria-hidden="true"></div>
   <div class="lux-copy">
-    <p class="lux-eye">34.23&deg;N &middot; 77.94&deg;W &middot; Wilmington, NC</p>
-    <h1>Wilmington &amp; the Beaches, Live.</h1>
-    <p class="lux-sub">Real-time surf and tides, local tours, tonight's plans, and coastal goods.</p>
+    <p class="lux-eye">Coastal events, things to do, and goods</p>
+    <h1>Wilmington &amp; the Beaches</h1>
+    <p class="lux-sub">A local guide to Wilmington tours, events, and shore towns, with the ShoreList shop a tap away.</p>
     <div class="lux-cta">
+      <a class="btn-plan" href="#homeDestinations">Explore Destinations</a>
       <a class="btn-shop" href="/shop">Shop the Coast</a>
-      <a class="btn-plan" href="#book">Plan Your Visit</a>
     </div>
-    <form class="lux-ask" id="deck-ask" action="/planner" method="get">
-      <label class="sr" for="deck-q">Ask ShoreList</label>
-      <input id="deck-q" name="q" type="search" maxlength="300" placeholder="Find tours, gifts or local places" autocomplete="off"/>
-      <button type="submit" aria-controls="deck-answers" aria-expanded="false">Find</button>
-    </form>
-    <p class="sr deck-status" id="deck-status" role="status" aria-live="polite" aria-atomic="true"></p>
-    <div class="lux-chips">
-      <a href="/wilmington-weather" data-deck="best beach right now">Best beach now</a>
-      <a href="#tonight-card" data-deck="tonight in Wilmington">Tonight</a>
-      <a href="/guide/kids-families" data-deck="kids today">Kids today</a>
-      <a href="/downtown" data-deck="date night">Date night</a>
-      <a href="/gift-guide">Shop gifts</a>
-    </div>
-    <a class="lux-hud hero-hud" href="/wilmington-weather">
-      <span class="hud-live"><i aria-hidden="true"></i>Live</span>
-      <span class="hud-cell"><small>Air</small><b data-hud="air">--&deg;</b></span>
-      <span class="hud-cell"><small>Water</small><b data-hud="water">--&deg;</b></span>
-      <span class="hud-cell"><small>Surf</small><b data-hud="surf">-- ft</b></span>
-      <span class="hud-cell hud-tide"><small>Tide</small><b data-hud="tide">--</b></span>
-      <span class="hud-verdict" data-hud="verdict">Reading the live beach feed.</span>
-    </a>
-    <p class="lux-credit">Wrightsville Beach at dusk. Photo: <a href="https://commons.wikimedia.org/wiki/File:Island_Life_in_Wrightsville_Beach.jpg" rel="noopener">FOCIIS Photography</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a>, cropped and resized.</p>
+    <p class="lux-credit">Banks Channel, Wrightsville Beach. Photo: Gerry Dincher, <a href="https://creativecommons.org/licenses/by-sa/2.0/" rel="noopener license">CC BY-SA 2.0</a>, via Wikimedia Commons, cropped and resized.</p>
   </div>
-  <div class="lux-answers" id="deck-answers" role="region" aria-labelledby="deck-answer-title" hidden>
-    <div class="deck-answer-head">
-      <h2 class="deck-answer-title" id="deck-answer-title" tabindex="-1">Your ShoreList starting points</h2>
-      <button type="button" class="deck-back" id="deck-back">Close results</button>
-    </div>
-    <p class="deck-reply" id="deck-reply"></p>
-    <div class="deck-results" id="deck-results"></div>
-    <p class="deck-note" id="deck-note"></p>
-  </div>
-  <nav class="lux-dock" aria-label="Jump to">
-    <a href="/wilmington-weather"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15c2-4 6-6 8-6s6 2 8 6"/><path d="M3 18h18"/></svg>Beaches Live</a>
-    <a href="#book"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Book a Tour</a>
-    <a href="#tonight-card"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v5l3 2"/></svg>Tonight</a>
-    <a href="#guides"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h9a3 3 0 0 1 3 3v13H9a3 3 0 0 0-3 3z"/></svg>Local Guides</a>
-    <a href="#shop-showcase"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></svg>ShoreList Shop</a>
-    <a href="/shop#gift-card"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="12"/><path d="M3 12h18M12 8v12"/></svg>Gift Cards</a>
-  </nav>
 </section>
 
 <section class="sl-home-dest sl-dest" id="homeDestinations" aria-labelledby="home-dest-h">
   <p class="band-k">Destinations</p>
   <h2 class="band-h" id="home-dest-h">Choose a ShoreList coast</h2>
-  <p class="lede">Wilmington and the Beaches is live. Other shore towns are open for launch notes, with coastal essentials and gift cards you can buy today.</p>
-  <div class="sl-dest-search"><label class="sr" for="homeDestQ">Search destinations</label><input id="homeDestQ" data-dest-search type="search" placeholder="Search a city or region" maxlength="60"/></div>
-  <div class="sl-dest-filters" role="group" aria-label="Filter destinations">
-    <button type="button" data-dest-filter="all" aria-pressed="true">All</button>
-    <button type="button" data-dest-filter="live" aria-pressed="false">Live now</button>
-    <button type="button" data-dest-filter="coming-soon" aria-pressed="false">Coming soon</button>
+  <p class="lede">Wilmington and the Beaches is the live flagship. Other shore towns are open as previews, with coastal essentials and gift cards you can buy today.</p>
+  <div class="dest-rail sl-dest-grid" data-dest-grid>
+    <a class="sl-dest-card dest-card live" href="/destinations/wilmington"><img src="/img/hero/wb-banks-1280.webp" alt="Banks Channel and the pier at Wrightsville Beach under a blue sky" width="1280" height="960"/><span class="dest-copy"><span class="dest-pill">Live Flagship</span><b>Wilmington &amp; the Beaches</b><span class="dest-region">North Carolina</span></span></a>
+    <a class="sl-dest-card dest-card" href="/destinations/nantucket"><img src="/img/destinations/nantucket-960.webp" alt="Surfside Beach on Nantucket" width="960" height="720" loading="lazy" decoding="async"/><span class="dest-copy"><span class="dest-pill">Preview</span><b>Nantucket</b><span class="dest-region">Massachusetts</span></span></a>
+    <a class="sl-dest-card dest-card" href="/destinations/charleston"><img src="/img/destinations/charleston-960.webp" alt="Rainbow Row in Charleston" width="960" height="720" loading="lazy" decoding="async"/><span class="dest-copy"><span class="dest-pill">Preview</span><b>Charleston</b><span class="dest-region">South Carolina</span></span></a>
+    <a class="sl-dest-card dest-card no-photo" href="/destinations/marthas-vineyard"><span class="dest-copy"><span class="dest-pill">Preview</span><b>Martha's Vineyard</b><span class="dest-region">Massachusetts</span></span></a>
+    <a class="sl-dest-card dest-card no-photo" href="/destinations/jersey-shore"><span class="dest-copy"><span class="dest-pill">Preview</span><b>Jersey Shore</b><span class="dest-region">New Jersey</span></span></a>
+    <a class="sl-dest-card dest-card no-photo" href="/destinations/myrtle-beach"><span class="dest-copy"><span class="dest-pill">Preview</span><b>Myrtle Beach</b><span class="dest-region">South Carolina</span></span></a>
+    <a class="sl-dest-card dest-card" href="/destinations/virginia-beach"><img src="/img/destinations/virginia-beach-960.webp" alt="The oceanfront beach at Virginia Beach" width="960" height="720" loading="lazy" decoding="async"/><span class="dest-copy"><span class="dest-pill">Preview</span><b>Virginia Beach</b><span class="dest-region">Virginia</span></span></a>
+    <a class="sl-dest-card dest-card no-photo" href="/destinations/maine"><span class="dest-copy"><span class="dest-pill">Preview</span><b>Maine</b><span class="dest-region">Maine coast</span></span></a>
+    <a class="sl-dest-card dest-card" href="/destinations/boston"><img src="/img/destinations/boston-960.webp" alt="Boston waterfront seen from Boston Harbor" width="960" height="720" loading="lazy" decoding="async"/><span class="dest-copy"><span class="dest-pill">Preview</span><b>Boston</b><span class="dest-region">Massachusetts</span></span></a>
+    <a class="sl-dest-card dest-card no-photo" href="/destinations/maryland"><span class="dest-copy"><span class="dest-pill">Preview</span><b>Maryland</b><span class="dest-region">Maryland coast and Chesapeake</span></span></a>
+    <a class="sl-dest-card dest-card" href="/destinations/florida"><img src="/img/destinations/florida-960.webp" alt="The Gulf beach at Clearwater Beach, Florida" width="960" height="720" loading="lazy" decoding="async"/><span class="dest-copy"><span class="dest-pill">Preview</span><b>Florida</b><span class="dest-region">Florida coast</span></span></a>
   </div>
-  <div class="sl-dest-grid" data-dest-grid></div>
-  <p class="sale-note"><a href="/destinations">Open the destinations hub</a> · <a href="/shop">Shop by city</a> · <a href="/guides">$14 field guides</a> · <a href="/shop/books">$13.99 books</a> · <a href="/advertise">Advertise</a></p>
+  <p class="dest-tools"><a href="/destinations">Open the destinations hub</a></p>
+  <p class="sale-note dest-credit">Destination photographs from Wikimedia Commons, cropped and resized. Nantucket: CC BY-SA 4.0. Charleston: CC BY-SA 3.0. Virginia Beach: CC BY-SA 4.0. Boston: CC BY 2.0. Florida: Clearwater Beach, CC BY-SA 4.0.</p>
 </section>
 
-<section class="band sail" id="launchpad" aria-labelledby="launch-h">
-  <p class="band-k">Start here</p>
-  <h2 class="band-h" id="launch-h">Your coast at a glance</h2>
-  <p class="launch-intro">Shop local, book an experience, or check the beach before you go.</p>
-  <div class="launch-grid">
-    <a class="launch-tile tile-shop" href="/shop"><img class="tile-photo" src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/180126218099143496_2048_1200x.jpg?v=1795318122&amp;width=640" srcset="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/180126218099143496_2048_1200x.jpg?v=1795318122&amp;width=400 400w, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/180126218099143496_2048_1200x.jpg?v=1795318122&amp;width=640 640w" sizes="(min-width: 1025px) 25vw, 50vw" alt="" width="1200" height="1500" loading="lazy" decoding="async" fetchpriority="low"/><span class="tile-glass"><span class="app-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></svg></span><span class="tile-copy"><b>Coastal Shop</b><span class="launch-badge">Free Ship $75+</span></span></span></a>
-    <a class="launch-tile tile-tour" href="/experiences"><img class="tile-photo" src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-river-cruises-2_640x.webp" alt="" width="640" height="400" loading="lazy" decoding="async" fetchpriority="low"/><span class="tile-glass"><span class="app-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></span><span class="tile-copy"><b>Book a Tour</b><span class="launch-badge">Top Local Tours</span></span></span></a>
-    <a class="launch-tile tile-surf" href="/beaches"><img class="tile-photo" src="/img/coast/sunset-gulls-tall-768.webp" srcset="/img/coast/sunset-gulls-tall-480.webp 480w, /img/coast/sunset-gulls-tall-768.webp 768w" sizes="(min-width: 900px) 25vw, 50vw" alt="" width="768" height="640" loading="lazy" decoding="async" fetchpriority="low"/><span class="tile-glass"><span class="tile-top"><span class="app-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 15c2-4 6-6 8-6s6 2 8 6"/><path d="M3 18h18"/></svg></span><span class="live-beacon" data-telem-place>Wrightsville</span></span><span class="telem"><span><b data-telem="air">--&deg;</b><small>Air</small></span><span><b data-telem="surf">-- ft</b><small>Surf</small></span><span><b data-telem="water">--&deg;</b><small>Water</small></span></span><b class="tile-name">Beach Conditions</b></span></a>
-    <a class="launch-tile tile-gift" href="/shop#gift-card"><img class="tile-photo" src="/img/shop/shorelist-gift-card-960-98a92fb2.webp" alt="" width="960" height="605" loading="lazy" decoding="async" fetchpriority="low"/><span class="tile-glass"><span class="app-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12"/><path d="M3 12h18M12 8v12"/></svg></span><span class="tile-copy"><b>Gift Cards</b><span class="launch-badge">$25 to $200</span></span></span></a>
-    <a class="launch-tile tile-night" href="/events"><img class="tile-photo" src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-ghost-tours_640x.webp" alt="" width="640" height="400" loading="lazy" decoding="async" fetchpriority="low"/><span class="tile-glass"><span class="app-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v5l3 2"/></svg></span><span class="tile-copy"><b>Tonight</b><span class="launch-badge" data-launch="tonight">Wilmington</span></span></span></a>
-    <a class="launch-tile tile-pdf" href="/guides"><span class="tile-glass"><span class="tile-top"><span class="app-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4h9a3 3 0 0 1 3 3v13H9a3 3 0 0 0-3 3z"/></svg></span><img class="tile-photo" src="/img/guides/beach-day-field-guide.webp" alt="" width="720" height="960" loading="lazy" decoding="async" fetchpriority="low"/></span><span class="tile-copy"><b>$14 Field Guides</b><span class="launch-badge">3 Guides for $35</span></span></span></a>
-    <a class="launch-tile tile-day" id="day-builder" href="/planner"><img class="tile-photo" src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-surf-lessons_640x.webp" alt="" width="640" height="400" loading="lazy" decoding="async" fetchpriority="low"/><span class="tile-glass"><span class="app-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span><span class="tile-copy"><b>Plan your visit</b><span class="launch-badge">Trip planner</span></span></span></a>
-    <a class="launch-tile tile-free" href="/guides#free-guides"><img class="tile-photo" src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-walking-tours_640x.webp" alt="" width="640" height="400" loading="lazy" decoding="async" fetchpriority="low"/><span class="tile-glass"><span class="app-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><span class="tile-copy"><b>Free Local Guides</b><span class="launch-badge">6 Coast Guides</span></span></span></a>
+<section class="band sail" id="wilmington-live" aria-labelledby="live-h">
+  <p class="band-k">Wilmington flagship</p>
+  <h2 class="band-h" id="live-h">Happening now and things to do</h2>
+  <p class="lede">Live beach readings for Wrightsville Beach, then tonight, the weekend, tours, family plans and a night out. Confirm times on the listing before you go.</p>
+  <a class="live-strip hero-hud" href="/wilmington-weather">
+    <span class="hud-live"><i aria-hidden="true"></i>Live</span>
+    <span class="hud-cell"><small>Air</small><b data-hud="air">--</b></span>
+    <span class="hud-cell"><small>Water</small><b data-hud="water">--</b></span>
+    <span class="hud-cell"><small>Surf</small><b data-hud="surf">--</b></span>
+    <span class="hud-cell hud-tide"><small>Next tide</small><b data-hud="tide">--</b></span>
+    <span class="hud-verdict" data-hud="verdict">Reading the live beach feed.</span>
+    <span class="live-stamp" data-live-stamp>Wilmington live file. Estimate, not a lifeguard flag.</span>
+  </a>
+  <div class="pills" role="tablist" aria-label="Wilmington plans">
+    <button type="button" role="tab" data-live-tab="tonight" aria-selected="true">Tonight</button>
+    <button type="button" role="tab" data-live-tab="weekend" aria-selected="false">This Weekend</button>
+    <button type="button" role="tab" data-live-tab="beaches" aria-selected="false">Beaches now</button>
+    <button type="button" role="tab" data-live-tab="tours" aria-selected="false">Bookable Tours</button>
+    <button type="button" role="tab" data-live-tab="family" aria-selected="false">Family and Kids</button>
+    <button type="button" role="tab" data-live-tab="date" aria-selected="false">Date Night</button>
+  </div>
+  <div class="live-panel" id="panel-tonight">
+    <div class="event-list" id="tonight-list"></div>
+    <article class="tonight-lite" id="tonight-card">
+      <p class="kicker">Tonight in Wilmington</p>
+      <h3 id="deck-tn-title">Tonight's listings</h3>
+      <p id="deck-tn-text">Dated events are on the events guide. Times can change, so confirm before you go.</p>
+      <a id="deck-tn-link" href="/events">See tonight</a>
+    </article>
+  </div>
+  <div class="live-panel" id="panel-weekend" hidden>
+    <div class="event-list" id="weekend-list"></div>
+    <p class="sale-note"><a href="/this-weekend">Open weekend picks</a></p>
+  </div>
+  <div class="live-panel" id="panel-beaches" hidden>
+    <div class="xp-grid">
+      <a class="xp" href="/wrightsville-beach"><span><b>Wrightsville Beach</b>Closest ocean beach to downtown. <em>Open the guide</em></span></a>
+      <a class="xp" href="/carolina-beach-boardwalk"><span><b>Carolina Beach</b>Boardwalk, parking, and island rules. <em>Open the guide</em></span></a>
+      <a class="xp" href="/kure-beach"><span><b>Kure Beach</b>Fort Fisher, the pier, and the quieter end of the island. <em>Open the guide</em></span></a>
+      <a class="xp" href="/wilmington-weather"><span><b>Beach conditions</b>Air, water, surf and tide estimates. <em>See the live report</em></span></a>
+    </div>
+  </div>
+  <div class="live-panel" id="panel-tours" hidden>
+    <div class="xp-grid" id="book">
+      <a class="xp" href="/things-to-do/walking-tours"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-walking-tours_640x.webp" alt="A walking tour on a Wilmington street" width="640" height="400" loading="lazy" decoding="async"/><span><b>Walking tours</b>Historic district and Pleasure Island. <em>Book</em></span></a>
+      <a class="xp" href="/things-to-do/river-cruises"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-river-cruises-2_640x.webp" alt="A boat on the river at Wilmington" width="640" height="400" loading="lazy" decoding="async"/><span><b>River cruises</b>An hour on the water. <em>See cruises</em></span></a>
+      <a class="xp" href="/things-to-do/ghost-tours"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-ghost-tours_640x.webp" alt="Evening streets used for Wilmington ghost tours" width="640" height="400" loading="lazy" decoding="async"/><span><b>Ghost tours</b>After dark downtown. <em>See times</em></span></a>
+      <a class="xp" href="/things-to-do/surf-lessons"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-surf-lessons_640x.webp" alt="Surf at Wrightsville Beach" width="640" height="400" loading="lazy" decoding="async"/><span><b>Surf lessons</b>Wrightsville when the report is up. <em>See lessons</em></span></a>
+    </div>
+  </div>
+  <div class="live-panel" id="panel-family" hidden>
+    <div class="guide-grid">
+      <a class="guide-card" href="/guide/kids-families"><h3>Kids and families</h3><span>Family listings from official pages.</span></a>
+      <a class="guide-card" href="/things-to-do/museums"><h3>Museums</h3><span>Indoor visitor details for a slower day.</span></a>
+      <a class="guide-card" href="/carolina-beach-boardwalk"><h3>Carolina Beach Boardwalk</h3><span>A walkable oceanfront with published town rules.</span></a>
+    </div>
+  </div>
+  <div class="live-panel" id="panel-date" hidden>
+    <div class="guide-grid">
+      <a class="guide-card" href="/downtown"><h3>Downtown Wilmington</h3><span>The historic district after the beach day.</span></a>
+      <a class="guide-card" href="/shore-picks"><h3>Shore Picks</h3><span>Restaurants, coffee, and a night out ShoreList has written up.</span></a>
+      <a class="guide-card" href="/guides/wilmington-riverwalk"><h3>Riverwalk</h3><span>Downtown on the river, a short walk from the historic district.</span></a>
+    </div>
   </div>
 </section>
 
 <section class="band sail tight" id="shop-showcase" aria-labelledby="shop-h">
   <p class="band-k">The shop</p>
   <h2 class="band-h" id="shop-h">Shop the coast</h2>
-  <div class="pills" role="tablist" aria-label="Shop filters">
-    <button type="button" role="tab" data-shop="best" aria-selected="true">Bestsellers</button>
-    <button type="button" role="tab" data-shop="pairs" aria-selected="false">10% Off Pairs</button>
-    <button type="button" role="tab" data-shop="art" aria-selected="false">Art &amp; Gifts</button>
-    <button type="button" role="tab" data-shop="cards" aria-selected="false">Gift Cards</button>
+  <p class="lede">Studio photographs, live catalog prices, and a city picker if you are shopping beyond Wilmington.</p>
+  <div class="merch-grid" id="home-shop-grid">
+    <article class="merch"><a href="/shop/products/the-sloop-embroidered-crewneck-wrightsville-beach"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/180126218099143496_2048.jpg?v=1795318122&amp;width=640" srcset="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/180126218099143496_2048.jpg?v=1795318122&amp;width=400 400w, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/180126218099143496_2048.jpg?v=1795318122&amp;width=640 640w, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/180126218099143496_2048.jpg?v=1795318122&amp;width=960 960w" sizes="(min-width: 1025px) 33vw, (min-width: 701px) 50vw, 100vw" alt="Studio photo of the Wrightsville Beach Crewneck, Sloop Embroidery." width="1200" height="1500" loading="lazy" decoding="async"/></a><span><b>Wrightsville Beach Crewneck, Sloop Embroidery</b>From $92</span><div class="merch-actions"><a class="quick" href="/shop/products/the-sloop-embroidered-crewneck-wrightsville-beach">Quick shop</a><a class="view" href="/shop">Shop the city picker</a></div></article>
+    <article class="merch"><a href="/shop/products/the-blue-crab-embroidered-crewneck-kure-beach"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/17367446352125890490_2048.jpg?v=1795668925&amp;width=640" srcset="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/17367446352125890490_2048.jpg?v=1795668925&amp;width=400 400w, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/17367446352125890490_2048.jpg?v=1795668925&amp;width=640 640w, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/17367446352125890490_2048.jpg?v=1795668925&amp;width=960 960w" sizes="(min-width: 1025px) 33vw, (min-width: 701px) 50vw, 100vw" alt="Studio photo of the Kure Beach Blue Crab Embroidered Crewneck." width="800" height="800" loading="lazy" decoding="async"/></a><span><b>Kure Beach Blue Crab Crewneck</b>From $92</span><div class="merch-actions"><a class="quick" href="/shop/products/the-blue-crab-embroidered-crewneck-kure-beach">Quick shop</a><a class="view" href="/shop">Shop the city picker</a></div></article>
+    <article class="merch"><a href="/shop/products/airlie-oak-framed-art-print-wrightsville-beach-and-wilmington"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/18372799870615515575_2048.jpg?width=640" srcset="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/18372799870615515575_2048.jpg?width=400 400w, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/18372799870615515575_2048.jpg?width=640 640w, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/18372799870615515575_2048.jpg?width=960 960w" sizes="(min-width: 1025px) 33vw, (min-width: 701px) 50vw, 100vw" alt="Studio photo of the Airlie Oak Art Print, Wilmington NC." width="800" height="800" loading="lazy" decoding="async"/></a><span><b>Airlie Oak Art Print</b>From $84</span><div class="merch-actions"><a class="quick" href="/shop/products/airlie-oak-framed-art-print-wrightsville-beach-and-wilmington">Quick shop</a><a class="view" href="/shop">Shop the city picker</a></div></article>
   </div>
-  <div class="merch-grid" data-shop-panel="best">
-    <a class="merch" href="/shop/products/the-sloop-embroidered-crewneck-wrightsville-beach"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/180126218099143496_2048_1200x.jpg?v=1795318122&amp;width=640" srcset="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/180126218099143496_2048_1200x.jpg?v=1795318122&amp;width=400 400w, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/180126218099143496_2048_1200x.jpg?v=1795318122&amp;width=640 640w, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/180126218099143496_2048_1200x.jpg?v=1795318122&amp;width=960 960w" sizes="(min-width: 1025px) 33vw, (min-width: 701px) 50vw, 100vw" alt="Studio photo of the Wrightsville Beach Crewneck, Sloop Embroidery." width="1200" height="1500" loading="lazy" decoding="async" fetchpriority="low"/><span><b>Wrightsville Beach Crewneck, Sloop Embroidery</b>From $92 <em>View in the shop</em></span></a>
-    <a class="merch" href="/shop/products/airlie-oak-framed-art-print-wrightsville-beach-and-wilmington"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/18372799870615515575_2048.jpg?width=640" srcset="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/18372799870615515575_2048.jpg?width=400 400w, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/18372799870615515575_2048.jpg?width=640 640w, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/18372799870615515575_2048.jpg?width=960 960w" sizes="(min-width: 1025px) 33vw, (min-width: 701px) 50vw, 100vw" alt="Studio photo of the Airlie Oak Art Print, Wilmington NC." width="800" height="800" loading="lazy" decoding="async" fetchpriority="low"/><span><b>Airlie Oak Art Print</b>From $84 <em>View in the shop</em></span></a>
-    <a class="merch" href="/shop/products/the-blue-crab-embroidered-crewneck-kure-beach"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/17367446352125890490_2048.jpg?v=1795668925&amp;width=640" srcset="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/17367446352125890490_2048.jpg?v=1795668925&amp;width=400 400w, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/17367446352125890490_2048.jpg?v=1795668925&amp;width=640 640w, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/17367446352125890490_2048.jpg?v=1795668925&amp;width=960 960w" sizes="(min-width: 1025px) 33vw, (min-width: 701px) 50vw, 100vw" alt="Studio photo of the Kure Beach Blue Crab Embroidered Crewneck." width="800" height="800" loading="lazy" decoding="async" fetchpriority="low"/><span><b>Kure Beach Blue Crab Crewneck</b>From $92 <em>View in the shop</em></span></a>
+  <div class="offer-grid">
+    <a class="offer-card" href="/shop#gift-card" id="gift-card-home"><img src="/img/shop/shorelist-gift-card-960-98a92fb2.webp" alt="The ShoreList Gift Card, waves under a peach and lavender sky" width="960" height="605" loading="lazy" decoding="async"/><div><b>ShoreList Gift Card</b><span>$25, $50, $100 or $200. Instant email.</span><em>Choose an amount</em></div></a>
+    <a class="offer-card" href="/shop/books"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/03-cover-and-pages_1000x.jpg?width=640" alt="Pirate History of Wilmington and the Cape Fear by RJ Brideau, cover and interior pages" width="640" height="800" loading="lazy" decoding="async"/><div><b>Digital guides and books</b><span>Wilmington digital guides at $14.99 and history books at $13.99.</span><em>Open the books shelf</em></div></a>
   </div>
-  <div class="merch-grid" data-shop-panel="pairs" hidden>
-    <a class="merch" href="/shop/products/carolina-beach-brown-pelican-framed-art-print"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/4792794011467400570_2048.jpg?width=640" srcset="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/4792794011467400570_2048.jpg?width=400 400w, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/4792794011467400570_2048.jpg?width=640 640w, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/4792794011467400570_2048.jpg?width=960 960w" sizes="(min-width: 1025px) 33vw, (min-width: 701px) 50vw, 100vw" alt="Studio photo of the Carolina Beach Brown Pelican Framed Art Print." width="800" height="800" loading="lazy" decoding="async" fetchpriority="low"/><span><b>Carolina Beach Brown Pelican Framed Art Print</b>From $84 <em>View in the shop</em></span></a>
-    <a class="merch" href="/shop/products/brown-pelican-carolina-coast-printed-garment-dyed-tee"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/14016020971221668230_2048.jpg?v=1795449541&amp;width=640" srcset="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/14016020971221668230_2048.jpg?v=1795449541&amp;width=400 400w, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/14016020971221668230_2048.jpg?v=1795449541&amp;width=640 640w, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/14016020971221668230_2048.jpg?v=1795449541&amp;width=960 960w" sizes="(min-width: 1025px) 33vw, (min-width: 701px) 50vw, 100vw" alt="Studio photo of the Carolina Coast T-Shirt, Brown Pelican, by ShoreList." width="800" height="800" loading="lazy" decoding="async" fetchpriority="low"/><span><b>Carolina Coast T-Shirt, Brown Pelican</b>$48 <em>View in the shop</em></span></a>
-    <a class="merch" href="/shop/products/the-pelican-cuffed-beanie-carolina-beach"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/5161036051979177776_2048.jpg?v=1795401924&amp;width=640" srcset="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/5161036051979177776_2048.jpg?v=1795401924&amp;width=400 400w, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/5161036051979177776_2048.jpg?v=1795401924&amp;width=640 640w, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/5161036051979177776_2048.jpg?v=1795401924&amp;width=960 960w" sizes="(min-width: 1025px) 33vw, (min-width: 701px) 50vw, 100vw" alt="Studio photo of the Carolina Beach Pelican Cuffed Beanie." width="800" height="800" loading="lazy" decoding="async" fetchpriority="low"/><span><b>Carolina Beach Pelican Cuffed Beanie</b>$41 <em>View in the shop</em></span></a>
-  </div>
-  <div class="merch-grid" data-shop-panel="art" hidden>
-    <a class="merch" href="/shop/products/airlie-oak-framed-art-print-wrightsville-beach-and-wilmington"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/18372799870615515575_2048.jpg?width=640" srcset="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/18372799870615515575_2048.jpg?width=400 400w, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/18372799870615515575_2048.jpg?width=640 640w, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/18372799870615515575_2048.jpg?width=960 960w" sizes="(min-width: 1025px) 33vw, (min-width: 701px) 50vw, 100vw" alt="Studio photo of the Airlie Oak Art Print, Wilmington NC." width="800" height="800" loading="lazy" decoding="async" fetchpriority="low"/><span><b>Airlie Oak Art Print</b>From $84 <em>View in the shop</em></span></a>
-    <a class="merch" href="/shop/products/carolina-beach-brown-pelican-framed-art-print"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/4792794011467400570_2048.jpg?width=640" srcset="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/4792794011467400570_2048.jpg?width=400 400w, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/4792794011467400570_2048.jpg?width=640 640w, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/4792794011467400570_2048.jpg?width=960 960w" sizes="(min-width: 1025px) 33vw, (min-width: 701px) 50vw, 100vw" alt="Studio photo of the Carolina Beach Brown Pelican Framed Art Print." width="800" height="800" loading="lazy" decoding="async" fetchpriority="low"/><span><b>Carolina Beach Brown Pelican Framed Art Print</b>From $84 <em>View in the shop</em></span></a>
-    <a class="merch" href="/shop/products/kure-beach-blue-crab-framed-art-print"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/12040546470448815130_2048.jpg?width=640" srcset="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/12040546470448815130_2048.jpg?width=400 400w, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/12040546470448815130_2048.jpg?width=640 640w, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/12040546470448815130_2048.jpg?width=960 960w" sizes="(min-width: 1025px) 33vw, (min-width: 701px) 50vw, 100vw" alt="Studio photo of the Kure Beach Blue Crab Framed Art Print." width="800" height="800" loading="lazy" decoding="async" fetchpriority="low"/><span><b>Kure Beach Blue Crab Framed Art Print</b>From $84 <em>View in the shop</em></span></a>
-  </div>
-  <div class="merch-grid" data-shop-panel="cards" id="gift-card-home" hidden>
-    <a class="merch" href="/shop#gift-card"><img src="/img/shop/shorelist-gift-card-960-98a92fb2.webp" alt="The ShoreList Gift Card, waves under a peach and lavender sky" width="960" height="605" loading="lazy" decoding="async" fetchpriority="low"/><span><b>ShoreList Gift Card</b>$25, $50, $100 or $200. Instant email. <em>Choose an amount</em></span></a>
-  </div>
-  <p class="sale-note">Free US shipping on orders of $75 or more. Save 10% on matching pairs at checkout.</p>
+  <p class="sale-note">Free US shipping on orders of $75 or more.</p>
   <a class="sale-cta" href="/shop">Explore the Full Shop</a>
-</section>
-
-<section class="band sail tight" id="book" aria-labelledby="xp-h">
-  <p class="band-k">Book</p>
-  <h2 class="band-h" id="xp-h">Book a Wilmington experience</h2>
-  <p class="lede">Walking tours in the historic district can be booked on ShoreList today. River hours, ghost walks, and surf lessons are listed with the operator when a date is open.</p>
-  <div class="xp-grid">
-    <a class="xp" href="/things-to-do/river-cruises"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-river-cruises-2_640x.webp" alt="A boat on the river at Wilmington" width="640" height="400" loading="lazy" decoding="async" fetchpriority="low"/><span><b>River cruises</b>An hour on the water. <em>See cruises</em></span></a>
-    <a class="xp" href="/things-to-do/walking-tours"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-walking-tours_640x.webp" alt="A walking tour on a Wilmington street" width="640" height="400" loading="lazy" decoding="async" fetchpriority="low"/><span><b>Walking tours</b>Historic district and Pleasure Island. <em>Book</em></span></a>
-    <a class="xp" href="/things-to-do/ghost-tours"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-ghost-tours_640x.webp" alt="Evening streets used for Wilmington ghost tours" width="640" height="400" loading="lazy" decoding="async" fetchpriority="low"/><span><b>Ghost tours</b>After dark downtown. <em>See times</em></span></a>
-    <a class="xp" href="/things-to-do/surf-lessons"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-surf-lessons_640x.webp" alt="Surf at Wrightsville Beach" width="640" height="400" loading="lazy" decoding="async" fetchpriority="low"/><span><b>Surf lessons</b>Wrightsville when the report is up. <em>See lessons</em></span></a>
-  </div>
-  <article class="tonight-lite" id="tonight-card">
-    <p class="kicker">Tonight in Wilmington</p>
-    <h3 id="deck-tn-title">Tonight's listings</h3>
-    <p id="deck-tn-text">Dated events are on the events guide. Times can change, so confirm before you go.</p>
-    <a id="deck-tn-link" href="/events">See tonight</a>
-  </article>
 </section>
 
 <section class="band sail" id="guides" aria-labelledby="guide-h">
   <p class="band-k" id="plan-visit">Stay with it</p>
   <h2 class="band-h" id="guide-h">Local guides and Shore Picks</h2>
-  <p class="lede">A local guide for the river, the three beaches, and where to eat. Hours and rules stay as the town or the state published them. The events list is the place for tonight.</p>
+  <p class="lede">A local guide for the river, the three beaches, and where to eat. Hours and rules stay as the town or the state published them.</p>
   <div class="guide-grid">
     <a class="guide-card" href="/wrightsville-beach"><h3>Wrightsville Beach</h3><span>Pier, surf, and the closest ocean beach to downtown.</span></a>
     <a class="guide-card" href="/carolina-beach-boardwalk"><h3>Carolina Beach</h3><span>Boardwalk, parking, and the island rules.</span></a>
@@ -617,15 +573,39 @@ nav.sl-hdr.shop-nav.sl-directory-header>.sl-tools{margin-left:0}
   <div class="lx-foot-bot">&copy; 2026 ShoreList LLC &middot; Wilmington, NC &middot; <a href="/legal">Privacy and terms</a></div>
 </footer>
 
+<div class="home-search" id="home-search" hidden>
+  <div class="home-search-panel" role="dialog" aria-modal="true" aria-labelledby="home-search-title">
+    <div class="home-search-head">
+      <h2 id="home-search-title">Search ShoreList</h2>
+      <button class="home-search-close" type="button" id="home-search-close" aria-label="Close search">Close</button>
+    </div>
+    <form class="lux-ask" id="deck-ask" action="/planner" method="get">
+      <label class="sr" for="deck-q">Ask ShoreList</label>
+      <input id="deck-q" name="q" type="search" maxlength="300" placeholder="Tours, gifts or places" autocomplete="off"/>
+      <button type="submit" aria-controls="deck-answers" aria-expanded="false">Find</button>
+    </form>
+    <p class="sr deck-status" id="deck-status" role="status" aria-live="polite" aria-atomic="true"></p>
+    <div class="lux-answers" id="deck-answers" role="region" aria-labelledby="deck-answer-title" hidden>
+      <div class="deck-answer-head">
+        <h2 class="deck-answer-title" id="deck-answer-title" tabindex="-1">Your ShoreList starting points</h2>
+        <button type="button" class="deck-back" id="deck-back">Close results</button>
+      </div>
+      <p class="deck-reply" id="deck-reply"></p>
+      <div class="deck-results" id="deck-results"></div>
+      <p class="deck-note" id="deck-note"></p>
+    </div>
+    <noscript><p><a href="/planner">Open the trip planner</a></p></noscript>
+  </div>
+</div>
+
 <script>
 var _nav=document.getElementById('nav');
 window.addEventListener('scroll',function(){_nav.classList.toggle('scrolled',window.scrollY>40);},{passive:true});
 </script>
 <script data-sl-src="/coastal-pal.js"></script>
 <script>
-/* Start the homepage helpers after the hero photo has painted, so their feeds do not delay the first view. */
 (function () {
-  var srcs = ['/coastal-knowledge.js', '/beachwx.js', '/hero-deck.js', '/coast-home.js', '/coastal-pal.js', '/destinations.js'];
+  var srcs = ['/coastal-knowledge.js', '/beachwx.js', '/hero-deck.js', '/coast-home.js', '/coastal-pal.js', '/destinations.js', '/home-flagship.js'];
   function load() {
     srcs.forEach(function (src) {
       if (document.querySelector('script[src="' + src + '"]')) return;
