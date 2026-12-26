@@ -20,7 +20,7 @@ export function giftCardBlock({ h = 2 } = {}) {
   return `<section class="gcard" id="gift-card" aria-labelledby="gcardH"><div class="gcard-in">
 <figure class="gcard-face"><picture><source type="image/avif" srcset="${IMG.avif}" sizes="(min-width:900px) 420px, 88vw"><img src="${IMG.src}" srcset="${IMG.webp}" sizes="(min-width:900px) 420px, 88vw" alt="${GIFT_ALT}" width="${IMG.w}" height="${IMG.h}" loading="lazy" decoding="async"></picture><span class="gcard-mark" aria-hidden="true"><b>ShoreList</b><i>Gift card</i></span></figure>
 <div class="gcard-tx"><p class="gcard-eye">Delivered by email</p><h${h} id="gcardH">The ShoreList Gift Card</h${h}>
-<p>A gift from the Wilmington NC coast with no shipping wait. Choose $25, $50, $100 or $200, and the card is emailed to you right after checkout, ready to forward or print, so it can be bought right up to Christmas.</p>
+<p>Choose $25, $50, $100 or $200. Delivered by email, with no shipping required.</p>
 <div class="gcard-pick" data-slbag-pick data-handle="${GIFT_HANDLE}" data-name="ShoreList Gift Card" data-img="${IMG.src}"><a class="gcard-btn" href="https://shorelist.myshopify.com/products/${GIFT_HANDLE}">Choose an amount</a></div>
 <p class="gcard-note">Checks out in the same bag as the rest of your order. Good on anything in the ShoreList shop, not on tour bookings or paid guides.</p>
 <p class="gcard-guides"><a href="/guides">Want something smaller? Send a $14 printable Wilmington guide that downloads instantly</a>, or <a href="/guides#pick3-h">pick any 3 for $35</a>.</p></div>
