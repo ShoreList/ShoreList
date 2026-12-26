@@ -430,8 +430,13 @@ ${visitSec}<section class="gg-sec" id="more" aria-labelledby="more-h"><h2 id="mo
 // They are not catalog items[], so the shop bag and the Shopify cart never see them.
 const harbor = Array.isArray(cat.harborGoods) ? cat.harborGoods : [];
 if (harbor.length) {
-  const fit = (i) => (i.cut === 'unisex' ? '<span class="gg-fit">Unisex fit</span>' : '');
-  const hcard = (i, n) => `<li><a href="${esc(i.url)}" data-item-id="${esc(i.id)}"><img src="${esc(i.img)}" alt="${esc(i.alt)}" width="800" height="1066" ${n === 0 ? 'fetchpriority="high" loading="eager"' : 'loading="lazy"'} decoding="async"/>${fit(i)}<span class="gg-name">${esc(i.name)}</span><span class="gg-price">${price(i)}</span><span class="gg-line">${esc(i.meta || '')}</span></a></li>`;
+  const hcard = (i, n) => {
+    const isMarketTote = i.id === 'salt-wash-organic-cotton-market-tote';
+    const label = isMarketTote ? 'One size' : (i.cut === 'unisex' ? 'Unisex fit' : '');
+    const badge = label ? `<span class="gg-fit">${label}</span>` : '';
+    const details = isMarketTote ? `${i.meta} Measures 20 × 14 × 5 in.` : (i.meta || '');
+    return `<li><a href="${esc(i.url)}" data-item-id="${esc(i.id)}"><img src="${esc(i.img)}" alt="${esc(i.alt)}" width="800" height="1066" ${n === 0 ? 'fetchpriority="high" loading="eager"' : 'loading="lazy"'} decoding="async"/>${badge}<span class="gg-name">${esc(i.name)}</span><span class="gg-price">${price(i)}</span><span class="gg-line">${esc(details)}</span></a></li>`;
+  };
   const harborBody = `<p class="tp-note">Harbor Goods checks out on our Fourthwall shop. Shopify sale codes do not apply.</p>
 <p>The price on each card is the lowest price on that Fourthwall page. Larger sizes cost more on the tees and the crewneck. Shipping is shown before you pay.</p>
 <ul class="gg-grid">${harbor.map(hcard).join('')}</ul>
