@@ -1,0 +1,57 @@
+{
+  "slug": "wilmington",
+  "status": "live",
+  "lastUpdated": "2026-12-26T09:00:00Z",
+  "refreshCadence": "twice-daily",
+  "weather": {
+    "enabled": true,
+    "place": "Wrightsville Beach",
+    "lat": 34.2097,
+    "lon": -77.7964,
+    "noaaStation": "8658163",
+    "note": "Live readings come from NOAA and Open-Meteo when this destination is live. Coming soon pages show the verified lastUpdated stamp only."
+  },
+  "events": {
+    "source": "/events-data.json",
+    "page": "/events"
+  },
+  "seasonalPicks": [
+    {
+      "title": "New Year on the Carolina Beach Boardwalk",
+      "url": "/wilmington-new-years-eve-2026"
+    }
+  ],
+  "diningHighlights": [
+    {
+      "title": "Shore Picks",
+      "url": "/shore-picks"
+    }
+  ],
+  "tourHighlights": [
+    {
+      "title": "Walking tours",
+      "url": "/things-to-do/walking-tours"
+    },
+    {
+      "title": "Things to do",
+      "url": "/things-to-do"
+    }
+  ],
+  "shopFeatured": [
+    "the-sloop-embroidered-crewneck-wrightsville-beach",
+    "the-blue-crab-embroidered-crewneck-kure-beach",
+    "airlie-oak-framed-art-print-wrightsville-beach-and-wilmington"
+  ],
+  "modules": {
+    "launchpad": true,
+    "telemetry": true,
+    "dining": true,
+    "beaches": true,
+    "thingsToDo": true,
+    "events": true,
+    "guides": true,
+    "tours": true,
+    "advertise": true,
+    "shop": true
+  }
+}
