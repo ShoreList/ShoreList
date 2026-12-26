@@ -39,7 +39,8 @@ for (const path of pages) {
       const offer = product.offers;
       const floor = offer['@type'] === 'AggregateOffer' ? offer.lowPrice : offer.price;
       assert.equal(Number(floor), Number(record.price), product.name + ' price');
-      if (offer['@type'] === 'AggregateOffer' && offer.highPrice != null) {
+      if (offer['@type'] === 'AggregateOffer') {
+        assert.ok(offer.highPrice != null && Number.isFinite(Number(offer.highPrice)), product.name + ' AggregateOffer missing highPrice');
         assert.ok(Number(offer.highPrice) >= Number(floor), product.name + ' price range');
       }
     }
