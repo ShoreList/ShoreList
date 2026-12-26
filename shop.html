@@ -23,6 +23,7 @@
 <meta name="twitter:card" content="summary_large_image"/><meta name="twitter:image" content="https://shorelist.net/img/shop/shorelist-og-shop-1200.jpg"/><meta name="twitter:image:alt" content="Waves breaking under a peach and lavender sky, with seabirds overhead"/>
 
 <link rel="preload" as="font" type="font/woff2" href="/fonts/dm-sans-400-latin.woff2" crossorigin/>
+<link rel="stylesheet" href="/destinations.css"/>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/libre-caslon-display-400-latin.woff2" crossorigin/>
 <style id="shop-critical">
 @font-face{font-family:"DM Sans";font-style:normal;font-weight:400;font-display:optional;src:url("/fonts/dm-sans-400-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"DM Sans";font-style:normal;font-weight:500;font-display:optional;src:url("/fonts/dm-sans-500-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Libre Caslon Display";font-style:normal;font-weight:400;font-display:optional;src:url("/fonts/libre-caslon-display-400-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Libre Caslon Text";font-style:normal;font-weight:400;font-display:optional;src:url("/fonts/libre-caslon-text-400-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"DM Mono";font-style:normal;font-weight:400;font-display:optional;src:url("/fonts/dm-mono-400-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"DM Mono";font-style:normal;font-weight:500;font-display:optional;src:url("/fonts/dm-mono-500-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -1387,6 +1388,31 @@ body.shop #gift-card{scroll-margin-top:76px}
 </details>
 <!--/SITE-NAVIGATION:shop-->
 </nav>
+<section class="sl-shop-pick sl-dest" id="shopCityPick" aria-labelledby="shopCityH">
+  <p class="kicker">Shop by destination</p>
+  <h2 id="shopCityH">What city are you shopping?</h2>
+  <p>Wilmington and the Beaches is live. Other cities show coastal essentials you can buy now.</p>
+  <label class="sr" for="shopCityQ">Search cities</label>
+  <input id="shopCityQ" data-city-search type="search" placeholder="Search a city" maxlength="60" style="width:min(420px,100%);min-height:44px;margin:0 0 10px;padding:0 14px;border:1px solid rgba(14,31,51,.18);border-radius:999px"/>
+  <div class="sl-shop-cities" data-city-row></div>
+</section>
+<section class="sl-up-shop sl-dest" id="upcomingShop" aria-labelledby="upShopH">
+  <p class="sl-dest-kicker">Available now</p>
+  <h2 id="upShopH" data-up-title>Coastal essentials</h2>
+  <p data-up-copy>Universal coastal pieces and gift cards you can buy now.</p>
+  <div class="sl-shop-grid" data-dest-shop></div>
+  <p style="margin:16px 0"><a href="/shop#gift-card">Send a ShoreList gift card</a> · <a href="/shop/books">Shop books</a> · <a href="/guides">$14 field guides</a></p>
+  <div class="sl-notify">
+    <h3>Get first access to the <span data-city-label>city</span> collection</h3>
+    <form data-dest-notify data-list="Destination shop launch list">
+      <label for="shopCityEmail">Email address</label>
+      <input id="shopCityEmail" name="email" type="email" autocomplete="email" required/>
+      <label class="consent"><input type="checkbox" required/> <span>Yes, I want ShoreList emails about this destination. I can unsubscribe at any time. See the <a href="/legal">privacy policy</a>.</span></label>
+      <button type="submit">Request a launch note</button>
+      <p data-notify-msg role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
 <header class="hero" id="top">
   <div class="hero-in">
     <div class="hero-txt shop-coast-copy">
@@ -1524,6 +1550,7 @@ body.shop #gift-card{scroll-margin-top:76px}
 </footer>
 
 <script data-idle="/luxe.js"></script>
+<script src="/destinations.js" defer></script>
 <script type="module">
 (function(){
   'use strict';

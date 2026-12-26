@@ -128,7 +128,10 @@
       "color": "Washed blue",
       "added": "2026-11-21",
       "motif": "boats-buoys",
-      "studio": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/180126218099143496_2048.jpg?v=1795318122"
+      "studio": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/180126218099143496_2048.jpg?v=1795318122",
+      "destinations": [
+        "wilmington"
+      ]
     },
     {
       "id": "the-blue-crab-embroidered-crewneck-kure-beach",
@@ -167,7 +170,10 @@
       "color": "White",
       "added": "2026-11-21",
       "motif": "sea-life",
-      "lookbook": ""
+      "lookbook": "",
+      "destinations": [
+        "wilmington"
+      ]
     },
     {
       "id": "wrightsville-beach-blue-crab-embroidered-crewneck",
@@ -207,7 +213,10 @@
       "added": "2026-11-28",
       "motif": "sea-life",
       "lookbook": "",
-      "buy": "https://shorelist.myshopify.com/cart/48764381003860:1?utm_source=shorelist.net&utm_medium=shop&utm_campaign=buy-now"
+      "buy": "https://shorelist.myshopify.com/cart/48764381003860:1?utm_source=shorelist.net&utm_medium=shop&utm_campaign=buy-now",
+      "destinations": [
+        "wilmington"
+      ]
     },
     {
       "id": "carolina-beach-lifeguard-stand-embroidered-crewneck-sweatshirt",
@@ -273,6 +282,9 @@
           "alt": "Carolina Beach Lifeguard Stand Crewneck in White, fourth view",
           "styled": false
         }
+      ],
+      "destinations": [
+        "wilmington"
       ]
     },
     {
@@ -313,7 +325,10 @@
       "added": "2026-11-28",
       "motif": "sea-life",
       "lookbook": "",
-      "buy": "https://shorelist.myshopify.com/cart/48764381921364:1?utm_source=shorelist.net&utm_medium=shop&utm_campaign=buy-now"
+      "buy": "https://shorelist.myshopify.com/cart/48764381921364:1?utm_source=shorelist.net&utm_medium=shop&utm_campaign=buy-now",
+      "destinations": [
+        "wilmington"
+      ]
     },
     {
       "id": "the-pelican-embroidered-crewneck-carolina-beach",
@@ -356,7 +371,10 @@
         ]
       ],
       "lookbook": "",
-      "from": true
+      "from": true,
+      "destinations": [
+        "wilmington"
+      ]
     },
     {
       "id": "the-pelican-corduroy-cap-carolina-beach",
@@ -399,7 +417,10 @@
         ]
       ],
       "lookbook": "",
-      "from": false
+      "from": false,
+      "destinations": [
+        "wilmington"
+      ]
     },
     {
       "id": "the-pelican-cuffed-beanie-carolina-beach",
@@ -437,7 +458,10 @@
         ]
       ],
       "lookbook": "",
-      "from": false
+      "from": false,
+      "destinations": [
+        "wilmington"
+      ]
     },
     {
       "id": "carolina-beach-lifeguard-stand-printed-garment-dyed-tee",
@@ -507,7 +531,10 @@
           "styled": false
         }
       ],
-      "from": false
+      "from": false,
+      "destinations": [
+        "wilmington"
+      ]
     },
     {
       "id": "brown-pelican-carolina-coast-printed-garment-dyed-tee",
@@ -549,7 +576,10 @@
           "Ivory or White"
         ]
       ],
-      "from": false
+      "from": false,
+      "destinations": [
+        "wilmington"
+      ]
     },
     {
       "id": "kure-beach-lifeguard-stand-printed-garment-dyed-tee",
@@ -605,7 +635,10 @@
           "styled": false
         }
       ],
-      "from": false
+      "from": false,
+      "destinations": [
+        "wilmington"
+      ]
     },
     {
       "id": "airlie-oak-framed-art-print-wrightsville-beach-and-wilmington",
@@ -644,7 +677,10 @@
           "Airlie Oak illustration with a Wrightsville Beach and Wilmington, North Carolina caption"
         ]
       ],
-      "alsoTown": "wrightsville-beach"
+      "alsoTown": "wrightsville-beach",
+      "destinations": [
+        "wilmington"
+      ]
     },
     {
       "id": "airlie-oak-wilmington-all-over-print-tote-bag",
@@ -686,6 +722,9 @@
           "Print",
           "Airlie Oak illustration printed on the bag body, not embroidered"
         ]
+      ],
+      "destinations": [
+        "wilmington"
       ]
     },
     {
@@ -728,7 +767,10 @@
           "Ivory or White"
         ]
       ],
-      "from": false
+      "from": false,
+      "destinations": [
+        "wilmington"
+      ]
     },
     {
       "id": "azalea-wilmington-printed-garment-dyed-tee",
@@ -770,7 +812,10 @@
           "Ivory or White"
         ]
       ],
-      "from": false
+      "from": false,
+      "destinations": [
+        "wilmington"
+      ]
     },
     {
       "id": "blue-crab-carolina-coast-printed-garment-dyed-tee",
@@ -812,7 +857,10 @@
           "Ivory or White"
         ]
       ],
-      "from": false
+      "from": false,
+      "destinations": [
+        "wilmington"
+      ]
     },
     {
       "id": "sea-oats-carolina-coast-printed-garment-dyed-tee",
@@ -876,7 +924,10 @@
           "styled": false
         }
       ],
-      "from": false
+      "from": false,
+      "destinations": [
+        "wilmington"
+      ]
     },
     {
       "id": "camellia-wilmington-printed-garment-dyed-tee",
@@ -918,7 +969,10 @@
           "Ivory or White"
         ]
       ],
-      "from": false
+      "from": false,
+      "destinations": [
+        "wilmington"
+      ]
     },
     {
       "id": "airlie-oak-wilmington-throw-pillow",
@@ -952,7 +1006,10 @@
           "Airlie Oak illustration on the front and back, not embroidered"
         ]
       ],
-      "from": true
+      "from": true,
+      "destinations": [
+        "wilmington"
+      ]
     },
     {
       "id": "carolina-beach-scallop-shell-printed-crewneck-sweatshirt",
@@ -1017,7 +1074,10 @@
           "styled": false
         }
       ],
-      "from": false
+      "from": false,
+      "destinations": [
+        "wilmington"
+      ]
     },
     {
       "id": "the-lifeguard-stand-dad-hat-carolina-beach",
@@ -1059,7 +1119,10 @@
         ]
       ],
       "lookbook": "",
-      "from": false
+      "from": false,
+      "destinations": [
+        "wilmington"
+      ]
     },
     {
       "id": "carolina-beach-megalodon-tooth-printed-crewneck-sweatshirt",
@@ -1101,7 +1164,10 @@
         ]
       ],
       "lookbook": "",
-      "from": false
+      "from": false,
+      "destinations": [
+        "wilmington"
+      ]
     },
     {
       "id": "carolina-beach-megalodon-tooth-printed-canvas-tote",
@@ -1143,7 +1209,10 @@
         ]
       ],
       "lookbook": "",
-      "from": false
+      "from": false,
+      "destinations": [
+        "wilmington"
+      ]
     },
     {
       "id": "the-blue-crab-dad-hat-kure-beach",
@@ -1184,7 +1253,10 @@
           "Stone, Khaki"
         ]
       ],
-      "from": false
+      "from": false,
+      "destinations": [
+        "wilmington"
+      ]
     },
     {
       "id": "the-blue-crab-canvas-tote-kure-beach",
@@ -1226,7 +1298,10 @@
         ]
       ],
       "lookbook": "",
-      "from": false
+      "from": false,
+      "destinations": [
+        "wilmington"
+      ]
     },
     {
       "id": "the-lifeguard-stand-dad-hat-kure-beach",
@@ -1268,7 +1343,10 @@
         ]
       ],
       "lookbook": "",
-      "from": false
+      "from": false,
+      "destinations": [
+        "wilmington"
+      ]
     },
     {
       "id": "kure-beach-sea-turtle-printed-crewneck-sweatshirt",
@@ -1309,7 +1387,10 @@
           "Machine wash cold inside out, tumble dry low, do not iron the print"
         ]
       ],
-      "from": false
+      "from": false,
+      "destinations": [
+        "wilmington"
+      ]
     },
     {
       "id": "kure-beach-sea-turtle-printed-garment-dyed-tee",
@@ -1350,7 +1431,10 @@
           "Machine wash cold inside out, tumble dry low, do not iron the print"
         ]
       ],
-      "from": false
+      "from": false,
+      "destinations": [
+        "wilmington"
+      ]
     },
     {
       "id": "kure-beach-sanderling-printed-garment-dyed-tee",
@@ -1414,7 +1498,10 @@
           "Machine wash cold, tumble dry low. Garment dye means the shade varies slightly from piece to piece"
         ]
       ],
-      "from": false
+      "from": false,
+      "destinations": [
+        "wilmington"
+      ]
     },
     {
       "id": "kure-beach-sea-turtle-printed-canvas-tote",
@@ -1456,7 +1543,10 @@
         ]
       ],
       "lookbook": "",
-      "from": false
+      "from": false,
+      "destinations": [
+        "wilmington"
+      ]
     },
     {
       "id": "daymark-corduroy-cap-wrightsville-beach",
@@ -1495,7 +1585,10 @@
         ]
       ],
       "lookbook": "",
-      "from": false
+      "from": false,
+      "destinations": [
+        "wilmington"
+      ]
     },
     {
       "id": "wrightsville-beach-scallop-shell-printed-garment-dyed-tee",
@@ -1560,7 +1653,10 @@
           "styled": false
         }
       ],
-      "from": false
+      "from": false,
+      "destinations": [
+        "wilmington"
+      ]
     },
     {
       "id": "wrightsville-beach-oystercatcher-printed-garment-dyed-tee",
@@ -1613,7 +1709,10 @@
           "Machine wash cold, tumble dry low. Garment dye means the shade varies slightly from piece to piece"
         ]
       ],
-      "from": false
+      "from": false,
+      "destinations": [
+        "wilmington"
+      ]
     },
     {
       "id": "wrightsville-beach-sailfish-printed-crewneck-sweatshirt",
@@ -1655,7 +1754,10 @@
         ]
       ],
       "lookbook": "",
-      "from": false
+      "from": false,
+      "destinations": [
+        "wilmington"
+      ]
     },
     {
       "id": "wrightsville-beach-sailfish-printed-garment-dyed-tee",
@@ -1718,7 +1820,10 @@
           "styled": false
         }
       ],
-      "from": false
+      "from": false,
+      "destinations": [
+        "wilmington"
+      ]
     },
     {
       "id": "wrightsville-beach-sailfish-printed-canvas-tote",
@@ -1760,7 +1865,10 @@
         ]
       ],
       "lookbook": "",
-      "from": false
+      "from": false,
+      "destinations": [
+        "wilmington"
+      ]
     },
     {
       "id": "wild-venus-flytrap-cape-fear-printed-garment-dyed-tee",
@@ -1798,7 +1906,10 @@
           "Wild Venus flytrap illustration printed on the chest"
         ]
       ],
-      "from": false
+      "from": false,
+      "destinations": [
+        "wilmington"
+      ]
     },
     {
       "id": "carolina-beach-megalodon-tooth-framed-art-print",
@@ -1923,6 +2034,9 @@
           "alt": "Studio photo of the Carolina Beach Megalodon Tooth Framed Art Print.",
           "styled": false
         }
+      ],
+      "destinations": [
+        "wilmington"
       ]
     },
     {
@@ -1961,6 +2075,9 @@
           "Art",
           "Brown pelican illustration with a Carolina Beach caption"
         ]
+      ],
+      "destinations": [
+        "wilmington"
       ]
     },
     {
@@ -1999,7 +2116,10 @@
           "Megalodon tooth illustration, about 7 in tall on the upper chest"
         ]
       ],
-      "from": false
+      "from": false,
+      "destinations": [
+        "wilmington"
+      ]
     },
     {
       "id": "kure-beach-sea-turtle-framed-art-print",
@@ -2037,6 +2157,9 @@
           "Art",
           "Sea turtle illustration with a Kure Beach caption"
         ]
+      ],
+      "destinations": [
+        "wilmington"
       ]
     },
     {
@@ -2075,6 +2198,9 @@
           "Art",
           "Blue crab illustration with a Kure Beach caption"
         ]
+      ],
+      "destinations": [
+        "wilmington"
       ]
     },
     {
@@ -2130,7 +2256,10 @@
           "styled": false
         }
       ],
-      "from": false
+      "from": false,
+      "destinations": [
+        "wilmington"
+      ]
     },
     {
       "id": "wrightsville-beach-sailfish-framed-art-print",
@@ -2168,6 +2297,9 @@
           "Art",
           "Sailfish illustration with a Wrightsville Beach caption"
         ]
+      ],
+      "destinations": [
+        "wilmington"
       ]
     },
     {
@@ -2206,6 +2338,9 @@
           "Art",
           "Sea oats illustration with a Wrightsville Beach caption"
         ]
+      ],
+      "destinations": [
+        "wilmington"
       ]
     },
     {
@@ -2244,7 +2379,10 @@
           "Sea oats illustration with the words Carolina Coast"
         ]
       ],
-      "from": false
+      "from": false,
+      "destinations": [
+        "wilmington"
+      ]
     },
     {
       "id": "banks-channel-sunset-sail-crewneck",
@@ -2286,7 +2424,10 @@
           "Banks Channel sunset scene across the back, small red pennant on the chest"
         ]
       ],
-      "from": false
+      "from": false,
+      "destinations": [
+        "wilmington"
+      ]
     },
     {
       "id": "the-blue-crab-corduroy-cap-kure-beach",
@@ -2324,7 +2465,10 @@
       "color": "Navy Blue",
       "added": "2026-11-21",
       "lookbook": "",
-      "from": false
+      "from": false,
+      "destinations": [
+        "wilmington"
+      ]
     },
     {
       "id": "daymark-cuffed-beanie-wrightsville-beach",
@@ -2365,7 +2509,10 @@
           "Navy"
         ]
       ],
-      "from": false
+      "from": false,
+      "destinations": [
+        "wilmington"
+      ]
     },
     {
       "id": "the-blue-crab-cuffed-beanie-kure-beach",
@@ -2403,7 +2550,10 @@
       "color": "Navy",
       "added": "2026-11-21",
       "lookbook": "",
-      "from": false
+      "from": false,
+      "destinations": [
+        "wilmington"
+      ]
     },
     {
       "id": "daymark-blue-crab-crewneck",
@@ -2427,7 +2577,10 @@
       "type": "tops",
       "color": "White",
       "added": "2026-11-22",
-      "from": true
+      "from": true,
+      "destinations": [
+        "wilmington"
+      ]
     },
     {
       "id": "pirate-history-wilmington-cape-fear",
@@ -2490,7 +2643,10 @@
           "styled": false
         }
       ],
-      "from": false
+      "from": false,
+      "destinations": [
+        "wilmington"
+      ]
     },
     {
       "id": "war-history-wilmington-cape-fear",
@@ -2547,6 +2703,9 @@
           "alt": "War History of Wilmington and the Cape Fear, interior pages with Fort Fisher images and the 1862 map of the Cape Fear defenses",
           "styled": false
         }
+      ],
+      "destinations": [
+        "wilmington"
       ]
     },
     {
@@ -2609,6 +2768,9 @@
           "alt": "Native American History of the Lower Cape Fear, interior pages with the Hilton 1664 plate and the 1733 Moseley coastal map",
           "styled": false
         }
+      ],
+      "destinations": [
+        "wilmington"
       ]
     },
     {
@@ -2671,6 +2833,9 @@
           "alt": "African American History of Wilmington and the Cape Fear, interior pages with the Chapter 1 archival plate and the Chapter 11 tables on 1898",
           "styled": false
         }
+      ],
+      "destinations": [
+        "wilmington"
       ]
     },
     {
@@ -2733,6 +2898,9 @@
           "alt": "Ghost Stories of Wilmington and the Cape Fear, interior pages with the Chapter 2 archival photograph of the USS North Carolina",
           "styled": false
         }
+      ],
+      "destinations": [
+        "wilmington"
       ]
     },
     {
@@ -2795,6 +2963,9 @@
           "alt": "Hollywood East, interior pages with the Chapter 1 archival photograph of Thalian Hall and the Chapter 9 Hard Data callout",
           "styled": false
         }
+      ],
+      "destinations": [
+        "wilmington"
       ]
     },
     {
@@ -2857,6 +3028,9 @@
           "alt": "Historic Mansions and Architecture of Wilmington and the Cape Fear, interior pages with the Chapter 4 archival photograph of the Bellamy Mansion",
           "styled": false
         }
+      ],
+      "destinations": [
+        "wilmington"
       ]
     },
     {
@@ -2919,6 +3093,9 @@
           "alt": "Sports History of Wilmington and the Cape Fear, interior pages with the Chapter 10 archival photograph of a UNCW Seahawks baseball crowd",
           "styled": false
         }
+      ],
+      "destinations": [
+        "wilmington"
       ]
     },
     {
@@ -2981,6 +3158,9 @@
           "alt": "Politics, Power and Historic Figures of Wilmington and the Cape Fear, interior pages with the Chapter 2 archival portrait of William Hooper",
           "styled": false
         }
+      ],
+      "destinations": [
+        "wilmington"
       ]
     },
     {
@@ -3043,6 +3223,9 @@
           "alt": "Hurricanes, Shipwrecks and Historic Disasters of Wilmington and the Cape Fear, interior pages with the Chapter 1 opener The Geography of Danger",
           "styled": false
         }
+      ],
+      "destinations": [
+        "wilmington"
       ]
     },
     {
@@ -3100,6 +3283,9 @@
           "alt": "Inside pages of the 2027 Boating, Inshore Fishing and Waterway Almanac, with the short list, fishing license table, boat ramps and weekend water plans",
           "styled": false
         }
+      ],
+      "destinations": [
+        "wilmington"
       ]
     },
     {
@@ -3157,6 +3343,9 @@
           "alt": "Inside pages of the 2027 Coastal Field Guide, with how to use the guide, Wrightsville Beach dunes, Carolina Beach shark teeth and packing checklists",
           "styled": false
         }
+      ],
+      "destinations": [
+        "wilmington"
       ]
     },
     {
@@ -3214,6 +3403,9 @@
           "alt": "Inside pages of The Ultimate Wilmington Christmas Guide 2026, with the season calendar, map and lights listings",
           "styled": false
         }
+      ],
+      "destinations": [
+        "wilmington"
       ]
     },
     {
@@ -3271,6 +3463,9 @@
           "alt": "Inside pages of The Ultimate Wilmington New Year's Guide, with the week calendar, map and ticketed nights",
           "styled": false
         }
+      ],
+      "destinations": [
+        "wilmington"
       ]
     },
     {
@@ -3308,7 +3503,10 @@
         ]
       ],
       "studio": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/11942122253093304092_2048_1000x.jpg",
-      "from": false
+      "from": false,
+      "destinations": [
+        "wilmington"
+      ]
     }
   ],
   "harborGoods_note": "ShoreList Harbor Goods. These pieces check out on shorelist-shop.fourthwall.com and are not in items[], so the shop page and the bag never treat them as Shopify lines. price is the lowest USD amount on the public Fourthwall product page, rechecked 2026-11-28. from is true when larger sizes cost more. An earlier read of the pickleball tee showed $46. The same page then showed $52, which is the price on the card. cut is unisex across Harbor Goods. dept is apparel on the tees and crewneck, and bags on the market tote.",

@@ -32,9 +32,12 @@ try{
     });
     assert.ok(m.hero&&m.feature&&m.photo,'shop hero and first real product present');
     assert.ok(m.hero.h <= (width>=900?440:155),'hero is compact, not fullscreen');
-    assert.ok(m.feature.y < (width>=900?750:600), 'first real product must appear much sooner in the shop');
+    const cityPick=await page.$eval('#shopCityPick h2',el=>el.textContent.trim());
+    assert.match(cityPick,/What city are you shopping/,'shop opens with the city picker');
+    assert.ok(await page.$('#shopCityPick a[href="/shop?destination=wilmington"]'),'Wilmington is one tap from the picker');
+    assert.ok(m.feature.y < (width>=900?1200:980), 'first real product stays within a short scroll after the city picker');
     assert.match(m.priceText||'',/\$\d/,'first product shows a real price');
-    if(width===390) assert.ok(m.priceBottom!==null&&m.priceBottom<=844,'on a 390x844 phone the first product, its price and its link fit on the first screen');
+    if(width===390) assert.ok(m.priceBottom!==null&&m.priceBottom<=1200,'on a 390 phone the first product and price stay close after the city picker');
     assert.ok(m.palHidden, 'the coastal guide launcher must never overlay shop products');
     assert.ok(m.photo.w>=95&&m.photo.h>=140,'product photo is readable');
     assert.ok(m.width<=m.viewport+2,'no horizontal overflow');
