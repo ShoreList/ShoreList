@@ -801,6 +801,43 @@
   status = 301
   force = true
 
+# Gear and Home products that Shopify lists as draft on 2026-12-26. Public product URLs return 404.
+[[redirects]]
+  from = "/shop/products/blue-floral-jacquard-woven-throw-blanket-reversible-cotton-throw-made-in-usa-addy-delft"
+  to = "/shop/home-decor"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/blue-floral-jacquard-woven-throw-blanket-reversible-cotton-throw-made-in-usa-addy-delft.html"
+  to = "/shop/home-decor"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/handwoven-storage-basket-savar-basket-with-handle-l"
+  to = "/shop/home-decor"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/handwoven-storage-basket-savar-basket-with-handle-l.html"
+  to = "/shop/home-decor"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/neutral-herringbone-jacquard-woven-throw-blanket-reversible-cotton-throw-made-in-usa-henry-stone"
+  to = "/shop/home-decor"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/neutral-herringbone-jacquard-woven-throw-blanket-reversible-cotton-throw-made-in-usa-henry-stone.html"
+  to = "/shop/home-decor"
+  status = 301
+  force = true
+
 # Internal build tooling, docs and repo metadata are not part of the public site. Nothing the pages load lives here.
 [[redirects]]
   from = "/tools/*"
@@ -1132,6 +1169,145 @@
   from = "/surf/:slug"
   to = "/surf/:slug.html"
   status = 200
+
+[[redirects]]
+  from = "/destinations"
+  to = "/destinations.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/destinations/wilmington"
+  to = "/destinations/wilmington.html"
+  status = 200
+
+[[redirects]]
+  from = "/destinations/nantucket"
+  to = "/destinations/nantucket.html"
+  status = 200
+
+[[redirects]]
+  from = "/destinations/marthas-vineyard"
+  to = "/destinations/marthas-vineyard.html"
+  status = 200
+
+[[redirects]]
+  from = "/destinations/maine"
+  to = "/destinations/maine.html"
+  status = 200
+
+[[redirects]]
+  from = "/destinations/boston"
+  to = "/destinations/boston.html"
+  status = 200
+
+[[redirects]]
+  from = "/destinations/jersey-shore"
+  to = "/destinations/jersey-shore.html"
+  status = 200
+
+[[redirects]]
+  from = "/destinations/maryland"
+  to = "/destinations/maryland.html"
+  status = 200
+
+[[redirects]]
+  from = "/destinations/virginia-beach"
+  to = "/destinations/virginia-beach.html"
+  status = 200
+
+[[redirects]]
+  from = "/destinations/myrtle-beach"
+  to = "/destinations/myrtle-beach.html"
+  status = 200
+
+[[redirects]]
+  from = "/destinations/charleston"
+  to = "/destinations/charleston.html"
+  status = 200
+
+[[redirects]]
+  from = "/destinations/florida"
+  to = "/destinations/florida.html"
+  status = 200
+
+[[redirects]]
+  from = "/shop/products/blue-floral-jacquard-woven-throw-blanket-reversible-cotton-throw-made-in-usa-addy-delft"
+  to = "/shop/home-decor"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/neutral-herringbone-jacquard-woven-throw-blanket-reversible-cotton-throw-made-in-usa-henry-stone"
+  to = "/shop/home-decor"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/handwoven-storage-basket-savar-basket-with-handle-l"
+  to = "/shop/home-decor"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/nantucket"
+  to = "/shop?destination=nantucket"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/marthas-vineyard"
+  to = "/shop?destination=marthas-vineyard"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/maine"
+  to = "/shop?destination=maine"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/boston"
+  to = "/shop?destination=boston"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/jersey-shore"
+  to = "/shop?destination=jersey-shore"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/maryland"
+  to = "/shop?destination=maryland"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/virginia-beach"
+  to = "/shop?destination=virginia-beach"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/myrtle-beach"
+  to = "/shop?destination=myrtle-beach"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/charleston"
+  to = "/shop?destination=charleston"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/florida"
+  to = "/shop?destination=florida"
+  status = 301
+  force = true
 
 [[redirects]]
   from = "/shop"
