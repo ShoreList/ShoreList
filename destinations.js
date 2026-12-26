@@ -1,0 +1,200 @@
+/* Destination hub, city pages, homepage gateway and shop city picker. */
+(function () {
+  'use strict';
+  var ENDPOINT = 'https://formspree.io/f/xeevzzqd';
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+  function money(n) {
+    if (typeof n !== 'number' || !isFinite(n)) return '';
+    return '$' + (Math.round(n * 100) % 100 === 0 ? n.toFixed(0) : n.toFixed(2));
+  }
+  function loadJson(url) {
+    return fetch(url).then(function (r) { if (!r.ok) throw new Error(url); return r.json(); });
+  }
+  function stamp(iso) {
+    if (!iso) return 'Update time unavailable';
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return 'Update time unavailable';
+    return d.toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' }) + ' ET';
+  }
+  function card(d) {
+    return '<a class="sl-dest-card' + (d.status === 'live' ? ' live' : '') + '" href="' + esc(d.pageUrl) + '" data-name="' + esc((d.name + ' ' + d.region + ' ' + d.status).toLowerCase()) + '" data-status="' + esc(d.status) + '"><small>' + esc(d.kicker) + ' · ' + esc(d.region) + '</small><b>' + esc(d.name) + '</b><span>' + esc(d.summary) + '</span></a>';
+  }
+  function bindFilter(root) {
+    var input = root.querySelector('[data-dest-search]');
+    var buttons = root.querySelectorAll('[data-dest-filter]');
+    var cards = root.querySelectorAll('.sl-dest-card');
+    function apply() {
+      var q = ((input && input.value) || '').trim().toLowerCase();
+      var status = 'all';
+      buttons.forEach(function (b) { if (b.getAttribute('aria-pressed') === 'true') status = b.getAttribute('data-dest-filter'); });
+      cards.forEach(function (c) {
+        var okStatus = status === 'all' || c.getAttribute('data-status') === status;
+        var okQ = !q || (c.getAttribute('data-name') || '').indexOf(q) > -1;
+        c.hidden = !(okStatus && okQ);
+      });
+    }
+    if (input) input.addEventListener('input', apply);
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () {
+        buttons.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        apply();
+      });
+    });
+  }
+  function renderGrid(el, list) {
+    el.innerHTML = list.map(card).join('');
+  }
+  function fillStatus(bar, dest, data) {
+    if (!bar) return;
+    var live = dest.status === 'live' && data && data.weather && data.weather.enabled;
+    bar.innerHTML = '<small>Live Coastal Status · Updated Twice Daily</small><b data-status-line>' + (live ? 'Reading the live beach feed.' : 'Coming soon. Last registry update ' + stamp(data && data.lastUpdated) + '.') + '</b>';
+    if (!live) return;
+    var w = data.weather;
+    var wx = 'https://api.open-meteo.com/v1/forecast?latitude=' + w.lat + '&longitude=' + w.lon + '&current=temperature_2m,wind_speed_10m&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FNew_York';
+    var tide = 'https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=shorelist&station=' + w.noaaStation + '&product=predictions&datum=MLLW&interval=hilo&range=24&time_zone=lst_ldt&units=english&format=json';
+    Promise.all([
+      fetch(wx).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+      fetch(tide).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+    ]).then(function (pair) {
+      var air = pair[0] && pair[0].current && pair[0].current.temperature_2m;
+      var next = pair[1] && pair[1].predictions && pair[1].predictions[0];
+      var line = bar.querySelector('[data-status-line]');
+      if (!line) return;
+      if (air == null && !next) {
+        line.textContent = 'Live feed unavailable. Last registry update ' + stamp(data.lastUpdated) + '.';
+        return;
+      }
+      var bits = [w.place];
+      if (air != null) bits.push('air ' + Math.round(air) + ' F');
+      if (next) bits.push('next tide ' + (next.type === 'H' ? 'high' : 'low') + ' ' + next.t);
+      bits.push('estimate, not a lifeguard flag');
+      line.textContent = bits.join(' · ');
+    });
+  }
+  function shopCards(ids, catalog, house) {
+    var items = (catalog.items || []).concat(house.items || []);
+    return ids.map(function (id) {
+      return items.filter(function (i) { return i.id === id; })[0];
+    }).filter(Boolean).map(function (i) {
+      var href = '/shop/products/' + i.id;
+      return '<a class="sl-shop-card" href="' + esc(href) + '"><img src="' + esc(i.img || '') + '" alt="' + esc(i.alt || i.name) + '" width="800" height="1000" loading="lazy" decoding="async"><span><b>' + esc(i.name) + '</b>' + esc(money(i.price)) + '</span></a>';
+    }).join('');
+  }
+  function bindNotify(form) {
+    if (!form) return;
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var msg = form.querySelector('[data-notify-msg]');
+      var email = form.querySelector('input[type=email]');
+      var consent = form.querySelector('input[type=checkbox]');
+      if (!email.value || !consent.checked) {
+        if (msg) msg.textContent = 'Enter an email and confirm you want ShoreList notes.';
+        return;
+      }
+      fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: email.value,
+          list: form.getAttribute('data-list') || 'Destination launch list',
+          source: location.pathname,
+          destination: form.getAttribute('data-destination') || '',
+          email_marketing_consent: 'yes',
+          _subject: 'ShoreList destination launch note'
+        })
+      }).then(function (r) {
+        if (!r.ok) throw new Error('no');
+        form.reset();
+        if (msg) msg.textContent = 'Request received. We will write when this collection opens.';
+      }).catch(function () {
+        if (msg) msg.textContent = 'The request did not go through. Please try again.';
+      });
+    });
+  }
+
+  var hub = document.getElementById('destHub');
+  var home = document.getElementById('homeDestinations');
+  var page = document.body.getAttribute('data-destination-page');
+  var shopPick = document.getElementById('shopCityPick');
+
+  loadJson('/destinations.json').then(function (reg) {
+    var list = reg.destinations || [];
+    if (hub) {
+      renderGrid(hub.querySelector('[data-dest-grid]'), list);
+      bindFilter(hub);
+    }
+    if (home) {
+      renderGrid(home.querySelector('[data-dest-grid]'), list);
+      bindFilter(home);
+    }
+    if (page) {
+      var dest = list.filter(function (d) { return d.slug === page; })[0];
+      if (!dest) return;
+      loadJson(dest.dataFile).then(function (data) {
+        fillStatus(document.querySelector('[data-coast-status]'), dest, data);
+        var shelf = document.querySelector('[data-dest-shop]');
+        if (!shelf) return;
+        Promise.all([loadJson('/shop-catalog.json'), loadJson('/shop-beach-house.json')]).then(function (books) {
+          shelf.innerHTML = shopCards(data.shopFeatured || [], books[0], books[1]);
+        });
+      });
+    }
+    if (shopPick) {
+      var params = new URLSearchParams(location.search);
+      var current = params.get('destination') || '';
+      var html = '<a href="/shop?destination=wilmington"' + (current === 'wilmington' || !current ? ' aria-current="true"' : '') + '>Wilmington &amp; the Beaches</a>';
+      html += '<a href="/shop?destination=all"' + (current === 'all' ? ' aria-current="true"' : '') + '>All essentials</a>';
+      html += '<a href="/shop/books">Books</a>';
+      list.filter(function (d) { return d.status !== 'live'; }).forEach(function (d) {
+        html += '<a href="/shop?destination=' + encodeURIComponent(d.slug) + '"' + (current === d.slug ? ' aria-current="true"' : '') + '>' + esc(d.shortName) + '</a>';
+      });
+      shopPick.querySelector('[data-city-row]').innerHTML = html;
+      var search = shopPick.querySelector('[data-city-search]');
+      if (search) {
+        search.addEventListener('input', function () {
+          var q = search.value.trim().toLowerCase();
+          shopPick.querySelectorAll('[data-city-row] a').forEach(function (a) {
+            a.hidden = !!(q && a.textContent.toLowerCase().indexOf(q) === -1);
+          });
+        });
+      }
+      if (current && current !== 'wilmington') {
+        var dest = list.filter(function (d) { return d.slug === current; })[0];
+        var panel = document.getElementById('upcomingShop');
+        if (current === 'all' || (dest && dest.status !== 'live')) {
+          document.body.classList.add('shop-upcoming');
+          if (panel) {
+            var title = current === 'all' ? 'Coastal essentials' : dest.name;
+            panel.querySelector('[data-up-title]').textContent = title;
+            panel.querySelector('[data-up-copy]').textContent = current === 'all'
+              ? 'Universal coastal pieces and gift cards you can buy now. Wilmington originals stay on the Wilmington shop view.'
+              : dest.summary + ' City-specific pieces are not listed yet. These coastal essentials and gift cards are available now.';
+            var form = panel.querySelector('form');
+            if (form) {
+              form.hidden = current === 'all';
+              form.setAttribute('data-destination', current);
+              var label = form.querySelector('[data-city-label]');
+              if (label && dest) label.textContent = dest.name;
+            }
+            Promise.all([
+              loadJson('/destination-data/' + (dest ? dest.slug : 'wilmington') + '.json').catch(function () { return { shopFeatured: [] }; }),
+              loadJson('/shop-catalog.json'),
+              loadJson('/shop-beach-house.json')
+            ]).then(function (pack) {
+              var ids = current === 'all'
+                ? (pack[2].items || []).slice(0, 8).map(function (i) { return i.id; })
+                : (pack[0].shopFeatured || []);
+              panel.querySelector('[data-dest-shop]').innerHTML = shopCards(ids, pack[1], pack[2]);
+            });
+          }
+        }
+      }
+    }
+  }).catch(function () {});
+
+  document.querySelectorAll('form[data-dest-notify]').forEach(bindNotify);
+})();

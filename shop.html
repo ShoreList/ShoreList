@@ -23,6 +23,7 @@
 <meta name="twitter:card" content="summary_large_image"/><meta name="twitter:image" content="https://shorelist.net/img/shop/shorelist-og-shop-1200.jpg"/><meta name="twitter:image:alt" content="Waves breaking under a peach and lavender sky, with seabirds overhead"/>
 
 <link rel="preload" as="font" type="font/woff2" href="/fonts/dm-sans-400-latin.woff2" crossorigin/>
+<link rel="stylesheet" href="/destinations.css"/>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/libre-caslon-display-400-latin.woff2" crossorigin/>
 <style id="shop-critical">
 @font-face{font-family:"DM Sans";font-style:normal;font-weight:400;font-display:optional;src:url("/fonts/dm-sans-400-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"DM Sans";font-style:normal;font-weight:500;font-display:optional;src:url("/fonts/dm-sans-500-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Libre Caslon Display";font-style:normal;font-weight:400;font-display:optional;src:url("/fonts/libre-caslon-display-400-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Libre Caslon Text";font-style:normal;font-weight:400;font-display:optional;src:url("/fonts/libre-caslon-text-400-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"DM Mono";font-style:normal;font-weight:400;font-display:optional;src:url("/fonts/dm-mono-400-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"DM Mono";font-style:normal;font-weight:500;font-display:optional;src:url("/fonts/dm-mono-500-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -1387,6 +1388,31 @@ body.shop #gift-card{scroll-margin-top:76px}
 </details>
 <!--/SITE-NAVIGATION:shop-->
 </nav>
+<section class="sl-shop-pick sl-dest" id="shopCityPick" aria-labelledby="shopCityH">
+  <p class="kicker">Shop by destination</p>
+  <h2 id="shopCityH">What city are you shopping?</h2>
+  <p>Wilmington and the Beaches is live. Other cities show coastal essentials you can buy now.</p>
+  <label class="sr" for="shopCityQ">Search cities</label>
+  <input id="shopCityQ" data-city-search type="search" placeholder="Search a city" maxlength="60" style="width:min(420px,100%);min-height:44px;margin:0 0 10px;padding:0 14px;border:1px solid rgba(14,31,51,.18);border-radius:999px"/>
+  <div class="sl-shop-cities" data-city-row></div>
+</section>
+<section class="sl-up-shop sl-dest" id="upcomingShop" aria-labelledby="upShopH">
+  <p class="sl-dest-kicker">Available now</p>
+  <h2 id="upShopH" data-up-title>Coastal essentials</h2>
+  <p data-up-copy>Universal coastal pieces and gift cards you can buy now.</p>
+  <div class="sl-shop-grid" data-dest-shop></div>
+  <p style="margin:16px 0"><a href="/shop#gift-card">Send a ShoreList gift card</a> · <a href="/shop/books">Shop books</a> · <a href="/guides">$14 field guides</a></p>
+  <div class="sl-notify">
+    <h3>Get first access to the <span data-city-label>city</span> collection</h3>
+    <form data-dest-notify data-list="Destination shop launch list">
+      <label for="shopCityEmail">Email address</label>
+      <input id="shopCityEmail" name="email" type="email" autocomplete="email" required/>
+      <label class="consent"><input type="checkbox" required/> <span>Yes, I want ShoreList emails about this destination. I can unsubscribe at any time. See the <a href="/legal">privacy policy</a>.</span></label>
+      <button type="submit">Request a launch note</button>
+      <p data-notify-msg role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
 <header class="hero" id="top">
   <div class="hero-in">
     <div class="hero-txt shop-coast-copy">
@@ -1490,7 +1516,7 @@ body.shop #gift-card{scroll-margin-top:76px}
   </div>
   <div class="wrap">
 <!--SHOP-STATIC:beachhouse-->
-<section class="bh-band" id="gear-home" aria-labelledby="bhH"><div class="bh-band-tx"><p class="bh-kick">Picked by ShoreList</p><h2 id="bhH">Gear and Home</h2><p>Unbranded pieces from independent makers and suppliers, picked by ShoreList: beach towels, a beach cover up, throws, pillows, lanterns, a lamp, a hammock, a chair, wall mirrors, table linens and trays, baskets, totes, dry bags, a surfboard bag and a cooler bag. Each ships directly from its maker and checks out in the same bag as your Originals. Here are 4 of the 44.</p><p class="bh-groups"><a href="/shop/home-decor#beach-house">The Beach House <span>21</span></a><a href="/shop/home-decor#beach-towels">Beach Towels <span>6</span></a><a href="/shop/home-decor#beach-day">Beach Day <span>3</span></a><a href="/shop/home-decor#beach-adventure">Beach and Adventure <span>7</span></a><a href="/shop/home-decor#coastal-kitchen">Coastal Kitchen and Gifts <span>6</span></a><a href="/shop/home-decor#porch-patio">Porch and Patio <span>1</span></a></p><a class="sbtn" href="/shop/home-decor">Shop Gear and Home</a></div><ul class="bh-band-grid"><li><a href="/shop/products/the-club"><span class="bh-ph"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/ClubFront_480x.jpg" alt="Deep teal and cream striped waffle beach towel laid flat on cream" loading="lazy" decoding="async" width="480" height="600"/></span><b>The Club Waffle Beach Towel</b><i>$41.40</i><small>KTTYHWK</small></a></li><li><a href="/shop/products/waterproof-floating-backpack-dry-bag-ocean-blue"><span class="bh-ph"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/Aqua_Blue_dry_bag_480x.jpg" alt="Ocean blue marbled dry backpack with a Dry Pocket front pouch, on white" loading="lazy" decoding="async" width="480" height="600"/></span><b>Floating Dry Backpack in Ocean Blue</b><i>$99.99</i><small>Dry Pocket</small></a></li><li><a href="/shop/products/porto-outdoor-club-chair-and-acacia-side-table-set-teak-and-beige"><span class="bh-ph"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/1dec983f14a9a91a756feeecf282c7ec_480x.jpg" alt="Teak tone acacia outdoor chair with beige cushions beside a round wood side table on a patio" class="fit-c" style="object-position:50% 55%" loading="lazy" decoding="async" width="480" height="600"/></span><b>Porto Outdoor Chair and Acacia Side Table Set</b><i>$417.95</i><small>House of Zazla</small></a></li><li><a href="/shop/products/contemporary-rattan-table-lamp-with-linen-shade-natural-matte-black-white"><span class="bh-ph"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/26a8dcf9-d957-45fb-b5fc-951d2691675e_7d116ca3-0b70-4b60-883e-478051fb7624_480x.jpg" alt="Table lamp with a woven natural rattan body, a black metal neck and a white drum shade" loading="lazy" decoding="async" width="480" height="600"/></span><b>Rattan Table Lamp with Linen Shade</b><i>$177.95</i><small>House of Zazla</small></a></li></ul></section>
+<section class="bh-band" id="gear-home" aria-labelledby="bhH"><div class="bh-band-tx"><p class="bh-kick">Picked by ShoreList</p><h2 id="bhH">Gear and Home</h2><p>Unbranded pieces from independent makers and suppliers, picked by ShoreList: beach towels, a beach cover up, throws, pillows, lanterns, a lamp, a hammock, a chair, wall mirrors, table linens and trays, baskets, totes, dry bags, a surfboard bag and a cooler bag. Each ships directly from its maker and checks out in the same bag as your Originals. Here are 4 of the 41.</p><p class="bh-groups"><a href="/shop/home-decor#beach-house">The Beach House <span>18</span></a><a href="/shop/home-decor#beach-towels">Beach Towels <span>6</span></a><a href="/shop/home-decor#beach-day">Beach Day <span>3</span></a><a href="/shop/home-decor#beach-adventure">Beach and Adventure <span>7</span></a><a href="/shop/home-decor#coastal-kitchen">Coastal Kitchen and Gifts <span>6</span></a><a href="/shop/home-decor#porch-patio">Porch and Patio <span>1</span></a></p><a class="sbtn" href="/shop/home-decor">Shop Gear and Home</a></div><ul class="bh-band-grid"><li><a href="/shop/products/the-club"><span class="bh-ph"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/ClubFront_480x.jpg" alt="Deep teal and cream striped waffle beach towel laid flat on cream" loading="lazy" decoding="async" width="480" height="600"/></span><b>The Club Waffle Beach Towel</b><i>$41.40</i><small>KTTYHWK</small></a></li><li><a href="/shop/products/waterproof-floating-backpack-dry-bag-ocean-blue"><span class="bh-ph"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/Aqua_Blue_dry_bag_480x.jpg" alt="Ocean blue marbled dry backpack with a Dry Pocket front pouch, on white" loading="lazy" decoding="async" width="480" height="600"/></span><b>Floating Dry Backpack in Ocean Blue</b><i>$99.99</i><small>Dry Pocket</small></a></li><li><a href="/shop/products/porto-outdoor-club-chair-and-acacia-side-table-set-teak-and-beige"><span class="bh-ph"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/1dec983f14a9a91a756feeecf282c7ec_480x.jpg" alt="Teak tone acacia outdoor chair with beige cushions beside a round wood side table on a patio" class="fit-c" style="object-position:50% 55%" loading="lazy" decoding="async" width="480" height="600"/></span><b>Porto Outdoor Chair and Acacia Side Table Set</b><i>$417.95</i><small>House of Zazla</small></a></li><li><a href="/shop/products/contemporary-rattan-table-lamp-with-linen-shade-natural-matte-black-white"><span class="bh-ph"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/26a8dcf9-d957-45fb-b5fc-951d2691675e_7d116ca3-0b70-4b60-883e-478051fb7624_480x.jpg" alt="Table lamp with a woven natural rattan body, a black metal neck and a white drum shade" loading="lazy" decoding="async" width="480" height="600"/></span><b>Rattan Table Lamp with Linen Shade</b><i>$177.95</i><small>House of Zazla</small></a></li></ul></section>
 <!--/SHOP-STATIC:beachhouse-->
   </div>
   <section class="drop" id="drops" aria-labelledby="dropH"><div class="wrap"><h2 id="dropH">Sign up for ShoreList shop emails</h2><p class="s">Request ShoreList product news by email and get a welcome code for 10% off one eligible order in Shopify checkout. You can unsubscribe any time.</p>
@@ -1524,6 +1550,7 @@ body.shop #gift-card{scroll-margin-top:76px}
 </footer>
 
 <script data-idle="/luxe.js"></script>
+<script src="/destinations.js" defer></script>
 <script type="module">
 (function(){
   'use strict';

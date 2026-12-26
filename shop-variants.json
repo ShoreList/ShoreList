@@ -5327,50 +5327,6 @@
    }
   ]
  },
- "blue-floral-jacquard-woven-throw-blanket-reversible-cotton-throw-made-in-usa-addy-delft": {
-  "options": [
-   {
-    "name": "Color",
-    "values": [
-     "Delft"
-    ]
-   }
-  ],
-  "variants": [
-   {
-    "id": 48825313525844,
-    "title": "Delft",
-    "options": [
-     "Delft"
-    ],
-    "price": 148,
-    "available": true,
-    "image": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/Addy_Delft_Closeup.jpg"
-   }
-  ]
- },
- "handwoven-storage-basket-savar-basket-with-handle-l": {
-  "options": [
-   {
-    "name": "Title",
-    "values": [
-     "Default Title"
-    ]
-   }
-  ],
-  "variants": [
-   {
-    "id": 48825314017364,
-    "title": "Default Title",
-    "options": [
-     "Default Title"
-    ],
-    "price": 80,
-    "available": true,
-    "image": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/f972f7400f9f1e546fb8aa24d6afd76f355ea42f0f9706c8f7bec304fa47db22.jpg"
-   }
-  ]
- },
  "reversible-handwoven-alpaca-throw-blanket-geometric-blue-gray-cream-yachana-collection": {
   "options": [
    {
@@ -5478,28 +5434,6 @@
     "price": 120,
     "available": true,
     "image": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/Duz_1-3187_3f94968e-4479-4fa5-a24c-006790e108e9.jpg"
-   }
-  ]
- },
- "neutral-herringbone-jacquard-woven-throw-blanket-reversible-cotton-throw-made-in-usa-henry-stone": {
-  "options": [
-   {
-    "name": "Color",
-    "values": [
-     "Stone"
-    ]
-   }
-  ],
-  "variants": [
-   {
-    "id": 48825320538196,
-    "title": "Stone",
-    "options": [
-     "Stone"
-    ],
-    "price": 148,
-    "available": true,
-    "image": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/Henry_Stone_Closeup_1.jpg"
    }
   ]
  },
@@ -6337,7 +6271,7 @@
      "Navy"
     ],
     "price": 34.99,
-    "available": true,
+    "available": false,
     "image": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/tahowib4wsyymqn64aen.jpg"
    },
    {
