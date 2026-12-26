@@ -225,7 +225,10 @@ test('Homepage hero is a real, credited Wrightsville Beach photo', () => {
   assert.match(html, /Andre Carrotflower/);
   assert.match(html, /Melizabethi123/);
   assert.match(html, /Greyfiveys/);
-  assert.match(html, /Peter H\. Dreyer/);
+  assert.match(html, /4300streetcar/);
+  assert.match(html, /boston-2024-960\.webp/);
+  assert.doesNotMatch(html, /boston-960\.webp/);
+  assert.doesNotMatch(html, /May 30, 1980|Peter H\. Dreyer/);
   assert.match(html, /TampaThings\.com/);
   assert.match(html, /Preview listing, no photograph yet/);
   assert.match(html, /og:image" content="https:\/\/shorelist\.net\/img\/hero\/wb-banks-1920\.webp"/);
