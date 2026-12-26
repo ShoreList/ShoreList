@@ -41,17 +41,55 @@
   var searchBox = d.getElementById('home-search');
   var searchClose = d.getElementById('home-search-close');
   var searchInput = d.getElementById('deck-q');
+  var searchPanel = searchBox && searchBox.querySelector('.home-search-panel');
+  function searchIsOpen() {
+    return !!(searchBox && searchBox.classList.contains('is-open'));
+  }
+  function searchFocusables() {
+    if (!searchPanel) return [];
+    return Array.prototype.filter.call(
+      searchPanel.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'),
+      function (el) {
+        if (el.closest('[hidden]')) return false;
+        return !!(el.offsetWidth || el.offsetHeight || el === d.activeElement);
+      }
+    );
+  }
+  function setPageInert(on) {
+    Array.prototype.forEach.call(d.body.children, function (el) {
+      if (el === searchBox) return;
+      if (on) el.setAttribute('inert', '');
+      else el.removeAttribute('inert');
+    });
+  }
+  function trapSearchFocus(e) {
+    if (!searchIsOpen() || e.key !== 'Tab') return;
+    var nodes = searchFocusables();
+    if (!nodes.length) return;
+    var first = nodes[0];
+    var last = nodes[nodes.length - 1];
+    var index = nodes.indexOf(d.activeElement);
+    if (e.shiftKey && (d.activeElement === first || index < 0)) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && (d.activeElement === last || index < 0)) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
   function openSearch() {
     if (!searchBox) return;
     searchBox.hidden = false;
     searchBox.classList.add('is-open');
     if (searchOpen) searchOpen.setAttribute('aria-expanded', 'true');
+    setPageInert(true);
     if (searchInput) searchInput.focus();
   }
   function closeSearch() {
     if (!searchBox) return;
     searchBox.classList.remove('is-open');
     searchBox.hidden = true;
+    setPageInert(false);
     if (searchOpen) searchOpen.setAttribute('aria-expanded', 'false');
     if (searchOpen) searchOpen.focus();
   }
@@ -60,11 +98,17 @@
   if (searchBox) {
     searchBox.addEventListener('click', function (e) { if (e.target === searchBox) closeSearch(); });
     d.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && searchBox.classList.contains('is-open')) {
+      if (searchIsOpen() && e.key === 'Tab') trapSearchFocus(e);
+      if (e.key === 'Escape' && searchIsOpen()) {
         var answers = d.getElementById('deck-answers');
         if (answers && !answers.hidden) return;
         closeSearch();
       }
+    });
+    d.addEventListener('focusin', function (e) {
+      if (!searchIsOpen() || !searchPanel || searchPanel.contains(e.target)) return;
+      var nodes = searchFocusables();
+      if (nodes[0]) nodes[0].focus();
     });
   }
 
@@ -137,7 +181,8 @@
       shopGrid.innerHTML = cards.map(function (i) {
         var img = i.studio || i.img;
         var href = '/shop/products/' + i.id;
-        return '<article class="merch"><a href="' + esc(href) + '"><img src="' + esc(shopSrc(img, 640)) + '" srcset="' + esc(shopSrc(img, 400)) + ' 400w, ' + esc(shopSrc(img, 640)) + ' 640w, ' + esc(shopSrc(img, 960)) + ' 960w" sizes="(min-width: 1025px) 33vw, (min-width: 701px) 50vw, 100vw" alt="' + esc(i.alt || i.name) + '" width="800" height="1000" loading="lazy" decoding="async"/></a><span><b>' + esc(i.name) + '</b>' + esc(money(i.price, i.from)) + '</span><div class="merch-actions"><a class="quick" href="' + esc(href) + '">Quick shop</a><a class="view" href="/shop">Shop the city picker</a></div></article>';
+        var alt = String(i.alt || i.name || '').replace(/^Studio (?:photo|mockup) of /i, 'Listing image of ');
+        return '<article class="merch"><a href="' + esc(href) + '"><img src="' + esc(shopSrc(img, 640)) + '" srcset="' + esc(shopSrc(img, 400)) + ' 400w, ' + esc(shopSrc(img, 640)) + ' 640w, ' + esc(shopSrc(img, 960)) + ' 960w" sizes="(min-width: 1025px) 33vw, (min-width: 701px) 50vw, 100vw" alt="' + esc(alt) + '" width="800" height="1000" loading="lazy" decoding="async"/></a><span><b>' + esc(i.name) + '</b>' + esc(money(i.price, i.from)) + '</span><div class="merch-actions"><a class="quick" href="' + esc(href) + '">Quick shop</a><a class="view" href="/shop">Shop the city picker</a></div></article>';
       }).join('');
     }).catch(function () {});
   }

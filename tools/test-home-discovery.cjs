@@ -66,6 +66,13 @@ function fixture(options = {}) {
 
 test('Homepage keeps a clean header, destination gateway and live hub', () => {
   assert.match(html, /id="home-search-open"/);
+  assert.match(html, /id="home-search"/);
+  assert.match(html, /aria-modal="true"/);
+  assert.match(html, /Listing images, live catalog prices/);
+  assert.match(html, /Listing image of the Wrightsville Beach Crewneck, Sloop Embroidery/);
+  assert.doesNotMatch(html, /Studio photographs|Studio photo of|Instant email/);
+  assert.match(html, /Delivered by email/);
+  assert.match(html, /Free US shipping on orders of \$75 or more when the shipping rate is \$25 or less/);
   assert.match(html, /id="homeDestinations"/);
   assert.match(html, /Live Flagship/);
   assert.match(html, /href="\/destinations\/nantucket"/);
@@ -242,6 +249,11 @@ test('Homepage hero is a real, credited Wrightsville Beach photo', () => {
   assert.match(destJs, /d\.heroWidth/);
   assert.match(destJs, /d\.heroHeight/);
   assert.match(destJs, /homeOrder/);
+  const flagshipJs = fs.readFileSync(path.join(__dirname, '..', 'home-flagship.js'), 'utf8');
+  assert.match(flagshipJs, /trapSearchFocus/);
+  assert.match(flagshipJs, /setPageInert/);
+  assert.match(flagshipJs, /Listing image of /);
+  assert.match(flagshipJs, /Studio \(\?:photo\|mockup\) of /);
   const staticOrder = [...html.matchAll(/id="homeDestinations"[\s\S]*?<div class="dest-rail[\s\S]*?<\/div>/g)][0][0]
     .match(/href="\/destinations\/([a-z0-9-]+)"/g)
     .map(x => x.replace('href="/destinations/', '').replace('"', ''));
