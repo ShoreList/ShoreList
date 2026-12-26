@@ -248,7 +248,7 @@ try { const { execFileSync } = await import('node:child_process'); execFileSync(
 {
   const setsFile = JSON.parse(fs.readFileSync('shop-sets.json', 'utf8'));
   const bySet = new Map((setsFile.sets || []).map((s) => [s.id, s]));
-  const gift = 'Short on time before Christmas? The <a href="/shop#gift-card">ShoreList Gift Card</a> arrives by email, with no shipping wait.';
+  const gift = 'Need a gift with no shipping wait? The <a href="/shop#gift-card">ShoreList Gift Card</a> arrives by email.';
   const guides = [
     ['guide/shark-tooth-hunting-wilmington-nc.html', 'carolina-beach-megalodon-set'],
     ['guides/kure-beach-sea-turtle-nesting.html', 'kure-beach-sea-turtle-set'],
