@@ -682,7 +682,11 @@ ${FOOT.replace('<a href="/things-to-do">Things to Do</a>', '<a href="/things-to-
     for (const rule of (tour.schedule && tour.schedule.rules) || []) {
       if (rule.from > s || rule.from < f) continue;
       if (rule.from < today) continue;
-      for (const slot of rule.slots || []) hits.push(nice(rule.from) + ', ' + slot);
+      for (const slot of rule.slots || []) {
+        // Same-day departures drop off after their Eastern start time.
+        if (new Date(iso(rule.from, slot)).getTime() <= Date.now()) continue;
+        hits.push(nice(rule.from) + ', ' + slot);
+      }
     }
     if (hits.length) tours.push({ name: tour.name, href: tourLink[tour.id], when: hits.slice(0, 3).join('; '), price: '$' + Math.round(tour.priceCents / 100) });
   }
