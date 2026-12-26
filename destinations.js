@@ -20,8 +20,15 @@
     if (isNaN(d.getTime())) return 'Update time unavailable';
     return d.toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' }) + ' ET';
   }
-  function card(d) {
-    return '<a class="sl-dest-card' + (d.status === 'live' ? ' live' : '') + '" href="' + esc(d.pageUrl) + '" data-name="' + esc((d.name + ' ' + d.region + ' ' + d.status).toLowerCase()) + '" data-status="' + esc(d.status) + '"><small>' + esc(d.kicker) + ' · ' + esc(d.region) + '</small><b>' + esc(d.name) + '</b><span>' + esc(d.summary) + '</span></a>';
+  function card(d, rich) {
+    if (!rich) {
+      return '<a class="sl-dest-card' + (d.status === 'live' ? ' live' : '') + '" href="' + esc(d.pageUrl) + '" data-name="' + esc((d.name + ' ' + d.region + ' ' + d.status).toLowerCase()) + '" data-status="' + esc(d.status) + '"><small>' + esc(d.kicker) + ' · ' + esc(d.region) + '</small><b>' + esc(d.name) + '</b><span>' + esc(d.summary) + '</span></a>';
+    }
+    var live = d.status === 'live';
+    var hero = d.slug === 'wilmington' ? '/img/hero/wb-banks-1280.webp' : d.hero;
+    var heroAlt = d.slug === 'wilmington' ? 'Banks Channel and the pier at Wrightsville Beach under a blue sky' : (d.heroAlt || d.name);
+    var photo = hero ? '<img src="' + esc(hero) + '" alt="' + esc(heroAlt) + '" width="960" height="720" loading="lazy" decoding="async"/>' : '';
+    return '<a class="sl-dest-card dest-card' + (live ? ' live' : '') + (photo ? '' : ' no-photo') + '" href="' + esc(d.pageUrl) + '" data-name="' + esc((d.name + ' ' + d.region + ' ' + d.status).toLowerCase()) + '" data-status="' + esc(d.status) + '">' + photo + '<span class="dest-copy"><span class="dest-pill">' + (live ? 'Live Flagship' : 'Preview') + '</span><b>' + esc(d.name) + '</b><span class="dest-region">' + esc(d.region) + '</span></span></a>';
   }
   function bindFilter(root) {
     var input = root.querySelector('[data-dest-search]');
@@ -45,8 +52,8 @@
       });
     });
   }
-  function renderGrid(el, list) {
-    el.innerHTML = list.map(card).join('');
+  function renderGrid(el, list, rich) {
+    el.innerHTML = list.map(function (d) { return card(d, rich); }).join('');
   }
   function fillStatus(bar, dest, data) {
     if (!bar) return;
@@ -128,7 +135,7 @@
       bindFilter(hub);
     }
     if (home) {
-      renderGrid(home.querySelector('[data-dest-grid]'), list);
+      renderGrid(home.querySelector('[data-dest-grid]'), list, true);
       bindFilter(home);
     }
     if (page) {
