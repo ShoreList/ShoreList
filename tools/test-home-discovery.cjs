@@ -227,12 +227,37 @@ test('Homepage hero is a real, credited Wrightsville Beach photo', () => {
   assert.match(html, /Greyfiveys/);
   assert.match(html, /4300streetcar/);
   assert.match(html, /boston-2024-960\.webp/);
+  assert.match(html, /boston-2024-960\.webp"[^>]*width="960" height="640"/);
+  assert.match(html, /charleston-960\.webp"[^>]*width="960" height="846"/);
+  assert.match(html, /virginia-beach-960\.webp"[^>]*width="960" height="540"/);
+  assert.match(html, /florida-960\.webp"[^>]*width="960" height="258"/);
   assert.doesNotMatch(html, /boston-960\.webp/);
   assert.doesNotMatch(html, /May 30, 1980|Peter H\. Dreyer/);
   assert.match(html, /TampaThings\.com/);
   assert.match(html, /Preview listing, no photograph yet/);
   assert.match(html, /og:image" content="https:\/\/shorelist\.net\/img\/hero\/wb-banks-1920\.webp"/);
   const fs = require('fs'), path = require('path');
+  const destJs = fs.readFileSync(path.join(__dirname, '..', 'destinations.js'), 'utf8');
+  assert.doesNotMatch(destJs, /width="960" height="720"/);
+  assert.match(destJs, /d\.heroWidth/);
+  assert.match(destJs, /d\.heroHeight/);
+  assert.match(destJs, /homeOrder/);
+  const staticOrder = [...html.matchAll(/id="homeDestinations"[\s\S]*?<div class="dest-rail[\s\S]*?<\/div>/g)][0][0]
+    .match(/href="\/destinations\/([a-z0-9-]+)"/g)
+    .map(x => x.replace('href="/destinations/', '').replace('"', ''));
+  assert.deepEqual(staticOrder, ['wilmington', 'nantucket', 'charleston', 'marthas-vineyard', 'jersey-shore', 'myrtle-beach', 'virginia-beach', 'maine', 'boston', 'maryland', 'florida']);
+  const registry = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'destinations.json'), 'utf8'));
+  const expectedHero = {
+    nantucket: [960, 720],
+    charleston: [960, 846],
+    'virginia-beach': [960, 540],
+    boston: [960, 640],
+    florida: [960, 258]
+  };
+  for (const d of registry.destinations) {
+    if (!expectedHero[d.slug]) continue;
+    assert.deepEqual([d.heroWidth, d.heroHeight], expectedHero[d.slug], d.slug);
+  }
   for (const f of ['img/hero-mobile/wb-banks.avif','img/hero-mobile/wb-banks.webp','img/hero/wb-banks-1600.avif','img/hero/wb-banks-1280.webp','img/hero/wb-banks-1920.webp']) {
     assert.ok(fs.existsSync(path.join(__dirname, '..', f)), f);
   }

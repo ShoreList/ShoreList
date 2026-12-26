@@ -27,7 +27,10 @@
     var live = d.status === 'live';
     var hero = d.slug === 'wilmington' ? '/img/hero/wb-banks-1280.webp' : d.hero;
     var heroAlt = d.slug === 'wilmington' ? 'Banks Channel and the pier at Wrightsville Beach under a blue sky' : (d.heroAlt || d.name);
-    var photo = hero ? '<img src="' + esc(hero) + '" alt="' + esc(heroAlt) + '" width="960" height="720" loading="lazy" decoding="async"/>' : '';
+    var heroW = d.slug === 'wilmington' ? 1280 : d.heroWidth;
+    var heroH = d.slug === 'wilmington' ? 960 : d.heroHeight;
+    var size = (heroW && heroH) ? ' width="' + esc(heroW) + '" height="' + esc(heroH) + '"' : '';
+    var photo = hero ? '<img src="' + esc(hero) + '" alt="' + esc(heroAlt) + '"' + size + ' loading="lazy" decoding="async"/>' : '';
     var note = photo ? '' : '<span class="dest-note">Preview listing, no photograph yet</span>';
     return '<a class="sl-dest-card dest-card' + (live ? ' live' : '') + (photo ? '' : ' no-photo') + '" href="' + esc(d.pageUrl) + '" data-name="' + esc((d.name + ' ' + d.region + ' ' + d.status).toLowerCase()) + '" data-status="' + esc(d.status) + '">' + photo + '<span class="dest-copy"><span class="dest-pill">' + (live ? 'Live Flagship' : 'Preview') + '</span><b>' + esc(d.name) + '</b><span class="dest-region">' + esc(d.region) + '</span>' + note + '</span></a>';
   }
@@ -136,7 +139,25 @@
       bindFilter(hub);
     }
     if (home) {
-      renderGrid(home.querySelector('[data-dest-grid]'), list, true);
+      var homeGrid = home.querySelector('[data-dest-grid]');
+      var homeOrder = [];
+      if (homeGrid) {
+        homeGrid.querySelectorAll('a[href^="/destinations/"]').forEach(function (a) {
+          var slug = (a.getAttribute('href') || '').split('/').pop();
+          if (slug) homeOrder.push(slug);
+        });
+      }
+      var homeList = list.slice();
+      if (homeOrder.length) {
+        homeList.sort(function (a, b) {
+          var ia = homeOrder.indexOf(a.slug);
+          var ib = homeOrder.indexOf(b.slug);
+          if (ia < 0) ia = 999;
+          if (ib < 0) ib = 999;
+          return ia - ib;
+        });
+      }
+      renderGrid(homeGrid, homeList, true);
       bindFilter(home);
     }
     if (page) {
