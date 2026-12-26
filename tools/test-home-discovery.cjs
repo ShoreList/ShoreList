@@ -73,6 +73,9 @@ test('Homepage keeps a clean header, destination gateway and live hub', () => {
   assert.doesNotMatch(html, /Studio photographs|Studio photo of|Instant email/);
   assert.match(html, /Delivered by email/);
   assert.match(html, /Free US shipping on orders of \$75 or more when the shipping rate is \$25 or less/);
+  assert.match(html, /Cancellation terms depend on the experience you book. Review the selected experience's cancellation terms before you book./);
+  assert.doesNotMatch(html, /Cancel at least 24 hours before your experience/);
+  assert.doesNotMatch(html, /no questions asked/);
   assert.match(html, /id="homeDestinations"/);
   assert.match(html, /Live Flagship/);
   assert.match(html, /href="\/destinations\/nantucket"/);
