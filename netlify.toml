@@ -801,6 +801,43 @@
   status = 301
   force = true
 
+# Gear and Home products that Shopify lists as draft on 2026-12-26. Public product URLs return 404.
+[[redirects]]
+  from = "/shop/products/blue-floral-jacquard-woven-throw-blanket-reversible-cotton-throw-made-in-usa-addy-delft"
+  to = "/shop/home-decor"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/blue-floral-jacquard-woven-throw-blanket-reversible-cotton-throw-made-in-usa-addy-delft.html"
+  to = "/shop/home-decor"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/handwoven-storage-basket-savar-basket-with-handle-l"
+  to = "/shop/home-decor"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/handwoven-storage-basket-savar-basket-with-handle-l.html"
+  to = "/shop/home-decor"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/neutral-herringbone-jacquard-woven-throw-blanket-reversible-cotton-throw-made-in-usa-henry-stone"
+  to = "/shop/home-decor"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/neutral-herringbone-jacquard-woven-throw-blanket-reversible-cotton-throw-made-in-usa-henry-stone.html"
+  to = "/shop/home-decor"
+  status = 301
+  force = true
+
 # Internal build tooling, docs and repo metadata are not part of the public site. Nothing the pages load lives here.
 [[redirects]]
   from = "/tools/*"
