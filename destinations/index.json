@@ -1,5 +1,7 @@
 {
   "live": ["wilmington-nc"],
+  "comingSoon": ["nantucket", "marthas-vineyard", "maine", "boston", "jersey-shore", "maryland", "virginia-beach", "myrtle-beach", "charleston", "florida"],
+  "publicRegistry": "/destinations.json",
   "schema": "schema.json",
-  "note": "Add a destination by creating destinations/<slug>.json that matches schema.json, then point a page at it with data-destination. Do not publish a public destination page until that market is approved."
+  "note": "Add a destination by creating destinations/<slug>.json that matches schema.json, then point a page at it with data-destination. Public coming soon pages live at /destinations/<slug> and must not invent local listings. Keep live as wilmington-nc until a new market is approved."
 }

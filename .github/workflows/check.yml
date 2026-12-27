@@ -28,6 +28,7 @@ jobs:
       - run: node --test tools/test-why-shorelist.cjs
       - run: node --test tools/test-build-llms-scoped.cjs
       - run: node tools/test-product-pages.mjs
+      - run: node --test tools/test-shop-structured-data.mjs
       - run: node tools/sharpen-images.mjs --check
       - run: node tools/test-goods-checkout.cjs
       - run: node --test tools/test-sync-supplier-orders.mjs
@@ -48,6 +49,8 @@ jobs:
       - run: node --test tools/test-app-today.cjs
       - run: node --test tools/test-app-api.cjs
       - run: node tools/build-app-places.mjs --check
+      - run: node tools/build-destinations.mjs --check
+      - run: node tools/test-destinations.mjs
   speed:
     # Mobile Lighthouse budget on the homepage, shop, events and a category page: a speed or accessibility regression fails the PR.
     runs-on: ubuntu-latest

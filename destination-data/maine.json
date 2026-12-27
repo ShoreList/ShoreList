@@ -1,0 +1,39 @@
+{
+  "slug": "maine",
+  "status": "coming-soon",
+  "lastUpdated": "2026-12-26T09:00:00Z",
+  "refreshCadence": "twice-daily",
+  "weather": {
+    "enabled": false,
+    "place": "Maine",
+    "lat": null,
+    "lon": null,
+    "noaaStation": null,
+    "note": "Live readings come from NOAA and Open-Meteo when this destination is live. Coming soon pages show the verified lastUpdated stamp only."
+  },
+  "events": {
+    "source": null,
+    "page": null
+  },
+  "seasonalPicks": [],
+  "diningHighlights": [],
+  "tourHighlights": [],
+  "shopFeatured": [
+    "oversized-striped-turkish-beach-towel",
+    "the-club",
+    "coastal-wood-galvanized-hurricane-lantern",
+    "white-cotton-rope-storage-basket"
+  ],
+  "modules": {
+    "launchpad": true,
+    "telemetry": true,
+    "dining": false,
+    "beaches": false,
+    "thingsToDo": false,
+    "events": false,
+    "guides": false,
+    "tours": false,
+    "advertise": true,
+    "shop": true
+  }
+}
