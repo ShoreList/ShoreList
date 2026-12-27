@@ -534,15 +534,15 @@
   "i": "fillet_and_release_charters"
  },
  {
-  "n": "Johnnie Mercer's Fishing Pier",
+  "n": "Wrightsville Beach fishing pier",
   "t": "Wrightsville Beach",
   "c": [
    "fishing-charters"
   ],
   "d": "Ocean fishing pier at Wrightsville Beach.",
-  "w": "johnniemercersfishingpier.com",
-  "f": "johnniemercerspierfishing",
-  "i": "johnnie_mercers_fishing_pier"
+  "w": "https://shorelist.net/wb-pier",
+  "f": "wrightsvillebeachpierfishing",
+  "i": "wrightsville_beach_fishing_pier"
  },
  {
   "n": "Kure Beach Fishing Pier",
