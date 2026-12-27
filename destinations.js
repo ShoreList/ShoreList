@@ -56,8 +56,25 @@
       });
     });
   }
+  function focusedHref(el) {
+    var active = document.activeElement;
+    if (!el || !active || !el.contains(active) || !active.getAttribute) return '';
+    return active.getAttribute('href') || '';
+  }
+  function restoreHref(el, href) {
+    if (!el || !href) return;
+    var links = el.querySelectorAll('a[href]');
+    for (var i = 0; i < links.length; i++) {
+      if (links[i].getAttribute('href') === href) {
+        links[i].focus();
+        return;
+      }
+    }
+  }
   function renderGrid(el, list, rich) {
+    var href = focusedHref(el);
     el.innerHTML = list.map(function (d) { return card(d, rich); }).join('');
+    restoreHref(el, href);
   }
   function fillStatus(bar, dest, data) {
     if (!bar) return;
