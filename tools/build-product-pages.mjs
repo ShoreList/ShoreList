@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { designEssay, designWordCount } from './product-design-copy.mjs';
 import { tidySizes } from './tidy-sizes.mjs';
+import { aggregateOffer } from './aggregate-offer.mjs';
 
 const SITE = 'https://shorelist.net';
 const todayNY = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
@@ -92,10 +93,10 @@ function page(i) {
   const from = !!i.from;
   const offer = i.house
     ? (from
-      ? { '@type': 'AggregateOffer', priceCurrency: 'USD', lowPrice: price, offerCount: i.variantCount || 1, url: canon }
+      ? aggregateOffer(i, { book: variants, url: canon, offerCount: i.variantCount || 1 })
       : { '@type': 'Offer', priceCurrency: 'USD', price, url: canon })
     : from
-      ? { '@type': 'AggregateOffer', priceCurrency: 'USD', lowPrice: price, offerCount: 1, availability: 'https://schema.org/InStock', url: canon }
+      ? aggregateOffer(i, { book: variants, url: canon, offerCount: 1, availability: 'https://schema.org/InStock' })
       : { '@type': 'Offer', priceCurrency: 'USD', price, availability: 'https://schema.org/InStock', url: canon };
   const rowsForSku = Array.isArray(variants[handle]?.variants) ? variants[handle].variants : [];
   const skuRow = rowsForSku.find((v) => v && v.available && v.id) || rowsForSku.find((v) => v && v.id);
@@ -154,7 +155,7 @@ function page(i) {
   const townHref = i.house ? HOUSE_URL : `/shop/${town}`;
   // Local context per town (HN11 scene, AR9 sense of place). Facts match the town guide pages.
   const TOWN = {
-    'wrightsville-beach': ['Wrightsville Beach is the closest beach to downtown Wilmington, about 20 minutes east. Locals know it for Johnnie Mercer\'s Pier, the Loop and calm paddling on Banks Channel.', '/wrightsville-beach', 'Wrightsville Beach guide'],
+    'wrightsville-beach': ['Wrightsville Beach is the closest beach to downtown Wilmington, about 20 minutes east. Locals know it for Wrightsville Beach fishing pier, the Loop and calm paddling on Banks Channel.', '/wrightsville-beach', 'Wrightsville Beach guide'],
     'carolina-beach': ['Carolina Beach sits about 30 minutes south of downtown Wilmington, with its classic boardwalk, a fishing pier and Carolina Beach State Park, where Venus flytraps grow wild.', '/carolina-beach', 'Carolina Beach guide'],
     'kure-beach': ['Kure Beach is the quiet town just south of Carolina Beach on Pleasure Island, home to Kure Beach Pier, the NC Aquarium at Fort Fisher and Fort Fisher State Historic Site.', '/kure-beach', 'Kure Beach guide'],
     wilmington: ['Wilmington is the river city at the center of it all: the Riverwalk on the Cape Fear River, one of the largest historic districts in North Carolina, and three ocean beaches within a half hour.', '/things-to-do', 'Things to do in Wilmington'],

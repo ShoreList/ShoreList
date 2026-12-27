@@ -2,7 +2,7 @@
 // Every fact below was checked against an official or visitor-bureau page in November 2026:
 //   Riverwalk length and ends: wilmingtonnc.gov (Parks and Recreation, Riverwalk)
 //   Masonboro Island Reserve: deq.nc.gov (boat access only) and coastallandtrust.org (5,600 acres)
-//   Johnnie Mercer's Pier: johnniemercersfishingpier.com (1,200 feet, first concrete pier on the NC coast)
+//   Wrightsville Beach fishing pier: the pier's own site (1,200 feet, first concrete pier on the NC coast)
 //   The Loop and Wrightsville Beach Park: wrightsvillebeach.com (about 2.5 miles; playground, court, volleyball pits)
 //   Lee's Cut bridge on The Loop closed Nov 30, 2026 for construction; do not recommend walking or riding the full Loop until it reopens.
 //   Kure Beach pier and Ocean Front Park: townofkurebeach.org (visitor information)
@@ -49,7 +49,7 @@ export const PLACES = {
   'fishing-charters': {
     places: [
       ['Carolina Beach Marina and Mooring Field', 'The town of Carolina Beach lists a marina and mooring field among its beaches and waterways. Many half and full day trips begin from marinas like this one, so confirm the dock with your captain.'],
-      ['Johnnie Mercer\'s Pier', 'On the Wrightsville Beach strand, this pier reaches 1,200 feet over the Atlantic and was the first concrete pier on the North Carolina coast. It is a good place to watch how the fish are running before you book.'],
+      ['Wrightsville Beach fishing pier', 'On the Wrightsville Beach strand, this pier reaches 1,200 feet over the Atlantic and was the first concrete pier on the North Carolina coast. It is a good place to watch how the fish are running before you book.'],
       ['Kure Beach Fishing Pier', 'The town of Kure Beach calls its pier the oldest fishing pier on the East Coast. You can walk on it for free, and it sits next to Ocean Front Park at 105 Atlantic Avenue.']
     ],
     plan: 'If you are new to fishing, walk a pier first for a feel for the water, then book a short inshore trip. Bring sun protection and ask what bait and tackle the boat provides.'
@@ -72,7 +72,7 @@ export const PLACES = {
   },
   'surf-lessons': {
     places: [
-      ['Johnnie Mercer\'s Pier', 'The pier reaches 1,200 feet over the Atlantic at Wrightsville Beach and was the first concrete pier on the North Carolina coast. It is an easy landmark for finding your spot on the sand and checking the waves.'],
+      ['Wrightsville Beach fishing pier', 'The pier reaches 1,200 feet over the Atlantic at Wrightsville Beach and was the first concrete pier on the North Carolina coast. It is an easy landmark for finding your spot on the sand and checking the waves.'],
       ['Wrightsville Beach Park', 'The park sits along the Loop and has a playground, an outdoor basketball court and three volleyball pits. It is handy for a break between lesson and lunch, especially with younger kids waiting on the sand.'],
       ['Ocean Front Park and Pavilion', 'Ocean Front Park at 105 Atlantic Avenue in Kure Beach has benches and swings along the boardwalk. It is a quieter spot for friends and family who would rather watch the lesson than join it.']
     ],
@@ -144,7 +144,7 @@ export const PLACES = {
   },
   'beach-photography': {
     places: [
-      ['Johnnie Mercer\'s Pier', 'The pier reaches 1,200 feet over the Atlantic at Wrightsville Beach and was the first concrete pier on the North Carolina coast. Its long lines are a favorite frame for portraits at sunrise.'],
+      ['Wrightsville Beach fishing pier', 'The pier reaches 1,200 feet over the Atlantic at Wrightsville Beach and was the first concrete pier on the North Carolina coast. Its long lines are a favorite frame for portraits at sunrise.'],
       ['Kure Beach Fishing Pier and Ocean Front Park', 'The town of Kure Beach calls its pier the oldest fishing pier on the East Coast. The pier is free to walk on and sits next to Ocean Front Park at 105 Atlantic Avenue, with swings and benches.'],
       ['Airlie Gardens', 'Airlie Gardens at 300 Airlie Road in Wilmington is a public garden with old trees and plantings. It suits a family portrait away from the sand, and its azaleas typically bloom from mid-March to mid-April.']
     ],
@@ -160,7 +160,7 @@ export const PLACES = {
   },
   'beach-chairs': {
     places: [
-      ['Wrightsville Beach strand', 'The beach near Johnnie Mercer\'s Pier is one of the most recognizable stretches on Wrightsville Beach. The pier reaches 1,200 feet over the Atlantic, so it makes an easy landmark for setting up your chairs.'],
+      ['Wrightsville Beach strand', 'The beach near the Wrightsville Beach fishing pier is one of the most recognizable stretches on Wrightsville Beach. The pier reaches 1,200 feet over the Atlantic, so it makes an easy landmark for setting up your chairs.'],
       ['Kure Beach Ocean Front Park', 'Ocean Front Park at 105 Atlantic Avenue, next to the town fishing pier, puts you in the middle of the Kure Beach business district. Benches and swings line the boardwalk behind your spot.'],
       ['Carolina Beach Boardwalk', 'The boardwalk at Carolina Beach has rides, food and events in season, so it is an easy walk from your chairs to lunch.']
     ],

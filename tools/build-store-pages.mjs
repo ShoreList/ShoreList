@@ -4,6 +4,7 @@
 // tools/check-site.mjs fails if a gift-guide link is not a live catalog item, so re-run this after the catalog changes.
 import fs from 'node:fs';
 import { liveCategories, KINDS } from './shop-categories.mjs';
+import { aggregateOffer, loadVariantBook } from './aggregate-offer.mjs';
 // Optional: test fixtures copy this builder without the gift card module.
 const gc = await import('./gift-card.mjs').catch(() => null);
 const giftCardBlock = gc ? gc.giftCardBlock : () => '';
@@ -16,7 +17,11 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const cat = JSON.parse(fs.readFileSync(new URL('../shop-catalog.json', import.meta.url), 'utf8'));
 const houseUrl = new URL('../shop-beach-house.json', import.meta.url);
 const houseBook = fs.existsSync(houseUrl) ? JSON.parse(fs.readFileSync(houseUrl, 'utf8')) : { items: [] }; // optional: no file, no Beach House page
+const variantBook = loadVariantBook(new URL('../', import.meta.url));
 const byId = new Map(cat.items.map((i) => [i.id, i]));
+const shopOffer = (i, extra = {}) => (i.from
+  ? aggregateOffer(i, { book: variantBook, url: extra.url || i.url, availability: extra.availability, offerCount: extra.offerCount })
+  : { '@type': 'Offer', priceCurrency: 'USD', price: i.price, ...(extra.availability ? { availability: extra.availability } : {}), url: extra.url || i.url });
 
 const FOOT = `<footer class="ev-foot"><div>&copy; 2026 ShoreList LLC &middot; Wilmington, NC &amp; the Beaches</div><div><a href="/events">Events Guide</a><a href="/things-to-do">Things to Do</a><a href="/shore-picks">Shore Picks</a><a href="/where-to-stay">Where to Stay</a><a href="/wilmington-weather">Weather</a><a href="/guides">PDF Guides</a><a href="/prints">Art Prints</a><a href="/shipping-returns">Shipping &amp; Returns</a><a href="/size-guide">Size Guide</a><a href="/gift-guide">Gift Guide</a><a href="/how-we-verify">How we verify</a><a href="/legal">Privacy &amp; Terms</a></div></footer>`;
 const NAV = `<nav class="ev-nav" aria-label="Primary"><a class="nav-logo" href="/" aria-label="ShoreList home">Shore<span>List</span></a><div class="nav-right"><a href="/shop">Shop</a><a href="/events">Events</a><a href="/things-to-do">Things to Do</a><a class="nav-book" href="/things-to-do">Book Experiences</a></div></nav>`;
@@ -409,7 +414,7 @@ for (const t of shopTowns) {
     const pair = mates.length ? `<p class="gg-pair">Pairs well with ${mates.map((m) => `<a href="/shop/products/${esc(handleOf(m))}">${esc(m.name)}</a>`).join(' and ')}</p>` : '';
     return `<li><a href="/shop/products/${esc(handleOf(i))}" data-item-id="${esc(i.id)}">${cardPhoto(i)}<span class="gg-name">${esc(i.name)}</span><span class="gg-price">${price(i)}</span><span class="gg-line">${esc(i.meta)}</span></a>${pair}</li>`;
   };
-  const guide = t.id === 'wrightsville-beach' ? `<section class="gg-sec" id="visit" aria-labelledby="visit-h"><h2 id="visit-h">Before you shop the beach</h2><p>Wrightsville Beach is about 20 minutes east of downtown Wilmington. Beach access has no charge. Parking meters run from March 1 to October 31, 9 a.m. to 7 p.m., and some meters until 8 p.m. Peak surf season on the island is June to September, including the end of Johnnie Mercer's Pier. The full guide is on the <a href="/wrightsville-beach">Wrightsville Beach page</a>, with the <a href="/wilmington-nc-parking">parking guide</a>, <a href="/johnnie-mercers-pier">Johnnie Mercer's Pier</a> and <a href="/things-to-do/surf-lessons">surf lessons</a>.</p><p>These notes are the same facts already on that guide, checked against the visitors bureau and the town. Rules and fees change, so confirm before you go.</p></section>` : '';
+  const guide = t.id === 'wrightsville-beach' ? `<section class="gg-sec" id="visit" aria-labelledby="visit-h"><h2 id="visit-h">Before you shop the beach</h2><p>Wrightsville Beach is about 20 minutes east of downtown Wilmington. Beach access has no charge. Parking meters run from March 1 to October 31, 9 a.m. to 7 p.m., and some meters until 8 p.m. Peak surf season on the island is June to September, including the end of Wrightsville Beach fishing pier. The full guide is on the <a href="/wrightsville-beach">Wrightsville Beach page</a>, with the <a href="/wilmington-nc-parking">parking guide</a>, <a href="/wrightsville-beach-pier">Wrightsville Beach fishing pier</a> and <a href="/things-to-do/surf-lessons">surf lessons</a>.</p><p>These notes are the same facts already on that guide, checked against the visitors bureau and the town. Rules and fees change, so confirm before you go.</p></section>` : '';
   const visitSec = !guide && c.visit ? `<section class="gg-sec" id="visit" aria-labelledby="visit-h"><h2 id="visit-h">Visiting ${esc(t.name)}</h2><p>${c.visit}</p></section>` : '';
   const townCatRow = townCats.length ? `<nav class="gg-jump" aria-label="Shop categories"><p class="gg-jump-row"><span>Shop by</span>${townCats.map((x) => `<a href="/shop/${x.id}">${esc(x.short)}</a>`).join('')}</p></nav>` : '';
   const faqs = [[c.q[0], c.q[1]], ...townFaqShared];
@@ -420,7 +425,7 @@ for (const t of shopTowns) {
   const body = `${townCatRow}${guide}<section class="gg-sec" id="pieces" aria-labelledby="pieces-h"><h2 id="pieces-h">${esc(t.name)} pieces</h2><p>${c.about}</p><ul class="gg-grid">${crabPrint}${items.map(tcard).join('')}</ul></section>
 ${visitSec}<section class="gg-sec" id="more" aria-labelledby="more-h"><h2 id="more-h">More from the shop</h2><p>Browse every town and filter by product type or motif on the <a href="/shop?town=${t.id}">full shop page</a>, shop by recipient in the <a href="/gift-guide">gift guide</a>, or see ${others}. We are adding new pieces for each town, so check back or join the drop list on the shop page. Prices are shown before shipping and tax, and everything is made to order.</p></section>
 <section class="tp-faq" id="faq"><h2>Questions</h2>${faqs.map(([q, a]) => `<h3>${q}</h3><p>${a}</p>`).join('')}</section>`;
-  const ld = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: `ShoreList ${t.name} shop`, itemListElement: items.map((i, n) => ({ '@type': 'ListItem', position: n + 1, item: { '@type': 'Product', name: i.name, url: i.url, image: i.img, description: i.meta, brand: { '@type': 'Brand', name: 'ShoreList' }, offers: i.from ? { '@type': 'AggregateOffer', priceCurrency: 'USD', lowPrice: i.price, offerCount: 1, availability: 'https://schema.org/InStock', url: i.url } : { '@type': 'Offer', priceCurrency: 'USD', price: i.price, availability: 'https://schema.org/InStock', url: i.url } } })) },
+  const ld = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: `ShoreList ${t.name} shop`, itemListElement: items.map((i, n) => ({ '@type': 'ListItem', position: n + 1, item: { '@type': 'Product', name: i.name, url: i.url, image: i.img, description: i.meta, brand: { '@type': 'Brand', name: 'ShoreList' }, offers: shopOffer(i, { availability: 'https://schema.org/InStock', offerCount: 1 }) } })) },
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) }];
   out[`shop/${t.id}.html`] = page({ slug: `shop/${t.id}`, title: c.title, desc: c.desc, eye: t.name, h1: c.h1, lede: c.lede, body, ld, wide: true, ogImage: `${SITE}/og-shop-${t.id}.jpg` });
   townOut.push(t.id);
@@ -450,9 +455,7 @@ if (harbor.length) {
         image: `${SITE}${i.img}`,
         description: i.meta,
         brand: { '@type': 'Brand', name: 'ShoreList' },
-        offers: i.from
-          ? { '@type': 'AggregateOffer', priceCurrency: 'USD', lowPrice: i.price, offerCount: 1, availability: 'https://schema.org/InStock', url: i.url }
-          : { '@type': 'Offer', priceCurrency: 'USD', price: i.price, availability: 'https://schema.org/InStock', url: i.url },
+        offers: shopOffer(i, { availability: 'https://schema.org/InStock', offerCount: 1 }),
       },
     })),
   }];
@@ -548,7 +551,7 @@ ${roomHtml}
   const houseLd = [
     { '@context': 'https://schema.org', '@type': 'ItemList', name: 'ShoreList Gear and Home', itemListElement: houseItems.map((i, n) => {
       const url = `${SITE}/shop/products/${handleOfUrl(i.url)}`;
-      return { '@type': 'ListItem', position: n + 1, item: { '@type': 'Product', name: i.name, url, image: i.img, description: i.meta, ...(makerOf(i) ? { brand: { '@type': 'Brand', name: makerOf(i) } } : {}), offers: i.from ? { '@type': 'AggregateOffer', priceCurrency: 'USD', lowPrice: i.price, offerCount: i.variantCount || 1, url } : { '@type': 'Offer', priceCurrency: 'USD', price: i.price, url } } };
+      return { '@type': 'ListItem', position: n + 1, item: { '@type': 'Product', name: i.name, url, image: i.img, description: i.meta, ...(makerOf(i) ? { brand: { '@type': 'Brand', name: makerOf(i) } } : {}), offers: shopOffer(i, { url, offerCount: i.variantCount || 1 }) } };
     }) },
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: houseFaq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) },
   ];

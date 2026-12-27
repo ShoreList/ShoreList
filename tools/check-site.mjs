@@ -6,6 +6,18 @@ import { loadOperators, publicJson } from './operators-lib.mjs';
 const fails = [];
 const bad = (m) => fails.push(m);
 const pages = fs.readdirSync('.').filter((f) => f.endsWith('.html')).concat(['things-to-do', 'events', 'surf', 'guide', 'guides', 'printables', 'shore-picks-2026', 'tours', 'business', 'destinations'].flatMap((d) => (fs.existsSync(d) ? fs.readdirSync(d).filter((f) => f.endsWith('.html')).map((f) => d + '/' + f) : [])));
+const htmlFiles = [];
+const walkHtml = (dir) => {
+  if (!fs.existsSync(dir) || !fs.statSync(dir).isDirectory()) return;
+  for (const name of fs.readdirSync(dir)) {
+    const p = dir === '.' ? name : dir + '/' + name;
+    if (name === 'node_modules' || name === '.git') continue;
+    const st = fs.statSync(p);
+    if (st.isDirectory()) walkHtml(p);
+    else if (name.endsWith('.html')) htmlFiles.push(p);
+  }
+};
+walkHtml('.');
 const noindex = new Set(['404.html', 'offline.html', 'dashboard.html', 'success.html', 'guide-success.html', 'goods-success.html']);
 
 for (const f of pages) {
@@ -41,6 +53,12 @@ for (const f of pages) {
         if (!urls.length || urls.some((u) => !ok.has(u))) bad(`${f}: sameAs may list only the ShoreList Instagram and TikTok profiles linked on the site`);
       }
       if (t === 'Offer' && o.price === undefined) bad(`${f}: Offer without price`);
+      if (t === 'AggregateOffer') {
+        if (o.lowPrice === undefined || o.lowPrice === null || o.lowPrice === '') bad(`${f}: AggregateOffer missing lowPrice`);
+        if (o.highPrice === undefined || o.highPrice === null || o.highPrice === '') bad(`${f}: AggregateOffer missing highPrice`);
+        else if (!Number.isFinite(Number(o.highPrice))) bad(`${f}: AggregateOffer highPrice is not numeric`);
+        else if (o.lowPrice !== undefined && Number(o.highPrice) < Number(o.lowPrice)) bad(`${f}: AggregateOffer highPrice is below lowPrice`);
+      }
       if (t === 'Event') for (const k of ['name', 'startDate', 'location']) if (!o[k]) bad(`${f}: Event missing ${k}`);
       for (const k in o) walk(o[k]);
     };
@@ -248,7 +266,7 @@ try { const { execFileSync } = await import('node:child_process'); execFileSync(
 {
   const setsFile = JSON.parse(fs.readFileSync('shop-sets.json', 'utf8'));
   const bySet = new Map((setsFile.sets || []).map((s) => [s.id, s]));
-  const gift = 'Short on time before Christmas? The <a href="/shop#gift-card">ShoreList Gift Card</a> arrives by email, with no shipping wait.';
+  const gift = 'Need a gift with no shipping wait? The <a href="/shop#gift-card">ShoreList Gift Card</a> arrives by email.';
   const guides = [
     ['guide/shark-tooth-hunting-wilmington-nc.html', 'carolina-beach-megalodon-set'],
     ['guides/kure-beach-sea-turtle-nesting.html', 'kure-beach-sea-turtle-set'],
@@ -365,6 +383,27 @@ try { const { execFileSync } = await import('node:child_process'); execFileSync(
     const m = evHtml.slice(a, b).match(/<p class="ev-updated">Updated ([A-Za-z]+, [A-Za-z]+ \d{1,2}, \d{4}) ET\.<\/p>/);
     if (!m) bad('events.html: hero Updated line missing inside EV-UPDATED');
     else if (m[1] !== expect) bad('events.html: hero Updated date is ' + m[1] + ' but events-data.json updated is ' + iso + ' (' + expect + ')');
+  }
+}
+
+// Product snippets: every AggregateOffer on the site, including shop pages that the
+// root page list does not walk, must carry a numeric highPrice.
+for (const f of htmlFiles) {
+  const h = fs.readFileSync(f, 'utf8');
+  for (const m of h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    let j; try { j = JSON.parse(m[1]); } catch { continue; }
+    const walkOffer = (o) => {
+      if (Array.isArray(o)) return o.forEach(walkOffer);
+      if (!o || typeof o !== 'object') return;
+      const t = [].concat(o['@type'] || []).join(',');
+      if (t === 'AggregateOffer') {
+        if (o.highPrice === undefined || o.highPrice === null || o.highPrice === '') bad(`${f}: AggregateOffer missing highPrice`);
+        else if (!Number.isFinite(Number(o.highPrice))) bad(`${f}: AggregateOffer highPrice is not numeric`);
+        else if (o.lowPrice !== undefined && Number(o.highPrice) < Number(o.lowPrice)) bad(`${f}: AggregateOffer highPrice is below lowPrice`);
+      }
+      for (const k in o) walkOffer(o[k]);
+    };
+    walkOffer(j);
   }
 }
 

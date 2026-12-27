@@ -7,7 +7,7 @@
 - [Trip planning guide](https://shorelist.net/plan-your-trip): when to visit, where to stay, distances between downtown and the beaches, a three-day itinerary and FAQs
 - [Downtown Wilmington](https://shorelist.net/downtown)
 - [Wrightsville Beach](https://shorelist.net/wrightsville-beach)
-- [Fishing pier at Wrightsville Beach](https://shorelist.net/johnnie-mercers-pier): address, town parking at the pier, and links to the pier's own hours, fees, fishing page and live cam
+- [Fishing pier at Wrightsville Beach](https://shorelist.net/wrightsville-beach-pier): address, town parking at the pier, and links to the pier's own hours, fees, fishing page and live cam
 - [Carolina Beach](https://shorelist.net/carolina-beach)
 - [Carolina Beach boardwalk](https://shorelist.net/carolina-beach-boardwalk): boardwalk notes taken from the Carolina Beach and Pleasure Island guides. It does not add events, prices or hours.
 - Shop products: each Shopify product has a page at https://shorelist.net/shop/products/<handle> with a canonical on shorelist.net. `/products/<handle>` redirects there. Checkout stays on shorelist.myshopify.com.
@@ -16,7 +16,7 @@
 - [Wilmington Christmas Events 2026](https://shorelist.net/wilmington-christmas-events-2026): dated Christmas events from Dec 5 to Dec 31, 2026, with times, posted prices and official source links, last verified Dec 4, 2026
 - [New Year's Eve and Day in Wilmington, 2026 to 2027](https://shorelist.net/wilmington-new-years-eve-2026): countdowns, the Wrightsville Plunge at the Oceanic Pier on Jan 1, and what is open through Jan 3, last verified Dec 4, 2026
 - [Wilmington weather](https://shorelist.net/wilmington-weather): live current conditions, hourly and 7-day forecast, beach, surf and tide report
-- [Live beach cams](https://shorelist.net/cams): official Johnnie Mercer's Pier YouTube cams, a Southport Marina slot, and links out to other local cameras
+- [Live beach cams](https://shorelist.net/cams): official Wrightsville Beach fishing pier YouTube cams, a Southport Marina slot, and links out to other local cameras
 - [ShoreList Surf](https://shorelist.net/surf): live surf check for Wrightsville, Carolina and Kure Beach, surf lessons and paddling, and plain guides to a [first surfboard](https://shorelist.net/surf/first-surfboard), [paddleboards and kayaks](https://shorelist.net/surf/paddleboard-and-kayak) and [water safety and rules](https://shorelist.net/surf/know-before-you-go)
 - [Where to stay](https://shorelist.net/where-to-stay): which area to choose (downtown, Wrightsville Beach, Carolina Beach, Kure Beach, midtown) and what lodging each offers
 - [This weekend](https://shorelist.net/events/this-weekend): events for the current weekend, rebuilt daily
@@ -33,7 +33,7 @@
 - [Shore Picks](https://shorelist.net/shore-picks): handpicked restaurants, coffee shops and bars by area. Picks are editorial and never paid. Any paid Featured cards elsewhere on the site are labeled Featured.
 - [Shore Picks 2026](https://shorelist.net/shore-picks-2026): places rated 4.5 or higher on Google with at least 100 reviews, dated Dec 4, 2026, with a public method; lists for [breakfast and coffee in Wilmington](https://shorelist.net/shore-picks-2026/breakfast-coffee-wilmington), [Wrightsville Beach restaurants](https://shorelist.net/shore-picks-2026/wrightsville-beach-restaurants) and [family activities](https://shorelist.net/shore-picks-2026/family-activities-wilmington). No payment buys a Pick.
 - [The Shore Report](https://shorelist.net/weekly): free weekly newsletter with events, an itinerary and beach conditions
-- [AI trip planner](https://shorelist.net/planner)
+- [Trip Planner](https://shorelist.net/planner)
 - [Map](https://shorelist.net/map)
 - [Join as an operator](https://shorelist.net/join)
 - [ShoreList Business](https://shorelist.net/business): local search, Google profile care, video placements and the Spotlight pilot. Packages are $199, $399, $499 a month and $899 a month. The [services and advertising directory](https://shorelist.net/advertise) keeps the existing enquiry options. Availability, deliverables, timing and total price are agreed in writing before work is booked. Paid sponsorship is labeled and is separate from editorial recommendations.
