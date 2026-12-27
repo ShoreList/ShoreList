@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<meta name="theme-color" content="#0E1F33"/>
+<meta name="robots" content="index,follow"/>
+<link rel="canonical" href="https://shorelist.net/destinations"/>
+<title>ShoreList destinations: Wilmington and coming coastal towns</title>
+<meta name="description" content="Choose a ShoreList destination. Wilmington and the Beaches is live. Nantucket, Charleston, Maine and other shore towns are open for launch notes."/>
+<meta property="og:title" content="ShoreList destinations: Wilmington and coming coastal towns"/>
+<meta property="og:description" content="Choose a ShoreList destination. Wilmington and the Beaches is live. Nantucket, Charleston, Maine and other shore towns are open for launch notes."/>
+<meta property="og:url" content="https://shorelist.net/destinations"/>
+<meta property="og:type" content="website"/>
+<meta property="og:image" content="https://shorelist.net/assets/hero/home-wb-aerial-og-1200.jpg"/>
+<link rel="icon" href="/favicon.ico"/>
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"/>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/libre-caslon-display-400-latin.woff2" crossorigin/>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/dm-sans-400-latin.woff2" crossorigin/>
+<link rel="stylesheet" href="/destinations.css"/>
+</head>
+<body class="sl-dest">
+<a class="skip" href="#main">Skip to content</a>
+<header class="sl-dest-wrap" style="padding:18px 0;display:flex;justify-content:space-between;gap:12px;align-items:center">
+  <a href="/" style="font-family:'Libre Caslon Display',Georgia,serif;font-size:1.5rem;text-decoration:none;color:#0E1F33">ShoreList</a>
+  <nav aria-label="Destination"><a href="/destinations">All destinations</a> · <a href="/shop">Shop</a></nav>
+</header>
+<main id="main">
+<section class="sl-dest-hero">
+  <img src="/assets/hero/home-wb-aerial-960.webp" srcset="/assets/hero/home-wb-aerial-960.avif 960w, /assets/hero/home-wb-aerial-1440.avif 1440w" sizes="100vw" alt="Aerial view of Wrightsville Beach at dusk, with Banks Channel, the docks and the marsh" width="960" height="540"/>
+  <div class="sl-dest-scrim" aria-hidden="true"></div>
+  <div class="sl-dest-wrap sl-dest-hero-copy">
+    <p class="sl-dest-kicker" style="color:#D9C7A3">ShoreList destinations</p>
+    <h1>Choose a coast.</h1>
+    <p>Wilmington and the Beaches is live now. Other shore towns are listed for launch notes, with coastal essentials you can buy today.</p>
+    <div class="sl-dest-actions">
+      <a class="sl-dest-btn primary" href="/destinations/wilmington">Enter Wilmington</a>
+      <a class="sl-dest-btn ghost" href="/shop">Shop by city</a>
+    </div>
+  </div>
+</section>
+<section class="sl-dest-band sail" id="destHub">
+  <div class="sl-dest-wrap">
+    <p class="sl-dest-kicker">Find a destination</p>
+    <h2>Search the ShoreList map of places</h2>
+    <div class="sl-dest-search"><label class="sr" for="destQ" style="position:absolute;width:1px;height:1px;overflow:hidden">Search destinations</label><input id="destQ" data-dest-search type="search" placeholder="Search Nantucket, Charleston, Maine..." maxlength="60"/></div>
+    <div class="sl-dest-filters" role="group" aria-label="Filter destinations">
+      <button type="button" data-dest-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-dest-filter="live" aria-pressed="false">Live now</button>
+      <button type="button" data-dest-filter="coming-soon" aria-pressed="false">Coming soon</button>
+    </div>
+    <div class="sl-dest-grid" data-dest-grid></div>
+  </div>
+</section>
+</main>
+<footer class="sl-dest-wrap" style="padding:28px 0 40px;color:#3d4d5c">ShoreList LLC · Wilmington, NC</footer>
+<script src="/destinations.js" defer></script>
+</body>
+</html>

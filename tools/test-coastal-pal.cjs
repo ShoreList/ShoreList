@@ -260,8 +260,18 @@ test('weekend events come from the calendar, inside the weekend, with real pages
   // Monday 2026-12-14 is only a weekday check. It is not a published event file.
   const r = brain.dateRange('this weekend', '2026-12-14');
   assert.deepEqual([r.from, r.to], ['2026-12-18', '2026-12-20']);
-  const more = brainAsk('more', 'pelican', (() => { const s = {}; brainAsk('whats on this weekend', 'pelican', s); return s; })());
-  assert.match(more.reply, /^Here are more|more/i);
+  const moreState = {};
+  brainAsk('whats on this weekend', 'pelican', moreState);
+  const listed = moreState.last || {};
+  const more = brainAsk('more', 'pelican', moreState);
+  if ((listed.results || []).length > (listed.shown || 0)) {
+    assert.match(more.reply, /^Here are more/i);
+    more.cards.forEach(cardIsReal);
+  } else {
+    // A short weekend can list every current event on the first answer.
+    assert.match(more.reply, /That's everything I have on that one/);
+    assert.equal(more.cards.length, 0);
+  }
 });
 
 test('shop answers respect a price cap and only show real products', () => {

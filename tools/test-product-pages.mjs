@@ -91,6 +91,10 @@ for (const i of items) {
   else {
     const got = product.offers && (product.offers.price ?? product.offers.lowPrice);
     if (String(got) !== String(i.price)) bad(`${handle}: JSON-LD price ${got} != catalog ${i.price}`);
+    if (product.offers && product.offers['@type'] === 'AggregateOffer') {
+      if (product.offers.highPrice == null || !Number.isFinite(Number(product.offers.highPrice))) bad(`${handle}: AggregateOffer missing highPrice`);
+      else if (Number(product.offers.highPrice) < Number(product.offers.lowPrice)) bad(`${handle}: AggregateOffer highPrice is below lowPrice`);
+    }
     if (product.url !== canon) bad(`${handle}: JSON-LD url is not the ShoreList page`);
   }
 }

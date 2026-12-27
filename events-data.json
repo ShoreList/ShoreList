@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20",
+ "updated": "2026-12-26",
  "events": [
   {
    "id": "rooted-in-memory-the-gullah-geechee-visi-2026-06-19",
@@ -16,21 +16,6 @@
    "sched": "Open during museum hours through Jan 24, 2027"
   },
   {
-   "id": "enchanted-airlie-2026-11-27",
-   "title": "Enchanted Airlie",
-   "start": "2026-11-27",
-   "end": "2026-12-21",
-   "venue": "Airlie Gardens",
-   "area": "Greater Wilmington",
-   "cat": "Holiday",
-   "url": "https://airliegardens.org/events/enchanted-airlie/",
-   "source": "curated",
-   "time": "5:30 PM",
-   "tickets": "Advance tickets required, $35 per carload; page currently marked SOLD OUT",
-   "verified": "https://airliegardens.org/events/enchanted-airlie/",
-   "sched": "Nightly Nov 27 to 28 and Dec 1 to 21 (not Nov 29 or 30); timed entry 5:30, 6:30, 7:30, 8:30 pm"
-  },
-  {
    "id": "cape-fear-festival-of-trees-2026-12-08",
    "title": "Cape Fear Festival of Trees",
    "start": "2026-12-08",
@@ -43,93 +28,6 @@
    "tickets": "Free",
    "verified": "https://lifecare.org/ways-to-give/foundation-events/festival-of-trees/",
    "sched": "Daily during mall hours"
-  },
-  {
-   "id": "holiday-light-spectacular-at-the-wilming-2026-12-11",
-   "title": "Holiday Light Spectacular at the Wilmington Railroad Museum",
-   "start": "2026-12-11",
-   "end": "2026-12-20",
-   "venue": "Wilmington Railroad Museum",
-   "area": "Downtown",
-   "cat": "Holiday",
-   "url": "https://www.wrrm.org/events-and-tours.html",
-   "source": "curated",
-   "time": "6:30 PM",
-   "tickets": "$5 per person at the door; under 2 free",
-   "verified": "https://www.wrrm.org/events-and-tours.html",
-   "sched": "Dec 11, 12, 13, 18, 19, 20; 6:30 to 8:00 pm"
-  },
-  {
-   "id": "miracle-on-34th-street-thalian-associati-2026-12-11",
-   "title": "Miracle on 34th Street (Thalian Association Community Theatre)",
-   "start": "2026-12-11",
-   "end": "2026-12-20",
-   "venue": "Thalian Hall Main Stage",
-   "area": "Downtown",
-   "cat": "Arts",
-   "url": "https://www.thalianhall.org/tact-miracle34-26",
-   "source": "curated",
-   "time": "7:30 PM",
-   "tickets": "Tickets required",
-   "verified": "https://www.thalian.org/?p=13713",
-   "sched": "Fri and Sat 7:30 pm, Sun 2:00 pm; extra shows Sat Dec 12 2 pm, Thu Dec 17 7:30 pm, Sat Dec 19 2 pm"
-  },
-  {
-   "id": "polar-express-reading-with-santa-2026-12-12",
-   "title": "Polar Express Reading with Santa",
-   "start": "2026-12-12",
-   "end": "2026-12-20",
-   "venue": "Wilmington Railroad Museum",
-   "area": "Downtown",
-   "cat": "Family",
-   "url": "https://www.wrrm.org/events-and-tours.html",
-   "source": "curated",
-   "time": "3:30 PM",
-   "tickets": "$5 per person, advance tickets required; under 2 free",
-   "verified": "https://www.wrrm.org/events-and-tours.html",
-   "sched": "Dec 12, 13, 19, 20; sessions at 3:30, 4:30 and 5:30 pm"
-  },
-  {
-   "id": "cameron-10002360-1797768000-17977860-95697529-2026-12-20",
-   "title": "The Sounds of Christmas At CAM",
-   "start": "2026-12-20",
-   "end": "2026-12-20",
-   "venue": "Cameron Art Museum",
-   "area": "Wilmington",
-   "cat": "Arts",
-   "url": "https://cameronartmuseum.org/event/the-sounds-of-christmas-at-cam/",
-   "source": "cameron",
-   "sourceUrl": "https://cameronartmuseum.org/event/the-sounds-of-christmas-at-cam/",
-   "via": "Cameron Art Museum events calendar",
-   "time": "12:00 PM"
-  },
-  {
-   "id": "cameron-10002083-1797930000-17979336-28bd7a9a-2026-12-22",
-   "title": "Gentle Yoga",
-   "start": "2026-12-22",
-   "end": "2026-12-22",
-   "venue": "Cameron Art Museum",
-   "area": "Wilmington",
-   "cat": "Arts",
-   "url": "https://cameronartmuseum.org/event/gentle-yoga-58/",
-   "source": "cameron",
-   "sourceUrl": "https://cameronartmuseum.org/event/gentle-yoga-58/",
-   "via": "Cameron Art Museum events calendar",
-   "time": "9:00 AM"
-  },
-  {
-   "id": "cameron-10002080-1798030800-17980326-3d272df6-2026-12-23",
-   "title": "Public Tour",
-   "start": "2026-12-23",
-   "end": "2026-12-23",
-   "venue": "Cameron Art Museum",
-   "area": "Wilmington",
-   "cat": "Arts",
-   "url": "https://cameronartmuseum.org/event/public-tour-96/",
-   "source": "cameron",
-   "sourceUrl": "https://cameronartmuseum.org/event/public-tour-96/",
-   "via": "Cameron Art Museum events calendar",
-   "time": "1:00 PM"
   },
   {
    "id": "cameron-10002081-1798635600-17986374-7c59b8fd-2026-12-30",
@@ -185,6 +83,20 @@
    "source": "curated",
    "tickets": "Registration required; price not listed",
    "verified": "https://runsignup.com/Race/NC/CarolinaBeach/CarolinaBeachStateParkTrailRace"
+  },
+  {
+   "id": "cameron-10002366-1798884000-17988984-d4e0604a-2027-01-02",
+   "title": "Music & Mimosas at CAM Café with Roger Davis",
+   "start": "2027-01-02",
+   "end": "2027-01-02",
+   "venue": "Cameron Art Museum",
+   "area": "Wilmington",
+   "cat": "Arts",
+   "url": "https://cameronartmuseum.org/event/music-mimosas-at-cam-cafe-with-roger-davis-2/",
+   "source": "cameron",
+   "sourceUrl": "https://cameronartmuseum.org/event/music-mimosas-at-cam-cafe-with-roger-davis-2/",
+   "via": "Cameron Art Museum events calendar",
+   "time": "10:00 AM"
   },
   {
    "id": "jazz-at-cam-le-andra-mcphatter-2027-01-07",
@@ -439,7 +351,7 @@
    "title": "Helen and Holly Hit the Books at CAM",
    "start": "2027-02-10",
    "end": "2027-02-10",
-   "venue": "Cameron Art Museum",
+   "venue": "NC",
    "area": "Wilmington",
    "cat": "Arts",
    "url": "https://cameronartmuseum.org/event/helen-and-holly-hit-the-books-at-cam/",
@@ -596,6 +508,20 @@
    "sourceUrl": "https://cameronartmuseum.org/event/jazz-at-cam-james-fernando-trio/",
    "via": "Cameron Art Museum events calendar",
    "time": "7:00 PM"
+  },
+  {
+   "id": "battleship-tag-localist-com-2008-EventI-37c72136-2027-04-24",
+   "title": "Hidden Battleship Tour",
+   "start": "2027-04-24",
+   "end": "2027-04-24",
+   "venue": "Battleship North Carolina",
+   "area": "Greater Wilmington",
+   "cat": "History",
+   "url": "https://events.dncr.nc.gov/event/hidden-battleship-tour-9482",
+   "source": "battleship",
+   "sourceUrl": "https://events.dncr.nc.gov/event/hidden-battleship-tour-9482",
+   "via": "NC DNCR events calendar: Battleship North Carolina",
+   "time": "11:00 AM"
   }
  ]
 }

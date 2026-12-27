@@ -23,6 +23,7 @@
 <link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="/assets/hero/home-wb-aerial-960.avif 960w, /assets/hero/home-wb-aerial-1440.avif 1440w, /assets/hero/home-wb-aerial-1920.avif 1920w" imagesizes="100vw"/>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/libre-caslon-display-400-latin.woff2" crossorigin/>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/dm-sans-400-latin.woff2" crossorigin/>
+<link rel="stylesheet" href="/destinations.css"/>
 <style id="home-fonts">@font-face{font-family:"DM Sans";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/dm-sans-400-latin.woff2") format("woff2")}@font-face{font-family:"DM Sans";font-style:normal;font-weight:500;font-display:swap;src:url("/fonts/dm-sans-500-latin.woff2") format("woff2")}@font-face{font-family:"Libre Caslon Display";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/libre-caslon-display-400-latin.woff2") format("woff2")}</style>
 <!--HOME-CSS:start--><style id="home-css" data-site-navigation-styles>
 /* ShoreList homepage: editorial coast, chart, shop, guides. */
@@ -464,6 +465,20 @@ nav.sl-hdr.shop-nav.sl-directory-header>.sl-tools{margin-left:0}
   </nav>
 </section>
 
+<section class="sl-home-dest sl-dest" id="homeDestinations" aria-labelledby="home-dest-h">
+  <p class="band-k">Destinations</p>
+  <h2 class="band-h" id="home-dest-h">Choose a ShoreList coast</h2>
+  <p class="lede">Wilmington and the Beaches is live. Other shore towns are open for launch notes, with coastal essentials and gift cards you can buy today.</p>
+  <div class="sl-dest-search"><label class="sr" for="homeDestQ">Search destinations</label><input id="homeDestQ" data-dest-search type="search" placeholder="Search a city or region" maxlength="60"/></div>
+  <div class="sl-dest-filters" role="group" aria-label="Filter destinations">
+    <button type="button" data-dest-filter="all" aria-pressed="true">All</button>
+    <button type="button" data-dest-filter="live" aria-pressed="false">Live now</button>
+    <button type="button" data-dest-filter="coming-soon" aria-pressed="false">Coming soon</button>
+  </div>
+  <div class="sl-dest-grid" data-dest-grid></div>
+  <p class="sale-note"><a href="/destinations">Open the destinations hub</a> · <a href="/shop">Shop by city</a> · <a href="/guides">$14 field guides</a> · <a href="/shop/books">$13.99 books</a> · <a href="/advertise">Advertise</a></p>
+</section>
+
 <section class="band sail" id="launchpad" aria-labelledby="launch-h">
   <p class="band-k">Start here</p>
   <h2 class="band-h" id="launch-h">Your coast at a glance</h2>
@@ -610,7 +625,7 @@ window.addEventListener('scroll',function(){_nav.classList.toggle('scrolled',win
 <script>
 /* Start the homepage helpers after the hero photo has painted, so their feeds do not delay the first view. */
 (function () {
-  var srcs = ['/coastal-knowledge.js', '/beachwx.js', '/hero-deck.js', '/coast-home.js', '/coastal-pal.js'];
+  var srcs = ['/coastal-knowledge.js', '/beachwx.js', '/hero-deck.js', '/coast-home.js', '/coastal-pal.js', '/destinations.js'];
   function load() {
     srcs.forEach(function (src) {
       if (document.querySelector('script[src="' + src + '"]')) return;
