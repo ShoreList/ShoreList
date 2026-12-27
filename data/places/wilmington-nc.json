@@ -114,9 +114,9 @@
    "source": "shorelist"
   },
   {
-   "id": "johnnie-mercer-s-pier",
+   "id": "wrightsville-beach-fishing-pier",
    "kind": "landmark",
-   "name": "Johnnie Mercer's Pier",
+   "name": "Wrightsville Beach fishing pier",
    "area": "Greater Wilmington",
    "categories": [
     "landmarks"
@@ -946,15 +946,15 @@
    "source": "directory"
   },
   {
-   "id": "johnnie-mercer-s-fishing-pier",
+   "id": "wrightsville-beach-fishing-pier-wrightsville-beach",
    "kind": "experience",
-   "name": "Johnnie Mercer's Fishing Pier",
+   "name": "Wrightsville Beach fishing pier",
    "area": "Wrightsville Beach",
    "categories": [
     "fishing-charters"
    ],
    "blurb": "Ocean fishing pier at Wrightsville Beach.",
-   "website": "https://johnniemercersfishingpier.com",
+   "website": "https://shorelist.net/wb-pier",
    "source": "directory"
   },
   {

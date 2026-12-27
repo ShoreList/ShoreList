@@ -18,7 +18,7 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Wildlife and nature walks: https://shorelist.net/things-to-do/wildlife-tours https://shorelist.net/things-to-do/nature-walks
 - Scooter, golf cart and jet ski rentals: https://shorelist.net/things-to-do/scooter-rentals https://shorelist.net/things-to-do/jet-ski-rentals https://shorelist.net/things-to-do/golf-cart-rentals
 - Beach day services: https://shorelist.net/things-to-do/beach-photography https://shorelist.net/things-to-do/beach-picnics https://shorelist.net/things-to-do/beach-chairs https://shorelist.net/things-to-do/wellness
-- Town and beach guides (downtown Wilmington, Wrightsville Beach, Carolina Beach, Kure Beach): https://shorelist.net/downtown https://shorelist.net/wrightsville-beach https://shorelist.net/carolina-beach https://shorelist.net/kure-beach https://shorelist.net/beaches https://shorelist.net/pleasure-island https://shorelist.net/johnnie-mercers-pier https://shorelist.net/carolina-beach-boardwalk https://shorelist.net/guides/airlie-gardens-airlie-oak-wilmington-nc https://shorelist.net/guides/masonboro-island-visitor-guide https://shorelist.net/guide/shark-tooth-hunting-wilmington-nc
+- Town and beach guides (downtown Wilmington, Wrightsville Beach, Carolina Beach, Kure Beach): https://shorelist.net/downtown https://shorelist.net/wrightsville-beach https://shorelist.net/carolina-beach https://shorelist.net/kure-beach https://shorelist.net/beaches https://shorelist.net/pleasure-island https://shorelist.net/wrightsville-beach-pier https://shorelist.net/carolina-beach-boardwalk https://shorelist.net/guides/airlie-gardens-airlie-oak-wilmington-nc https://shorelist.net/guides/masonboro-island-visitor-guide https://shorelist.net/guide/shark-tooth-hunting-wilmington-nc
 - Events, including this weekend: https://shorelist.net/events https://shorelist.net/events/this-weekend https://shorelist.net/wilmington-christmas-events-2026 https://shorelist.net/wilmington-new-years-eve-2026
 - Where to stay: https://shorelist.net/where-to-stay
 - Trip planning and visitor questions: https://shorelist.net/plan-your-trip https://shorelist.net/wilmington-nc-faq
@@ -65,7 +65,7 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Kure Beach events: Markets and community events https://shorelist.net/events/kure-beach
 - Downtown Wilmington events: Concerts, theater, markets and parades https://shorelist.net/events/downtown-wilmington
 - Wilmington, NC weather: Live conditions, hourly and 7-day forecast, beach, surf and tide report https://shorelist.net/wilmington-weather
-- Live beach cams in Wilmington, NC: Official Johnnie Mercer pier cams, plus links to other local cameras https://shorelist.net/cams
+- Live beach cams in Wilmington, NC: Official Wrightsville Beach fishing pier cams, plus links to other local cameras https://shorelist.net/cams
 - ShoreList Surf: Live surf check for Wrightsville, Carolina and Kure Beach, lessons, paddling and beginner guides https://shorelist.net/surf
 - Choosing a first surfboard: Soft-top or hard board, how size works and what a first setup involves https://shorelist.net/surf/first-surfboard
 - Paddleboards and kayaks: inflatable or hard: How they compare, carrying and storing them, and where each fits on local water https://shorelist.net/surf/paddleboard-and-kayak
@@ -571,7 +571,7 @@ A: Per the City of Wilmington, on-street meters are enforced Monday to Saturday 
 Q: How do I pay for parking at Wrightsville Beach?
 A: The town lists pay stations and Text2Park mobile payment, and operates more than 1,600 metered public spaces. Rates and hours vary by location, so check the posted signs.
 
-## Upcoming events in Wilmington, NC and the beaches (updated 2026-12-26; live list at https://shorelist.net/events)
+## Upcoming events in Wilmington, NC and the beaches (updated 2026-12-27; live list at https://shorelist.net/events)
 - Rooted in Memory: The Gullah Geechee Vision of Jonathan Green: 2026-06-19 to 2027-01-24, Cameron Art Museum, Greater Wilmington. Arts. Museum admission. https://cameronartmuseum.org/exhibitions/ | ShoreList page: https://shorelist.net/events/rooted-in-memory-the-gullah-geechee-visi-2026-06-19
 - Cape Fear Festival of Trees: 2026-12-08 to 2027-01-03, Discovery Bay at Independence Mall, Greater Wilmington. Holiday. Free. https://lifecare.org/ways-to-give/foundation-events/festival-of-trees/ | ShoreList page: https://shorelist.net/events/cape-fear-festival-of-trees-2026-12-08
 - Public Tour: 2026-12-30, 1:00 PM, Cameron Art Museum, Wilmington. Arts. https://cameronartmuseum.org/event/public-tour-97/ | ShoreList page: https://shorelist.net/events/cameron-10002081-1798635600-17986374-7c59b8fd-2026-12-30

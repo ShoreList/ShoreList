@@ -4,13 +4,13 @@
   "cams": [
     {
       "id": "jmp-south",
-      "name": "Johnnie Mercer's Pier, south view",
+      "name": "Wrightsville Beach fishing pier, south view",
       "area": "wrightsville",
       "place": "Wrightsville Beach",
       "status": "embed",
-      "owner": "Johnnie Mercer's Fishing Pier",
+      "owner": "Wrightsville Beach fishing pier",
       "host": "",
-      "creditUrl": "https://johnniemercersfishingpier.com/live-cam/",
+      "creditUrl": "/wb-pier/live-cam/",
       "watchUrl": "https://www.youtube.com/watch?v=itXoEFJZtD0",
       "embed": { "provider": "youtube", "video": "itXoEFJZtD0" },
       "poster": "https://i.ytimg.com/vi/itXoEFJZtD0/hqdefault.jpg",
@@ -21,13 +21,13 @@
     },
     {
       "id": "jmp-north",
-      "name": "Johnnie Mercer's Pier, north view",
+      "name": "Wrightsville Beach fishing pier, north view",
       "area": "wrightsville",
       "place": "Wrightsville Beach",
       "status": "embed",
-      "owner": "Johnnie Mercer's Fishing Pier",
+      "owner": "Wrightsville Beach fishing pier",
       "host": "",
-      "creditUrl": "https://johnniemercersfishingpier.com/live-cam/",
+      "creditUrl": "/wb-pier/live-cam/",
       "watchUrl": "https://www.youtube.com/watch?v=yQG1M1GU_pI",
       "embed": { "provider": "youtube", "video": "yQG1M1GU_pI" },
       "poster": "https://i.ytimg.com/vi/yQG1M1GU_pI/hqdefault.jpg",
@@ -81,14 +81,14 @@
       "blurb": "Opens on SurfChex. ShoreList does not play this feed."
     },
     {
-      "id": "sc-mercers",
-      "name": "WB, Mercer's Pier",
+      "id": "sc-wb-pier",
+      "name": "WB, Wrightsville Beach fishing pier",
       "area": "wrightsville",
       "place": "Wrightsville Beach",
       "status": "link-only",
       "owner": "SurfChex",
       "host": "Camera hosted by The Silver Gull Motel",
-      "watchUrl": "https://surfchex.com/cams/johnnie-mercers-pier/",
+      "watchUrl": "/wb-pier-surfchex",
       "blurb": "A SurfChex view at the pier. The inline players above are the pier's own YouTube cams, not this feed."
     },
     {

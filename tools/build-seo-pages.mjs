@@ -339,7 +339,7 @@ ${hubSections}
         <li><strong>Getting around:</strong> <a href="/things-to-do/golf-cart-rentals">golf carts</a>, <a href="/things-to-do/ebike-rentals">e-bikes</a>, <a href="/things-to-do/bike-tours">bike tours</a>, <a href="/things-to-do/fat-bike-rentals">fat bikes</a> and <a href="/things-to-do/scooter-rentals">scooters</a>.</li>
         <li><strong>Beach day extras:</strong> <a href="/things-to-do/beach-chairs">chair and umbrella rentals</a>, <a href="/things-to-do/beach-picnics">beach picnics</a>, <a href="/things-to-do/beach-photography">beach photographers</a> and <a href="/things-to-do/wellness">yoga and wellness</a>.</li>
       </ul>
-      <p>Planning the whole visit? Start with the <a href="/plan-your-trip">Wilmington trip planning guide</a>, see <a href="/events">what is on this week</a>, read the <a href="/pleasure-island">Pleasure Island guide to Carolina Beach and Kure Beach</a>, find <a href="/shore-picks">where locals eat</a>, check <a href="/wilmington-nc-parking">where to park downtown and at the beaches</a>, or let the <a href="/planner">AI trip planner</a> build a day for you.</p>
+      <p>Planning the whole visit? Start with the <a href="/plan-your-trip">Wilmington trip planning guide</a>, see <a href="/events">what is on this week</a>, read the <a href="/pleasure-island">Pleasure Island guide to Carolina Beach and Kure Beach</a>, find <a href="/shore-picks">where locals eat</a>, check <a href="/wilmington-nc-parking">where to park downtown and at the beaches</a>, or let the <a href="/planner">Trip Planner</a> build a day for you.</p>
     </div>
     <div id="faq">
       <p class="pg-eye">Before you go</p>
@@ -456,7 +456,7 @@ const tripMain = `
     <div>
       <p class="pg-eye">Next steps</p>
       <h2>Start planning</h2>
-      ${chips([['/things-to-do', 'All things to do'], ['/where-to-stay', 'Where to stay'], ['/events', 'Events'], ['/wilmington-weather', 'Weather'], ['/map', 'Map'], ['/planner', 'AI trip planner'], ['/shore-picks', 'Where to eat'], ['/shop', 'Beach gear']])}
+      ${chips([['/things-to-do', 'All things to do'], ['/where-to-stay', 'Where to stay'], ['/events', 'Events'], ['/wilmington-weather', 'Weather'], ['/map', 'Map'], ['/planner', 'Trip Planner'], ['/shore-picks', 'Where to eat'], ['/shop', 'Beach gear']])}
       ${PHOTO_NOTE}
     </div>
   </div>

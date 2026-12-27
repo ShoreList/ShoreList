@@ -260,12 +260,12 @@
     var node = d.querySelector('[data-home-cam]');
     if (!node) return;
     var cam = {
-      name: "Johnnie Mercer's Pier, south view",
+      name: "Wrightsville Beach fishing pier, south view",
       embed: { video: 'itXoEFJZtD0' },
       wx: 'wrightsville',
       watchUrl: 'https://www.youtube.com/watch?v=itXoEFJZtD0',
-      creditUrl: 'https://johnniemercersfishingpier.com/live-cam/',
-      owner: "Johnnie Mercer's Fishing Pier"
+      creditUrl: '/wb-pier/live-cam/',
+      owner: "Wrightsville Beach fishing pier"
     };
     var frame = node.querySelector('.cam-frame');
     var btn = node.querySelector('.cam-play');
@@ -287,8 +287,8 @@
       var p = d.createElement('p');
       p.textContent = 'The cam list did not load. The pier\'s own live cam page is still open.';
       var a = d.createElement('a');
-      a.href = 'https://johnniemercersfishingpier.com/live-cam/';
-      a.textContent = 'Johnnie Mercer\'s Fishing Pier live cam';
+      a.href = '/wb-pier/live-cam/';
+      a.textContent = 'Wrightsville Beach fishing pier live cam';
       grid.appendChild(p);
       grid.appendChild(a);
     });
