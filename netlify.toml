@@ -976,9 +976,47 @@
   status = 200
 
 [[redirects]]
-  from = "/johnnie-mercers-pier"
-  to = "/johnnie-mercers-pier.html"
+  from = "/wrightsville-beach-pier"
+  to = "/wrightsville-beach-pier.html"
   status = 200
+
+[[redirects]]
+  from = "/johnnie-mercers-pier"
+  to = "/wrightsville-beach-pier"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/johnnie-mercers-pier/"
+  to = "/wrightsville-beach-pier"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/johnnie-mercers-pier.html"
+  to = "/wrightsville-beach-pier"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/wb-pier"
+  to = "https://johnniemercersfishingpier.com/"
+  status = 302
+
+[[redirects]]
+  from = "/wb-pier/"
+  to = "https://johnniemercersfishingpier.com/"
+  status = 302
+
+[[redirects]]
+  from = "/wb-pier/*"
+  to = "https://johnniemercersfishingpier.com/:splat"
+  status = 302
+
+[[redirects]]
+  from = "/wb-pier-surfchex"
+  to = "https://surfchex.com/cams/johnnie-mercers-pier/"
+  status = 302
 
 [[redirects]]
   from = "/goods-success"

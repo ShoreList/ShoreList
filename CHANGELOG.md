@@ -4,6 +4,10 @@ Source: `git log origin/main` (308 non-automated commits as of 2026-11-25; the r
 
 Format: newest first. Each future entry: date, PR or action, what changed, evidence (command/exit code), rollback.
 
+## 2026-12-27
+
+- Site: the Wrightsville Beach fishing pier is named without the trademarked pier name, and the pier guide moves to /wrightsville-beach-pier with 301s from the old URL. Advertise, business and business AI pages say RJ Brideau is the founder of ShoreList. Consumer trip planner labels say Trip Planner. sw.js is sl-v523-2026-12-27. Rollback: revert this commit and bump sw.js.
+
 ## 2026-12-26
 
 - Shop SEO, schema and catalog: every AggregateOffer now carries a numeric highPrice from the live variant prices, or the same figure as lowPrice when every active variant shares one price. `tools/check-site.mjs` fails CI if any AggregateOffer is missing highPrice. Synced two live Dec 25 Gear and Home products from Shopify: 7 Ft Striped Fringe Beach and Patio Umbrella, Dune Sand ($138, variant 49510234816596) and Weathered Fir Wood Coastal Floor Lantern Set, 2 Pieces ($148, variant 49510297731156). Both have product pages, sitemap entries, search entries, and cards on /shop/home-decor; the umbrella is also on /shop/beach-gear. Shopify unit cost is still null, so the $10 net profit floor stays UNKNOWN. /tours and /tours/ now 301 to /things-to-do#tours-and-history. sw.js is sl-v522-2026-12-26. Open PRs #765, #773, #778, #749, #790, #740 and #697 also touch shop-beach-house.json, the ingest plan, shop-categories.mjs, sitemap.xml, sw.js, build-product-pages.mjs or build-store-pages.mjs. Cost: $0. Evidence: check-site, check-keywords, test-product-pages, test-shop-structured-data, check-shopify-handles, check-shopify-prices, all exit 0. Rollback: revert this commit and bump sw.js.
