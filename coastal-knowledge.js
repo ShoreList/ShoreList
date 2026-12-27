@@ -17,7 +17,7 @@
 
   var SPOTS = {
     downtown: { title: 'Downtown Wilmington', text: 'Riverwalk, restaurants and the historic district, on the river rather than the ocean beach.', url: '/downtown', guide: 'Wilmington Riverwalk guide', guideUrl: '/guides/wilmington-riverwalk' },
-    wrightsville: { title: 'Wrightsville Beach', text: 'The closest ocean beach to downtown, with Johnnie Mercer\'s Pier and Banks Channel.', url: '/wrightsville-beach', guide: 'Surf lessons', guideUrl: '/things-to-do/surf-lessons' },
+    wrightsville: { title: 'Wrightsville Beach', text: 'The closest ocean beach to downtown, with the Wrightsville Beach fishing pier and Banks Channel.', url: '/wrightsville-beach', guide: 'Surf lessons', guideUrl: '/things-to-do/surf-lessons' },
     carolina: { title: 'Carolina Beach', text: 'Boardwalk, the lake and the Pleasure Island strand, south of Wilmington.', url: '/carolina-beach', guide: 'Carolina Beach boardwalk guide', guideUrl: '/carolina-beach-boardwalk' },
     kure: { title: 'Kure Beach', text: 'The quieter end of Pleasure Island, with the pier and the marsh creeks.', url: '/kure-beach', guide: 'Crabbing near Kure and Carolina Beach', guideUrl: '/guides/crabbing-kure-beach-carolina-beach-nc' },
     masonboro: { title: 'Masonboro Island', text: 'A barrier island reached by boat. There is no road and no lifeguard stand.', url: '/masonboro-island', guide: 'Masonboro Island visitor guide', guideUrl: '/guides/masonboro-island-visitor-guide' }
@@ -171,9 +171,9 @@
         shop: 'azalea'
       },
       wb: {
-        lead: 'Wrightsville Beach was a trolley resort. The beach car from Wilmington ended at Lumina Pavilion, a dance hall that opened in 1905 and was taken down in 1973, so the pavilion is not there to visit. What you can visit now is the beach, Johnnie Mercer\'s Pier, and the live pier cams.',
+        lead: 'Wrightsville Beach was a trolley resort. The beach car from Wilmington ended at Lumina Pavilion, a dance hall that opened in 1905 and was taken down in 1973, so the pavilion is not there to visit. What you can visit now is the beach, Wrightsville Beach fishing pier, and the live pier cams.',
         spot: placeCard({ title: 'Wrightsville Beach', text: 'About 20 minutes east of downtown, with the pier and Masonboro nearby.', url: '/wrightsville-beach' }),
-        exp: expCard('Pier cams', 'Johnnie Mercer\'s Pier live cameras, click to play.', '/cams'),
+        exp: expCard('Pier cams', 'Wrightsville Beach fishing pier live cameras, click to play.', '/cams'),
         shop: 'sloop'
       },
       island: {
@@ -223,7 +223,7 @@
     if (intent === 'date') return { lead: 'For a date night, walk the Riverwalk and book a river cruise if you want an hour on the water.', spot: placeCard(P.downtown), exp: expCard('River cruises', 'Local boat hours on the published river cruise page.', '/things-to-do/river-cruises'), shop: 'oak' };
     if (intent === 'rain') return { lead: 'On a rainy day, use the museum list and keep the beach for a clearer hour.', spot: placeCard({ title: 'Museums', text: 'Indoor listings when the beach is wet.', url: '/things-to-do/museums' }), exp: expCard('Ghost tours', 'A downtown walk that does not depend on sunshine.', '/things-to-do/ghost-tours'), shop: 'oak' };
     if (intent === 'crab') return { lead: 'Recreational crabbing near Kure Beach and Carolina Beach is on the crabbing guide, from the state rules ShoreList already published.', spot: placeCard(P.kure), exp: expCard('Crabbing guide', 'Size, daily limits and the March closure, from the state guide ShoreList cites.', '/guides/crabbing-kure-beach-carolina-beach-nc'), shop: 'crab' };
-    if (intent === 'fish') return { lead: 'Fishing charters and the piers are listed under things to do. Confirm the boat\'s own schedule before you go.', spot: placeCard(P.wrightsville, 'Johnnie Mercer\'s Pier is on Wrightsville Beach. Charter pages are separate from the pier.'), exp: expCard('Fishing charters', 'Published charter listings. Prices stay on the operator page.', '/things-to-do/fishing-charters'), shop: 'sloop' };
+    if (intent === 'fish') return { lead: 'Fishing charters and the piers are listed under things to do. Confirm the boat\'s own schedule before you go.', spot: placeCard(P.wrightsville, 'Wrightsville Beach fishing pier is on Wrightsville Beach. Charter pages are separate from the pier.'), exp: expCard('Fishing charters', 'Published charter listings. Prices stay on the operator page.', '/things-to-do/fishing-charters'), shop: 'sloop' };
     if (intent === 'park') return { lead: 'Beach parking is set by each town, usually by app or kiosk in season. The parking guide collects the rules ShoreList has checked.', spot: placeCard({ title: 'Beach parking', text: 'Wrightsville, Carolina and Kure each set their own hours and rates.', url: '/wilmington-nc-parking' }), exp: expCard('Beaches', 'Town pages for Wrightsville, Carolina and Kure.', '/beaches'), shop: 'sloop' };
     if (intent === 'eat') return { lead: 'Where to eat is the Shore Picks list: restaurants, coffee and nightlife ShoreList has written up.', spot: placeCard({ title: 'Where to eat', text: 'Restaurants, coffee and nightlife on the Shore Picks page.', url: '/shore-picks' }), exp: expCard('Downtown Wilmington', 'The riverfront is the easiest dinner walk.', '/downtown'), shop: 'oak' };
     if (intent === 'shop') return { lead: 'The ShoreList shop is coastal apparel and beach goods made for Wilmington and the beaches. A gift card is on the shop page if you want them to choose.', spot: placeCard({ title: 'ShoreList Shop', text: 'Goods from Wilmington\'s coast.', url: '/shop' }), exp: expCard('Gift card', 'Choose an amount. It arrives by email.', '/shop#gift-card'), shop: 'sloop' };

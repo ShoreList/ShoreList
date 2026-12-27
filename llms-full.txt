@@ -18,7 +18,7 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Wildlife and nature walks: https://shorelist.net/things-to-do/wildlife-tours https://shorelist.net/things-to-do/nature-walks
 - Scooter, golf cart and jet ski rentals: https://shorelist.net/things-to-do/scooter-rentals https://shorelist.net/things-to-do/jet-ski-rentals https://shorelist.net/things-to-do/golf-cart-rentals
 - Beach day services: https://shorelist.net/things-to-do/beach-photography https://shorelist.net/things-to-do/beach-picnics https://shorelist.net/things-to-do/beach-chairs https://shorelist.net/things-to-do/wellness
-- Town and beach guides (downtown Wilmington, Wrightsville Beach, Carolina Beach, Kure Beach): https://shorelist.net/downtown https://shorelist.net/wrightsville-beach https://shorelist.net/carolina-beach https://shorelist.net/kure-beach https://shorelist.net/beaches https://shorelist.net/pleasure-island https://shorelist.net/johnnie-mercers-pier https://shorelist.net/carolina-beach-boardwalk https://shorelist.net/guides/airlie-gardens-airlie-oak-wilmington-nc https://shorelist.net/guides/masonboro-island-visitor-guide https://shorelist.net/guide/shark-tooth-hunting-wilmington-nc
+- Town and beach guides (downtown Wilmington, Wrightsville Beach, Carolina Beach, Kure Beach): https://shorelist.net/downtown https://shorelist.net/wrightsville-beach https://shorelist.net/carolina-beach https://shorelist.net/kure-beach https://shorelist.net/beaches https://shorelist.net/pleasure-island https://shorelist.net/wrightsville-beach-pier https://shorelist.net/carolina-beach-boardwalk https://shorelist.net/guides/airlie-gardens-airlie-oak-wilmington-nc https://shorelist.net/guides/masonboro-island-visitor-guide https://shorelist.net/guide/shark-tooth-hunting-wilmington-nc
 - Events, including this weekend: https://shorelist.net/events https://shorelist.net/events/this-weekend https://shorelist.net/wilmington-christmas-events-2026 https://shorelist.net/wilmington-new-years-eve-2026
 - Where to stay: https://shorelist.net/where-to-stay
 - Trip planning and visitor questions: https://shorelist.net/plan-your-trip https://shorelist.net/wilmington-nc-faq
@@ -65,7 +65,7 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Kure Beach events: Markets and community events https://shorelist.net/events/kure-beach
 - Downtown Wilmington events: Concerts, theater, markets and parades https://shorelist.net/events/downtown-wilmington
 - Wilmington, NC weather: Live conditions, hourly and 7-day forecast, beach, surf and tide report https://shorelist.net/wilmington-weather
-- Live beach cams in Wilmington, NC: Official Johnnie Mercer pier cams, plus links to other local cameras https://shorelist.net/cams
+- Live beach cams in Wilmington, NC: Official Wrightsville Beach fishing pier cams, plus links to other local cameras https://shorelist.net/cams
 - ShoreList Surf: Live surf check for Wrightsville, Carolina and Kure Beach, lessons, paddling and beginner guides https://shorelist.net/surf
 - Choosing a first surfboard: Soft-top or hard board, how size works and what a first setup involves https://shorelist.net/surf/first-surfboard
 - Paddleboards and kayaks: inflatable or hard: How they compare, carrying and storing them, and where each fits on local water https://shorelist.net/surf/paddleboard-and-kayak
@@ -107,14 +107,14 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Gear and Home: beach house decor picked by ShoreList: The second ShoreList store: unbranded throws, pillows, a rattan lamp, baskets, Turkish towels and beach totes from independent makers https://shorelist.net/shop/home-decor
 - ShoreList Books: Digital history books and coastal guides ready after checkout, and paperback editions in production. Wilmington and the beaches history, almanacs and holiday guides. https://shorelist.net/shop/books
 - Shop Apparel: 37 pieces: Coastal apparel from ShoreList in Wilmington NC: embroidered crewnecks, garment-dyed tees, caps and a hooded beach cover up for Wrightsville Beach and the beaches https://shorelist.net/shop/apparel
-- Shop Beach Gear and Towels: 9 pieces: Beach towels and beach gear for Wilmington and the beaches: Turkish towels, cabana towels, a beach chair and a hammock from the ShoreList shop https://shorelist.net/shop/beach-gear
+- Shop Beach Gear and Towels: 10 pieces: Beach towels and beach gear for Wilmington and the beaches: Turkish towels, cabana towels, a beach chair and a hammock from the ShoreList shop https://shorelist.net/shop/beach-gear
 - Shop Bags and Totes: 12 pieces: Beach bags and totes from the ShoreList shop: canvas totes from ShoreList Originals and sisal, straw and dry bags from Gear and Home https://shorelist.net/shop/bags
 - Shop Gifts: 60 pieces: Coastal gifts from ShoreList in Wilmington NC: a travel candle tin, sailboat bookends, throws, towels and smaller pieces for a host or a weekend guest https://shorelist.net/shop/gifts
 - Shop Christmas: 7 pieces: Coastal Christmas gifts from Wilmington NC and Wrightsville Beach: embroidered crewnecks, a beanie, framed prints and the Airlie Oak throw pillow https://shorelist.net/shop/christmas
 - Shop Azalea Festival: 5 pieces: Azalea Festival apparel and spring gifts for Wilmington NC: the Azalea and Camellia tees, and Airlie Oak tees, a tote and a framed print from ShoreList https://shorelist.net/shop/azalea-festival
 - Shop Summer: 35 pieces: Summer beach apparel and gear for Wrightsville Beach, Carolina Beach and Kure Beach: garment-dyed tees, caps, totes, can coolers, Turkish towels and tumblers https://shorelist.net/shop/summer
 - Shop Gear and Gifts: 7 pieces: Beach gear and coastal gifts from Wilmington NC: tumblers, a water bottle and a surf poncho https://shorelist.net/shop/gear-and-gifts
-- Shop Home Decor and Furniture: 29 pieces: Coastal home decor for a Wilmington or Wrightsville Beach house: handwoven throws, pillows, a rattan lamp, rope baskets, framed prints, mugs and tea towels https://shorelist.net/shop/coastal-home-decor
+- Shop Home Decor and Furniture: 31 pieces: Coastal home decor for a Wilmington or Wrightsville Beach house: handwoven throws, pillows, a rattan lamp, rope baskets, framed prints, mugs and tea towels https://shorelist.net/shop/coastal-home-decor
 - Shop Winter Gear: 22 pieces: Winter coastal apparel from Wilmington NC: embroidered crewnecks, cuffed beanies and corduroy caps https://shorelist.net/shop/winter-gear
 - Shop Surf: 11 pieces: Surf and water gear for Wrightsville Beach: a changing poncho, a floating dry backpack, snorkel sets and a Turkish towel https://shorelist.net/shop/surf
 - Gifts under $50: Tees, caps, beanies, a tote and towels from Wilmington and Wrightsville Beach, priced under $50 https://shorelist.net/shop/collections/gifts-under-50
@@ -263,6 +263,8 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Three Surfboard Travel Bag: Gear and Home · $249.97 https://shorelist.net/shop/products/3-surfboard-travel-bag.html
 - Navy and Ivory Jacquard Lumbar Pillow, 14 x 20: Gear and Home · $45 https://shorelist.net/shop/products/vibhsa-navy-ivory-jacquard-woven-throw-pillow-14x20-100-cotton.html
 - Porto Outdoor Chair and Acacia Side Table Set: Gear and Home · $417.95 https://shorelist.net/shop/products/porto-outdoor-club-chair-and-acacia-side-table-set-teak-and-beige.html
+- 7 Ft Striped Fringe Beach and Patio Umbrella, Dune Sand: Gear and Home · $138 https://shorelist.net/shop/products/striped-fringe-beach-patio-umbrella-dune-sand.html
+- Weathered Fir Wood Coastal Floor Lantern Set, 2 Pieces: Gear and Home · $148 https://shorelist.net/shop/products/weathered-fir-wood-coastal-floor-lantern-set.html
 
 ## Guides and answers by activity
 
@@ -569,7 +571,7 @@ A: Per the City of Wilmington, on-street meters are enforced Monday to Saturday 
 Q: How do I pay for parking at Wrightsville Beach?
 A: The town lists pay stations and Text2Park mobile payment, and operates more than 1,600 metered public spaces. Rates and hours vary by location, so check the posted signs.
 
-## Upcoming events in Wilmington, NC and the beaches (updated 2026-12-26; live list at https://shorelist.net/events)
+## Upcoming events in Wilmington, NC and the beaches (updated 2026-12-27; live list at https://shorelist.net/events)
 - Rooted in Memory: The Gullah Geechee Vision of Jonathan Green: 2026-06-19 to 2027-01-24, Cameron Art Museum, Greater Wilmington. Arts. Museum admission. https://cameronartmuseum.org/exhibitions/ | ShoreList page: https://shorelist.net/events/rooted-in-memory-the-gullah-geechee-visi-2026-06-19
 - Cape Fear Festival of Trees: 2026-12-08 to 2027-01-03, Discovery Bay at Independence Mall, Greater Wilmington. Holiday. Free. https://lifecare.org/ways-to-give/foundation-events/festival-of-trees/ | ShoreList page: https://shorelist.net/events/cape-fear-festival-of-trees-2026-12-08
 - Public Tour: 2026-12-30, 1:00 PM, Cameron Art Museum, Wilmington. Arts. https://cameronartmuseum.org/event/public-tour-97/ | ShoreList page: https://shorelist.net/events/cameron-10002081-1798635600-17986374-7c59b8fd-2026-12-30

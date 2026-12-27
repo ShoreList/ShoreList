@@ -82,9 +82,14 @@ function slotIso(date, slot) {
 }
 function upcoming(tour) {
   const out = [];
+  const now = Date.now();
   for (const rule of (tour.schedule && tour.schedule.rules) || []) {
     if (rule.from < TODAY) continue;
-    for (const slot of rule.slots || []) out.push({ date: rule.from, slot });
+    for (const slot of rule.slots || []) {
+      // Drop a same-day departure once its start time has passed in Eastern time.
+      if (new Date(slotIso(rule.from, slot)).getTime() <= now) continue;
+      out.push({ date: rule.from, slot });
+    }
   }
   return out;
 }

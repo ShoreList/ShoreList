@@ -24,7 +24,7 @@ Crawled Nov 27 2026 (ET) from `https://shorelist.net/sitemap.xml` (96 URLs) plus
 - `/carolina-beach`: Carolina Beach, NC: Things to Do & Local Guide. A local guide to Carolina Beach, NC on Pleasure Island: boardwalk, surf lessons, fishing charters, Carolina Beach State Park, Venus flytraps and summer fireworks.
 - `/kure-beach`: Kure Beach, NC: Things to Do & Fort Fisher Guide. A local guide to Kure Beach, NC: Fort Fisher State Historic Site, the fishing pier, nature walks, quiet beaches and things to do on Pleasure Island.
 - `/pleasure-island`: Pleasure Island, NC: Carolina Beach & Kure Beach Guide. Plan a Pleasure Island, NC visit: Carolina Beach, Kure Beach and Fort Fisher. Beach and dog rules, state parks, the ferry and what is open, with official sources.
-- `/johnnie-mercers-pier`: Johnnie Mercer's Pier Parking and Hours. Johnnie Mercer's Pier at Wrightsville Beach: the street address, town parking at the pier, and links to hours, fees, the fishing report and the live cam.
+- `/wrightsville-beach-pier`: Wrightsville Beach fishing pier Parking and Hours. Wrightsville Beach fishing pier at Wrightsville Beach: the street address, town parking at the pier, and links to hours, fees, the fishing report and the live cam.
 - `/shore-picks`: Wilmington, NC Restaurants, Coffee & Bars | Shore Picks. Shore Picks: a guide to restaurants, coffee shops and bars in Downtown Wilmington, Wrightsville Beach, Carolina Beach and Kure Beach.
 
 ## Surf and water (Shelby for conditions, Captain Cape for lessons and rentals)
