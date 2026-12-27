@@ -114,7 +114,7 @@
    "source": "shorelist"
   },
   {
-   "id": "wrightsville-beach-pier",
+   "id": "wrightsville-beach-fishing-pier",
    "kind": "landmark",
    "name": "Wrightsville Beach fishing pier",
    "area": "Greater Wilmington",
@@ -946,7 +946,7 @@
    "source": "directory"
   },
   {
-   "id": "wrightsville-beach-fishing-pier",
+   "id": "wrightsville-beach-fishing-pier-wrightsville-beach",
    "kind": "experience",
    "name": "Wrightsville Beach fishing pier",
    "area": "Wrightsville Beach",
@@ -954,7 +954,7 @@
     "fishing-charters"
    ],
    "blurb": "Ocean fishing pier at Wrightsville Beach.",
-   "website": "/wb-pier",
+   "website": "https://shorelist.net/wb-pier",
    "source": "directory"
   },
   {
