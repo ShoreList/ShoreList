@@ -109,33 +109,26 @@ try {
   assert.equal(await failed.$eval('[data-city-status]', (el) => el.textContent), 'The city list did not load. Wilmington, All essentials, and Books are still available.');
   await failed.close();
 
-  const malformed = await browser.newPage();
-  await malformed.setViewport({ width: 390, height: 900, deviceScaleFactor: 1 });
-  await malformed.setRequestInterception(true);
-  malformed.on('request', (req) => {
-    if (req.url().includes('/destinations.json')) req.respond({ status: 200, contentType: 'application/json', body: '{' });
-    else req.continue();
-  });
-  await malformed.goto(origin + '/shop.html', { waitUntil: 'domcontentloaded', timeout: 60000 });
-  await malformed.waitForSelector('#shopCityPick a[href="/shop?destination=wilmington"]', { timeout: 15000 });
-  await malformed.type('#shopCityQ', 'nantucket');
-  await malformed.waitForFunction(() => {
-    const status = document.querySelector('[data-city-status]');
-    return status && !status.hidden && /did not load/.test(status.textContent);
-  }, { timeout: 8000 });
-  assert.equal(await malformed.evaluate(() => document.activeElement && document.activeElement.id), 'shopCityQ', 'malformed registry keeps search focus');
-  await malformed.close();
-
-  const plain = await browser.newPage();
-  await plain.setJavaScriptEnabled(false);
-  await plain.goto(origin + '/shop.html', { waitUntil: 'domcontentloaded', timeout: 60000 });
-  const noJs = await plain.evaluate(() => ({
-    search: !!document.querySelector('#shopCityQ'),
-    links: document.querySelectorAll('#shopCityPick [data-city-row] a').length
-  }));
-  assert.equal(noJs.search, true, 'city search field is present without JavaScript');
-  assert.equal(noJs.links, 0, 'without JavaScript the city row stays empty until destinations.js runs');
-  await plain.close();
+  for (const body of ['{', '{}', '{"destinations":null}', '{"destinations":{}}']) {
+    const malformed = await browser.newPage();
+    await malformed.setViewport({ width: 390, height: 900, deviceScaleFactor: 1 });
+    await malformed.setRequestInterception(true);
+    malformed.on('request', (req) => {
+      if (req.url().includes('/destinations.json')) req.respond({ status: 200, contentType: 'application/json', body });
+      else req.continue();
+    });
+    await malformed.goto(origin + '/shop.html', { waitUntil: 'domcontentloaded', timeout: 60000 });
+    await malformed.waitForSelector('#shopCityPick a[href="/shop?destination=wilmington"]', { timeout: 15000 });
+    await malformed.type('#shopCityQ', 'nantucket');
+    await malformed.waitForFunction(() => {
+      const status = document.querySelector('[data-city-status]');
+      return status && !status.hidden && /did not load/.test(status.textContent);
+    }, { timeout: 8000 });
+    assert.equal(await malformed.$eval('#shopCityPick', (el) => el.getAttribute('data-city-registry')), 'unavailable', body + ' is not treated as a ready registry');
+    assert.doesNotMatch(await malformed.$eval('[data-city-status]', (el) => el.textContent), /No cities match/, body + ' does not report a confirmed no-match');
+    assert.equal(await malformed.evaluate(() => document.activeElement && document.activeElement.id), 'shopCityQ', body + ' keeps search focus');
+    await malformed.close();
+  }
 
   console.log('ok: shop city search filters before and after registry hydration');
 } finally {

@@ -212,7 +212,8 @@
   }
 
   loadJson('/destinations.json').then(function (reg) {
-    var list = reg.destinations || [];
+    if (!reg || !Array.isArray(reg.destinations)) throw new Error('destinations');
+    var list = reg.destinations;
     if (hub) {
       renderGrid(hub.querySelector('[data-dest-grid]'), list);
       bindFilter(hub);
