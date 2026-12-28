@@ -52,6 +52,7 @@ jobs:
       - run: node tools/build-destinations.mjs --check
       - run: node tools/test-destinations.mjs
       - run: node tools/test-home-dest-focus.mjs
+      - run: node tools/test-shop-city-search.mjs
   speed:
     # Mobile Lighthouse budget on the homepage, shop, events and a category page: a speed or accessibility regression fails the PR.
     runs-on: ubuntu-latest

@@ -59,6 +59,7 @@
 @media (max-width:700px){.sl-shop-cities{flex-wrap:nowrap}}
 .sl-shop-cities::-webkit-scrollbar{display:none}
 .sl-shop-cities a,.sl-shop-cities button{flex:0 0 auto;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(14,31,51,.16);background:#fff;color:var(--sl-navy);text-decoration:none;font:500 .88rem "DM Sans",system-ui,sans-serif;cursor:pointer}
+.sl-shop-cities a[hidden],.sl-shop-cities button[hidden]{display:none}
 .sl-shop-cities a[aria-current="true"],.sl-shop-cities button[aria-pressed="true"]{background:var(--sl-navy);color:var(--sl-sail);border-color:var(--sl-navy)}
 .sl-up-shop{display:none;padding:28px 20px 48px;background:var(--sl-sail)}
 body.shop-upcoming .sl-up-shop{display:block}

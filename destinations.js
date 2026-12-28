@@ -85,6 +85,23 @@
     });
     return html;
   }
+  function applyCitySearch(root) {
+    var input = root && root.querySelector('[data-city-search]');
+    var q = ((input && input.value) || '').trim().toLowerCase();
+    if (!root) return;
+    root.querySelectorAll('[data-city-row] a').forEach(function (a) {
+      a.hidden = !!(q && a.textContent.toLowerCase().indexOf(q) === -1);
+    });
+  }
+  function bindCitySearch(root) {
+    var input = root && root.querySelector('[data-city-search]');
+    if (!input) return;
+    if (input.getAttribute('data-city-bound') !== '1') {
+      input.setAttribute('data-city-bound', '1');
+      input.addEventListener('input', function () { applyCitySearch(root); });
+    }
+    applyCitySearch(root);
+  }
   function fillStatus(bar, dest, data) {
     if (!bar) return;
     var live = dest.status === 'live' && data && data.weather && data.weather.enabled;
@@ -162,6 +179,7 @@
     if (earlyRow && !earlyRow.querySelector('a')) {
       earlyRow.innerHTML = shopCityLinks(new URLSearchParams(location.search).get('destination') || '', []);
     }
+    bindCitySearch(shopPick);
   }
 
   loadJson('/destinations.json').then(function (reg) {
@@ -211,14 +229,10 @@
       var cityHref = focusedHref(cityRow);
       cityRow.innerHTML = shopCityLinks(current, list);
       restoreHref(cityRow, cityHref);
-      var search = shopPick.querySelector('[data-city-search]');
-      if (search) {
-        search.addEventListener('input', function () {
-          var q = search.value.trim().toLowerCase();
-          shopPick.querySelectorAll('[data-city-row] a').forEach(function (a) {
-            a.hidden = !!(q && a.textContent.toLowerCase().indexOf(q) === -1);
-          });
-        });
+      bindCitySearch(shopPick);
+      if (document.activeElement && cityRow.contains(document.activeElement) && document.activeElement.hidden) {
+        var search = shopPick.querySelector('[data-city-search]');
+        if (search) search.focus();
       }
       if (current && current !== 'wilmington') {
         var dest = list.filter(function (d) { return d.slug === current; })[0];
