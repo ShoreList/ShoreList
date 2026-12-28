@@ -72,10 +72,12 @@ try {
     await page.focus('#shopCityQ');
     await page.type('#shopCityQ', 'nantucket');
     assert.deepEqual(await visibleLinks(page), [], width + ': early links hide when the query matches none of them');
+    assert.equal(await page.$eval('[data-city-status]', (el) => el.hidden ? '' : el.textContent), 'Loading more cities.', width + ': pending search explains the empty row');
     release();
     await page.waitForSelector('#shopCityPick a[href="/shop?destination=nantucket"]', { timeout: 8000 });
     assert.equal(await page.$eval('#shopCityQ', (el) => el.value), 'nantucket', width + ': typed query stays');
     assert.deepEqual(await visibleLinks(page), ['Nantucket'], width + ': hydrated list keeps the typed filter');
+    assert.equal(await page.$eval('[data-city-status]', (el) => el.hidden), true, width + ': status hides once a city matches');
     assert.equal(await page.evaluate(() => document.activeElement && document.activeElement.id), 'shopCityQ', width + ': search focus stays on the input');
     await page.click('#shopCityQ', { clickCount: 3 });
     await page.keyboard.press('Backspace');
@@ -101,7 +103,28 @@ try {
   await failed.waitForSelector('#shopCityPick a[href="/shop?destination=wilmington"]', { timeout: 15000 });
   await failed.type('#shopCityQ', 'wilmington');
   assert.deepEqual(await visibleLinks(failed), ['Wilmington & the Beaches'], 'failed registry still filters the fallback links');
+  await failed.click('#shopCityQ', { clickCount: 3 });
+  await failed.type('#shopCityQ', 'nantucket');
+  assert.deepEqual(await visibleLinks(failed), [], 'failed registry hides unmatched fallback links');
+  assert.equal(await failed.$eval('[data-city-status]', (el) => el.textContent), 'The city list did not load. Wilmington, All essentials, and Books are still available.');
   await failed.close();
+
+  const malformed = await browser.newPage();
+  await malformed.setViewport({ width: 390, height: 900, deviceScaleFactor: 1 });
+  await malformed.setRequestInterception(true);
+  malformed.on('request', (req) => {
+    if (req.url().includes('/destinations.json')) req.respond({ status: 200, contentType: 'application/json', body: '{' });
+    else req.continue();
+  });
+  await malformed.goto(origin + '/shop.html', { waitUntil: 'domcontentloaded', timeout: 60000 });
+  await malformed.waitForSelector('#shopCityPick a[href="/shop?destination=wilmington"]', { timeout: 15000 });
+  await malformed.type('#shopCityQ', 'nantucket');
+  await malformed.waitForFunction(() => {
+    const status = document.querySelector('[data-city-status]');
+    return status && !status.hidden && /did not load/.test(status.textContent);
+  }, { timeout: 8000 });
+  assert.equal(await malformed.evaluate(() => document.activeElement && document.activeElement.id), 'shopCityQ', 'malformed registry keeps search focus');
+  await malformed.close();
 
   const plain = await browser.newPage();
   await plain.setJavaScriptEnabled(false);

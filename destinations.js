@@ -85,13 +85,41 @@
     });
     return html;
   }
+  function cityStatus(root) {
+    var status = root.querySelector('[data-city-status]');
+    if (status) return status;
+    status = document.createElement('p');
+    status.className = 'sl-city-status';
+    status.setAttribute('data-city-status', '');
+    status.setAttribute('role', 'status');
+    status.hidden = true;
+    var row = root.querySelector('[data-city-row]');
+    if (row && row.parentNode) row.parentNode.insertBefore(status, row.nextSibling);
+    else root.appendChild(status);
+    return status;
+  }
   function applyCitySearch(root) {
     var input = root && root.querySelector('[data-city-search]');
     var q = ((input && input.value) || '').trim().toLowerCase();
+    var visible = 0;
+    var state;
+    var status;
     if (!root) return;
     root.querySelectorAll('[data-city-row] a').forEach(function (a) {
       a.hidden = !!(q && a.textContent.toLowerCase().indexOf(q) === -1);
+      if (!a.hidden) visible += 1;
     });
+    status = cityStatus(root);
+    state = root.getAttribute('data-city-registry') || 'pending';
+    if (!q || visible) {
+      status.hidden = true;
+      status.textContent = '';
+      return;
+    }
+    status.hidden = false;
+    if (state === 'unavailable') status.textContent = 'The city list did not load. Wilmington, All essentials, and Books are still available.';
+    else if (state === 'ready') status.textContent = 'No cities match that search.';
+    else status.textContent = 'Loading more cities.';
   }
   function bindCitySearch(root) {
     var input = root && root.querySelector('[data-city-search]');
@@ -179,6 +207,7 @@
     if (earlyRow && !earlyRow.querySelector('a')) {
       earlyRow.innerHTML = shopCityLinks(new URLSearchParams(location.search).get('destination') || '', []);
     }
+    shopPick.setAttribute('data-city-registry', 'pending');
     bindCitySearch(shopPick);
   }
 
@@ -229,6 +258,7 @@
       var cityHref = focusedHref(cityRow);
       cityRow.innerHTML = shopCityLinks(current, list);
       restoreHref(cityRow, cityHref);
+      shopPick.setAttribute('data-city-registry', 'ready');
       bindCitySearch(shopPick);
       if (document.activeElement && cityRow.contains(document.activeElement) && document.activeElement.hidden) {
         var search = shopPick.querySelector('[data-city-search]');
@@ -266,7 +296,11 @@
         }
       }
     }
-  }).catch(function () {});
+  }).catch(function () {
+    if (!shopPick) return;
+    shopPick.setAttribute('data-city-registry', 'unavailable');
+    bindCitySearch(shopPick);
+  });
 
   document.querySelectorAll('form[data-dest-notify]').forEach(bindNotify);
 })();
