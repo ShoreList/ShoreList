@@ -263,9 +263,12 @@ test('weekend events come from the calendar, inside the weekend, with real pages
   const moreState = {};
   brainAsk('whats on this weekend', 'pelican', moreState);
   const listed = moreState.last || {};
+  // Copy the counts first: asking "more" advances last.shown on the same object.
+  const remaining = (listed.results || []).length > (listed.shown || 0);
   const more = brainAsk('more', 'pelican', moreState);
-  if ((listed.results || []).length > (listed.shown || 0)) {
-    assert.match(more.reply, /^Here are more/i);
+  if (remaining) {
+    // Persona openers can sit in front of the more line, for example "Oh, I know this! Here are more:".
+    assert.match(more.reply, /Here are more/i);
     more.cards.forEach(cardIsReal);
   } else {
     // A short weekend can list every current event on the first answer.
