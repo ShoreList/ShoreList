@@ -827,7 +827,7 @@
     "id": "kitchen-gifts",
     "group": "coastal-kitchen",
     "name": "Coastal Kitchen and Gifts",
-    "blurb": "Table runners, trays, bookends and a travel tin for the house and easy gifts."
+    "blurb": "Table runners, trays, a cheese board, bookends and a travel tin for the house and easy gifts."
    },
    {
     "id": "mirrors",
@@ -858,6 +858,12 @@
     "group": "beach-house",
     "name": "Sculpture",
     "blurb": "A white resin coral form for a console, a shelf or a mantel."
+   },
+   {
+    "id": "wall-art",
+    "group": "beach-house",
+    "name": "Wall Art",
+    "blurb": "Textured wave and shoreline canvas sets for a living room, bedroom or bath."
    }
   ],
   "items": [
@@ -2781,13 +2787,207 @@
      }
     ],
     "about": "This set is two weathered fir floor lanterns. The large lantern is 11.75 in long, 11.75 in wide and 27.5 in tall. The small lantern is 7.5 in long, 7.5 in wide and 19.75 in tall. Both have open panes with no glass, metal top caps, 180 degree metal hinges and side latches. They arrive assembled. Candles and decorative accents are not included. The lifestyle photos show candles that are not part of this listing. Use the pair in an entry, on a covered porch, or beside a hearth. The lead photo shows both lanterns on white. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from a US warehouse. Free US shipping applies on orders of $75 or more, Gear and Home included."
+   },
+   {
+    "handle": "textured-ocean-wave-canvas-set-sage-and-silver",
+    "room": "wall-art",
+    "name": "Textured Ocean Wave Canvas Set, Sage and Silver",
+    "alt": "Two textured wave canvases, one silver and one sage green, side by side on white",
+    "meta": "A pair of textured wave canvases, each listed at 24 in wide by 36 in tall. One is silver and antique white, the other sage green.",
+    "facts": [
+     [
+      "Set",
+      "2 matching portrait canvases"
+     ],
+     [
+      "Size",
+      "Each listed at 24 in W x 36 in H"
+     ],
+     [
+      "Surface",
+      "Raised impasto texture"
+     ],
+     [
+      "Palette",
+      "Sage green, silver gray, antique white and gold flecks"
+     ],
+     [
+      "Ships",
+      "From a US warehouse, typically in 3 to 5 business days"
+     ]
+    ],
+    "lead": "a0b57facfecb4bb0a72ab1482061215b.jpg",
+    "gallery": [
+     {
+      "file": "c5e4c28c56d84947b68b33e3f74073d5.jpg",
+      "alt": "The pair of wave canvases hung above a freestanding tub in a tiled bath",
+      "fit": "cover",
+      "pos": "50% 35%"
+     },
+     {
+      "file": "36d9c170bd714c2585314b90791c4427.jpg",
+      "alt": "The pair of wave canvases above a console with a lamp, books and small vases",
+      "fit": "cover",
+      "pos": "50% 40%"
+     },
+     {
+      "file": "d98a2ef2c3fc42b885c01b896c78c7be.jpg",
+      "alt": "The sage and silver canvases side by side, lit to show the raised wave texture",
+      "fit": "cover",
+      "pos": "50% 45%"
+     },
+     {
+      "file": "b0179ca9bb2b423db93dc50447247e18.jpg",
+      "alt": "The pair of wave canvases hung above a light sofa in a bright living room",
+      "fit": "cover",
+      "pos": "50% 40%"
+     },
+     {
+      "file": "b6fea077a90046838f00fa57649c6477.jpg",
+      "alt": "The pair of wave canvases above a wood console between two windows",
+      "fit": "cover",
+      "pos": "50% 35%"
+     }
+    ],
+    "about": "This set is two portrait canvases with a raised wave texture. Each canvas is listed at 24 in wide and 36 in tall. One panel is silver gray and antique white. The other is sage green with white foam and fine gold flecks. The listing says they are ready to hang above a sofa, console or bed, or in a bath. The room photos show furniture, lamps and plants that are not part of this listing. The lead photo shows both canvases on white. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from a US warehouse, typically in 3 to 5 business days. Free US shipping applies on orders of $75 or more, Gear and Home included."
+   },
+   {
+    "handle": "framed-textured-shoreline-canvas-set-aqua-and-sand",
+    "room": "wall-art",
+    "name": "Framed Textured Shoreline Canvas Set, Aqua and Sand",
+    "alt": "Two framed shoreline canvases in aqua, white and sand, side by side on white",
+    "meta": "A pair of framed shoreline canvases with raised aqua and white waves on sand. Supplier lists each framed panel at about 25 x 33 x 1.77 in.",
+    "facts": [
+     [
+      "Set",
+      "2 framed portrait canvases"
+     ],
+     [
+      "Size",
+      "Supplier lists each framed panel at about 25 in L x 33 in W x 1.77 in H"
+     ],
+     [
+      "Frame",
+      "Slim natural wood, light finish"
+     ],
+     [
+      "Surface",
+      "Raised plaster style texture"
+     ],
+     [
+      "Ships",
+      "From a US warehouse, typically in 3 to 5 business days"
+     ]
+    ],
+    "lead": "4725945789b2482d9a03860230643827.jpg",
+    "gallery": [
+     {
+      "file": "13c70a75ba1e412284d3adb1934e9b43.jpg",
+      "alt": "The framed shoreline pair hung above a wood sideboard in a sunlit room",
+      "fit": "cover",
+      "pos": "50% 35%"
+     },
+     {
+      "file": "c03726a19f074962b7b42c1cda14ce27.jpg",
+      "alt": "One framed shoreline canvas leaning on a dark wall beside a leafy plant",
+      "fit": "cover",
+      "pos": "50% 45%"
+     },
+     {
+      "file": "f2dfd5cfdba0411ba268a447013902b6.jpg",
+      "alt": "The framed shoreline pair hung above a dining table under a glass chandelier",
+      "fit": "cover",
+      "pos": "50% 40%"
+     },
+     {
+      "file": "15aadececb8d449aaba8860442571b90.jpg",
+      "alt": "Close view of the raised white wave edges on aqua water and sand",
+      "fit": "cover",
+      "pos": "50% 50%"
+     },
+     {
+      "file": "ca6618968d5e4f9086973aa437dc20e9.jpg",
+      "alt": "The framed shoreline pair hung side by side on a gray wall",
+      "fit": "cover",
+      "pos": "50% 40%"
+     },
+     {
+      "file": "8e5404bacaf845b399c794c4c8d276e2.jpg",
+      "alt": "The framed shoreline pair hung above a bed with a woven headboard",
+      "fit": "cover",
+      "pos": "50% 30%"
+     },
+     {
+      "file": "86be4008bffa49b8903273d8f82e9067.jpg",
+      "alt": "The framed shoreline pair hung above a light sofa with anchor pillows",
+      "fit": "cover",
+      "pos": "50% 35%"
+     }
+    ],
+    "about": "This set is two framed portrait canvases of waves meeting sand, with the wave edges raised. The listing gives the supplier assembled size as about 25 in long, 33 in wide and 1.77 in high for each framed panel. Each panel has a slim natural wood frame with a light finish. The listing says the pair is ready to hang in a bedroom, living room or hallway. The room photos show furniture, lamps and pillows that are not part of this listing. The lead photo shows both framed canvases on white. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from a US warehouse, typically in 3 to 5 business days. Free US shipping applies on orders of $75 or more, Gear and Home included."
+   },
+   {
+    "handle": "round-wood-cheese-board-with-handle",
+    "room": "kitchen-gifts",
+    "name": "Round Wood Cheese Board with Handle",
+    "alt": "Round wood cheese board with a raised rim and a pale handle, on white",
+    "meta": "A round wood serving board with a raised rim and a pale handle. Supplier lists the size as 14 x 9 in, about 1 in thick.",
+    "facts": [
+     [
+      "Size",
+      "Supplier lists 14 x 9 in, about 1 in thick"
+     ],
+     [
+      "Shape",
+      "Round board with a raised rim and integrated handle"
+     ],
+     [
+      "Finish",
+      "Natural wood"
+     ],
+     [
+      "Care",
+      "Hand wash and dry promptly"
+     ],
+     [
+      "Ships",
+      "From a US warehouse, typically in 3 to 5 business days"
+     ]
+    ],
+    "lead": "986d9192-23d4-42cd-9acf-501b1ede3806.jpg",
+    "gallery": [
+     {
+      "file": "57b1421c-b3a1-4ccd-8b0a-b255b9bcee5c.jpg",
+      "alt": "Close view of the raised rim and the wood grain on the round board",
+      "fit": "cover",
+      "pos": "50% 50%"
+     },
+     {
+      "file": "a2428c03-1db3-4a8a-a674-3f0536cd87fe.jpg",
+      "alt": "Close view of the pale handle and the round hole at its end",
+      "fit": "cover",
+      "pos": "50% 55%"
+     },
+     {
+      "file": "622eb8f4-e0b8-45e0-85ce-01d3ca1a582d.jpg",
+      "alt": "Angled studio view of the round wood board and its pale handle",
+      "fit": "contain"
+     },
+     {
+      "file": "f4d4e711-15e3-4f98-8783-a5d895788427.jpg",
+      "alt": "The round board on a wood table with bread, a small bowl and a cloth",
+      "fit": "cover",
+      "pos": "50% 50%"
+     }
+    ],
+    "about": "This is a round wood serving board with a raised rim and a pale handle. The supplier lists the size as 14 x 9 in and about 1 in thick. The listing says to use it for cheese, crackers, fruit or as a serving tray, and to hand wash it and dry it promptly. The styled photo shows bread, a bowl and a cloth that are not part of this listing. The lead photo shows the empty board on white. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from a US warehouse, typically in 3 to 5 business days. Free US shipping applies on orders of $75 or more, Gear and Home included."
    }
   ],
   "groups": [
    {
     "id": "beach-house",
     "name": "The Beach House",
-    "blurb": "Throws, pillows, lighting, baskets, mirrors and a coral sculpture for a house near the water."
+    "blurb": "Throws, pillows, lighting, baskets, mirrors, canvas sets and a coral sculpture for a house near the water."
    },
    {
     "id": "beach-towels",
@@ -2807,7 +3007,7 @@
    {
     "id": "coastal-kitchen",
     "name": "Coastal Kitchen and Gifts",
-    "blurb": "Table runners, serving trays, bookends and a travel tin."
+    "blurb": "Table runners, serving trays, a cheese board, bookends and a travel tin."
    },
    {
     "id": "porch-patio",
