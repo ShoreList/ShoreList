@@ -76,6 +76,15 @@
     el.innerHTML = list.map(function (d) { return card(d, rich); }).join('');
     restoreHref(el, href);
   }
+  function shopCityLinks(current, list) {
+    var html = '<a href="/shop?destination=wilmington"' + (current === 'wilmington' || !current ? ' aria-current="true"' : '') + '>Wilmington &amp; the Beaches</a>';
+    html += '<a href="/shop?destination=all"' + (current === 'all' ? ' aria-current="true"' : '') + '>All essentials</a>';
+    html += '<a href="/shop/books">Books</a>';
+    (list || []).filter(function (d) { return d.status !== 'live'; }).forEach(function (d) {
+      html += '<a href="/shop?destination=' + encodeURIComponent(d.slug) + '"' + (current === d.slug ? ' aria-current="true"' : '') + '>' + esc(d.shortName) + '</a>';
+    });
+    return html;
+  }
   function fillStatus(bar, dest, data) {
     if (!bar) return;
     var live = dest.status === 'live' && data && data.weather && data.weather.enabled;
@@ -148,6 +157,12 @@
   var home = document.getElementById('homeDestinations');
   var page = document.body.getAttribute('data-destination-page');
   var shopPick = document.getElementById('shopCityPick');
+  if (shopPick) {
+    var earlyRow = shopPick.querySelector('[data-city-row]');
+    if (earlyRow && !earlyRow.querySelector('a')) {
+      earlyRow.innerHTML = shopCityLinks(new URLSearchParams(location.search).get('destination') || '', []);
+    }
+  }
 
   loadJson('/destinations.json').then(function (reg) {
     var list = reg.destinations || [];
@@ -192,13 +207,10 @@
     if (shopPick) {
       var params = new URLSearchParams(location.search);
       var current = params.get('destination') || '';
-      var html = '<a href="/shop?destination=wilmington"' + (current === 'wilmington' || !current ? ' aria-current="true"' : '') + '>Wilmington &amp; the Beaches</a>';
-      html += '<a href="/shop?destination=all"' + (current === 'all' ? ' aria-current="true"' : '') + '>All essentials</a>';
-      html += '<a href="/shop/books">Books</a>';
-      list.filter(function (d) { return d.status !== 'live'; }).forEach(function (d) {
-        html += '<a href="/shop?destination=' + encodeURIComponent(d.slug) + '"' + (current === d.slug ? ' aria-current="true"' : '') + '>' + esc(d.shortName) + '</a>';
-      });
-      shopPick.querySelector('[data-city-row]').innerHTML = html;
+      var cityRow = shopPick.querySelector('[data-city-row]');
+      var cityHref = focusedHref(cityRow);
+      cityRow.innerHTML = shopCityLinks(current, list);
+      restoreHref(cityRow, cityHref);
       var search = shopPick.querySelector('[data-city-search]');
       if (search) {
         search.addEventListener('input', function () {
