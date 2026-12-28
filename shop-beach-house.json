@@ -127,7 +127,7 @@
    "url": "https://shorelist.myshopify.com/products/oversized-striped-turkish-beach-towel",
    "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/d156d41b-d4a1-4a3a-8b6c-074b0cff156d_1000x.jpg",
    "alt": "Charcoal and white striped beach towel with knotted fringe, folded on white",
-   "meta": "A flat woven striped beach towel, 39 x 71 in, with knotted fringe. Six colorways. Packs flat for the sand, the boat or the porch.",
+   "meta": "A flat woven striped beach towel, 39 x 71 in, with knotted fringe. Packs flat for the sand, the boat or the porch.",
    "price": 68,
    "variantCount": 6,
    "gallery": [
@@ -167,20 +167,17 @@
      "Flat woven, about 14 oz, with knotted fringe on both ends"
     ],
     [
-     "Colors",
-     "Harbor Blue Stripe, Sea Pine Green Stripe, Coral Stripe, Driftwood Charcoal Stripe, Sunlit Gold Stripe, Terracotta Sunset Stripe"
-    ],
-    [
      "Ships",
      "From a US warehouse"
     ]
    ],
-   "about": "This oversized striped beach towel is flat woven, about 39 x 71 in, with knotted tassel fringe on both ends. It packs flatter than terry cloth and is meant for a beach chair, a boat deck or a dock after a swim. Six colorways are listed on the live product: Harbor Blue Stripe, Sea Pine Green Stripe, Coral Stripe, Driftwood Charcoal Stripe, Sunlit Gold Stripe and Terracotta Sunset Stripe. Choose the color on this page before you add it to the bag. The gallery shows the six towel photos from the live listing. The cloth is light, about 14 oz, so it rolls into a weekend tote and shakes free of sand more easily than a thick terry towel. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from a US warehouse. Free US shipping applies on orders of $75 or more, Gear and Home included.",
+   "about": "This oversized striped beach towel is flat woven, about 39 x 71 in, with knotted tassel fringe on both ends. It packs flatter than terry cloth and is meant for a beach chair, a boat deck or a dock after a swim. The gallery shows listing photos. The photos do not establish which stripe colors match the order options. The cloth is light, about 14 oz, so it rolls into a weekend tote and shakes free of sand more easily than a thick terry towel. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from a US warehouse.",
    "store": "shopify",
    "added": "2026-12-19",
    "destinations": [
     "all"
-   ]
+   ],
+   "purchaseHold": true
   },
   {
    "id": "coastal-wood-galvanized-hurricane-lantern",
@@ -2251,18 +2248,16 @@
     [
      "Not included",
      "Weighted stand and carrying bag"
-    ],
-    [
-     "Ships",
-     "From a US warehouse"
     ]
    ],
-   "about": "This umbrella has a 7 ft outer canopy in dune sand with knotted cotton fringe, a vented top, and a 1.3 in aluminum pole with a wood grain finish. Overall height is 7.6 ft, with 6.5 ft of edge clearance. The canopy cloth is 230G polyester. The pole comes in two sections with a push-button connector, and the piece weighs 7.5 lb. A weighted stand and a carrying bag are not included. The lifestyle photos show a stand that is not part of this listing. Close it and store it indoors in harsh weather. The lead photo shows the umbrella open, from above, and closed, on white. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from a US warehouse. Free US shipping applies on orders of $75 or more, Gear and Home included.",
+   "about": "This umbrella has a 7 ft outer canopy in dune sand with knotted cotton fringe, a vented top, and a 1.3 in aluminum pole with a wood grain finish. Overall height is 7.6 ft, with 6.5 ft of edge clearance. The canopy cloth is 230G polyester. The pole comes in two sections with a push-button connector, and the piece weighs 7.5 lb. A weighted stand and a carrying bag are not included. The lifestyle photos show a stand that is not part of this listing. Close it and store it indoors in harsh weather. The lead photo shows the umbrella open, from above, and closed, on white. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original.",
    "store": "shopify",
    "added": "2026-12-26",
    "destinations": [
     "all"
-   ]
+   ],
+   "purchaseHold": true,
+   "purchaseHoldReason": "We are confirming fulfillment details for this item."
   },
   {
    "id": "weathered-fir-wood-coastal-floor-lantern-set",
@@ -2318,18 +2313,16 @@
     [
      "Candles",
      "Not included"
-    ],
-    [
-     "Ships",
-     "From a US warehouse"
     ]
    ],
-   "about": "This set is two weathered fir floor lanterns. The large lantern is 11.75 in long, 11.75 in wide and 27.5 in tall. The small lantern is 7.5 in long, 7.5 in wide and 19.75 in tall. Both have open panes with no glass, metal top caps, 180 degree metal hinges and side latches. They arrive assembled. Candles and decorative accents are not included. The lifestyle photos show candles that are not part of this listing. Use the pair in an entry, on a covered porch, or beside a hearth. The lead photo shows both lanterns on white. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from a US warehouse. Free US shipping applies on orders of $75 or more, Gear and Home included.",
+   "about": "This set is two weathered fir floor lanterns. The large lantern is 11.75 in long, 11.75 in wide and 27.5 in tall. The small lantern is 7.5 in long, 7.5 in wide and 19.75 in tall. Both have open panes with no glass, metal top caps, 180 degree metal hinges and side latches. They arrive assembled. Candles and decorative accents are not included. The lifestyle photos show candles that are not part of this listing. Use the pair in an entry, on a covered porch, or beside a hearth. The lead photo shows both lanterns on white. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original.",
    "store": "shopify",
    "added": "2026-12-26",
    "destinations": [
     "all"
-   ]
+   ],
+   "purchaseHold": true,
+   "purchaseHoldReason": "We are confirming fulfillment details for this item."
   }
  ],
  "retiredNote": "Removed because Shopify public product JSON returns HTTP 404. Dec 13, 2026 batch, plus Dec 18, 2026: the rope basket, Ciragan towel, surf poncho, Ahlat towel, striped Turkish towel and fringe free Turkish towel. Dec 26, 2026: Addy Delft throw, Savar seagrass basket and Henry Stone throw, which Shopify now lists as draft.",

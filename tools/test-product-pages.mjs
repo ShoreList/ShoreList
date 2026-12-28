@@ -45,6 +45,13 @@ for (const i of items) {
   if (!pld) bad(`${handle}: no Product JSON-LD`);
   else if (pld.description !== descText) bad(`${handle}: Product JSON-LD description differs from the page description`);
   if (!sm.includes(`<loc>${canon}</loc>`)) bad(`${handle}: missing from sitemap`);
+  if (i.house && i.purchaseHold === true) {
+    if (!h.includes('Ordering paused.') || !h.includes('href="/shop/home-decor">Browse Gear and Home</a>')) bad(`${handle}: missing purchase hold and browsing fallback`);
+    if (h.includes('data-slbag-pick') || /href="https:\/\/shorelist\.myshopify\.com/.test(h) || pld?.offers) {
+      bad(`${handle}: a held product still exposes a purchase path or offer`);
+    }
+    continue;
+  }
   const cta = h.match(/<a class="nav-book[^"]*" href="([^"]+)"[^>]*>([^<]+)<\/a>/);
   if (!h.includes(`data-slbag-pick data-handle="${handle}"`)) bad(`${handle}: no on-site color and size picker`);
   if (!h.includes('<script src="/shop-cart.js" defer></script>')) bad(`${handle}: the bag script is not loaded`);
