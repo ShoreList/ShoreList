@@ -76,10 +76,9 @@ test('Homepage keeps a clean header, destination gateway and live hub', () => {
   assert.match(html, /Cancellation terms depend on the experience you book. Review the selected experience's cancellation terms before you book./);
   assert.doesNotMatch(html, /Cancel at least 24 hours before your experience/);
   assert.doesNotMatch(html, /no questions asked/);
-  assert.match(html, /id="homeDestinations"/);
-  assert.match(html, /Live Flagship/);
-  assert.match(html, /href="\/destinations\/nantucket"/);
-  assert.match(html, /href="\/destinations\/charleston"/);
+  assert.doesNotMatch(html, /id="homeDestinations"/);
+  assert.doesNotMatch(html, /href="\/destinations\/nantucket"/);
+  assert.match(html, /id="launchpad"/);
   assert.match(html, /id="wilmington-live"/);
   assert.match(html, /data-live-stamp/);
   assert.doesNotMatch(html, /class="lux-dock"/);
@@ -202,7 +201,7 @@ test('Requested results move into reading position without animated scrolling', 
 test('Native fallback, real suggestion links and revenue CTAs remain', () => {
   assert.match(html, /id="deck-ask" action="\/planner" method="get"/);
   assert.match(html, /class="btn-shop" href="\/shop"/);
-  assert.match(html, /class="btn-plan" href="#homeDestinations"/);
+  assert.match(html, /class="btn-plan" href="#wilmington-live"/);
   assert.match(html, /href="\/shop#gift-card"/);
   assert.match(html, /href="\/shop\/books"/);
   assert.ok(!html.includes('Ask Wilmington anything'));
@@ -232,19 +231,8 @@ test('Homepage hero is a real, credited Wrightsville Beach photo', () => {
   assert.match(html, /class="lux-credit">Photo: <a href="https:\/\/commons\.wikimedia\.org\/wiki\/File:Banks_Channel_\(24123830773\)\.jpg"/);
   assert.match(html, /Gerry Dincher/);
   assert.match(html, /creativecommons\.org\/licenses\/by-sa\/2\.0\//);
-  assert.match(html, /Andre Carrotflower/);
-  assert.match(html, /Melizabethi123/);
-  assert.match(html, /Greyfiveys/);
-  assert.match(html, /4300streetcar/);
-  assert.match(html, /boston-2024-960\.webp/);
-  assert.match(html, /boston-2024-960\.webp"[^>]*width="960" height="640"/);
-  assert.match(html, /charleston-960\.webp"[^>]*width="960" height="846"/);
-  assert.match(html, /virginia-beach-960\.webp"[^>]*width="960" height="540"/);
-  assert.match(html, /florida-960\.webp"[^>]*width="960" height="258"/);
-  assert.doesNotMatch(html, /boston-960\.webp/);
-  assert.doesNotMatch(html, /May 30, 1980|Peter H\. Dreyer/);
-  assert.match(html, /TampaThings\.com/);
-  assert.match(html, /Preview listing, no photograph yet/);
+  assert.doesNotMatch(html, /boston-2024-960\.webp|charleston-960\.webp|nantucket-960\.webp/);
+  assert.doesNotMatch(html, /Preview listing, no photograph yet/);
   assert.match(html, /og:image" content="https:\/\/shorelist\.net\/img\/hero\/wb-banks-1920\.webp"/);
   const fs = require('fs'), path = require('path');
   const destJs = fs.readFileSync(path.join(__dirname, '..', 'destinations.js'), 'utf8');
@@ -257,10 +245,8 @@ test('Homepage hero is a real, credited Wrightsville Beach photo', () => {
   assert.match(flagshipJs, /setPageInert/);
   assert.match(flagshipJs, /Listing image of /);
   assert.match(flagshipJs, /Studio \(\?:photo\|mockup\) of /);
-  const staticOrder = [...html.matchAll(/id="homeDestinations"[\s\S]*?<div class="dest-rail[\s\S]*?<\/div>/g)][0][0]
-    .match(/href="\/destinations\/([a-z0-9-]+)"/g)
-    .map(x => x.replace('href="/destinations/', '').replace('"', ''));
-  assert.deepEqual(staticOrder, ['wilmington', 'nantucket', 'charleston', 'marthas-vineyard', 'jersey-shore', 'myrtle-beach', 'virginia-beach', 'maine', 'boston', 'maryland', 'florida']);
+  assert.doesNotMatch(html, /id="homeDestinations"/);
+  assert.match(html, /href="\/live"/);
   const registry = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'destinations.json'), 'utf8'));
   const expectedHero = {
     nantucket: [960, 720],

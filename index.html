@@ -6,11 +6,11 @@
 <meta name="theme-color" content="#0E1F33"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
 <meta name="robots" content="index,follow"/>
-<title>Wilmington NC local guide: tours, events and shop | ShoreList</title>
+<title>Wilmington NC guide: tours, events and shop</title>
 <meta name="description" content="Things to do in Wilmington, NC: book local tours, check live surf and beach conditions, find events and plan a trip to Wrightsville, Carolina and Kure Beach."/>
 <link rel="canonical" href="https://shorelist.net/"/>
 <link rel="icon" type="image/png" sizes="180x180" href="/apple-touch-icon.png"/>
-<meta property="og:title" content="Wilmington NC local guide: tours, events and shop | ShoreList"/>
+<meta property="og:title" content="Wilmington NC guide: tours, events and shop"/>
 <meta property="og:description" content="Book local tours and adventures in Wilmington, NC and the surrounding beaches. Instant booking, local operators, secure Stripe checkout."/>
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="https://shorelist.net"/>
@@ -217,6 +217,37 @@ body.home .cpal,body.home .sp-fab{display:none!important}
   .lux-ask input{color:CanvasText}
   .lux-cta a:focus-visible,.lux-ask input:focus-visible{outline:3px solid Highlight;box-shadow:none}
 }
+.today-strip{margin:0;padding:16px 18px;background:#0E1F33;color:#F4F1EA}
+.today-strip .band-k{color:#D9C7A3}
+.today-strip a{color:#F4F1EA}
+.launch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:0 18px 8px}
+.launch-tile{position:relative;display:block;min-height:132px;overflow:hidden;border-radius:22px;color:#F4F1EA;text-decoration:none;background:#0E1F33}
+.launch-tile img{width:100%;height:132px;object-fit:cover;display:block}
+.launch-tile span{position:absolute;left:8px;right:8px;bottom:8px;padding:8px 10px;border-radius:14px;background:rgba(14,31,51,.72);backdrop-filter:blur(10px)}
+.launch-tile b,.launch-tile small{display:block}
+.launch-tile small{color:#D9C7A3}
+.sales-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:0 18px}
+.sales-row a{display:block;min-height:88px;padding:14px;border-radius:16px;background:rgba(14,31,51,.92);color:#F4F1EA;text-decoration:none}
+.sales-row span{display:block;color:#D9C7A3}
+.pick-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0 18px}
+.pick-row button,#beach-pick{min-height:44px;padding:0 14px;border:1px solid rgba(14,31,51,.2);border-radius:999px;background:#fff;color:#0E1F33}
+#home-pickers .lede,#home-pickers .band-h,#home-pickers .band-k,#launchpad .band-h,#launchpad .band-k,#home-sales .band-h,#home-sales .band-k{padding-left:18px;padding-right:18px}
+#beach-pick{margin:0 18px 8px}
+.home-dock{display:none}
+@media(max-width:760px){
+  .launch-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .launch-tile,.launch-tile img{min-height:124px;height:124px}
+  .launch-tile b{font-size:.78rem;line-height:1.15}
+  .launch-tile small{font-size:.68rem}
+  .sales-row{grid-template-columns:1fr 1fr}
+  .home-dock{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;justify-content:space-around;gap:4px;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:rgba(14,31,51,.88);backdrop-filter:blur(12px)}
+  .home-dock a{flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;color:#F4F1EA;text-decoration:none;font-size:.78rem}
+  body.home{padding-bottom:72px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .launch-tile{transition:transform .18s ease}
+  .launch-tile:hover,.launch-tile:focus-visible{transform:translateY(-2px)}
+}
 /* A native, nonmodal directory shared by the four ShoreList header families. */
 .sl-directory{flex:0 0 auto;margin-left:0;color:#F4F1EA;font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 .sl-directory>.sl-directory-toggle{display:flex;align-items:center;justify-content:center;gap:10px;box-sizing:border-box;min-width:86px;min-height:44px;padding:0 14px;border:1px solid rgba(244,241,234,.55);border-radius:2px;background:#0E1F33;color:#F4F1EA;font:500 14px/1.2 "DM Sans",system-ui,sans-serif;letter-spacing:.03em;cursor:pointer;list-style:none;white-space:nowrap}
@@ -293,6 +324,13 @@ nav.sl-hdr.shop-nav.sl-directory-header>.sl-tools{margin-left:0}
 <script src="/site-navigation.js" defer></script>
 </head>
 <body class="home">
+<nav class="home-dock" aria-label="Quick Wilmington links">
+  <a href="/events">Tonight</a>
+  <a href="/beaches">Beaches</a>
+  <a href="/things-to-do">Tours</a>
+  <a href="/shop">Shop</a>
+  <a href="/live">Live</a>
+</nav>
 <a class="skip" href="#main">Skip to content</a>
 <header class="lx-nav" id="nav">
   <a class="lx-logo" href="/">Shore<span>List</span></a>
@@ -391,7 +429,7 @@ nav.sl-hdr.shop-nav.sl-directory-header>.sl-tools{margin-left:0}
   <div class="lux-copy">
     <p class="lux-eye">Coastal events, things to do, and goods</p>
     <h1>Wilmington &amp; the Beaches</h1>
-    <p class="lux-sub">A local guide to Wilmington tours, events, and shore towns, with the ShoreList shop a tap away.</p>
+    <p class="lux-sub">A local guide to Wilmington tours, events, and the beaches, with the ShoreList shop a tap away.</p>
     <div class="lux-cta">
       <a class="btn-plan" href="#wilmington-live">See tonight</a>
       <a class="btn-shop" href="/shop">Shop the Coast</a>
@@ -402,16 +440,6 @@ nav.sl-hdr.shop-nav.sl-directory-header>.sl-tools{margin-left:0}
       <button type="submit" aria-controls="deck-answers" aria-expanded="false">Find</button>
     </form>
     <p class="sr deck-status" id="deck-status" role="status" aria-live="polite" aria-atomic="true"></p>
-    <div class="lux-chips">
-      <a href="/wilmington-weather" data-deck="best beach right now">Best beach now</a>
-      <a href="#tonight-card" data-deck="tonight in Wilmington">Tonight</a>
-      <a href="/things-to-do-with-kids" data-deck="kids today">Kids today</a>
-      <a href="/date-night-wilmington-nc" data-deck="date night">Date night</a>
-      <a href="/wilmington-nc-vacation">Vacation</a>
-      <a href="/wilmington-nc-work-trip">Work trip</a>
-      <a href="/wilmington-nc-for-locals">Locals</a>
-      <a href="/gift-guide">Shop gifts</a>
-    </div>
     <a class="lux-hud hero-hud" href="/wilmington-weather">
       <span class="hud-live"><i aria-hidden="true"></i>Live</span>
       <span class="hud-cell"><small>Air</small><b data-hud="air">--&deg;</b></span>
@@ -422,6 +450,55 @@ nav.sl-hdr.shop-nav.sl-directory-header>.sl-tools{margin-left:0}
     </a>
     <p class="lux-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Banks_Channel_(24123830773).jpg" rel="noopener">Banks Channel</a> by Gerry Dincher, <a href="https://creativecommons.org/licenses/by-sa/2.0/" rel="noopener license">CC BY-SA 2.0</a>, via Wikimedia Commons. Cropped and resized.</p>
   </div>
+</section>
+
+<section class="today-strip" id="today-strip" aria-labelledby="today-h">
+  <p class="band-k" id="today-h">Today in Wilmington</p>
+  <p id="today-copy">Checking today's Wilmington listings.</p>
+  <a id="today-link" href="/events">Open today's events</a>
+</section>
+
+<section class="band sail" id="launchpad" aria-labelledby="launch-h">
+  <p class="band-k">Start here</p>
+  <h2 class="band-h" id="launch-h">Your coast, one tap away</h2>
+  <div class="launch-grid" id="home-launch">
+    <a class="launch-tile" href="/events"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-ghost-tours_640x.webp" alt="Evening streets used for Wilmington ghost tours" width="640" height="400" loading="lazy" decoding="async"/><span><b>Tonight</b><small data-badge="tonight">Wilmington</small></span></a>
+    <a class="launch-tile" href="/events/this-weekend"><img src="/img/coast/sunset-gulls-wide-768.webp" alt="Waves and gulls under a peach evening sky" width="768" height="420" loading="lazy" decoding="async"/><span><b>This Weekend</b><small data-badge="weekend">Weekend list</small></span></a>
+    <a class="launch-tile" href="/things-to-do"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-walking-tours_640x.webp" alt="A walking tour on a Wilmington street" width="640" height="400" loading="lazy" decoding="async"/><span><b>Things to Do</b><small>Local plans</small></span></a>
+    <a class="launch-tile" href="/beaches"><img src="/img/hero/wb-banks-1280.webp" alt="Banks Channel and the pier at Wrightsville Beach under a blue sky" width="1280" height="960" loading="lazy" decoding="async"/><span><b>Beaches</b><small data-badge="beach">Live conditions</small></span></a>
+    <a class="launch-tile" href="/things-to-do/walking-tours"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-river-cruises-2_640x.webp" alt="A boat on the river at Wilmington" width="640" height="400" loading="lazy" decoding="async"/><span><b>Tours</b><small>Book a walk</small></span></a>
+    <a class="launch-tile" href="/shop"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/180126218099143496_2048_1200x.jpg?v=1795318122&amp;width=640" alt="Listing image of the Wrightsville Beach Crewneck, Sloop Embroidery." width="1200" height="1500" loading="lazy" decoding="async"/><span><b>Shop</b><small>Free ship $75+</small></span></a>
+    <a class="launch-tile" href="/shop#gift-card"><img src="/img/shop/shorelist-gift-card-960-98a92fb2.webp" alt="The ShoreList Gift Card, waves under a peach and lavender sky" width="960" height="605" loading="lazy" decoding="async"/><span><b>Gift Cards</b><small>$25 to $200</small></span></a>
+    <a class="launch-tile" href="/guides"><img src="/img/guides/beach-day-field-guide.webp" alt="Cover of The Beach Day Field Guide, with a navy sky, a coral sun and teal waves" width="720" height="960" loading="lazy" decoding="async"/><span><b>$14 Guides</b><small>Field guides</small></span></a>
+    <a class="launch-tile" href="/live"><img src="/img/coast/sunset-gulls-tall-768.webp" alt="Gulls over the water at sunset" width="768" height="640" loading="lazy" decoding="async"/><span><b>ShoreList Live</b><small data-badge="live">Live desk</small></span></a>
+  </div>
+</section>
+
+<section class="band sail tight" id="home-sales" aria-labelledby="sales-h">
+  <p class="band-k">Take something home</p>
+  <h2 class="band-h" id="sales-h">Shop, gifts, tours and guides</h2>
+  <div class="sales-row">
+    <a href="/shop/products/the-sloop-embroidered-crewneck-wrightsville-beach"><b>Wrightsville Beach Crewneck</b><span>From $92</span></a>
+    <a href="/shop#gift-card"><b>Gift cards</b><span>$25 to $200 by email</span></a>
+    <a href="/things-to-do/walking-tours"><b>Walking tours</b><span>Book a downtown walk</span></a>
+    <a href="/guides"><b>$14 field guides</b><span>PDF downloads</span></a>
+  </div>
+</section>
+
+<section class="band sail" id="home-pickers" aria-labelledby="pick-h">
+  <p class="band-k">Pick a plan</p>
+  <h2 class="band-h" id="pick-h">What is your vibe tonight?</h2>
+  <div class="pick-row" role="group" aria-label="Tonight vibe">
+    <button type="button" data-vibe="quiet">Quiet dinner</button>
+    <button type="button" data-vibe="night">Night out</button>
+    <button type="button" data-vibe="walk">Beach walk</button>
+    <button type="button" data-vibe="kids">With kids</button>
+  </div>
+  <p id="vibe-result" class="lede">Choose a vibe and ShoreList will open a matching local page.</p>
+  <h2 class="band-h" id="beach-pick-h">Beach day picker</h2>
+  <p class="lede">This uses the live air, water, surf and tide readings already on this page. It is an estimate, not a lifeguard flag.</p>
+  <button type="button" id="beach-pick">Read the beach day</button>
+  <p id="beach-result" class="lede">Live readings appear here after the beach feed loads.</p>
 </section>
 
 <section class="band sail" id="wilmington-live" aria-labelledby="live-h">
@@ -493,7 +570,7 @@ nav.sl-hdr.shop-nav.sl-directory-header>.sl-tools{margin-left:0}
 <section class="band sail tight" id="shop-showcase" aria-labelledby="shop-h">
   <p class="band-k">The shop</p>
   <h2 class="band-h" id="shop-h">Shop the coast</h2>
-  <p class="lede">Listing images and live catalog prices.</p>
+  <p class="lede">Listing images, live catalog prices.</p>
   <div class="merch-grid" id="home-shop-grid">
     <article class="merch"><a href="/shop/products/the-sloop-embroidered-crewneck-wrightsville-beach"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/180126218099143496_2048.jpg?v=1795318122&amp;width=640" srcset="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/180126218099143496_2048.jpg?v=1795318122&amp;width=400 400w, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/180126218099143496_2048.jpg?v=1795318122&amp;width=640 640w, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/180126218099143496_2048.jpg?v=1795318122&amp;width=960 960w" sizes="(min-width: 1025px) 33vw, (min-width: 701px) 50vw, 100vw" alt="Listing image of the Wrightsville Beach Crewneck, Sloop Embroidery." width="1200" height="1500" loading="lazy" decoding="async"/></a><span><b>Wrightsville Beach Crewneck, Sloop Embroidery</b>From $92</span><div class="merch-actions"><a class="quick" href="/shop/products/the-sloop-embroidered-crewneck-wrightsville-beach">Quick shop</a><a class="view" href="/shop">View the shop</a></div></article>
     <article class="merch"><a href="/shop/products/the-blue-crab-embroidered-crewneck-kure-beach"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/17367446352125890490_2048.jpg?v=1795668925&amp;width=640" srcset="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/17367446352125890490_2048.jpg?v=1795668925&amp;width=400 400w, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/17367446352125890490_2048.jpg?v=1795668925&amp;width=640 640w, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/17367446352125890490_2048.jpg?v=1795668925&amp;width=960 960w" sizes="(min-width: 1025px) 33vw, (min-width: 701px) 50vw, 100vw" alt="Listing image of the Kure Beach Blue Crab Embroidered Crewneck." width="800" height="800" loading="lazy" decoding="async"/></a><span><b>Kure Beach Blue Crab Crewneck</b>From $92</span><div class="merch-actions"><a class="quick" href="/shop/products/the-blue-crab-embroidered-crewneck-kure-beach">Quick shop</a><a class="view" href="/shop">View the shop</a></div></article>

@@ -190,3 +190,34 @@ body.home .cpal,body.home .sp-fab{display:none!important}
   .lux-ask input{color:CanvasText}
   .lux-cta a:focus-visible,.lux-ask input:focus-visible{outline:3px solid Highlight;box-shadow:none}
 }
+.today-strip{margin:0;padding:16px 18px;background:#0E1F33;color:#F4F1EA}
+.today-strip .band-k{color:#D9C7A3}
+.today-strip a{color:#F4F1EA}
+.launch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:0 18px 8px}
+.launch-tile{position:relative;display:block;min-height:132px;overflow:hidden;border-radius:22px;color:#F4F1EA;text-decoration:none;background:#0E1F33}
+.launch-tile img{width:100%;height:132px;object-fit:cover;display:block}
+.launch-tile span{position:absolute;left:8px;right:8px;bottom:8px;padding:8px 10px;border-radius:14px;background:rgba(14,31,51,.72);backdrop-filter:blur(10px)}
+.launch-tile b,.launch-tile small{display:block}
+.launch-tile small{color:#D9C7A3}
+.sales-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:0 18px}
+.sales-row a{display:block;min-height:88px;padding:14px;border-radius:16px;background:rgba(14,31,51,.92);color:#F4F1EA;text-decoration:none}
+.sales-row span{display:block;color:#D9C7A3}
+.pick-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0 18px}
+.pick-row button,#beach-pick{min-height:44px;padding:0 14px;border:1px solid rgba(14,31,51,.2);border-radius:999px;background:#fff;color:#0E1F33}
+#home-pickers .lede,#home-pickers .band-h,#home-pickers .band-k,#launchpad .band-h,#launchpad .band-k,#home-sales .band-h,#home-sales .band-k{padding-left:18px;padding-right:18px}
+#beach-pick{margin:0 18px 8px}
+.home-dock{display:none}
+@media(max-width:760px){
+  .launch-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .launch-tile,.launch-tile img{min-height:124px;height:124px}
+  .launch-tile b{font-size:.78rem;line-height:1.15}
+  .launch-tile small{font-size:.68rem}
+  .sales-row{grid-template-columns:1fr 1fr}
+  .home-dock{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;justify-content:space-around;gap:4px;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:rgba(14,31,51,.88);backdrop-filter:blur(12px)}
+  .home-dock a{flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;color:#F4F1EA;text-decoration:none;font-size:.78rem}
+  body.home{padding-bottom:72px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .launch-tile{transition:transform .18s ease}
+  .launch-tile:hover,.launch-tile:focus-visible{transform:translateY(-2px)}
+}

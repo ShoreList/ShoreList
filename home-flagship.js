@@ -182,8 +182,63 @@
         var img = i.studio || i.img;
         var href = '/shop/products/' + i.id;
         var alt = String(i.alt || i.name || '').replace(/^Studio (?:photo|mockup) of /i, 'Listing image of ');
-        return '<article class="merch"><a href="' + esc(href) + '"><img src="' + esc(shopSrc(img, 640)) + '" srcset="' + esc(shopSrc(img, 400)) + ' 400w, ' + esc(shopSrc(img, 640)) + ' 640w, ' + esc(shopSrc(img, 960)) + ' 960w" sizes="(min-width: 1025px) 33vw, (min-width: 701px) 50vw, 100vw" alt="' + esc(alt) + '" width="800" height="1000" loading="lazy" decoding="async"/></a><span><b>' + esc(i.name) + '</b>' + esc(money(i.price, i.from)) + '</span><div class="merch-actions"><a class="quick" href="' + esc(href) + '">Quick shop</a><a class="view" href="/shop">Shop the city picker</a></div></article>';
+        return '<article class="merch"><a href="' + esc(href) + '"><img src="' + esc(shopSrc(img, 640)) + '" srcset="' + esc(shopSrc(img, 400)) + ' 400w, ' + esc(shopSrc(img, 640)) + ' 640w, ' + esc(shopSrc(img, 960)) + ' 960w" sizes="(min-width: 1025px) 33vw, (min-width: 701px) 50vw, 100vw" alt="' + esc(alt) + '" width="800" height="1000" loading="lazy" decoding="async"/></a><span><b>' + esc(i.name) + '</b>' + esc(money(i.price, i.from)) + '</span><div class="merch-actions"><a class="quick" href="' + esc(href) + '">Quick shop</a><a class="view" href="/shop">View the shop</a></div></article>';
       }).join('');
     }).catch(function () {});
+  }
+
+  var todayCopy = d.getElementById('today-copy');
+  var todayLink = d.getElementById('today-link');
+  fetch('/events-data.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : { events: [] }; }).then(function (data) {
+    var today = todayET();
+    var events = (data.events || []).filter(function (e) { return e && e.title && e.start && e.start <= today && (e.end || e.start) >= today; });
+    var badge = d.querySelector('[data-badge="tonight"]');
+    if (badge) badge.textContent = events.length ? events.length + ' today' : 'See events';
+    if (!todayCopy) return;
+    if (events.length) {
+      todayCopy.textContent = events[0].title + (events.length > 1 ? ', plus ' + (events.length - 1) + ' more on the calendar.' : '.');
+      if (todayLink && events[0].url && events[0].url.charAt(0) === '/') todayLink.href = events[0].url;
+    } else {
+      todayCopy.textContent = 'No dated listing is on the ShoreList calendar for today. The events page has the full list.';
+    }
+  }).catch(function () {
+    if (todayCopy) todayCopy.textContent = 'Today\'s listings are on the events page.';
+  });
+
+  var vibeResult = d.getElementById('vibe-result');
+  var vibes = {
+    quiet: { href: '/shore-picks', text: 'Shore Picks has restaurants and coffee ShoreList has written up.' },
+    night: { href: '/date-night-wilmington-nc', text: 'The date night guide covers an evening in Wilmington.' },
+    walk: { href: '/wrightsville-beach', text: 'Wrightsville Beach is the closest ocean beach for a walk.' },
+    kids: { href: '/things-to-do-with-kids', text: 'The kids guide lists family stops from official pages.' }
+  };
+  d.querySelectorAll('[data-vibe]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var pick = vibes[btn.getAttribute('data-vibe')];
+      if (!pick || !vibeResult) return;
+      vibeResult.innerHTML = esc(pick.text) + ' <a href="' + pick.href + '">Open it</a>';
+    });
+  });
+
+  var beachBtn = d.getElementById('beach-pick');
+  var beachResult = d.getElementById('beach-result');
+  if (beachBtn && beachResult) {
+    beachBtn.addEventListener('click', function () {
+      function val(key) {
+        var el = d.querySelector('[data-hud="' + key + '"]');
+        return el ? el.textContent.trim() : '';
+      }
+      var air = val('air');
+      var water = val('water');
+      var surf = val('surf');
+      var tide = val('tide');
+      if (!air || air.indexOf('--') === 0) {
+        beachResult.innerHTML = 'The live beach feed has not finished. <a href="/wilmington-weather">Open the weather page</a>.';
+        return;
+      }
+      beachResult.textContent = 'Wrightsville Beach now: air ' + air + ', water ' + water + ', surf ' + surf + ', tide ' + tide + '. Estimate, not a lifeguard flag.';
+      var badge = d.querySelector('[data-badge="beach"]');
+      if (badge) badge.textContent = air;
+    });
   }
 })();
