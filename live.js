@@ -3,7 +3,13 @@
 (function () {
   'use strict';
   var d = document, w = window;
-  var YT_EMBED = 'https://www.youtube.com/embed/live_stream?channel=UCXNGNIsA6ngyP32xa62wYyA&rel=0';
+  var CFG = w.SHORELIST_LIVE || {};
+  var X_BROADCAST = CFG.xBroadcastUrl || 'https://x.com/i/broadcasts/2brMgBdvQznpKR';
+  var X_PROFILE = CFG.xProfileUrl || 'https://x.com/ShoreListStore';
+  var IG_URL = CFG.instagramUrl || 'https://www.instagram.com/shorelist/';
+  var YT_CHANNEL = CFG.youtubeChannelUrl || 'https://www.youtube.com/@shorelist';
+  var YT_ID = CFG.youtubeChannelId || 'UCXNGNIsA6ngyP32xa62wYyA';
+  var YT_EMBED = 'https://www.youtube.com/embed/live_stream?channel=' + YT_ID + '&rel=0';
   var reduce = w.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var HOSTS = [
@@ -144,14 +150,21 @@
       watch.hidden = false;
       frame.removeAttribute('src');
       var isX = stageMode === 'x';
-      $('lvWatchEye').textContent = isX ? 'Watch live on X' : 'Watch live on Instagram';
-      $('lvWatchTitle').textContent = isX ? 'ShoreList Live on X' : 'ShoreList Live on Instagram';
+      watch.classList.toggle('is-live', isX);
+      $('lvWatchEye').textContent = isX ? 'Live now on X' : 'Follow on Instagram';
+      $('lvWatchTitle').textContent = isX ? 'ShoreList Live is on now' : 'Follow @shorelist';
       $('lvWatchCopy').textContent = isX
-        ? 'Tonight the primary watch desk is @ShoreListStore on X. Open the live card, then paste commands from the lab below into chat.'
-        : 'Follow @shorelist on Instagram for the live desk. Open the watch card, then paste commands from the lab below into chat.';
+        ? 'The public broadcast is live on X. Open the watch link, then paste commands from the lab below into chat.'
+        : 'Follow @shorelist on Instagram for ShoreList posts. The live broadcast tonight is on X.';
       var a = $('lvWatchLink');
-      a.href = isX ? 'https://x.com/ShoreListStore' : 'https://www.instagram.com/shorelist/';
-      a.textContent = isX ? 'Open X live' : 'Open Instagram';
+      a.href = isX ? X_BROADCAST : IG_URL;
+      a.textContent = isX ? 'Live now on X' : 'Follow @shorelist';
+      var alt = $('lvWatchAlt');
+      if (alt) {
+        alt.hidden = !isX;
+        alt.href = X_PROFILE;
+        alt.textContent = '@ShoreListStore';
+      }
     }
   }
   function setTab(mode) {
@@ -169,13 +182,13 @@
       .then(function (r) { return r.ok ? r.json() : { live: false }; })
       .then(function (x) {
         ytLive = !!(x && x.live);
-        setText('lvYtState', ytLive ? 'YouTube Live is on' : 'YouTube stage on standby');
+        setText('lvYtState', ytLive ? 'YouTube Live is on' : 'Live now on X');
         if (ytLive) setTab('youtube');
         else renderStage();
       })
       .catch(function () {
         ytLive = false;
-        setText('lvYtState', 'YouTube stage on standby');
+        setText('lvYtState', 'Live now on X');
         renderStage();
       });
   }
@@ -327,7 +340,18 @@
     }).catch(function () { $('lvShop').innerHTML = '<a href="/shop">Open the ShoreList shop</a>'; });
   }
 
+  function applyConfigLinks() {
+    var hero = $('lvHeroWatch');
+    if (hero) hero.href = X_BROADCAST;
+    var ytX = $('lvYtWatchX');
+    if (ytX) ytX.href = X_BROADCAST;
+    var watch = $('lvWatchLink');
+    if (watch) watch.href = X_BROADCAST;
+    var alt = $('lvWatchAlt');
+    if (alt) alt.href = X_PROFILE;
+  }
   function boot() {
+    applyConfigLinks();
     loadTelemetry();
     bindTabs();
     bindHosts();

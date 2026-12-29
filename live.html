@@ -52,34 +52,65 @@
     <div class="lv-wrap">
       <p class="lv-kicker"><i aria-hidden="true"></i> ShoreList Live · Wilmington and the beaches</p>
       <h1 id="lvTitle">ShoreList Live</h1>
-      <p class="lv-lead">A live desk for Wilmington and the beaches. Watch tonight, meet the five coastal hosts, play a short local trivia round, and copy chat commands in one tap.</p>
+      <p class="lv-lead">Live from downtown Wilmington, Wrightsville Beach, Carolina Beach and Kure Beach. Use it for a vacation, a work trip, a family visit, or a night out close to home.</p>
+      <p class="lv-hero-cta"><a class="lv-btn lv-btn-fill" id="lvHeroWatch" href="https://x.com/i/broadcasts/2brMgBdvQznpKR" target="_blank" rel="noopener noreferrer">Live now on X</a></p>
       <div class="lv-tele" aria-live="polite">
         <div><small>Wilmington weather</small><b id="lvWx">Waiting for reading</b><span id="lvWind">Wind pending</span></div>
         <div><small>Wrightsville tide</small><b id="lvTide">Waiting for reading</b><span id="lvTideSrc">NOAA station 8658163</span></div>
         <div><small>Masonboro marine</small><b id="lvBuoy">Waiting for reading</b><span id="lvWater">Water temp pending</span></div>
-        <div><small>Desk clock</small><b id="lvClock">Eastern Time</b><span id="lvYtState">YouTube stage on standby</span></div>
+        <div><small>Desk clock</small><b id="lvClock">Eastern Time</b><span id="lvYtState">Live now on X</span></div>
       </div>
       <p class="lv-src">Weather and marine numbers are estimates from Open-Meteo. Tide and water temperature come from NOAA station 8658163 at Wrightsville Beach. These are not official lifeguard flags. <span id="lvWxSrc"></span> <a href="/wilmington-weather">Full beach report</a></p>
+    </div>
+  </section>
+
+  <section class="lv-sec" aria-labelledby="lvNowTitle">
+    <div class="lv-wrap">
+      <h2 id="lvNowTitle">Right now on the coast</h2>
+      <p class="lv-intro">Weather, tide and surf estimates for each area, plus tonight's top dated event when the calendar has one. These are not official lifeguard flags.</p>
+      <div class="lv-now" id="lvNow" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="lv-sec" aria-labelledby="lvPlanTitle">
+    <div class="lv-wrap">
+      <h2 id="lvPlanTitle">Plan your coast</h2>
+      <p class="lv-intro">Choose where you are headed and why you are here. The cards re-rank from ShoreList pages, the events feed, bookable tours, Shore Picks and the shop.</p>
+      <div class="lv-plan">
+        <div>
+          <p class="lv-plan-label" id="lvAreaLabel">Area</p>
+          <div class="lv-filters" id="lvAreas" role="group" aria-labelledby="lvAreaLabel"></div>
+        </div>
+        <div>
+          <p class="lv-plan-label" id="lvTripLabel">Who you are</p>
+          <div class="lv-filters" id="lvTrips" role="group" aria-labelledby="lvTripLabel"></div>
+        </div>
+        <p class="lv-share" id="lvShareNote">This plan stays in the page link so you can share it.</p>
+        <div class="lv-cards" id="lvPlanCards"></div>
+      </div>
+      <h3 class="lv-ask-title" id="lvAskTitle">Ask the hosts</h3>
+      <p class="lv-intro">Tap a question to copy it for X live chat.</p>
+      <div class="lv-chips" id="lvAskChips"></div>
     </div>
   </section>
 
   <section class="lv-stage-wrap" aria-labelledby="lvStageTitle">
     <div class="lv-wrap">
       <h2 id="lvStageTitle">Tonight on the broadcast stage</h2>
-      <p class="lv-intro">Pick a desk. X is the primary watch card tonight. YouTube plays here as soon as the channel is live. Until then the stage stays on a standby card, never a broken player.</p>
+      <p class="lv-intro">ShoreList Live is on X tonight. YouTube takes the stage automatically when that channel goes live. Instagram is a follow link only.</p>
       <div class="lv-tabs" role="tablist" aria-label="Live platforms">
-        <button type="button" role="tab" data-mode="x" aria-selected="true">Watch on X</button>
-        <button type="button" role="tab" data-mode="instagram" aria-selected="false">Watch on Instagram</button>
+        <button type="button" role="tab" data-mode="x" aria-selected="true">Live now on X</button>
+        <button type="button" role="tab" data-mode="instagram" aria-selected="false">Follow on Instagram</button>
         <button type="button" role="tab" data-mode="youtube" aria-selected="false">YouTube Live</button>
       </div>
       <div class="lv-stage" id="lvStage">
-        <div class="lv-watch" id="lvWatch">
-          <p class="lv-eye" id="lvWatchEye">Watch live on X</p>
-          <h2 id="lvWatchTitle">ShoreList Live on X</h2>
-          <p id="lvWatchCopy">Tonight the primary watch desk is @ShoreListStore on X. Open the live card, then paste commands from the lab below into chat.</p>
+        <div class="lv-watch is-live" id="lvWatch">
+          <p class="lv-eye" id="lvWatchEye">Live now on X</p>
+          <h2 id="lvWatchTitle">ShoreList Live is on now</h2>
+          <p id="lvWatchCopy">The public broadcast is live on X. Open the watch link, then paste commands from the lab below into chat.</p>
           <div class="lv-actions">
-            <a class="lv-btn lv-btn-fill" id="lvWatchLink" href="https://x.com/ShoreListStore" target="_blank" rel="noopener noreferrer">Open X live</a>
-            <a class="lv-btn lv-btn-ghost" href="https://www.youtube.com/@shorelist" target="_blank" rel="noopener noreferrer">YouTube channel</a>
+            <a class="lv-btn lv-btn-fill" id="lvWatchLink" href="https://x.com/i/broadcasts/2brMgBdvQznpKR" target="_blank" rel="noopener noreferrer">Live now on X</a>
+            <a class="lv-btn lv-btn-ghost" id="lvWatchAlt" href="https://x.com/ShoreListStore" target="_blank" rel="noopener noreferrer">@ShoreListStore</a>
           </div>
         </div>
         <div class="lv-fallback" id="lvFallback" hidden>
@@ -87,10 +118,10 @@
           <div class="lv-fallback-copy">
             <p class="lv-eye">YouTube Live standby</p>
             <h2>The stage is set</h2>
-            <p>ShoreList Live on YouTube starts when the channel goes live. The player opens on this page automatically. Until then, watch on X or Instagram, or open the YouTube channel.</p>
+            <p>YouTube Live opens on this page automatically when the channel goes live. Until then, watch the current broadcast on X.</p>
             <div class="lv-actions">
-              <a class="lv-btn lv-btn-fill" href="https://www.youtube.com/@shorelist" target="_blank" rel="noopener noreferrer">Open YouTube</a>
-              <a class="lv-btn lv-btn-ghost" href="https://x.com/ShoreListStore" target="_blank" rel="noopener noreferrer">Watch on X</a>
+              <a class="lv-btn lv-btn-fill" id="lvYtWatchX" href="https://x.com/i/broadcasts/2brMgBdvQznpKR" target="_blank" rel="noopener noreferrer">Live now on X</a>
+              <a class="lv-btn lv-btn-ghost" href="https://www.youtube.com/@shorelist" target="_blank" rel="noopener noreferrer">YouTube channel</a>
             </div>
           </div>
         </div>
@@ -99,7 +130,7 @@
         </div>
       </div>
       <noscript>
-        <p>JavaScript is off. Watch on <a href="https://x.com/ShoreListStore">X @ShoreListStore</a>, <a href="https://www.instagram.com/shorelist/">Instagram @shorelist</a>, or <a href="https://www.youtube.com/@shorelist">YouTube @shorelist</a>.</p>
+        <p>JavaScript is off. Watch the current broadcast on <a href="https://x.com/i/broadcasts/2brMgBdvQznpKR">X</a> or <a href="https://x.com/ShoreListStore">@ShoreListStore</a>. Follow <a href="https://www.instagram.com/shorelist/">Instagram @shorelist</a>. YouTube is at <a href="https://www.youtube.com/@shorelist">@shorelist</a>.</p>
       </noscript>
     </div>
   </section>
@@ -107,7 +138,7 @@
   <section class="lv-sec" aria-labelledby="lvHostsTitle">
     <div class="lv-wrap">
       <h2 id="lvHostsTitle">Meet the coastal hosts</h2>
-      <p class="lv-intro">Five rotating desks for kids and adults. Choose a host to open the field card, then copy the signature command for live chat.</p>
+      <p class="lv-intro">Osprey covers Wrightsville Beach. Sea Turtle covers the island beaches. Shark covers Masonboro. Seagull covers downtown and the boardwalks. Alligator covers Greenfield Lake and historic Wilmington.</p>
       <div class="lv-hosts" role="group" aria-label="Coastal hosts">
         <button class="lv-host" type="button" data-id="osprey" aria-pressed="true"><img src="/img/live/host-osprey.webp" alt="Osprey host portrait for the Wrightsville Beach desk" width="338" height="742"/><span><b>Osprey</b><small>Wrightsville Beach Desk</small></span></button>
         <button class="lv-host" type="button" data-id="turtle" aria-pressed="false"><img src="/img/live/host-turtle.webp" alt="Sea turtle host portrait for the Wilmington beaches desk" width="340" height="742"/><span><b>Sea Turtle</b><small>Wilmington Beaches</small></span></button>
@@ -173,8 +204,8 @@
 
   <section class="lv-sec" aria-labelledby="lvStripTitle">
     <div class="lv-wrap">
-      <h2 id="lvStripTitle">Plan the rest of the night</h2>
-      <p class="lv-intro">Upcoming events, bookable walking tours, and coastal pieces from the ShoreList shop. Times and prices come from ShoreList files.</p>
+      <h2 id="lvStripTitle">Tonight and tomorrow</h2>
+      <p class="lv-intro">Dated events, walking tours you can book now, and shop pieces already on ShoreList. Confirm times on the listing before you go.</p>
       <div class="lv-strip">
         <div class="lv-panel">
           <h3>Upcoming events</h3>
@@ -203,7 +234,9 @@
   </div>
 </footer>
 <div class="lv-toast" id="lvToast" hidden role="status" aria-live="polite"></div>
+<script src="/live-config.js" defer></script>
 <script src="/live.js" defer></script>
+<script src="/live-plan.js" defer></script>
 <script src="/site-navigation.js" defer></script>
 <script src="/live-nav.js" defer></script>
 </body>
