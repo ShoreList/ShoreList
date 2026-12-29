@@ -761,7 +761,7 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
       h+='<div class="pl-alert" role="alert"><b>We could not load today\u2019s schedules</b><p>Nothing you picked was lost. Here is a ready-made sample day in the meantime. You can <button type="button" class="pl-link" id="btn-retry">try again</button>, or browse <a href="/things-to-do">things to do</a> and <a href="/events/this-weekend">this weekend\u2019s events</a> directly.</p></div>';
     }
     if(plan.narrative)h+='<p class="pl-narr">'+esc(plan.narrative)+'</p>';
-    if(mode==='ok'&&plan.photo){credits.push(plan.photo);h+='<figure class="pl-ph"><img src="'+esc(plan.photo.src)+'" alt="" width="1200" height="600" decoding="async"/></figure>';}
+    if(mode==='ok'&&plan.photo){credits.push(plan.photo);h+='<figure class="pl-ph"><img src="'+esc(plan.photo.src)+'" alt="'+esc(plan.photo.alt||plan.photo.caption||'Photo for this day plan')+'" width="1200" height="600" decoding="async"/></figure>';}
     if(mode==='ok'&&!thin){numbers(plan);h+=stats(plan)+sky(plan);}
     if(thin&&plan.date&&(!plan.reason||plan.reason==='date'))h+='<button class="pl-btn pl-next" type="button" id="btn-next">Find the next day that works</button>';
     var map=mode==='ok'&&!thin?route(plan):'', lst='';

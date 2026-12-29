@@ -264,7 +264,7 @@
       embed: { video: 'itXoEFJZtD0' },
       wx: 'wrightsville',
       watchUrl: 'https://www.youtube.com/watch?v=itXoEFJZtD0',
-      creditUrl: '/wb-pier/live-cam/',
+      creditUrl: 'https://johnniemercersfishingpier.com/live-cam/',
       owner: "Wrightsville Beach fishing pier"
     };
     var frame = node.querySelector('.cam-frame');
@@ -287,7 +287,7 @@
       var p = d.createElement('p');
       p.textContent = 'The cam list did not load. The pier\'s own live cam page is still open.';
       var a = d.createElement('a');
-      a.href = '/wb-pier/live-cam/';
+      a.href = 'https://johnniemercersfishingpier.com/live-cam/';
       a.textContent = 'Wrightsville Beach fishing pier live cam';
       grid.appendChild(p);
       grid.appendChild(a);

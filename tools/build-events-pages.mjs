@@ -357,8 +357,11 @@ function page({ path, title, desc, h1, lede, list, crumb, h2, intro, photo, link
     ld(list, title, path),
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['ShoreList', '/'], ['Events', '/events'], [crumb, path]].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + u })) },
   ].concat(moreLd || []);
+  const heroPreload = path === '/events/this-weekend'
+    ? `<link rel="preload" as="image" href="${heroSrc(photo, 1280)}" imagesrcset="${heroSrc(photo, 1280)} 1280w, ${heroSrc(photo, 1920)} 1920w" imagesizes="100vw" fetchpriority="high"/>\n`
+    : '';
   return `${headHtml(path, title, desc, lds, '', shareOf(photo))}
-<link rel="stylesheet" href="/events.css"/>
+${heroPreload}<link rel="stylesheet" href="/events.css"/>
 <link rel="stylesheet" href="/luxe.css"/>
 <link rel="stylesheet" href="/tokens.css"/>
 <script data-idle="/luxe.js"></script>
