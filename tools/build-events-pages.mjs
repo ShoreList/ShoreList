@@ -224,7 +224,7 @@ const catPhrase = (list, n) => topCats(list).slice(0, n).map(([c, k]) => k + ' '
 const catNames = (list, n) => topCats(list).slice(0, n).map(([c]) => c.toLowerCase()).join(', ').replace(/, ([^,]*)$/, ' and $1') + ' events';
 
 function listDescription(e) {
-  return e.title + ' at ' + e.venue + ' in ' + (CITY[e.area] || 'Wilmington') + ', NC.';
+  return e.title + ' at ' + e.venue + ' in ' + (CITY[e.area] || 'Wilmington') + ', NC.' + (e.tickets ? ' Tickets and admission: ' + e.tickets + '.' : ' Ticket price is not stated.');
 }
 function listImage(e) {
   const file = { Downtown: 'shorelist-hero-riverwalk-bridge', 'Greater Wilmington': 'shorelist-hero-riverwalk-bridge', 'Wrightsville Beach': 'shorelist-hero-wb-southend', 'Carolina Beach': 'shorelist-hero-cb-dunes', 'Kure Beach': 'shorelist-hero-kure-dawn2' }[e.area] || 'shorelist-hero-riverwalk-bridge';
@@ -237,8 +237,8 @@ function listOffers(e) {
   if (amounts.length === 1) return { '@type': 'Offer', url: e.url, price: amounts[0], priceCurrency: 'USD', availability };
   if (amounts.length > 1) return { '@type': 'AggregateOffer', url: e.url, lowPrice: Math.min(...amounts), highPrice: Math.max(...amounts), priceCurrency: 'USD', availability };
   if (/^free\b/i.test(t) && !/\bwith\b|not (stated|listed)|no admission/i.test(t)) return { '@type': 'Offer', url: e.url, price: 0, priceCurrency: 'USD', availability };
-  // No stated price: keep the organizer URL and do not invent a price.
-  return { url: e.url, availability };
+  // No stated price: omit offers rather than invent a price.
+  return undefined;
 }
 function ld(list, name, url) {
   return { '@context': 'https://schema.org', '@type': 'ItemList', name, url: SITE + url, numberOfItems: list.length,
@@ -246,9 +246,9 @@ function ld(list, name, url) {
       '@type': 'Event', name: e.title, description: listDescription(e), startDate: iso(e.start, e.time), endDate: e.end,
       eventStatus: statusSchema(e), eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
       location: { '@type': 'Place', name: e.venue, address: { '@type': 'PostalAddress', addressLocality: CITY[e.area] || 'Wilmington', addressRegion: 'NC', addressCountry: 'US' } },
-      image: e.image || listImage(e), offers: listOffers(e),
+      image: e.image || listImage(e),
       organizer: { '@type': 'Organization', name: e.organizer || organizerFrom(e) || e.venue },
-      url: e.url }, /^free/i.test(e.tickets || '') ? { isAccessibleForFree: true } : {}) })) };
+      url: e.url }, listOffers(e) ? { offers: listOffers(e) } : {}, /^free/i.test(e.tickets || '') ? { isAccessibleForFree: true } : {}) })) };
 }
 const script = (o) => '<script type="application/ld+json">' + JSON.stringify(o).replace(/</g, '\\u003c') + '</script>';
 function between(html, tag, inner) {
@@ -311,7 +311,7 @@ const creditLine = (photo) => { const sh = shareOf(photo); return photo.credit +
 const ogTags = (sh) => `<meta property="og:image" content="${CDN}${sh.file}_1200x630_crop_center.jpg"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:alt" content="${esc(sh.alt)}"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:image" content="${CDN}${sh.file}_1200x630_crop_center.jpg"/>`;
 // Real JPG originals are cut to the 16:9 hero frame by the Shopify CDN (crop), which is lighter than sending the full 4:3 photo.
 const heroSrc = (p, w) => p.crop ? `${CDN}${p.file}_${w}x${Math.round(w * 1072 / 1920)}_crop_${p.crop}.jpg` : `${CDN}${p.file}_${w}x.webp`;
-const heroImg = (p) => `<img class="ev-hero-img" width="${p.w}" height="${p.h}" src="${heroSrc(p, 1920)}" srcset="${heroSrc(p, 1280)} 1280w, ${heroSrc(p, 1920)} 1920w" sizes="100vw" alt="${esc(p.alt)}" fetchpriority="high" decoding="async"/>`;
+const heroImg = (p) => `<img class="ev-hero-img" width="${p.w}" height="${p.h}" src="${heroSrc(p, 1280)}" srcset="${heroSrc(p, 1280)} 1280w, ${heroSrc(p, 1920)} 1920w" sizes="100vw" alt="${esc(p.alt)}" fetchpriority="high" decoding="async"/>`;
 const onward = (links) => '<nav class="ev-on" aria-label="Plan the rest of your visit"><h2>Plan the rest of your visit</h2><ul>' + links.map(([href, label, sub]) => '<li><a href="' + href + '"><strong>' + esc(label) + '</strong><span>' + esc(sub) + '</span>' + ico('arrow') + '</a></li>').join('') + '</ul></nav>';
 // Shared document head, nav and footer for every /events/ page (identical markup for area, weekend and event pages).
 const headHtml = (path, title, desc, lds, robots, share = SHARE.bridge) => `<!DOCTYPE html>
@@ -596,7 +596,7 @@ function offersOf(e) {
   if (amounts.length === 1) return Object.assign({ '@type': 'Offer', url, price: amounts[0], priceCurrency: 'USD' }, avail);
   if (amounts.length > 1) return Object.assign({ '@type': 'AggregateOffer', url, lowPrice: Math.min(...amounts), highPrice: Math.max(...amounts), priceCurrency: 'USD' }, avail);
   if (/^free\b/i.test(t || '') && !/\bwith\b|not (stated|listed)|no admission/i.test(t || '')) return Object.assign({ '@type': 'Offer', url, price: 0, priceCurrency: 'USD' }, avail);
-  return Object.assign({ url }, avail); // no stated price: do not invent one
+  return null; // no stated price: do not invent one
 }
 function eventImage(e) {
   const a = AREA_OF[e.area] || AREAS[0];
@@ -615,7 +615,8 @@ function eventLd(e) {
   if (va) { addr.streetAddress = va[1]; addr.postalCode = va[2]; } // only from the sourced venue-facts address
   o.location = { '@type': 'Place', name: e.venue, address: addr };
   o.organizer = { '@type': 'Organization', name: e.organizer || organizerFrom(e) || e.venue };
-  o.offers = offersOf(e);
+  const offer = offersOf(e);
+  if (offer) o.offers = offer;
   if (isFree(e)) o.isAccessibleForFree = true;
   o.image = e.image || eventImage(e);
   if (e.performer) o.performer = { '@type': 'Person', name: e.performer };

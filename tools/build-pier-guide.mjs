@@ -44,6 +44,7 @@ function itemFrom(product) {
   return {
     handle: product.handle,
     title: clean(product.title),
+    desc: clean(product.title),
     url: 'https://shorelist.myshopify.com/products/' + product.handle,
     min, max,
     priceText: min === max ? '$' + money(min) : '$' + money(min) + ' to $' + money(max),
@@ -75,7 +76,7 @@ const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', it
 ] };
 const list = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Wrightsville Beach goods', itemListElement: products.map((item, n) => ({
   '@type': 'ListItem', position: n + 1, item: {
-    '@type': 'Product', name: item.title, url: item.url, brand: { '@type': 'Brand', name: 'ShoreList' },
+    '@type': 'Product', name: item.title, url: item.url, description: item.desc || item.title, brand: { '@type': 'Brand', name: 'ShoreList' },
     offers: item.min === item.max
       ? { '@type': 'Offer', priceCurrency: 'USD', price: item.min, url: item.url }
       : { '@type': 'AggregateOffer', priceCurrency: 'USD', lowPrice: item.min, highPrice: item.max, offerCount: item.variants, url: item.url },

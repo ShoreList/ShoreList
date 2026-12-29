@@ -99,6 +99,7 @@ function buildItem(product) {
   return {
     handle: product.handle,
     title: dash(product.title),
+    desc: dash(product.title),
     url: 'https://shorelist.myshopify.com/products/' + product.handle,
     min, max,
     priceText: min === max ? '$' + money(min) : '$' + money(min) + ' to $' + money(max),
@@ -131,6 +132,7 @@ function page({ slug, title, desc, eye, h1, lede, body, products }) {
   const list = { '@context': 'https://schema.org', '@type': 'ItemList', name: title, itemListElement: products.map((item, n) => ({
     '@type': 'ListItem', position: n + 1, item: {
       '@type': 'Product', name: item.title, url: item.url, image: item.image,
+      description: item.desc || item.title,
       brand: { '@type': 'Brand', name: 'ShoreList' },
       offers: item.min === item.max
         ? { '@type': 'Offer', priceCurrency: 'USD', price: item.min, url: item.url }
