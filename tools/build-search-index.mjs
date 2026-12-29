@@ -31,6 +31,7 @@ for (const [slug, arr] of Object.entries(ctx.OPS)) {
 }
 const pages = [
   ['Things to do in Wilmington, NC', 'Every tour, activity and rental category for Wilmington and the beaches', '/things-to-do', 'things to do activities tours attractions what to do'],
+  ['Wilmington beach bars', 'Shore Picks drinks cards for Wrightsville, Carolina Beach and Kure Beach', '/wilmington-beach-bars', 'beach bars wilmington wrightsville carolina kure drinks'],
   ['Wilmington work trip', 'What to do after work in downtown Wilmington', '/wilmington-nc-work-trip', 'work trip business travel after work downtown'],
   ['Wilmington vacation', 'A 3-day Wilmington vacation plan', '/wilmington-nc-vacation', 'vacation itinerary beaches trip'],
   ['Things to do in Wilmington for locals', 'Local events, free walks, dogs, running and biking', '/wilmington-nc-for-locals', 'locals residents dog running biking'],
