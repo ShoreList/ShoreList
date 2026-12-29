@@ -42,7 +42,7 @@ function pageShell({ title, desc, canonical, body, destAttr, robots }) {
 <a class="skip" href="#main">Skip to content</a>
 <header class="sl-dest-wrap" style="padding:18px 0;display:flex;justify-content:space-between;gap:12px;align-items:center">
   <a href="/" style="font-family:'Libre Caslon Display',Georgia,serif;font-size:1.5rem;text-decoration:none;color:#0E1F33">ShoreList</a>
-  <nav aria-label="Destination"><a href="/destinations">All destinations</a> · <a href="/shop">Shop</a></nav>
+  <nav aria-label="Destination"><a href="/">Wilmington guide</a> · <a href="/shop">Shop</a></nav>
 </header>
 ${body}
 <footer class="sl-dest-wrap" style="padding:28px 0 40px;color:#3d4d5c">ShoreList LLC · Wilmington, NC</footer>
