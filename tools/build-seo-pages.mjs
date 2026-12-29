@@ -40,7 +40,7 @@ function mcFallback(slug) {
 
 const og = (slug) => PHOTO(slug, '1200x630_crop_center');
 const ld = (o) => '<script type="application/ld+json">' + JSON.stringify(o).replace(/</g, '\\u003c') + '</script>';
-const ORG = { '@type': 'Organization', '@id': SITE + '/#org', name: 'ShoreList', url: SITE + '/' };
+const ORG = { '@type': 'Organization', '@id': SITE + '/#org', name: 'ShoreList', url: SITE + '/', logo: SITE + '/icons/icon-512.png' };
 
 function head(html, { url, title, desc, image, extraLd }) {
   html = html.replace(/<link rel="canonical"[^>]*>/, `<link rel="canonical" href="${SITE}${url}"/>`)

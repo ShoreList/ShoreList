@@ -369,6 +369,7 @@ else:
         add(A_IDX, BASE + "/robots.txt", "robots.txt contains 'Disallow: /'", "Remove the site-wide block.")
 
 # ================================================================ AREA 3: Structured data
+sd_notes = []
 A_SD = "3. Structured data"
 sd_checks = 0
 def types_of(n):
@@ -425,6 +426,13 @@ for u, i in html_pages.items():
             if last and last < TODAY and (not status or status.endswith("EventScheduled")):
                 add(A_SD, u, f"Event \"{name}\" ended {last} but is still listed as upcoming (eventStatus {status or 'missing'})", "Remove ended events from listings or move them to a past-events archive.")
             offers = n.get("offers")
+            if empty(offers):
+                # Unknown ticket prices stay off the Offer. Inventing a price would be worse than omitting offers.
+                blob = n.get("description") or ""
+                if re.search(r"\$\d", blob) or re.search(r"\bfree\b", blob, re.I):
+                    add(A_SD, u, f"Event \"{name}\" has no offers", "Add offers with the stated price, or price 0 when the event is free.", severity="warning")
+                else:
+                    sd_notes.append(f"Event \"{name}\" on {u}: offers omitted because no ticket price is stated")
             for o in (offers if isinstance(offers, list) else [offers]):
                 if isinstance(o, dict):
                     ot = types_of(o)
@@ -514,6 +522,7 @@ YALL_RE = re.compile(r"\by[’'´]all\b", re.I)
 # Honest disclosures the owner asked to keep. Only these strings are ignored, and only on these pages.
 AI_DISCLOSURES = (
     "Cover illustration is AI-generated. The text was researched and written with AI assistance and checked against the cited sources.",
+    "The cover illustration is AI-generated. The text was researched and written with AI assistance and checked against the cited sources.",
     "Cover illustrations on these history books are AI-generated. The text was researched and written with AI assistance and checked against the cited sources.",
     "Lookbook image created with AI from the real product photo. The other photos show the actual product.",
 )
@@ -827,6 +836,7 @@ fixes = {
     "low_inbound_under_3": low,
     "linked_pages_not_in_sitemap": not_in_sitemap,
     "freshness_notes": fresh_notes,
+    "structured_data_notes": sd_notes,
     "performance": perf,
     "issues": sorted(issues, key=lambda x: (x["area"], sev_rank(x), x["url"])),
 }
@@ -866,6 +876,10 @@ for a in AREAS + [A_PERF]:
         continue
     if a == A_SD:
         L.append("JSON-LD types found: " + ", ".join(f"{k} {v}" for k, v in sd_inventory.most_common()) + "\n")
+        for n in sd_notes:
+            L.append(f"- {n}")
+        if sd_notes:
+            L.append("")
     if a == A_FR:
         for n in fresh_notes:
             L.append(f"- {n}")

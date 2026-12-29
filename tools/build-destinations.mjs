@@ -36,6 +36,7 @@ function pageShell({ title, desc, canonical, body, destAttr, robots }) {
 <link rel="preload" as="font" type="font/woff2" href="/fonts/libre-caslon-display-400-latin.woff2" crossorigin/>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/dm-sans-400-latin.woff2" crossorigin/>
 <link rel="stylesheet" href="/destinations.css"/>
+<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, description: desc, url: canonical, isPartOf: { '@type': 'WebSite', name: 'ShoreList', url: 'https://shorelist.net/' }, publisher: { '@type': 'Organization', name: 'ShoreList', url: 'https://shorelist.net/', logo: 'https://shorelist.net/icons/icon-512.png' } })}</script>
 </head>
 <body class="sl-dest"${destAttr ? ` data-destination-page="${esc(destAttr)}"` : ''}>
 <a class="skip" href="#main">Skip to content</a>
