@@ -311,7 +311,9 @@ const creditLine = (photo) => { const sh = shareOf(photo); return photo.credit +
 const ogTags = (sh) => `<meta property="og:image" content="${CDN}${sh.file}_1200x630_crop_center.jpg"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:alt" content="${esc(sh.alt)}"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:image" content="${CDN}${sh.file}_1200x630_crop_center.jpg"/>`;
 // Real JPG originals are cut to the 16:9 hero frame by the Shopify CDN (crop), which is lighter than sending the full 4:3 photo.
 const heroSrc = (p, w) => p.crop ? `${CDN}${p.file}_${w}x${Math.round(w * 1072 / 1920)}_crop_${p.crop}.jpg` : `${CDN}${p.file}_${w}x.webp`;
-const heroImg = (p) => `<img class="ev-hero-img" width="${p.w}" height="${p.h}" src="${heroSrc(p, 1280)}" srcset="${heroSrc(p, 1280)} 1280w, ${heroSrc(p, 1920)} 1920w" sizes="100vw" alt="${esc(p.alt)}" fetchpriority="high" decoding="async"/>`;
+const heroImg = (p) => p.file === 'shorelist-real-dt-bench'
+  ? `<picture><source type="image/avif" srcset="/img/perf/bench-640.avif 640w, /img/perf/bench-960.avif 960w, /img/perf/bench-1280.avif 1280w" sizes="100vw"/><source type="image/webp" srcset="/img/perf/bench-640.webp 640w, /img/perf/bench-960.webp 960w, /img/perf/bench-1280.webp 1280w" sizes="100vw"/><img class="ev-hero-img" width="1280" height="915" src="/img/perf/bench-960.webp" alt="${esc(p.alt)}" fetchpriority="high" decoding="async"/></picture>`
+  : `<img class="ev-hero-img" width="${p.w}" height="${p.h}" src="${heroSrc(p, 1280)}" srcset="${heroSrc(p, 1280)} 1280w, ${heroSrc(p, 1920)} 1920w" sizes="100vw" alt="${esc(p.alt)}" fetchpriority="high" decoding="async"/>`;
 const onward = (links) => '<nav class="ev-on" aria-label="Plan the rest of your visit"><h2>Plan the rest of your visit</h2><ul>' + links.map(([href, label, sub]) => '<li><a href="' + href + '"><strong>' + esc(label) + '</strong><span>' + esc(sub) + '</span>' + ico('arrow') + '</a></li>').join('') + '</ul></nav>';
 // Shared document head, nav and footer for every /events/ page (identical markup for area, weekend and event pages).
 const headHtml = (path, title, desc, lds, robots, share = SHARE.bridge) => `<!DOCTYPE html>
@@ -345,8 +347,7 @@ window.addEventListener('load',function(){
 </script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EN91RH3PZV');</script>
 <link rel="manifest" href="/manifest.webmanifest"/>
-<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500&family=Libre+Caslon+Display&family=Libre+Caslon+Text:wght@400&display=swap" onload="this.onload=null;this.rel='stylesheet'"/><noscript><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500&family=Libre+Caslon+Display&family=Libre+Caslon+Text:wght@400&display=swap" rel="stylesheet"/></noscript>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/libre-caslon-display-400-latin.woff2" crossorigin/><link rel="preload" as="font" type="font/woff2" href="/fonts/dm-sans-400-latin.woff2" crossorigin/><style id="sl-fonts">@font-face{font-family:"DM Sans";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/dm-sans-400-latin.woff2") format("woff2")}@font-face{font-family:"DM Sans";font-style:normal;font-weight:500;font-display:swap;src:url("/fonts/dm-sans-500-latin.woff2") format("woff2")}@font-face{font-family:"Libre Caslon Display";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/libre-caslon-display-400-latin.woff2") format("woff2")}</style>
 ${lds.map(script).join('\n')}`;
 const NAV = `<a class="skip-link" href="#main">Skip to content</a>
 <nav class="ev-nav" aria-label="Primary"><a class="nav-logo" href="/" aria-label="ShoreList home">Shore<span>List</span></a><div class="nav-right"><a href="/events">Events</a><a href="/things-to-do">Things to Do</a><a href="/shore-picks">Shore Picks</a><a class="nav-book" href="/things-to-do">Book Experiences</a></div></nav>`;
@@ -357,13 +358,15 @@ function page({ path, title, desc, h1, lede, list, crumb, h2, intro, photo, link
     ld(list, title, path),
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['ShoreList', '/'], ['Events', '/events'], [crumb, path]].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + u })) },
   ].concat(moreLd || []);
-  const heroPreload = path === '/events/this-weekend'
-    ? `<link rel="preload" as="image" href="${heroSrc(photo, 1280)}" imagesrcset="${heroSrc(photo, 1280)} 1280w, ${heroSrc(photo, 1920)} 1920w" imagesizes="100vw" fetchpriority="high"/>\n`
+  const weekend = path === '/events/this-weekend';
+  const heroPreload = weekend
+    ? `<link rel="preload" as="image" type="image/avif" href="/img/perf/bench-640.avif" imagesrcset="/img/perf/bench-640.avif 640w, /img/perf/bench-960.avif 960w, /img/perf/bench-1280.avif 1280w" imagesizes="100vw" fetchpriority="high"/>\n<style id="sl-critical">body.ev-page{margin:0;font-family:"DM Sans",sans-serif;background:#F4F1EA;color:#0E1F33}.ev-nav{display:flex;align-items:center;justify-content:space-between;min-height:64px;padding:0 16px;background:#0E1F33}.ev-nav .nav-logo{font-family:"Libre Caslon Display",Georgia,serif;font-size:1.42rem;color:#D9C7A3;text-decoration:none}.ev-hero{position:relative;isolation:isolate;overflow:hidden;background:#0E1F33;color:#F4F1EA;padding:48px 18px 34px}.ev-hero picture,.ev-page .ev-hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ev-hero h1{font-family:"Libre Caslon Display",Georgia,serif;font-weight:400;font-size:clamp(2.1rem,5.2vw,3.6rem);line-height:1.02;color:#F4F1EA}.ev-page .ev-hero h1 em{color:#D9C7A3;font-style:normal}@media(max-width:760px){.ev-nav .nav-right a:not(.nav-book){display:none}}</style>\n`
     : '';
+  const sheets = weekend
+    ? `<link rel="preload" href="/events.css" as="style" onload="this.onload=null;this.rel='stylesheet'"/><noscript><link rel="stylesheet" href="/events.css"/></noscript>\n<link rel="preload" href="/luxe.css" as="style" onload="this.onload=null;this.rel='stylesheet'"/><noscript><link rel="stylesheet" href="/luxe.css"/></noscript>\n<link rel="preload" href="/tokens.css" as="style" onload="this.onload=null;this.rel='stylesheet'"/><noscript><link rel="stylesheet" href="/tokens.css"/></noscript>`
+    : `<link rel="stylesheet" href="/events.css"/>\n<link rel="stylesheet" href="/luxe.css"/>\n<link rel="stylesheet" href="/tokens.css"/>`;
   return `${headHtml(path, title, desc, lds, '', shareOf(photo))}
-${heroPreload}<link rel="stylesheet" href="/events.css"/>
-<link rel="stylesheet" href="/luxe.css"/>
-<link rel="stylesheet" href="/tokens.css"/>
+${heroPreload}${sheets}
 <script data-idle="/luxe.js"></script>
 </head>
 <body class="ev-page">

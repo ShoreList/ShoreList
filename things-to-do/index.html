@@ -21,11 +21,32 @@
 <meta property="og:image:height" content="630"/>
 <meta property="og:site_name" content="ShoreList"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500&family=Libre+Caslon+Display&family=Libre+Caslon+Text:wght@400&display=swap" onload="this.onload=null;this.rel='stylesheet'"/><noscript><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500&family=Libre+Caslon+Display&family=Libre+Caslon+Text:wght@400&display=swap" rel="stylesheet"/></noscript>
-<link rel="preload" as="image" href="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat2-ebike-rentals_800x.jpg" imagesrcset="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat2-ebike-rentals_800x.jpg 800w, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat2-ebike-rentals_1280x.jpg 1280w, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat2-ebike-rentals_1920x.jpg 1920w" imagesizes="100vw" fetchpriority="high"/>
-<link rel="stylesheet" href="/category.css"/>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/libre-caslon-display-400-latin.woff2" crossorigin/>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/dm-sans-400-latin.woff2" crossorigin/>
+<style id="sl-fonts">@font-face{font-family:"DM Sans";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/dm-sans-400-latin.woff2") format("woff2")}@font-face{font-family:"DM Sans";font-style:normal;font-weight:500;font-display:swap;src:url("/fonts/dm-sans-500-latin.woff2") format("woff2")}@font-face{font-family:"Libre Caslon Display";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/libre-caslon-display-400-latin.woff2") format("woff2")}@font-face{font-family:"Libre Caslon Text";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/libre-caslon-text-400-latin.woff2") format("woff2")}@font-face{font-family:"DM Mono";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/dm-mono-400-latin.woff2") format("woff2")}</style>
+<link rel="preload" as="image" type="image/avif" href="/img/perf/ebike-640.avif" imagesrcset="/img/perf/ebike-640.avif 640w, /img/perf/ebike-960.avif 960w, /img/perf/ebike-1280.avif 1280w" imagesizes="100vw" fetchpriority="high"/>
+<style id="sl-critical">
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"DM Sans",sans-serif;background:#F4F1EA;color:#0E1F33}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:18px 48px;display:flex;align-items:center;justify-content:space-between;background:#0E1F33}
+.nav-logo{font-family:"Libre Caslon Display",Georgia,serif;font-size:1.3rem;color:#F4F1EA;text-decoration:none}
+.nav-logo span{color:#D9C7A3}
+.nav-right{display:flex;align-items:center;gap:20px}
+.hero.ph{background:#0E1F33;position:relative;overflow:hidden;display:flex;align-items:flex-end;min-height:540px;padding:132px 48px 92px;isolation:isolate}
+.hero.ph picture,.hero.ph .hero-photo{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero.ph .hero-photo{object-fit:cover;object-position:center 58%;z-index:-2}
+.hero.ph::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,31,51,.82),rgba(14,31,51,.62) 40%,rgba(14,31,51,0) 85%),linear-gradient(180deg,rgba(14,31,51,.6),rgba(14,31,51,0) 45%,rgba(14,31,51,.62))}
+.hero-inner{max-width:1100px;margin:0 auto;position:relative;z-index:1;width:100%}
+.hero.ph .hero-title{font-family:"Libre Caslon Display",Georgia,serif;font-weight:400;color:#F4F1EA;font-size:clamp(2.5rem,5.2vw,4rem);line-height:1.03}
+.hero.ph .hero-title em{color:#D9C7A3;font-style:normal}
+.hero.ph .hero-sub{color:rgba(244,241,234,.94);font-size:1.08rem;line-height:1.65;max-width:640px}
+@media(max-width:768px){nav{padding:16px 20px}.nav-ev-link,.nav-join{display:none}.hero.ph{padding:105px 20px 48px}}
+</style>
+<link rel="preload" href="/category.css" as="style" onload="this.onload=null;this.rel='stylesheet'"/><noscript><link rel="stylesheet" href="/category.css"/></noscript>
+<link rel="preload" href="/fixes.css" as="style" onload="this.onload=null;this.rel='stylesheet'"/><noscript><link rel="stylesheet" href="/fixes.css"/></noscript>
+<link rel="preload" href="/scene.css" as="style" onload="this.onload=null;this.rel='stylesheet'"/><noscript><link rel="stylesheet" href="/scene.css"/></noscript>
+<link rel="preload" href="/luxe.css" as="style" onload="this.onload=null;this.rel='stylesheet'"/><noscript><link rel="stylesheet" href="/luxe.css"/></noscript>
+<link rel="preload" href="/tokens.css" as="style" onload="this.onload=null;this.rel='stylesheet'"/><noscript><link rel="stylesheet" href="/tokens.css"/></noscript>
 <noscript><style>#mc:empty{min-height:0}</style></noscript>
 <!-- ── ANALYTICS: Replace G-EN91RH3PZV with your GA4 Measurement ID from analytics.google.com ── -->
 <script>
@@ -53,11 +74,7 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What are the best things to do in Wilmington, NC?","acceptedAnswer":{"@type":"Answer","text":"Walk the Riverwalk and the historic district downtown, tour the Battleship North Carolina, take a river cruise at sunset, and spend a day at Wrightsville Beach, Carolina Beach or Kure Beach. Ghost tours, film location tours, surf lessons, kayak trips and fishing charters are common guided experiences."}},{"@type":"Question","name":"How far are the beaches from downtown Wilmington?","acceptedAnswer":{"@type":"Answer","text":"Wrightsville Beach is about 20 minutes east of downtown. Carolina Beach is about 30 minutes south, and Kure Beach is just beyond it on the same island. Allow extra time on summer weekends."}},{"@type":"Question","name":"What is there to do in Wilmington when it rains?","acceptedAnswer":{"@type":"Answer","text":"Museums such as the Wilmington Railroad Museum, historic house tours, film location tours, and spa and wellness experiences all work in bad weather."}},{"@type":"Question","name":"What is there to do in Wilmington in December?","acceptedAnswer":{"@type":"Answer","text":"Holiday Victorians by Candlelight runs on selected December evenings, past the decorated Victorian homes of the downtown historic district. Museums and film location tours work in cooler weather, and the events guide lists holiday happenings."}},{"@type":"Question","name":"Which beach near Wilmington should I choose?","acceptedAnswer":{"@type":"Answer","text":"Wrightsville Beach is closest and popular for surfing and paddleboarding. Carolina Beach has the boardwalk, a state park and a lively family atmosphere. Kure Beach is the quietest, with a fishing pier and Fort Fisher nearby."}}]}</script>
 <link rel="manifest" href="/manifest.webmanifest"/>
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"/>
-<link rel="stylesheet" href="/fixes.css"/>
-<link rel="stylesheet" href="/scene.css"/>
-<link rel="stylesheet" href="/luxe.css"/>
 <script data-idle="/luxe.js"></script>
-<link rel="stylesheet" href="/tokens.css"/>
 </head>
 <body class="pg">
 <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><defs><symbol id="i-ghost" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 10h.01" />
@@ -180,7 +197,7 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
 </nav>
 <main id="main">
 <section class="hero ph tall" aria-label="Page header">
-  <img class="hero-photo" src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat2-ebike-rentals_800x.jpg" srcset="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat2-ebike-rentals_800x.jpg 800w, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat2-ebike-rentals_1280x.jpg 1280w, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat2-ebike-rentals_1920x.jpg 1920w" sizes="100vw" width="1920" height="1072" alt="Aerial view of waterfront houses, docks, and boats along a blue channel, with marsh across the water" fetchpriority="high" decoding="async"/>
+  <picture><source type="image/avif" srcset="/img/perf/ebike-640.avif 640w, /img/perf/ebike-960.avif 960w, /img/perf/ebike-1280.avif 1280w" sizes="100vw"/><source type="image/webp" srcset="/img/perf/ebike-640.webp 640w, /img/perf/ebike-960.webp 960w, /img/perf/ebike-1280.webp 1280w" sizes="100vw"/><img class="hero-photo" src="/img/perf/ebike-960.webp" width="1280" height="960" alt="Aerial view of waterfront houses, docks, and boats along a blue channel, with marsh across the water" fetchpriority="high" decoding="async"/></picture>
   <div class="hero-inner">
     <div class="hero-breadcrumb"><a href="/">ShoreList</a> &nbsp;&#8250;&nbsp; <span>Things to Do</span></div>
     <div class="hero-top">
