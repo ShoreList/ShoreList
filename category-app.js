@@ -472,8 +472,81 @@ var OPS_READY=fetch('/operators-public.json',{credentials:'omit'}).then(function
   if(d.cancellationHours>=0)CANCEL_H=d.cancellationHours;
   if(d.taxRate>=0&&d.taxRate<1)TAX_RATE=d.taxRate;
 }).catch(function(e){OPS_FAILED=true;if(window.console)console.warn('operators-public.json failed',e);});
+function tourBookForm(op){
+  var oid=esc(op.id);
+  var h='<div class="book-form-wrap open" id="bf-'+oid+'">';
+  h+='<div class="book-form-title">Book: '+esc(op.business||op.title||'this walk')+'</div>';
+  h+='<div class="cal-section"><div class="cal-lbl">1 · Pick a Date</div>';
+  h+='<div class="cal-box">';
+  h+='<div class="cal-hd"><button type="button" class="cal-arrow" onclick="cprev(\''+oid+'\')" aria-label="Previous month">←</button><div class="cal-mlbl" id="cm-'+oid+'" aria-live="polite"></div><button type="button" class="cal-arrow" onclick="cnext(\''+oid+'\')" aria-label="Next month">→</button></div>';
+  h+='<div class="cal-g" id="cg-'+oid+'" role="group" aria-label="Choose a date. Arrow keys move between available days, Page Up and Page Down change the month."></div><div class="cal-kb" aria-hidden="true">Arrow keys move between days · Enter selects</div>';
+  h+='<div id="sw-'+oid+'" aria-live="polite"></div>';
+  h+='<div class="bk-sel-summary" id="ss-'+oid+'" role="status"></div>';
+  h+='</div></div>';
+  h+='<input type="hidden" id="hd-'+oid+'"/><input type="hidden" id="ht-'+oid+'"/>';
+  h+='<div class="cal-lbl" style="margin:22px 0 12px;">2 · Your Details</div>';
+  h+='<div class="bk-row">';
+  h+='<div class="bk-field"><label class="bk-label" for="bn-'+oid+'">Full Name *</label><input class="bk-input" type="text" id="bn-'+oid+'" placeholder="Your name" autocomplete="name"/></div>';
+  h+='<div class="bk-field"><label class="bk-label" for="be-'+oid+'">Email *</label><input class="bk-input" type="email" id="be-'+oid+'" placeholder="your@email.com" autocomplete="email"/></div>';
+  h+='</div>';
+  h+='<div class="bk-row">';
+  h+='<div class="bk-field"><label class="bk-label" for="bp-'+oid+'">Phone (optional)</label><input class="bk-input" type="tel" id="bp-'+oid+'" placeholder="(910) 555-0100" autocomplete="tel"/></div>';
+  h+='<div class="bk-field"><label class="bk-label" for="bs-'+oid+'">Party Size</label><select class="bk-input" id="bs-'+oid+'" onchange="updTotal(\''+oid+'\')">';
+  for(var g=1;g<=8;g++){h+='<option value="'+g+'">'+g+' Guest'+(g>1?'s':'')+'</option>';}
+  h+='</select></div>';
+  h+='</div>';
+  h+='<div class="bk-row full"><div class="bk-field"><label class="bk-label" for="bo-'+oid+'">Notes for Your Guide (optional)</label><textarea class="bk-input" id="bo-'+oid+'" placeholder="Anything we should know? Mobility needs, celebrations, questions"></textarea></div></div>';
+  h+='<div class="dep-row"><div><div class="dep-lbl">Total: <span id="bqty-'+oid+'">1 guest</span></div><div class="dep-note">Includes 7% NC sales tax · Paid securely via Stripe</div></div><div class="dep-amt" id="btot-'+oid+'">'+esc(op.price)+'</div></div>';
+  h+='<p class="bk-legal">By booking through ShoreList you acknowledge activities involve inherent risks and agree to our <a href="/legal#risk">Terms and Assumption of Risk</a>.</p>';
+  h+='<div class="bk-err" id="berr-'+oid+'" role="alert"></div>';
+  h+='<div class="bk-acts"><button type="button" class="btn-sub" id="bb-'+oid+'" onclick="doBook(\''+oid+'\')">Confirm and Pay '+esc(op.price)+'</button></div>';
+  h+='</div>';
+  return h;
+}
+function openTourBook(){
+  var id=document.body.getAttribute('data-tour-page')||'';
+  var form=document.getElementById('bf-'+id);
+  var panel=document.getElementById('tour-book');
+  if(form){
+    form.classList.add('open');
+    if(!CS[id]){var op=getOp(id); if(op) calInit(id,op.schedule);}
+    updTotal(id);
+  }
+  if(panel) panel.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function renderTourPage(){
+  var id=document.body.getAttribute('data-tour-page')||'';
+  var mount=document.getElementById('tour-book-form');
+  if(!id||!mount) return;
+  window.__CAT='walking-tours';
+  var op=getOp(id);
+  if(!op||!op.live){
+    mount.innerHTML='<p>This walk is not open for booking. <a href="/waitlist">Join the waitlist</a>.</p>';
+    return;
+  }
+  mount.innerHTML=tourBookForm(op);
+  calInit(id,op.schedule);
+  updTotal(id);
+  var openers=document.querySelectorAll('[data-tour-book]');
+  for(var i=0;i<openers.length;i++) openers[i].addEventListener('click',function(e){e.preventDefault();openTourBook();});
+  var bar=document.getElementById('tour-book-bar');
+  var panel=document.getElementById('tour-book');
+  if(bar&&panel&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      var vis=entries[0]&&entries[0].isIntersecting;
+      bar.hidden=!!vis;
+      bar.setAttribute('aria-hidden',vis?'true':'false');
+    },{threshold:0.15});
+    io.observe(panel);
+  }
+}
 function startPage(){
   OPS_READY.then(function(){
+    if(document.body.getAttribute('data-tour-page')){
+      renderTourPage();
+      if(OPS_FAILED){var mount=document.getElementById('tour-book-form');if(mount)mount.insertAdjacentHTML('afterbegin','<p role="alert">We could not load the booking calendar just now. Please refresh the page to try again.</p>');}
+      return;
+    }
     renderPage();
     var want=new URLSearchParams(window.location.search).get('tour')||'';
     if(/^[a-z0-9-]+$/.test(want)&&document.getElementById('bf-'+want))toggleBook(want);
