@@ -296,7 +296,7 @@
     beachResult.innerHTML = '<a href="/wilmington-weather">Weather and tides</a>';
     if (beachBtn) beachBtn.hidden = true;
     var badge = d.querySelector('[data-badge="beach"]');
-    if (badge) badge.textContent = air;
+    if (badge) badge.textContent = 'Air ' + air;
   }
   if (beachBtn && beachResult) {
     beachBtn.addEventListener('click', function () { readBeach(true); });

@@ -1,6 +1,6 @@
 # Homepage hero photo options
 
-Checked December 29, 2026. Each photograph below is a real frame. Unsplash License and Pexels License both allow commercial use and do not require visible attribution.
+Checked December 29, 2026, against the live Unsplash pages. Each photograph below is a real frame. Unsplash License and Pexels License both allow commercial use and do not require visible attribution.
 
 - Unsplash License: https://unsplash.com/license
 - Pexels License: https://www.pexels.com/license/
@@ -13,7 +13,7 @@ The homepage hero uses option 1. The other three are recorded alternatives for R
 - Photographer: Jacob Flora
 - License: Unsplash License
 - Original size: 4032 by 3024
-- Location check: Unsplash places the frame at 23 E Salisbury St, Wrightsville Beach, with coordinates 34.21403833, -77.78807. The frame shows Atlantic surf, the wet sand, and the beach houses along that shore.
+- Location check: the Unsplash page lists 23 E Salisbury St, Wrightsville Beach, United States. The frame shows Atlantic surf, the wet sand, and the beach houses along that shore.
 - Served files: `img/hero/wb-gold-1280.webp`, `img/hero/wb-gold-1600.webp`, `img/hero/wb-gold-1600.avif`, `img/hero/wb-gold-1920.webp`, `img/hero-mobile/wb-gold.webp`, `img/hero-mobile/wb-gold.avif`, `img/hero-mobile/wb-gold-1080.webp`, `img/hero-mobile/wb-gold-1080.avif`
 - Crops: desktop is a 16:9 frame that keeps the shoreline and houses. Mobile is a 9:16 frame shifted toward the houses and the wash.
 
@@ -23,7 +23,8 @@ The homepage hero uses option 1. The other three are recorded alternatives for R
 - Photographer: Avery Cocozziello
 - License: Unsplash License
 - Original size: 5810 by 3873
-- Location check: Unsplash location is Wrightsville Beach, NC, coordinates 34.208504, -77.796371. The frame shows the beach, the wash, and houses along the shore at sunset.
+- Location check: the Unsplash page lists Wrightsville Beach, NC, USA. The frame shows the beach, the wash, and houses along the shore at sunset.
+- Card use: `img/home/wb-sunset-card.webp` is a 960 by 600 crop of this frame, used on the Beaches tile and the Wrightsville Beach guide card.
 
 ## Option 3. Wrightsville Beach spring sunrise
 
@@ -31,7 +32,8 @@ The homepage hero uses option 1. The other three are recorded alternatives for R
 - Photographer: Avery Cocozziello
 - License: Unsplash License
 - Original size: 4000 by 6000
-- Location check: Unsplash description reads "Beautiful spring sunrise at Wrightsville Beach in North Carolina." Location is Wrightsville Beach, NC, coordinates 34.208504, -77.796371. The frame shows sunrise color on the surf and wet sand.
+- Location check: the Unsplash page description reads "Beautiful spring sunrise at Wrightsville Beach in North Carolina." Location is Wrightsville Beach, NC, USA. The frame shows sunrise color on the surf and wet sand.
+- Card use: `img/home/wb-sunrise-card.webp` is a 960 by 600 crop of this frame, used on the This Weekend tile and the Beach day card.
 
 ## Option 4. Kure Beach pier from above
 
@@ -39,7 +41,18 @@ The homepage hero uses option 1. The other three are recorded alternatives for R
 - Photographer: Gene Gallin
 - License: Unsplash License
 - Original size: 4032 by 2688
-- Location check: Unsplash location is Kure Beach Pier, Atlantic Avenue, Kure Beach, NC, coordinates 33.997983, -77.905773. The frame shows the pier, the beach, the dune boardwalk, and breaking surf.
+- Location check: the Unsplash page lists Kure Beach Pier, Atlantic Avenue, Kure Beach, NC, USA. The frame shows the pier, the beach, the dune boardwalk, and breaking surf.
+
+## Homepage card photographs
+
+These cards use real frames. Unsplash and Pexels licenses allow commercial use and do not require visible attribution.
+
+- `img/home/wb-sunset-card.webp`: Avery Cocozziello, Wrightsville Beach sunset. https://unsplash.com/photos/silhouette-of-building-on-beach-during-sunset-5TcfiFPnQfw
+- `img/home/wb-sunrise-card.webp`: Avery Cocozziello, Wrightsville Beach spring sunrise. https://unsplash.com/photos/ocean-waves-crashing-on-shore-during-daytime-6EzEQUMF2h4
+- `img/home/wilm-front-card.webp`: Mark Stebnicki, aerial of the Wilmington riverfront. Location field: Wilmington, United States. Pexels License. https://www.pexels.com/photo/aerial-view-of-wilmington-riverfront-skyline-36029477/
+- `img/home/wilm-river-card.webp`: Mark Stebnicki, battleship and river at sunset. Location field: Wilmington, United States. The frame shows the Cape Fear Memorial Bridge and the battleship. Pexels License. https://www.pexels.com/photo/battleship-and-river-at-sunset-36029491/
+- `img/home/cb-harbor-card.webp`: Mark Stebnicki, kayakers at Carolina Beach Harbor. Location field: Carolina Beach, NC, United States. Pexels License. https://www.pexels.com/photo/people-kayaking-near-the-harbor-7410216/
+- `img/home/kure-pier-card.webp` and `img/home/kure-dock-card.webp`: Gene Gallin, aerial of Kure Beach Pier. Location field: Kure Beach Pier, Atlantic Avenue, Kure Beach, NC, USA. Unsplash License. https://unsplash.com/photos/an-aerial-view-of-a-beach-with-a-pier-in-the-background-VWHWRvYRz68
 
 ## Also checked
 
