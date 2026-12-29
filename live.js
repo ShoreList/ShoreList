@@ -4,7 +4,7 @@
   'use strict';
   var d = document, w = window;
   var CFG = w.SHORELIST_LIVE || {};
-  var X_BROADCAST = CFG.xBroadcastUrl || 'https://x.com/i/broadcasts/2brMgBdvQznpKR';
+  var X_BROADCAST = CFG.xBroadcastUrl || 'https://x.com/i/broadcasts/2WXdgRjRkdBWYL';
   var X_PROFILE = CFG.xProfileUrl || 'https://x.com/ShoreListStore';
   var IG_URL = CFG.instagramUrl || 'https://www.instagram.com/shorelist/';
   var YT_CHANNEL = CFG.youtubeChannelUrl || 'https://www.youtube.com/@shorelist';
