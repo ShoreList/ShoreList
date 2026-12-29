@@ -1,21 +1,11 @@
-/* ShoreList Luxe layer: progress bar, first-visit splash, image fade-in, scroll reveal.
+/* ShoreList Luxe layer: progress bar, image fade-in, scroll reveal.
    Everything degrades to the plain page if this script fails. */
 (function(){
   'use strict';
-  var d=document,root=d.documentElement,rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var seen=false;try{seen=sessionStorage.getItem('lx-splash')==='1';}catch(e){}
+  var d=document,rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var isHome=location.pathname==='/'||/\/index(\.html)?$/.test(location.pathname);
-  /* splash: home page, first visit per session, never for reduced motion; auto-clears fast */
-  if(isHome&&!seen&&!rm){
-    var s=d.createElement('div');s.id='lx-splash';s.setAttribute('aria-hidden','true');
-    s.innerHTML='<svg viewBox="0 0 64 64" fill="none" stroke="#D9C7A3" stroke-width="2.2"><circle cx="32" cy="32" r="26"/><path d="M32 6v52M6 32h52" stroke-opacity=".5"/><path d="M32 14l6 18-6 18-6-18z" fill="#B5362F" stroke="none"/></svg><b>Shore<span>List</span></b><i></i>';
-    root.appendChild(s);
-    var gone=function(){s.classList.add('out');setTimeout(function(){s.remove();},800);try{sessionStorage.setItem('lx-splash','1');}catch(e){}};
-    var t0=Date.now();
-    var ready=function(){setTimeout(gone,Math.max(0,900-(Date.now()-t0)));};
-    if(d.readyState==='complete')ready();else addEventListener('load',ready);
-    setTimeout(gone,2600);
-  }
+  /* The flagship homepage keeps the first screen clear, so the compass splash stays off. */
+  if(isHome){try{sessionStorage.setItem('lx-splash','1');}catch(e){}}
   /* navigation progress bar */
   var bar;function mk(){if(!bar){bar=d.createElement('div');bar.id='lx-bar';d.body.appendChild(bar);}return bar;}
   d.addEventListener('click',function(e){

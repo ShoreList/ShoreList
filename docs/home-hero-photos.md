@@ -45,7 +45,7 @@ The homepage hero uses option 1. The other three are recorded alternatives for R
 
 - Pexels 28227099, Kayla Kennada, Wrightsville Beach sunrise over open Atlantic water. Location field: Wrightsville Beach, NC. Strong light, but the frame has no shoreline landmark.
 - Pexels 36029477, Mark Stebnicki, aerial of the Wilmington riverfront. Location field: Wilmington. Daylight, not dusk.
-- Pexels 36029491, Mark Stebnicki, Wilmington river at sunset with the memorial bridge and the battleship. Location field: Wilmington. The bridge is visible in the frame.
+- Pexels 36029491, Mark Stebnicki, Wilmington river at sunset with the memorial bridge and the battleship. Location field: Wilmington. License: Pexels License. The frame is a quiet winter dusk, with a wide gray river and the battleship small in the distance, so it was not chosen for the first screen.
 - Pexels 36029463, Mark Stebnicki, aerial marsh and waterway near Wrightsville Beach. Caption names Wrightsville Beach.
 
 ## Rejected

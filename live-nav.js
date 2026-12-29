@@ -74,6 +74,7 @@
   }
 
   function boot() {
+    if (d.body && d.body.classList.contains('home')) return;
     scan();
     if ('MutationObserver' in window) {
       var t = 0;

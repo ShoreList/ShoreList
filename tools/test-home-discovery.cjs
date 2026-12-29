@@ -68,7 +68,7 @@ test('Homepage keeps a clean header, destination gateway and live hub', () => {
   assert.match(html, /id="home-search-open"/);
   assert.match(html, /id="home-search"/);
   assert.match(html, /aria-modal="true"/);
-  assert.match(html, /Listing images and current catalog prices/);
+  assert.match(html, /Crewnecks, prints, and gifts from Wilmington and the beaches/);
   assert.match(html, /Listing image of the Wrightsville Beach Crewneck, Sloop Embroidery/);
   assert.doesNotMatch(html, /Studio photographs|Studio photo of|Instant email/);
   assert.match(html, /Delivered by email/);
