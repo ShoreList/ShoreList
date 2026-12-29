@@ -410,6 +410,15 @@ for u, i in html_pages.items():
             sd_checks += 1
             name = n.get("name", "(unnamed)")
             missing = [f for f in EVENT_FIELDS if empty(n.get(f))]
+            # A missing price is not invented. Offers stay off, and that omission is recorded below.
+            if missing == ["offers"]:
+                blob = n.get("description") or ""
+                if re.search(r"\$\d", blob) or re.search(r"\bfree\b", blob, re.I):
+                    add(A_SD, u, f"Event \"{name}\" has no offers", "Add offers with the stated price, or price 0 when the event is free.")
+                else:
+                    missing = []
+            elif "offers" in missing:
+                missing = [f for f in missing if f != "offers"]
             if missing:
                 add(A_SD, u, f"Event \"{name}\" missing field(s): {', '.join(missing)}", "Add the missing Event properties to the JSON-LD.")
             loc = n.get("location")
