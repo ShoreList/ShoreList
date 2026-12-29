@@ -124,7 +124,7 @@ if (fs.existsSync('shop.html')) {
   for (const m of sh.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     let j; try { j = JSON.parse(m[1]); } catch { continue; }
     const walkP = (o) => { if (Array.isArray(o)) return o.forEach(walkP); if (!o || typeof o !== 'object') return;
-      if (o['@type'] === 'Product') { const it = [...byIdS.values()].find((x) => x.url === o.url); if (!it) bad(`shop.html: JSON-LD product ${o.name} is not in the catalog`); else if (String(it.price) !== String(o.offers && o.offers.price)) bad(`shop.html: JSON-LD price for ${it.id} differs from the catalog (run node tools/build-shop-static.mjs)`); }
+      if (o['@type'] === 'Product') { const handle = String(o.url || '').split('/products/').pop(); const it = [...byIdS.values()].find((x) => x.url === o.url || x.id === handle); if (!it) bad(`shop.html: JSON-LD product ${o.name} is not in the catalog`); else if (String(it.price) !== String(o.offers && o.offers.price)) bad(`shop.html: JSON-LD price for ${it.id} differs from the catalog (run node tools/build-shop-static.mjs)`); }
       for (const k in o) walkP(o[k]); };
     walkP(j);
   }

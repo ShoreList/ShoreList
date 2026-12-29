@@ -1,7 +1,7 @@
 // Writes one ShoreList page per Shopify catalog product at /shop/products/<handle>.
 // Also writes the Gear and Home pieces (shop-beach-house.json): unbranded supplier pieces, picked by ShoreList, that check
 // out in the same bag, with the maker named as the brand and no made-to-order or town copy. Their structured data has no
-// availability (the maker's stock is not verified here) and offerCount is the listing's real variant count.
+// availability from shop-variants.json (Shopify available flags) and offerCount is the listing's real variant count.
 // Canonical is this site, not the Shopify product URL. Run: node tools/build-product-pages.mjs
 import { sharpenHtml } from './sharpen-images.mjs';
 import fs from 'node:fs';
@@ -91,10 +91,12 @@ function page(i) {
   const canon = `${SITE}/shop/products/${handle}`;
   const price = Number(i.price);
   const from = !!i.from;
+  const houseRows = i.house && Array.isArray(variants[handle]?.variants) ? variants[handle].variants : [];
+  const houseAvail = houseRows.length ? (houseRows.some((v) => v && v.available) ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock') : '';
   const offer = i.house
     ? (from
-      ? aggregateOffer(i, { book: variants, url: canon, offerCount: i.variantCount || 1 })
-      : { '@type': 'Offer', priceCurrency: 'USD', price, url: canon })
+      ? aggregateOffer(i, { book: variants, url: canon, offerCount: i.variantCount || 1, availability: houseAvail || undefined })
+      : Object.assign({ '@type': 'Offer', priceCurrency: 'USD', price, url: canon }, houseAvail ? { availability: houseAvail } : {}))
     : from
       ? aggregateOffer(i, { book: variants, url: canon, offerCount: 1, availability: 'https://schema.org/InStock' })
       : { '@type': 'Offer', priceCurrency: 'USD', price, availability: 'https://schema.org/InStock', url: canon };
