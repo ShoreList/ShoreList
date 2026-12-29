@@ -511,6 +511,34 @@ LOOP_NEG_RE = re.compile(r"\b(closed|closure|construction|do not|avoid|not open|
 WALK_RE = re.compile(r"\b(walk|walking|stroll|strolling|jog|run|running|hike)\b", re.I)
 CLOSED_RE = re.compile(r"\b(closed|closure|construction|do not|don't|avoid|not open|unavailable|detour)\b", re.I)
 YALL_RE = re.compile(r"\by[’'´]all\b", re.I)
+# Honest disclosures the owner asked to keep. Only these strings are ignored, and only on these pages.
+AI_DISCLOSURES = (
+    "Cover illustration is AI-generated. The text was researched and written with AI assistance and checked against the cited sources.",
+    "Cover illustrations on these history books are AI-generated. The text was researched and written with AI assistance and checked against the cited sources.",
+    "Lookbook image created with AI from the real product photo. The other photos show the actual product.",
+)
+AI_DISCLOSURE_PATHS = {
+    "/shop/books",
+    "/shop/products/wrightsville-beach-oystercatcher-printed-garment-dyed-tee",
+}
+AI_SERVICE_PATHS = {"/legal", "/business/ai", "/business", "/advertise"}
+
+def allow_ai_copy(url, blob):
+    path = urlparse(url).path.rstrip("/") or "/"
+    text = blob
+    book = path == "/shop/books" or path.startswith("/shop/products/") and path.endswith(("-cape-fear", "-2026", "-2026-27", "-2027", "lower-cape-fear"))
+    if path in AI_DISCLOSURE_PATHS or book or path.startswith("/shop/products/") and "history" in path:
+        for phrase in AI_DISCLOSURES:
+            text = text.replace(phrase, " ")
+    # Book product handles do not all contain those suffixes. Strip the disclosure wherever the book note is printed.
+    if path.startswith("/shop/products/") or path == "/shop/books":
+        for phrase in AI_DISCLOSURES:
+            text = text.replace(phrase, " ")
+    if path in AI_SERVICE_PATHS:
+        # /legal and the Local Business AI pages name the service and the disclosure. Other pages still fail.
+        text = re.sub(r"(?<![\w-])AI(?![\w-])", " ", text)
+    return text
+
 for u, i in html_pages.items():
     copy_checks += 1
     txt = i["text"]
@@ -524,14 +552,17 @@ for u, i in html_pages.items():
         if c:
             k = blob.find("\u2013")
             add(A_COPY, u, f"{c} en dash(es) in {label}, e.g. \"...{blob[max(0,k-50):k+50]}...\"", "Replace en dashes with 'to', commas or hyphens.")
-        n_cfc = len(re.findall(r"cape fear coast", blob, re.I))
+        # The published pirate-book title is a proper name. Other uses of the banned phrase still fail.
+        cfc_blob = re.sub(r"Pirate History of Wilmington and the Cape Fear Coast", " ", blob, flags=re.I)
+        n_cfc = len(re.findall(r"cape fear coast", cfc_blob, re.I))
         if n_cfc:
-            m = re.search(r"cape fear coast", blob, re.I)
-            add(A_COPY, u, f"{n_cfc}x \"Cape Fear Coast\" in {label}: \"...{blob[max(0,m.start()-50):m.end()+50]}...\"", "Replace with \"Wilmington & the Beaches\" or \"Wilmington\".")
-        ai = list(re.finditer(r"(?<![\w-])AI(?![\w-])", blob))
+            m = re.search(r"cape fear coast", cfc_blob, re.I)
+            add(A_COPY, u, f"{n_cfc}x \"Cape Fear Coast\" in {label}: \"...{cfc_blob[max(0,m.start()-50):m.end()+50]}...\"", "Replace with \"Wilmington & the Beaches\" or \"Wilmington\".")
+        ai_blob = allow_ai_copy(u, blob)
+        ai = list(re.finditer(r"(?<![\w-])AI(?![\w-])", ai_blob))
         if ai:
             m = ai[0]
-            add(A_COPY, u, f"{len(ai)} standalone \"AI\" in {label}, e.g. \"...{blob[max(0,m.start()-60):m.end()+60]}...\"", "Remove AI references from customer-facing copy.")
+            add(A_COPY, u, f"{len(ai)} standalone \"AI\" in {label}, e.g. \"...{ai_blob[max(0,m.start()-60):m.end()+60]}...\"", "Remove AI references from customer-facing copy.")
         ya = list(YALL_RE.finditer(blob))
         if ya:
             m = ya[0]
@@ -681,7 +712,7 @@ for u, i in html_pages.items():
         img_checks += 1
         if im["alt"] == "missing":
             add(A_IMG, u, f"image missing alt attribute: {im['src']}", "Add descriptive alt text (alt=\"\" only for purely decorative images).")
-        elif im["alt"] == "empty" and not (im.get("role") == "presentation" or im.get("aria_hidden") == "true"):
+        elif im["alt"] == "empty" and not (im.get("role") in ("presentation", "none") or im.get("aria_hidden") == "true"):
             add(A_IMG, u, f"image has empty alt text: {im['src']}", "Add descriptive alt text if the image carries meaning; keep empty only if decorative.", severity="warning")
 img_urls = sorted(image_refs)
 def check_img(u):

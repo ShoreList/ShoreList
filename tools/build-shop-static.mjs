@@ -40,7 +40,14 @@ const collections = BLOCKS.filter((b) => cat.collections.some((c) => c.id === b.
     const href = booksPage ? '/shop/books' : `/shop?collection=${esc(b.id)}#results`;
     const coll = booksPage ? '' : ` data-coll="${esc(b.id)}"`;
     const go = booksPage ? 'Shop the books' : 'View the collection';
-    return `<a class="cblock${k === 0 ? ' wide' : ''}" href="${href}"${coll}><div class="cp">${img ? `<img src="${esc(sized(img.replace(/_1920x(\.\w+)$/, k === 0 ? '_1280x$1' : '_960x$1'), k === 0 ? 1280 : 960))}" alt="" loading="lazy" decoding="async" width="1200" height="${k === 0 ? 514 : 900}"/>` : ''}</div><h3>${esc(c.name)}</h3><p>${esc(b.line)}</p><span class="go">${go}</span></a>`;
+    const COVER_ALT = {
+      'local-icons': 'Sage crewneck sweatshirt with a small brown pelican and the letters CB',
+      'shore-gear': 'Cream canvas tote with navy handles and a painted live oak with Spanish moss',
+      landmarks: 'Framed print of a live oak labeled Wrightsville Beach and Wilmington, North Carolina',
+      books: 'Pirate history book cover beside open pages, with a sailing ship on the cover',
+    };
+    const coverAlt = COVER_ALT[b.id] || String(c.name || 'Shop collection');
+    return `<a class="cblock${k === 0 ? ' wide' : ''}" href="${href}"${coll}><div class="cp">${img ? `<img src="${esc(sized(img.replace(/_1920x(\.\w+)$/, k === 0 ? '_1280x$1' : '_960x$1'), k === 0 ? 1280 : 960))}" alt="${esc(coverAlt)}" loading="lazy" decoding="async" width="1200" height="${k === 0 ? 514 : 900}"/>` : ''}</div><h3>${esc(c.name)}</h3><p>${esc(b.line)}</p><span class="go">${go}</span></a>`;
   });
 // Gear and Home (store two): unbranded supplier pieces kept out of items[] (see tools/ingest-shopify-products.mjs), picked by
 // ShoreList. Shown as its own section on /shop after the Originals, never as an Originals collection tile.
