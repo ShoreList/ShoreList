@@ -31,6 +31,11 @@ for (const [slug, arr] of Object.entries(ctx.OPS)) {
 }
 const pages = [
   ['Things to do in Wilmington, NC', 'Every tour, activity and rental category for Wilmington and the beaches', '/things-to-do', 'things to do activities tours attractions what to do'],
+  ['Wilmington work trip', 'What to do after work in downtown Wilmington', '/wilmington-nc-work-trip', 'work trip business travel after work downtown'],
+  ['Wilmington vacation', 'A 3-day Wilmington vacation plan', '/wilmington-nc-vacation', 'vacation itinerary beaches trip'],
+  ['Things to do in Wilmington for locals', 'Local events, free walks, dogs, running and biking', '/wilmington-nc-for-locals', 'locals residents dog running biking'],
+  ['Things to do in Wilmington with kids', 'Family museums, parks and beach facilities', '/things-to-do-with-kids', 'kids family children museum beach'],
+  ['Date night in Wilmington', 'Couples evenings, Shore Picks, cruises and ghost tours', '/date-night-wilmington-nc', 'date night couples romantic dinner'],
   ['Where to stay in Wilmington, NC', 'Choosing between downtown, Wrightsville Beach, Carolina Beach, Kure Beach and midtown', '/where-to-stay', 'hotels lodging stay resort rental inn bed breakfast oceanfront riverfront accommodation'],
   ['Wilmington events this weekend', 'What is on this Friday to Sunday', '/events/this-weekend', 'weekend events tonight saturday sunday friday'],
   ['Wrightsville Beach events', 'Upcoming events on the island', '/events/wrightsville-beach', 'wrightsville events flotilla'],
