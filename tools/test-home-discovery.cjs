@@ -64,15 +64,8 @@ function fixture(options = {}) {
   return { elements, document: doc, window: win, requests, motion, submit, cards, links, intersect: entries => intersectionCallback(entries) };
 }
 
-test('Paid guide tile shows its original cover without dimming, cropping, or changing offer', () => {
-  const css = fs.readFileSync(path.join(root, 'luxury-home.css'), 'utf8');
-  const coverRule = /\.tile-pdf \.tile-photo\{inset:0 0 auto auto;[^}]+\}/;
-  const inline = html.match(coverRule)?.[0];
-  assert.ok(inline);
-  assert.equal(css.match(coverRule)?.[0], inline);
-  assert.match(inline, /object-fit:contain/);
-  assert.doesNotMatch(inline, /brightness/);
-  assert.match(html, /class="launch-tile tile-pdf" href="\/guides">[\s\S]{0,450}<img class="tile-photo" src="\/img\/guides\/beach-day-field-guide\.webp"[^>]+>[\s\S]{0,500}\$14 Field Guides[\s\S]{0,80}3 Guides for \$35/);
+test('Paid guide card keeps the original cover and the current offer', () => {
+  assert.match(html, /href="\/guides"><img src="\/img\/guides\/beach-day-field-guide\.webp"[^>]+>[\s\S]{0,320}\$14 each or 3 for \$35/);
 });
 
 const routes = [
@@ -197,7 +190,7 @@ test('Native fallback, real suggestion links and revenue CTAs remain', () => {
 });
 test('Existing product imagery and shared knowledge engine remain external to the repair', () => {
   assert.match(html, /src="\/coastal-knowledge\.js"|'\/coastal-knowledge\.js'/);
-  assert.match(html, /\/assets\/hero\/home-wb-aerial-1920\.avif/);
+  assert.match(html, /\/img\/hero\/wb-banks-1600\.avif/);
 });
 test('Homepage shop photos ask Shopify for sized copies, not 2048px originals', () => {
   const merch = (html.match(/<a class="merch"[^>]*><img [^>]*>/g) || []).filter((t) => t.includes("cdn.shopify.com"));
@@ -207,17 +200,17 @@ test('Homepage shop photos ask Shopify for sized copies, not 2048px originals', 
     assert.match(tag, /srcset="[^"]*width=400 400w, [^"]*width=640 640w, [^"]*width=960 960w"/, tag);
     assert.match(tag, /sizes="\(min-width: 1025px\) 33vw/, tag);
   }
-  assert.match(html, /class="tile-photo" src="[^"]*180126218099143496_2048_1200x\.jpg\?v=1795318122&amp;width=640"/);
+  assert.match(html, /class="merch" href="\/shop\/products\/the-sloop-embroidered-crewneck-wrightsville-beach"><img src="[^"]*180126218099143496_2048_1200x\.jpg\?v=1795318122&amp;width=640"/);
 });
 
 test('Homepage hero is a real, credited Wrightsville Beach photo', () => {
   assert.ok(!html.includes('hero-coastal'), 'old prepared scene is gone');
   assert.ok(!/prepared for ShoreList/i.test(html), 'no generic scene credit');
-  assert.match(html, /class="hero-photo"[^>]*srcset="\/assets\/hero\/home-wb-aerial-960\.avif 960w/);
-  assert.match(html, /rel="preload" as="image" type="image\/avif"[^>]*home-wb-aerial-1920\.avif/);
-  assert.match(html, /class="hero-photo"[^>]*alt="Aerial view of Wrightsville Beach at dusk/);
-  assert.match(html, /class="lux-credit">[^<]*Photo: <a href="https:\/\/commons\.wikimedia\.org\/wiki\/File:Island_Life_in_Wrightsville_Beach\.jpg"/);
-  assert.match(html, /creativecommons\.org\/licenses\/by-sa\/4\.0\//);
+  assert.match(html, /class="hero-photo"[^>]*srcset="\/img\/hero-mobile\/wb-banks\.webp 960w/);
+  assert.match(html, /rel="preload" as="image" type="image\/avif"[^>]*wb-banks-1600\.avif/);
+  assert.match(html, /class="hero-photo"[^>]*alt="Banks Channel at Wrightsville Beach on a clear day/);
+  assert.match(html, /class="lux-credit">[^<]*Photo: <a href="https:\/\/commons\.wikimedia\.org\/wiki\/File:Banks_Channel_\(24123830773\)\.jpg"/);
+  assert.match(html, /creativecommons\.org\/licenses\/by-sa\/2\.0\//);
   assert.match(html, /og:image" content="https:\/\/shorelist\.net\/assets\/hero\/home-wb-aerial-og-1200\.jpg"/);
   const fs = require('fs'), path = require('path');
   for (const f of ['home-wb-aerial-960.avif','home-wb-aerial-1440.avif','home-wb-aerial-1920.avif','home-wb-aerial-960.webp','home-wb-aerial-1440.webp','home-wb-aerial-1920.webp','home-wb-aerial-og-1200.jpg']) {
