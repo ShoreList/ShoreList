@@ -195,7 +195,7 @@ function page(hub, entries) {
     + '<p class="gh-empty" id="guide-none" hidden>Nothing in this guide matches that filter.</p>';
   const ld = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: copy.h1, url: SITE + '/guide/' + hub, isPartOf: { '@type': 'WebSite', name: 'ShoreList', url: SITE + '/' } };
   const og = photo ? photo.src : '/img/hero/riverwalk-bridge-1080.webp';
-  return '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+  return '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="google-site-verification" content="3JjpZAoyT4PeULTXMoVbipWnRfQvZCUpEgURuR2lMWg" />\n'
     + '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
     + '<title>' + esc(copy.title) + '</title>\n'
     + '<meta name="description" content="' + esc(copy.desc) + '">\n'
@@ -240,7 +240,7 @@ function indexPage(counts) {
     'Stay and play covers where to stay, bookable experiences, and the trip planner. Dates and hours on a card are only as current as the Dec. 3 reading. Use the source link when you need the organizer\'s own page. The Wilmington Riverwalk, Airlie Gardens, and Carolina Beach State Park already have their own guides beside these chapters. Filters on a chapter narrow that same checked list by category and by town.',
   ];
   const ld = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Explore Wilmington', url: SITE + '/guide', isPartOf: { '@type': 'WebSite', name: 'ShoreList', url: SITE + '/' } };
-  return '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+  return '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="google-site-verification" content="3JjpZAoyT4PeULTXMoVbipWnRfQvZCUpEgURuR2lMWg" />\n'
     + '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
     + '<title>Explore Wilmington | ShoreList Guides</title>\n'
     + '<meta name="description" content="ShoreList guides for Wilmington, NC: boat rentals, events, beaches, kids and families, and things to do, checked Dec. 3, 2026.">\n'

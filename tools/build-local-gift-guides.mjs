@@ -145,6 +145,7 @@ function page({ slug, title, desc, eye, h1, lede, body, products }) {
 <html lang="en">
 <head>
 <meta charset="UTF-8"/>
+<meta name="google-site-verification" content="3JjpZAoyT4PeULTXMoVbipWnRfQvZCUpEgURuR2lMWg" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
 <meta name="theme-color" content="#0E1F33"/>
 <meta name="robots" content="index,follow"/>

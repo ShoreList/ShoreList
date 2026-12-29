@@ -19,8 +19,10 @@ const walkHtml = (dir) => {
 };
 walkHtml('.');
 const noindex = new Set(['404.html', 'offline.html', 'dashboard.html', 'success.html', 'guide-success.html', 'goods-success.html']);
+const verificationFiles = new Set(['googlee17bbe714e6fe015.html']);
 
 for (const f of pages) {
+  if (verificationFiles.has(f)) continue;
   const h = fs.readFileSync(f, 'utf8');
   if (/Cape Fear coast/i.test(h)) bad(`${f}: banned phrase "Cape Fear coast"`);
   if (!/<title>[^<]+<\/title>/.test(h)) bad(`${f}: missing <title>`);
