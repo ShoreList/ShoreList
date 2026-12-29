@@ -6,7 +6,7 @@ Format: newest first. Each future entry: date, PR or action, what changed, evide
 
 ## 2026-12-29
 
-- Site: restore Google Search Console verification with a sitewide meta tag and the file /googlee17bbe714e6fe015.html. sw.js is sl-v526-2026-12-29. Rollback: revert this commit and bump sw.js.
+- Site: restore Google Search Console verification with a sitewide meta tag and the file /googlee17bbe714e6fe015.html. The ShoreList Live X broadcast URL is https://x.com/i/broadcasts/2WXdgRjRkdBWYL, set in live-config.js. sw.js is sl-v526-2026-12-29. Rollback: revert this commit and bump sw.js.
 
 ## 2026-12-28
 

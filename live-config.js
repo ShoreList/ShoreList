@@ -1,6 +1,6 @@
 /* Swap xBroadcastUrl for each ShoreList Live broadcast. */
 window.SHORELIST_LIVE = {
-  xBroadcastUrl: 'https://x.com/i/broadcasts/2brMgBdvQznpKR',
+  xBroadcastUrl: 'https://x.com/i/broadcasts/2WXdgRjRkdBWYL',
   xProfileUrl: 'https://x.com/ShoreListStore',
   instagramUrl: 'https://www.instagram.com/shorelist/',
   youtubeChannelUrl: 'https://www.youtube.com/@shorelist',
