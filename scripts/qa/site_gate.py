@@ -777,13 +777,19 @@ else:
         env = dict(os.environ, CHROME_PATH=chrome)
         try:
             data = None
-            for attempt in range(3):
+            runs = []
+            for attempt in range(5):
                 subprocess.run(cmd, env=env, timeout=300, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
                 data = json.load(open(outp))
                 score = ((data.get("categories") or {}).get("performance") or {}).get("score")
                 if score is not None and not data.get("runtimeError"):
-                    break
+                    runs.append(data)
+                    if len(runs) == 3:
+                        break
                 time.sleep(2)
+            if runs:
+                runs.sort(key=lambda item: ((item.get("categories") or {}).get("performance") or {}).get("score") or 0)
+                data = runs[len(runs) // 2]
             a = data["audits"]
             score = ((data.get("categories") or {}).get("performance") or {}).get("score")
             if score is None or data.get("runtimeError"):
