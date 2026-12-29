@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<meta name="theme-color" content="#0E1F33"/>
+<meta name="robots" content="index,follow"/>
+<link rel="canonical" href="https://shorelist.net/live"/>
+<title>ShoreList Live for Wilmington, NC</title>
+<meta name="description" content="Watch ShoreList Live for Wilmington and the beaches. Meet the coastal hosts, play local trivia, copy chat commands, and check weather, tides and events."/>
+<meta property="og:title" content="ShoreList Live for Wilmington, NC"/>
+<meta property="og:description" content="The ShoreList Live desk for Wilmington and the beaches: watch tonight, meet the wildlife hosts, play trivia, and copy live chat commands."/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://shorelist.net/live"/>
+<meta property="og:image" content="https://shorelist.net/assets/hero/home-wb-aerial-og-1200.jpg"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="Aerial view of Wrightsville Beach at dusk, with Banks Channel, the docks and the marsh"/>
+<meta property="og:site_name" content="ShoreList"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:image" content="https://shorelist.net/assets/hero/home-wb-aerial-og-1200.jpg"/>
+<meta name="twitter:image:alt" content="Aerial view of Wrightsville Beach at dusk, with Banks Channel, the docks and the marsh"/>
+<link rel="icon" href="/favicon.ico"/>
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"/>
+<link rel="manifest" href="/manifest.webmanifest"/>
+<link rel="preconnect" href="https://api.open-meteo.com" crossorigin/>
+<link rel="preconnect" href="https://api.tidesandcurrents.noaa.gov" crossorigin/>
+<link rel="preload" as="image" type="image/webp" href="/assets/hero/home-wb-aerial-1440.webp"/>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/dm-sans-400-latin.woff2" crossorigin/>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/libre-caslon-display-400-latin.woff2" crossorigin/>
+<style id="site-fonts">@font-face{font-family:"DM Sans";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/dm-sans-400-latin.woff2") format("woff2")}@font-face{font-family:"DM Sans";font-style:normal;font-weight:500;font-display:swap;src:url("/fonts/dm-sans-500-latin.woff2") format("woff2")}@font-face{font-family:"Libre Caslon Display";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/libre-caslon-display-400-latin.woff2") format("woff2")}@font-face{font-family:"DM Mono";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/dm-mono-400-latin.woff2") format("woff2")}</style>
+<link rel="stylesheet" href="/live.css"/>
+<link rel="stylesheet" href="/site-navigation.css"/>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"ShoreList Live for Wilmington, NC","url":"https://shorelist.net/live","description":"Watch ShoreList Live for Wilmington and the beaches. Meet the coastal hosts, play local trivia, and copy chat commands.","publisher":{"@type":"Organization","@id":"https://shorelist.net/#org","name":"ShoreList","url":"https://shorelist.net/"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ShoreList","item":"https://shorelist.net/"},{"@type":"ListItem","position":2,"name":"ShoreList Live","item":"https://shorelist.net/live"}]}}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="lv-nav">
+  <a class="lv-logo" href="/" aria-label="ShoreList home">Shore<span>List</span></a>
+  <nav class="lv-nav-links" aria-label="Primary">
+    <a href="/events">Events</a>
+    <a href="/things-to-do">Things to do</a>
+    <a href="/shop">Shop</a>
+    <a class="sl-live-link" href="/live" aria-current="page"><i aria-hidden="true"></i>Live</a>
+  </nav>
+</header>
+<main id="main">
+  <section class="lv-hero" aria-labelledby="lvTitle">
+    <img class="lv-hero-photo" src="/assets/hero/home-wb-aerial-1440.webp" alt="Aerial view of Wrightsville Beach at dusk, with Banks Channel, the docks and the marsh" width="1440" height="810"/>
+    <div class="lv-wrap">
+      <p class="lv-kicker"><i aria-hidden="true"></i> ShoreList Live · Wilmington and the beaches</p>
+      <h1 id="lvTitle">ShoreList Live</h1>
+      <p class="lv-lead">Live from downtown Wilmington, Wrightsville Beach, Carolina Beach and Kure Beach. Use it for a vacation, a work trip, a family visit, or a night out close to home.</p>
+      <p class="lv-hero-cta"><a class="lv-btn lv-btn-fill" id="lvHeroWatch" href="https://x.com/i/broadcasts/2brMgBdvQznpKR" target="_blank" rel="noopener noreferrer">Live now on X</a></p>
+      <div class="lv-tele" aria-live="polite">
+        <div><small>Wilmington weather</small><b id="lvWx">Waiting for reading</b><span id="lvWind">Wind pending</span></div>
+        <div><small>Wrightsville tide</small><b id="lvTide">Waiting for reading</b><span id="lvTideSrc">NOAA station 8658163</span></div>
+        <div><small>Masonboro marine</small><b id="lvBuoy">Waiting for reading</b><span id="lvWater">Water temp pending</span></div>
+        <div><small>Desk clock</small><b id="lvClock">Eastern Time</b><span id="lvYtState">Live now on X</span></div>
+      </div>
+      <p class="lv-src">Weather and marine numbers are estimates from Open-Meteo. Tide and water temperature come from NOAA station 8658163 at Wrightsville Beach. These are not official lifeguard flags. <span id="lvWxSrc"></span> <a href="/wilmington-weather">Full beach report</a></p>
+    </div>
+  </section>
+
+  <section class="lv-sec" aria-labelledby="lvNowTitle">
+    <div class="lv-wrap">
+      <h2 id="lvNowTitle">Right now on the coast</h2>
+      <p class="lv-intro">Weather, tide and surf estimates for each area, plus tonight's top dated event when the calendar has one. These are not official lifeguard flags.</p>
+      <div class="lv-now" id="lvNow" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="lv-sec" aria-labelledby="lvPlanTitle">
+    <div class="lv-wrap">
+      <h2 id="lvPlanTitle">Plan your coast</h2>
+      <p class="lv-intro">Choose where you are headed and why you are here. The cards re-rank from ShoreList pages, the events feed, bookable tours, Shore Picks and the shop.</p>
+      <div class="lv-plan">
+        <div>
+          <p class="lv-plan-label" id="lvAreaLabel">Area</p>
+          <div class="lv-filters" id="lvAreas" role="group" aria-labelledby="lvAreaLabel"></div>
+        </div>
+        <div>
+          <p class="lv-plan-label" id="lvTripLabel">Who you are</p>
+          <div class="lv-filters" id="lvTrips" role="group" aria-labelledby="lvTripLabel"></div>
+        </div>
+        <p class="lv-share" id="lvShareNote">This plan stays in the page link so you can share it.</p>
+        <div class="lv-cards" id="lvPlanCards"></div>
+      </div>
+      <h3 class="lv-ask-title" id="lvAskTitle">Ask the hosts</h3>
+      <p class="lv-intro">Tap a question to copy it for X live chat.</p>
+      <div class="lv-chips" id="lvAskChips"></div>
+    </div>
+  </section>
+
+  <section class="lv-stage-wrap" aria-labelledby="lvStageTitle">
+    <div class="lv-wrap">
+      <h2 id="lvStageTitle">Tonight on the broadcast stage</h2>
+      <p class="lv-intro">ShoreList Live is on X tonight. YouTube takes the stage automatically when that channel goes live. Instagram is a follow link only.</p>
+      <div class="lv-tabs" role="tablist" aria-label="Live platforms">
+        <button type="button" role="tab" data-mode="x" aria-selected="true">Live now on X</button>
+        <button type="button" role="tab" data-mode="instagram" aria-selected="false">Follow on Instagram</button>
+        <button type="button" role="tab" data-mode="youtube" aria-selected="false">YouTube Live</button>
+      </div>
+      <div class="lv-stage" id="lvStage">
+        <div class="lv-watch is-live" id="lvWatch">
+          <p class="lv-eye" id="lvWatchEye">Live now on X</p>
+          <h2 id="lvWatchTitle">ShoreList Live is on now</h2>
+          <p id="lvWatchCopy">The public broadcast is live on X. Open the watch link, then paste commands from the lab below into chat.</p>
+          <div class="lv-actions">
+            <a class="lv-btn lv-btn-fill" id="lvWatchLink" href="https://x.com/i/broadcasts/2brMgBdvQznpKR" target="_blank" rel="noopener noreferrer">Live now on X</a>
+            <a class="lv-btn lv-btn-ghost" id="lvWatchAlt" href="https://x.com/ShoreListStore" target="_blank" rel="noopener noreferrer">@ShoreListStore</a>
+          </div>
+        </div>
+        <div class="lv-fallback" id="lvFallback" hidden>
+          <img src="/img/live/host-shark.webp" alt="Shark host portrait for the Masonboro offshore desk" width="278" height="742"/>
+          <div class="lv-fallback-copy">
+            <p class="lv-eye">YouTube Live standby</p>
+            <h2>The stage is set</h2>
+            <p>YouTube Live opens on this page automatically when the channel goes live. Until then, watch the current broadcast on X.</p>
+            <div class="lv-actions">
+              <a class="lv-btn lv-btn-fill" id="lvYtWatchX" href="https://x.com/i/broadcasts/2brMgBdvQznpKR" target="_blank" rel="noopener noreferrer">Live now on X</a>
+              <a class="lv-btn lv-btn-ghost" href="https://www.youtube.com/@shorelist" target="_blank" rel="noopener noreferrer">YouTube channel</a>
+            </div>
+          </div>
+        </div>
+        <div class="lv-player" id="lvPlayer" hidden>
+          <iframe id="lvFrame" title="ShoreList Live on YouTube" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+      </div>
+      <noscript>
+        <p>JavaScript is off. Watch the current broadcast on <a href="https://x.com/i/broadcasts/2brMgBdvQznpKR">X</a> or <a href="https://x.com/ShoreListStore">@ShoreListStore</a>. Follow <a href="https://www.instagram.com/shorelist/">Instagram @shorelist</a>. YouTube is at <a href="https://www.youtube.com/@shorelist">@shorelist</a>.</p>
+      </noscript>
+    </div>
+  </section>
+
+  <section class="lv-sec" aria-labelledby="lvHostsTitle">
+    <div class="lv-wrap">
+      <h2 id="lvHostsTitle">Meet the coastal hosts</h2>
+      <p class="lv-intro">Osprey covers Wrightsville Beach. Sea Turtle covers the island beaches. Shark covers Masonboro. Seagull covers downtown and the boardwalks. Alligator covers Greenfield Lake and historic Wilmington.</p>
+      <div class="lv-hosts" role="group" aria-label="Coastal hosts">
+        <button class="lv-host" type="button" data-id="osprey" aria-pressed="true"><img src="/img/live/host-osprey.webp" alt="Osprey host portrait for the Wrightsville Beach desk" width="338" height="742"/><span><b>Osprey</b><small>Wrightsville Beach Desk</small></span></button>
+        <button class="lv-host" type="button" data-id="turtle" aria-pressed="false"><img src="/img/live/host-turtle.webp" alt="Sea turtle host portrait for the Wilmington beaches desk" width="340" height="742"/><span><b>Sea Turtle</b><small>Wilmington Beaches</small></span></button>
+        <button class="lv-host" type="button" data-id="shark" aria-pressed="false"><img src="/img/live/host-shark.webp" alt="Shark host portrait for the Masonboro offshore desk" width="278" height="742"/><span><b>Shark</b><small>Masonboro Offshore</small></span></button>
+        <button class="lv-host" type="button" data-id="gull" aria-pressed="false"><img src="/img/live/host-gull.webp" alt="Seagull host portrait for the boardwalk desk" width="308" height="742"/><span><b>Seagull</b><small>Boardwalk Desk</small></span></button>
+        <button class="lv-host" type="button" data-id="gator" aria-pressed="false"><img src="/img/live/host-gator.webp" alt="Alligator host portrait for the Greenfield Lake desk" width="338" height="742"/><span><b>Alligator</b><small>Greenfield Lake</small></span></button>
+      </div>
+      <article class="lv-field" id="lvField">
+        <img id="lvFieldImg" src="/img/live/host-osprey.webp" alt="Osprey host portrait for the Wrightsville Beach desk" width="338" height="742"/>
+        <div>
+          <h3 id="lvFieldName">Osprey</h3>
+          <p class="lv-desk" id="lvFieldDesk">Wrightsville Beach Desk · Surf, tides and inlet scout</p>
+          <p id="lvFieldBio">Osprey watches Wrightsville Beach from above: the strand, Banks Channel and Masonboro Inlet. Ask for the morning surf read, the next tide, and whether the inlet looks busy.</p>
+          <p class="lv-note"><strong>Kid explorer wildlife fact</strong><span id="lvFieldKid">Ospreys hunt fish. You can see them over marsh creeks and the sound side of Wrightsville Beach, hovering, then dropping feet first.</span></p>
+          <p class="lv-note"><strong>Local insider tip</strong><span id="lvFieldAdult">Wrightsville Beach is the closest beach to downtown, about 20 minutes east. Banks Channel is the sheltered water on the sound side, not the ocean under the fishing pier.</span></p>
+          <div class="lv-copyrow">
+            <span class="lv-cmd" id="lvFieldCmd">!osprey  !soar</span>
+            <button class="lv-btn lv-btn-fill" type="button" id="lvCopyHost">Copy command</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="lv-sec" aria-labelledby="lvQuizTitle">
+    <div class="lv-wrap">
+      <h2 id="lvQuizTitle">Wilmington coastal trivia</h2>
+      <p class="lv-intro">Nine local questions for kids and adults. Build a streak and climb from Sandpiper to Harbor Captain.</p>
+      <div class="lv-quiz">
+        <div class="lv-quiz-top">
+          <p id="lvQuizMeta">Question 1 of 9 · Streak 0</p>
+          <p class="lv-rank" id="lvRank">Sandpiper</p>
+        </div>
+        <p class="lv-q" id="lvQ">Which beach is closest to downtown Wilmington?</p>
+        <div class="lv-choices" id="lvChoices"></div>
+        <p class="lv-feedback" id="lvFeedback" aria-live="polite"></p>
+        <div class="lv-quiz-actions">
+          <button class="lv-btn lv-btn-fill" type="button" id="lvNext" hidden>Next question</button>
+          <button class="lv-btn lv-btn-ghost" type="button" id="lvReplay" hidden>Play again</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lv-sec" aria-labelledby="lvLabTitle">
+    <div class="lv-wrap">
+      <h2 id="lvLabTitle">Live command lab</h2>
+      <p class="lv-intro">Tap a command to copy it, then paste it into X, Instagram or YouTube chat.</p>
+      <div class="lv-filters" id="lvFilters" role="group" aria-label="Command groups">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="hosts" aria-pressed="false">Hosts</button>
+        <button type="button" data-filter="actions" aria-pressed="false">Wildlife actions</button>
+        <button type="button" data-filter="intel" aria-pressed="false">Live Wilmington intel</button>
+        <button type="button" data-filter="scenes" aria-pressed="false">Aerial scenes</button>
+        <button type="button" data-filter="games" aria-pressed="false">Live games</button>
+      </div>
+      <div class="lv-chips" id="lvChips"></div>
+      <noscript>
+        <p>Commands: !osprey, !turtle, !shark, !gull, !gator, !soar, !dive, !swim, !glide, !prowl, !weather, !tides, !surf, !events, !tours, !shop, !world wrightsville, !world riverwalk, !trivia, !poll, !rank.</p>
+      </noscript>
+    </div>
+  </section>
+
+  <section class="lv-sec" aria-labelledby="lvStripTitle">
+    <div class="lv-wrap">
+      <h2 id="lvStripTitle">Tonight and tomorrow</h2>
+      <p class="lv-intro">Dated events, walking tours you can book now, and shop pieces already on ShoreList. Confirm times on the listing before you go.</p>
+      <div class="lv-strip">
+        <div class="lv-panel">
+          <h3>Upcoming events</h3>
+          <ul class="lv-list" id="lvEvents"><li><a href="/events">Open the events calendar</a></li></ul>
+          <p class="lv-actions"><a class="lv-btn lv-btn-ghost" href="/events">Full calendar</a></p>
+        </div>
+        <div class="lv-panel">
+          <h3>Book a local tour</h3>
+          <ul class="lv-list" id="lvTours"><li><a href="/things-to-do">Things to do and bookings</a></li></ul>
+          <p class="lv-actions"><a class="lv-btn lv-btn-fill" href="/things-to-do">Book an experience</a></p>
+        </div>
+        <div class="lv-panel">
+          <h3>Coastal gear and gifts</h3>
+          <div class="lv-shop" id="lvShop"><a href="/shop">Open the shop</a></div>
+          <p class="lv-actions"><a class="lv-btn lv-btn-ghost" href="/shop">Shop all</a></p>
+        </div>
+      </div>
+      <p class="lv-closed">Lee's Cut bridge on The Loop at Wrightsville Beach is closed for construction. Do not plan to walk or ride the full Loop until it reopens.</p>
+    </div>
+  </section>
+</main>
+<footer class="lv-foot">
+  <div class="lv-wrap">
+    <div>&copy; 2026 ShoreList LLC · Wilmington, NC and the beaches</div>
+    <div><a href="/wilmington-weather">Weather</a> · <a href="/events">Events</a> · <a href="/shop">Shop</a> · <a href="/legal">Privacy and terms</a></div>
+  </div>
+</footer>
+<div class="lv-toast" id="lvToast" hidden role="status" aria-live="polite"></div>
+<script src="/live-config.js" defer></script>
+<script src="/live.js" defer></script>
+<script src="/live-plan.js" defer></script>
+<script src="/site-navigation.js" defer></script>
+<script src="/live-nav.js" defer></script>
+</body>
+</html>
