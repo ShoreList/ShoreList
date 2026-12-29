@@ -16,6 +16,10 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install requests beautifulsoup4 lxml
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install -g lighthouse@12.2.1
       - name: Wait for production to answer
         run: |
           for i in 1 2 3 4 5 6 7 8 9 10; do

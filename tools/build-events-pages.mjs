@@ -629,7 +629,7 @@ function icsOf(e) {
     ['SUMMARY:' + esc2(e.title), 'LOCATION:' + esc2(e.venue + ', ' + cityOf(e) + ', NC'), 'DESCRIPTION:' + esc2(note), 'URL:' + e.url, 'END:VEVENT', 'END:VCALENDAR']).join('\r\n') + '\r\n';
 }
 // Page <title> stays within 62 characters: full form first, then shorter suffixes, then a clipped event name.
-const TITLE_MAX = 62;
+const TITLE_MAX = 60;
 function titleOf(e) {
   const sufs = [', ' + dateTag(e) + ': ' + cityOf(e) + ', NC | ShoreList', ', ' + dateTag(e) + ' | ShoreList', ' | ShoreList'];
   for (const sx of sufs) if (e.title.length + sx.length <= TITLE_MAX) return e.title + sx;
