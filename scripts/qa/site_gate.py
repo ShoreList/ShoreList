@@ -727,11 +727,22 @@ else:
                "--output=json", "--output-path=" + outp, "--chrome-flags=--headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage"]
         env = dict(os.environ, CHROME_PATH=chrome)
         try:
-            subprocess.run(cmd, env=env, timeout=300, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-            data = json.load(open(outp))
+            data = None
+            for attempt in range(3):
+                subprocess.run(cmd, env=env, timeout=300, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                data = json.load(open(outp))
+                score = ((data.get("categories") or {}).get("performance") or {}).get("score")
+                if score is not None and not data.get("runtimeError"):
+                    break
+                time.sleep(2)
             a = data["audits"]
-            score = data["categories"]["performance"]["score"]
-            rec = {"url": url, "score": round((score or 0) * 100),
+            score = ((data.get("categories") or {}).get("performance") or {}).get("score")
+            if score is None or data.get("runtimeError"):
+                err = data.get("runtimeError") or {}
+                perf["pages"].append({"url": url, "score": None, "error": (err.get("code") or "NO_SCORE") + ": " + str(err.get("message") or "Lighthouse returned no performance score")[:180]})
+                print(f"lighthouse {url}: failed {perf['pages'][-1]['error']}", file=sys.stderr)
+                continue
+            rec = {"url": url, "score": round(score * 100),
                    "fcp": a["first-contentful-paint"].get("displayValue"), "lcp": a["largest-contentful-paint"].get("displayValue"),
                    "tbt": a["total-blocking-time"].get("displayValue"), "cls": a["cumulative-layout-shift"].get("displayValue"),
                    "si": a["speed-index"].get("displayValue"),
@@ -759,7 +770,8 @@ for a in AREAS:
     area_stats[a] = {"checks": checks[a], "errors": len(errs), "warnings": len(warns), "urls_with_errors": len({x["url"] for x in errs})}
 if perf["ran"] and perf["pages"]:
     vals = [p["score"] for p in perf["pages"] if p.get("score") is not None]
-    scores[A_PERF] = int(sum(vals) / len(vals)) if vals else 0
+    # A failed Lighthouse run is not a zero. Leave the area unscored so the compare step fails loudly.
+    scores[A_PERF] = int(sum(vals) / len(vals)) if vals and len(vals) == len(perf["pages"]) else None
 else:
     scores[A_PERF] = None
 
