@@ -75,7 +75,8 @@ function organizerFrom(e) {
 }
 // An event gets its own page only when its source was checked: curated entries need a verified URL, feed entries come straight from an organizer calendar.
 const hasPage = (e) => !!e.verified || e.source !== 'curated';
-const pageUrl = (e) => '/events/' + e.id;
+const slugOf = (e) => String(e.id).toLowerCase();
+const pageUrl = (e) => '/events/' + slugOf(e);
 const CATS = ['Music', 'Arts', 'Holiday', 'Festival', 'Family', 'History', 'Markets', 'Sports', 'Outdoors'];
 const catKey = (c) => (CATS.includes(c) ? c.toLowerCase() : 'other');
 const ico = (n, cls) => '<svg class="' + (cls || 'evi') + '" aria-hidden="true" focusable="false"><use href="#ev-i-' + n + '"/></svg>';
@@ -415,14 +416,15 @@ for (const a of AREAS) {
   }).join('');
   const family = wk.filter((e) => e.cat === 'Family');
   const faq = [
-    ['What is there to do in Wilmington this weekend with kids?', family.length ? 'Family listings in this weekend window: ' + family.map((e) => e.title).join(', ') + '. The kids and families guide is at /guide/kids-families.' : 'No event in this weekend window is tagged Family. The kids and families guide is at /guide/kids-families.'],
+    ['What is there to do in Wilmington this weekend with kids?', family.length ? 'Family listings in this weekend window: ' + family.map((e) => e.title).join(', ') + '. See the kids and families guide.' : 'No event in this weekend window is tagged Family. See the kids and families guide.'],
     ['Where is the weekend list updated?', 'This page lists Friday to Sunday events from organizer pages. The updated line at the top is the build time in Eastern Time.'],
-    ['Are there ShoreList tours this weekend?', tours.length ? 'Yes. ' + tours.map((t) => t.name + ' at ' + t.price).join('; ') + '.' : 'No ShoreList walking tour has a remaining departure in this weekend window. Walking tours are listed at /things-to-do/walking-tours.'],
+    ['Are there ShoreList tours this weekend?', tours.length ? 'Yes. ' + tours.map((t) => t.name + ' at ' + t.price).join('; ') + '.' : 'No ShoreList walking tour has a remaining departure in this weekend window. See the walking tours.'],
     ['What can we do if it rains?', 'See the museums and attractions page for indoor stops, and the Wilmington weather page for the forecast, tides and water temperature.'],
   ];
-  const faqHtml = '<h2>Weekend questions</h2>' + faq.map(([q, a]) => '<h3>' + esc(q) + '</h3><p>' + esc(a) + '</p>').join('');
+  const faqHtml = '<h2>Weekend questions</h2>' + faq.map(([q, a]) => '<h3>' + esc(q) + '</h3><p>' + esc(a) + '</p>').join('')
+    + '<p><a href="/guide/kids-families">Kids and families</a>. <a href="/things-to-do/walking-tours">Walking tours</a>. <a href="/things-to-do/museums">Museums and attractions</a>. <a href="/wilmington-weather">Wilmington weather</a>.</p>';
   const extra = '<p class="ev-updated">Weekend dates: ' + esc(longD(f)) + ' to ' + esc(longD(s)) + ', ' + esc(s.slice(0, 4)) + '. Updated ' + esc(stamp) + ' ET.</p>'
-    + '<p>Forecast, tides and water temperature: <a href="/wilmington-weather">Wilmington weather and beach report</a>.</p>'
+    + '<p>Forecast, tides and water temperature: <a href="/wilmington-weather">Wilmington weather and beach report</a>. Live conditions: <a href="/live">ShoreList Live</a>. Winter plans: <a href="/wilmington-nc-in-winter">Wilmington in winter</a>.</p>'
     + tourHtml
     + '<h2>This weekend by town</h2>' + townHtml
     + '<h2>Eat and drink</h2><p>Shore Picks lists restaurants, coffee and bars ShoreList has checked. <a href="/shore-picks">See Shore Picks</a>.</p>'
@@ -662,11 +664,13 @@ for (const e of evPages) {
   const html = eventPage(e), ics = icsOf(e);
   if (titles.has(titleOf(e)) || meta.has(metaOf(e))) throw new Error('duplicate title or meta description: ' + e.id);
   titles.add(titleOf(e)); meta.add(metaOf(e));
-  const hp = 'events/' + e.id + '.html', ip = 'events/' + e.id + '.ics';
+  const slug = slugOf(e);
+  const hp = 'events/' + slug + '.html', ip = 'events/' + slug + '.ics';
   const changed = !fs.existsSync(hp) || fs.readFileSync(hp, 'utf8') !== html || !fs.existsSync(ip) || fs.readFileSync(ip, 'utf8') !== ics;
   sm[e.id] = changed;
+  sm[slug] = changed;
   if (changed) { fs.writeFileSync(hp, html); fs.writeFileSync(ip, ics); }
-  keepFiles.add(e.id + '.html'); keepFiles.add(e.id + '.ics');
+  keepFiles.add(slug + '.html'); keepFiles.add(slug + '.ics');
 }
 let removed = 0;
 for (const f of fs.readdirSync('events')) if (!keepFiles.has(f) && /\.(html|ics)$/.test(f)) { fs.unlinkSync('events/' + f); removed++; }
@@ -728,7 +732,7 @@ if (fs.existsSync('this-weekend.html')) fs.unlinkSync('this-weekend.html');
   const A = '  <!-- event-pages:start (written by tools/build-events-pages.mjs) -->', B = '  <!-- event-pages:end -->';
   const prev = {}; const i0 = x.indexOf(A), j0 = x.indexOf(B);
   if (i0 >= 0 && j0 >= 0) for (const m of x.slice(i0, j0).matchAll(/<loc>https:\/\/shorelist\.net\/events\/([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>/g)) prev[m[1]] = m[2];
-  const lines = [{ u: '/events/by-month', f: 'daily', p: '0.7' }].concat(monthPages.map((m) => ({ u: '/events/' + m.slug, f: 'daily', p: '0.7' }))).map((o) => '  <url><loc>' + SITE + o.u + '</loc><lastmod>' + (data.updated || today) + '</lastmod><changefreq>' + o.f + '</changefreq><priority>' + o.p + '</priority></url>').concat(evPages.filter((e) => indexable(e) && addDays(e.end, 14) >= today).map((e) => '  <url><loc>' + SITE + pageUrl(e) + '</loc><lastmod>' + (sm[e.id] || !prev[e.id] ? (data.updated || today) : prev[e.id]) + '</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>'));
+  const lines = [{ u: '/events/by-month', f: 'daily', p: '0.7' }].concat(monthPages.map((m) => ({ u: '/events/' + m.slug, f: 'daily', p: '0.7' }))).map((o) => '  <url><loc>' + SITE + o.u + '</loc><lastmod>' + (data.updated || today) + '</lastmod><changefreq>' + o.f + '</changefreq><priority>' + o.p + '</priority></url>').concat(evPages.filter((e) => indexable(e) && addDays(e.end, 14) >= today).map((e) => '  <url><loc>' + SITE + pageUrl(e) + '</loc><lastmod>' + (sm[e.id] || !prev[slugOf(e)] ? (data.updated || today) : prev[slugOf(e)]) + '</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>'));
   const block = A + '\n' + lines.join('\n') + '\n' + B;
   if (i0 >= 0 && j0 >= 0) x = x.slice(0, i0) + block + x.slice(j0 + B.length);
   else x = x.replace('</urlset>', block + '\n</urlset>');

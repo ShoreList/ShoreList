@@ -32,7 +32,7 @@
   /* One row style for all three lists. mode: true = tonight, false = this weekend, 'up' = Coming up (dated, may link out). */
   function railCard(e, today, mode) {
     var night = mode === true, up = mode === 'up', own = !up || checked(e);
-    var page = own ? '/events/' + e.id + '.html' : e.url, multi = e.end !== e.start, k, v;
+    var page = own ? '/events/' + String(e.id).toLowerCase() : e.url, multi = e.end !== e.start, k, v;
     var t = /^(\d+:\d\d)\s*([AP]M)$/i.exec(e.time || '');
     if (night) { k = t ? t[1] : 'Tonight'; v = t ? t[2].toUpperCase() : ''; }
     else if (multi) { k = e.start <= today ? 'Through' : short(e.start); v = e.start <= today ? short(e.end) : 'to ' + short(e.end); }

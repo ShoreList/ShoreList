@@ -168,7 +168,7 @@ const masonboroBody = `
 
 const winterIn = (from, to) => events.events.filter((e) => e.start >= from && e.start <= to);
 const winterEvents = [...winterIn('2027-01-01', '2027-01-31').slice(0, 6), ...winterIn('2027-02-01', '2027-02-28').slice(0, 6)];
-const winterList = winterEvents.map((e) => `<li><a href="/events/${esc(e.id)}">${esc(e.title)}</a>, ${esc(e.start)}, ${esc(e.venue)}</li>`).join('');
+const winterList = winterEvents.map((e) => `<li><a href="/events/${esc(String(e.id).toLowerCase())}">${esc(e.title)}</a>, ${esc(e.start)}, ${esc(e.venue)}</li>`).join('');
 const winterBody = `
 <p>Winter is the off season in Wilmington and at the beaches. The beach towns go quiet, but the battleship, Airlie Gardens, Fort Fisher and the downtown stages stay open. Here is what is open, what is closed, and what is on the calendar for January and February. Event dates were last refreshed ${esc(events.updated)}, and the park hours below were checked ${CHECK}.</p>
 <h2>Open all winter, checked December 14, 2026</h2>
@@ -259,7 +259,7 @@ writePage('/masonboro-island', 'Masonboro Island, NC: How to Get There & Tours',
 ]);
 writePage('/wilmington-nc-in-winter', 'Things to Do in Wilmington, NC in Winter (2027)', 'Things to do in Wilmington, NC this winter: Fort Fisher and Carolina Beach State Park winter hours, January and February shows, and why the aquarium is closed.', 'Wilmington in winter: what is open and worth doing', winterBody, [
   { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Wilmington in winter', url: 'https://shorelist.net/wilmington-nc-in-winter' },
-  { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: winterEvents.map((e, i) => ({ '@type': 'ListItem', position: i + 1, name: e.title, url: 'https://shorelist.net/events/' + e.id })) },
+  { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: winterEvents.map((e, i) => ({ '@type': 'ListItem', position: i + 1, name: e.title, url: 'https://shorelist.net/events/' + String(e.id).toLowerCase() })) },
   faq(winterFaq),
   crumbs([['Home', 'https://shorelist.net/'], ['Wilmington in winter', 'https://shorelist.net/wilmington-nc-in-winter']]),
 ]);

@@ -166,7 +166,7 @@
       return {
         kind: 'Event',
         title: ev.title,
-        href: ev.id ? '/events/' + ev.id : '/events',
+        href: ev.id ? '/events/' + String(ev.id).toLowerCase() : '/events',
         blurb: (ev.venue || '') + (ev.start && ev.end && ev.end !== ev.start ? ' · through ' + ev.end : (ev.start ? ' · ' + ev.start : '')) + (ev.time ? ', ' + ev.time : ''),
         areas: [a, 'all'],
         trips: ['vacation', 'work', 'family', 'local', 'kids', 'date'],
@@ -227,7 +227,7 @@
       var s = state[id] || {};
       var ev = tonightEvent(id);
       var evHtml = ev
-        ? '<a href="/events/' + esc(ev.id) + '">' + esc(ev.title) + '</a>'
+        ? '<a href="/events/' + esc(String(ev.id).toLowerCase()) + '">' + esc(ev.title) + '</a>'
         : '<a href="/events">No dated listing tonight</a>';
       return '<article><h3>' + esc(WX[id].n) + '</h3>'
         + '<p>' + esc(s.wx || 'Weather reading unavailable') + '</p>'

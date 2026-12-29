@@ -1057,6 +1057,42 @@
   force = true
 
 [[redirects]]
+  from = "/events/battleship-tag-localist-com-2008-EventI-37c72136-2027-04-24"
+  to = "/events/battleship-tag-localist-com-2008-eventi-37c72136-2027-04-24"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/events/battleship-tag-localist-com-2008-EventI-37c72136-2027-04-24.html"
+  to = "/events/battleship-tag-localist-com-2008-eventi-37c72136-2027-04-24"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/events/battleship-tag-localist-com-2008-EventI-c6365b29-2027-03-20"
+  to = "/events/battleship-tag-localist-com-2008-eventi-c6365b29-2027-03-20"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/events/battleship-tag-localist-com-2008-EventI-c6365b29-2027-03-20.html"
+  to = "/events/battleship-tag-localist-com-2008-eventi-c6365b29-2027-03-20"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/events/fort-fisher-tag-localist-com-2008-EventI-0b76446b-2027-01-16"
+  to = "/events/fort-fisher-tag-localist-com-2008-eventi-0b76446b-2027-01-16"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/events/fort-fisher-tag-localist-com-2008-EventI-0b76446b-2027-01-16.html"
+  to = "/events/fort-fisher-tag-localist-com-2008-eventi-0b76446b-2027-01-16"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/events/:slug.html"
   to = "/events/:slug"
   status = 301
