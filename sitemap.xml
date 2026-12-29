@@ -66,7 +66,8 @@
   <url><loc>https://shorelist.net/legal</loc><lastmod>2026-12-18</lastmod><changefreq>yearly</changefreq><priority>0.2</priority></url>
   <url><loc>https://shorelist.net/weekly</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://shorelist.net/where-to-stay</loc><lastmod>2026-12-20</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://shorelist.net/events/this-weekend</loc><lastmod>2026-12-26</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://shorelist.net/events/this-weekend</loc><lastmod>2026-12-29</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://shorelist.net/guides/wilmington-riverwalk</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://shorelist.net/events/downtown-wilmington</loc><lastmod>2026-12-26</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://shorelist.net/events/wrightsville-beach</loc><lastmod>2026-12-26</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://shorelist.net/events/carolina-beach</loc><lastmod>2026-12-26</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
@@ -98,7 +99,6 @@
   <url><loc>https://shorelist.net/surf/paddleboard-and-kayak</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://shorelist.net/surf/know-before-you-go</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <!-- event-pages:start (written by tools/build-events-pages.mjs) -->
-  <url><loc>https://shorelist.net/this-weekend</loc><lastmod>2026-12-28</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://shorelist.net/events/by-month</loc><lastmod>2026-12-28</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
   <url><loc>https://shorelist.net/events/january-2027</loc><lastmod>2026-12-28</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
   <url><loc>https://shorelist.net/events/february-2027</loc><lastmod>2026-12-28</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
@@ -259,14 +259,4 @@
   <url><loc>https://shorelist.net/printables/kure-beach-crabbing-rules-card</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://shorelist.net/destinations</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://shorelist.net/destinations/wilmington</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://shorelist.net/destinations/nantucket</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://shorelist.net/destinations/marthas-vineyard</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://shorelist.net/destinations/maine</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://shorelist.net/destinations/boston</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://shorelist.net/destinations/jersey-shore</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://shorelist.net/destinations/maryland</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://shorelist.net/destinations/virginia-beach</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://shorelist.net/destinations/myrtle-beach</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://shorelist.net/destinations/charleston</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://shorelist.net/destinations/florida</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
 </urlset>

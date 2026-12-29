@@ -90,8 +90,8 @@ for (const [title, sub, url, kw] of pages) items.push({ t: 'page', title, sub, u
 const events = JSON.parse(fs.readFileSync(new URL('../events-data.json', import.meta.url), 'utf8')).events || [];
 for (const e of events) {
   if (!e || !e.id || !e.title || !e.start) continue;
-  const page = '/events/' + e.id + '.html';
-  if (!fs.existsSync(new URL('../' + page, import.meta.url))) continue;
+  const page = '/events/' + e.id;
+  if (!fs.existsSync(new URL('../events/' + e.id + '.html', import.meta.url))) continue;
   items.push({
     t: 'event',
     id: e.id,

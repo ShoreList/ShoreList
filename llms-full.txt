@@ -23,7 +23,7 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Where to stay: https://shorelist.net/where-to-stay
 - Trip planning and visitor questions: https://shorelist.net/plan-your-trip https://shorelist.net/wilmington-nc-faq
 - Parking: https://shorelist.net/wilmington-nc-parking
-- Weather, tides and surf conditions: https://shorelist.net/wilmington-weather https://shorelist.net/cams
+- Weather, tides and surf conditions: https://shorelist.net/wilmington-weather https://shorelist.net/cams https://shorelist.net/live
 - Where to eat: https://shorelist.net/shore-picks https://shorelist.net/shore-picks-2026 https://shorelist.net/shore-picks-2026/breakfast-coffee-wilmington https://shorelist.net/shore-picks-2026/wrightsville-beach-restaurants
 - Souvenirs, apparel, gifts and art prints: https://shorelist.net/shop https://shorelist.net/gift-guide https://shorelist.net/shop/wrightsville-beach https://shorelist.net/shop/carolina-beach https://shorelist.net/shop/kure-beach https://shorelist.net/shop/wilmington https://shorelist.net/shop/harbor-goods https://shorelist.net/shop/home-decor https://shorelist.net/shop/christmas https://shorelist.net/shop/azalea-festival https://shorelist.net/shop/summer https://shorelist.net/shop/collections/gifts-under-50 https://shorelist.net/shop/coastal-home-decor https://shorelist.net/shop/winter-gear https://shorelist.net/prints https://shorelist.net/wilmington-nc-gifts https://shorelist.net/wrightsville-beach-christmas-ornament
 - Business: https://shorelist.net/business https://shorelist.net/advertise https://shorelist.net/wilmington-nc-web-design https://shorelist.net/wilmington-nc-logo-design
@@ -66,6 +66,7 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Downtown Wilmington events: Concerts, theater, markets and parades https://shorelist.net/events/downtown-wilmington
 - Wilmington, NC weather: Live conditions, hourly and 7-day forecast, beach, surf and tide report https://shorelist.net/wilmington-weather
 - Live beach cams in Wilmington, NC: Official Wrightsville Beach fishing pier cams, plus links to other local cameras https://shorelist.net/cams
+- ShoreList Live: Watch ShoreList Live, meet the coastal hosts, play Wilmington trivia and copy live chat commands https://shorelist.net/live
 - ShoreList Surf: Live surf check for Wrightsville, Carolina and Kure Beach, lessons, paddling and beginner guides https://shorelist.net/surf
 - Choosing a first surfboard: Soft-top or hard board, how size works and what a first setup involves https://shorelist.net/surf/first-surfboard
 - Paddleboards and kayaks: inflatable or hard: How they compare, carrying and storing them, and where each fits on local water https://shorelist.net/surf/paddleboard-and-kayak
@@ -118,44 +119,44 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Shop Winter Gear: 22 pieces: Winter coastal apparel from Wilmington NC: embroidered crewnecks, cuffed beanies and corduroy caps https://shorelist.net/shop/winter-gear
 - Shop Surf: 11 pieces: Surf and water gear for Wrightsville Beach: a changing poncho, a floating dry backpack, snorkel sets and a Turkish towel https://shorelist.net/shop/surf
 - Gifts under $50: Tees, caps, beanies, a tote and towels from Wilmington and Wrightsville Beach, priced under $50 https://shorelist.net/shop/collections/gifts-under-50
-- Rooted in Memory: The Gullah Geechee Vision of Jonathan Green: Greater Wilmington · Cameron Art Museum https://shorelist.net/events/rooted-in-memory-the-gullah-geechee-visi-2026-06-19.html
-- Cape Fear Festival of Trees: Greater Wilmington · Discovery Bay at Independence Mall https://shorelist.net/events/cape-fear-festival-of-trees-2026-12-08.html
-- Public Tour: 1:00 PM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10002081-1798635600-17986374-7c59b8fd-2026-12-30.html
-- New Year's Eve Gala at Thalian Hall: 6:00 PM · Downtown · Thalian Hall https://shorelist.net/events/new-year-s-eve-gala-at-thalian-hall-2026-12-31.html
-- New Year's Noon at the Children's Museum of Wilmington: 9:00 AM · Downtown · Children's Museum of Wilmington https://shorelist.net/events/new-year-s-noon-at-the-children-s-museum-2026-12-31.html
-- Carolina Beach State Park Trail Half Marathon and 5K: Carolina Beach · Carolina Beach State Park https://shorelist.net/events/carolina-beach-state-park-trail-half-mar-2027-01-02.html
-- Music & Mimosas at CAM Café with Roger Davis: 10:00 AM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10002366-1798884000-17988984-d4e0604a-2027-01-02.html
-- Jazz at CAM: Le'Andra McPhatter: Greater Wilmington · Cameron Art Museum https://shorelist.net/events/jazz-at-cam-le-andra-mcphatter-2027-01-07.html
-- Tig Notaro: Downtown · Wilson Center at Cape Fear Community College https://shorelist.net/events/tig-notaro-2027-01-08.html
-- Floating Lantern Ceremony: 3:00 PM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10000905-1799593200-17996076-ee82be32-2027-01-10.html
-- With a Southern Accent: Book Launch and Tour: 5:00 PM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10002353-1799859600-17998704-707cf4f6-2027-01-13.html
-- CAM After Dark: Book Talk with Jean Strouse: 6:30 PM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10002352-1799951400-17999550-d44fc556-2027-01-14.html
-- Mary’s Art Explorers: Mixed: A Colorful Story: 10:00 AM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10002354-1799920800-17999244-b312ce08-2027-01-14.html
-- Fort Fisher's 162nd Anniversary Commemoration: 10:00 AM · Kure Beach · Fort Fisher State Historic Site https://shorelist.net/events/fort-fisher-tag-localist-com-2008-EventI-0b76446b-2027-01-16.html
-- Kids@CAM: Celebrating the Japanese New Year: 10:00 AM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10002355-1800093600-18001008-1684df60-2027-01-16.html
-- Wilmington Symphony Orchestra: Bernstein Chichester Psalms and Still Symphony No. 1: 7:30 PM · Downtown · Wilson Center at Cape Fear Community College https://shorelist.net/events/wilmington-symphony-orchestra-bernstein--2027-01-16.html
-- A Day of Remembrance: Celebrating Gullah Heritage: 2:00 PM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10002364-1800194400-18002016-f108cfdc-2027-01-17.html
-- Yoga at CAM with Wilmington Yoga Center: 9:00 AM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10002359-1800176400-18025992-57373e42-2027-01-17.html
-- Baz Luhrmann's Romeo + Juliet in Concert: Downtown · Wilson Center at Cape Fear Community College https://shorelist.net/events/baz-luhrmann-s-romeo-juliet-in-concert-2027-01-19.html
-- CAM After Dark: Beyond the Frame: 6:30 PM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10002356-1800556200-18005562-bcbef6c6-2027-01-21.html
-- A Beautiful Noise: The Neil Diamond Musical: Downtown · Wilson Center at Cape Fear Community College https://shorelist.net/events/a-beautiful-noise-the-neil-diamond-music-2027-01-22.html
-- Mary’s Art Explorers: Who Was Martin Luther King, Jr.?: 10:00 AM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10002358-1801130400-18011340-651e94ee-2027-01-28.html
-- 47th Annual North Carolina Jazz Festival: 7:30 PM · Downtown · Hotel Ballast https://shorelist.net/events/47th-annual-north-carolina-jazz-festival-2027-02-04.html
-- Music at CAM: Dear MariBella and the Pigkickers: Greater Wilmington · Cameron Art Museum https://shorelist.net/events/music-at-cam-dear-maribella-and-the-pigk-2027-02-04.html
-- The Wiz: Downtown · Wilson Center at Cape Fear Community College https://shorelist.net/events/the-wiz-2027-02-06.html
-- Helen and Holly Hit the Books at CAM: 6:30 PM · Wilmington · NC https://shorelist.net/events/cameron-10002365-1802284200-18022878-b99a54eb-2027-02-10.html
-- Jazz at CAM: Brandon Mitchell Quartet: Greater Wilmington · Cameron Art Museum https://shorelist.net/events/jazz-at-cam-brandon-mitchell-quartet-2027-02-11.html
-- Jefferson Starship and John Waite: Downtown · Wilson Center at Cape Fear Community College https://shorelist.net/events/jefferson-starship-and-john-waite-2027-02-20.html
-- Special Olympics Polar Plunge and Run: 1:00 PM · Kure Beach · Kure Beach Pavilion https://shorelist.net/events/special-olympics-polar-plunge-and-run-2027-02-20.html
-- Wilmington Symphony Young People's Concert: 4:00 PM · Downtown · Wilson Center at Cape Fear Community College https://shorelist.net/events/wilmington-symphony-young-people-s-conce-2027-02-21.html
-- Water for Elephants: Downtown · Wilson Center at Cape Fear Community College https://shorelist.net/events/water-for-elephants-2027-02-23.html
-- Hidden Battleship Tour: 11:00 AM · Downtown · Battleship North Carolina https://shorelist.net/events/hidden-battleship-tour-2027-02-27.html
-- Novant Health Wilmington NC Marathon, Half Marathon and 5K: Greater Wilmington · Start on the UNCW campus per race site https://shorelist.net/events/novant-health-wilmington-nc-marathon-hal-2027-02-27.html
-- Wilmington Symphony Youth Orchestras Concert (February): 4:00 PM · Greater Wilmington · Kenan Auditorium https://shorelist.net/events/wilmington-symphony-youth-orchestras-con-2027-02-28.html
-- Jazz at CAM: Matt Booth Quartet: 7:00 PM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10001979-1804186800-18041940-b05befc5-2027-03-04.html
-- Hidden Battleship Tour: 11:00 AM · Greater Wilmington · Battleship North Carolina https://shorelist.net/events/battleship-tag-localist-com-2008-EventI-c6365b29-2027-03-20.html
-- Jazz at CAM: James Fernando Trio: 7:00 PM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10001980-1806606000-18066132-8a7b4380-2027-04-01.html
-- Hidden Battleship Tour: 11:00 AM · Greater Wilmington · Battleship North Carolina https://shorelist.net/events/battleship-tag-localist-com-2008-EventI-37c72136-2027-04-24.html
+- Rooted in Memory: The Gullah Geechee Vision of Jonathan Green: Greater Wilmington · Cameron Art Museum https://shorelist.net/events/rooted-in-memory-the-gullah-geechee-visi-2026-06-19
+- Cape Fear Festival of Trees: Greater Wilmington · Discovery Bay at Independence Mall https://shorelist.net/events/cape-fear-festival-of-trees-2026-12-08
+- Public Tour: 1:00 PM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10002081-1798635600-17986374-7c59b8fd-2026-12-30
+- New Year's Eve Gala at Thalian Hall: 6:00 PM · Downtown · Thalian Hall https://shorelist.net/events/new-year-s-eve-gala-at-thalian-hall-2026-12-31
+- New Year's Noon at the Children's Museum of Wilmington: 9:00 AM · Downtown · Children's Museum of Wilmington https://shorelist.net/events/new-year-s-noon-at-the-children-s-museum-2026-12-31
+- Carolina Beach State Park Trail Half Marathon and 5K: Carolina Beach · Carolina Beach State Park https://shorelist.net/events/carolina-beach-state-park-trail-half-mar-2027-01-02
+- Music & Mimosas at CAM Café with Roger Davis: 10:00 AM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10002366-1798884000-17988984-d4e0604a-2027-01-02
+- Jazz at CAM: Le'Andra McPhatter: Greater Wilmington · Cameron Art Museum https://shorelist.net/events/jazz-at-cam-le-andra-mcphatter-2027-01-07
+- Tig Notaro: Downtown · Wilson Center at Cape Fear Community College https://shorelist.net/events/tig-notaro-2027-01-08
+- Floating Lantern Ceremony: 3:00 PM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10000905-1799593200-17996076-ee82be32-2027-01-10
+- With a Southern Accent: Book Launch and Tour: 5:00 PM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10002353-1799859600-17998704-707cf4f6-2027-01-13
+- CAM After Dark: Book Talk with Jean Strouse: 6:30 PM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10002352-1799951400-17999550-d44fc556-2027-01-14
+- Mary’s Art Explorers: Mixed: A Colorful Story: 10:00 AM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10002354-1799920800-17999244-b312ce08-2027-01-14
+- Fort Fisher's 162nd Anniversary Commemoration: 10:00 AM · Kure Beach · Fort Fisher State Historic Site https://shorelist.net/events/fort-fisher-tag-localist-com-2008-EventI-0b76446b-2027-01-16
+- Kids@CAM: Celebrating the Japanese New Year: 10:00 AM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10002355-1800093600-18001008-1684df60-2027-01-16
+- Wilmington Symphony Orchestra: Bernstein Chichester Psalms and Still Symphony No. 1: 7:30 PM · Downtown · Wilson Center at Cape Fear Community College https://shorelist.net/events/wilmington-symphony-orchestra-bernstein--2027-01-16
+- A Day of Remembrance: Celebrating Gullah Heritage: 2:00 PM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10002364-1800194400-18002016-f108cfdc-2027-01-17
+- Yoga at CAM with Wilmington Yoga Center: 9:00 AM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10002359-1800176400-18025992-57373e42-2027-01-17
+- Baz Luhrmann's Romeo + Juliet in Concert: Downtown · Wilson Center at Cape Fear Community College https://shorelist.net/events/baz-luhrmann-s-romeo-juliet-in-concert-2027-01-19
+- CAM After Dark: Beyond the Frame: 6:30 PM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10002356-1800556200-18005562-bcbef6c6-2027-01-21
+- A Beautiful Noise: The Neil Diamond Musical: Downtown · Wilson Center at Cape Fear Community College https://shorelist.net/events/a-beautiful-noise-the-neil-diamond-music-2027-01-22
+- Mary’s Art Explorers: Who Was Martin Luther King, Jr.?: 10:00 AM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10002358-1801130400-18011340-651e94ee-2027-01-28
+- 47th Annual North Carolina Jazz Festival: 7:30 PM · Downtown · Hotel Ballast https://shorelist.net/events/47th-annual-north-carolina-jazz-festival-2027-02-04
+- Music at CAM: Dear MariBella and the Pigkickers: Greater Wilmington · Cameron Art Museum https://shorelist.net/events/music-at-cam-dear-maribella-and-the-pigk-2027-02-04
+- The Wiz: Downtown · Wilson Center at Cape Fear Community College https://shorelist.net/events/the-wiz-2027-02-06
+- Helen and Holly Hit the Books at CAM: 6:30 PM · Wilmington · NC https://shorelist.net/events/cameron-10002365-1802284200-18022878-b99a54eb-2027-02-10
+- Jazz at CAM: Brandon Mitchell Quartet: Greater Wilmington · Cameron Art Museum https://shorelist.net/events/jazz-at-cam-brandon-mitchell-quartet-2027-02-11
+- Jefferson Starship and John Waite: Downtown · Wilson Center at Cape Fear Community College https://shorelist.net/events/jefferson-starship-and-john-waite-2027-02-20
+- Special Olympics Polar Plunge and Run: 1:00 PM · Kure Beach · Kure Beach Pavilion https://shorelist.net/events/special-olympics-polar-plunge-and-run-2027-02-20
+- Wilmington Symphony Young People's Concert: 4:00 PM · Downtown · Wilson Center at Cape Fear Community College https://shorelist.net/events/wilmington-symphony-young-people-s-conce-2027-02-21
+- Water for Elephants: Downtown · Wilson Center at Cape Fear Community College https://shorelist.net/events/water-for-elephants-2027-02-23
+- Hidden Battleship Tour: 11:00 AM · Downtown · Battleship North Carolina https://shorelist.net/events/hidden-battleship-tour-2027-02-27
+- Novant Health Wilmington NC Marathon, Half Marathon and 5K: Greater Wilmington · Start on the UNCW campus per race site https://shorelist.net/events/novant-health-wilmington-nc-marathon-hal-2027-02-27
+- Wilmington Symphony Youth Orchestras Concert (February): 4:00 PM · Greater Wilmington · Kenan Auditorium https://shorelist.net/events/wilmington-symphony-youth-orchestras-con-2027-02-28
+- Jazz at CAM: Matt Booth Quartet: 7:00 PM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10001979-1804186800-18041940-b05befc5-2027-03-04
+- Hidden Battleship Tour: 11:00 AM · Greater Wilmington · Battleship North Carolina https://shorelist.net/events/battleship-tag-localist-com-2008-EventI-c6365b29-2027-03-20
+- Jazz at CAM: James Fernando Trio: 7:00 PM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10001980-1806606000-18066132-8a7b4380-2027-04-01
+- Hidden Battleship Tour: 11:00 AM · Greater Wilmington · Battleship North Carolina https://shorelist.net/events/battleship-tag-localist-com-2008-EventI-37c72136-2027-04-24
 - Wrightsville Beach Crewneck, Sloop Embroidery: wrightsville-beach · $92 https://shorelist.net/shop/products/the-sloop-embroidered-crewneck-wrightsville-beach.html
 - Kure Beach Blue Crab Embroidered Crewneck: kure-beach · $92 https://shorelist.net/shop/products/the-blue-crab-embroidered-crewneck-kure-beach.html
 - Wrightsville Beach Blue Crab Embroidered Crewneck: wrightsville-beach · $92 https://shorelist.net/shop/products/wrightsville-beach-blue-crab-embroidered-crewneck.html

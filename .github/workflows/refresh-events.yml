@@ -34,7 +34,7 @@ jobs:
       - run: node tools/build-llms.mjs
       - name: Commit if changed
         run: |
-          TRACKED="events-data.json tools/feed-health.json events.html events this-weekend.html how-we-verify.html tours llms-full.txt sitemap.xml"
+          TRACKED="events-data.json tools/feed-health.json events.html events how-we-verify.html tours llms-full.txt sitemap.xml"
           git config user.name "ShoreList events bot"
           git config user.email "noreply@shorelist.net"
           commit_generated() {

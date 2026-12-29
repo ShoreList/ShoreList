@@ -1045,6 +1045,24 @@
   force = true
 
 [[redirects]]
+  from = "/this-weekend"
+  to = "/events/this-weekend"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/this-weekend.html"
+  to = "/events/this-weekend"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/events/:slug.html"
+  to = "/events/:slug"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/guide/things-to-do"
   to = "/things-to-do"
   status = 301

@@ -4,6 +4,10 @@ Source: `git log origin/main` (308 non-automated commits as of 2026-11-25; the r
 
 Format: newest first. Each future entry: date, PR or action, what changed, evidence (command/exit code), rollback.
 
+## 2026-12-29
+
+- Site: /this-weekend 301s to /events/this-weekend. The weekend page carries the dated title, tour times, town lists, FAQ schema, and eventStatus. Event .html URLs 301 to the clean URL. Thin non-Wilmington destination pages are noindex and leave the sitemap. /guides/wilmington-riverwalk is in the sitemap. sw.js is sl-v526-2026-12-29. Rollback: revert this commit and bump sw.js.
+
 ## 2026-12-28
 
 - Site: Wilmington destination data lastUpdated is 2026-12-28T22:35:12Z. The Fort Fisher to Southport ferry official link on /things-to-do now points at the NCDOT ferry routes page. The Greenfield Lake Park and Gardens listing notes the Dec 28 storm closures. Gear and Home adds the textured ocean wave canvas set, the framed shoreline canvas set, and the round wood cheese board, with product pages and sitemap entries. sw.js is sl-v525-2026-12-28. Rollback: revert this commit and bump sw.js.
