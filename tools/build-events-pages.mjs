@@ -286,6 +286,7 @@ const headHtml = (path, title, desc, lds, robots, share = SHARE.bridge) => `<!DO
 <html lang="en">
 <head>
 <meta charset="UTF-8"/>
+<meta name="google-site-verification" content="3JjpZAoyT4PeULTXMoVbipWnRfQvZCUpEgURuR2lMWg" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
 <meta name="theme-color" content="#0E1F33"/>
 <meta name="robots" content="${robots || 'index,follow'}"/>
@@ -721,7 +722,6 @@ ${FOOT.replace('<a href="/things-to-do">Things to Do</a>', '<a href="/things-to-
 
 // /this-weekend is a 301 to /events/this-weekend. The duplicate page is not rebuilt.
 if (fs.existsSync('this-weekend.html')) fs.unlinkSync('this-weekend.html');
-
 // ---------- sitemap.xml: the block between the markers lists the event pages (everything else in the file is hand-kept) ----------
 {
   const smp = 'sitemap.xml'; let x = fs.readFileSync(smp, 'utf8');
