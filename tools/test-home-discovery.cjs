@@ -68,7 +68,7 @@ test('Homepage keeps a clean header, destination gateway and live hub', () => {
   assert.match(html, /id="home-search-open"/);
   assert.match(html, /id="home-search"/);
   assert.match(html, /aria-modal="true"/);
-  assert.match(html, /Listing images, live catalog prices/);
+  assert.match(html, /Listing images and current catalog prices/);
   assert.match(html, /Listing image of the Wrightsville Beach Crewneck, Sloop Embroidery/);
   assert.doesNotMatch(html, /Studio photographs|Studio photo of|Instant email/);
   assert.match(html, /Delivered by email/);
@@ -208,7 +208,7 @@ test('Native fallback, real suggestion links and revenue CTAs remain', () => {
 });
 test('Existing product imagery and shared knowledge engine remain external to the repair', () => {
   assert.match(html, /src="\/coastal-knowledge\.js"|'\/coastal-knowledge\.js'/);
-  assert.match(html, /\/img\/hero\/wb-banks-1600\.avif/);
+  assert.match(html, /\/img\/hero\/wb-gold-1600\.avif/);
 });
 test('Homepage shop photos ask Shopify for sized copies, not 2048px originals', () => {
   const merch = (html.match(/<article class="merch">[\s\S]*?<\/article>/g) || []).join('\n');
@@ -225,15 +225,13 @@ test('Homepage shop photos ask Shopify for sized copies, not 2048px originals', 
 test('Homepage hero is a real, credited Wrightsville Beach photo', () => {
   assert.ok(!html.includes('hero-coastal'), 'old prepared scene is gone');
   assert.ok(!/prepared for ShoreList/i.test(html), 'no generic scene credit');
-  assert.match(html, /class="hero-photo"[^>]*srcset="\/img\/hero-mobile\/wb-banks\.webp 960w/);
-  assert.match(html, /rel="preload" as="image" type="image\/avif"[^>]*wb-banks-1600\.avif/);
-  assert.match(html, /class="hero-photo"[^>]*alt="Banks Channel and the pier at Wrightsville Beach under a blue sky"/);
-  assert.match(html, /class="lux-credit">Photo: <a href="https:\/\/commons\.wikimedia\.org\/wiki\/File:Banks_Channel_\(24123830773\)\.jpg"/);
-  assert.match(html, /Gerry Dincher/);
-  assert.match(html, /creativecommons\.org\/licenses\/by-sa\/2\.0\//);
+  assert.match(html, /class="hero-photo"[^>]*srcset="\/img\/hero-mobile\/wb-gold\.webp 780w/);
+  assert.match(html, /rel="preload" as="image" type="image\/avif"[^>]*wb-gold-1600\.avif/);
+  assert.match(html, /class="hero-photo"[^>]*alt="Golden hour waves and beach houses at Wrightsville Beach"/);
+  assert.doesNotMatch(html, /class="lux-credit"|CC BY-SA|Gerry Dincher/);
   assert.doesNotMatch(html, /boston-2024-960\.webp|charleston-960\.webp|nantucket-960\.webp/);
   assert.doesNotMatch(html, /Preview listing, no photograph yet/);
-  assert.match(html, /og:image" content="https:\/\/shorelist\.net\/img\/hero\/wb-banks-1920\.webp"/);
+  assert.match(html, /og:image" content="https:\/\/shorelist\.net\/img\/hero\/wb-gold-1920\.webp"/);
   const fs = require('fs'), path = require('path');
   const destJs = fs.readFileSync(path.join(__dirname, '..', 'destinations.js'), 'utf8');
   assert.doesNotMatch(destJs, /width="960" height="720"/);
@@ -246,7 +244,9 @@ test('Homepage hero is a real, credited Wrightsville Beach photo', () => {
   assert.match(flagshipJs, /Listing image of /);
   assert.match(flagshipJs, /Studio \(\?:photo\|mockup\) of /);
   assert.doesNotMatch(html, /id="homeDestinations"/);
-  assert.match(html, /href="\/live"/);
+  assert.doesNotMatch(html, /ShoreList Live/);
+  assert.match(html, /class="home-dock"/);
+  assert.doesNotMatch(html, /href="\/live"/);
   const registry = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'destinations.json'), 'utf8'));
   const expectedHero = {
     nantucket: [960, 720],
@@ -259,7 +259,7 @@ test('Homepage hero is a real, credited Wrightsville Beach photo', () => {
     if (!expectedHero[d.slug]) continue;
     assert.deepEqual([d.heroWidth, d.heroHeight], expectedHero[d.slug], d.slug);
   }
-  for (const f of ['img/hero-mobile/wb-banks.avif','img/hero-mobile/wb-banks.webp','img/hero/wb-banks-1600.avif','img/hero/wb-banks-1280.webp','img/hero/wb-banks-1920.webp']) {
+  for (const f of ['img/hero-mobile/wb-gold.avif','img/hero-mobile/wb-gold.webp','img/hero/wb-gold-1600.avif','img/hero/wb-gold-1280.webp','img/hero/wb-gold-1920.webp']) {
     assert.ok(fs.existsSync(path.join(__dirname, '..', f)), f);
   }
   assert.match(html, /id="deck-status" role="status" aria-live="polite" aria-atomic="true"/);

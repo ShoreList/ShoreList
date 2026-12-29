@@ -83,7 +83,9 @@
     searchBox.classList.add('is-open');
     if (searchOpen) searchOpen.setAttribute('aria-expanded', 'true');
     setPageInert(true);
-    if (searchInput) searchInput.focus();
+    var drawerInput = d.getElementById('home-search-q');
+    if (drawerInput) drawerInput.focus();
+    else if (searchInput) searchInput.focus();
   }
   function closeSearch() {
     if (!searchBox) return;
@@ -94,6 +96,18 @@
     if (searchOpen) searchOpen.focus();
   }
   if (searchOpen) searchOpen.addEventListener('click', openSearch);
+  var drawerForm = d.getElementById('home-search-ask');
+  if (drawerForm) {
+    drawerForm.addEventListener('submit', function (e) {
+      var drawerInput = d.getElementById('home-search-q');
+      var heroForm = d.getElementById('deck-ask');
+      if (!drawerInput || !searchInput || !heroForm) return;
+      e.preventDefault();
+      searchInput.value = drawerInput.value;
+      if (typeof heroForm.requestSubmit === 'function') heroForm.requestSubmit();
+      else heroForm.dispatchEvent(new Event('submit', { cancelable: true }));
+    });
+  }
   if (searchClose) searchClose.addEventListener('click', closeSearch);
   if (searchBox) {
     searchBox.addEventListener('click', function (e) { if (e.target === searchBox) closeSearch(); });
@@ -113,9 +127,22 @@
   }
 
   fetch('/destination-data/wilmington.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (data) {
+    var line = data ? 'Wilmington conditions updated ' + stamp(data.lastUpdated) + '. Estimate, not a lifeguard flag.' : '';
     var el = d.querySelector('[data-live-stamp]');
-    if (el && data) el.textContent = 'Wilmington live file updated ' + stamp(data.lastUpdated) + '. Estimate, not a lifeguard flag.';
+    var chip = d.querySelector('[data-chip-stamp]');
+    if (el && line) el.textContent = line;
+    if (chip && line) chip.textContent = line;
   }).catch(function () {});
+
+  function dropLive() {
+    d.querySelectorAll('a[href="/live"], a.sl-live-link').forEach(function (a) {
+      var node = a.parentNode && a.parentNode.tagName === 'LI' ? a.parentNode : a;
+      if (node && node.parentNode) node.parentNode.removeChild(node);
+    });
+  }
+  dropLive();
+  setTimeout(dropLive, 600);
+  setTimeout(dropLive, 1800);
 
   var panels = {
     tonight: d.getElementById('panel-tonight'),
@@ -140,7 +167,13 @@
   function eventCard(e) {
     var href = e.url && /^https?:\/\//.test(e.url) ? e.url : '/events';
     var extra = href.indexOf('http') === 0 ? ' rel="noopener noreferrer"' : '';
-    var when = [e.start === e.end || !e.end ? e.start : e.start + ' to ' + e.end, e.time].filter(Boolean).join(', ');
+    function niceDate(iso) {
+      try { return new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(iso + 'T12:00:00Z')); }
+      catch (err) { return iso; }
+    }
+    var today = todayET();
+    var span = e.start === e.end || !e.end ? niceDate(e.start) : (e.start < today && e.end >= today ? 'Through ' + niceDate(e.end) : niceDate(e.start) + ' to ' + niceDate(e.end));
+    var when = [span, e.time].filter(Boolean).join(', ');
     return '<a class="event-card" href="' + esc(href) + '"' + extra + '><b>' + esc(e.title) + '</b><span>' + esc([e.venue, when].filter(Boolean).join('. ')) + '</span><em>See listing</em></a>';
   }
   function fillEvents(target, events, limit) {
@@ -154,7 +187,10 @@
     function on(day) {
       return events.filter(function (e) { return e && e.title && e.start && e.start <= day && (e.end || e.start) >= day; });
     }
-    fillEvents(d.getElementById('tonight-list'), on(today), 4);
+    var tonight = on(today);
+    fillEvents(d.getElementById('tonight-list'), tonight, 4);
+    var tonightCard = d.getElementById('tonight-card');
+    if (tonightCard && tonight.length) tonightCard.hidden = true;
     var weekend = [];
     for (var i = 0; i < 7; i++) {
       var day = addDays(today, i);
@@ -172,12 +208,12 @@
       if (!cat) return;
       var ids = (cat.startHere || []).slice();
       (cat.items || []).forEach(function (item) {
-        if (ids.length >= 6) return;
+        if (ids.length >= 3) return;
         if (item && item.id && ids.indexOf(item.id) < 0 && item.price) ids.push(item.id);
       });
       var cards = ids.map(function (id) {
         return (cat.items || []).filter(function (i) { return i.id === id; })[0];
-      }).filter(Boolean).slice(0, 6);
+      }).filter(Boolean).slice(0, 3);
       shopGrid.innerHTML = cards.map(function (i) {
         var img = i.studio || i.img;
         var href = '/shop/products/' + i.id;
@@ -186,6 +222,22 @@
       }).join('');
     }).catch(function () {});
   }
+
+  function polishTide() {
+    d.querySelectorAll('[data-hud="tide"]').forEach(function (el) {
+      var text = (el.textContent || '').trim();
+      var chip = el.closest('.coast-chip');
+      var label = chip && chip.querySelector('[data-tide-label]');
+      var m = /^(Low|High)(?: tide)?\s+(.+)$/.exec(text);
+      if (!m) return;
+      if (label) label.textContent = m[1] + ' tide';
+      el.textContent = m[2];
+    });
+  }
+  d.addEventListener('shore:hud', polishTide);
+  setTimeout(polishTide, 1200);
+  setTimeout(polishTide, 2400);
+  setTimeout(polishTide, 4000);
 
   var todayCopy = d.getElementById('today-copy');
   var todayLink = d.getElementById('today-link');
@@ -222,23 +274,31 @@
 
   var beachBtn = d.getElementById('beach-pick');
   var beachResult = d.getElementById('beach-result');
+  function readBeach(force) {
+    if (!beachResult) return;
+    function val(key) {
+      var el = d.querySelector('[data-hud="' + key + '"]');
+      return el ? el.textContent.trim() : '';
+    }
+    var air = val('air');
+    var water = val('water');
+    var surf = val('surf');
+    var tide = val('tide');
+    var tideLabel = d.querySelector('[data-tide-label]');
+    if (!air || air.indexOf('--') === 0) {
+      if (beachBtn) beachBtn.hidden = false;
+      if (force) beachResult.innerHTML = 'The beach feed has not finished. <a href="/wilmington-weather">Open the weather page</a>.';
+      return;
+    }
+    var tideText = tideLabel && /tide/i.test(tideLabel.textContent) ? tideLabel.textContent + ' ' + tide : tide;
+    beachResult.textContent = 'Wrightsville Beach now: air ' + air + ', water ' + water + ', surf ' + surf + ', ' + tideText + '. Estimate, not a lifeguard flag.';
+    if (beachBtn) beachBtn.hidden = true;
+    var badge = d.querySelector('[data-badge="beach"]');
+    if (badge) badge.textContent = air;
+  }
   if (beachBtn && beachResult) {
-    beachBtn.addEventListener('click', function () {
-      function val(key) {
-        var el = d.querySelector('[data-hud="' + key + '"]');
-        return el ? el.textContent.trim() : '';
-      }
-      var air = val('air');
-      var water = val('water');
-      var surf = val('surf');
-      var tide = val('tide');
-      if (!air || air.indexOf('--') === 0) {
-        beachResult.innerHTML = 'The live beach feed has not finished. <a href="/wilmington-weather">Open the weather page</a>.';
-        return;
-      }
-      beachResult.textContent = 'Wrightsville Beach now: air ' + air + ', water ' + water + ', surf ' + surf + ', tide ' + tide + '. Estimate, not a lifeguard flag.';
-      var badge = d.querySelector('[data-badge="beach"]');
-      if (badge) badge.textContent = air;
-    });
+    beachBtn.addEventListener('click', function () { readBeach(true); });
+    d.addEventListener('shore:hud', function () { setTimeout(function () { readBeach(false); }, 40); });
+    setTimeout(function () { readBeach(false); }, 1400);
   }
 })();
