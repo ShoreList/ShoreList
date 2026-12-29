@@ -435,9 +435,9 @@ for (const a of AREAS) {
   fs.writeFileSync('events/this-weekend.html', page({
     path: '/events/this-weekend', crumb: 'This weekend',
     title: wtitle,
-    desc: `Things to do in Wilmington, NC and the beaches this weekend, ${short(f)} to ${short(s)}: events, tours, and Shore Picks.`,
+    desc: `Wilmington NC events this weekend, ${short(f)} to ${short(s)}: the Friday to Sunday calendar for downtown, Wrightsville Beach, Carolina Beach and Kure Beach.`,
     h1: 'Things to do in Wilmington, NC this <em>weekend</em>',
-    lede: `Events in Wilmington, Wrightsville Beach, Carolina Beach and Kure Beach for ${short(f)} to ${short(s)}, ${s.slice(0, 4)}.`,
+    lede: `This weekend's Wilmington events calendar runs ${short(f)} to ${short(s)}, ${s.slice(0, 4)}. The full calendar is on the events page.`,
     list: wk,
     h2: `What's on, ${short(f)} to ${short(s)}`,
     intro: 'Friday through Sunday, including shows and exhibitions already running. Each title links to the organizer or venue page.',
