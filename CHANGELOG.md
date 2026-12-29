@@ -6,6 +6,8 @@ Format: newest first. Each future entry: date, PR or action, what changed, evide
 
 ## 2026-12-29
 
+- Site: /masonboro-island opens with a direct answer on boat, ferry, and paddle access, plus camping, what to bring, safety, and tides. The beaches and things-to-do pages link it. sw.js is sl-v529-2026-12-29. Rollback: revert this commit and bump sw.js.
+
 - Site: /things-to-do adds a Who is visiting switcher, and five trip hubs are live at /wilmington-nc-work-trip, /wilmington-nc-vacation, /wilmington-nc-for-locals, /things-to-do-with-kids, and /date-night-wilmington-nc. sw.js is sl-v528-2026-12-29. Rollback: revert this commit and bump sw.js.
 
 - Site: /this-weekend 301s to /events/this-weekend. The weekend page carries the dated title, tour times, town lists, FAQ schema, and eventStatus. Each event .html URL has its own 301 to the clean URL. Event slugs are lowercase, and the three mixed-case EventI URLs 301 to the lowercase page. Thin non-Wilmington destination pages are noindex and leave the sitemap. /guides/wilmington-riverwalk, /live, and /printables/ are in the sitemap. The Airlie guide links Enchanted Airlie to the gardens page. sw.js is sl-v527-2026-12-29. Rollback: revert this commit and bump sw.js.
