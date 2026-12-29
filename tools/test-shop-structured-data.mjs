@@ -3,8 +3,14 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 const read = (path) => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
-const catalog = new Map(JSON.parse(read('shop-catalog.json')).items
-  .map((item) => [JSON.stringify([item.url, item.name]), item]));
+const catalogItems = JSON.parse(read('shop-catalog.json')).items;
+const catalog = new Map(catalogItems.flatMap((item) => {
+  const handle = String(item.url || '').split('/products/').pop();
+  return [
+    [JSON.stringify([item.url, item.name]), item],
+    [JSON.stringify(['https://shorelist.net/shop/products/' + handle, item.name]), item],
+  ];
+}));
 const pages = ['/shop', '/shop/wrightsville-beach', '/shop/carolina-beach', '/shop/kure-beach', '/shop/wilmington'];
 const titles = new Set();
 const descriptions = new Set();

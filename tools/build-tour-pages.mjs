@@ -115,7 +115,10 @@ function page(spec) {
   const brand = opName[tour.operatorId] || 'Wilmington Walking Tours';
   const price = Math.round(tour.priceCents / 100);
   const dur = durationOf(tour);
-  const dates = upcoming(tour);
+  const horizon = new Date(TODAY + 'T12:00:00Z');
+  horizon.setUTCDate(horizon.getUTCDate() + 60);
+  const horizonDay = horizon.toISOString().slice(0, 10);
+  const dates = upcoming(tour).filter((d) => d.date <= horizonDay);
   const next = dates.slice(0, 3);
   const url = 'https://shorelist.net/tours/' + spec.slug;
   const book = '/things-to-do/walking-tours?tour=' + spec.id + '#card-' + spec.id;
@@ -133,12 +136,16 @@ function page(spec) {
     : '<li>No upcoming date is listed on the tour record.</li>';
   const april = spec.returnsApril ? '<p class="tour-april" role="status">Returns in April. <a href="/waitlist">Join the waitlist</a> if you want a note before those dates.</p>' : '';
 
+  const tourImage = 'https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat2-walking-tours_1200x630_crop_center.jpg';
   const events = spec.returnsApril && !dates.length ? [] : dates.map((d) => ({
     '@type': 'Event',
     name: tour.name,
+    description: tour.name + ' with ' + brand + ' in ' + locality + ', NC. Date: ' + nice(d.date) + ', ' + d.slot + '.',
     startDate: slotIso(d.date, d.slot),
+    endDate: d.date,
     eventStatus: 'https://schema.org/EventScheduled',
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    image: tourImage,
     location: {
       '@type': 'Place',
       name: spec.venue || spec.places[0],
@@ -147,6 +154,20 @@ function page(spec) {
     organizer: { '@type': 'Organization', name: brand, ...(providerUrl ? { url: providerUrl } : {}) },
     offers: { '@type': 'Offer', price: price.toFixed(2), priceCurrency: 'USD', availability: 'https://schema.org/InStock', url },
   }));
+  const series = events.length ? [{
+    '@type': 'EventSeries',
+    name: tour.name,
+    description: tour.description,
+    startDate: events[0].startDate,
+    endDate: events[events.length - 1].endDate,
+    eventStatus: 'https://schema.org/EventScheduled',
+    image: tourImage,
+    location: events[0].location,
+    organizer: events[0].organizer,
+    offers: events[0].offers,
+    url,
+    subEvent: events,
+  }] : [];
 
   const graph = {
     '@context': 'https://schema.org',
@@ -161,7 +182,7 @@ function page(spec) {
         itinerary: { '@type': 'ItemList', itemListElement: spec.places.map((name, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Place', name } })) },
         offers: { '@type': 'Offer', price: price.toFixed(2), priceCurrency: 'USD', availability: 'https://schema.org/InStock', url },
       },
-      ...events,
+      ...series,
       {
         '@type': 'BreadcrumbList',
         itemListElement: [

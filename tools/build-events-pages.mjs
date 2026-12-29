@@ -120,17 +120,29 @@ function item(e) {
     '<button type="button" class="evc-b ef-js" data-share>' + ico('share') + '<span class="evc-sl">Share</span><span class="sr"> ' + esc(e.title) + '</span></button></p></li>';
 }
 // Agenda: events grouped by the day they start (or today, when already running), inside month blocks. Day headers stick while you scroll.
-function groups(list) {
+function groups(list, weekendStart) {
   const days = [];
-  for (const e of list) { const k = eff(e); let g = days[days.length - 1]; if (!g || g.day !== k) { g = { day: k, items: [] }; days.push(g); } g.items.push(e); }
+  for (const e of list) {
+    const k = weekendStart && e.start < weekendStart ? 'ongoing' : eff(e);
+    let g = days[days.length - 1];
+    if (!g || g.day !== k) { g = { day: k, items: [] }; days.push(g); }
+    g.items.push(e);
+  }
   return days;
 }
-function agenda(list) {
+function agenda(list, opts) {
   const months = [];
-  for (const g of groups(list)) { const k = g.day.slice(0, 7); let m = months[months.length - 1]; if (!m || m.key !== k) { m = { key: k, days: [] }; months.push(m); } m.days.push(g); }
+  const weekendStart = opts && opts.weekendStart;
+  for (const g of groups(list, weekendStart)) {
+    const k = g.day === 'ongoing' ? (weekendStart || today).slice(0, 7) : g.day.slice(0, 7);
+    let m = months[months.length - 1];
+    if (!m || m.key !== k) { m = { key: k, days: [] }; months.push(m); }
+    m.days.push(g);
+  }
   return '<div class="ev-agenda">' + months.map((m) => {
     const x = d(m.key + '-01');
     return '<div class="evmo" data-m="' + m.key + '"><p class="evm"><span>' + MON[x.getUTCMonth()] + ' ' + x.getUTCFullYear() + '</span></p>' + m.days.map((g) => {
+      if (g.day === 'ongoing') return '<section class="evd" id="d-ongoing" data-day="ongoing" aria-labelledby="dh-ongoing"><h3 class="evd-h" id="dh-ongoing" tabindex="-1">Ongoing this weekend</h3><ul class="evd-l">' + g.items.map(item).join('\n') + '</ul></section>';
       const t = d(g.day);
       return '<section class="evd" id="d-' + g.day + '" data-day="' + g.day + '" aria-labelledby="dh-' + g.day + '"><h3 class="evd-h" id="dh-' + g.day + '" tabindex="-1"><span class="evd-dow">' + DOW[t.getUTCDay()] + '<i>,</i></span> <span class="evd-md">' + MON[t.getUTCMonth()] + ' <b>' + t.getUTCDate() + '</b></span></h3><ul class="evd-l">' + g.items.map(item).join('\n') + '</ul></section>';
     }).join('\n') + '</div>';
@@ -184,7 +196,7 @@ const areaLinks = (skip) => '<nav class="ef-areas" aria-label="Events by area"><
   (MONTHS.some((m) => m.page) ? '<p class="cal-k" style="margin-top:14px">Browse by month</p><ul>' + MONTHS.filter((m) => m.page && '/events/' + m.slug !== skip).map((m) => '<li><a href="/events/' + m.slug + '">' + esc(m.name) + ' events<span>' + m.list.length + '</span></a></li>').join('') + (skip === '/events/by-month' ? '' : '<li><a href="/events/by-month">Events by month</a></li>') + '</ul>' : '') + '</nav>';
 // The whole feed block: tools, calendar, agenda. Identical structure with and without JavaScript, so nothing moves when the script starts.
 function feed(list, opts) {
-  return tools(list, opts) + '<div class="ef-body"><div class="ef-side">' + calendar(list) + areaLinks(opts.path) + '</div>' + agenda(list) + '</div>';
+  return tools(list, opts) + '<div class="ef-body"><div class="ef-side">' + calendar(list) + areaLinks(opts.path) + '</div>' + agenda(list, opts) + '</div>';
 }
 
 // this weekend: Friday to Sunday of the current week (or the coming one)
@@ -198,25 +210,45 @@ const wk = all.filter((e) => e.start <= s && e.end >= from);
 // A month lists every upcoming event that overlaps it (so running exhibitions appear in each month they cover).
 // Dedicated month pages exist only for future months with at least MONTH_MIN events, so no page is thin; the hub /events/by-month covers every month in the feed.
 const MONTH_MIN = 8;
+// Owner request, Dec 29, 2026: publish March and April 2027 in the same format as January and February, even while those months are still filling.
+const FORCE_MONTHS = new Set(['2027-03', '2027-04']);
 const monthKeys = [...new Set(all.flatMap((e) => { const out = []; for (let k = eff(e).slice(0, 7); k <= e.end.slice(0, 7); k = nextMonth(k)) out.push(k); return out; }))].sort();
 function nextMonth(k) { let y = +k.slice(0, 4), m = +k.slice(5); m++; if (m > 12) { m = 1; y++; } return y + '-' + String(m).padStart(2, '0'); }
 const monthName = (k) => MON[+k.slice(5) - 1] + ' ' + k.slice(0, 4);
 const monthSlug = (k) => MON[+k.slice(5) - 1].toLowerCase() + '-' + k.slice(0, 4);
 const inMonth = (e, k) => eff(e).slice(0, 7) <= k && e.end.slice(0, 7) >= k;
 const MONTHS = monthKeys.map((k) => ({ k, name: monthName(k), slug: monthSlug(k), list: all.filter((e) => inMonth(e, k)) }));
-MONTHS.forEach((m) => { m.page = m.k > today.slice(0, 7) && m.list.length >= MONTH_MIN; });
+MONTHS.forEach((m) => { m.page = m.k > today.slice(0, 7) && m.list.length > 0 && (m.list.length >= MONTH_MIN || FORCE_MONTHS.has(m.k)); });
 const topCats = (list) => { const c = {}; list.forEach((e) => { c[e.cat] = (c[e.cat] || 0) + 1; }); return Object.entries(c).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])); };
 const catPhrase = (list, n) => topCats(list).slice(0, n).map(([c, k]) => k + ' ' + c.toLowerCase()).join(', ');
 const catNames = (list, n) => topCats(list).slice(0, n).map(([c]) => c.toLowerCase()).join(', ').replace(/, ([^,]*)$/, ' and $1') + ' events';
 
+function listDescription(e) {
+  return e.title + ' at ' + e.venue + ' in ' + (CITY[e.area] || 'Wilmington') + ', NC.';
+}
+function listImage(e) {
+  const file = { Downtown: 'shorelist-hero-riverwalk-bridge', 'Greater Wilmington': 'shorelist-hero-riverwalk-bridge', 'Wrightsville Beach': 'shorelist-hero-wb-southend', 'Carolina Beach': 'shorelist-hero-cb-dunes', 'Kure Beach': 'shorelist-hero-kure-dawn2' }[e.area] || 'shorelist-hero-riverwalk-bridge';
+  return 'https://cdn.shopify.com/s/files/1/0686/5213/8580/files/' + file + '_1200x630_crop_center.jpg';
+}
+function listOffers(e) {
+  const t = e.tickets || '';
+  const amounts = [...t.matchAll(/\$(\d+(?:\.\d{1,2})?)/g)].map((m) => +m[1]);
+  const availability = (String(e.status || '').toLowerCase() === 'sold_out' || /sold out/i.test(t)) ? 'https://schema.org/SoldOut' : 'https://schema.org/InStock';
+  if (amounts.length === 1) return { '@type': 'Offer', url: e.url, price: amounts[0], priceCurrency: 'USD', availability };
+  if (amounts.length > 1) return { '@type': 'AggregateOffer', url: e.url, lowPrice: Math.min(...amounts), highPrice: Math.max(...amounts), priceCurrency: 'USD', availability };
+  if (/^free\b/i.test(t) && !/\bwith\b|not (stated|listed)|no admission/i.test(t)) return { '@type': 'Offer', url: e.url, price: 0, priceCurrency: 'USD', availability };
+  // No stated price: keep the organizer URL and do not invent a price.
+  return { url: e.url, availability };
+}
 function ld(list, name, url) {
   return { '@context': 'https://schema.org', '@type': 'ItemList', name, url: SITE + url, numberOfItems: list.length,
     itemListElement: list.map((e, i) => ({ '@type': 'ListItem', position: i + 1, item: Object.assign({
-      '@type': 'Event', name: e.title, startDate: iso(e.start, e.time) },
-      e.time && e.start === e.end ? {} : { endDate: e.end }, {
+      '@type': 'Event', name: e.title, description: listDescription(e), startDate: iso(e.start, e.time), endDate: e.end,
       eventStatus: statusSchema(e), eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
       location: { '@type': 'Place', name: e.venue, address: { '@type': 'PostalAddress', addressLocality: CITY[e.area] || 'Wilmington', addressRegion: 'NC', addressCountry: 'US' } },
-      url: e.url }, organizerFrom(e) ? { organizer: { '@type': 'Organization', name: organizerFrom(e) } } : {}, /^free/i.test(e.tickets || '') ? { isAccessibleForFree: true } : {}) })) };
+      image: e.image || listImage(e), offers: listOffers(e),
+      organizer: { '@type': 'Organization', name: e.organizer || organizerFrom(e) || e.venue },
+      url: e.url }, /^free/i.test(e.tickets || '') ? { isAccessibleForFree: true } : {}) })) };
 }
 const script = (o) => '<script type="application/ld+json">' + JSON.stringify(o).replace(/</g, '\\u003c') + '</script>';
 function between(html, tag, inner) {
@@ -244,7 +276,6 @@ ev = between(ev, 'EV-UPDATED', '    <p class="ev-updated">Updated ' + esc(nice(d
 ev = between(ev, 'EV-HERO', heroBlock);
 ev = between(ev, 'EV-STATIC', SPRITE + '<div class="ef-in"><p class="ef-eye"><i></i>Checked against organizer pages, refreshed daily</p><h2>Upcoming events in Wilmington, NC and the beaches</h2><p class="ef-sub">Every date below comes from an official or organizer page. Past events drop off on their own. Confirm details with the venue before you go.</p>' +
   feed(all, { areas: true, weekend: true, path: '/events' }) + '<p class="ef-note">Updated ' + esc(nice(data.updated || today)) + '. Confirm details with the venue before you go.</p></div>');
-ev = between(ev, 'EV-LD', script({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Events in Wilmington, NC', url: SITE + '/events', dateModified: data.updated || today }) + '\n' + script(ld(all.slice(0, 60), 'Upcoming events in Wilmington, NC', '/events')));
 fs.writeFileSync('events.html', ev);
 
 // ---------- area and weekend pages ----------
@@ -319,8 +350,8 @@ window.addEventListener('load',function(){
 ${lds.map(script).join('\n')}`;
 const NAV = `<a class="skip-link" href="#main">Skip to content</a>
 <nav class="ev-nav" aria-label="Primary"><a class="nav-logo" href="/" aria-label="ShoreList home">Shore<span>List</span></a><div class="nav-right"><a href="/events">Events</a><a href="/things-to-do">Things to Do</a><a href="/shore-picks">Shore Picks</a><a class="nav-book" href="/things-to-do">Book Experiences</a></div></nav>`;
-const FOOT = `<footer class="ev-foot"><div>&copy; 2026 ShoreList LLC &middot; Wilmington, NC &amp; the Beaches</div><div><a href="/events">Events Guide</a><a href="/things-to-do">Things to Do</a><a href="/shore-picks">Shore Picks</a><a href="/where-to-stay">Where to Stay</a><a href="/wilmington-weather">Weather</a><a href="/guides">PDF Guides</a><a href="/prints">Art Prints</a><a href="/shipping-returns">Shipping &amp; Returns</a><a href="/size-guide">Size Guide</a><a href="/gift-guide">Gift Guide</a><a href="/how-we-verify">How we verify</a><a href="/legal">Privacy &amp; Terms</a></div></footer>`;
-function page({ path, title, desc, h1, lede, list, crumb, h2, intro, photo, links, extra, moreLd }) {
+const FOOT = `<footer class="ev-foot"><div>&copy; 2026 ShoreList LLC &middot; Wilmington, NC &amp; the Beaches</div><div><a href="/events">Events Guide</a><a href="/live">ShoreList Live</a><a href="/things-to-do">Things to Do</a><a href="/shore-picks">Shore Picks</a><a href="/where-to-stay">Where to Stay</a><a href="/wilmington-weather">Weather</a><a href="/guides">PDF Guides</a><a href="/prints">Art Prints</a><a href="/shipping-returns">Shipping &amp; Returns</a><a href="/size-guide">Size Guide</a><a href="/gift-guide">Gift Guide</a><a href="/how-we-verify">How we verify</a><a href="/legal">Privacy &amp; Terms</a></div></footer>`;
+function page({ path, title, desc, h1, lede, list, crumb, h2, intro, photo, links, extra, moreLd, weekendStart }) {
   const lds = [
     { '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, url: SITE + path, dateModified: data.updated || today },
     ld(list, title, path),
@@ -349,7 +380,7 @@ ${NAV}
 </header>
 <section id="events-feed" aria-label="${esc(crumb)}">
 ${SPRITE}<div class="ef-in"><h2>${esc(h2)}</h2><p class="ef-sub">${esc(intro)}</p>
-${list.length ? feed(list, { areas: path === '/events/this-weekend', weekend: path !== '/events/this-weekend', path }) : '<p class="ef-none">Nothing is listed here right now. See <a href="/events">all Wilmington events</a>.</p>'}
+${list.length ? feed(list, { areas: path === '/events/this-weekend', weekend: path !== '/events/this-weekend', path, weekendStart }) : '<p class="ef-none">Nothing is listed here right now. See <a href="/events">all Wilmington events</a>.</p>'}
 <p class="ef-note">Updated ${esc(nice(data.updated || today))}. Dates and times come from official and organizer pages; confirm with the venue before you go.</p>
 ${extra || ''}
 ${onward(links)}
@@ -439,6 +470,7 @@ for (const a of AREAS) {
     h1: 'Things to do in Wilmington, NC this <em>weekend</em>',
     lede: `This weekend's Wilmington events calendar runs ${short(f)} to ${short(s)}, ${s.slice(0, 4)}. The full calendar is on the events page.`,
     list: wk,
+    weekendStart: f,
     h2: `What's on, ${short(f)} to ${short(s)}`,
     intro: 'Friday through Sunday, including shows and exhibitions already running. Each title links to the organizer or venue page.',
     photo: PHOTO.bench,
@@ -458,10 +490,11 @@ monthPages.forEach((m, i) => {
     title: `Wilmington, NC Events in ${m.name} | ShoreList`,
     desc: `${m.list.length} events in Wilmington, NC and the beaches in ${m.name}, by date, including ${catNames(m.list, 3)}. Updated daily from official calendars.`.slice(0, 160),
     h1: `Wilmington, NC events in <em>${esc(m.name)}</em>`,
-    lede: `${m.list.length} events are listed for ${m.name} across ${areas.join(', ').replace(/, ([^,]*)$/, ' and $1')}. That includes ${catNames(m.list, 3)}${free ? ', and ' + free + ' listed as free' : ''}.`,
+    lede: `${m.list.length} ${m.list.length === 1 ? 'event is' : 'events are'} listed for ${m.name} across ${areas.join(', ').replace(/, ([^,]*)$/, ' and $1')}. That includes ${catNames(m.list, 3)}${free ? ', and ' + free + ' listed as free' : ''}.${m.list.length < MONTH_MIN ? ' This is every date organizers have published so far. The calendar adds more as they are listed.' : ''}`,
     list: m.list, h2: `Events in ${m.name}`, intro: 'Listed by date, soonest first, including exhibitions that are already running. Each title links to the organizer or venue page.',
     photo: PHOTO.riverwalk,
-    links: sib.concat(MONTH_LINKS).slice(0, 4)
+    links: sib.concat(MONTH_LINKS).slice(0, 4),
+    extra: m.list.length < MONTH_MIN ? '<h2>What is listed for ' + esc(m.name) + '</h2><p>These are the dates organizers have published for ' + esc(m.name) + '. Each line names the venue and the organizer page. Confirm the time before you go, because listings can change.</p><ul>' + m.list.map((e) => '<li><a href="' + esc(hasPage(e) ? pageUrl(e) : e.url) + '">' + esc(e.title) + '</a>: ' + esc(when(e)) + ' at ' + esc(e.venue) + ', ' + esc(CITY[e.area] || 'Wilmington') + ', NC. <a href="' + esc(e.url) + '" rel="noopener" target="_blank">Organizer page</a>.</li>').join('') + '</ul><p>The full calendar is on <a href="/events">Wilmington events</a>, and every month in the feed is on <a href="/events/by-month">events by month</a>. For the forecast before you travel, see <a href="/wilmington-weather">Wilmington weather</a>. Downtown deck locations are on the <a href="/wilmington-nc-parking">parking guide</a>. Tonight and the coast planner are on <a href="/live">ShoreList Live</a>.</p>' : ''
   }));
 });
 {
@@ -554,27 +587,35 @@ const descOf = (e) => [e.title + ' takes place at ' + e.venue + ' in ' + cityOf(
 const metaOf = (e) => clip(e.title + ': ' + whenFull(e) + ' at ' + e.venue + ', ' + cityOf(e) + ', NC.' + (e.tickets ? ' ' + sentence(e.tickets) : ''), 158);
 // Offers only from ticket/price text in the data. Dollar amounts become prices; "Free" (with no "with", "not stated" or "not listed" hedge) is price 0.
 function offersOf(e) {
-  const t = e.tickets; if (!t) return null;
-  const url = e.url, amounts = [...t.matchAll(/\$(\d+(?:\.\d{1,2})?)/g)].map((m) => +m[1]);
-  const avail = (statusKey(e) === 'sold_out' || /sold out/i.test(t)) ? { availability: 'https://schema.org/SoldOut' } : {};
+  const t = e.tickets;
+  const url = e.url, amounts = [...(t || '').matchAll(/\$(\d+(?:\.\d{1,2})?)/g)].map((m) => +m[1]);
+  const avail = (statusKey(e) === 'sold_out' || /sold out/i.test(t || '')) ? { availability: 'https://schema.org/SoldOut' } : { availability: 'https://schema.org/InStock' };
   if (amounts.length === 1) return Object.assign({ '@type': 'Offer', url, price: amounts[0], priceCurrency: 'USD' }, avail);
   if (amounts.length > 1) return Object.assign({ '@type': 'AggregateOffer', url, lowPrice: Math.min(...amounts), highPrice: Math.max(...amounts), priceCurrency: 'USD' }, avail);
-  if (/^free\b/i.test(t) && !/\bwith\b|not (stated|listed)|no admission/i.test(t)) return { '@type': 'Offer', url, price: 0, priceCurrency: 'USD' };
-  return null; // no stated price: no Offer (a price-less Offer is invalid for Event)
+  if (/^free\b/i.test(t || '') && !/\bwith\b|not (stated|listed)|no admission/i.test(t || '')) return Object.assign({ '@type': 'Offer', url, price: 0, priceCurrency: 'USD' }, avail);
+  return Object.assign({ url }, avail); // no stated price: do not invent one
+}
+function eventImage(e) {
+  const a = AREA_OF[e.area] || AREAS[0];
+  const photo = PHOTO[AREA_PHOTO[a.slug]] || PHOTO.bridge;
+  const sh = shareOf(photo);
+  return CDN + sh.file + '_1200x630_crop_center.jpg';
 }
 function eventLd(e) {
   const o = { '@context': 'https://schema.org', '@type': 'Event', name: e.title, description: descOf(e), startDate: iso(e.start, e.time) };
-  if (!(e.time && e.start === e.end)) o.endDate = e.end; // a start time alone is not an end time, so single-day timed events omit endDate
+  // Google asks for endDate. A start time alone is not an end time, so a single-day timed event ends on its own date.
+  o.endDate = e.end;
   o.eventStatus = statusSchema(e);
   o.eventAttendanceMode = 'https://schema.org/OfflineEventAttendanceMode';
   const addr = { '@type': 'PostalAddress', addressLocality: cityOf(e), addressRegion: 'NC', addressCountry: 'US' };
   const va = venueOf(e) && /^(.+?),\s*[^,]+,\s*NC\s+(\d{5})\s*$/.exec(venueOf(e).address || '');
   if (va) { addr.streetAddress = va[1]; addr.postalCode = va[2]; } // only from the sourced venue-facts address
   o.location = { '@type': 'Place', name: e.venue, address: addr };
-  const orgName = e.organizer || organizerFrom(e);
-  if (orgName) o.organizer = { '@type': 'Organization', name: orgName };
-  const off = offersOf(e); if (off) o.offers = off;
-  if (e.image) o.image = e.image;
+  o.organizer = { '@type': 'Organization', name: e.organizer || organizerFrom(e) || e.venue };
+  o.offers = offersOf(e);
+  if (isFree(e)) o.isAccessibleForFree = true;
+  o.image = e.image || eventImage(e);
+  if (e.performer) o.performer = { '@type': 'Person', name: e.performer };
   o.url = SITE + pageUrl(e);
   return o;
 }
@@ -722,6 +763,11 @@ ${FOOT.replace('<a href="/things-to-do">Things to Do</a>', '<a href="/things-to-
 </html>
 `;
   fs.writeFileSync('how-we-verify.html', html);
+}
+{
+  let hub = fs.readFileSync('events.html', 'utf8');
+  hub = between(hub, 'EV-LD', script({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Events in Wilmington, NC', url: SITE + '/events', dateModified: data.updated || today }) + '\n' + script(ld(all.slice(0, 60), 'Upcoming events in Wilmington, NC', '/events')));
+  fs.writeFileSync('events.html', hub);
 }
 
 // /this-weekend is a 301 to /events/this-weekend. The duplicate page is not rebuilt.

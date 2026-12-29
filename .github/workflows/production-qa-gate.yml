@@ -1,0 +1,37 @@
+name: production-qa-gate
+# After each merge to main, crawl production and fail if any QA area scores below the last recorded baseline.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests beautifulsoup4 lxml
+      - name: Wait for production to answer
+        run: |
+          for i in 1 2 3 4 5 6 7 8 9 10; do
+            code=$(curl -sS -o /dev/null -w '%{http_code}' https://shorelist.net/ || true)
+            if [ "$code" = "200" ]; then exit 0; fi
+            sleep 20
+          done
+          echo "shorelist.net did not return 200"
+          exit 1
+      - name: Run production QA gate
+        run: python3 scripts/qa/site_gate.py --base https://shorelist.net --out "$RUNNER_TEMP/qa"
+      - name: Upload QA report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shorelist-qa-report
+          path: ${{ runner.temp }}/qa/
+      - name: Fail if any area dropped
+        run: python3 scripts/qa/compare_scores.py scripts/qa/baseline-scores.json "$RUNNER_TEMP/qa/fixes.json"
