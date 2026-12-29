@@ -114,7 +114,7 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Shop Azalea Festival: 5 pieces: Azalea Festival apparel and spring gifts for Wilmington NC: the Azalea and Camellia tees, and Airlie Oak tees, a tote and a framed print from ShoreList https://shorelist.net/shop/azalea-festival
 - Shop Summer: 35 pieces: Summer beach apparel and gear for Wrightsville Beach, Carolina Beach and Kure Beach: garment-dyed tees, caps, totes, can coolers, Turkish towels and tumblers https://shorelist.net/shop/summer
 - Shop Gear and Gifts: 7 pieces: Beach gear and coastal gifts from Wilmington NC: tumblers, a water bottle and a surf poncho https://shorelist.net/shop/gear-and-gifts
-- Shop Home Decor and Furniture: 31 pieces: Coastal home decor for a Wilmington or Wrightsville Beach house: handwoven throws, pillows, a rattan lamp, rope baskets, framed prints, mugs and tea towels https://shorelist.net/shop/coastal-home-decor
+- Shop Home Decor and Furniture: 32 pieces: Coastal home decor for a Wilmington or Wrightsville Beach house: handwoven throws, pillows, a rattan lamp, rope baskets, framed prints, mugs and tea towels https://shorelist.net/shop/coastal-home-decor
 - Shop Winter Gear: 22 pieces: Winter coastal apparel from Wilmington NC: embroidered crewnecks, cuffed beanies and corduroy caps https://shorelist.net/shop/winter-gear
 - Shop Surf: 11 pieces: Surf and water gear for Wrightsville Beach: a changing poncho, a floating dry backpack, snorkel sets and a Turkish towel https://shorelist.net/shop/surf
 - Gifts under $50: Tees, caps, beanies, a tote and towels from Wilmington and Wrightsville Beach, priced under $50 https://shorelist.net/shop/collections/gifts-under-50
@@ -265,6 +265,9 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Porto Outdoor Chair and Acacia Side Table Set: Gear and Home · $417.95 https://shorelist.net/shop/products/porto-outdoor-club-chair-and-acacia-side-table-set-teak-and-beige.html
 - 7 Ft Striped Fringe Beach and Patio Umbrella, Dune Sand: Gear and Home · $138 https://shorelist.net/shop/products/striped-fringe-beach-patio-umbrella-dune-sand.html
 - Weathered Fir Wood Coastal Floor Lantern Set, 2 Pieces: Gear and Home · $148 https://shorelist.net/shop/products/weathered-fir-wood-coastal-floor-lantern-set.html
+- Textured Ocean Wave Canvas Set, Sage and Silver: Gear and Home · $138 https://shorelist.net/shop/products/textured-ocean-wave-canvas-set-sage-and-silver.html
+- Framed Textured Shoreline Canvas Set, Aqua and Sand: Gear and Home · $134 https://shorelist.net/shop/products/framed-textured-shoreline-canvas-set-aqua-and-sand.html
+- Round Wood Cheese Board with Handle: Gear and Home · $128 https://shorelist.net/shop/products/round-wood-cheese-board-with-handle.html
 
 ## Guides and answers by activity
 
