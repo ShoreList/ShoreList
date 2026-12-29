@@ -14,7 +14,7 @@ const nice = (s) => { const x = d(s); return DOW[x.getUTCDay()] + ', ' + MON[x.g
 const short = (s) => { const x = d(s); return MON[x.getUTCMonth()] + ' ' + x.getUTCDate(); };
 const eff = (e) => (e.start < today ? today : e.start);
 const addDays = (s, n) => { const x = d(s); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
-const endedBanner = '<p class="ev-ended" role="status">This event has ended. <a href="/this-weekend">See what\'s on this weekend</a>.</p>';
+const endedBanner = '<p class="ev-ended" role="status">This event has ended. <a href="/events/this-weekend">See what\'s on this weekend</a>.</p>';
 const all = (data.events || []).filter((e) => e.end >= today)
   .sort((a, b) => eff(a).localeCompare(eff(b)) || (a.end !== a.start) - (b.end !== b.start) || a.title.localeCompare(b.title));
 
@@ -75,7 +75,8 @@ function organizerFrom(e) {
 }
 // An event gets its own page only when its source was checked: curated entries need a verified URL, feed entries come straight from an organizer calendar.
 const hasPage = (e) => !!e.verified || e.source !== 'curated';
-const pageUrl = (e) => '/events/' + e.id;
+const slugOf = (e) => String(e.id).toLowerCase();
+const pageUrl = (e) => '/events/' + slugOf(e);
 const CATS = ['Music', 'Arts', 'Holiday', 'Festival', 'Family', 'History', 'Markets', 'Sports', 'Outdoors'];
 const catKey = (c) => (CATS.includes(c) ? c.toLowerCase() : 'other');
 const ico = (n, cls) => '<svg class="' + (cls || 'evi') + '" aria-hidden="true" focusable="false"><use href="#ev-i-' + n + '"/></svg>';
@@ -234,7 +235,7 @@ const tile = (e) => '<li data-end="' + esc(e.end) + '"><a href="#ev-' + esc(e.id
 const WK_MAX = 6, freeCount = all.filter(isFree).length;
 const lead = wk.length ? wk : all.slice(0, 4);
 const heroBlock = '<ul class="hero-facts"><li><b>' + all.length + '</b> upcoming events</li><li><b>' + wk.length + '</b> this weekend</li><li><b>' + freeCount + '</b> listed as free</li><li>Updated <b>' + esc(shortAbbr(data.updated || today)) + '</b></li></ul>' +
-  '<section class="wk" aria-labelledby="wk-h"><div class="wk-hd"><h2 id="wk-h">' + (wk.length ? 'This weekend <span>' + shortAbbr(f) + ' to ' + shortAbbr(s) + '</span>' : 'Coming up next') + '</h2><a href="/this-weekend">This weekend' + ico('arrow') + '</a></div>' +
+  '<section class="wk" aria-labelledby="wk-h"><div class="wk-hd"><h2 id="wk-h">' + (wk.length ? 'This weekend <span>' + shortAbbr(f) + ' to ' + shortAbbr(s) + '</span>' : 'Coming up next') + '</h2><a href="/events/this-weekend">This weekend' + ico('arrow') + '</a></div>' +
   '<ul class="wk-row">' + lead.slice(0, WK_MAX).map(tile).join('') + (lead.length > WK_MAX ? '<li class="wk-more"><a href="/events/this-weekend"><strong>' + (lead.length - WK_MAX) + ' more this weekend</strong><span class="wk-w">See the full weekend guide</span></a></li>' : '') + '</ul></section>';
 
 let ev = fs.readFileSync('events.html', 'utf8');
@@ -319,12 +320,12 @@ ${lds.map(script).join('\n')}`;
 const NAV = `<a class="skip-link" href="#main">Skip to content</a>
 <nav class="ev-nav" aria-label="Primary"><a class="nav-logo" href="/" aria-label="ShoreList home">Shore<span>List</span></a><div class="nav-right"><a href="/events">Events</a><a href="/things-to-do">Things to Do</a><a href="/shore-picks">Shore Picks</a><a class="nav-book" href="/things-to-do">Book Experiences</a></div></nav>`;
 const FOOT = `<footer class="ev-foot"><div>&copy; 2026 ShoreList LLC &middot; Wilmington, NC &amp; the Beaches</div><div><a href="/events">Events Guide</a><a href="/things-to-do">Things to Do</a><a href="/shore-picks">Shore Picks</a><a href="/where-to-stay">Where to Stay</a><a href="/wilmington-weather">Weather</a><a href="/guides">PDF Guides</a><a href="/prints">Art Prints</a><a href="/shipping-returns">Shipping &amp; Returns</a><a href="/size-guide">Size Guide</a><a href="/gift-guide">Gift Guide</a><a href="/how-we-verify">How we verify</a><a href="/legal">Privacy &amp; Terms</a></div></footer>`;
-function page({ path, title, desc, h1, lede, list, crumb, h2, intro, photo, links, extra }) {
+function page({ path, title, desc, h1, lede, list, crumb, h2, intro, photo, links, extra, moreLd }) {
   const lds = [
     { '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, url: SITE + path, dateModified: data.updated || today },
     ld(list, title, path),
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['ShoreList', '/'], ['Events', '/events'], [crumb, path]].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + u })) },
-  ];
+  ].concat(moreLd || []);
   return `${headHtml(path, title, desc, lds, '', shareOf(photo))}
 <link rel="stylesheet" href="/events.css"/>
 <link rel="stylesheet" href="/luxe.css"/>
@@ -342,7 +343,7 @@ ${NAV}
     <p class="ev-updated">Updated ${esc(nice(data.updated || today))} ET.</p>
     <p class="ev-lede">${esc(lede)}</p>
     <ul class="hero-facts"><li><b>${list.length}</b> ${list.length === 1 ? 'event listed' : 'events listed'}</li><li>Updated <b>${esc(shortAbbr(data.updated || today))}</b></li></ul>
-    <div class="ev-jump"><a href="/events">All events</a>${AREAS.filter((a) => '/events/' + a.slug !== path).slice(0, 4).map((a) => `<a href="/events/${a.slug}">${esc(a.name)}</a>`).join('')}${path === '/events/this-weekend' ? '' : '<a href="/this-weekend">This weekend</a>'}<a href="/wilmington-christmas-events-2026">Christmas events</a><a href="/wilmington-new-years-eve-2026">New Year&#39;s Eve</a></div>
+    <div class="ev-jump"><a href="/events">All events</a>${AREAS.filter((a) => '/events/' + a.slug !== path).slice(0, 4).map((a) => `<a href="/events/${a.slug}">${esc(a.name)}</a>`).join('')}${path === '/events/this-weekend' ? '' : '<a href="/events/this-weekend">This weekend</a>'}<a href="/wilmington-christmas-events-2026">Christmas events</a><a href="/wilmington-new-years-eve-2026">New Year&#39;s Eve</a></div>
   </div>
   <p class="hero-credit">${creditLine(photo)}</p>
 </header>
@@ -375,15 +376,77 @@ for (const a of AREAS) {
     links: [[a.guide, a.guide === '/things-to-do' ? 'Wilmington area guide' : a.name + ' guide', 'What to see and do nearby'], ['/things-to-do', 'Things to do', 'Tours and experiences you can book'], ['/shore-picks', 'Where to eat', 'Local picks for before or after'], ['/where-to-stay', 'Where to stay', 'Areas and places to base yourself']]
   }));
 }
-fs.writeFileSync('events/this-weekend.html', page({
-  path: '/events/this-weekend', crumb: 'This weekend',
-  title: 'Things to Do in Wilmington, NC This Weekend | ShoreList',
-  desc: `What is happening in Wilmington, NC and the beaches this weekend, ${short(f)} to ${short(s)}: concerts, markets, festivals, family events and more.`,
-  h1: 'Wilmington this <em>weekend</em>', lede: `Events in Wilmington, Wrightsville Beach, Carolina Beach and Kure Beach for ${short(f)} to ${short(s)}, ${s.slice(0, 4)}.`, list: wk,
-  h2: `What's on, ${short(f)} to ${short(s)}`, intro: 'Friday through Sunday, including shows and exhibitions already running. Each title links to the organizer or venue page.',
-  photo: PHOTO.bench,
-  links: [['/wilmington-weather', 'Weekend weather', 'Forecast and beach report'], ['/things-to-do', 'Things to do', 'Tours and experiences you can book'], ['/shore-picks', 'Where to eat', 'Local picks for before or after'], ['/where-to-stay', 'Where to stay', 'Areas and places to base yourself']]
-}));
+{
+  const monD = (iso) => MON[d(iso).getUTCMonth()].slice(0, 3) + ' ' + d(iso).getUTCDate();
+  const longD = (iso) => MON[d(iso).getUTCMonth()] + ' ' + d(iso).getUTCDate();
+  let wtitle = 'Things to Do in Wilmington NC This Weekend (' + monD(f) + ' to ' + monD(s) + ')';
+  if (wtitle.length > 60) wtitle = 'Things to Do in Wilmington NC This Weekend';
+  const stamp = new Date().toLocaleString('en-US', { timeZone: 'America/New_York', weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+  const ops = JSON.parse(fs.readFileSync('data/operators.json', 'utf8'));
+  const tourLink = {
+    'wwt-candlelight': '/tours/holiday-victorians-by-candlelight',
+    'wwt-original': '/tours/history-architecture-walking-tour',
+    'wwt-happyhour': '/tours/historic-happy-hour-tour',
+    'wwt-speakeasy': '/tours/speakeasy-walking-tour',
+    'cbt-mural': '/tours/carolina-beach-mural-tour',
+    'cbt-divebar': '/tours/carolina-beach-dive-bar-tour',
+  };
+  const tours = [];
+  for (const tour of ops.tours || []) {
+    if (!tourLink[tour.id]) continue;
+    const hits = [];
+    for (const rule of (tour.schedule && tour.schedule.rules) || []) {
+      if (rule.from > s || rule.from < f) continue;
+      if (rule.from < today) continue;
+      for (const slot of rule.slots || []) {
+        if (new Date(iso(rule.from, slot)).getTime() <= Date.now()) continue;
+        hits.push(nice(rule.from) + ', ' + slot);
+      }
+    }
+    if (hits.length) tours.push({ name: tour.name, href: tourLink[tour.id], when: hits.slice(0, 3).join('; '), price: '$' + Math.round(tour.priceCents / 100) });
+  }
+  const tourHtml = tours.length
+    ? '<h2>Book with a local guide</h2><ul class="tour-dates">' + tours.map((t) => '<li><a href="' + t.href + '">' + esc(t.name) + '</a><span>' + esc(t.price) + ' · ' + esc(t.when) + '</span></li>').join('') + '</ul>'
+    : '<h2>Book with a local guide</h2><p>No ShoreList walking tour is scheduled between ' + esc(longD(f)) + ' and ' + esc(longD(s)) + '. <a href="/things-to-do/walking-tours">See the walking tours</a>.</p>';
+  const towns = ['Downtown', 'Wrightsville Beach', 'Carolina Beach', 'Kure Beach'];
+  const townHtml = towns.map((town) => {
+    const rows = wk.filter((e) => e.area === town || (town === 'Downtown' && e.area === 'Greater Wilmington'));
+    if (!rows.length) return '<p>' + esc(town) + ': no listing in this weekend window.</p>';
+    return '<h3>' + esc(town) + '</h3><ul>' + rows.map((e) => '<li><a href="' + esc(hasPage(e) ? pageUrl(e) : e.url) + '">' + esc(e.title) + '</a></li>').join('') + '</ul>';
+  }).join('');
+  const family = wk.filter((e) => e.cat === 'Family');
+  const faq = [
+    ['What is there to do in Wilmington this weekend with kids?', family.length ? 'Family listings in this weekend window: ' + family.map((e) => e.title).join(', ') + '. See the kids and families guide.' : 'No event in this weekend window is tagged Family. See the kids and families guide.'],
+    ['Where is the weekend list updated?', 'This page lists Friday to Sunday events from organizer pages. The updated line at the top is the build time in Eastern Time.'],
+    ['Are there ShoreList tours this weekend?', tours.length ? 'Yes. ' + tours.map((t) => t.name + ' at ' + t.price).join('; ') + '.' : 'No ShoreList walking tour has a remaining departure in this weekend window. See the walking tours.'],
+    ['What can we do if it rains?', 'See the museums and attractions page for indoor stops, and the Wilmington weather page for the forecast, tides and water temperature.'],
+  ];
+  const faqHtml = '<h2>Weekend questions</h2>' + faq.map(([q, a]) => '<h3>' + esc(q) + '</h3><p>' + esc(a) + '</p>').join('')
+    + '<p><a href="/guide/kids-families">Kids and families</a>. <a href="/things-to-do/walking-tours">Walking tours</a>. <a href="/things-to-do/museums">Museums and attractions</a>. <a href="/wilmington-weather">Wilmington weather</a>.</p>';
+  const extra = '<p class="ev-updated">Weekend dates: ' + esc(longD(f)) + ' to ' + esc(longD(s)) + ', ' + esc(s.slice(0, 4)) + '. Updated ' + esc(stamp) + ' ET.</p>'
+    + '<p>Forecast, tides and water temperature: <a href="/wilmington-weather">Wilmington weather and beach report</a>. Live conditions: <a href="/live">ShoreList Live</a>. Winter plans: <a href="/wilmington-nc-in-winter">Wilmington in winter</a>.</p>'
+    + tourHtml
+    + '<h2>This weekend by town</h2>' + townHtml
+    + '<h2>Eat and drink</h2><p>Shore Picks lists restaurants, coffee and bars ShoreList has checked. <a href="/shore-picks">See Shore Picks</a>.</p>'
+    + '<p>Rainy day backup: <a href="/things-to-do/museums">museums and attractions</a>. Family picks: <a href="/guide/kids-families">kids and families</a>.</p>'
+    + faqHtml;
+  const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
+  if (/[\u2013\u2014]/.test(extra + wtitle)) throw new Error('dash in weekend page');
+  fs.writeFileSync('events/this-weekend.html', page({
+    path: '/events/this-weekend', crumb: 'This weekend',
+    title: wtitle,
+    desc: `Things to do in Wilmington, NC and the beaches this weekend, ${short(f)} to ${short(s)}: events, tours, and Shore Picks.`,
+    h1: 'Things to do in Wilmington, NC this <em>weekend</em>',
+    lede: `Events in Wilmington, Wrightsville Beach, Carolina Beach and Kure Beach for ${short(f)} to ${short(s)}, ${s.slice(0, 4)}.`,
+    list: wk,
+    h2: `What's on, ${short(f)} to ${short(s)}`,
+    intro: 'Friday through Sunday, including shows and exhibitions already running. Each title links to the organizer or venue page.',
+    photo: PHOTO.bench,
+    extra,
+    moreLd: [faqLd],
+    links: [['/wilmington-weather', 'Weekend weather', 'Forecast, tides and water temperature'], ['/things-to-do', 'Things to do', 'Tours and experiences you can book'], ['/shore-picks', 'Where to eat', 'Local picks for before or after'], ['/guide/kids-families', 'Kids and families', 'Family listings from official pages']]
+  }));
+}
 
 const MONTH_LINKS = [['/events/this-weekend', 'This weekend', 'What is on Friday to Sunday'], ['/things-to-do', 'Things to do', 'Tours and experiences you can book'], ['/where-to-stay', 'Where to stay', 'Areas and places to base yourself'], ['/wilmington-nc-parking', 'Parking guide', 'Downtown decks and beach lots']];
 const monthPages = MONTHS.filter((m) => m.page);
@@ -570,7 +633,7 @@ ${NAV}
     <p class="ev-eye"><i></i>${esc(e.cat)} event${statusBadge(e)}</p>
     <h1>${esc(h1Of(e))}</h1>${statusNotice(e)}${e.end < today ? '\n    ' + endedBanner : ''}
     <ul class="hero-facts"><li><time datetime="${esc(e.start)}">${esc(whenFull(e))}</time></li><li>${esc(e.venue)}, ${esc(city)}</li></ul>
-    <div class="ev-jump"><a href="/events/${a.slug}">${esc(a.name)} events</a><a href="/events">All events</a><a href="/this-weekend">This weekend</a><a href="/wilmington-christmas-events-2026">Christmas events</a><a href="/wilmington-new-years-eve-2026">New Year&#39;s Eve</a></div>
+    <div class="ev-jump"><a href="/events/${a.slug}">${esc(a.name)} events</a><a href="/events">All events</a><a href="/events/this-weekend">This weekend</a><a href="/wilmington-christmas-events-2026">Christmas events</a><a href="/wilmington-new-years-eve-2026">New Year&#39;s Eve</a></div>
   </div>
   <p class="hero-credit">${creditLine(photo)}</p>
 </header>
@@ -601,11 +664,13 @@ for (const e of evPages) {
   const html = eventPage(e), ics = icsOf(e);
   if (titles.has(titleOf(e)) || meta.has(metaOf(e))) throw new Error('duplicate title or meta description: ' + e.id);
   titles.add(titleOf(e)); meta.add(metaOf(e));
-  const hp = 'events/' + e.id + '.html', ip = 'events/' + e.id + '.ics';
+  const slug = slugOf(e);
+  const hp = 'events/' + slug + '.html', ip = 'events/' + slug + '.ics';
   const changed = !fs.existsSync(hp) || fs.readFileSync(hp, 'utf8') !== html || !fs.existsSync(ip) || fs.readFileSync(ip, 'utf8') !== ics;
   sm[e.id] = changed;
+  sm[slug] = changed;
   if (changed) { fs.writeFileSync(hp, html); fs.writeFileSync(ip, ics); }
-  keepFiles.add(e.id + '.html'); keepFiles.add(e.id + '.ics');
+  keepFiles.add(slug + '.html'); keepFiles.add(slug + '.ics');
 }
 let removed = 0;
 for (const f of fs.readdirSync('events')) if (!keepFiles.has(f) && /\.(html|ics)$/.test(f)) { fs.unlinkSync('events/' + f); removed++; }
@@ -659,115 +724,15 @@ ${FOOT.replace('<a href="/things-to-do">Things to Do</a>', '<a href="/things-to-
   fs.writeFileSync('how-we-verify.html', html);
 }
 
-// ---------- /this-weekend : Friday to Sunday, rebuilt with the events pages ----------
-{
-  const monD = (iso) => MON[d(iso).getUTCMonth()].slice(0, 3) + ' ' + d(iso).getUTCDate();
-  const longD = (iso) => MON[d(iso).getUTCMonth()] + ' ' + d(iso).getUTCDate();
-  let wtitle = 'Things to Do in Wilmington, NC This Weekend (' + monD(f) + ' to ' + monD(s) + ')';
-  if (wtitle.length > 65) wtitle = 'Things to Do in Wilmington This Weekend | ShoreList';
-  const stamp = new Date().toLocaleString('en-US', { timeZone: 'America/New_York', month: 'long', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
-  const pageIds = new Set(evPages.map((e) => e.id));
-  const ops = JSON.parse(fs.readFileSync('data/operators.json', 'utf8'));
-  const tourLink = {
-    'wwt-candlelight': '/tours/holiday-victorians-by-candlelight',
-    'wwt-original': '/tours/history-architecture-walking-tour',
-    'wwt-happyhour': '/tours/historic-happy-hour-tour',
-    'wwt-speakeasy': '/tours/speakeasy-walking-tour',
-    'cbt-mural': '/tours/carolina-beach-mural-tour',
-    'cbt-divebar': '/tours/carolina-beach-dive-bar-tour',
-  };
-  const tours = [];
-  for (const tour of ops.tours || []) {
-    if (!tourLink[tour.id]) continue;
-    const hits = [];
-    for (const rule of (tour.schedule && tour.schedule.rules) || []) {
-      if (rule.from > s || rule.from < f) continue;
-      if (rule.from < today) continue;
-      for (const slot of rule.slots || []) {
-        // Same-day departures drop off after their Eastern start time.
-        if (new Date(iso(rule.from, slot)).getTime() <= Date.now()) continue;
-        hits.push(nice(rule.from) + ', ' + slot);
-      }
-    }
-    if (hits.length) tours.push({ name: tour.name, href: tourLink[tour.id], when: hits.slice(0, 3).join('; '), price: '$' + Math.round(tour.priceCents / 100) });
-  }
-  const beachAreas = { 'Carolina Beach': 1, 'Kure Beach': 1, 'Wrightsville Beach': 1 };
-  const bucket = (e) => beachAreas[e.area] ? 'Beach towns' : e.cat === 'Holiday' ? 'Holiday' : e.cat === 'Music' ? 'Music' : e.cat === 'Family' ? 'Family' : isFree(e) ? 'Free' : 'Also this weekend';
-  const order = ['Free', 'Family', 'Music', 'Holiday', 'Beach towns', 'Also this weekend'];
-  const groups = {};
-  for (const e of wk) (groups[bucket(e)] = groups[bucket(e)] || []).push(e);
-  const item = (e) => {
-    const href = pageIds.has(e.id) ? pageUrl(e) : e.url;
-    const when = e.start === e.end ? nice(e.start) : nice(e.start) + ' to ' + nice(e.end);
-    const flag = statusKey(e) ? ' · ' + EVENT_STATUS[statusKey(e)].label : '';
-    return '<li><a href="' + esc(href) + '">' + esc(e.title) + '</a><span>' + esc(when) + ' · ' + esc(e.venue) + (e.area ? ', ' + esc(e.area) : '') + esc(flag) + '</span></li>';
-  };
-  const groupHtml = order.filter((name) => groups[name] && groups[name].length).map((name) => '<section><h2>' + esc(name) + '</h2><ul class="tour-dates">' + groups[name].map(item).join('') + '</ul></section>').join('');
-  const tourHtml = tours.length
-    ? '<ul class="tour-dates">' + tours.map((t) => '<li><a href="' + t.href + '">' + esc(t.name) + '</a><span>' + esc(t.price) + ' · ' + esc(t.when) + '</span></li>').join('') + '</ul>'
-    : '<p>No ShoreList walking tour is scheduled between ' + esc(longD(f)) + ' and ' + esc(longD(s)) + '. <a href="/things-to-do/walking-tours">See the walking tours</a>.</p>';
-  const listed = wk.filter((e) => pageIds.has(e.id));
-  const ldWeekend = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: wtitle, url: SITE + '/this-weekend',
-    mainEntity: { '@type': 'ItemList', numberOfItems: listed.length, itemListElement: listed.map((e, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Event', name: e.title, url: SITE + pageUrl(e), startDate: iso(e.start, e.time),
-        location: { '@type': 'Place', name: e.venue, address: { '@type': 'PostalAddress', addressLocality: CITY[e.area] || 'Wilmington', addressRegion: 'NC', addressCountry: 'US' } } } })) } };
-  const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' },
-    { '@type': 'ListItem', position: 2, name: 'Events', item: SITE + '/events' },
-    { '@type': 'ListItem', position: 3, name: 'This weekend', item: SITE + '/this-weekend' },
-  ] };
-  const weekendHtml = `<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8"/>
-<meta name="google-site-verification" content="3JjpZAoyT4PeULTXMoVbipWnRfQvZCUpEgURuR2lMWg" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
-<meta name="theme-color" content="#0E1F33"/>
-<link rel="canonical" href="${SITE}/this-weekend"/>
-<title>${esc(wtitle)}</title>
-<meta name="description" content="Friday to Sunday in Wilmington, NC and the beaches, ${esc(longD(f))} to ${esc(longD(s))}. Events from organizer pages, plus ShoreList tours with a date this weekend."/>
-<meta property="og:title" content="${esc(wtitle)}"/><meta property="og:description" content="Friday to Sunday in Wilmington, NC and the beaches, ${esc(longD(f))} to ${esc(longD(s))}. Events from organizer pages, plus ShoreList tours with a date this weekend."/><meta property="og:type" content="website"/><meta property="og:url" content="${SITE}/this-weekend"/>
-${ogTags(SHARE.bridge)}
-<link rel="icon" href="/favicon.ico"/>
-<link rel="stylesheet" href="/events.css"/>
-<link rel="stylesheet" href="/luxe.css"/>
-<link rel="stylesheet" href="/tokens.css"/>
-<link rel="stylesheet" href="/tours.css"/>
-<script src="/site-header.js" defer></script>
-<script type="application/ld+json">${JSON.stringify(ldWeekend).replace(/</g, '\\u003c')}</script>
-<script type="application/ld+json">${JSON.stringify(crumbs).replace(/</g, '\\u003c')}</script>
-</head>
-<body class="ev-page">
-<a class="skip-link" href="#main">Skip to content</a>
-<nav class="ev-nav" aria-label="Primary"><a class="nav-logo" href="/" aria-label="ShoreList home">Shore<span>List</span></a><div class="nav-right"><a href="/events">Events</a><a href="/events/by-month">By month</a><a href="/weekly">Weekly</a><a href="/things-to-do">Things to do</a></div></nav>
-<main id="main">
-<header class="ev-hero ev-hero-sub"><div class="ev-wrap">
-<p class="ev-eye"><i></i>Events</p>
-<h1>This weekend in Wilmington and the beaches, ${esc(longD(f))} to ${esc(longD(s))}</h1>
-<p class="ev-lede">Updated ${esc(stamp)} ET. Every listing checked against the organizer's page.</p>
-</div></header>
-<div class="ev-wrap tour-body">
-<h2>Book with a local guide</h2>
-${tourHtml}
-${groupHtml || '<p>No Friday to Sunday listing is still ahead in the events file.</p>'}
-<p><a href="/events">All events</a> · <a href="/events/by-month">Events by month</a> · <a href="/weekly">The weekly Shore Report</a></p>
-<p><small>${SHARE.bridge.credit.replace(/^Photo: /, 'Share image: ')}</small></p>
-</div>
-</main>
-</body>
-</html>`;
-  if (/[\u2013\u2014]/.test(weekendHtml)) throw new Error('dash in this-weekend');
-  if (wtitle.length > 65) throw new Error('weekend title ' + wtitle.length);
-  fs.writeFileSync('this-weekend.html', weekendHtml);
-  console.log('this-weekend', wtitle.length, 'events', wk.length, 'tours', tours.length);
-}
-
+// /this-weekend is a 301 to /events/this-weekend. The duplicate page is not rebuilt.
+if (fs.existsSync('this-weekend.html')) fs.unlinkSync('this-weekend.html');
 // ---------- sitemap.xml: the block between the markers lists the event pages (everything else in the file is hand-kept) ----------
 {
   const smp = 'sitemap.xml'; let x = fs.readFileSync(smp, 'utf8');
   const A = '  <!-- event-pages:start (written by tools/build-events-pages.mjs) -->', B = '  <!-- event-pages:end -->';
   const prev = {}; const i0 = x.indexOf(A), j0 = x.indexOf(B);
   if (i0 >= 0 && j0 >= 0) for (const m of x.slice(i0, j0).matchAll(/<loc>https:\/\/shorelist\.net\/events\/([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>/g)) prev[m[1]] = m[2];
-  const lines = [{ u: '/this-weekend', f: 'daily', p: '0.8' }, { u: '/events/by-month', f: 'daily', p: '0.7' }].concat(monthPages.map((m) => ({ u: '/events/' + m.slug, f: 'daily', p: '0.7' }))).map((o) => '  <url><loc>' + SITE + o.u + '</loc><lastmod>' + (o.u === '/this-weekend' ? today : (data.updated || today)) + '</lastmod><changefreq>' + o.f + '</changefreq><priority>' + o.p + '</priority></url>').concat(evPages.filter((e) => indexable(e) && addDays(e.end, 14) >= today).map((e) => '  <url><loc>' + SITE + pageUrl(e) + '</loc><lastmod>' + (sm[e.id] || !prev[e.id] ? (data.updated || today) : prev[e.id]) + '</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>'));
+  const lines = [{ u: '/events/by-month', f: 'daily', p: '0.7' }].concat(monthPages.map((m) => ({ u: '/events/' + m.slug, f: 'daily', p: '0.7' }))).map((o) => '  <url><loc>' + SITE + o.u + '</loc><lastmod>' + (data.updated || today) + '</lastmod><changefreq>' + o.f + '</changefreq><priority>' + o.p + '</priority></url>').concat(evPages.filter((e) => indexable(e) && addDays(e.end, 14) >= today).map((e) => '  <url><loc>' + SITE + pageUrl(e) + '</loc><lastmod>' + (sm[e.id] || !prev[slugOf(e)] ? (data.updated || today) : prev[slugOf(e)]) + '</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>'));
   const block = A + '\n' + lines.join('\n') + '\n' + B;
   if (i0 >= 0 && j0 >= 0) x = x.slice(0, i0) + block + x.slice(j0 + B.length);
   else x = x.replace('</urlset>', block + '\n</urlset>');

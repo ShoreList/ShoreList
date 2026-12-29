@@ -1045,6 +1045,336 @@
   force = true
 
 [[redirects]]
+  from = "/this-weekend"
+  to = "/events/this-weekend"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/this-weekend.html"
+  to = "/events/this-weekend"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/events/battleship-tag-localist-com-2008-EventI-37c72136-2027-04-24"
+  to = "/events/battleship-tag-localist-com-2008-eventi-37c72136-2027-04-24"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/events/battleship-tag-localist-com-2008-EventI-37c72136-2027-04-24.html"
+  to = "/events/battleship-tag-localist-com-2008-eventi-37c72136-2027-04-24"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/events/battleship-tag-localist-com-2008-EventI-c6365b29-2027-03-20"
+  to = "/events/battleship-tag-localist-com-2008-eventi-c6365b29-2027-03-20"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/events/battleship-tag-localist-com-2008-EventI-c6365b29-2027-03-20.html"
+  to = "/events/battleship-tag-localist-com-2008-eventi-c6365b29-2027-03-20"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/events/fort-fisher-tag-localist-com-2008-EventI-0b76446b-2027-01-16"
+  to = "/events/fort-fisher-tag-localist-com-2008-eventi-0b76446b-2027-01-16"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/events/fort-fisher-tag-localist-com-2008-EventI-0b76446b-2027-01-16.html"
+  to = "/events/fort-fisher-tag-localist-com-2008-eventi-0b76446b-2027-01-16"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/events/47th-annual-north-carolina-jazz-festival-2027-02-04.html"
+  to = "/events/47th-annual-north-carolina-jazz-festival-2027-02-04"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/events/a-beautiful-noise-the-neil-diamond-music-2027-01-22.html"
+  to = "/events/a-beautiful-noise-the-neil-diamond-music-2027-01-22"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/events/battleship-tag-localist-com-2008-eventi-37c72136-2027-04-24.html"
+  to = "/events/battleship-tag-localist-com-2008-eventi-37c72136-2027-04-24"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/events/battleship-tag-localist-com-2008-eventi-c6365b29-2027-03-20.html"
+  to = "/events/battleship-tag-localist-com-2008-eventi-c6365b29-2027-03-20"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/events/baz-luhrmann-s-romeo-juliet-in-concert-2027-01-19.html"
+  to = "/events/baz-luhrmann-s-romeo-juliet-in-concert-2027-01-19"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/events/by-month.html"
+  to = "/events/by-month"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/events/cameron-10000905-1799593200-17996076-ee82be32-2027-01-10.html"
+  to = "/events/cameron-10000905-1799593200-17996076-ee82be32-2027-01-10"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/events/cameron-10001979-1804186800-18041940-b05befc5-2027-03-04.html"
+  to = "/events/cameron-10001979-1804186800-18041940-b05befc5-2027-03-04"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/events/cameron-10001980-1806606000-18066132-8a7b4380-2027-04-01.html"
+  to = "/events/cameron-10001980-1806606000-18066132-8a7b4380-2027-04-01"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/events/cameron-10002081-1798635600-17986374-7c59b8fd-2026-12-30.html"
+  to = "/events/cameron-10002081-1798635600-17986374-7c59b8fd-2026-12-30"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/events/cameron-10002352-1799951400-17999550-d44fc556-2027-01-14.html"
+  to = "/events/cameron-10002352-1799951400-17999550-d44fc556-2027-01-14"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/events/cameron-10002353-1799859600-17998704-707cf4f6-2027-01-13.html"
+  to = "/events/cameron-10002353-1799859600-17998704-707cf4f6-2027-01-13"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/events/cameron-10002354-1799920800-17999244-b312ce08-2027-01-14.html"
+  to = "/events/cameron-10002354-1799920800-17999244-b312ce08-2027-01-14"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/events/cameron-10002355-1800093600-18001008-1684df60-2027-01-16.html"
+  to = "/events/cameron-10002355-1800093600-18001008-1684df60-2027-01-16"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/events/cameron-10002356-1800556200-18005562-bcbef6c6-2027-01-21.html"
+  to = "/events/cameron-10002356-1800556200-18005562-bcbef6c6-2027-01-21"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/events/cameron-10002358-1801130400-18011340-651e94ee-2027-01-28.html"
+  to = "/events/cameron-10002358-1801130400-18011340-651e94ee-2027-01-28"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/events/cameron-10002359-1800176400-18025992-57373e42-2027-01-17.html"
+  to = "/events/cameron-10002359-1800176400-18025992-57373e42-2027-01-17"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/events/cameron-10002364-1800194400-18002016-f108cfdc-2027-01-17.html"
+  to = "/events/cameron-10002364-1800194400-18002016-f108cfdc-2027-01-17"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/events/cameron-10002365-1802284200-18022878-b99a54eb-2027-02-10.html"
+  to = "/events/cameron-10002365-1802284200-18022878-b99a54eb-2027-02-10"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/events/cameron-10002366-1798884000-17988984-d4e0604a-2027-01-02.html"
+  to = "/events/cameron-10002366-1798884000-17988984-d4e0604a-2027-01-02"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/events/cape-fear-festival-of-trees-2026-12-08.html"
+  to = "/events/cape-fear-festival-of-trees-2026-12-08"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/events/carolina-beach-state-park-trail-half-mar-2027-01-02.html"
+  to = "/events/carolina-beach-state-park-trail-half-mar-2027-01-02"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/events/carolina-beach.html"
+  to = "/events/carolina-beach"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/events/downtown-wilmington.html"
+  to = "/events/downtown-wilmington"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/events/february-2027.html"
+  to = "/events/february-2027"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/events/fort-fisher-tag-localist-com-2008-eventi-0b76446b-2027-01-16.html"
+  to = "/events/fort-fisher-tag-localist-com-2008-eventi-0b76446b-2027-01-16"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/events/greater-wilmington.html"
+  to = "/events/greater-wilmington"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/events/hidden-battleship-tour-2027-02-27.html"
+  to = "/events/hidden-battleship-tour-2027-02-27"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/events/january-2027.html"
+  to = "/events/january-2027"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/events/jazz-at-cam-brandon-mitchell-quartet-2027-02-11.html"
+  to = "/events/jazz-at-cam-brandon-mitchell-quartet-2027-02-11"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/events/jazz-at-cam-le-andra-mcphatter-2027-01-07.html"
+  to = "/events/jazz-at-cam-le-andra-mcphatter-2027-01-07"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/events/jefferson-starship-and-john-waite-2027-02-20.html"
+  to = "/events/jefferson-starship-and-john-waite-2027-02-20"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/events/kure-beach.html"
+  to = "/events/kure-beach"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/events/music-at-cam-dear-maribella-and-the-pigk-2027-02-04.html"
+  to = "/events/music-at-cam-dear-maribella-and-the-pigk-2027-02-04"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/events/new-year-s-eve-gala-at-thalian-hall-2026-12-31.html"
+  to = "/events/new-year-s-eve-gala-at-thalian-hall-2026-12-31"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/events/new-year-s-noon-at-the-children-s-museum-2026-12-31.html"
+  to = "/events/new-year-s-noon-at-the-children-s-museum-2026-12-31"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/events/novant-health-wilmington-nc-marathon-hal-2027-02-27.html"
+  to = "/events/novant-health-wilmington-nc-marathon-hal-2027-02-27"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/events/rooted-in-memory-the-gullah-geechee-visi-2026-06-19.html"
+  to = "/events/rooted-in-memory-the-gullah-geechee-visi-2026-06-19"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/events/special-olympics-polar-plunge-and-run-2027-02-20.html"
+  to = "/events/special-olympics-polar-plunge-and-run-2027-02-20"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/events/the-wiz-2027-02-06.html"
+  to = "/events/the-wiz-2027-02-06"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/events/this-weekend.html"
+  to = "/events/this-weekend"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/events/tig-notaro-2027-01-08.html"
+  to = "/events/tig-notaro-2027-01-08"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/events/water-for-elephants-2027-02-23.html"
+  to = "/events/water-for-elephants-2027-02-23"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/events/wilmington-symphony-orchestra-bernstein--2027-01-16.html"
+  to = "/events/wilmington-symphony-orchestra-bernstein--2027-01-16"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/events/wilmington-symphony-young-people-s-conce-2027-02-21.html"
+  to = "/events/wilmington-symphony-young-people-s-conce-2027-02-21"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/events/wilmington-symphony-youth-orchestras-con-2027-02-28.html"
+  to = "/events/wilmington-symphony-youth-orchestras-con-2027-02-28"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/events/wrightsville-beach.html"
+  to = "/events/wrightsville-beach"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/guide/things-to-do"
   to = "/things-to-do"
   status = 301

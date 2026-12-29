@@ -4,7 +4,7 @@ import { test } from 'node:test';
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 const html = read('shore-intelligence.html'), css = read('shore-intelligence.css');
 const route = 'https://shorelist.net/shore-intelligence';
-const actions = { beach: ['/wilmington-weather', '/beaches'], events: ['/events', '/this-weekend'], visit: ['/planner', '/plan-your-trip'] };
+const actions = { beach: ['/wilmington-weather', '/beaches'], events: ['/events', '/events/this-weekend'], visit: ['/planner', '/plan-your-trip'] };
 
 test('native route choices require no script, subscription or tracking', () => {
   const radios = [...html.matchAll(/<input class="si-radio" type="radio" name="goal" id="si-(\w+)" value="(\w+)"( checked)?>/g)];

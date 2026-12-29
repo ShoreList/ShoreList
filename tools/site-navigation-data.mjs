@@ -13,8 +13,8 @@ export const navigationGroups = [
     ['/surf', 'Surf conditions'], ['/cams', 'Live cameras'],
   ] },
   { id: 'events', label: 'Events', links: [
-    ['/events', 'All events'], ['/this-weekend', 'Weekend picks'],
-    ['/events/this-weekend', 'Weekend event calendar'], ['/events/by-month', 'Events by month'],
+    ['/events', 'All events'], ['/events/this-weekend', 'This weekend'],
+    ['/events/by-month', 'Events by month'],
   ] },
   { id: 'shop', label: 'Shop and read', links: [
     ['/shop', 'Shop all'], ['/guides', 'Paid field guides'], ['/shop/books', 'Books'],

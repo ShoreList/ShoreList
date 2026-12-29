@@ -14,7 +14,7 @@ function esc(s) {
   return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
-function pageShell({ title, desc, canonical, body, destAttr }) {
+function pageShell({ title, desc, canonical, body, destAttr, robots }) {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -22,7 +22,7 @@ function pageShell({ title, desc, canonical, body, destAttr }) {
 <meta name="google-site-verification" content="3JjpZAoyT4PeULTXMoVbipWnRfQvZCUpEgURuR2lMWg" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
 <meta name="theme-color" content="#0E1F33"/>
-<meta name="robots" content="index,follow"/>
+<meta name="robots" content="${robots || 'index,follow'}"/>
 <link rel="canonical" href="${canonical}"/>
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}"/>
@@ -156,7 +156,8 @@ ${notify}
     desc: d.summary,
     canonical: `https://shorelist.net/destinations/${d.slug}`,
     body,
-    destAttr: d.slug
+    destAttr: d.slug,
+    robots: d.slug === 'wilmington' ? 'index,follow' : 'noindex,follow'
   });
 }
 
