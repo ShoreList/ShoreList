@@ -734,4 +734,10 @@
   // Search button, install prompt, newsletter strip and click tracking are not needed for first paint: build them when the browser is idle (at most 2.5 s after the page is ready).
   function later() { (window.requestIdleCallback || function (f) { return setTimeout(f, 800); })(init, { timeout: 2500 }); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', later); else later();
+  if (!document.querySelector('script[src="/live-nav.js"]')) {
+    var liveNav = document.createElement('script');
+    liveNav.src = '/live-nav.js';
+    liveNav.defer = true;
+    document.head.appendChild(liveNav);
+  }
 })();

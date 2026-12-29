@@ -26,10 +26,11 @@
       if (nav.querySelector('.sl-directory')) window.ShoreNavigation.mount(nav);
       return;
     }
-    var links = [['/guide', 'Explore'], ['/where-to-stay', 'Where to stay'], ['/shop', 'Shop'], ['/events', 'Events'], ['/this-weekend', 'This weekend']];
+    var links = [['/guide', 'Explore'], ['/where-to-stay', 'Where to stay'], ['/shop', 'Shop'], ['/events', 'Events'], ['/this-weekend', 'This weekend'], ['/live', 'Live']];
     var html = '<a href="/" class="sl-logo" aria-label="ShoreList home">Shore<span>List</span></a><div class="sl-links" id="sl-links">';
     for (var j = 0; j < links.length; j++) {
-      html += '<a href="' + links[j][0] + '"' + (p === links[j][0] ? ' aria-current="page"' : '') + '>' + links[j][1] + '</a>';
+      var live = links[j][0] === '/live';
+      html += '<a href="' + links[j][0] + '"' + (p === links[j][0] ? ' aria-current="page"' : '') + (live ? ' class="sl-live-link"' : '') + '>' + (live ? '<i aria-hidden="true"></i>Live' : links[j][1]) + '</a>';
     }
     var business = p === '/business' || p === '/advertise';
     if (!business) html += '<a href="/things-to-do" class="sl-cta">Book an Experience</a>';
