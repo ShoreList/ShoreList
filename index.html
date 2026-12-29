@@ -49,7 +49,7 @@ a{color:inherit}
 .lx-links{display:none}
 
 .lux-hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:var(--sail);background:#1a2430;overflow:hidden}
-.lux-hero .hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 46%}
+.lux-hero .hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:56% 52%}
 .lux-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,31,51,.34) 0%,rgba(14,31,51,.04) 32%,rgba(14,31,51,.28) 58%,rgba(14,31,51,.78) 100%)}
 .lux-copy{position:relative;z-index:2;width:min(640px,100%);margin:0;padding:128px 56px 64px}
 .lux-hero h1{margin:0 0 16px;max-width:10ch;font-family:'Libre Caslon Display',Georgia,serif;font-weight:400;font-size:clamp(3.1rem,6.2vw,5.6rem);line-height:.92;letter-spacing:-.03em;color:#F4F1EA}
@@ -63,7 +63,7 @@ html{scroll-padding-top:76px}
 .coast-chip small{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:#D9C7A3}
 .coast-chip b{font-weight:500;font-size:1.05rem;line-height:1.2;white-space:nowrap}
 .coast-note{grid-column:1/-1;margin:4px 0 0;color:rgba(14,31,51,.62);font-size:.82rem;line-height:1.45}
-body.home a.sl-live-link,body.home li:has(> a.sl-live-link){display:none!important}
+body.home a.sl-live-link,body.home li:has(> a.sl-live-link),body.home a[href="/cams"],body.home a[href="/live"],body.home .cpal{display:none!important}
 .btn-shop{background:#F4F1EA;color:#0E1F33}
 .btn-plan{background:rgba(14,31,51,.42);color:#F4F1EA;border:1px solid rgba(244,241,234,.7)}
 .lux-cta a:focus-visible{outline:2px solid #0E1F33;outline-offset:2px;box-shadow:0 0 0 2px #F4F1EA}
@@ -151,7 +151,7 @@ body.home a.sl-live-link,body.home li:has(> a.sl-live-link){display:none!importa
 .xp img{width:100%;aspect-ratio:16/10;object-fit:cover}
 .xp span,.merch span,.offer-card span.pad{display:block;padding:16px}
 .merch-grid{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:22px}
-.merch img{width:100%;height:340px;object-fit:contain;background:#fff;padding:18px 18px 8px}
+.merch img{width:100%;height:340px;object-fit:contain;background:#F7F4EE;padding:22px 22px 10px}
 @media(max-width:700px){
   .merch img{height:260px;padding:12px 12px 4px}
 }
@@ -219,7 +219,7 @@ body.home .cpal,body.home .sp-fab{display:none!important}
   .lx-logo{font-size:1.45rem}
   .lx-shop span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   .lux-hero{min-height:100svh}
-  .lux-hero .hero-photo{object-position:50% 42%}
+  .lux-hero .hero-photo{object-position:48% 64%}
   .lux-hero h1{font-size:clamp(2.7rem,12vw,3.35rem);max-width:8.5ch}
   .lux-copy{padding:112px 22px 108px}
   .lux-sub{font-size:1rem;margin-bottom:22px}
@@ -278,7 +278,9 @@ body.home .cpal,body.home .sp-fab{display:none!important}
 .pick-card .band-h{margin:0 0 14px;padding:22px 22px 0}
 .pick-card .lede{margin:0;padding:0 22px;max-width:none}
 .pick-card .pick-row{padding:0 22px}
-.pick-card img{display:block;width:100%;height:168px;margin:0 0 4px;object-fit:cover}
+.pick-card img{display:block;width:100%;height:196px;margin:0 0 4px;object-fit:cover}
+body.home .sl-directory>.sl-directory-toggle{border-radius:999px;background:rgba(14,31,51,.38);border-color:rgba(244,241,234,.62);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+body.home .sl-directory[open]>.sl-directory-toggle{background:#F4F1EA;color:#0E1F33}
 #beach-pick{margin:8px 0}
 #beach-pick[hidden]{display:none}
 #beach-result{margin-top:8px}
@@ -298,8 +300,9 @@ body.home .cpal,body.home .sp-fab{display:none!important}
   .home-dock{display:flex;position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;justify-content:space-around;gap:2px;padding:8px 6px;border:1px solid rgba(217,199,163,.38);border-radius:20px;background:rgba(14,31,51,.9);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 12px 32px rgba(8,20,36,.3)}
   .home-dock a,.home-dock button{flex:1;min-width:0;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;background:transparent;color:#F4F1EA;text-decoration:none;font:500 .64rem/1.1 'DM Sans',system-ui,sans-serif;letter-spacing:.02em}
   .home-dock svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6}
-  body.home{padding-bottom:132px}
-  body.home .lx-foot{padding-bottom:140px}
+  body.home{padding-bottom:0;background:#0E1F33}
+  body.home main,body.home .band,body.home .today-strip,body.home .coast-chips{background:#F4F1EA}
+  body.home .lx-foot{padding-bottom:148px}
   .band,.today-strip,#launchpad,#home-pickers,#wilmington-live,#shop-showcase,#guides,#faq{scroll-margin-bottom:120px}
   body.home:has(.sl-directory[open]) .home-dock{display:none}
   body.home .sl-directory .sl-directory-panel{max-height:calc(100dvh - 168px)}
@@ -425,7 +428,6 @@ nav.sl-hdr.shop-nav.sl-directory-header>.sl-tools{margin-left:0}
         <li><a href="/wilmington-nc-faq">Visitor questions</a></li>
         <li><a href="/wilmington-weather">Weather</a></li>
         <li><a href="/surf">Surf conditions</a></li>
-        <li><a href="/cams">Live cameras</a></li>
       </ul>
     </section>
     <section class="sl-directory-group" data-nav-group="events">
@@ -536,6 +538,7 @@ nav.sl-hdr.shop-nav.sl-directory-header>.sl-tools{margin-left:0}
   <p class="band-k">Pick a plan</p>
   <div class="pick-cards">
     <div class="pick-card">
+      <img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-ghost-tours_640x.webp" alt="Evening streets used for Wilmington ghost tours" width="640" height="400" loading="lazy" decoding="async"/>
       <h2 class="band-h" id="pick-h">Choose a plan for tonight</h2>
       <div class="pick-row" role="group" aria-label="Tonight vibe">
         <button type="button" data-vibe="quiet">Quiet dinner</button>
@@ -548,7 +551,7 @@ nav.sl-hdr.shop-nav.sl-directory-header>.sl-tools{margin-left:0}
     <div class="pick-card">
       <img src="/img/home/wb-gold-card.webp" alt="Golden hour waves and beach houses at Wrightsville Beach" width="960" height="600" loading="lazy" decoding="async"/>
       <h2 class="band-h" id="beach-pick-h">Beach day</h2>
-      <p class="lede">Wrightsville Beach readings sit in the chips above. Estimate, not a lifeguard flag.</p>
+      <p class="lede">Air, water, surf, and the next tide for Wrightsville Beach. Estimate, not a lifeguard flag.</p>
       <button type="button" id="beach-pick" hidden>Read the beach day</button>
       <p id="beach-result" class="lede"><a href="/wilmington-weather">Weather and tides</a></p>
     </div>
