@@ -5,7 +5,7 @@
     {
       "id": "wilmington-nc",
       "name": "Wilmington, NC",
-      "region": "Cape Fear Coast",
+      "region": "Wilmington Coast",
       "timezone": "America/New_York",
       "center": { "lat": 34.2257, "lng": -77.9447 },
       "live": true,

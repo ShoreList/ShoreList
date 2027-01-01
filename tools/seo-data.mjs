@@ -47,10 +47,10 @@ export const CATS = {
     h1: 'Ghost Tours in Wilmington, NC',
     title: 'Ghost Tours in Wilmington, NC | Haunted Walks Downtown',
     desc: 'Ghost tours in Wilmington, NC: lantern-lit walks through the haunted historic district downtown. See what is bookable on ShoreList and plan your night.',
-    intro: 'Wilmington is an old port city, and its historic district is full of the kind of history that makes a good ghost story: old cemeteries, antebellum homes, brick alleys and a working riverfront that dates to the 1700s. Ghost tours here are walking tours after dark, usually through the blocks between the Cape Fear River and Third Street.',
+    intro: 'Wilmington is an old port city, and its historic district is full of the kind of history that makes a good ghost story: old cemeteries, antebellum homes, brick alleys and a working riverfront that dates to the 1700s. Ghost tours here are walking tours after dark, usually through the blocks between the river and Third Street.',
     where: 'Downtown Wilmington historic district and the Riverwalk.',
     faq: [
-      ['Where do Wilmington ghost tours take place?', 'Almost all of them are walking tours in the downtown historic district, within a few blocks of the Cape Fear River. Wear comfortable shoes, since the streets are brick and uneven in places.'],
+      ['Where do Wilmington ghost tours take place?', 'Almost all of them are walking tours in the downtown historic district, within a few blocks of the river. Wear comfortable shoes, since the streets are brick and uneven in places.'],
       ['Are ghost tours good for kids?', 'Most are story-driven walking tours rather than jump-scare attractions, so older kids usually enjoy them. Check the age guidance on each listing before you book.'],
     ],
     related: ['walking-tours', 'film-tours', 'museums'],
@@ -121,9 +121,9 @@ export const CATS = {
   'river-cruises': {
     h1: 'Boat Tours and River Cruises in Wilmington, NC',
     title: 'Boat Tours and River Cruises in Wilmington, NC',
-    desc: 'Boat tours and sunset river cruises on the Cape Fear River in downtown Wilmington, NC. See the skyline, the battleship and the bridges from the water.',
-    intro: 'Downtown Wilmington sits right on the Cape Fear River, and a boat tour or cruise is the easiest way to see it: the Riverwalk, the Battleship North Carolina across the water and the bridges at sunset. Boats leave from the downtown waterfront, a short walk from restaurants and hotels.',
-    where: 'Downtown Wilmington waterfront on the Cape Fear River.',
+    desc: 'Boat tours and sunset river cruises on the river in downtown Wilmington, NC. See the skyline, the battleship and the bridges from the water.',
+    intro: 'Downtown Wilmington sits right on the river, and a boat tour or cruise is the easiest way to see it: the Riverwalk, the Battleship North Carolina across the water and the bridges at sunset. Boats leave from the downtown waterfront, a short walk from restaurants and hotels.',
+    where: 'Downtown Wilmington waterfront on the river.',
     faq: [
       ['Where do Wilmington river cruises leave from?', 'From docks along the downtown Riverwalk, within walking distance of most downtown hotels and parking decks.'],
       ['What is the best time for a river cruise?', 'Many people choose sunset cruises because the sun goes down over the river side of downtown. Book ahead on summer and holiday weekends.'],

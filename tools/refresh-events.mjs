@@ -4,6 +4,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { refresh } from './refresh-core.mjs';
 import { parsers } from './feeds/index.mjs';
+import { plainEvent } from './plain-place.mjs';
 
 const UA = 'ShoreListEventsBot/1.0 (+https://shorelist.net)';
 async function fetchText(url, { robots } = {}) {
@@ -17,6 +18,7 @@ try {
   const data = JSON.parse(readFileSync('events-data.json', 'utf8'));
   const prev = existsSync('tools/feed-health.json') ? JSON.parse(readFileSync('tools/feed-health.json', 'utf8')).sources || {} : {};
   const out = await refresh({ data, cfg, parsers, fetchText, prevHealth: prev });
+  out.data.events = (out.data.events || []).map(plainEvent);
   out.log.forEach((l) => console.log(l));
   writeFileSync('events-data.json', JSON.stringify(out.data, null, 1) + '\n');
   writeFileSync('tools/feed-health.json', JSON.stringify(out.health, null, 1) + '\n');

@@ -1,5 +1,10 @@
 {
   "_note": "Venue facts used on /events/ pages. Every entry comes from the venue's or operator's own page (see source), read on 2026-11-22. Add a venue here only with a source; an event whose venue is not listed gets a noindex page that stays out of the sitemap. A venue with \"noindex\": true shows its facts on the event page, but the page stays noindex because it has too little unique content to index.",
+  "Wilson Center": {
+    "address": "703 N Third St, Wilmington, NC 28401",
+    "parking": "The venue's getting-here page lists the Hanover Student Parking Deck at 200 Hanover Street, open 1.5 hours before showtime, at $8 prepaid or $10 cash at the gate. Metered street parking is also available around the Wilson Center. Rates can change, so check the venue page before you go.",
+    "source": "https://wilsoncentertickets.com/your-visit/getting-here"
+  },
   "Wilson Center at Cape Fear Community College": {
     "address": "703 N Third St, Wilmington, NC 28401",
     "parking": "The venue's getting-here page lists the Hanover Student Parking Deck at 200 Hanover Street, open 1.5 hours before showtime, at $8 prepaid or $10 cash at the gate. Metered street parking is also available around the Wilson Center. Rates can change, so check the venue page before you go.",
@@ -38,7 +43,7 @@
   "Battleship North Carolina": {
     "address": "1 Battleship Road, Wilmington, NC 28401",
     "parking": "The ticketing page points visitors to the Parking section of battleshipnc.com for current details.",
-    "area_note": "The ship is moored across the Cape Fear River from downtown.",
+    "area_note": "The ship is moored across the river from downtown.",
     "source": "https://tickets.battleshipnc.com/",
     "about": "The World War II battleship is open for self-guided tours."
   },

@@ -8,7 +8,7 @@ DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270119
 DTEND;VALUE=DATE:20270120
 SUMMARY:Baz Luhrmann's Romeo + Juliet in Concert
-LOCATION:Wilson Center at Cape Fear Community College\, Wilmington\, NC
+LOCATION:Wilson Center\, Wilmington\, NC
 DESCRIPTION:Tickets and admission: Tickets required\nConfirm details with the organizer: https://www.wilsoncentertickets.com/events/detail/romeo-juliet-in-concert-1602489
 URL:https://www.wilsoncentertickets.com/events/detail/romeo-juliet-in-concert-1602489
 END:VEVENT

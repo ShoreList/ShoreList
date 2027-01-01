@@ -35,7 +35,7 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Film & TV Location Tours: Explore the real sets and locations behind Wilmington's film and TV history, guided by someone from the local industry. https://shorelist.net/things-to-do/film-tours
 - Fishing Charters: Half and full-day offshore charters from Carolina Beach and Wrightsville Beach. https://shorelist.net/things-to-do/fishing-charters
 - Kayak Tours: Guided paddle adventures through tidal creeks, salt marshes, and barrier islands of coastal NC. https://shorelist.net/things-to-do/kayak-tours
-- River Cruises: Sunset and sightseeing cruises along the Wilmington waterfront and Cape Fear River. https://shorelist.net/things-to-do/river-cruises
+- River Cruises: Sunset and sightseeing cruises along the Wilmington waterfront and the river. https://shorelist.net/things-to-do/river-cruises
 - Surf Lessons: Learn to surf at Wrightsville Beach with local instructors. https://shorelist.net/things-to-do/surf-lessons
 - Paddleboard & SUP: Stand-up paddleboard rentals and guided lessons on the calm coastal waterways. https://shorelist.net/things-to-do/paddleboard
 - Bike Tours: Guided rides through Wilmington's historic districts, riverfront, and beachfront communities. https://shorelist.net/things-to-do/bike-tours
@@ -115,10 +115,10 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Holiday gift guide: Wrightsville Beach holiday gifts under $25, $35 and $50 https://shorelist.net/gift-guide
 - Gear and Home: beach house decor picked by ShoreList: The second ShoreList store: unbranded throws, pillows, a rattan lamp, baskets, Turkish towels and beach totes from independent makers https://shorelist.net/shop/home-decor
 - ShoreList Books: Digital history books and coastal guides ready after checkout, and paperback editions in production. Wilmington and the beaches history, almanacs and holiday guides. https://shorelist.net/shop/books
-- Shop Apparel: 37 pieces: Coastal apparel from ShoreList in Wilmington NC: embroidered crewnecks, garment-dyed tees, caps and a hooded beach cover up for Wrightsville Beach and the beaches https://shorelist.net/shop/apparel
+- Shop Apparel: 38 pieces: Coastal apparel from ShoreList in Wilmington NC: embroidered crewnecks, garment-dyed tees, caps and a hooded beach cover up for Wrightsville Beach and the beaches https://shorelist.net/shop/apparel
 - Shop Beach Gear and Towels: 10 pieces: Beach towels and beach gear for Wilmington and the beaches: Turkish towels, cabana towels, a beach chair and a hammock from the ShoreList shop https://shorelist.net/shop/beach-gear
 - Shop Bags and Totes: 12 pieces: Beach bags and totes from the ShoreList shop: canvas totes from ShoreList Originals and sisal, straw and dry bags from Gear and Home https://shorelist.net/shop/bags
-- Shop Gifts: 60 pieces: Coastal gifts from ShoreList in Wilmington NC: a travel candle tin, sailboat bookends, throws, towels and smaller pieces for a host or a weekend guest https://shorelist.net/shop/gifts
+- Shop Gifts: 61 pieces: Coastal gifts from ShoreList in Wilmington NC: a travel candle tin, sailboat bookends, throws, towels and smaller pieces for a host or a weekend guest https://shorelist.net/shop/gifts
 - Shop Christmas: 7 pieces: Coastal Christmas gifts from Wilmington NC and Wrightsville Beach: embroidered crewnecks, a beanie, framed prints and the Airlie Oak throw pillow https://shorelist.net/shop/christmas
 - Shop Azalea Festival: 5 pieces: Azalea Festival apparel and spring gifts for Wilmington NC: the Azalea and Camellia tees, and Airlie Oak tees, a tote and a framed print from ShoreList https://shorelist.net/shop/azalea-festival
 - Shop Summer: 35 pieces: Summer beach apparel and gear for Wrightsville Beach, Carolina Beach and Kure Beach: garment-dyed tees, caps, totes, can coolers, Turkish towels and tumblers https://shorelist.net/shop/summer
@@ -128,34 +128,34 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Shop Surf: 11 pieces: Surf and water gear for Wrightsville Beach: a changing poncho, a floating dry backpack, snorkel sets and a Turkish towel https://shorelist.net/shop/surf
 - Gifts under $50: Tees, caps, beanies, a tote and towels from Wilmington and Wrightsville Beach, priced under $50 https://shorelist.net/shop/collections/gifts-under-50
 - Rooted in Memory: The Gullah Geechee Vision of Jonathan Green: Greater Wilmington · Cameron Art Museum https://shorelist.net/events/rooted-in-memory-the-gullah-geechee-visi-2026-06-19
-- Cape Fear Festival of Trees: Greater Wilmington · Discovery Bay at Independence Mall https://shorelist.net/events/cape-fear-festival-of-trees-2026-12-08
+- Festival of Trees: Greater Wilmington · Discovery Bay at Independence Mall https://shorelist.net/events/cape-fear-festival-of-trees-2026-12-08
 - Wrightsville Plunge: 12:00 PM · Wrightsville Beach · Oceanic Pier, 703 S Lumina Ave https://shorelist.net/events/wrightsville-plunge-2027-01-01
 - Carolina Beach State Park Trail Half Marathon and 5K: Carolina Beach · Carolina Beach State Park https://shorelist.net/events/carolina-beach-state-park-trail-half-mar-2027-01-02
 - Music & Mimosas at CAM Café with Roger Davis: 10:00 AM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10002366-1798884000-17988984-d4e0604a-2027-01-02
 - Jazz at CAM: Le'Andra McPhatter: Greater Wilmington · Cameron Art Museum https://shorelist.net/events/jazz-at-cam-le-andra-mcphatter-2027-01-07
-- Tig Notaro: Downtown · Wilson Center at Cape Fear Community College https://shorelist.net/events/tig-notaro-2027-01-08
+- Tig Notaro: Downtown · Wilson Center https://shorelist.net/events/tig-notaro-2027-01-08
 - Floating Lantern Ceremony: 3:00 PM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10000905-1799593200-17996076-ee82be32-2027-01-10
 - With a Southern Accent: Book Launch and Tour: 5:00 PM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10002353-1799859600-17998704-707cf4f6-2027-01-13
 - CAM After Dark: Book Talk with Jean Strouse: 6:30 PM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10002352-1799951400-17999550-d44fc556-2027-01-14
 - Mary’s Art Explorers: Mixed: A Colorful Story: 10:00 AM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10002354-1799920800-17999244-b312ce08-2027-01-14
 - Fort Fisher's 162nd Anniversary Commemoration: 10:00 AM · Kure Beach · Fort Fisher State Historic Site https://shorelist.net/events/fort-fisher-tag-localist-com-2008-eventi-0b76446b-2027-01-16
 - Kids@CAM: Celebrating the Japanese New Year: 10:00 AM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10002355-1800093600-18001008-1684df60-2027-01-16
-- Wilmington Symphony Orchestra: Bernstein Chichester Psalms and Still Symphony No. 1: 7:30 PM · Downtown · Wilson Center at Cape Fear Community College https://shorelist.net/events/wilmington-symphony-orchestra-bernstein--2027-01-16
+- Wilmington Symphony Orchestra: Bernstein Chichester Psalms and Still Symphony No. 1: 7:30 PM · Downtown · Wilson Center https://shorelist.net/events/wilmington-symphony-orchestra-bernstein--2027-01-16
 - A Day of Remembrance: Celebrating Gullah Heritage: 2:00 PM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10002364-1800194400-18002016-f108cfdc-2027-01-17
 - Yoga at CAM with Wilmington Yoga Center: 9:00 AM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10002359-1800176400-18025992-57373e42-2027-01-17
-- Baz Luhrmann's Romeo + Juliet in Concert: Downtown · Wilson Center at Cape Fear Community College https://shorelist.net/events/baz-luhrmann-s-romeo-juliet-in-concert-2027-01-19
+- Baz Luhrmann's Romeo + Juliet in Concert: Downtown · Wilson Center https://shorelist.net/events/baz-luhrmann-s-romeo-juliet-in-concert-2027-01-19
 - CAM After Dark: Beyond the Frame: 6:30 PM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10002356-1800556200-18005562-bcbef6c6-2027-01-21
-- A Beautiful Noise: The Neil Diamond Musical: Downtown · Wilson Center at Cape Fear Community College https://shorelist.net/events/a-beautiful-noise-the-neil-diamond-music-2027-01-22
+- A Beautiful Noise: The Neil Diamond Musical: Downtown · Wilson Center https://shorelist.net/events/a-beautiful-noise-the-neil-diamond-music-2027-01-22
 - Mary’s Art Explorers: Who Was Martin Luther King, Jr.?: 10:00 AM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10002358-1801130400-18011340-651e94ee-2027-01-28
 - 47th Annual North Carolina Jazz Festival: 7:30 PM · Downtown · Hotel Ballast https://shorelist.net/events/47th-annual-north-carolina-jazz-festival-2027-02-04
 - Music at CAM: Dear MariBella and the Pigkickers: Greater Wilmington · Cameron Art Museum https://shorelist.net/events/music-at-cam-dear-maribella-and-the-pigk-2027-02-04
-- The Wiz: Downtown · Wilson Center at Cape Fear Community College https://shorelist.net/events/the-wiz-2027-02-06
+- The Wiz: Downtown · Wilson Center https://shorelist.net/events/the-wiz-2027-02-06
 - Helen and Holly Hit the Books at CAM: 6:30 PM · Wilmington · NC https://shorelist.net/events/cameron-10002365-1802284200-18022878-b99a54eb-2027-02-10
 - Jazz at CAM: Brandon Mitchell Quartet: Greater Wilmington · Cameron Art Museum https://shorelist.net/events/jazz-at-cam-brandon-mitchell-quartet-2027-02-11
-- Jefferson Starship and John Waite: Downtown · Wilson Center at Cape Fear Community College https://shorelist.net/events/jefferson-starship-and-john-waite-2027-02-20
+- Jefferson Starship and John Waite: Downtown · Wilson Center https://shorelist.net/events/jefferson-starship-and-john-waite-2027-02-20
 - Special Olympics Polar Plunge and Run: 1:00 PM · Kure Beach · Kure Beach Pavilion https://shorelist.net/events/special-olympics-polar-plunge-and-run-2027-02-20
-- Wilmington Symphony Young People's Concert: 4:00 PM · Downtown · Wilson Center at Cape Fear Community College https://shorelist.net/events/wilmington-symphony-young-people-s-conce-2027-02-21
-- Water for Elephants: Downtown · Wilson Center at Cape Fear Community College https://shorelist.net/events/water-for-elephants-2027-02-23
+- Wilmington Symphony Young People's Concert: 4:00 PM · Downtown · Wilson Center https://shorelist.net/events/wilmington-symphony-young-people-s-conce-2027-02-21
+- Water for Elephants: Downtown · Wilson Center https://shorelist.net/events/water-for-elephants-2027-02-23
 - Hidden Battleship Tour: 11:00 AM · Downtown · Battleship North Carolina https://shorelist.net/events/hidden-battleship-tour-2027-02-27
 - Novant Health Wilmington NC Marathon, Half Marathon and 5K: Greater Wilmington · Start on the UNCW campus per race site https://shorelist.net/events/novant-health-wilmington-nc-marathon-hal-2027-02-27
 - Wilmington Symphony Youth Orchestras Concert (February): 4:00 PM · Greater Wilmington · Kenan Auditorium https://shorelist.net/events/wilmington-symphony-youth-orchestras-con-2027-02-28
@@ -279,10 +279,10 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 ## Guides and answers by activity
 
 ### Ghost Tours in Wilmington, NC (https://shorelist.net/things-to-do/ghost-tours)
-Wilmington is an old port city, and its historic district is full of the kind of history that makes a good ghost story: old cemeteries, antebellum homes, brick alleys and a working riverfront that dates to the 1700s. Ghost tours here are walking tours after dark, usually through the blocks between the Cape Fear River and Third Street.
+Wilmington is an old port city, and its historic district is full of the kind of history that makes a good ghost story: old cemeteries, antebellum homes, brick alleys and a working riverfront that dates to the 1700s. Ghost tours here are walking tours after dark, usually through the blocks between the river and Third Street.
 Where: Downtown Wilmington historic district and the Riverwalk.
 Q: Where do Wilmington ghost tours take place?
-A: Almost all of them are walking tours in the downtown historic district, within a few blocks of the Cape Fear River. Wear comfortable shoes, since the streets are brick and uneven in places.
+A: Almost all of them are walking tours in the downtown historic district, within a few blocks of the river. Wear comfortable shoes, since the streets are brick and uneven in places.
 Q: Are ghost tours good for kids?
 A: Most are story-driven walking tours rather than jump-scare attractions, so older kids usually enjoy them. Check the age guidance on each listing before you book.
 
@@ -333,8 +333,8 @@ Q: When is the best time to kayak near Wilmington?
 A: Spring and fall have the most comfortable temperatures. In summer, go early in the morning or near sunset to avoid the heat and afternoon thunderstorms.
 
 ### Boat Tours and River Cruises in Wilmington, NC (https://shorelist.net/things-to-do/river-cruises)
-Downtown Wilmington sits right on the Cape Fear River, and a boat tour or cruise is the easiest way to see it: the Riverwalk, the Battleship North Carolina across the water and the bridges at sunset. Boats leave from the downtown waterfront, a short walk from restaurants and hotels.
-Where: Downtown Wilmington waterfront on the Cape Fear River.
+Downtown Wilmington sits right on the river, and a boat tour or cruise is the easiest way to see it: the Riverwalk, the Battleship North Carolina across the water and the bridges at sunset. Boats leave from the downtown waterfront, a short walk from restaurants and hotels.
+Where: Downtown Wilmington waterfront on the river.
 Q: Where do Wilmington river cruises leave from?
 A: From docks along the downtown Riverwalk, within walking distance of most downtown hotels and parking decks.
 Q: What is the best time for a river cruise?
@@ -494,7 +494,7 @@ A: Pair a morning session with an afternoon at the beach, or save spa time for a
 
 ## Visitor questions about Wilmington, NC (https://shorelist.net/wilmington-nc-faq)
 Q: What is Wilmington, NC known for?
-A: Wilmington is known for its riverfront historic district and Riverwalk on the Cape Fear River, the Battleship North Carolina, a long film and TV history, spring azaleas, and three nearby beach towns: Wrightsville Beach, Carolina Beach and Kure Beach.
+A: Wilmington is known for its riverfront historic district and Riverwalk on the river, the Battleship North Carolina, a long film and TV history, spring azaleas, and three nearby beach towns: Wrightsville Beach, Carolina Beach and Kure Beach.
 Q: How far is Wilmington from Raleigh, Charlotte and Myrtle Beach?
 A: Wilmington sits at the eastern end of Interstate 40. Raleigh is roughly a two hour drive, Myrtle Beach about an hour and a half, and Charlotte around three and a half hours. Times vary with traffic, especially on summer weekends.
 Q: Is downtown Wilmington walkable?
@@ -510,7 +510,7 @@ A: Downtown has restaurants, rooftop bars, live music and ghost walks after dark
 Q: What TV shows and movies were filmed in Wilmington?
 A: Wilmington has hosted film and TV production for decades. One Tree Hill and Dawson's Creek were filmed here, and more recent productions include The Summer I Turned Pretty. Location tours visit many recognizable spots.
 Q: Can you tour the Battleship North Carolina?
-A: Yes. The World War II battleship is moored across the Cape Fear River from downtown and is open for self-guided tours. Check the Battleship's official site for hours and ticket prices.
+A: Yes. The World War II battleship is moored across the river from downtown and is open for self-guided tours. Check the Battleship's official site for hours and ticket prices.
 Q: Where can I see Venus flytraps?
 A: Carolina Beach State Park has a short Flytrap Trail where the plants grow wild. They are small and protected by law, so look closely, stay on the trail and never pick or dig them.
 Q: When are the big festivals in Wilmington?
@@ -524,11 +524,11 @@ A: It depends on the town. From April 1 to September 30, Wrightsville Beach does
 Q: Is it safe to swim at Wrightsville, Carolina and Kure Beach?
 A: Lifeguards are on duty seasonally at many beach accesses. Swim near a lifeguard, obey the flags posted on the beach, and learn how to spot and escape a rip current. ShoreList shows live surf conditions and an estimated flag, but the flags and lifeguards on the beach always come first.
 Q: Where is the best place to watch the sunset?
-A: Downtown, the Riverwalk faces west over the Cape Fear River. At Wrightsville Beach, the sound side along Banks Channel glows at sunset. A sunset cruise or sail is another favorite.
+A: Downtown, the Riverwalk faces west over the river. At Wrightsville Beach, the sound side along Banks Channel glows at sunset. A sunset cruise or sail is another favorite.
 Q: Can beginners surf at Wrightsville Beach?
 A: Yes. Wrightsville Beach is a popular place to learn, and local instructors run lessons for first-timers when conditions allow. Check the live surf report before you book.
 Q: Is there a ferry from Fort Fisher to Southport?
-A: Yes. The state-run Fort Fisher to Southport ferry crosses the Cape Fear River in roughly 35 minutes and carries cars and walk-on passengers. Check the NCDOT ferry schedule and fares before you go.
+A: Yes. The state-run Fort Fisher to Southport ferry crosses the river in roughly 35 minutes and carries cars and walk-on passengers. Check the NCDOT ferry schedule and fares before you go.
 Q: Can you rent golf carts at Carolina Beach and Kure Beach?
 A: Yes. Street-legal golf carts are a popular way to get around Pleasure Island. Drivers must be licensed and follow the same road rules as cars.
 Q: What is ShoreList?
@@ -583,34 +583,34 @@ A: The town lists pay stations and Text2Park mobile payment, and operates more t
 
 ## Upcoming events in Wilmington, NC and the beaches (updated 2027-01-01; live list at https://shorelist.net/events)
 - Rooted in Memory: The Gullah Geechee Vision of Jonathan Green: 2026-06-19 to 2027-01-24, Cameron Art Museum, Greater Wilmington. Arts. Museum admission. https://cameronartmuseum.org/exhibitions/ | ShoreList page: https://shorelist.net/events/rooted-in-memory-the-gullah-geechee-visi-2026-06-19
-- Cape Fear Festival of Trees: 2026-12-08 to 2027-01-03, Discovery Bay at Independence Mall, Greater Wilmington. Holiday. Free. https://lifecare.org/ways-to-give/foundation-events/festival-of-trees/ | ShoreList page: https://shorelist.net/events/cape-fear-festival-of-trees-2026-12-08
+- Festival of Trees: 2026-12-08 to 2027-01-03, Discovery Bay at Independence Mall, Greater Wilmington. Holiday. Free. https://lifecare.org/ways-to-give/foundation-events/festival-of-trees/ | ShoreList page: https://shorelist.net/events/cape-fear-festival-of-trees-2026-12-08
 - Wrightsville Plunge: 2027-01-01, 12:00 PM, Oceanic Pier, 703 S Lumina Ave, Wrightsville Beach. Outdoors. Registration $45. https://www.wrightsvilleplunge.com/Race/NC/WrightsvilleBeach/Wrightsvilleplunge | ShoreList page: https://shorelist.net/events/wrightsville-plunge-2027-01-01
 - Carolina Beach State Park Trail Half Marathon and 5K: 2027-01-02, Carolina Beach State Park, Carolina Beach. Sports. Registration required; price not listed. https://runsignup.com/Race/NC/CarolinaBeach/CarolinaBeachStateParkTrailRace | ShoreList page: https://shorelist.net/events/carolina-beach-state-park-trail-half-mar-2027-01-02
 - Music & Mimosas at CAM Café with Roger Davis: 2027-01-02, 10:00 AM, Cameron Art Museum, Wilmington. Arts. https://cameronartmuseum.org/event/music-mimosas-at-cam-cafe-with-roger-davis-2/ | ShoreList page: https://shorelist.net/events/cameron-10002366-1798884000-17988984-d4e0604a-2027-01-02
 - Jazz at CAM: Le'Andra McPhatter: 2027-01-07, Cameron Art Museum, Greater Wilmington. Music. Tickets required per prior Jazz at CAM concerts; price not on listing. https://cameronartmuseum.org/event/jazz-at-cam-leandra-mcphatter/ | ShoreList page: https://shorelist.net/events/jazz-at-cam-le-andra-mcphatter-2027-01-07
-- Tig Notaro: 2027-01-08, Wilson Center at Cape Fear Community College, Downtown. Arts. Tickets required. https://www.wilsoncentertickets.com/events/detail/tig-notaro-1645199 | ShoreList page: https://shorelist.net/events/tig-notaro-2027-01-08
+- Tig Notaro: 2027-01-08, Wilson Center, Downtown. Arts. Tickets required. https://www.wilsoncentertickets.com/events/detail/tig-notaro-1645199 | ShoreList page: https://shorelist.net/events/tig-notaro-2027-01-08
 - Floating Lantern Ceremony: 2027-01-10, 3:00 PM, Cameron Art Museum, Wilmington. Arts. https://cameronartmuseum.org/event/floating-lantern-ceremony-3/ | ShoreList page: https://shorelist.net/events/cameron-10000905-1799593200-17996076-ee82be32-2027-01-10
 - With a Southern Accent: Book Launch and Tour: 2027-01-13, 5:00 PM, Cameron Art Museum, Wilmington. Arts. https://cameronartmuseum.org/event/with-a-southern-accent-book-launch-and-tour/ | ShoreList page: https://shorelist.net/events/cameron-10002353-1799859600-17998704-707cf4f6-2027-01-13
 - CAM After Dark: Book Talk with Jean Strouse: 2027-01-14, 6:30 PM, Cameron Art Museum, Wilmington. Arts. https://cameronartmuseum.org/event/cam-after-dark-book-talk-with-jean-strouse/ | ShoreList page: https://shorelist.net/events/cameron-10002352-1799951400-17999550-d44fc556-2027-01-14
 - Mary’s Art Explorers: Mixed: A Colorful Story: 2027-01-14, 10:00 AM, Cameron Art Museum, Wilmington. Arts. https://cameronartmuseum.org/event/marys-art-explorers-mixed-a-colorful-story/ | ShoreList page: https://shorelist.net/events/cameron-10002354-1799920800-17999244-b312ce08-2027-01-14
 - Fort Fisher's 162nd Anniversary Commemoration: 2027-01-16, 10:00 AM, Fort Fisher State Historic Site, Kure Beach. History. https://events.dncr.nc.gov/event/fort-fishers-162nd-anniversary-commemoration | ShoreList page: https://shorelist.net/events/fort-fisher-tag-localist-com-2008-eventi-0b76446b-2027-01-16
 - Kids@CAM: Celebrating the Japanese New Year: 2027-01-16, 10:00 AM, Cameron Art Museum, Wilmington. Arts. https://cameronartmuseum.org/event/kidscam-celebrating-the-japanese-new-year/ | ShoreList page: https://shorelist.net/events/cameron-10002355-1800093600-18001008-1684df60-2027-01-16
-- Wilmington Symphony Orchestra: Bernstein Chichester Psalms and Still Symphony No. 1: 2027-01-16, 7:30 PM, Wilson Center at Cape Fear Community College, Downtown. Music. Tickets required. https://www.wilmingtonsymphony.org/concerts | ShoreList page: https://shorelist.net/events/wilmington-symphony-orchestra-bernstein--2027-01-16
+- Wilmington Symphony Orchestra: Bernstein Chichester Psalms and Still Symphony No. 1: 2027-01-16, 7:30 PM, Wilson Center, Downtown. Music. Tickets required. https://www.wilmingtonsymphony.org/concerts | ShoreList page: https://shorelist.net/events/wilmington-symphony-orchestra-bernstein--2027-01-16
 - A Day of Remembrance: Celebrating Gullah Heritage: 2027-01-17, 2:00 PM, Cameron Art Museum, Wilmington. Arts. https://cameronartmuseum.org/event/a-day-of-remembrance-celebrating-gullah-heritage/ | ShoreList page: https://shorelist.net/events/cameron-10002364-1800194400-18002016-f108cfdc-2027-01-17
 - Yoga at CAM with Wilmington Yoga Center: 2027-01-17 to 2027-02-14, 9:00 AM, Cameron Art Museum, Wilmington. Arts. https://cameronartmuseum.org/event/yoga-at-cam-with-wilmington-yoga-center-2/ | ShoreList page: https://shorelist.net/events/cameron-10002359-1800176400-18025992-57373e42-2027-01-17
-- Baz Luhrmann's Romeo + Juliet in Concert: 2027-01-19, Wilson Center at Cape Fear Community College, Downtown. Music. Tickets required. https://www.wilsoncentertickets.com/events/detail/romeo-juliet-in-concert-1602489 | ShoreList page: https://shorelist.net/events/baz-luhrmann-s-romeo-juliet-in-concert-2027-01-19
+- Baz Luhrmann's Romeo + Juliet in Concert: 2027-01-19, Wilson Center, Downtown. Music. Tickets required. https://www.wilsoncentertickets.com/events/detail/romeo-juliet-in-concert-1602489 | ShoreList page: https://shorelist.net/events/baz-luhrmann-s-romeo-juliet-in-concert-2027-01-19
 - CAM After Dark: Beyond the Frame: 2027-01-21, 6:30 PM, Cameron Art Museum, Wilmington. Arts. https://cameronartmuseum.org/event/cam-after-dark-beyond-the-lens-of-storykeepers-and-activists/ | ShoreList page: https://shorelist.net/events/cameron-10002356-1800556200-18005562-bcbef6c6-2027-01-21
-- A Beautiful Noise: The Neil Diamond Musical: 2027-01-22 to 2027-01-24, Wilson Center at Cape Fear Community College, Downtown. Arts. Tickets required. https://www.wilsoncentertickets.com/pnc-broadway-series/shows | ShoreList page: https://shorelist.net/events/a-beautiful-noise-the-neil-diamond-music-2027-01-22
+- A Beautiful Noise: The Neil Diamond Musical: 2027-01-22 to 2027-01-24, Wilson Center, Downtown. Arts. Tickets required. https://www.wilsoncentertickets.com/pnc-broadway-series/shows | ShoreList page: https://shorelist.net/events/a-beautiful-noise-the-neil-diamond-music-2027-01-22
 - Mary’s Art Explorers: Who Was Martin Luther King, Jr.?: 2027-01-28, 10:00 AM, Cameron Art Museum, Wilmington. Arts. https://cameronartmuseum.org/event/marys-art-explorers-who-was-martin-luther-king-jr-2/ | ShoreList page: https://shorelist.net/events/cameron-10002358-1801130400-18011340-651e94ee-2027-01-28
 - 47th Annual North Carolina Jazz Festival: 2027-02-04 to 2027-02-06, 7:30 PM, Hotel Ballast, Downtown. Music. Tickets required, $65 per night; packages available. https://ncjazzfestival.org | ShoreList page: https://shorelist.net/events/47th-annual-north-carolina-jazz-festival-2027-02-04
 - Music at CAM: Dear MariBella and the Pigkickers: 2027-02-04, Cameron Art Museum, Greater Wilmington. Music. https://cameronartmuseum.org/event/music-at-cam-dear-maribella-and-the-pigkickers/ | ShoreList page: https://shorelist.net/events/music-at-cam-dear-maribella-and-the-pigk-2027-02-04
-- The Wiz: 2027-02-06 to 2027-02-07, Wilson Center at Cape Fear Community College, Downtown. Arts. Tickets required. https://www.wilsoncentertickets.com/events/detail/the-wiz-1438319 | ShoreList page: https://shorelist.net/events/the-wiz-2027-02-06
+- The Wiz: 2027-02-06 to 2027-02-07, Wilson Center, Downtown. Arts. Tickets required. https://www.wilsoncentertickets.com/events/detail/the-wiz-1438319 | ShoreList page: https://shorelist.net/events/the-wiz-2027-02-06
 - Helen and Holly Hit the Books at CAM: 2027-02-10, 6:30 PM, NC, Wilmington. Arts. https://cameronartmuseum.org/event/helen-and-holly-hit-the-books-at-cam/ | ShoreList page: https://shorelist.net/events/cameron-10002365-1802284200-18022878-b99a54eb-2027-02-10
 - Jazz at CAM: Brandon Mitchell Quartet: 2027-02-11, Cameron Art Museum, Greater Wilmington. Music. Tickets required per prior Jazz at CAM concerts; price not on listing. https://cameronartmuseum.org/event/jazz-at-cam-brandon-mitchell-quartet/ | ShoreList page: https://shorelist.net/events/jazz-at-cam-brandon-mitchell-quartet-2027-02-11
-- Jefferson Starship and John Waite: 2027-02-20, Wilson Center at Cape Fear Community College, Downtown. Music. Tickets required. https://www.wilsoncentertickets.com/events/detail/jefferson-starship-and-john-waite-1617089 | ShoreList page: https://shorelist.net/events/jefferson-starship-and-john-waite-2027-02-20
+- Jefferson Starship and John Waite: 2027-02-20, Wilson Center, Downtown. Music. Tickets required. https://www.wilsoncentertickets.com/events/detail/jefferson-starship-and-john-waite-1617089 | ShoreList page: https://shorelist.net/events/jefferson-starship-and-john-waite-2027-02-20
 - Special Olympics Polar Plunge and Run: 2027-02-20, 1:00 PM, Kure Beach Pavilion, Kure Beach. Outdoors. Registration required, $25 to $35. https://runsignup.com/Race/NC/KureBeach/PolarPlungeNC | ShoreList page: https://shorelist.net/events/special-olympics-polar-plunge-and-run-2027-02-20
-- Wilmington Symphony Young People's Concert: 2027-02-21, 4:00 PM, Wilson Center at Cape Fear Community College, Downtown. Family. Tickets required. https://www.wilmingtonsymphony.org/concerts | ShoreList page: https://shorelist.net/events/wilmington-symphony-young-people-s-conce-2027-02-21
-- Water for Elephants: 2027-02-23 to 2027-02-24, Wilson Center at Cape Fear Community College, Downtown. Arts. Tickets required. https://www.wilsoncentertickets.com/pnc-broadway-series/shows | ShoreList page: https://shorelist.net/events/water-for-elephants-2027-02-23
+- Wilmington Symphony Young People's Concert: 2027-02-21, 4:00 PM, Wilson Center, Downtown. Family. Tickets required. https://www.wilmingtonsymphony.org/concerts | ShoreList page: https://shorelist.net/events/wilmington-symphony-young-people-s-conce-2027-02-21
+- Water for Elephants: 2027-02-23 to 2027-02-24, Wilson Center, Downtown. Arts. Tickets required. https://www.wilsoncentertickets.com/pnc-broadway-series/shows | ShoreList page: https://shorelist.net/events/water-for-elephants-2027-02-23
 - Hidden Battleship Tour: 2027-02-27, 11:00 AM, Battleship North Carolina, Downtown. History. Tickets required, $75. https://events.dncr.nc.gov/event/hidden-battleship-tour-6380 | ShoreList page: https://shorelist.net/events/hidden-battleship-tour-2027-02-27
 - Novant Health Wilmington NC Marathon, Half Marathon and 5K: 2027-02-27, Start on the UNCW campus per race site, Greater Wilmington. Sports. Registration required. https://wilmingtonncmarathon.com/ | ShoreList page: https://shorelist.net/events/novant-health-wilmington-nc-marathon-hal-2027-02-27
 - Wilmington Symphony Youth Orchestras Concert (February): 2027-02-28, 4:00 PM, Kenan Auditorium, Greater Wilmington. Music. https://www.wilmingtonsymphony.org/concerts | ShoreList page: https://shorelist.net/events/wilmington-symphony-youth-orchestras-con-2027-02-28
@@ -658,12 +658,12 @@ Handpicked restaurants, coffee shops and bars. Picks are editorial and never pai
 - Seabird (Downtown Wilmington; Seafood): Chef Dean Neff cooks NC oysters and a seafood tower, with a weekend brunch.
 - Opa by Giorgios (Downtown Wilmington; Greek & Seafood): Greek island cooking right on the Wilmington marina. Expect fresh local seafood, grilled meats, salads and Mediterranean flavors, with a bar that stays lively late on weekends.
 - Marina Grill (Downtown Wilmington; Casual Waterfront): A relaxed spot on the marina for flatbreads, sandwiches, tacos, jerk chicken and steak frites, with vegetarian, vegan and gluten-free choices on the menu.
-- Steam Restaurant & Bar (Downtown Wilmington; Seafood): Locally sourced, seafood-forward plates in a dining room that looks out over the Cape Fear River, with a deep spirits list and a sommelier on the team.
+- Steam Restaurant & Bar (Downtown Wilmington; Seafood): Locally sourced, seafood-forward plates in a dining room that looks out over the river, with a deep spirits list and a sommelier on the team.
 - Ruth's Chris Steak House (Downtown Wilmington; Steakhouse): The classic special-occasion steakhouse on North Water Street: broiled steaks served on sizzling plates, polished service and a comfortable bar.
 - manna (Downtown Wilmington; Modern American): A special-occasion room for tasting menus and craft cocktails: ask about the monthly omakase-style "Beggars Can't Be Choosers."
 - Olivero (Downtown Wilmington; Spanish-Italian-NOLA): Chef Sunny Gerhart cooks Spanish, Italian, and New Orleans flavors with a coastal accent.
 - Voyce Bistro (Downtown Wilmington; Caribbean-Coastal): The newest room from Chef Keith Rhodes. Caribbean flavors meet coastal favorites, right off the Riverwalk.
-- River 128 (Downtown Wilmington; Riverfront): The Riverwalk's buzzy relaunch (formerly The George): elevated menu, new cocktails, and a patio with front-row views of the Cape Fear and the Battleship. Sunday brunch on the water.
+- River 128 (Downtown Wilmington; Riverfront): The Riverwalk's buzzy relaunch (formerly The George): elevated menu, new cocktails, and a patio with front-row views of the river and the Battleship. Sunday brunch on the water.
 - The Basics (Downtown Wilmington; Southern): Southern comfort done right in the heart of downtown: the kind of room that feels like Sunday dinner at a friend's.
 - Circa 1922 (Downtown Wilmington; Tapas & Small Plates): Small plates, big nights. Built for lingering: an easy go-to for an anniversary or a "we should do this more often."
 - Indochine (Downtown Wilmington; Thai & Vietnamese): The most "wait, this is North Carolina?!" restaurant in town: lantern-lit gardens, koi ponds, ornate Thai pavilions, and food that lives up to the setting. A trip-maker.
@@ -755,7 +755,7 @@ Handpicked restaurants, coffee shops and bars. Picks are editorial and never pai
 - Wrightsville Beach Sweatshirt, Sailfish ($88): A detailed sailfish illustration with the town name Wrightsville Beach, printed on the chest of a garment-dyed crewneck sweatshirt. https://shorelist.myshopify.com/products/wrightsville-beach-sailfish-printed-crewneck-sweatshirt
 - Wrightsville Beach Sailfish T-Shirt ($48): A detailed sailfish illustration with the town name Wrightsville Beach, printed on the chest of a heavyweight garment-dyed cotton tee. https://shorelist.myshopify.com/products/wrightsville-beach-sailfish-printed-garment-dyed-tee
 - Wrightsville Beach Sailfish Printed Canvas Tote ($56): A detailed sailfish illustration with the town name Wrightsville Beach, printed on a heavy cotton canvas tote for towels, books and shells. https://shorelist.myshopify.com/products/wrightsville-beach-sailfish-printed-canvas-tote
-- Wilmington NC T-Shirt, Wild Venus Flytrap ($48): A relaxed garment-dyed tee printed with a small lifelike painted illustration of a wild Venus flytrap, a Cape Fear region native. Made to order. https://shorelist.myshopify.com/products/wild-venus-flytrap-cape-fear-printed-garment-dyed-tee
+- Wilmington NC T-Shirt, Wild Venus Flytrap ($48): A relaxed garment-dyed tee printed with a small lifelike painted illustration of a wild Venus flytrap, a Wilmington area native. Made to order. https://shorelist.myshopify.com/products/wild-venus-flytrap-cape-fear-printed-garment-dyed-tee
 - Carolina Beach Megalodon Tooth Framed Art Print ($84): A framed art print of a megalodon tooth illustration with the Carolina Beach name, set like a museum plate on warm cream. Made to order. https://shorelist.myshopify.com/products/carolina-beach-megalodon-tooth-framed-art-print
 - Carolina Beach Brown Pelican Framed Art Print ($84): A framed art print of a brown pelican illustration with the Carolina Beach name, set like a natural history plate on warm cream. Made to order. https://shorelist.myshopify.com/products/carolina-beach-brown-pelican-framed-art-print
 - Carolina Beach Megalodon Tooth Illustration Printed Garment-Dyed Tee ($48): A relaxed garment-dyed tee printed with a lifelike painted illustration of a fossil megalodon tooth, a Carolina Beach favorite. An illustration only, no real tooth is included. Made to order. https://shorelist.myshopify.com/products/carolina-beach-megalodon-tooth-illustration-printed-garment-dyed-tee

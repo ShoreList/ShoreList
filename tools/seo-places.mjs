@@ -15,7 +15,7 @@
 export const PLACES = {
   'ghost-tours': {
     places: [
-      ['Wilmington Riverwalk', 'The Riverwalk runs 1.75 miles along the Cape Fear River, from the foot of Nun Street to the Isabel Holmes Bridge. Evening tours stay in the historic district a few blocks away, and the river is the natural place for a walk before or after.'],
+      ['Wilmington Riverwalk', 'The Riverwalk runs 1.75 miles along the river, from the foot of Nun Street to the Isabel Holmes Bridge. Evening tours stay in the historic district a few blocks away, and the river is the natural place for a walk before or after.'],
       ['Burgwin-Wright House and Gardens', 'This historic house museum stands at 224 Market Street, inside the district where most ghost tours walk. Visit in daylight to see the house itself, then come back after dark for the stories.'],
       ['Battleship North Carolina', 'The World War II battleship sits across the river from downtown at 1 Battleship Road and is open for self-guided tours. It pairs well with a ghost tour as a daytime stop on the same trip.']
     ],
@@ -23,7 +23,7 @@ export const PLACES = {
   },
   'walking-tours': {
     places: [
-      ['Wilmington Riverwalk', 'The Riverwalk follows the Cape Fear River for 1.75 miles, from the foot of Nun Street to the Isabel Holmes Bridge. Many walking routes start in the historic district and end at the water.'],
+      ['Wilmington Riverwalk', 'The Riverwalk follows the river for 1.75 miles, from the foot of Nun Street to the Isabel Holmes Bridge. Many walking routes start in the historic district and end at the water.'],
       ['Burgwin-Wright House and Gardens', 'At 224 Market Street, this historic house museum is a good stop to add to a downtown walk when you want to go inside one of the old houses instead of only passing it.'],
       ['Cameron Art Museum', 'Cameron Art Museum is at 3201 South 17th Street, a drive from the historic district. It suits a second half day after you have covered the downtown streets on foot.']
     ],
@@ -40,7 +40,7 @@ export const PLACES = {
   },
   'film-tours': {
     places: [
-      ['Wilmington Riverwalk', 'The Riverwalk is a public path along the Cape Fear River, 1.75 miles from the foot of Nun Street to the Isabel Holmes Bridge. Its river views show up in plenty of downtown photos.'],
+      ['Wilmington Riverwalk', 'The Riverwalk is a public path along the river, 1.75 miles from the foot of Nun Street to the Isabel Holmes Bridge. Its river views show up in plenty of downtown photos.'],
       ['Front Street', 'Front Street is one of downtown\'s main streets, lined with shops and restaurants. It is an easy place to start a self-guided walk between tour stops.'],
       ['Wilmington Railroad Museum', 'The Railroad Museum downtown at 505 Nutt Street has real rail cars and model trains, a good indoor break for families who have been walking location to location.']
     ],
@@ -57,16 +57,16 @@ export const PLACES = {
   'kayak-tours': {
     places: [
       ['Masonboro Island Reserve', 'Masonboro Island is a 5,600 acre undeveloped barrier island south of Wrightsville Beach. It can only be reached by boat, with public and private ramps near Wrightsville Beach and Carolina Beach, so a guided kayak trip is a simple way to see it.'],
-      ['Snow\'s Cut', 'Snow\'s Cut is the channel that links the Cape Fear River to the waterway behind Carolina Beach. The Wilmington and Beaches visitors bureau lists it as a scenic spot for kayaking, paddleboarding and birdwatching.'],
-      ['Greenfield Lake', 'Greenfield Lake is a freshwater lake in the middle of Wilmington, ringed by cypress trees. Kayaks, canoes and paddle boats are available to rent there through Cape Fear River Watch, so it works for a calm first paddle.']
+      ['Snow\'s Cut', 'Snow\'s Cut is the channel that links the river to the waterway behind Carolina Beach. The Wilmington and Beaches visitors bureau lists it as a scenic spot for kayaking, paddleboarding and birdwatching.'],
+      ['Greenfield Lake', 'Greenfield Lake is a freshwater lake in the middle of Wilmington, ringed by cypress trees. Kayaks, canoes and paddle boats are available to rent there through the river Watch, so it works for a calm first paddle.']
     ],
     plan: 'Tides and wind matter on the salt marsh, so book a morning slot when you can and let the guide pick the route. Bring water, sunscreen and a bag that can get wet.'
   },
   'river-cruises': {
     places: [
-      ['Wilmington Riverwalk', 'You can watch the river from the Riverwalk, which runs 1.75 miles along the Cape Fear River from the foot of Nun Street to the Isabel Holmes Bridge. It is a good place to see what is on the water before you board.'],
+      ['Wilmington Riverwalk', 'You can watch the river from the Riverwalk, which runs 1.75 miles along the river from the foot of Nun Street to the Isabel Holmes Bridge. It is a good place to see what is on the water before you board.'],
       ['Battleship North Carolina', 'The battleship is moored across the river from downtown at 1 Battleship Road. It is one of the first things you see from the water.'],
-      ['Isabel Holmes Bridge', 'The bridge marks the north end of the Riverwalk. It is a good landmark for orienting yourself on the Cape Fear River, and its view up and down the river is worth a pause.']
+      ['Isabel Holmes Bridge', 'The bridge marks the north end of the Riverwalk. It is a good landmark for orienting yourself on the river, and its view up and down the river is worth a pause.']
     ],
     plan: 'A cruise fits well in the late afternoon, with a walk on the Riverwalk before it and dinner downtown after. Check the tide and weather page the morning of your trip.'
   },
@@ -169,7 +169,7 @@ export const PLACES = {
   'jet-ski-rentals': {
     places: [
       ['Carolina Beach Marina and Mooring Field', 'The town of Carolina Beach lists a marina and mooring field among its beaches and waterways. Many water rentals launch from marinas like this one, so confirm the meeting point when you book.'],
-      ['Snow\'s Cut', 'Snow\'s Cut is the channel that links the Cape Fear River to the waterway behind Carolina Beach. The visitors bureau lists it as a scenic spot for kayaking and birdwatching, so expect other boats and paddlers.'],
+      ['Snow\'s Cut', 'Snow\'s Cut is the channel that links the river to the waterway behind Carolina Beach. The visitors bureau lists it as a scenic spot for kayaking and birdwatching, so expect other boats and paddlers.'],
       ['Masonboro Island Reserve', 'Masonboro Island is a 5,600 acre undeveloped barrier island reachable only by boat. It is a protected reserve, so ask the rental company about any limits on where you can ride near it.']
     ],
     plan: 'Rules for personal watercraft differ by waterway, so ask about age limits, speed zones and safety gear. Plan on a morning ride, before the wind picks up.'

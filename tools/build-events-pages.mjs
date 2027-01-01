@@ -2,11 +2,12 @@
 // can read every event: a static list + Event JSON-LD inside events.html, and one page per area under /events/.
 // Run after tools/refresh-events.mjs:  node tools/build-events-pages.mjs
 import fs from 'node:fs';
+import { plainPlace } from './plain-place.mjs';
 
 const SITE = 'https://shorelist.net';
 const data = JSON.parse(fs.readFileSync('events-data.json', 'utf8'));
 const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
-const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const esc = (s) => plainPlace(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const DOW = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const d = (s) => new Date(s + 'T12:00:00Z');
@@ -288,8 +289,8 @@ const CREDIT = {
   kure: cc('Staniulis', 'CC0', 'https://creativecommons.org/publicdomain/zero/1.0/', 'Kure_Beach_(13_April_2025).jpg')
 };
 const PHOTO = {
-  bridge: { file: 'shorelist-real-dt-bridge', w: 1920, h: 1371, alt: 'The Wilmington Riverwalk at sunset with the Cape Fear Memorial Bridge lit in the distance', credit: cc('Unexpected Snacks', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/', 'Wilmington,_NC_Riverwalk_and_Cape_Fear_Memorial_Bridge_at_Sunset.jpg') },
-  riverwalk: { file: 'shorelist-real-dt-riverwalk', w: 1000, h: 667, alt: 'Shops and restaurants along the Wilmington Riverwalk beside the Cape Fear River', credit: cc('Jason W. Smith', 'CC BY-SA 3.0', 'https://creativecommons.org/licenses/by-sa/3.0/', 'Wilmington_Riverwalk.jpg') },
+  bridge: { file: 'shorelist-real-dt-bridge', w: 1920, h: 1371, alt: 'The Wilmington Riverwalk at sunset with the Memorial Bridge lit in the distance', credit: cc('Unexpected Snacks', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/', 'Wilmington,_NC_Riverwalk_and_Cape_Fear_Memorial_Bridge_at_Sunset.jpg') },
+  riverwalk: { file: 'shorelist-real-dt-riverwalk', w: 1000, h: 667, alt: 'Shops and restaurants along the Wilmington Riverwalk beside the river', credit: cc('Jason W. Smith', 'CC BY-SA 3.0', 'https://creativecommons.org/licenses/by-sa/3.0/', 'Wilmington_Riverwalk.jpg') },
   bench: { file: 'shorelist-real-dt-bench', w: 1000, h: 715, alt: 'A bench on the Wilmington Riverwalk at sunset', credit: cc('Unexpected Snacks', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/', 'Wilmington,_NC_Riverwalk_Bench_at_Sunset.jpg') },
   wrightsville: { file: 'shorelist-hero-wb-southend', crop: 'center', w: 1920, h: 1072, alt: 'The south end of Wrightsville Beach from the air, with surf along the point and Masonboro Inlet beyond', credit: CREDIT.southend },
   carolina: { file: 'shorelist-hero-cb-dunes', crop: 'bottom', w: 1920, h: 1072, alt: 'A wooden walkway over the dunes to the ocean at Carolina Beach', credit: CREDIT.dunes },
@@ -299,7 +300,7 @@ const AREA_PHOTO = { 'downtown-wilmington': 'riverwalk', 'wrightsville-beach': '
 // Share (Open Graph) images: real, credited Wikimedia Commons photographs cut to 1200x630 by the Shopify CDN.
 // Each page shares its own hero photo when that photo is real and large enough; otherwise the real photo for its area, credited under the hero.
 const SHARE = {
-  bridge: { file: 'shorelist-hero-riverwalk-bridge', alt: 'The Wilmington Riverwalk at sunset with the Cape Fear Memorial Bridge lit in the distance', credit: PHOTO.bridge.credit },
+  bridge: { file: 'shorelist-hero-riverwalk-bridge', alt: 'The Wilmington Riverwalk at sunset with the Memorial Bridge lit in the distance', credit: PHOTO.bridge.credit },
   southend: { file: 'shorelist-hero-wb-southend', alt: 'The south end of Wrightsville Beach from the air, with surf along the point and Masonboro Inlet beyond', credit: CREDIT.southend },
   dunes: { file: 'shorelist-hero-cb-dunes', alt: 'A wooden walkway over the dunes to the ocean at Carolina Beach', credit: CREDIT.dunes },
   kure: { file: 'shorelist-hero-kure-dawn2', alt: 'Dawn over the ocean at Kure Beach, seen above the dunes and two beach walkways', credit: CREDIT.kure }
