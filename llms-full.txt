@@ -115,10 +115,10 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Holiday gift guide: Wrightsville Beach holiday gifts under $25, $35 and $50 https://shorelist.net/gift-guide
 - Gear and Home: beach house decor picked by ShoreList: The second ShoreList store: unbranded throws, pillows, a rattan lamp, baskets, Turkish towels and beach totes from independent makers https://shorelist.net/shop/home-decor
 - ShoreList Books: Digital history books and coastal guides ready after checkout, and paperback editions in production. Wilmington and the beaches history, almanacs and holiday guides. https://shorelist.net/shop/books
-- Shop Apparel: 38 pieces: Coastal apparel from ShoreList in Wilmington NC: embroidered crewnecks, garment-dyed tees, caps and a hooded beach cover up for Wrightsville Beach and the beaches https://shorelist.net/shop/apparel
-- Shop Beach Gear and Towels: 10 pieces: Beach towels and beach gear for Wilmington and the beaches: Turkish towels, cabana towels, a beach chair and a hammock from the ShoreList shop https://shorelist.net/shop/beach-gear
+- Shop Apparel: 37 pieces: Coastal apparel from ShoreList in Wilmington NC: embroidered crewnecks, garment-dyed tees, caps and a hooded beach cover up for Wrightsville Beach and the beaches https://shorelist.net/shop/apparel
+- Shop Beach Gear and Towels: 11 pieces: Beach towels and beach gear for Wilmington and the beaches: Turkish towels, cabana towels, a beach chair and a hammock from the ShoreList shop https://shorelist.net/shop/beach-gear
 - Shop Bags and Totes: 12 pieces: Beach bags and totes from the ShoreList shop: canvas totes from ShoreList Originals and sisal, straw and dry bags from Gear and Home https://shorelist.net/shop/bags
-- Shop Gifts: 61 pieces: Coastal gifts from ShoreList in Wilmington NC: a travel candle tin, sailboat bookends, throws, towels and smaller pieces for a host or a weekend guest https://shorelist.net/shop/gifts
+- Shop Gifts: 60 pieces: Coastal gifts from ShoreList in Wilmington NC: a travel candle tin, sailboat bookends, throws, towels and smaller pieces for a host or a weekend guest https://shorelist.net/shop/gifts
 - Shop Christmas: 7 pieces: Coastal Christmas gifts from Wilmington NC and Wrightsville Beach: embroidered crewnecks, a beanie, framed prints and the Airlie Oak throw pillow https://shorelist.net/shop/christmas
 - Shop Azalea Festival: 5 pieces: Azalea Festival apparel and spring gifts for Wilmington NC: the Azalea and Camellia tees, and Airlie Oak tees, a tote and a framed print from ShoreList https://shorelist.net/shop/azalea-festival
 - Shop Summer: 35 pieces: Summer beach apparel and gear for Wrightsville Beach, Carolina Beach and Kure Beach: garment-dyed tees, caps, totes, can coolers, Turkish towels and tumblers https://shorelist.net/shop/summer
@@ -275,6 +275,7 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Textured Ocean Wave Canvas Set, Sage and Silver: Gear and Home · $138 https://shorelist.net/shop/products/textured-ocean-wave-canvas-set-sage-and-silver.html
 - Framed Textured Shoreline Canvas Set, Aqua and Sand: Gear and Home · $134 https://shorelist.net/shop/products/framed-textured-shoreline-canvas-set-aqua-and-sand.html
 - Round Wood Cheese Board with Handle: Gear and Home · $128 https://shorelist.net/shop/products/round-wood-cheese-board-with-handle.html
+- Blue and White Stripe Beach Cabana Umbrella with Side Walls: Gear and Home · $118 https://shorelist.net/shop/products/blue-and-white-stripe-beach-cabana-umbrella.html
 
 ## Guides and answers by activity
 

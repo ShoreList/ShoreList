@@ -289,7 +289,11 @@ if (bh) {
     if (Array.isArray(e.facts) && e.facts.length) it.facts = e.facts;
     if (e.about) { clean(`${L} about`, e.about); it.about = e.about; }
     it.store = 'shopify';
-    it.added = (houseBook.items || []).find((x) => x.id === e.handle)?.added || new Date().toISOString().slice(0, 10);
+    const prevHouse = (houseBook.items || []).find((x) => x.id === e.handle);
+    it.added = prevHouse?.added || new Date().toISOString().slice(0, 10);
+    // Destination shopping reads destinations on every Gear and Home piece. Keep a reviewed tag, and mark a new piece as a coastal essential.
+    it.destinations = Array.isArray(prevHouse?.destinations) && prevHouse.destinations.length ? prevHouse.destinations : ['all'];
+    if (prevHouse?.purchaseHold) { it.purchaseHold = true; if (prevHouse.purchaseHoldReason) it.purchaseHoldReason = prevHouse.purchaseHoldReason; }
     Object.assign(it, leadLook);
     for (const u of [it.img, ...(it.gallery || []).map((g) => g.src)]) if (!CDN.test(u)) fail(`${L}: image url off CDN ${u}`);
     house.push(it);
