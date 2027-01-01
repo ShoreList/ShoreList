@@ -6,6 +6,8 @@ Format: newest first. Each future entry: date, PR or action, what changed, evide
 
 ## 2027-01-01
 
+- Shop: Gear and Home adds the Blue and White Stripe Beach Cabana Umbrella with Side Walls at $118. The studio photo on white is the lead image. The beach gear shelf lists it under Shade. Public Shopify JSON shows the product available at $118; inventory quantity is not in that payload. sw.js is sl-v539-2027-01-01. Open draft PRs #765, #773, #778, #786, #725 and #749 also touch shop-beach-house.json, the ingest plan, shop category pages, shop.html, sitemap.xml or sw.js. This change only adds the new piece and the matching counts. Rollback: revert this commit and bump sw.js.
+
 - Live city data: Wilmington destination lastUpdated stamped for the Jan 1 AM refresh. Seasonal pick now points at /events/this-weekend. Ended Dec 31 promotions were removed from /events seasonal highlights and the static places list. The New Year and Christmas guides are marked as archives, with past events taken out of upcoming schema. Wrightsville Plunge is listed for Friday, Jan 1, noon, $45, after party sold out. Closure notes cover Greenfield Lake paths, Airlie Gardens New Year's Day, Cameron Art Museum New Year's Day, Snow's Cut Trail, and the unchanged Southport-Fort Fisher ferry fare. The Sloop Corduroy Cap is active on Shopify and still off the shop pending RJ visual approval. sw.js is sl-v536-2027-01-01. Open PRs #782, #749, #790, #813 and #740 also touch events.html, things-to-do/index.html, sitemap.xml, CHANGELOG.md or sw.js. Rollback: revert this commit and bump sw.js.
 
 ## 2026-12-29

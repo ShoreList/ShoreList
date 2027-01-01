@@ -7381,5 +7381,27 @@
     "image": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/986d9192-23d4-42cd-9acf-501b1ede3806.jpg"
    }
   ]
+ },
+ "blue-and-white-stripe-beach-cabana-umbrella": {
+  "options": [
+   {
+    "name": "Title",
+    "values": [
+     "Default Title"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "id": 49939238944852,
+    "title": "Default Title",
+    "options": [
+     "Default Title"
+    ],
+    "price": 118,
+    "available": true,
+    "image": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/aaa26648b0eb4320bdd682dbc614f673.jpg"
+   }
+  ]
  }
 }

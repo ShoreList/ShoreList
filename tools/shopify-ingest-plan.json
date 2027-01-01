@@ -838,8 +838,8 @@
    {
     "id": "porch-beach",
     "group": "beach-adventure",
-    "name": "Hammocks and Beach Chairs",
-    "blurb": "A striped hammock for the porch and a reclining chair for the sand."
+    "name": "Hammocks, Chairs and Shade",
+    "blurb": "A striped hammock for the porch, a reclining chair for the sand, and a cabana umbrella with side walls."
    },
    {
     "id": "furniture",
@@ -2981,6 +2981,57 @@
      }
     ],
     "about": "This is a round wood serving board with a raised rim and a pale handle. The supplier lists the size as 14 x 9 in and about 1 in thick. The listing says to use it for cheese, crackers, fruit or as a serving tray, and to hand wash it and dry it promptly. The styled photo shows bread, a bowl and a cloth that are not part of this listing. The lead photo shows the empty board on white. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from a US warehouse, typically in 3 to 5 business days. Free US shipping applies on orders of $75 or more, Gear and Home included."
+   },
+   {
+    "handle": "blue-and-white-stripe-beach-cabana-umbrella",
+    "room": "porch-beach",
+    "name": "Blue and White Stripe Beach Cabana Umbrella with Side Walls",
+    "alt": "Blue and white striped cabana umbrella with side walls, on white",
+    "meta": "A blue and white striped cabana umbrella with removable side walls. The base in the studio photo is not included.",
+    "facts": [
+     [
+      "Size",
+      "About 5.9 ft long, 5.9 ft wide and 8.2 ft high, with about 6.2 ft of headroom"
+     ],
+     [
+      "Walls",
+      "Removable side walls"
+     ],
+     [
+      "Build",
+      "Polyester canopy and walls, vented top, four fiberglass ribs, two section steel pole"
+     ],
+     [
+      "Not included",
+      "Umbrella base. The studio photo shows a base for display only."
+     ],
+     [
+      "Ships",
+      "From a US warehouse, typically in 3 to 5 business days"
+     ]
+    ],
+    "lead": "aaa26648b0eb4320bdd682dbc614f673.jpg",
+    "gallery": [
+     {
+      "file": "f374a48cb61e4fc5a6c65ef101f40d5d.jpg",
+      "alt": "Close view of the blue and white striped canopy on sand",
+      "fit": "cover",
+      "pos": "50% 40%"
+     },
+     {
+      "file": "a5ec7ee074ec47d6b4075844304352d1.jpg",
+      "alt": "The cabana on sand with lounge chairs that are not included",
+      "fit": "cover",
+      "pos": "50% 45%"
+     },
+     {
+      "file": "dde22fd10cba4b6781bb73af2d444c5c.jpg",
+      "alt": "The cabana under palms with two lounge chairs that are not included",
+      "fit": "cover",
+      "pos": "50% 40%"
+     }
+    ],
+    "about": "This beach cabana is a blue and white striped umbrella with removable side walls. The listing gives the overall size as about 5.9 ft long, 5.9 ft wide and 8.2 ft high, with about 6.2 ft of headroom under the canopy edge. Keep the walls up for shade, or drop them for air. The listing describes a vented top, four fiberglass ribs, sandbags, a pointed pole end that sets into the sand, a two section steel pole and a carry bag. The canopy and walls are polyester. The listing also describes fringe trim. Assembly is required. Take it down in strong wind or storms. The umbrella base is not included. The studio photo shows a base for display only. The beach photos show lounge chairs that are not part of this listing. The lead photo is the studio shot on white. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from a US warehouse, typically in 3 to 5 business days. Free US shipping applies on orders of $75 or more, Gear and Home included."
    }
   ],
   "groups": [
@@ -3002,7 +3053,7 @@
    {
     "id": "beach-adventure",
     "name": "Beach and Adventure",
-    "blurb": "A hammock, a beach chair, dry bags, a cooler bag and a surfboard bag."
+    "blurb": "A hammock, a beach chair, a cabana umbrella, dry bags, a cooler bag and a surfboard bag."
    },
    {
     "id": "coastal-kitchen",
