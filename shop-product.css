@@ -38,7 +38,6 @@ html[data-xmas="off"] .pp-ship .pp-xmas{display:none}
 .pp-buy .tp-facts dd{margin:0;flex:1}
 .pp-help{font-size:.84rem;opacity:.85}
 @media(max-width:820px){
-  .pp-house .pp-main{width:min(100%,14svh)}
   .pp-house .pp-th button{width:52px;height:64px}
   .pp{padding-top:10px}
   .pp-grid{grid-template-columns:1fr;gap:12px}
