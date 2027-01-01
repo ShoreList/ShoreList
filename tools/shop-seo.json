@@ -1,640 +1,1080 @@
 {
-  "fetched": "2026-12-05",
+  "fetched": "2027-01-01",
   "source": "Shopify Admin product.seo and collection title/description. Same fields the Storefront API exposes as product.seo. Prices are the live variant range at fetch time and are not copied into sentences.",
   "products": {
     "wrightsville-beach-can-cooler": {
       "title": "Wrightsville Beach Can Cooler",
       "seoTitle": "Wrightsville Beach Can Cooler | Wilmington NC Gift",
       "seoDescription": "A regular can cooler printed with a Wrightsville Beach compass, the town name, North Carolina and coordinates. A Wilmington NC gift, made to order.",
-      "min": 12.0,
-      "max": 12.0
+      "min": 12,
+      "max": 12
     },
     "carolina-beach-can-cooler": {
       "title": "Carolina Beach Can Cooler",
       "seoTitle": "Carolina Beach Can Cooler | Carolina Coast Gift",
       "seoDescription": "A regular can cooler printed with a Carolina Beach compass, the town name, North Carolina and coordinates, for drinks on Pleasure Island. Made to order.",
-      "min": 12.0,
-      "max": 12.0
+      "min": 12,
+      "max": 12
     },
     "kure-beach-can-cooler": {
       "title": "Kure Beach Can Cooler",
       "seoTitle": "Kure Beach Can Cooler | Carolina Coast Gift",
       "seoDescription": "A regular can cooler printed with a Kure Beach compass, the town name, North Carolina and coordinates, for the south end of Pleasure Island. Made to order.",
-      "min": 12.0,
-      "max": 12.0
+      "min": 12,
+      "max": 12
     },
     "wrightsville-beach-christmas-ornament-2026": {
       "title": "Wrightsville Beach Christmas Ornament 2026",
       "seoTitle": "Wrightsville Beach Ornament 2026 | NC Beach Gift",
       "seoDescription": "Glossy ceramic Wrightsville Beach ornament, about 2.9 in, a sloop under a striped sunset, lettered Christmas 2026. Gold hanging cord. Made to order.",
-      "min": 32.0,
-      "max": 32.0
+      "min": 32,
+      "max": 32
     },
     "wrightsville-beach-varsity-crewneck": {
       "title": "Wrightsville Beach Sweatshirt, Varsity Crew",
       "seoTitle": "Wrightsville Beach Sweatshirt, Varsity Crew | ShoreList",
       "seoDescription": "Varsity lettering with WRIGHTSVILLE arched over BEACH, printed in soft cream on the chest of a garment-dyed crewneck. In blue jean, blue spruce, light green, true navy, terracotta, sizes s, m, l, xl, 2xl, 3xl.",
-      "min": 78.0,
-      "max": 78.0
+      "min": 78,
+      "max": 78
     },
     "carolina-beach-varsity-crewneck": {
       "title": "Carolina Beach Sweatshirt, Varsity Crew",
       "seoTitle": "Carolina Beach Sweatshirt, Varsity Crew | ShoreList",
       "seoDescription": "Varsity lettering with the Carolina Beach name, printed in soft cream on the chest of a garment-dyed crewneck. In blue jean, blue spruce, light green, true navy, terracotta, sizes s, m, l, xl, 2xl, 3xl.",
-      "min": 78.0,
-      "max": 78.0
+      "min": 78,
+      "max": 78
     },
     "kure-beach-varsity-crewneck": {
       "title": "Kure Beach Sweatshirt, Varsity Crew",
       "seoTitle": "Kure Beach Sweatshirt, Varsity Crew | ShoreList",
       "seoDescription": "Varsity lettering with the Kure Beach name, printed in soft cream on the chest of a garment-dyed crewneck. In blue jean, blue spruce, light green, true navy, terracotta, sizes s, m, l, xl, 2xl, 3xl.",
-      "min": 78.0,
-      "max": 78.0
+      "min": 78,
+      "max": 78
     },
     "wilmington-varsity-crewneck": {
       "title": "Wilmington Sweatshirt, Varsity Crew",
       "seoTitle": "Wilmington Sweatshirt, Varsity Crew | ShoreList",
       "seoDescription": "Varsity lettering with the Wilmington name, printed in soft cream on the chest of a garment-dyed crewneck. In blue jean, blue spruce, light green, true navy, terracotta, sizes s, m, l, xl, 2xl, 3xl.",
-      "min": 78.0,
-      "max": 78.0
+      "min": 78,
+      "max": 78
     },
     "ilm-crewneck": {
       "title": "ILM Crewneck",
       "seoTitle": "ILM Crewneck | ShoreList",
       "seoDescription": "ILM, the airport code every Wilmington local knows, printed in soft cream on the chest of a garment-dyed crewneck. In blue jean, blue spruce, light green, true navy, terracotta, sizes s, m, l, xl, 2xl, 3xl.",
-      "min": 78.0,
-      "max": 78.0
+      "min": 78,
+      "max": 78
     },
     "banks-channel-sunset-sail-crewneck": {
       "title": "Banks Channel Crewneck, Wrightsville Beach",
       "seoTitle": "Banks Channel Crewneck, Wrightsville Beach | ShoreList",
       "seoDescription": "A wooden sloop running down Banks Channel at sunset, printed across the back of this crewneck, with the town name arched above the scene and a small red pennant on the chest. In blue spruce, true navy, sizes s, m, l, xl, 2xl, 3xl.",
-      "min": 88.0,
-      "max": 88.0
+      "min": 88,
+      "max": 88
     },
     "wrightsville-beach-signature-crewneck": {
       "title": "Wrightsville Beach Signature Crewneck",
       "seoTitle": "Wrightsville Beach Signature Crewneck | ShoreList",
       "seoDescription": "Signature lettering for Wrightsville Beach, printed on the chest of a garment-dyed crewneck, with the small ShoreList pennant above the town name. In blue jean, blue spruce, seafoam, true navy, terracotta, sizes s, m, l, xl, 2xl, 3xl.",
-      "min": 78.0,
-      "max": 78.0
+      "min": 78,
+      "max": 78
     },
     "the-pelican-embroidered-crewneck-carolina-beach": {
       "title": "Carolina Beach Crewneck, Pelican Embroidery",
       "seoTitle": "Carolina Beach Crewneck, Pelican Embroidery | ShoreList",
-      "seoDescription": "Small embroidered brown pelican on a Comfort Colors 1566 garment-dyed crewneck for Carolina Beach, NC. Denim, Blue Jean or Blue Spruce.",
-      "min": 68.0,
-      "max": 83.0
+      "seoDescription": "A small brown pelican stitched on the chest in white, chestnut and gold thread. Made to order for Wilmington & the Beaches at ShoreList.",
+      "min": 68,
+      "max": 83
     },
     "the-blue-crab-embroidered-crewneck-kure-beach": {
       "title": "Kure Beach Crewneck, Blue Crab Embroidery",
       "seoTitle": "Kure Beach Crewneck, Blue Crab Embroidery | ShoreList",
       "seoDescription": "Small embroidered Atlantic blue crab on a Comfort Colors 1566 garment-dyed crewneck for Kure Beach. Chalky Mint or White, made to order by ShoreList.",
-      "min": 68.0,
-      "max": 83.0
+      "min": 68,
+      "max": 83
     },
     "the-sloop-embroidered-crewneck-wrightsville-beach": {
       "title": "Wrightsville Beach Crewneck, Sloop Embroidery",
-      "seoTitle": "Wrightsville Beach Sloop Embroidered Crewneck | ShoreList",
+      "seoTitle": "Wrightsville Beach Crewneck, Sloop Embroidery | ShoreList",
       "seoDescription": "A little sloop under sail and WB lettering on an embroidered crewneck inspired by Wrightsville Beach, North Carolina. Shop ShoreList coastal apparel.",
-      "min": 68.0,
-      "max": 83.0
+      "min": 68,
+      "max": 83
     },
     "the-sloop-corduroy-cap-wrightsville-beach": {
-      "title": "Wrightsville Beach Hat, Sloop Corduroy Cap",
-      "seoTitle": "The Sloop Corduroy Cap, Wrightsville Beach | ShoreList",
-      "seoDescription": "A little sloop under sail embroidered on the front of a soft corduroy cap, with WB for Wrightsville Beach stitched on the back in collegiate letters.",
-      "min": 46.0,
-      "max": 46.0
+      "title": "Banks Channel Sloop Corduroy Cap, Wrightsville Beach",
+      "seoTitle": "Wrightsville Beach Sloop Corduroy Cap | ShoreList",
+      "seoDescription": "Harbor Navy fine-wale cotton corduroy cap with embroidered white-sail and red-hull Banks Channel sloop. Built for Wrightsville Beach boaters.",
+      "min": 46,
+      "max": 46
     },
     "the-pelican-corduroy-cap-carolina-beach": {
       "title": "Carolina Beach Pelican Corduroy Cap",
-      "seoTitle": "The Pelican Corduroy Cap, Carolina Beach | ShoreList",
-      "seoDescription": "A corduroy cap from Carolina Beach with a small brown pelican embroidered on the front. Made to order, coastal North Carolina gear by ShoreList.",
-      "min": 49.0,
-      "max": 49.0
+      "seoTitle": "Carolina Beach Pelican Corduroy Cap | ShoreList",
+      "seoDescription": "Adjustable cotton corduroy cap with an embroidered brown pelican on the front, in navy or olive. $49, made to order for sunny days on Carolina Beach.",
+      "min": 49,
+      "max": 49,
+      "keepPrice": true
     },
     "the-blue-crab-corduroy-cap-kure-beach": {
       "title": "Kure Beach Blue Crab Corduroy Cap",
       "seoTitle": "Kure Beach Blue Crab Corduroy Cap | ShoreList",
-      "seoDescription": "A blue crab, embroidered on a corduroy cap for Kure Beach and the marshes of Pleasure Island. In navy blue.",
-      "min": 49.0,
-      "max": 49.0
+      "seoDescription": "A blue crab, embroidered on navy corduroy for Kure Beach and the marshes of Pleasure Island. Made to order for Wilmington & the Beaches at ShoreList.",
+      "min": 49,
+      "max": 49
     },
     "the-sloop-cuffed-beanie-wrightsville-beach": {
       "title": "Wrightsville Beach Beanie, Sloop Cuffed",
       "seoTitle": "Wrightsville Beach Beanie, Sloop Cuffed | ShoreList",
       "seoDescription": "Navy cuffed knit beanie with an embroidered sloop and WB for Wrightsville Beach, NC. One size, made to order by ShoreList.",
-      "min": 41.0,
-      "max": 41.0
+      "min": 41,
+      "max": 41
     },
     "the-pelican-cuffed-beanie-carolina-beach": {
       "title": "Carolina Beach Beanie, Pelican Cuffed",
       "seoTitle": "Carolina Beach Beanie, Pelican Cuffed | ShoreList",
-      "seoDescription": "Cuffed knit beanie with a small embroidered brown pelican and CB for Carolina Beach, NC. Navy, Olive or Spruce. Made to order by ShoreList.",
-      "min": 41.0,
-      "max": 41.0
+      "seoDescription": "A small brown pelican and CB for Carolina Beach, embroidered side by side on the cuff. Made to order for Wilmington & the Beaches at ShoreList.",
+      "min": 41,
+      "max": 41
     },
     "the-blue-crab-cuffed-beanie-kure-beach": {
       "title": "Kure Beach Blue Crab Cuffed Beanie",
       "seoTitle": "Kure Beach Blue Crab Cuffed Beanie | ShoreList",
-      "seoDescription": "A blue crab, embroidered on a cuffed beanie for Kure Beach days when the wind comes off the basin. In navy.",
-      "min": 41.0,
-      "max": 41.0
+      "seoDescription": "A blue crab and KB embroidered on the cuff of a navy knit beanie for cool Kure Beach mornings. Made to order for Wilmington & the Beaches at ShoreList.",
+      "min": 41,
+      "max": 41
     },
     "daymark-corduroy-cap-wrightsville-beach": {
       "title": "Wrightsville Beach Daymark Cap",
       "seoTitle": "Wrightsville Beach Daymark Cap | ShoreList",
-      "seoDescription": "Navy corduroy cap with one small embroidered sloop and WB for Wrightsville Beach, NC. One size, brass buckle. Made to order by ShoreList.",
-      "min": 49.0,
-      "max": 49.0
+      "seoDescription": "Navy cotton corduroy cap with a small embroidered sloop and WB stitched on the back. $49, made to order for Wrightsville Beach boaters and beachgoers.",
+      "min": 49,
+      "max": 49,
+      "keepPrice": true
     },
     "daymark-cuffed-beanie-wrightsville-beach": {
       "title": "Wrightsville Beach Beanie, Small Sloop and WB",
       "seoTitle": "Wrightsville Beach Beanie, Small Sloop and WB | ShoreList",
-      "seoDescription": "Navy cuffed knit beanie with a small embroidered sloop and WB for Wrightsville Beach. One size, made to order by ShoreList.",
-      "min": 41.0,
-      "max": 41.0
+      "seoDescription": "Navy knit beanie with a sloop and WB embroidered on the cuff, 12 inches long in soft acrylic. $41, made to order for breezy Wrightsville Beach walks.",
+      "min": 41,
+      "max": 41,
+      "keepPrice": true
     },
     "daymark-blue-crab-crewneck": {
       "title": "Blue Crab Crewneck, Small Embroidery",
       "seoTitle": "Blue Crab Crewneck, Small Embroidery | ShoreList",
-      "seoDescription": "Small embroidered blue crab in navy and red thread on a garment-dyed White crewneck. Sizes S to 3XL, made to order by ShoreList.",
-      "min": 68.0,
-      "max": 83.0
+      "seoDescription": "White Comfort Colors crewneck with a navy and red blue crab embroidered on the chest. Sizes S to 3XL, from $92, made to order for Wilmington & the Beaches.",
+      "min": 68,
+      "max": 83,
+      "keepPrice": true
     },
     "wrightsville-beach-sloop-can-cooler-sleeve": {
       "title": "Wrightsville Beach Can Cooler Sleeve, Sloop Print",
       "seoTitle": "Wrightsville Beach Sloop Can Sleeve | Beach Gift",
       "seoDescription": "A 3.5 x 4.3 in can sleeve with a repeating sloop print, polyester exterior and black foam lining, for a regular can at Wrightsville Beach. Made to order.",
-      "min": 14.0,
-      "max": 14.0
+      "min": 14,
+      "max": 14
     },
     "kure-beach-lifeguard-stand-printed-garment-dyed-tee": {
       "title": "Kure Beach T-Shirt, Lifeguard Stand",
       "seoTitle": "Kure Beach T-Shirt, Lifeguard Stand | ShoreList",
       "seoDescription": "The lifeguard stand, flag up, printed on a garment-dyed tee for Kure Beach. In ivory, sizes S to 3XL.",
-      "min": 42.0,
-      "max": 42.0
+      "min": 42,
+      "max": 42
     },
     "kure-beach-lifeguard-stand-embroidered-crewneck-sweatshirt": {
       "title": "Kure Beach Crewneck, Lifeguard Stand Embroidery",
       "seoTitle": "Kure Beach Crewneck, Lifeguard Stand Embroidery | ShoreList",
       "seoDescription": "Small embroidered lifeguard stand, flag and town name on a garment-dyed crewneck for Kure Beach, NC. White, sizes S to 3XL. Made to order by ShoreList.",
-      "min": 68.0,
-      "max": 83.0
+      "min": 68,
+      "max": 83
     },
     "wrightsville-beach-sloop-printed-mug": {
       "title": "Wrightsville Beach Mug, Sloop Print",
       "seoTitle": "Wrightsville Beach Sloop Mug | Beach House Mug",
       "seoDescription": "An 11 oz white ceramic mug with a navy sloop pattern on teal waves for Wrightsville Beach mornings. Microwave and dishwasher safe. Made to order.",
-      "min": 31.0,
-      "max": 31.0
+      "min": 31,
+      "max": 31
     },
     "carolina-beach-lifeguard-stand-printed-garment-dyed-tee": {
       "title": "Carolina Beach T-Shirt, Lifeguard Stand",
       "seoTitle": "Carolina Beach T-Shirt, Lifeguard Stand | ShoreList",
       "seoDescription": "The lifeguard stand, flag up, printed on a garment-dyed tee for Carolina Beach. In ivory, sizes S to 3XL.",
-      "min": 42.0,
-      "max": 42.0
+      "min": 42,
+      "max": 42
     },
     "carolina-beach-lifeguard-stand-embroidered-crewneck-sweatshirt": {
       "title": "Carolina Beach Crewneck, Lifeguard Stand Embroidery",
-      "seoTitle": "Carolina Beach Crewneck, Lifeguard Stand Embroidery | ShoreList",
-      "seoDescription": "Small embroidered lifeguard stand and red flag on a garment-dyed crewneck for Carolina Beach, NC. White, sizes S to 3XL. Made to order by ShoreList.",
-      "min": 68.0,
-      "max": 83.0
+      "seoTitle": "Carolina Beach Crewneck, Lifeguard Stand Embroidery",
+      "seoDescription": "A lifeguard stand and red flag embroidered on a white Comfort Colors 1566 crewneck for Carolina Beach, cotton-poly fleece, sizes S to 3XL. Made to order.",
+      "min": 68,
+      "max": 83
     },
     "kure-beach-lifeguard-stand-printed-mug": {
       "title": "Kure Beach Mug, Lifeguard Stand",
       "seoTitle": "Kure Beach Lifeguard Stand Mug | Beach House Mug",
       "seoDescription": "An 11 oz white ceramic mug with a printed Kure Beach lifeguard stand, flag up. Microwave and dishwasher safe. A Carolina coast gift, made to order.",
-      "min": 31.0,
-      "max": 31.0
+      "min": 31,
+      "max": 31
     },
     "kure-beach-lifeguard-stand-printed-zip-pouch": {
       "title": "Kure Beach Zip Pouch, Lifeguard Stand",
       "seoTitle": "Kure Beach Zip Pouch | Lifeguard Stand Gift",
       "seoDescription": "An 8.3 x 7.8 in cotton canvas zip pouch with a printed Kure Beach lifeguard stand, flag up, cream back, zipper and carry strap. Made to order.",
-      "min": 32.0,
-      "max": 32.0
+      "min": 32,
+      "max": 32
     },
     "kure-beach-lifeguard-stand-printed-canvas-tote-bag": {
       "title": "Kure Beach Tote, Lifeguard Stand",
       "seoTitle": "Kure Beach Lifeguard Stand Tote | Carolina Coast Gift",
       "seoDescription": "A 15 x 16 in natural cotton canvas tote with a printed Kure Beach lifeguard stand, flag up, and 20 in handles. A Carolina coast gift, made to order.",
-      "min": 36.0,
-      "max": 36.0
+      "min": 36,
+      "max": 36
     },
     "carolina-beach-lifeguard-stand-printed-mug": {
       "title": "Carolina Beach Mug, Lifeguard Stand",
       "seoTitle": "Carolina Beach Lifeguard Stand Mug | Beach House Mug",
       "seoDescription": "An 11 oz white ceramic mug with a printed Carolina Beach lifeguard stand, flag up. Microwave and dishwasher safe. A Carolina coast gift, made to order.",
-      "min": 31.0,
-      "max": 31.0
+      "min": 31,
+      "max": 31
     },
     "carolina-beach-lifeguard-stand-printed-zip-pouch": {
       "title": "Carolina Beach Zip Pouch, Lifeguard Stand",
       "seoTitle": "Carolina Beach Zip Pouch | Lifeguard Stand Gift",
       "seoDescription": "An 8.3 x 7.8 in cotton canvas zip pouch with a printed Carolina Beach lifeguard stand, flag up, cream back, zipper and carry strap. Made to order.",
-      "min": 32.0,
-      "max": 32.0
+      "min": 32,
+      "max": 32
     },
     "kure-beach-lifeguard-stand-printed-throw-pillow": {
       "title": "Kure Beach Throw Pillow, Lifeguard Stand",
       "seoTitle": "Kure Beach Throw Pillow, Lifeguard Stand | ShoreList",
-      "seoDescription": "The lifeguard stand, flag up, printed on a throw pillow for a Kure Beach room. Sizes 16\" \u00d7 16\", 18\" \u00d7 18\".",
-      "min": 44.0,
-      "max": 46.0
+      "seoDescription": "The lifeguard stand, flag up, printed on a throw pillow for a Kure Beach room. Sizes 16\" × 16\", 18\" × 18\".",
+      "min": 44,
+      "max": 46
     },
     "carolina-beach-lifeguard-stand-printed-throw-pillow": {
       "title": "Carolina Beach Throw Pillow, Lifeguard Stand",
       "seoTitle": "Carolina Beach Throw Pillow, Lifeguard Stand | ShoreList",
-      "seoDescription": "The lifeguard stand, flag up, printed on a throw pillow for a Carolina Beach room. Sizes 16\" \u00d7 16\", 18\" \u00d7 18\".",
-      "min": 44.0,
-      "max": 46.0
+      "seoDescription": "The lifeguard stand, flag up, printed on a throw pillow for a Carolina Beach room. Sizes 16\" × 16\", 18\" × 18\".",
+      "min": 44,
+      "max": 46
     },
     "wrightsville-beach-sloop-printed-tea-towel": {
       "title": "Wrightsville Beach Tea Towel, Sloop Print",
       "seoTitle": "Wrightsville Beach Sloop Tea Towel | Beach Gift",
       "seoDescription": "An 18 x 30 in polyester tea towel with a navy sloop pattern on teal waves for Wrightsville Beach, and a cream back with a navy sloop border. Made to order.",
-      "min": 39.0,
-      "max": 39.0
+      "min": 39,
+      "max": 39
     },
     "the-blue-crab-rope-cap-kure-beach": {
       "title": "Kure Beach Blue Crab Rope Cap",
       "seoTitle": "Kure Beach Blue Crab Rope Cap | ShoreList",
-      "seoDescription": "A blue crab, machine embroidered on a rope cap for Kure Beach. In peachy, ivory.",
-      "min": 47.0,
-      "max": 47.0
+      "seoDescription": "Sunwashed snapback rope cap with an embroidered blue crab, in ivory or peachy. $47, made to order for early mornings on the pier at Kure Beach.",
+      "min": 47,
+      "max": 47,
+      "keepPrice": true
     },
     "the-lifeguard-stand-rope-cap-carolina-beach": {
       "title": "Carolina Beach Lifeguard Stand Rope Cap",
       "seoTitle": "Carolina Beach Lifeguard Stand Rope Cap | ShoreList",
       "seoDescription": "A Carolina Beach lifeguard stand with its small red flag, machine embroidered above the town name on a rope cap. In peachy, chambray, ivory.",
-      "min": 47.0,
-      "max": 47.0
+      "min": 47,
+      "max": 47
     },
     "the-lifeguard-stand-rope-cap-kure-beach": {
       "title": "Kure Beach Lifeguard Stand Rope Cap",
       "seoTitle": "Kure Beach Lifeguard Stand Rope Cap | ShoreList",
       "seoDescription": "A Kure Beach lifeguard stand with its small red flag, machine embroidered above the town name on a rope cap. In peachy, chambray, ivory.",
-      "min": 47.0,
-      "max": 47.0
+      "min": 47,
+      "max": 47
     },
     "the-blue-crab-dad-hat-kure-beach": {
       "title": "Kure Beach Blue Crab Dad Hat",
       "seoTitle": "Kure Beach Blue Crab Dad Hat | ShoreList",
-      "seoDescription": "A blue crab, machine embroidered on a washed cotton twill dad hat for Kure Beach. In khaki, stone.",
-      "min": 47.0,
-      "max": 47.0
+      "seoDescription": "Washed cotton twill dad hat with an embroidered blue crab, in khaki or stone. $47, made to order for Kure Beach walks and days near Fort Fisher.",
+      "min": 47,
+      "max": 47,
+      "keepPrice": true
     },
     "wrightsville-beach-scallop-shell-printed-garment-dyed-tee": {
       "title": "Wrightsville Beach T-Shirt, Scallop Shell",
       "seoTitle": "Wrightsville Beach T-Shirt, Scallop Shell | ShoreList",
-      "seoDescription": "A small navy and coral scallop shell, printed on the chest of a garment-dyed tee for Wrightsville Beach evenings. In ivory, sizes S to 3XL.",
-      "min": 42.0,
-      "max": 42.0
+      "seoDescription": "A small navy and coral scallop shell printed on the chest of a garment-dyed ivory tee for Wrightsville Beach, sizes S to 3XL. Made to order.",
+      "min": 42,
+      "max": 42
     },
     "carolina-beach-scallop-shell-printed-crewneck-sweatshirt": {
       "title": "Carolina Beach Sweatshirt, Scallop Shell",
       "seoTitle": "Carolina Beach Sweatshirt, Scallop Shell | ShoreList",
-      "seoDescription": "Small navy and coral scallop shell printed on a Comfort Colors 1566 garment-dyed White crewneck for Carolina Beach. Sizes S to 3XL, made to order by ShoreList.",
-      "min": 88.0,
-      "max": 88.0
+      "seoDescription": "A small navy and coral scallop shell printed on a white Comfort Colors 1566 garment-dyed crewneck for Carolina Beach. Sizes S to 3XL. Made to order.",
+      "min": 88,
+      "max": 88
     },
     "kure-beach-scallop-shell-printed-canvas-tote-bag": {
       "title": "Kure Beach Tote, Scallop Shell",
       "seoTitle": "Kure Beach Scallop Shell Tote | Carolina Coast Gift",
       "seoDescription": "A 15 x 16 in natural cotton canvas tote with a small scallop shell print for Kure Beach, and 20 in handles. A Carolina coast gift, made to order.",
-      "min": 36.0,
-      "max": 36.0
+      "min": 36,
+      "max": 36
     },
     "wrightsville-beach-scallop-shell-printed-mug": {
       "title": "Wrightsville Beach Mug, Scallop Shell",
       "seoTitle": "Wrightsville Beach Scallop Mug | Beach House Mug",
       "seoDescription": "An 11 oz white ceramic mug with a navy and coral scallop shell print for Wrightsville Beach mornings. Microwave and dishwasher safe. Made to order.",
-      "min": 31.0,
-      "max": 31.0
+      "min": 31,
+      "max": 31
     },
     "the-lifeguard-stand-bucket-hat-carolina-beach": {
       "title": "Carolina Beach Lifeguard Stand Bucket Hat",
       "seoTitle": "Carolina Beach Lifeguard Stand Bucket Hat | ShoreList",
       "seoDescription": "The Carolina Beach lifeguard stand, flag up, machine embroidered in navy thread on a white cotton twill bucket hat. In white.",
-      "min": 44.0,
-      "max": 44.0
+      "min": 44,
+      "max": 44
     },
     "the-lifeguard-stand-bucket-hat-kure-beach": {
       "title": "Kure Beach Lifeguard Stand Bucket Hat",
       "seoTitle": "Kure Beach Lifeguard Stand Bucket Hat | ShoreList",
       "seoDescription": "The Kure Beach lifeguard stand, flag up, machine embroidered in navy thread on a white cotton twill bucket hat. In white.",
-      "min": 44.0,
-      "max": 44.0
+      "min": 44,
+      "max": 44
     },
     "the-lifeguard-stand-canvas-tote-carolina-beach": {
       "title": "Carolina Beach Lifeguard Stand Canvas Tote",
       "seoTitle": "Carolina Beach Lifeguard Stand Canvas Tote | ShoreList",
       "seoDescription": "The lifeguard stand, flag up, on a canvas tote for Carolina Beach. In cream, bone.",
-      "min": 48.0,
-      "max": 48.0
+      "min": 48,
+      "max": 48
     },
     "the-blue-crab-canvas-tote-kure-beach": {
       "title": "Kure Beach Blue Crab Canvas Tote",
       "seoTitle": "Kure Beach Blue Crab Canvas Tote | ShoreList",
-      "seoDescription": "Natural cotton canvas tote with a small Atlantic blue crab for Kure Beach, NC. Cream or Bone, made to order by ShoreList.",
-      "min": 48.0,
-      "max": 48.0
+      "seoDescription": "An Atlantic blue crab, claws up, stitched small on the front of a natural canvas tote for Kure. Curated coastal style from ShoreList in Wilmington, NC.",
+      "min": 48,
+      "max": 48
     },
     "the-lifeguard-stand-dad-hat-carolina-beach": {
       "title": "Carolina Beach Lifeguard Stand Dad Hat",
       "seoTitle": "Carolina Beach Lifeguard Stand Dad Hat | ShoreList",
-      "seoDescription": "The Carolina Beach lifeguard stand, flag up, machine embroidered in navy thread on a washed cotton twill dad hat. In khaki, light blue, stone, white.",
-      "min": 47.0,
-      "max": 47.0
+      "seoDescription": "The Carolina Beach lifeguard stand, flag up, embroidered in navy on a washed cotton twill dad hat, in khaki, light blue, stone or white. Made to order.",
+      "min": 47,
+      "max": 47
     },
     "the-lifeguard-stand-dad-hat-kure-beach": {
       "title": "Kure Beach Lifeguard Stand Dad Hat",
       "seoTitle": "Kure Beach Lifeguard Stand Dad Hat | ShoreList",
-      "seoDescription": "The Kure Beach lifeguard stand, flag up, machine embroidered in navy thread on a washed cotton twill dad hat. In khaki, light blue, stone, white.",
-      "min": 47.0,
-      "max": 47.0
+      "seoDescription": "The Kure Beach lifeguard stand, flag up, machine embroidered in navy on a washed cotton twill dad hat, in khaki, light blue, stone or white. Made to order.",
+      "min": 47,
+      "max": 47
     },
     "the-lifeguard-stand-canvas-tote-kure-beach": {
       "title": "Kure Beach Lifeguard Stand Canvas Tote",
       "seoTitle": "Kure Beach Lifeguard Stand Canvas Tote | ShoreList",
       "seoDescription": "The lifeguard stand, flag up, on a canvas tote for Kure Beach. In cream, bone.",
-      "min": 48.0,
-      "max": 48.0
+      "min": 48,
+      "max": 48
     },
     "airlie-oak-wilmington-all-over-print-tote-bag": {
       "title": "Airlie Oak Wilmington All Over Print Tote Bag",
       "seoTitle": "Airlie Oak Wilmington All Over Print Tote Bag | ShoreList",
-      "seoDescription": "This Airlie Oak Wilmington tote bag is a printed all over tote with an illustration of the Airlie Oak.",
-      "min": 48.0,
-      "max": 54.0
+      "seoDescription": "A printed tote of the Airlie Oak at Airlie Gardens in Wilmington, NC, on ivory. 16 x 16 in or 18 x 18 in, navy or beige handles. Made to order.",
+      "min": 48,
+      "max": 54
     },
     "airlie-oak-wilmington-printed-mug": {
       "title": "Airlie Oak Wilmington Printed Mug",
       "seoTitle": "Airlie Oak Wilmington Mug | Wilmington NC Gift",
       "seoDescription": "An 11 oz ceramic mug with a printed Airlie Oak at Airlie Gardens in Wilmington, NC, on a warm ivory wrap. Microwave and dishwasher safe. Made to order.",
-      "min": 31.0,
-      "max": 31.0
+      "min": 31,
+      "max": 31
     },
     "carolina-beach-megalodon-tooth-printed-crewneck-sweatshirt": {
       "title": "Carolina Beach Sweatshirt, Megalodon Tooth",
       "seoTitle": "Carolina Beach Sweatshirt, Megalodon Tooth | ShoreList",
-      "seoDescription": "Fossil megalodon tooth in navy and slate on a Comfort Colors 1566 garment-dyed crewneck for Carolina Beach, NC. Made to order by ShoreList.",
-      "min": 88.0,
-      "max": 88.0
+      "seoDescription": "Garment dyed Comfort Colors crewneck printed with a navy and slate megalodon tooth. $88, sizes S to 3XL, made to order for Carolina Beach collectors.",
+      "min": 88,
+      "max": 88,
+      "keepPrice": true
     },
     "kure-beach-sea-turtle-printed-crewneck-sweatshirt": {
       "title": "Kure Beach Sweatshirt, Loggerhead Sea Turtle",
       "seoTitle": "Kure Beach Sweatshirt, Loggerhead Sea Turtle | ShoreList",
-      "seoDescription": "Loggerhead sea turtle printed small on a Comfort Colors 1566 garment-dyed crewneck for Kure Beach, NC. Made to order by ShoreList.",
-      "min": 88.0,
-      "max": 88.0
+      "seoDescription": "Comfort Colors 1566 fleece crewneck with a small printed loggerhead sea turtle. $88, sizes S to 3XL, made to order for the turtles of Kure Beach.",
+      "min": 88,
+      "max": 88,
+      "keepPrice": true
     },
     "wrightsville-beach-sailfish-printed-crewneck-sweatshirt": {
       "title": "Wrightsville Beach Sweatshirt, Sailfish",
       "seoTitle": "Wrightsville Beach Sweatshirt, Sailfish | ShoreList",
       "seoDescription": "Atlantic sailfish printed small on a Comfort Colors 1566 garment-dyed crewneck. A Wrightsville Beach sweatshirt, made to order by ShoreList.",
-      "min": 88.0,
-      "max": 88.0
+      "min": 88,
+      "max": 88
     },
     "kure-beach-sea-turtle-printed-garment-dyed-tee": {
       "title": "Kure Beach T-Shirt, Loggerhead Sea Turtle",
       "seoTitle": "Kure Beach T-Shirt, Loggerhead Sea Turtle | ShoreList",
       "seoDescription": "Loggerhead sea turtle tee for Kure Beach, NC. Comfort Colors 1717 garment-dyed cotton in Ivory, Chambray or White. Made to order by ShoreList.",
-      "min": 42.0,
-      "max": 42.0
+      "min": 42,
+      "max": 42
     },
     "wrightsville-beach-sailfish-printed-garment-dyed-tee": {
       "title": "Wrightsville Beach Sailfish T-Shirt",
       "seoTitle": "Wrightsville Beach Sailfish T-Shirt | ShoreList",
-      "seoDescription": "Atlantic sailfish printed small on a Comfort Colors 1717 garment-dyed tee for Wrightsville Beach, NC. Made to order by ShoreList.",
-      "min": 42.0,
-      "max": 42.0
+      "seoDescription": "An Atlantic sailfish, sail up, printed small on the chest with Wrightsville Beach beneath it. Made to order for Wilmington & the Beaches at ShoreList.",
+      "min": 42,
+      "max": 42
     },
     "carolina-beach-megalodon-tooth-printed-canvas-tote": {
       "title": "Carolina Beach Tote Bag, Megalodon Tooth",
       "seoTitle": "Carolina Beach Tote Bag, Megalodon Tooth | ShoreList",
-      "seoDescription": "Navy and slate fossil megalodon tooth on a 100% cotton canvas tote for Carolina Beach, NC. Made to order by ShoreList.",
-      "min": 48.0,
-      "max": 48.0
+      "seoDescription": "Cotton canvas tote, about 16.5 inches square, printed with a navy and slate megalodon tooth. $56, made to order for Carolina Beach days and markets.",
+      "min": 48,
+      "max": 48,
+      "keepPrice": true
     },
     "airlie-oak-wilmington-printed-garment-dyed-tee": {
       "title": "Wilmington NC T-Shirt, Airlie Oak",
       "seoTitle": "Wilmington NC T-Shirt, Airlie Oak | ShoreList",
       "seoDescription": "The roughly 500-year-old Airlie Oak at Airlie Gardens, Wilmington NC, in a painterly print on a garment-dyed tee. Made to order by ShoreList.",
-      "min": 42.0,
-      "max": 42.0
+      "min": 42,
+      "max": 42
     },
     "kure-beach-sea-turtle-printed-canvas-tote": {
       "title": "Kure Beach Tote Bag, Loggerhead Sea Turtle",
       "seoTitle": "Kure Beach Tote Bag, Loggerhead Sea Turtle | ShoreList",
-      "seoDescription": "Loggerhead sea turtle in navy, sea-glass green and cream on a 100% cotton canvas tote for Kure Beach, NC. Made to order by ShoreList.",
-      "min": 48.0,
-      "max": 48.0
+      "seoDescription": "A loggerhead sea turtle in navy, sea glass green and cream, with Kure Beach beneath it. Curated coastal style from ShoreList in Wilmington, NC.",
+      "min": 48,
+      "max": 48
     },
     "airlie-oak-framed-art-print-wrightsville-beach-and-wilmington": {
       "title": "Airlie Oak Art Print, Wilmington NC",
-      "seoTitle": "Airlie Oak Framed Art Print, Wilmington | ShoreList",
-      "seoDescription": "Airlie Oak Framed Art Print, Wrightsville Beach and Wilmington: printed and made to order for Wilmington and the Carolina coast.",
-      "min": 84.0,
-      "max": 124.0
+      "seoTitle": "Airlie Oak Art Print, Wilmington NC | ShoreList",
+      "seoDescription": "The Airlie Oak at Airlie Gardens in Wilmington, NC, as a framed art print. Black, Walnut or White frame, 11 x 14, 12 x 16 or 16 x 20 in. Made to order.",
+      "min": 84,
+      "max": 124
     },
     "airlie-oak-wilmington-ceramic-ornament": {
       "title": "Airlie Oak Wilmington Ceramic Ornament",
       "seoTitle": "Airlie Oak Wilmington Ceramic Ornament | ShoreList",
       "seoDescription": "Airlie Oak Wilmington Ceramic Ornament: printed and made to order for Wilmington and the Carolina coast.",
-      "min": 32.0,
-      "max": 32.0
+      "min": 32,
+      "max": 32
     },
     "airlie-oak-wilmington-all-over-print-zip-pouch": {
       "title": "Airlie Oak Wilmington All Over Print Zip Pouch",
       "seoTitle": "Airlie Oak Zip Pouch | Wilmington NC Gift",
       "seoDescription": "A printed zip pouch with the Airlie Oak at Airlie Gardens in Wilmington, NC, on a warm ivory ground. 100% polyester, Small or Large. Made to order.",
-      "min": 34.0,
-      "max": 35.0
+      "min": 34,
+      "max": 35
     },
     "wrightsville-beach-sailfish-printed-canvas-tote": {
       "title": "Wrightsville Beach Tote Bag, Sailfish",
       "seoTitle": "Wrightsville Beach Tote Bag, Sailfish | ShoreList",
       "seoDescription": "Sailfish illustration with Wrightsville Beach on a 100% cotton canvas tote for towels, books and shells. Cream or Bone. Made to order by ShoreList.",
-      "min": 48.0,
-      "max": 48.0
+      "min": 48,
+      "max": 48
     },
     "airlie-oak-wilmington-throw-pillow": {
       "title": "Airlie Oak Wilmington Throw Pillow",
       "seoTitle": "Airlie Oak Wilmington Throw Pillow | ShoreList",
-      "seoDescription": "Airlie Oak Wilmington Throw Pillow: printed and made to order for Wilmington and the Carolina coast.",
-      "min": 44.0,
-      "max": 46.0
+      "seoDescription": "The Airlie Oak at Airlie Gardens in Wilmington, NC, printed on a 16 x 16 or 18 x 18 in throw pillow. A Wilmington home gift, made to order by ShoreList.",
+      "min": 44,
+      "max": 46
     },
     "airlie-oak-wilmington-tea-towel": {
       "title": "Airlie Oak Wilmington Tea Towel",
       "seoTitle": "Airlie Oak Tea Towel | Wilmington NC Gift",
       "seoDescription": "An 18 x 30 in polyester tea towel with a printed illustration of the Airlie Oak at Airlie Gardens in Wilmington, NC, on a warm ivory ground. Made to order.",
-      "min": 39.0,
-      "max": 39.0
+      "min": 39,
+      "max": 39
     },
     "carolina-beach-megalodon-tooth-framed-art-print": {
       "title": "Carolina Beach Megalodon Tooth Framed Art Print",
       "seoTitle": "Carolina Beach Megalodon Tooth Framed Art Print | ShoreList",
-      "seoDescription": "Carolina Beach Megalodon Tooth Framed Art Print: printed and made to order for Wilmington and the Carolina coast.",
-      "min": 84.0,
-      "max": 124.0
+      "seoDescription": "A fossil megalodon tooth for Carolina Beach, NC, as a framed art print. Black, Walnut or White frame, 11 x 14, 12 x 16 or 16 x 20 in. Made to order.",
+      "min": 84,
+      "max": 124
     },
     "kure-beach-sea-turtle-framed-art-print": {
       "title": "Kure Beach Sea Turtle Framed Art Print",
       "seoTitle": "Kure Beach Sea Turtle Framed Art Print | ShoreList",
-      "seoDescription": "Kure Beach Sea Turtle Framed Art Print: printed and made to order for Wilmington and the Carolina coast.",
-      "min": 84.0,
-      "max": 124.0
+      "seoDescription": "Framed sea turtle art print in an 11 x 14 or 16 x 20 inch pine frame, ready to hang. From $84, made to order for Kure Beach houses and cottages.",
+      "min": 84,
+      "max": 124,
+      "keepPrice": true
     },
     "wrightsville-beach-sailfish-framed-art-print": {
       "title": "Wrightsville Beach Framed Art Print, Sailfish",
       "seoTitle": "Wrightsville Beach Framed Art Print, Sailfish | ShoreList",
       "seoDescription": "Sailfish illustration with the town name on a cream ground with a double navy rule, framed in Black, Walnut or White. Made to order by ShoreList.",
-      "min": 84.0,
-      "max": 124.0
+      "min": 84,
+      "max": 124
     },
     "azalea-wilmington-printed-garment-dyed-tee": {
       "title": "Wilmington NC T-Shirt, Azalea Illustration",
       "seoTitle": "Wilmington NC T-Shirt, Azalea Illustration | ShoreList",
-      "seoDescription": "Painterly pink azalea branch on a Comfort Colors 1717 garment-dyed tee for Wilmington, NC. Ivory or White, made to order by ShoreList.",
-      "min": 42.0,
-      "max": 42.0
+      "seoDescription": "A painterly flowering azalea branch, pink blooms with spotted upper petals and long curved. Made to order for Wilmington & the Beaches at ShoreList.",
+      "min": 42,
+      "max": 42
     },
     "blue-crab-carolina-coast-printed-garment-dyed-tee": {
       "title": "Carolina Coast Blue Crab T-Shirt, Garment-Dyed",
-      "seoTitle": "Wilmington NC T-Shirt, Blue Crab, Carolina Coast | ShoreList",
+      "seoTitle": "Carolina Coast Blue Crab T-Shirt, Garment-Dyed | ShoreList",
       "seoDescription": "Painterly blue crab on a Comfort Colors 1717 garment-dyed tee for Wilmington and the Carolina coast. Ivory or White, made to order by ShoreList.",
-      "min": 42.0,
-      "max": 42.0
+      "min": 42,
+      "max": 42
     },
     "sea-oats-carolina-coast-printed-garment-dyed-tee": {
       "title": "Carolina Coast Sea Oats T-Shirt",
       "seoTitle": "Carolina Coast Sea Oats T-Shirt | ShoreList",
-      "seoDescription": "Painterly sea oats on a Comfort Colors 1717 garment-dyed tee. White, sizes S to 3XL. Made to order by ShoreList.",
-      "min": 42.0,
-      "max": 42.0
+      "seoDescription": "White cotton Comfort Colors tee with a painterly sea oats print across the upper chest. $48, sizes S to 3XL, made to order for Wilmington sand dunes.",
+      "min": 42,
+      "max": 42,
+      "keepPrice": true
     },
     "camellia-wilmington-printed-garment-dyed-tee": {
       "title": "Wilmington NC T-Shirt, Camellia Illustration",
       "seoTitle": "Wilmington NC T-Shirt, Camellia Illustration | ShoreList",
       "seoDescription": "Painterly camellia branch on a Comfort Colors 1717 garment-dyed tee for Wilmington, NC. Ivory or White, sizes S to 3XL, made to order by ShoreList.",
-      "min": 42.0,
-      "max": 42.0
+      "min": 42,
+      "max": 42
     },
     "brown-pelican-carolina-coast-printed-garment-dyed-tee": {
       "title": "Carolina Coast T-Shirt, Brown Pelican",
       "seoTitle": "Carolina Coast T-Shirt, Brown Pelican | ShoreList",
       "seoDescription": "A brown pelican on a rope-wrapped piling, in a painterly print on a garment-dyed tee for Wilmington and the Carolina coast. Made to order by ShoreList.",
-      "min": 42.0,
-      "max": 42.0
+      "min": 42,
+      "max": 42
     },
     "kure-beach-blue-crab-framed-art-print": {
       "title": "Kure Beach Framed Art Print, Blue Crab",
       "seoTitle": "Kure Beach Framed Art Print, Blue Crab | ShoreList",
       "seoDescription": "Painterly blue crab natural-history plate with Kure Beach, North Carolina in navy serif type. Framed in Black, Walnut or White. Made to order.",
-      "min": 84.0,
-      "max": 96.0
+      "min": 84,
+      "max": 96
     },
     "wrightsville-beach-sea-oats-framed-art-print": {
       "title": "Wrightsville Beach Framed Art Print, Sea Oats",
       "seoTitle": "Wrightsville Beach Framed Art Print, Sea Oats | ShoreList",
       "seoDescription": "Painterly sea oats botanical plate with Wrightsville Beach, North Carolina in navy serif type. Framed in Black, Walnut or White. Made to order.",
-      "min": 84.0,
-      "max": 96.0
+      "min": 84,
+      "max": 96
     },
     "carolina-beach-brown-pelican-framed-art-print": {
       "title": "Carolina Beach Brown Pelican Framed Art Print",
       "seoTitle": "Carolina Beach Brown Pelican Framed Art Print | ShoreList",
-      "seoDescription": "Carolina Beach Brown Pelican Framed Art Print: printed and made to order for Wilmington and the Carolina coast.",
-      "min": 84.0,
-      "max": 96.0
+      "seoDescription": "A brown pelican for Carolina Beach, NC, as a framed art print. Black, Walnut or White frame, 11 x 14 or 12 x 16 in. Made to order by ShoreList.",
+      "min": 84,
+      "max": 96
     },
     "sea-oats-carolina-coast-insulated-stainless-tumbler-20-oz": {
       "title": "Sea Oats Carolina Coast Insulated Stainless Tumbler, 20 oz",
-      "seoTitle": "Sea Oats Carolina Coast Insulated Stainless Tumbler, 20 oz | ShoreList",
-      "seoDescription": "A sea oats drawing on a 20 oz insulated stainless tumbler, made for Carolina Coast days. The art is a drawing, not a permit to pick sea oats. In white, sizes 20oz.",
-      "min": 49.0,
-      "max": 49.0
+      "seoTitle": "Sea Oats Carolina Coast Insulated Stainless Tumbler, 20 oz",
+      "seoDescription": "A 20 oz insulated stainless tumbler with a sea oats drawing for the Carolina coast. Made to order. Sea oats are protected in North Carolina.",
+      "min": 49,
+      "max": 49
     },
     "blue-crab-carolina-coast-insulated-stainless-water-bottle-20-oz": {
       "title": "Blue Crab Carolina Coast Insulated Stainless Water Bottle, 20 oz",
-      "seoTitle": "Blue Crab Carolina Coast Insulated Stainless Water Bottle, 20 oz | ShoreList",
-      "seoDescription": "A blue crab drawing on a 20 oz insulated stainless water bottle, made for Carolina Coast days. Sizes 20oz.",
-      "min": 49.0,
-      "max": 49.0
+      "seoTitle": "Blue Crab Carolina Coast Insulated Stainless Water Bottle",
+      "seoDescription": "A blue crab drawing on a white 20 oz insulated bottle that keeps drinks cold through a long. Curated coastal style from ShoreList in Wilmington, NC.",
+      "min": 49,
+      "max": 49
     },
     "blue-crab-carolina-coast-kiss-cut-vinyl-sticker-3-inch": {
       "title": "Carolina Coast Sticker, Blue Crab",
       "seoTitle": "Carolina Coast Blue Crab Sticker | Stocking Stuffer",
       "seoDescription": "A 3 x 3 in kiss-cut vinyl sticker with a painterly blue crab for the Carolina coast. Durable vinyl with permanent acrylic adhesive. Made to order.",
-      "min": 6.0,
-      "max": 6.0
+      "min": 6,
+      "max": 6
     },
     "camellia-carolina-coast-kiss-cut-vinyl-sticker-3-inch": {
       "title": "Carolina Coast Sticker, Camellia",
       "seoTitle": "Carolina Coast Camellia Sticker | Stocking Stuffer",
       "seoDescription": "A 3 x 3 in kiss-cut vinyl sticker with a painterly camellia branch, deep pink blooms and green leaves, for the Carolina coast. Made to order.",
-      "min": 6.0,
-      "max": 6.0
+      "min": 6,
+      "max": 6
     },
     "sea-oats-carolina-coast-kiss-cut-vinyl-sticker-3-inch": {
       "title": "Carolina Coast Sticker, Sea Oats",
       "seoTitle": "Carolina Coast Sea Oats Sticker | Stocking Stuffer",
       "seoDescription": "A 3 x 3 in kiss-cut vinyl sticker of sea oats on a dune, for the Carolina coast. Durable vinyl with permanent acrylic adhesive. Made to order.",
-      "min": 6.0,
-      "max": 6.0
+      "min": 6,
+      "max": 6
     },
     "carolina-beach-megalodon-tooth-illustration-printed-garment-dyed-tee": {
       "title": "Carolina Beach T-Shirt, Fossil Megalodon Tooth",
       "seoTitle": "Carolina Beach T-Shirt, Fossil Megalodon Tooth | ShoreList",
       "seoDescription": "Painted fossil megalodon tooth on a Comfort Colors 1717 garment-dyed tee for Carolina Beach, NC. Ivory or White, made to order by ShoreList.",
-      "min": 42.0,
-      "max": 42.0
+      "min": 42,
+      "max": 42
     },
     "wild-venus-flytrap-cape-fear-printed-garment-dyed-tee": {
       "title": "Wilmington NC T-Shirt, Wild Venus Flytrap",
       "seoTitle": "Wilmington NC T-Shirt, Wild Venus Flytrap | ShoreList",
       "seoDescription": "The Venus flytrap grows wild only within about 75 miles of Wilmington NC. Painterly print on a garment-dyed tee, made to order by ShoreList.",
-      "min": 42.0,
-      "max": 42.0
+      "min": 42,
+      "max": 42
     },
     "wrightsville-beach-oystercatcher-printed-garment-dyed-tee": {
       "title": "Wrightsville Beach T-Shirt, American Oystercatcher",
-      "seoTitle": "Wrightsville Beach T-Shirt, American Oystercatcher | ShoreList",
-      "seoDescription": "American oystercatcher on a Comfort Colors 1717 garment-dyed Ivory tee for Wrightsville Beach. Sizes S to 3XL, made to order by ShoreList.",
-      "min": 44.0,
-      "max": 44.0
+      "seoTitle": "Wrightsville Beach T-Shirt, American Oystercatcher",
+      "seoDescription": "Ivory cotton Comfort Colors tee printed with an American oystercatcher at low tide. $48, sizes S to 3XL, made to order for Wrightsville Beach.",
+      "min": 44,
+      "max": 44,
+      "keepPrice": true
     },
     "kure-beach-sanderling-printed-garment-dyed-tee": {
       "title": "Kure Beach T-Shirt, Sanderling",
       "seoTitle": "Kure Beach T-Shirt, Sanderling | ShoreList",
-      "seoDescription": "Spring-plumage sanderling on a Comfort Colors 1717 garment-dyed Ivory tee for Kure Beach. Sizes S to 3XL, made to order by ShoreList.",
-      "min": 44.0,
-      "max": 44.0
+      "seoDescription": "Ivory cotton Comfort Colors tee with a printed sanderling running along the waves. $48, sizes S to 3XL, made to order for Kure Beach bird lovers.",
+      "min": 44,
+      "max": 44,
+      "keepPrice": true
+    },
+    "wrightsville-beach-blue-crab-embroidered-crewneck": {
+      "title": "Wrightsville Beach Blue Crab Embroidered Crewneck",
+      "seoTitle": "Wrightsville Beach Blue Crab Embroidered Crewneck",
+      "seoDescription": "A small Atlantic blue crab embroidered in blue, white and red, with WB below, on a Comfort Colors 1566 crewneck. White or chalky mint, S to 3XL."
+    },
+    "carolina-beach-blue-crab-embroidered-crewneck": {
+      "title": "Carolina Beach Blue Crab Embroidered Crewneck",
+      "seoTitle": "Carolina Beach Blue Crab Embroidered Crewneck | ShoreList",
+      "seoDescription": "A small Atlantic blue crab embroidered in blue, white and red, with CB below, on a Comfort Colors 1566 crewneck. White or chalky mint, S to 3XL."
+    },
+    "handwoven-alpaca-throw-blanket-copper-coral-kallpa-collection": {
+      "title": "Handwoven Alpaca Throw Blanket, Copper and Coral, Kallpa Collection",
+      "seoTitle": "Handwoven Alpaca Throw Blanket, Copper and Coral | ShoreList",
+      "seoDescription": "A handwoven alpaca throw in warm copper and coral tones, made by a family of artisans in Otavalo. Curated coastal style from ShoreList in Wilmington, NC."
+    },
+    "blue-cross-hatch-linen-table-runner-16x90-goldie-home": {
+      "title": "Blue Cross-Hatch Linen Table Runner | 16x90 | Goldie Home",
+      "seoTitle": "Blue Cross-Hatch Linen Table Runner | 16x90 | ShoreList",
+      "seoDescription": "Handcrafted blue cross-hatch linen table runner by Goldie Home. Airy coastal dining accent for beach house entertaining, curated by ShoreList."
+    },
+    "lisbon-stripe-linen-table-runner-hand-painted-goldie-home": {
+      "title": "Lisbon Stripe Linen Table Runner | Hand-Painted | Goldie Home",
+      "seoTitle": "Lisbon Stripe Linen Table Runner | Hand-Painted | ShoreList",
+      "seoDescription": "Hand painted linen table runner, 16 x 90 inches, in pink, plum and rust stripes made in Portugal. $120, for summer dinners in Wilmington beach houses.",
+      "keepPrice": true
+    },
+    "open-wood-lantern-with-glass-hurricane-set-of-2": {
+      "title": "Open Wood Lantern with Glass Hurricane (Set of 2)",
+      "seoTitle": "Open Wood Lantern with Glass Hurricane Set of 2 | ShoreList",
+      "seoDescription": "Set of two open wood lanterns with glass hurricanes by HouseOfZazla. Warm coastal porch, patio, and beach house lighting curated by ShoreList."
+    },
+    "reversible-handwoven-alpaca-throw-blanket-geometric-blue-gray-cream-yachana-collection": {
+      "title": "Reversible Handwoven Alpaca Throw Blanket | Geometric Blue, Gray & Cream | Yachana Collection",
+      "seoTitle": "Reversible Handwoven Alpaca Throw Blanket | ShoreList",
+      "seoDescription": "Reversible handwoven alpaca throw blanket in geometric blue, gray, and cream by Purple Nest Design. Luxury coastal living room layer at ShoreList."
+    },
+    "handwoven-alpaca-throw-blanket-lustrous-blue-nawi-collection": {
+      "title": "Handwoven Alpaca Throw Blanket | Lustrous Blue | Nawi Collection",
+      "seoTitle": "Handwoven Alpaca Throw Blanket | Lustrous Blue | ShoreList",
+      "seoDescription": "Handwoven alpaca throw blanket in ocean blue stripes by Purple Nest Design. Soft luxury beach house throw for cool coastal evenings at ShoreList."
+    },
+    "coastal-blue-silk-velvet-ikat-throw-pillow-cover-16-x-24": {
+      "title": "Coastal Blue Silk Velvet Ikat Throw Pillow Cover, 16 x 24",
+      "seoTitle": "Coastal Blue Silk Velvet Ikat Throw Pillow Cover, 16 x 24",
+      "seoDescription": "Silk velvet throw pillow cover, 16 x 24 inches, with a handwoven blue and ivory ikat pattern. $85, for sofas and beds in Wilmington coastal homes.",
+      "keepPrice": true
+    },
+    "santorini-throw-pillow-cover-22-x-22": {
+      "title": "Santorini Throw Pillow Cover, 22 x 22",
+      "seoTitle": "Santorini Throw Pillow Cover, 22 x 22 | ShoreList",
+      "seoDescription": "Square throw pillow cover, 22 x 22 inches, in a black and ivory geometric patchwork by Chouchou Touch. $160, for Wrightsville Beach living rooms.",
+      "keepPrice": true
+    },
+    "chios-throw-pillow-cover-16-x-24": {
+      "title": "Chios Throw Pillow Cover, 16 x 24",
+      "seoTitle": "Chios Throw Pillow Cover, 16 x 24 | ShoreList",
+      "seoDescription": "Blue cotton lumbar throw pillow cover, 16 x 24 inches, with white geometric lines. $120, from Chouchou Touch for sofas and beds by the Carolina coast.",
+      "keepPrice": true
+    },
+    "handwoven-alpaca-throw-blanket-copper-navy-camilo-kallpa-collection": {
+      "title": "Handwoven Alpaca Throw Blanket | Copper & Navy Camilo | Kallpa Collection",
+      "seoTitle": "Handwoven Alpaca Throw Blanket | Copper & Navy Camilo",
+      "seoDescription": "Handwoven alpaca throw blanket in copper, cream, and navy by Purple Nest Design. Coastal evening warmth for beach house living rooms at ShoreList."
+    },
+    "white-resin-coral-tree": {
+      "title": "White Resin Coral Tree",
+      "seoTitle": "White Resin Coral Tree | ShoreList",
+      "seoDescription": "Sculptural white resin coral tree mounted on a matte black pedestal by Decorbites. Statement coastal home decor for consoles and shelves at ShoreList."
+    },
+    "contemporary-rattan-table-lamp-with-linen-shade-natural-matte-black-white": {
+      "title": "Contemporary Rattan Table Lamp with Linen Shade - Natural / Matte Black / White",
+      "seoTitle": "Rattan Table Lamp with Linen Shade | ShoreList",
+      "seoDescription": "Woven natural rattan table lamp with crisp white linen shade by HouseOfZazla. Timeless coastal beach house bedside and living room lighting at ShoreList."
+    },
+    "spiked-spondylus-shell-with-barnacles-coastal-decor-display-shell-5-4": {
+      "title": "Spiked Spondylus Shell with Barnacles, Coastal Decor Display Shell 5.4 Inch",
+      "seoTitle": "Spiked Spondylus Coastal Display Shell, 5.4 Inch | ShoreList",
+      "seoDescription": "Natural spiked Spondylus display shell with barnacle clusters, 5.4 inches wide, in coral pink and creamy white. Coastal decor for shelves and tables."
+    },
+    "white-wood-sail-boat-decorative-bookends": {
+      "title": "White Wood Sail Boat Decorative Bookends",
+      "seoTitle": "White Wood Sail Boat Decorative Bookends | ShoreList",
+      "seoDescription": "Handcrafted whitewashed wood sailboat decorative bookends by Loving Coastal Living. Classic nautical bookshelf accent for coastal homes at ShoreList."
+    },
+    "tan-navy-blue-rope-basket": {
+      "title": "Tan & Navy Blue Rope Basket",
+      "seoTitle": "Tan & Navy Blue Rope Basket | ShoreList",
+      "seoDescription": "Durable handwoven tan and navy blue nautical rope basket by Little Salty Rope. Ideal for beach towels, throws, and coastal home storage at ShoreList."
+    },
+    "navy-blue-blue-light-blue-five-stripe-rope-basket": {
+      "title": "Navy Blue, Blue & Light Blue Five Stripe Rope Basket",
+      "seoTitle": "Navy Blue, Blue & Light Blue Five Stripe Rope Basket",
+      "seoDescription": "Handwoven five-stripe navy, blue, and light blue nautical rope basket by Little Salty Rope. Built for beach towels and coastal home organization."
+    },
+    "navy-blue-gray-seafoam-five-stripe-rope-basket": {
+      "title": "Navy Blue, Gray & Seafoam Five Stripe Rope Basket",
+      "seoTitle": "Navy Blue, Gray & Seafoam Five Stripe Rope Basket",
+      "seoDescription": "Handwoven navy, gray, and seafoam five-stripe nautical rope basket by Little Salty Rope. Coastal porch and beach house storage curated by ShoreList."
+    },
+    "conch-republic-escape-travel-tin": {
+      "title": "Conch Republic Escape Travel Tin",
+      "seoTitle": "Conch Republic Escape Travel Tin | ShoreList",
+      "seoDescription": "Coastal scented travel tin candle by Key West Candle and Bath Co. Packable beach vacation fragrance and coastal hostess gift curated by ShoreList."
+    },
+    "oversized-striped-border-cabana-beach-towels-santa-cruz": {
+      "title": "Oversized Striped Border Cabana Beach Towels - Santa Cruz",
+      "seoTitle": "Oversized Striped Border Cabana Beach Towels | ShoreList",
+      "seoDescription": "Oversized striped border cabana beach towels from Great Bay Home Santa Cruz collection. Plush cotton towels for beach days and pool decks at ShoreList."
+    },
+    "blue-crab-coastal-woven-blanket-nautical-beach-throw-for-ocean-lovers": {
+      "title": "Blue Crab Coastal Woven Blanket, Nautical Beach Throw",
+      "seoTitle": "Blue Crab Coastal Woven Throw Blanket | ShoreList",
+      "seoDescription": "This blue crab coastal woven blanket is a cotton throw with a crab motif and fringed edges. Curated coastal style from ShoreList in Wilmington, NC."
+    },
+    "cotton-velour-cabana-stripe-beach-towel-novia-collection": {
+      "title": "Cotton Velour Cabana Stripe Beach Towel - Novia Collection.",
+      "seoTitle": "Cotton Velour Cabana Stripe Beach Towel - Novia Collection.",
+      "seoDescription": "Plush cotton velour cabana stripe beach towel set from Great Bay Home Novia collection. Resort-grade poolside and beach towels curated by ShoreList."
+    },
+    "waffle-soft-turkish-towel-sand": {
+      "title": "Waffle Soft Turkish Towel - Sand",
+      "seoTitle": "Waffle Soft Turkish Towel - Sand | ShoreList",
+      "seoDescription": "Lightweight quick-dry waffle weave Turkish cotton towel in warm sand by Tranquil USA. Packable beach and coastal bath essential at ShoreList."
+    },
+    "6-5-feet-beach-umbrella-with-upf50-sun-protection-and-push-button-tilt-colorful": {
+      "title": "6.5 Ft Beach Umbrella with UPF 50+ Canopy and Push Button Tilt, Colorful Stripe",
+      "seoTitle": "6.5 Ft UPF 50+ Striped Beach Umbrella | ShoreList",
+      "seoDescription": "6.5 Ft Beach Umbrella with UPF 50+ Canopy and Push Button Tilt, Colorful Stripe. Built for Wilmington & the Beaches days at ShoreList."
+    },
+    "foldable-beach-canopy-chair-sun-protection-camping-lawn-canopy-chair-330lbs-load-folding-seat-w-cup-holder-for-beach-poolside-travel-picnic": {
+      "title": "Foldable Beach Canopy Chair with Sun Shade and Cup Holder",
+      "seoTitle": "Beach Chair with Canopy and Cup Holder | ShoreList",
+      "seoDescription": "Folding beach chair with a built in sun canopy and cup holder, steel frame rated to 330 lb. From $82.99, for shaded days at Wrightsville Beach.",
+      "keepPrice": true
+    },
+    "beaded-beach-basket-tote": {
+      "title": "Beaded Beach Basket Tote",
+      "seoTitle": "Beaded Beach Basket Tote | ShoreList",
+      "seoDescription": "Woven straw beach basket tote with colorful beaded handles by By Jenna Lee. Effortless coastal vacation and resort day bag curated by ShoreList."
+    },
+    "beach-cover-up-poncho-with-hood": {
+      "title": "Beach Cover Up, Poncho with Hood",
+      "seoTitle": "Beach Cover Up, Poncho with Hood | ShoreList",
+      "seoDescription": "The towel you can wear. This Hooded Turkish Cotton Poncho combines the absorbency of a traditional. Built for Wilmington & the Beaches days at ShoreList."
+    },
+    "3-in-1-turkish-cotton-beach-bag-towel-and-chair-cover": {
+      "title": "3 in 1 Turkish Cotton Beach Bag, Towel and Chair Cover",
+      "seoTitle": "3 in 1 Turkish Cotton Beach Towel & Bag | ShoreList",
+      "seoDescription": "Turkish cotton beach bag that unfolds into a towel and slips over a beach chair. Sand resistant, quick drying and machine washable, in coastal colors."
+    },
+    "balance-point-handwoven-straw-sisal-basket-tote-bag": {
+      "title": "Balance Point Handwoven Straw Sisal Basket Tote Bag",
+      "seoTitle": "Balance Point Handwoven Straw Sisal Basket Tote Bag",
+      "seoDescription": "Handwoven natural sisal straw beach basket tote with leather handles by sawasawausa. Roomy coastal market and beach day carryall at ShoreList."
+    },
+    "waterproof-floating-backpack-dry-bag-desert-sage": {
+      "title": "Waterproof Floating Backpack Dry Bag - Desert Sage",
+      "seoTitle": "Waterproof Floating Backpack Dry Bag - Desert Sage",
+      "seoDescription": "Waterproof floating backpack dry bag in Desert Sage by Dry Pocket. Built for boating, paddleboarding, kayaking, and coastal beach days at ShoreList."
+    },
+    "waterproof-floating-backpack-dry-bag-ocean-blue": {
+      "title": "Waterproof Floating Backpack Dry Bag - Ocean Blue",
+      "seoTitle": "Waterproof Floating Backpack Dry Bag - Ocean Blue",
+      "seoDescription": "Waterproof floating backpack dry bag in Ocean Blue by Dry Pocket. Keeps phones, towels, and gear dry on boats, kayaks, and surf trips at ShoreList."
+    },
+    "25-kayak-fish-cooler-bag-with-shoulder-strap": {
+      "title": "25'' Kayak Fish Cooler Bag with Shoulder Strap",
+      "seoTitle": "25'' Kayak Fish Cooler Bag with Shoulder Strap | ShoreList",
+      "seoDescription": "Insulated 25 inch marine kayak fish cooler bag with shoulder strap by Buffalo Gear. Leakproof coastal fishing and boat day essential at ShoreList."
+    },
+    "3-surfboard-travel-bag": {
+      "title": "3 Surfboard Travel Bag",
+      "seoTitle": "3 Surfboard Travel Bag | ShoreList",
+      "seoDescription": "Surfboard travel bag by Ho Stevie! holds up to three boards, with 10mm foam padding and a shoulder strap. From $249.97, for trips from Wrightsville Beach.",
+      "keepPrice": true
+    },
+    "vibhsa-navy-ivory-jacquard-woven-throw-pillow-14x20-100-cotton": {
+      "title": "Vibhsa Navy & Ivory Jacquard Woven Throw Pillow 14x20, 100% Cotton",
+      "seoTitle": "Navy Ivory Jacquard Cotton Throw Pillow 14x20 | ShoreList",
+      "seoDescription": "100 percent cotton navy and ivory jacquard woven lumbar throw pillow, 14x20, by Vibhsa. Crisp nautical beach house accent curated by ShoreList."
+    },
+    "waffle-soft-turkish-towel-5-colors": {
+      "title": "Waffle Soft Turkish Towel - 5 Colors",
+      "seoTitle": "Waffle Soft Turkish Towel - 5 Colors | ShoreList",
+      "seoDescription": "Quick-drying waffle weave Turkish cotton towel in five coastal colors by Tranquil USA. Soft beach, boat, and bath towel curated by ShoreList."
+    },
+    "porto-outdoor-club-chair-and-acacia-side-table-set-teak-and-beige": {
+      "title": "Porto Outdoor Club Chair and Acacia Side Table Set, Teak and Beige",
+      "seoTitle": "Porto Outdoor Club Chair and Acacia Side Table Set, Teak",
+      "seoDescription": "Porto outdoor teak club chair with beige cushions and acacia side table set by HouseOfZazla. Luxury coastal patio and porch seating at ShoreList."
+    },
+    "shorelist-gift-card": {
+      "title": "ShoreList Gift Card",
+      "seoTitle": "ShoreList Gift Card | ShoreList",
+      "seoDescription": "Instant-delivery ShoreList digital gift card (, or) for Wrightsville, Carolina, and Kure Beach apparel, bundles, framed art, and beach gear."
+    },
+    "pirate-history-wilmington-cape-fear": {
+      "title": "Pirate History of Wilmington and the Cape Fear Coast",
+      "seoTitle": "Pirate History of Wilmington and the Wilmington & the",
+      "seoDescription": "A sourced history of Stede Bonnet, Blackbeard and the 1748 Spanish privateers near Wilmington. EPUB plus 6x9 PDF, 467 endnotes, 9 archival maps."
+    },
+    "ripples-of-nourishment-handmade-sisal-straw-basket-tote-bag": {
+      "title": "Ripples of Nourishment Handmade Sisal Straw Basket Tote Bag",
+      "seoTitle": "Handmade Sisal Straw Beach Tote Bag | ShoreList",
+      "seoDescription": "Handwoven navy and cream sisal straw basket tote with leather handles by sawasawausa. Coastal beach and farmers market carryall at ShoreList."
+    },
+    "the-club": {
+      "title": "The Club Waffle Beach Towel with Hidden Zipper Pocket, Wilmington & the Beaches",
+      "seoTitle": "Waffle Beach Towel with Zipper Pocket, Wilmington",
+      "seoDescription": "The Club reversible waffle beach towel by KTTYHWK for Wilmington & the Beaches. Deep teal and cream stripes, a hidden zipper pocket and a cotton canvas tote."
+    },
+    "war-history-wilmington-cape-fear": {
+      "title": "War History of Wilmington and the Cape Fear",
+      "seoTitle": "War History of Wilmington and the Cape Fear | ShoreList",
+      "seoDescription": "Wilmington war history from the Stamp Act and Moores Creek to Fort Fisher, the wartime shipyards and Battleship North Carolina. 482 endnotes, 12 images."
+    },
+    "native-american-history-lower-cape-fear": {
+      "title": "Native American History of the Lower Cape Fear",
+      "seoTitle": "Native American History of the Lower Cape Fear | ShoreList",
+      "seoDescription": "From Woodland villages and shell middens to the Tuscarora and Yamasee wars and the Waccamaw Siouan today. 268 endnotes and 10 archival plates."
+    },
+    "african-american-history-wilmington-cape-fear": {
+      "title": "African American History of Wilmington and the Cape Fear: Rice, Reconstruction, the 1898 Coup and Civil Rights",
+      "seoTitle": "African American History, Wilmington NC | ShoreList",
+      "seoDescription": "Rice fields, Reconstruction, the 1898 coup and civil rights in Wilmington, with 279 endnotes and 39 sources. A sourced local history by RJ Brideau."
+    },
+    "ghost-stories-wilmington-cape-fear": {
+      "title": "Ghost Stories of Wilmington and the Cape Fear: Battlefields, Cemeteries and Haunted Hot Spots",
+      "seoTitle": "Ghost Stories of Wilmington and the Cape Fear | ShoreList",
+      "seoDescription": "Two and a half centuries of battlefields, historic cemeteries, haunted landmarks. Instant EPUB and PDF download by RJ Brideau at ShoreList."
+    },
+    "coastal-wood-galvanized-hurricane-lantern": {
+      "title": "Coastal Wood & Galvanized Iron Hurricane Lantern",
+      "seoTitle": "Coastal Wood & Galvanized Iron Hurricane Lantern | ShoreList",
+      "seoDescription": "Hurricane lantern, 18.1 inches tall, in weathered wood and galvanized iron with removable glass. $92, for covered porches along Wilmington & the Beaches.",
+      "keepPrice": true
+    },
+    "oversized-striped-turkish-beach-towel": {
+      "title": "Oversized Striped Turkish Beach Towel",
+      "seoTitle": "Oversized Striped Turkish Beach Towel | ShoreList",
+      "seoDescription": "Oversized Turkish beach towel, 39 x 71 inches, in flat woven cloth with hand knotted fringe. $68, for long days from Wrightsville Beach to Kure Beach.",
+      "keepPrice": true
+    },
+    "blue-cream-striped-two-person-hammock": {
+      "title": "Blue and Cream Striped Two Person Hammock",
+      "seoTitle": "Blue and Cream Striped Two Person Hammock | ShoreList",
+      "seoDescription": "A two person hammock in classic blue and cream stripes, made for a shaded porch, a backyard. Curated coastal style from ShoreList in Wilmington, NC."
+    },
+    "woven-water-hyacinth-round-tray": {
+      "title": "Woven Water Hyacinth Round Tray, 16 Inch",
+      "seoTitle": "Woven Water Hyacinth Round Tray, 16 Inch | ShoreList",
+      "seoDescription": "Round 16 inch woven water hyacinth tray with a removable clear acrylic insert, for coffee tables, ottomans, and coastal entertaining. Ships from a US warehouse."
+    },
+    "round-rope-texture-wall-mirror": {
+      "title": "Round Rope Texture Wall Mirror, 23.6 Inch",
+      "seoTitle": "Round Rope Texture Wall Mirror, 23.6 Inch | ShoreList",
+      "seoDescription": "Round 23.6 inch wall mirror with a woven rope texture frame in a natural wood tone, for entryways, baths, and coastal living rooms. Ships from a US warehouse."
+    },
+    "round-natural-tone-wood-frame-wall-mirror": {
+      "title": "Round Natural Tone Wood Frame Wall Mirror, 31.5 Inch",
+      "seoTitle": "Round Natural Tone Wood Frame Wall Mirror, 31.5 Inch",
+      "seoDescription": "Round 31.5 inch wall mirror with a smooth natural tone wood frame, for entryways, baths, and bright coastal rooms. Ships from a US warehouse."
+    },
+    "blue-stripe-reclining-beach-chair": {
+      "title": "Blue Stripe Reclining Beach Chair",
+      "seoTitle": "Blue Stripe Reclining Beach Chair | ShoreList",
+      "seoDescription": "Oversized blue and white striped beach chair with four reclining positions, padded headrest, side pockets, and a carry strap. Ships from a US warehouse."
+    },
+    "seagrass-lidded-basket-set": {
+      "title": "Seagrass Lidded Basket Set, 2 Pieces",
+      "seoTitle": "Seagrass Lidded Basket Set, 2 Pieces | ShoreList",
+      "seoDescription": "Set of two flat handwoven seagrass baskets with lids, in two sizes that nest for storage. For shelves, vanities, and coastal rooms. Ships from a US warehouse."
+    },
+    "white-cotton-rope-storage-basket": {
+      "title": "White Cotton Rope Storage Basket",
+      "seoTitle": "White Cotton Rope Storage Basket | ShoreList",
+      "seoDescription": "Large white cotton rope storage basket with tan faux leather handles, about 14 in tall, for throws and pillows in coastal living rooms. Ships from the US."
+    },
+    "round-mango-wood-serving-tray": {
+      "title": "Round Mango Wood Serving Tray, 18 Inch",
+      "seoTitle": "Round Mango Wood Serving Tray, 18 Inch | ShoreList",
+      "seoDescription": "Round 18 inch mango wood serving tray with cutout handles and a carved center medallion, in a rustic brown finish. Ships from a US warehouse."
+    },
+    "hollywood-east-wilmington-cape-fear": {
+      "title": "Hollywood East: The Film and Television History of Wilmington, North Carolina",
+      "seoTitle": "Hollywood East | ShoreList",
+      "seoDescription": "The film and television history of Wilmington, NC, from Firestarter and Blue Velvet to Dawson's Creek, with 252 endnotes and 92 sources. By RJ Brideau."
+    },
+    "historic-mansions-architecture-wilmington-cape-fear": {
+      "title": "Historic Mansions and Architecture of Wilmington and the Cape Fear: Colonial Homes, Grand Mansions and Preservation",
+      "seoTitle": "Historic Mansions, Wilmington NC | ShoreList",
+      "seoDescription": "Wilmington architecture from the 1770 Burgwin-Wright House to the Bellamy Mansion, with 276 endnotes and 79 sources. A sourced history by RJ Brideau."
+    },
+    "sports-history-wilmington-cape-fear": {
+      "title": "Sports History of Wilmington and the Cape Fear: Legends, Teams and Coastal Sports from the 1860s to Today",
+      "seoTitle": "Sports History of Wilmington and the Cape Fear | ShoreList",
+      "seoDescription": "From the 1867 Osceola Base Ball Club to Michael Jordan's Laney years, with 279 endnotes and 106 sources. A sourced Wilmington history by RJ Brideau."
+    },
+    "politics-power-historic-figures-wilmington-cape-fear": {
+      "title": "Politics, Power and Historic Figures of Wilmington and the Cape Fear: Statesmen, Jurists and Civic Leaders",
+      "seoTitle": "Politics, Power & Leaders, Wilmington NC | ShoreList",
+      "seoDescription": "From Declaration signer William Hooper to modern Wilmington elections, with 248 endnotes and 77 sources. A sourced local history by RJ Brideau."
+    },
+    "hurricanes-shipwrecks-disasters-wilmington-cape-fear": {
+      "title": "Hurricanes, Shipwrecks and Historic Disasters of Wilmington and the Cape Fear: A History of Storms, Wrecks and Fires",
+      "seoTitle": "Hurricanes, Shipwrecks & Disasters, Wilmington NC",
+      "seoDescription": "From Frying Pan Shoals and blockade runners to Hurricane Florence, with 280 endnotes and 89 sources. Wilmington storm and wreck history by RJ Brideau."
+    },
+    "wilmington-beaches-boating-fishing-almanac-2027": {
+      "title": "Wilmington & the Beaches: 2027 Boating, Inshore Fishing & Waterway Almanac",
+      "seoTitle": "Wilmington & the Beaches | ShoreList",
+      "seoDescription": "Verified 2027 boating and inshore fishing almanac for Wilmington & the Beaches: NC license fees, DMF size limits, boat ramps, drawbridges and tides."
+    },
+    "wilmington-beaches-coastal-field-guide-2027": {
+      "title": "Wilmington & the Beaches: 2027 Coastal Field Guide & Printable Weekend Pack",
+      "seoTitle": "Wilmington & the Beaches | NC",
+      "seoDescription": "Verified 2027 field guide and printable weekend pack for Wrightsville Beach, Masonboro Island, Carolina Beach, Kure Beach and Airlie Gardens."
+    },
+    "ultimate-wilmington-new-years-guide-2026-27": {
+      "title": "The Ultimate Wilmington New Year's Guide 2026-27",
+      "seoTitle": "The Ultimate Wilmington New Year's Guide 2026-27 | ShoreList",
+      "seoDescription": "Every New Year's countdown, plunge and First Day Hike in Wilmington and the beaches, December 26, 2026 to January 10, 2027, checked against official pages."
+    },
+    "striped-fringe-beach-patio-umbrella-dune-sand": {
+      "title": "7 Ft Striped Fringe Beach & Patio Umbrella, Dune Sand",
+      "seoTitle": "7 Ft Striped Fringe Beach & Patio Umbrella, Dune Sand",
+      "seoDescription": "7 ft dune sand striped beach and patio umbrella with cotton fringe tassels, top wind vent and wood-grain aluminum pole. Ships in 3 to 5 business days."
+    },
+    "weathered-fir-wood-coastal-floor-lantern-set": {
+      "title": "Weathered Fir Wood Coastal Floor Lantern Set, 2 Pieces",
+      "seoTitle": "Weathered Fir Wood Coastal Floor Lantern Set, 2 Pieces",
+      "seoDescription": "A matched pair of tall weathered fir wood lanterns scaled for a coastal entry, covered porch. Curated coastal style from ShoreList in Wilmington, NC."
+    },
+    "textured-ocean-wave-canvas-set-sage-and-silver": {
+      "title": "Textured Ocean Wave Canvas Set, Sage and Silver",
+      "seoTitle": "Textured Ocean Wave Canvas Set, Sage and Silver | ShoreList",
+      "seoDescription": "Set of 2 textured ocean wave canvas paintings in sage green, silver, and antique white with gold flecks. Ready to hang. Ships from a US warehouse."
+    },
+    "framed-textured-shoreline-canvas-set-aqua-and-sand": {
+      "title": "Framed Textured Shoreline Canvas Set, Aqua and Sand",
+      "seoTitle": "Framed Textured Shoreline Canvas Set, Aqua and Sand",
+      "seoDescription": "Set of 2 framed textured shoreline canvases in aqua, white foam, and warm sand with slim wood frames. Ready to hang. Ships from a US warehouse."
+    },
+    "round-wood-cheese-board-with-handle": {
+      "title": "Round Wood Cheese Board with Handle",
+      "seoTitle": "Round Wood Cheese Board with Handle | ShoreList",
+      "seoDescription": "Round natural wood cheese and serving board with a raised rim and pale handle, sized for cheese, fruit, and coastal entertaining. Ships from a US warehouse."
+    },
+    "blue-and-white-stripe-beach-cabana-umbrella": {
+      "title": "Blue and White Stripe Beach Cabana Umbrella with Side Walls",
+      "seoTitle": "Blue and White Stripe Beach Cabana Umbrella with Side Walls",
+      "seoDescription": "Classic blue and white striped beach cabana with removable side walls, fringe trim, vents and a carry bag. Ships from a US warehouse in 3 to 5 days."
+    },
+    "oversized-blue-stripe-cotton-beach-towel-set-4-pieces": {
+      "title": "Oversized Blue Stripe Cotton Beach Towel Set, 4 Pieces, 30 x 60 Inch",
+      "seoTitle": "Oversized Blue Stripe Beach Towel Set, 4 Pieces | ShoreList",
+      "seoDescription": "This set includes four oversized beach towels in a blue and white cabana stripe. Built for Wilmington & the Beaches days at ShoreList."
+    },
+    "cabana-stripe-beach-towel-4-pack-mixed-colors": {
+      "title": "Cabana Stripe Beach Towel 4 Pack, Mixed Colors, 30 x 60 Inch",
+      "seoTitle": "Cabana Stripe Beach Towel 4 Pack, Mixed Colors, 30 x 60 Inch",
+      "seoDescription": "This four pack of cabana stripe beach towels comes in mixed colors, including blue, yellow, green. Built for Wilmington & the Beaches days at ShoreList."
+    },
+    "oversized-cabana-stripe-beach-towels-4-pack-mixed-colors": {
+      "title": "Oversized Cabana Stripe Beach Towels, 4 Pack, Mixed Colors, 30 x 60 Inch",
+      "seoTitle": "Oversized Cabana Stripe Beach Towels, 4 Pack, Mixed Colors",
+      "seoDescription": "This four pack of oversized cabana stripe beach towels is made of 100 percent cotton. Built for Wilmington & the Beaches days at ShoreList."
+    },
+    "blue-folding-beach-chair-with-white-frame": {
+      "title": "Blue Folding Beach Chair with White Frame",
+      "seoTitle": "Blue Folding Beach Chair with White Frame | ShoreList",
+      "seoDescription": "This blue folding beach chair has an oxford cloth seat and a white iron frame. Built for Wilmington & the Beaches days at ShoreList."
+    },
+    "palm-print-beach-chair-17-inch-seat-headrest-cup-holder": {
+      "title": "Palm Print Beach Chair with 17 Inch Seat, Headrest and Cup Holder",
+      "seoTitle": "Palm Print Beach Chair with 17 Inch Seat, Headrest and Cup",
+      "seoDescription": "This folding beach chair has a palm print fabric, a 17 inch seat height, and a padded headrest. Built for Wilmington & the Beaches days at ShoreList."
+    },
+    "vintage-summer-print-beach-chair-17-inch-seat": {
+      "title": "Vintage Summer Print Beach Chair with 17 Inch Seat, Headrest and Cup Holder",
+      "seoTitle": "Vintage Summer Print Beach Chair with 17 Inch Seat",
+      "seoDescription": "Vintage summer print folding beach chair with 17-inch seat height for easy standing. Built for Wilmington & the Beaches days at ShoreList."
+    },
+    "green-tribal-print-low-beach-chair-headrest": {
+      "title": "Green Tribal Print Low Beach Chair with Headrest and Back Cooler Pocket",
+      "seoTitle": "Green Tribal Print Low Beach Chair with Headrest and Back",
+      "seoDescription": "This low folding beach chair has a green tribal print, an aluminum frame, and a padded headrest. Built for Wilmington & the Beaches days at ShoreList."
+    },
+    "purple-tribal-print-low-beach-chair-headrest": {
+      "title": "Purple Tribal Print Low Beach Chair with Headrest and Back Cooler Pocket",
+      "seoTitle": "Purple Tribal Print Low Beach Chair with Headrest and Back",
+      "seoDescription": "This low folding beach chair has a purple tribal print, an aluminum frame, and a padded headrest. Built for Wilmington & the Beaches days at ShoreList."
+    },
+    "blue-low-beach-chair-with-adjustable-headrest": {
+      "title": "Blue Low Beach Chair with Adjustable Headrest",
+      "seoTitle": "Blue Low Beach Chair with Adjustable Headrest | ShoreList",
+      "seoDescription": "This blue low beach chair sits close to the sand and includes an adjustable headrest. Built for Wilmington & the Beaches days at ShoreList."
+    },
+    "rainbow-stripe-aluminum-beach-chair-backpack-straps": {
+      "title": "Rainbow Stripe Aluminum Beach Chair with Backpack Straps",
+      "seoTitle": "Rainbow Stripe Aluminum Beach Chair with Backpack Straps",
+      "seoDescription": "This folding beach chair has rainbow stripes on oxford fabric and a silver aluminum frame. Built for Wilmington & the Beaches days at ShoreList."
+    },
+    "pop-up-beach-tent-2-to-3-people-mesh-window": {
+      "title": "Pop Up Beach Tent for 2 to 3 People with Mesh Window",
+      "seoTitle": "Pop Up Beach Tent for 2 to 3 People with Mesh Window",
+      "seoDescription": "This pop up beach tent gives shade for 2 to 3 people, about 2 adults or 3 kids. Built for Wilmington & the Beaches days at ShoreList."
+    },
+    "blue-quick-open-beach-tent-mesh-panels": {
+      "title": "Blue Quick Open Beach Tent with Mesh Panels",
+      "seoTitle": "Blue Quick Open Beach Tent with Mesh Panels | ShoreList",
+      "seoDescription": "Blue pop up beach tent with fiberglass poles, mesh panels and a carry bag. $69.99, with room for three to four people to rest in the shade at Carolina Beach.",
+      "keepPrice": true
+    },
+    "6-ft-tiki-thatch-beach-patio-umbrella": {
+      "title": "6 Ft Tiki Thatch Beach and Patio Umbrella",
+      "seoTitle": "6 Ft Tiki Thatch Beach and Patio Umbrella | ShoreList",
+      "seoDescription": "This 6 foot tiki umbrella has a thatched canopy for shade on the beach, by a pool or on a patio. The base is not included."
     }
   },
   "collections": {
     "wrightsville-beach-apparel-gifts": {
       "title": "Wrightsville Beach Apparel and Gifts",
-      "description": "The sloop is the Wrightsville Beach mark. Stitched crewnecks, caps and beanies, sloop-print totes, mugs, towels and pillows, framed prints, can coolers and the 2026 ornament, with original coastal designs by ShoreList of Wilmington, NC. Every piece is made after you order."
+      "seoTitle": "Wrightsville Beach Apparel and Gifts | ShoreList",
+      "seoDescription": "Wrightsville Beach apparel and coastal gifts by ShoreList: sloop-embroidered crewnecks, corduroy caps, beanies, canvas totes and framed art prints.",
+      "description": "Wrightsville Beach apparel and coastal gifts by ShoreList: sloop-embroidered crewnecks, corduroy caps, beanies, canvas totes and framed art prints."
     },
     "carolina-beach-apparel-gifts": {
       "title": "Carolina Beach Apparel and Gifts",
-      "description": "The lifeguard stand and the brown pelican are the Carolina Beach marks. Stitched crewnecks, caps and beanies, printed tees, totes, mugs, pouches and pillows, framed prints, a can cooler and the 2026 ornament, with original coastal designs by ShoreList of Wilmington, NC."
+      "seoTitle": "Carolina Beach Apparel and Gifts | ShoreList",
+      "seoDescription": "Carolina Beach apparel and gifts by ShoreList: brown pelican and lifeguard stand embroidered crewnecks, corduroy caps, beanies, tees and art prints.",
+      "description": "Carolina Beach apparel and gifts by ShoreList: brown pelican and lifeguard stand embroidered crewnecks, corduroy caps, beanies, tees and art prints."
     },
     "kure-beach-apparel-gifts": {
       "title": "Kure Beach Apparel and Gifts",
-      "description": "The lifeguard stand and the blue crab are the Kure Beach marks. Stitched crewnecks, caps and beanies, printed tees, totes, mugs, pouches and pillows, framed prints, a can cooler and the 2026 ornament, with original coastal designs by ShoreList of Wilmington, NC."
+      "seoTitle": "Kure Beach Apparel and Gifts | ShoreList",
+      "seoDescription": "Kure Beach apparel and gifts by ShoreList: blue crab and lifeguard stand embroidered crewnecks, corduroy caps, rope hats, beanies, totes and prints.",
+      "description": "Kure Beach apparel and gifts by ShoreList: blue crab and lifeguard stand embroidered crewnecks, corduroy caps, rope hats, beanies, totes and prints."
     },
     "wilmington-nc-ilm-apparel-gifts": {
       "title": "Wilmington NC Apparel and Gifts",
-      "description": "The Airlie Oak and the live oak are the Wilmington marks. Stitched crewnecks, caps and beanies, printed tees, the Airlie Oak framed print, tote, mug, pouch, pillow, tea towel and ornament, plus can coolers, with original coastal designs by ShoreList of Wilmington, NC."
+      "seoTitle": "Wilmington NC Apparel and Gifts | ShoreList",
+      "seoDescription": "Wilmington NC apparel and coastal gifts by ShoreList: Airlie Oak framed prints, totes, pillows, garment-dyed tees, hats and local history books.",
+      "description": "Wilmington NC apparel and coastal gifts by ShoreList: Airlie Oak framed prints, totes, pillows, garment-dyed tees, hats and local history books."
     },
     "wilmington-nc-christmas-gifts-2026": {
       "title": "Wilmington NC Christmas Gifts 2026",
@@ -642,27 +1082,39 @@
     },
     "azalea-festival": {
       "title": "Azalea Festival Apparel and Gifts",
-      "description": "Spring in Wilmington NC: ShoreList Azalea and Camellia tees, and the Airlie Oak on tees, totes, mugs and a framed print. ShoreList is not affiliated with the North Carolina Azalea Festival."
+      "seoTitle": "Azalea Festival Apparel and Gifts, Wilmington NC | ShoreList",
+      "seoDescription": "Spring apparel and coastal gifts for Wilmington NC: Airlie Oak tees, totes, pillows and framed prints by ShoreList. Not affiliated with the festival.",
+      "description": "Spring apparel and coastal gifts for Wilmington NC: Airlie Oak tees, totes, pillows and framed prints by ShoreList. Not affiliated with the festival."
     },
     "gear-and-gifts": {
       "title": "Gear and Gifts",
-      "description": "Beach gear and coastal gifts from Wilmington NC: snorkel sets, a floating dry backpack, a surf poncho, can coolers, tumblers, mugs, zip pouches, stickers and a fish bottle opener."
+      "seoTitle": "Beach Gear and Coastal Gifts, Wilmington NC | ShoreList",
+      "seoDescription": "Beach gear and coastal gifts for Wilmington & the Beaches: insulated tumblers, water bottles, changing ponchos, dry bags, totes and travel candles.",
+      "description": "Beach gear and coastal gifts for Wilmington & the Beaches: insulated tumblers, water bottles, changing ponchos, dry bags, totes and travel candles."
     },
     "summer": {
       "title": "Summer Beach Apparel and Gear",
-      "description": "Summer beach apparel and gear for Wrightsville Beach, Carolina Beach and Kure Beach: garment-dyed tees, caps and bucket hats, totes, can coolers, a Turkish towel, tumblers and stickers."
+      "seoTitle": "Summer Beach Apparel and Gear, Wrightsville Beach | ShoreList",
+      "seoDescription": "Summer beach apparel and gear for Wrightsville Beach, Carolina Beach and Kure Beach: garment-dyed tees, caps, totes, Turkish towels and tumblers.",
+      "description": "Summer beach apparel and gear for Wrightsville Beach, Carolina Beach and Kure Beach: garment-dyed tees, caps, totes, Turkish towels and tumblers."
     },
     "winter-gear": {
       "title": "Winter Coastal Apparel",
-      "description": "Winter coastal apparel from Wilmington NC: embroidered and varsity crewnecks, a varsity hoodie, cuffed beanies, corduroy caps, handwoven throws, and a surf poncho for cold-water mornings."
+      "seoTitle": "Winter Coastal Apparel, Wilmington NC Crewnecks | ShoreList",
+      "seoDescription": "Winter coastal apparel from Wilmington NC: embroidered crewnecks, cuffed beanies, corduroy caps, handwoven alpaca throws and surf changing ponchos.",
+      "description": "Winter coastal apparel from Wilmington NC: embroidered crewnecks, cuffed beanies, corduroy caps, handwoven alpaca throws and surf changing ponchos."
     },
     "surf-and-water-gear": {
       "title": "Surf and Water Gear",
-      "description": "Surf and water gear for Wrightsville Beach, picked by ShoreList: a surf poncho changing robe, a floating dry backpack, Cressi snorkel sets and a Turkish towel."
+      "seoTitle": "Surf and Water Gear for Wrightsville Beach | ShoreList",
+      "seoDescription": "Surf and water gear for Wrightsville Beach picked by ShoreList: hooded changing ponchos, floating waterproof dry backpacks, surfboard bags and towels.",
+      "description": "Surf and water gear for Wrightsville Beach picked by ShoreList: hooded changing ponchos, floating waterproof dry backpacks, surfboard bags and towels."
     },
     "coastal-home": {
-      "title": "Coastal Home",
-      "description": "Framed Airlie Oak and Kure Beach blue crab prints, plus an Airlie Oak throw pillow. Three pieces rooted in Wilmington and its beaches."
+      "title": "Coastal Home Decor",
+      "seoTitle": "Coastal Home Decor for the Beach House | ShoreList",
+      "seoDescription": "Coastal home decor for Wilmington & the Beaches: framed art prints, handwoven alpaca throws, throw pillows, rattan lamps, lanterns and rope baskets.",
+      "description": "Coastal home decor for Wilmington & the Beaches: framed art prints, handwoven alpaca throws, throw pillows, rattan lamps, lanterns and rope baskets."
     },
     "gifts-under-50": {
       "title": "Gifts Under $50",
