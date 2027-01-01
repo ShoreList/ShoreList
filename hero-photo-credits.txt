@@ -22,5 +22,5 @@ home-wb-aerial  /assets/hero/home-wb-aerial-{960,1440,1920}.{avif,webp} and home
 Beach Conditions tile uses sunset-gulls (RJ Brideau, owned by ShoreList), credited in the email band on the same page.
 
 Homepage hero (index.html), updated 2027-01-01
-wb-golden homepage  /img/hero/wb-golden-{780,1280,1920,2560}.{avif,webp}, /img/hero-mobile/wb-golden-mobile-780.{avif,webp}, and wb-golden-og-1200.jpg  Avery Cocozziello  Unsplash License  https://unsplash.com/photos/sea-waves-crashing-on-shore-during-daytime-dOHirV1jG3w
-Wrightsville Beach, NC. Daytime surf, pale blue sky, green water, sunlit sand. Source 5981x3987. Resized and re-encoded. Mobile crop is a vertical slice of the same photo. Unsplash License allows commercial use and does not require visible attribution.
+wb-golden homepage  /img/hero/wb-golden-{780,1280,1920,2560}.{avif,webp}, /img/hero-mobile/wb-golden-mobile-780.{avif,webp}, and wb-golden-og-1200.jpg  Justin Lindemann  Unsplash License  https://unsplash.com/photos/wooden-pier-extending-into-blue-ocean-YJDDAPXYvGU
+Wrightsville Beach, NC (GPS 34.214803, -77.805733). Daytime surf, clear blue sky, green water, sand, and the Wrightsville Beach fishing pier. Source 4032x3024. Resized and re-encoded. Mobile crop is a vertical slice of the same photo. Unsplash License allows commercial use and does not require visible attribution.
