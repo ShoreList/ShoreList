@@ -105,12 +105,10 @@
   <url><loc>https://shorelist.net/surf/paddleboard-and-kayak</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://shorelist.net/surf/know-before-you-go</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <!-- event-pages:start (written by tools/build-events-pages.mjs) -->
-  <url><loc>https://shorelist.net/events/by-month</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
-  <url><loc>https://shorelist.net/events/january-2027</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
-  <url><loc>https://shorelist.net/events/february-2027</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
-  <url><loc>https://shorelist.net/events/march-2027</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
-  <url><loc>https://shorelist.net/events/april-2027</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
-  <url><loc>https://shorelist.net/events/new-year-s-noon-at-the-children-s-museum-2026-12-31</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
+  <url><loc>https://shorelist.net/events/by-month</loc><lastmod>2027-01-01</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://shorelist.net/events/february-2027</loc><lastmod>2027-01-01</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://shorelist.net/events/march-2027</loc><lastmod>2027-01-01</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://shorelist.net/events/april-2027</loc><lastmod>2027-01-01</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
   <url><loc>https://shorelist.net/events/carolina-beach-state-park-trail-half-mar-2027-01-02</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://shorelist.net/events/tig-notaro-2027-01-08</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://shorelist.net/events/wilmington-symphony-orchestra-bernstein--2027-01-16</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>

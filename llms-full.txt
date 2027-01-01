@@ -23,7 +23,7 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Where to stay: https://shorelist.net/where-to-stay
 - Trip planning and visitor questions: https://shorelist.net/plan-your-trip https://shorelist.net/wilmington-nc-faq
 - Parking: https://shorelist.net/wilmington-nc-parking
-- Weather, tides and surf conditions: https://shorelist.net/wilmington-weather https://shorelist.net/cams
+- Weather, tides and surf conditions: https://shorelist.net/wilmington-weather https://shorelist.net/cams https://shorelist.net/live
 - Where to eat: https://shorelist.net/shore-picks https://shorelist.net/shore-picks-2026 https://shorelist.net/shore-picks-2026/breakfast-coffee-wilmington https://shorelist.net/shore-picks-2026/wrightsville-beach-restaurants
 - Souvenirs, apparel, gifts and art prints: https://shorelist.net/shop https://shorelist.net/gift-guide https://shorelist.net/shop/wrightsville-beach https://shorelist.net/shop/carolina-beach https://shorelist.net/shop/kure-beach https://shorelist.net/shop/wilmington https://shorelist.net/shop/harbor-goods https://shorelist.net/shop/home-decor https://shorelist.net/shop/christmas https://shorelist.net/shop/azalea-festival https://shorelist.net/shop/summer https://shorelist.net/shop/collections/gifts-under-50 https://shorelist.net/shop/coastal-home-decor https://shorelist.net/shop/winter-gear https://shorelist.net/prints https://shorelist.net/wilmington-nc-gifts https://shorelist.net/wrightsville-beach-christmas-ornament
 - Business: https://shorelist.net/business https://shorelist.net/advertise https://shorelist.net/wilmington-nc-web-design https://shorelist.net/wilmington-nc-logo-design
@@ -72,7 +72,7 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Downtown Wilmington events: Concerts, theater, markets and parades https://shorelist.net/events/downtown-wilmington
 - Wilmington, NC weather: Live conditions, hourly and 7-day forecast, beach, surf and tide report https://shorelist.net/wilmington-weather
 - Live beach cams in Wilmington, NC: Official Wrightsville Beach fishing pier cams, plus links to other local cameras https://shorelist.net/cams
-- ShoreList Live: off air, back soon. The live show is not broadcasting. https://shorelist.net/live
+- ShoreList Live: Watch ShoreList Live, meet the coastal hosts, play Wilmington trivia and copy live chat commands https://shorelist.net/live
 - ShoreList Surf: Live surf check for Wrightsville, Carolina and Kure Beach, lessons, paddling and beginner guides https://shorelist.net/surf
 - Choosing a first surfboard: Soft-top or hard board, how size works and what a first setup involves https://shorelist.net/surf/first-surfboard
 - Paddleboards and kayaks: inflatable or hard: How they compare, carrying and storing them, and where each fits on local water https://shorelist.net/surf/paddleboard-and-kayak
@@ -129,9 +129,6 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Gifts under $50: Tees, caps, beanies, a tote and towels from Wilmington and Wrightsville Beach, priced under $50 https://shorelist.net/shop/collections/gifts-under-50
 - Rooted in Memory: The Gullah Geechee Vision of Jonathan Green: Greater Wilmington · Cameron Art Museum https://shorelist.net/events/rooted-in-memory-the-gullah-geechee-visi-2026-06-19
 - Cape Fear Festival of Trees: Greater Wilmington · Discovery Bay at Independence Mall https://shorelist.net/events/cape-fear-festival-of-trees-2026-12-08
-- Public Tour: 1:00 PM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10002081-1798635600-17986374-7c59b8fd-2026-12-30
-- New Year's Eve Gala at Thalian Hall: 6:00 PM · Downtown · Thalian Hall https://shorelist.net/events/new-year-s-eve-gala-at-thalian-hall-2026-12-31
-- New Year's Noon at the Children's Museum of Wilmington: 9:00 AM · Downtown · Children's Museum of Wilmington https://shorelist.net/events/new-year-s-noon-at-the-children-s-museum-2026-12-31
 - Carolina Beach State Park Trail Half Marathon and 5K: Carolina Beach · Carolina Beach State Park https://shorelist.net/events/carolina-beach-state-park-trail-half-mar-2027-01-02
 - Music & Mimosas at CAM Café with Roger Davis: 10:00 AM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10002366-1798884000-17988984-d4e0604a-2027-01-02
 - Jazz at CAM: Le'Andra McPhatter: Greater Wilmington · Cameron Art Museum https://shorelist.net/events/jazz-at-cam-le-andra-mcphatter-2027-01-07
@@ -583,11 +580,9 @@ A: Per the City of Wilmington, on-street meters are enforced Monday to Saturday 
 Q: How do I pay for parking at Wrightsville Beach?
 A: The town lists pay stations and Text2Park mobile payment, and operates more than 1,600 metered public spaces. Rates and hours vary by location, so check the posted signs.
 
-## Upcoming events in Wilmington, NC and the beaches (updated 2026-12-31; live list at https://shorelist.net/events)
+## Upcoming events in Wilmington, NC and the beaches (updated 2027-01-01; live list at https://shorelist.net/events)
 - Rooted in Memory: The Gullah Geechee Vision of Jonathan Green: 2026-06-19 to 2027-01-24, Cameron Art Museum, Greater Wilmington. Arts. Museum admission. https://cameronartmuseum.org/exhibitions/ | ShoreList page: https://shorelist.net/events/rooted-in-memory-the-gullah-geechee-visi-2026-06-19
 - Cape Fear Festival of Trees: 2026-12-08 to 2027-01-03, Discovery Bay at Independence Mall, Greater Wilmington. Holiday. Free. https://lifecare.org/ways-to-give/foundation-events/festival-of-trees/ | ShoreList page: https://shorelist.net/events/cape-fear-festival-of-trees-2026-12-08
-- New Year's Eve Gala at Thalian Hall: 2026-12-31, 6:00 PM, Thalian Hall, Downtown. Holiday. Tickets required. https://www.thalianhall.org/calendar | ShoreList page: https://shorelist.net/events/new-year-s-eve-gala-at-thalian-hall-2026-12-31
-- New Year's Noon at the Children's Museum of Wilmington: 2026-12-31, 9:00 AM, Children's Museum of Wilmington, Downtown. Family. Tickets required: $15 general, $5 members. https://www.playwilmington.org/new-years-noon | ShoreList page: https://shorelist.net/events/new-year-s-noon-at-the-children-s-museum-2026-12-31
 - Carolina Beach State Park Trail Half Marathon and 5K: 2027-01-02, Carolina Beach State Park, Carolina Beach. Sports. Registration required; price not listed. https://runsignup.com/Race/NC/CarolinaBeach/CarolinaBeachStateParkTrailRace | ShoreList page: https://shorelist.net/events/carolina-beach-state-park-trail-half-mar-2027-01-02
 - Music & Mimosas at CAM Café with Roger Davis: 2027-01-02, 10:00 AM, Cameron Art Museum, Wilmington. Arts. https://cameronartmuseum.org/event/music-mimosas-at-cam-cafe-with-roger-davis-2/ | ShoreList page: https://shorelist.net/events/cameron-10002366-1798884000-17988984-d4e0604a-2027-01-02
 - Jazz at CAM: Le'Andra McPhatter: 2027-01-07, Cameron Art Museum, Greater Wilmington. Music. Tickets required per prior Jazz at CAM concerts; price not on listing. https://cameronartmuseum.org/event/jazz-at-cam-leandra-mcphatter/ | ShoreList page: https://shorelist.net/events/jazz-at-cam-le-andra-mcphatter-2027-01-07
