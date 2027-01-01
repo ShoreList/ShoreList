@@ -225,7 +225,7 @@ function page(spec) {
   const townLink = spec.town === 'beach' ? '<a href="/carolina-beach">Carolina Beach</a>' : '<a href="/downtown">downtown Wilmington</a>';
   const og = spec.town === 'beach'
     ? { src: 'https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-hero-cb-dunes_1200x630_crop_center.jpg', alt: 'The beach at Carolina Beach, North Carolina, seen from a dune walkover' }
-    : { src: 'https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat2-walking-tours_1200x630_crop_center.jpg', alt: 'The Wilmington Riverwalk along the Cape Fear River in downtown Wilmington' };
+    : { src: 'https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat2-walking-tours_1200x630_crop_center.jpg', alt: 'The Wilmington Riverwalk along the river in downtown Wilmington' };
   const xmas = spec.id === 'wwt-candlelight' ? ' The December holiday calendar is on <a href="/wilmington-christmas-events-2026">Wilmington Christmas events 2026</a>.' : '';
 
   const miles = /1\.5/.test(tour.description + ' ' + (tour.tags || []).join(' ')) ? 'About 1.5 miles' : '';

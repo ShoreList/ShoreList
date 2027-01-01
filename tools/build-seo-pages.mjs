@@ -329,7 +329,7 @@ ${hubSections}
     <div>
       <p class="pg-eye">Local guide</p>
       <h2>Things to do in Wilmington, NC and the beaches</h2>
-      <p>Wilmington is a river city with three ocean beaches within a half hour: Wrightsville Beach, Carolina Beach and Kure Beach. That mix is what makes it easy to plan. You can spend the morning on the sand, the afternoon in a 250-year-old historic district, and the evening on the Cape Fear River.</p>
+      <p>Wilmington is a river city with three ocean beaches within a half hour: Wrightsville Beach, Carolina Beach and Kure Beach. That mix is what makes it easy to plan. You can spend the morning on the sand, the afternoon in a 250-year-old historic district, and the evening on the river.</p>
       <p>ShoreList is the local guide and booking marketplace for the area. Every category above has its own page with what to expect, where it happens and whether it can be booked on ShoreList yet, and the live beach report on each beach page shows surf, tide, water temperature and an estimated flag.</p>
       <h3>By type of trip</h3>
       <ul>
@@ -392,7 +392,7 @@ const tripMain = `
   <section class="trip-sec" aria-labelledby="h-glance">
     <p class="pg-eye">The short version</p>
     <h2 id="h-glance">Wilmington at a glance</h2>
-    <p class="pg-sub" style="max-width:760px">Wilmington sits on the Cape Fear River in southeastern North Carolina, with the Atlantic a few miles east. Visitors get a historic river city and three distinct beach towns in one trip, all within about half an hour of each other.</p>
+    <p class="pg-sub" style="max-width:760px">Wilmington sits on the river in southeastern North Carolina, with the Atlantic a few miles east. Visitors get a historic river city and three distinct beach towns in one trip, all within about half an hour of each other.</p>
     <ul class="stats">
       <li><span>Fly into</span><b>ILM, about 10 minutes from downtown</b></li>
       <li><span>To the beaches</span><b>About 20 to 40 minutes from downtown</b></li>

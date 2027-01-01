@@ -12,7 +12,7 @@ const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').
 const words = (html) => html.replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/g, ' ').split(/\s+/).filter(Boolean).length;
 
 // Link preview photos: real photos already used on the site.
-const RIVERWALK = ['https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat2-walking-tours_1200x630_crop_center.jpg', 'The Wilmington Riverwalk along the Cape Fear River in downtown Wilmington'];
+const RIVERWALK = ['https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat2-walking-tours_1200x630_crop_center.jpg', 'The Wilmington Riverwalk along the river in downtown Wilmington'];
 const OG = {
   '/masonboro-island': ['https://shorelist.net/assets/hero/home-wb-aerial-og-1200.jpg', 'Aerial view of Wrightsville Beach at dusk, with Banks Channel, the docks and the marsh'],
   '/wilmington-nc-in-winter': RIVERWALK,
@@ -119,13 +119,13 @@ const sunsetBody = `
 </tbody>
 </table>
 <h2>Who it suits</h2>
-<p>The Henrietta trips leave downtown, on the Cape Fear River, from South Water Street. That suits someone already on the Riverwalk who wants the skyline, the battleship across the water, and the bridges. Wrightsville Beach Scenic Tours leaves from 109 Causeway Drive because of construction, phone (910) 200-4002. That page, checked ${CHECK}, listed a Masonboro Island ferry and other tours. It did not describe those tours as sunset cruises, so this page does not put them in the sunset table.</p>
+<p>The Henrietta trips leave downtown, on the river, from South Water Street. That suits someone already on the Riverwalk who wants the skyline, the battleship across the water, and the bridges. Wrightsville Beach Scenic Tours leaves from 109 Causeway Drive because of construction, phone (910) 200-4002. That page, checked ${CHECK}, listed a Masonboro Island ferry and other tours. It did not describe those tours as sunset cruises, so this page does not put them in the sunset table.</p>
 <p>${esc(scenic.hours)}</p>
 <h2>What to know before you book</h2>
 <p>The weather page on ShoreList says the Wilmington Riverwalk faces west on a clear evening. It does not print a sunset time for each month, and neither does this page. Use <a href="/wilmington-weather">the weather page</a> for the forecast. Bring a layer. The river is cooler than the sidewalk. The Henrietta page says the line has been in operation since 1987. It does not promise a sunset on a cloudy night.</p>
 <h2>Questions</h2>
 <h3>Where do sunset cruises leave?</h3>
-<p>The only sunset wording on the ${CHECK} check is Cape Fear Riverboats at ${esc(henrietta.address)}.</p>
+<p>The only sunset wording on the ${CHECK} check is the Henrietta riverboat at ${esc(henrietta.address)}.</p>
 <h3>How long is the trip?</h3>
 <p>Holiday Lights cruises on that page are 30 minutes. Longer sunset-and-lights cruises are mentioned without a minute count.</p>
 <h3>What does it cost?</h3>
@@ -205,7 +205,7 @@ const winterBody = `
 const itineraryBody = `
 <p>This is a three-day order of the places ShoreList already guides, not a timed reservation. Book the walking tour if you want a guide. The other stops are public places.</p>
 <h2>Day 1, downtown</h2>
-<p>Start with the <a href="/tours/history-architecture-walking-tour">History and Architecture Walking Tour</a> if a date is open. It meets outside the Front Street Inn, about 1 hour 40 minutes, about 1.5 miles, $25 a person on the tour record, free cancellation up to 24 hours before. Then the Riverwalk, along the Cape Fear River, with the battleship across the water. Dinner is your choice. <a href="/shore-picks">Shore Picks</a> is the editorial list. It is not a booking.</p>
+<p>Start with the <a href="/tours/history-architecture-walking-tour">History and Architecture Walking Tour</a> if a date is open. It meets outside the Front Street Inn, about 1 hour 40 minutes, about 1.5 miles, $25 a person on the tour record, free cancellation up to 24 hours before. Then the Riverwalk, along the river, with the battleship across the water. Dinner is your choice. <a href="/shore-picks">Shore Picks</a> is the editorial list. It is not a booking.</p>
 <p>In December, <a href="/tours/holiday-victorians-by-candlelight">Holiday Victorians by Candlelight</a> is the evening walk, $20, with a reschedule or credit up to 24 hours before, not a refund.</p>
 <h2>Day 2, Wrightsville Beach</h2>
 <p>Wrightsville Beach is about 20 minutes east of downtown. Wrightsville Beach fishing pier and Banks Channel are the landmarks named on the Wrightsville pages. Masonboro Island is boat-only. The ferry and the paddle trail are on the <a href="/masonboro-island">Masonboro Island</a> page. Parking rules differ from downtown. Use <a href="/wilmington-nc-parking">the parking guide</a>.</p>
@@ -219,13 +219,13 @@ const itineraryBody = `
 
 function writePage(path, title, desc, h1, body, ld) {
   const html = shell({ path, title, desc, h1, body, ld });
-  if (/[\u2013\u2014]/.test(html) || /Cape Fear coast/i.test(html)) throw new Error('copy fail ' + path);
+  if (/[\u2013\u2014]/.test(html) || /Cape Fear/i.test(html)) throw new Error('copy fail ' + path);
   fs.writeFileSync(path.slice(1) + '.html', html);
   console.log(path, words(body));
 }
 
 const sunsetFaq = [
-  ['Where do sunset cruises leave?', 'The only sunset wording on the December 3, 2026 check is Cape Fear Riverboats at ' + henrietta.address + '.'],
+  ['Where do sunset cruises leave?', 'The only sunset wording on the December 3, 2026 check is the Henrietta riverboat at ' + henrietta.address + '.'],
   ['How long is the trip?', 'Holiday Lights cruises on that page are 30 minutes. Longer sunset-and-lights cruises are mentioned without a minute count.'],
   ['What does it cost?', 'The page checked December 3, 2026 did not print a price.'],
   ['Is there a rating?', 'No public rating is stored here.'],
@@ -245,7 +245,7 @@ const winterFaq = [
   ['Can I walk the beach in January?', 'The strand is open. Fort Fisher publishes winter gate hours. Town parking rules are on the parking guide.'],
 ];
 
-writePage('/things-to-do/sunset-cruises', 'Sunset Cruises in Wilmington & Wrightsville Beach, NC', 'Sunset wording from the December 3, 2026 boat check: Cape Fear Riverboats in downtown Wilmington lists sunset-and-lights cruises. Prices that were not printed are left off.', 'Sunset cruises near Wilmington, NC', sunsetBody, [
+writePage('/things-to-do/sunset-cruises', 'Sunset Cruises in Wilmington & Wrightsville Beach, NC', 'Sunset wording from the December 3, 2026 boat check: the Henrietta riverboat in downtown Wilmington lists sunset-and-lights cruises. Prices that were not printed are left off.', 'Sunset cruises near Wilmington, NC', sunsetBody, [
   { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Sunset cruises near Wilmington, NC', url: 'https://shorelist.net/things-to-do/sunset-cruises' },
   { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: [{ '@type': 'ListItem', position: 1, item: { '@type': 'LocalBusiness', name: henrietta.name, url: henrietta.website, areaServed: 'Wilmington, NC' } }] },
   faq(sunsetFaq),
@@ -291,11 +291,11 @@ boost('things-to-do/river-cruises.html', `<section id="sl-upgrade"><h2>Operators
 <table><caption>Boat listings from the ${CHECK} check. No rating is shown.</caption>
 <thead><tr><th>Operator</th><th>Departure</th><th>What the page said about time</th><th>Published price</th><th>Public rating</th><th>Link</th></tr></thead><tbody>${boatTable}</tbody></table>
 <h2>Which one is right for you</h2>
-<p>Downtown, for a short look at the skyline, use Cape Fear Riverboats or Wilmington Water Tours. Both addresses are on South Water Street. Wrightsville Beach Scenic Tours is the Causeway Drive departure, including the Masonboro ferry. The state park marina is the place with posted winter hours and a concession whose own winter rental hours were not on the park page. The reserve paddle trail is for people who already have a boat.</p>
+<p>Downtown, for a short look at the skyline, use the Henrietta riverboat or Wilmington Water Tours. Both addresses are on South Water Street. Wrightsville Beach Scenic Tours is the Causeway Drive departure, including the Masonboro ferry. The state park marina is the place with posted winter hours and a concession whose own winter rental hours were not on the park page. The reserve paddle trail is for people who already have a boat.</p>
 <h2>Winter</h2>
 <p>The Henrietta page lists Holiday Lights cruises Wednesday through Sunday in December, 30 minutes, plus longer sunset-and-lights cruises. The state park marina lists December and January hours of 8:00 a.m. to 5:00 p.m., and the park is closed Christmas Day. Operators without a printed winter schedule were left off this table.</p>
 <h2>Questions people ask before they book a boat</h2>
-<h3>Where do the downtown boats leave?</h3><p>Wilmington Water Tours is at 212 South Water Street. Cape Fear Riverboats is at 106 South Water Street. Both were on the ${CHECK} check.</p>
+<h3>Where do the downtown boats leave?</h3><p>Wilmington Water Tours is at 212 South Water Street. the Henrietta riverboat is at 106 South Water Street. Both were on the ${CHECK} check.</p>
 <h3>Is there a sunset cruise?</h3><p>The Henrietta page says it runs longer sunset-and-lights cruises in December. See <a href="/things-to-do/sunset-cruises">sunset cruises</a>.</p>
 <h3>Can I rent a kayak at the state park in winter?</h3><p>A private concession offers kayaks. The park page did not post that concession's winter hours. Checked ${CHECK}.</p>
 <h3>How do I get to Masonboro?</h3><p>Boat only. The ferry phone on the scenic tours page is (910) 200-4002.</p>

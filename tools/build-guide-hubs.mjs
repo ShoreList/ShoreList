@@ -29,9 +29,9 @@ const MORE = [
 const HUBS = FEATURED.concat(MORE);
 
 const PHOTOS = {
-  events: { src: '/img/hero/riverwalk-bridge-1080.webp', w: 1080, h: 771, alt: 'The Wilmington Riverwalk and the Cape Fear Memorial Bridge at dusk', credit: 'Photo: Unexpected Snacks, CC BY-SA 4.0, via Wikimedia Commons.' },
-  'things-to-do': { src: '/img/hero/riverwalk-bridge-1080.webp', w: 1080, h: 771, alt: 'The Wilmington Riverwalk and the Cape Fear Memorial Bridge at dusk', credit: 'Photo: Unexpected Snacks, CC BY-SA 4.0, via Wikimedia Commons.' },
-  businesses: { src: '/img/hero/riverwalk-bridge-1080.webp', w: 1080, h: 771, alt: 'The Wilmington Riverwalk and the Cape Fear Memorial Bridge at dusk', credit: 'Photo: Unexpected Snacks, CC BY-SA 4.0, via Wikimedia Commons.' },
+  events: { src: '/img/hero/riverwalk-bridge-1080.webp', w: 1080, h: 771, alt: 'The Wilmington Riverwalk and the Memorial Bridge at dusk', credit: 'Photo: Unexpected Snacks, CC BY-SA 4.0, via Wikimedia Commons.' },
+  'things-to-do': { src: '/img/hero/riverwalk-bridge-1080.webp', w: 1080, h: 771, alt: 'The Wilmington Riverwalk and the Memorial Bridge at dusk', credit: 'Photo: Unexpected Snacks, CC BY-SA 4.0, via Wikimedia Commons.' },
+  businesses: { src: '/img/hero/riverwalk-bridge-1080.webp', w: 1080, h: 771, alt: 'The Wilmington Riverwalk and the Memorial Bridge at dusk', credit: 'Photo: Unexpected Snacks, CC BY-SA 4.0, via Wikimedia Commons.' },
   beaches: { src: '/img/hero/wb-banks-1280.webp', w: 1280, h: 960, alt: 'Banks Channel and the pier at Wrightsville Beach under a blue sky', credit: 'Photo: Gerry Dincher, CC BY-SA 2.0, via Wikimedia Commons.' },
   'kids-families': { src: '/img/hero-mobile/wb-ocean.webp', w: 960, h: 640, alt: 'The ocean at Wrightsville Beach', credit: 'Photo: DiscoA340, CC BY-SA 4.0, via Wikimedia Commons.' },
   running: { src: '/img/hero-mobile/cb-dunes.webp', w: 960, h: 720, alt: 'Dunes and beach grass at Carolina Beach', credit: 'Photo: Mx. Granger, CC0, via Wikimedia Commons.' },

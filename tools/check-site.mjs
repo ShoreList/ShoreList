@@ -25,6 +25,7 @@ for (const f of pages) {
   if (verificationFiles.has(f)) continue;
   const h = fs.readFileSync(f, 'utf8');
   if (/Cape Fear coast/i.test(h)) bad(`${f}: banned phrase "Cape Fear coast"`);
+  if (/Cape Fear/.test(h) && !/^shop\/books\.html$/.test(f) && !/^shop\/products\/(?:pirate-history-wilmington-cape-fear|war-history-wilmington-cape-fear|native-american-history-lower-cape-fear|african-american-history-wilmington-cape-fear|ghost-stories-wilmington-cape-fear|historic-mansions-architecture-wilmington-cape-fear|sports-history-wilmington-cape-fear|politics-power-historic-figures-wilmington-cape-fear|hurricanes-shipwrecks-disasters-wilmington-cape-fear|hollywood-east-wilmington-cape-fear)\.html$/.test(f)) bad(`${f}: banned phrase "Cape Fear"`);
   if (!/<title>[^<]+<\/title>/.test(h)) bad(`${f}: missing <title>`);
   if (!noindex.has(f) && !/name="description"/.test(h)) bad(`${f}: missing meta description`);
   if (!noindex.has(f) && !/rel="canonical"/.test(h)) bad(`${f}: missing canonical`);

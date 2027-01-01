@@ -14,7 +14,7 @@ for (const d of reg.destinations) {
   assert.equal(data.refreshCadence, 'twice-daily');
   const html = fs.readFileSync(`destinations/${d.slug}.html`, 'utf8');
   assert.match(html, new RegExp(d.name.replace(/&/g, '&amp;').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
-  assert.doesNotMatch(html, /Cape Fear coast/i);
+  assert.doesNotMatch(html, /Cape Fear/i);
   assert.doesNotMatch(html, /\u2013|\u2014/);
   assert.doesNotMatch(html, /\bAI\b/);
   if (d.status !== 'live') {

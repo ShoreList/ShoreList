@@ -79,7 +79,7 @@ ${body}
 </html>
 `;
   if (/[\u2013\u2014]/.test(html)) throw new Error('dash in ' + file);
-  if (/Cape Fear coast/i.test(html)) throw new Error('banned phrase in ' + file);
+  if (/Cape Fear/i.test(html)) throw new Error('banned phrase in ' + file);
   const words = html.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
   if (words < 1000) throw new Error(file + ' has ' + words + ' words');
   fs.writeFileSync(file, html);
@@ -96,7 +96,7 @@ page({
   items: ['Wilmington Riverwalk', 'History and Architecture Walking Tour', 'Caprice Bistro', 'Cloud 9 Rooftop Bar', 'Where to stay downtown'],
   faqs: [
     ['Where should I stay for a work trip in Wilmington?', 'Where to Stay says downtown is the easiest base for walking, restaurants, history, and a first visit. Hotel Ballast and Embassy Suites by Hilton Wilmington Riverfront are named there as riverfront examples, not rankings.'],
-    ['What can I do downtown without a ticket?', 'The Riverwalk runs along the Cape Fear River. The historic district sits a block inland. Hours for the Riverwalk were not listed on the city page checked December 3, 2026.'],
+    ['What can I do downtown without a ticket?', 'The Riverwalk runs along the river. The historic district sits a block inland. Hours for the Riverwalk were not listed on the city page checked December 3, 2026.'],
     ['Is there a short guided walk?', 'The History and Architecture Walking Tour is listed at $25, about 1 hour 40 minutes, and about 1.5 miles. It meets outside the Front Street Inn when a date is open.'],
     ['Where do I park downtown?', 'The where to stay page says city decks, and street meters Monday to Saturday, 9 a.m. to 6:30 p.m., free on Sundays. The parking guide has the current town rules.'],
     ['What if the evening is rainy?', 'Museums and historic houses are the indoor stops already listed on Things to Do. The North Carolina Aquarium at Fort Fisher is closed for renovation and is not an option.'],
@@ -104,7 +104,7 @@ page({
   ],
   body: `
 <h2>One free evening downtown</h2>
-<p>If the work day ends with an hour or two of light, start on the Riverwalk. The things to do page describes it as the boardwalk along the Cape Fear River, past restaurants, shops, and rooftop bars, with the battleship across the water. The city listing checked on December 3, 2026 places it from the foot of Nun Street to the Isabel Holmes Bridge. That page did not publish hours, so treat the walk as a public riverfront route and confirm any closure before you go.</p>
+<p>If the work day ends with an hour or two of light, start on the Riverwalk. The things to do page describes it as the boardwalk along the river, past restaurants, shops, and rooftop bars, with the battleship across the water. The city listing checked on December 3, 2026 places it from the foot of Nun Street to the Isabel Holmes Bridge. That page did not publish hours, so treat the walk as a public riverfront route and confirm any closure before you go.</p>
 <p>A block inland is the historic district. The same things to do page calls it one of the largest historic districts in the state. You do not need a ticket to walk the streets. If you want a guide, the History and Architecture Walking Tour is the short option already on the itinerary page: about 1 hour 40 minutes, about 1.5 miles, $25 a person, meeting outside the Front Street Inn, with free cancellation up to 24 hours before. Book only if a date is open.</p>
 <p>Battleship North Carolina sits across the river at 1 Battleship Road. The December 3 check lists it open daily 8:00 a.m. to 5:00 p.m., including federal holidays, and opening at noon on Christmas Day. A work evening may be too late for the ship. Use the morning or a half day instead, and plan two hours or more if you go aboard.</p>
 <h2>Dinner near downtown hotels</h2>
@@ -121,7 +121,7 @@ page({
 <p>Parking is not the same in every town. Downtown uses city decks, with street meters Monday to Saturday, 9 a.m. to 6:30 p.m., and free Sundays, as printed on Where to Stay and checked against city and town schedules on November 22, 2026. Wrightsville and Carolina Beach paid parking runs March 1 to October 31. Kure Beach paid parking runs March 15 to September 30. Read the sign at the space. The full rules are on the parking guide.</p>
 <p>Lee's Cut bridge on The Loop at Wrightsville Beach is closed for construction. Do not plan to walk, run, or ride the full Loop until it reopens.</p>
 <h2>If the evening turns rainy</h2>
-<p>Things to Do already points rainy days to museums and historic houses. Cape Fear Museum of History and Science, Bellamy Mansion, and the Burgwin-Wright House are on the December 3 check, with the hours those pages published. Cameron Art Museum is in south Wilmington, not downtown. The North Carolina Aquarium at Fort Fisher closed May 26, 2026 for a multi-year renovation and is not open to visitors.</p>
+<p>Things to Do already points rainy days to museums and historic houses. the Museum of History and Science, Bellamy Mansion, and the Burgwin-Wright House are on the December 3 check, with the hours those pages published. Cameron Art Museum is in south Wilmington, not downtown. The North Carolina Aquarium at Fort Fisher closed May 26, 2026 for a multi-year renovation and is not open to visitors.</p>
 <h2>Where to stay for work</h2>
 <p>Where to Stay says downtown is best for walkability, restaurants, nightlife, history, and a first visit. It names Hotel Ballast and Embassy Suites by Hilton Wilmington Riverfront as riverfront examples, plus boutique inns and bed and breakfasts in the historic district. Those names are examples, not rankings or endorsements. Midtown and the airport area are listed for value, road trips, and easier parking if the work site is not downtown. ShoreList does not book lodging.</p>
 <p>For the wider list of tours, start at <a href="/things-to-do">Things to do</a>. For tonight's public events, use <a href="/events">the events guide</a>. For food, use <a href="/shore-picks">Shore Picks</a>.</p>
@@ -147,7 +147,7 @@ page({
   body: `
 <h2>Use the 3-day itinerary</h2>
 <p>The itinerary page is the vacation spine. It is a three-day order of places ShoreList already guides, not a timed reservation. Day 1 is downtown. Day 2 is Wrightsville Beach. Day 3 is Carolina Beach and Kure Beach. Book a walking tour only if you want a guide. The other stops on that page are public places.</p>
-<p>Day 1 starts with the History and Architecture Walking Tour if a date is open. The tour record says it meets outside the Front Street Inn, lasts about 1 hour 40 minutes, covers about 1.5 miles, and costs $25 a person, with free cancellation up to 24 hours before. After that, the itinerary sends you to the Riverwalk, along the Cape Fear River, with the battleship across the water. Dinner is your choice. Shore Picks is the editorial list, not a booking.</p>
+<p>Day 1 starts with the History and Architecture Walking Tour if a date is open. The tour record says it meets outside the Front Street Inn, lasts about 1 hour 40 minutes, covers about 1.5 miles, and costs $25 a person, with free cancellation up to 24 hours before. After that, the itinerary sends you to the Riverwalk, along the river, with the battleship across the water. Dinner is your choice. Shore Picks is the editorial list, not a booking.</p>
 <p>In December, the itinerary also names Holiday Victorians by Candlelight, $20, with a reschedule or credit up to 24 hours before, not a refund. That walk is a December evening, not a year-round plan.</p>
 <h2>Day 2 at Wrightsville Beach</h2>
 <p>Wrightsville Beach is about 20 minutes east of downtown. The itinerary names the Wrightsville Beach fishing pier and Banks Channel as the landmarks on the Wrightsville pages. The things to do page describes clean water, surf breaks near the pier, and calmer sound-side paddling on Banks Channel. Masonboro Island is boat-only. The ferry and the paddle trail are on the Masonboro Island page.</p>
@@ -221,7 +221,7 @@ page({
   faqs: [
     ['Where is the full family listing?', 'The kids and families guide keeps the checked cards, hours, and source links. This page links there instead of copying every card.'],
     ['Is the aquarium open for kids?', 'No. The North Carolina Aquarium at Fort Fisher closed May 26, 2026 for a multi-year renovation and is not open to visitors.'],
-    ['What works on a rainy day?', 'The kids guide includes the Children\'s Museum of Wilmington, Cape Fear Museum, Battleship North Carolina, and Cameron Art Museum, with the hours those pages published.'],
+    ['What works on a rainy day?', 'The kids guide includes the Children\'s Museum of Wilmington, the history museum, Battleship North Carolina, and Cameron Art Museum, with the hours those pages published.'],
     ['Where are beach restrooms at Wrightsville?', 'The kids guide lists Wrightsville Beach Park restrooms open year-round, seven days a week, 7:00 a.m. to 9:00 p.m., and ADA accessible.'],
     ['Can we skate at Carolina Beach?', 'Boardwalk on Ice is listed with a season of November 27, 2026 through January 3, 2027. Session hours were not posted. VisitNC listed $15 for a 45-minute skate rental.'],
     ['Are there family events this weekend?', 'Use the weekend page. It says when no listing in that window is tagged Family, and it links back to the kids guide.'],
@@ -231,11 +231,11 @@ page({
 <h2>Top family picks already checked</h2>
 <p>The kids and families guide is the listing file. It includes museums, parks, and programs whose own pages were read on December 3, 2026. Hours appear only when that page published them. This hub names the stops a family is most likely to use and sends you to that guide for the full card.</p>
 <p>The Children\'s Museum of Wilmington is at 116 Orange Street. From Labor Day to Memorial Day the guide lists Tuesday through Saturday 9:00 a.m. to 5:00 p.m. and Sunday 1:00 to 5:00 p.m., with Monday closed. From Memorial Day to Labor Day, Mondays are also open 9:00 a.m. to 5:00 p.m. It is closed Easter, Thanksgiving, Christmas Eve, and Christmas Day.</p>
-<p>Battleship North Carolina is at 1 Battleship Road, open daily 8:00 a.m. to 5:00 p.m., including federal holidays, and open at noon on Christmas Day. The things to do page says to plan two hours or more. Cape Fear Museum of History and Science is at 230 Grace Street, Monday through Saturday 9:00 a.m. to 5:00 p.m. and Sunday 1:00 to 5:00 p.m., with the holiday closures named on the guide.</p>
+<p>Battleship North Carolina is at 1 Battleship Road, open daily 8:00 a.m. to 5:00 p.m., including federal holidays, and open at noon on Christmas Day. The things to do page says to plan two hours or more. the Museum of History and Science is at 230 Grace Street, Monday through Saturday 9:00 a.m. to 5:00 p.m. and Sunday 1:00 to 5:00 p.m., with the holiday closures named on the guide.</p>
 <p>Cameron Art Museum is at 3201 South 17th Street. The guide says children of all ages are welcome and must be supervised by an adult, strollers are allowed, ages 5 and under are free, and ages 6 to 17 are $6 plus tax and service fee. Hours on that check are Tuesday through Sunday 10:00 a.m. to 5:00 p.m., with Wednesday and Thursday open until 9:00 p.m.</p>
 <p>Airlie Gardens is at 300 Airlie Road. The guide lists 9:00 a.m. to 5:00 p.m., last admission 4:30 p.m., closed Mondays in January and February, and closed December 24 to 27. Buildings, restrooms, and most pathways are listed as wheelchair and stroller accessible. Pets are not permitted. The Shore Picks family activities page is a separate editorial list. Use it for the nine family activities published there, and do not treat this hub as a copy of those cards.</p>
 <h2>Rainy day with kids</h2>
-<p>On a wet day, start with the indoor cards: the Children\'s Museum, Cape Fear Museum, the battleship if the weather still allows the outdoor decks, and Cameron Art Museum. Halyburton Park and Nature Center is listed with December through February hours of Monday through Saturday 11:00 a.m. to 4:00 p.m. The guide also names programs there, including Little Explorers for ages 2 to 5 and Free Friday Bird Hikes for ages 6 and up. Confirm the current program on the park page.</p>
+<p>On a wet day, start with the indoor cards: the Children\'s Museum, the history museum, the battleship if the weather still allows the outdoor decks, and Cameron Art Museum. Halyburton Park and Nature Center is listed with December through February hours of Monday through Saturday 11:00 a.m. to 4:00 p.m. The guide also names programs there, including Little Explorers for ages 2 to 5 and Free Friday Bird Hikes for ages 6 and up. Confirm the current program on the park page.</p>
 <p>The things to do FAQ already says museums, historic house tours, and film location tours work in bad weather. A film tour depends on the operator\'s schedule. Check that page before you promise a child a set visit.</p>
 <h2>Beach day with kids and facilities</h2>
 <p>Wrightsville Beach Park, at 9 Bob Sawyer Drive, is listed with public restrooms open year-round, seven days a week, 7:00 a.m. to 9:00 p.m., and ADA accessible. Carolina Beach Lake Park is at 400 Lake Park Boulevard South. The guide says hours were not listed. Kure Beach Ocean Front Park and Pavilion is at 105 Atlantic Avenue, and hours were not listed there either. Do not invent restroom hours for those two parks.</p>
@@ -245,7 +245,7 @@ page({
 <p>Boardwalk on Ice at the Carolina Beach Boardwalk is listed with a season of November 27, 2026 through January 3, 2027. Session hours were not posted on the VisitNC listing. That listing gave $15 for a 45-minute skate rental. After January 3, do not assume the rink is still up.</p>
 <p>Airlie Gardens is closed Mondays in January and February. The winter page is the colder-weather plan for the rest of the visit. The weekend page says when no event in the current Friday to Sunday window is tagged Family.</p>
 <h2>Parks with posted hours</h2>
-<p>Ogden Park is listed 8:00 a.m. to 10:00 p.m. Long Leaf Park is listed 8:00 a.m. to 10:00 p.m., and the county park-features page lists an inclusive playground. Cape Fear Museum Park is listed dawn to dusk. The New Hanover County Arboretum says children under 16 must be accompanied by an adult, and leashed dogs are allowed. Greenfield Lake path closures from the December 28 update still apply, so do not plan a lake loop on the closed path.</p>
+<p>Ogden Park is listed 8:00 a.m. to 10:00 p.m. Long Leaf Park is listed 8:00 a.m. to 10:00 p.m., and the county park-features page lists an inclusive playground. the history museum Park is listed dawn to dusk. The New Hanover County Arboretum says children under 16 must be accompanied by an adult, and leashed dogs are allowed. Greenfield Lake path closures from the December 28 update still apply, so do not plan a lake loop on the closed path.</p>
 <p>The full cards, filters, and source links stay on <a href="/guide/kids-families">the kids and families guide</a>. The nine Shore Picks family activities stay on <a href="/shore-picks-2026/family-activities-wilmington">the family activities page</a>. This hub keeps both pages and links to them, because each one still has listings the other does not.</p>
 `,
 });

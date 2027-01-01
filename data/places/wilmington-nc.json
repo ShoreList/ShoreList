@@ -474,9 +474,9 @@
    "source": "directory"
   },
   {
-   "id": "cape-fear-museum-of-history-and-science",
+   "id": "museum-of-history-and-science",
    "kind": "experience",
-   "name": "Cape Fear Museum of History and Science",
+   "name": "Museum of History and Science",
    "area": "Downtown Wilmington",
    "categories": [
     "museums"
@@ -583,9 +583,9 @@
    "source": "directory"
   },
   {
-   "id": "cape-fear-riverboats",
+   "id": "henrietta-riverboat",
    "kind": "experience",
-   "name": "Cape Fear Riverboats",
+   "name": "Henrietta riverboat",
    "area": "Downtown Wilmington",
    "categories": [
     "river-cruises",
@@ -716,7 +716,7 @@
    "categories": [
     "sailboat-rides"
    ],
-   "blurb": "Two-hour private or public sailing adventures on the Cape Fear River.",
+   "blurb": "Two-hour private or public sailing adventures on the river.",
    "website": "https://ravensnestsailing.com",
    "source": "directory"
   },
@@ -847,9 +847,9 @@
    "source": "directory"
   },
   {
-   "id": "cape-fear-paddleboarding",
+   "id": "wrightsville-beach-paddleboarding",
    "kind": "experience",
-   "name": "Cape Fear Paddleboarding",
+   "name": "Wrightsville Beach paddleboarding",
    "area": "Wrightsville Beach",
    "categories": [
     "paddleboard"

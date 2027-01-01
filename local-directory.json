@@ -112,7 +112,7 @@
   "i": "battleshipnc"
  },
  {
-  "n": "Cape Fear Museum of History and Science",
+  "n": "Museum of History and Science",
   "t": "Downtown Wilmington",
   "c": [
    "museums"
@@ -210,7 +210,7 @@
   "i": "fort_fisher_shs"
  },
  {
-  "n": "Cape Fear Riverboats",
+  "n": "Henrietta riverboat",
   "t": "Downtown Wilmington",
   "c": [
    "river-cruises",
@@ -329,7 +329,7 @@
   "c": [
    "sailboat-rides"
   ],
-  "d": "Two-hour private or public sailing adventures on the Cape Fear River.",
+  "d": "Two-hour private or public sailing adventures on the river.",
   "w": "ravensnestsailing.com",
   "f": "ravensnestsailingco",
   "i": "ravensnestsailingco"
@@ -445,7 +445,7 @@
   "p": "888-598-3257"
  },
  {
-  "n": "Cape Fear Paddleboarding",
+  "n": "Wrightsville Beach paddleboarding",
   "t": "Wrightsville Beach",
   "c": [
    "paddleboard"

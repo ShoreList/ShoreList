@@ -364,7 +364,7 @@
       "owner": "NCDOT DriveNC",
       "host": "",
       "watchUrl": "https://www.drivenc.gov/cctv",
-      "blurb": "Traveler cameras, including the Cape Fear Memorial Bridge and the Isabel Holmes Bridge, stay on DriveNC. ShoreList does not copy the stills."
+      "blurb": "Traveler cameras, including the Memorial Bridge and the Isabel Holmes Bridge, stay on DriveNC. ShoreList does not copy the stills."
     },
     {
       "id": "webcoos-masonboro",
@@ -386,7 +386,7 @@
       "owner": "WRAL",
       "host": "",
       "watchUrl": "https://www.wral.com/video/wilmington-live-webcam/",
-      "blurb": "WRAL describes this camera as sitting atop the Hilton Wilmington Riverside, looking over the Cape Fear River, the Memorial Bridge and the riverfront. It opens on WRAL."
+      "blurb": "WRAL describes this camera as sitting atop the Hilton Wilmington Riverside, looking over the river, the Memorial Bridge and the riverfront. It opens on WRAL."
     },
     {
       "id": "explore-frying-pan",
@@ -397,7 +397,7 @@
       "owner": "explore.org",
       "host": "",
       "watchUrl": "https://explore.org/",
-      "blurb": "Offshore tower cams, about 34 miles seaward of Cape Fear by the owner's description. Not a beach cam, and not played here."
+      "blurb": "Offshore tower cams, about 34 miles seaward of Wilmington by the owner's description. Not a beach cam, and not played here."
     },
     {
       "id": "oiwr",
