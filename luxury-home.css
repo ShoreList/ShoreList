@@ -46,6 +46,7 @@ a{color:inherit}
 .guide-card h3{margin:0 0 8px}
 .guide-card span{color:#304355;line-height:1.5}
 .gift-band{display:grid;gap:18px;margin-top:28px;padding:22px;background:#fff;border:1px solid rgba(14,31,51,.1)}
+#shop-showcase:has([data-shop="cards"][aria-selected="true"]) .gift-band{display:none}
 .gift-band img{width:100%;max-width:420px;height:auto;object-fit:cover}
 [data-shop-panel="cards"] .merch img{height:auto;max-height:280px;object-fit:cover}
 
