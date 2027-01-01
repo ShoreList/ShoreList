@@ -245,9 +245,10 @@ function page(i) {
   // The December 8 order-by date has passed. Through Dec 25 the row points to the gift card. After Dec 25 shop-promo.js sets data-xmas="off" and the row hides.
   const FREE_SHIP = 75;
   const maker = makerOf(i);
+  const digitalFormat = Array.isArray(i.facts) && i.facts.find((f) => Array.isArray(f) && f[0] === 'Format' && f[1]);
   const shipRows = i.digital
     ? [
-      ['Format', 'EPUB ebook for phones, tablets and e-readers, plus a print-ready 6x9 PDF (102 pages).'],
+      ['Format', digitalFormat ? String(digitalFormat[1]) : 'EPUB ebook for phones, tablets and e-readers, plus a print-ready 6x9 PDF (102 pages).'],
       ['Delivery', 'Digital download after checkout. Nothing ships.'],
       ['Returns', 'If a file is broken or not as described, email <a href="mailto:rj@shorelist.net">rj@shorelist.net</a> within 14 days and we will fix it or refund it.'],
     ]

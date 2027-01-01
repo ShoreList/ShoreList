@@ -131,10 +131,17 @@ function page(spec) {
   if (meta.length > 155) throw new Error(spec.slug + ' meta ' + meta.length);
   if (spec.title.length > 60) throw new Error(spec.slug + ' title ' + spec.title.length);
 
+  const bookable = next.length > 0;
+  const future = upcoming(tour);
+  const taxCents = Math.round(tour.priceCents * 0.07);
+  const total = ((tour.priceCents + taxCents) / 100).toFixed(2);
+  const nextLabel = bookable ? nice(next[0].date) + ', ' + next[0].slot : '';
   const dateRows = next.length
-    ? next.map((d) => '<li><time datetime="' + slotIso(d.date, d.slot) + '">' + esc(nice(d.date)) + ', ' + esc(d.slot) + '</time> <a class="tour-book" href="' + book + '">Book</a></li>').join('')
-    : '<li>No upcoming date is listed on the tour record.</li>';
-  const april = spec.returnsApril ? '<p class="tour-april" role="status">Returns in April. <a href="/waitlist">Join the waitlist</a> if you want a note before those dates.</p>' : '';
+    ? next.map((d) => '<li><time datetime="' + slotIso(d.date, d.slot) + '">' + esc(nice(d.date)) + ', ' + esc(d.slot) + '</time></li>').join('')
+    : '<li>No upcoming date is listed.</li>';
+  const april = !bookable
+    ? '<p class="tour-april" role="status">' + (spec.returnsApril ? 'Returns in April. ' : 'No date is open right now. ') + '<a class="tour-book" href="/waitlist">Join the waitlist</a>' + (spec.id === 'wwt-candlelight' ? '. The history walk is running: <a href="/tours/history-architecture-walking-tour">History and Architecture Walking Tour</a>.' : '.') + '</p>'
+    : '';
 
   const tourImage = 'https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat2-walking-tours_1200x630_crop_center.jpg';
   const events = spec.returnsApril && !dates.length ? [] : dates.map((d) => ({
@@ -154,6 +161,7 @@ function page(spec) {
     organizer: { '@type': 'Organization', name: brand, ...(providerUrl ? { url: providerUrl } : {}) },
     offers: { '@type': 'Offer', price: price.toFixed(2), priceCurrency: 'USD', availability: 'https://schema.org/InStock', url },
   }));
+  const offerAvailability = bookable ? 'https://schema.org/InStock' : (future.length ? 'https://schema.org/PreOrder' : '');
   const series = events.length ? [{
     '@type': 'EventSeries',
     name: tour.name,
@@ -169,6 +177,14 @@ function page(spec) {
     subEvent: events,
   }] : [];
 
+  const faqLd = {
+    '@type': 'FAQPage',
+    mainEntity: faqs(spec, tour, dur, price, age, family, ((tour.priceCents + Math.round(tour.priceCents * 0.07)) / 100).toFixed(2)).map((pair) => ({
+      '@type': 'Question',
+      name: pair[0],
+      acceptedAnswer: { '@type': 'Answer', text: pair[1].replace(/<[^>]+>/g, '') },
+    })),
+  };
   const graph = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -180,9 +196,18 @@ function page(spec) {
         url,
         provider: { '@type': 'Organization', name: brand, ...(providerUrl ? { url: providerUrl } : {}) },
         itinerary: { '@type': 'ItemList', itemListElement: spec.places.map((name, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Place', name } })) },
-        offers: { '@type': 'Offer', price: price.toFixed(2), priceCurrency: 'USD', availability: 'https://schema.org/InStock', url },
+        ...(offerAvailability ? { offers: { '@type': 'Offer', price: price.toFixed(2), priceCurrency: 'USD', availability: offerAvailability, url } } : {}),
+        seller: { '@type': 'Organization', '@id': 'https://shorelist.net/#org', name: 'ShoreList', url: 'https://shorelist.net/' },
       },
       ...series,
+      faqLd,
+      {
+        '@type': 'Organization',
+        '@id': 'https://shorelist.net/#org',
+        name: 'ShoreList',
+        url: 'https://shorelist.net/',
+        sameAs: ['https://www.instagram.com/shorelist', 'https://www.tiktok.com/@shorelist'],
+      },
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
@@ -203,38 +228,57 @@ function page(spec) {
     : { src: 'https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat2-walking-tours_1200x630_crop_center.jpg', alt: 'The Wilmington Riverwalk along the Cape Fear River in downtown Wilmington' };
   const xmas = spec.id === 'wwt-candlelight' ? ' The December holiday calendar is on <a href="/wilmington-christmas-events-2026">Wilmington Christmas events 2026</a>.' : '';
 
+  const miles = /1\.5/.test(tour.description + ' ' + (tour.tags || []).join(' ')) ? 'About 1.5 miles' : '';
+  const drinks = /drink/i.test(tour.note + ' ' + tour.description);
+  const included = ['The guided walk'];
+  if (/LED candle/i.test(tour.note)) included.push('LED candles');
+  if (/\$5/.test(tour.note + tour.description)) included.push('A $5 donation to the Carolina Beach Mural Project');
+  const notIncluded = [];
+  if (drinks) notIncluded.push('Drinks');
+  notIncluded.push('Parking');
+  const guideLinks = spec.town === 'beach'
+    ? '<a href="/guides#guide-beach-day-field-guide">The Beach Day Field Guide</a>'
+    : '<a href="/guides#guide-wilmington-in-three-days">Wilmington in Three Days</a> and <a href="/guides#guide-wilmington-on-screen">Wilmington on Screen</a>';
+  const faqItems = faqs(spec, tour, dur, price, age, family, total);
   const body = `
+<section class="tour-book-panel" id="tour-book" aria-labelledby="tour-book-h">
+  <h2 id="tour-book-h">${bookable ? 'Check dates and book' : 'Join the waitlist'}</h2>
+  <p class="tour-price">$${price} per person</p>
+  <p class="tour-total">$${total} total with 7% NC sales tax</p>
+  <p class="tour-next">${bookable ? 'Next date: ' + esc(nextLabel) : 'No date is open right now.'}</p>
+  ${bookable ? '<button type="button" class="tour-book" data-tour-book>Check dates and book</button><div id="tour-book-form"></div>' : april}
+</section>
 <p class="tour-sum">${esc(tour.description)}</p>
 <ul class="tour-facts">
-  <li>Price: $${price} per person, from the ShoreList tour record</li>
-  <li>Duration: ${esc(dur ? cap(dur) : 'Listed on the booking calendar')}</li>
+  <li>Duration: ${esc(dur ? cap(dur) : 'Listed with each date')}</li>
+  ${miles ? '<li>Distance: ' + miles + '</li>' : ''}
+  <li>Group size: up to ${esc(String(tour.capacity || 20))} guests</li>
+  <li>Minimum age: ${age ? esc(age) : (family ? 'Family friendly. No minimum age is listed.' : 'No minimum age is listed.')}</li>
   <li>Meeting point: ${esc(meeting(tour))}</li>
+  <li>What to bring: comfortable shoes, water in warm months, and sun protection. This walk is outdoors.</li>
+  <li>Cancellation: ${esc(tour.note)}</li>
 </ul>
-${april}
 <h2>Next dates</h2>
-<p>These are the next times on the ShoreList tour record, checked ${esc(nice(TODAY))}. The booking calendar is the same checkout used on the walking tours page.</p>
+<p>Checked ${esc(nice(TODAY))}. The calendar below uses the same checkout as the walking tours page.</p>
 <ul class="tour-dates">${dateRows}</ul>
-${moreDates ? '<p>Later times on the same record include ' + esc(moreDates) + '.</p>' : ''}
-<h2>What you'll see</h2>
-${see(tour, spec)}
+${moreDates ? '<p>Later times include ' + esc(moreDates) + '.</p>' : ''}
+<h2>The route</h2>
+<p>Places named for this walk: ${spec.places.map((p) => esc(p)).join('; ')}.</p>
+<h2>Included</h2>
+<ul>${included.map((x) => '<li>' + esc(x) + '</li>').join('')}</ul>
+<h2>Not included</h2>
+<ul>${notIncluded.map((x) => '<li>' + esc(x) + '</li>').join('')}</ul>
 ${extra(spec, tour, price, dur)}
-<h2>Good to know</h2>
-<ul>
-  <li>${age ? 'Age: ' + esc(age) + '.' : (family ? 'The tour record marks this walk family friendly. No minimum age is printed.' : 'No age minimum is printed on this tour record.')}</li>
-  <li>${/drink/i.test(tour.note + tour.description) ? 'Drinks are not included.' : 'No drink stop is listed on this tour.'}</li>
-  <li>Accessibility: the tour record does not describe step-free access, seating, or a restroom stop.</li>
-  <li>What to wear: the walking tour notes on ShoreList say comfortable shoes, water in the warm months, and sun protection. This walk is outdoors.</li>
-</ul>
-<h2>Cancellation</h2>
-<p>${esc(tour.note)}</p>
 <h2>About your guide</h2>
-<p>Amanda Leese hosts this walk. ShoreList lists her as a Founding Partner. Downtown walks are run as Wilmington Walking Tours. Carolina Beach walks are run as Carolina Beach Tours. ${providerUrl ? 'The operator site is <a href="' + providerUrl + '" rel="noopener">wilmington-tours.com</a>.' : 'Carolina Beach Tours is booked on ShoreList. A separate operator website is not listed on this record.'} You book on ShoreList, and the price on this page is the price in the tour record.</p>
+<p>Amanda Leese hosts this walk. ShoreList lists her as a Founding Partner. Downtown walks are run as Wilmington Walking Tours. Carolina Beach walks are run as Carolina Beach Tours. ${providerUrl ? 'The operator site is <a href="' + providerUrl + '" rel="noopener">wilmington-tours.com</a>.' : 'Carolina Beach Tours is booked on ShoreList.'} You book on ShoreList.</p>
 <h2>Questions</h2>
-${faqs(spec, tour, dur, price, age, family)}
+${faqItems.map((pair) => '<details class="tour-faq"><summary>' + esc(pair[0]) + '</summary><p>' + pair[1] + '</p></details>').join('')}
+<h2>Keep exploring on your own</h2>
+<p>${guideLinks}.</p>
 <h2>Related</h2>
 <p>More walks, and the town page for ${townLink}.${xmas}</p>
 <ul>${related}</ul>
-<p class="tour-check">Checked ${esc(nice(TODAY))} against the ShoreList tour record for ${esc(brand)}.</p>`;
+<p class="tour-check">Checked ${esc(nice(TODAY))}.</p>`;
 
   const html = `<!DOCTYPE html>
 <html lang="en">
@@ -271,7 +315,7 @@ ${faqs(spec, tour, dur, price, age, family)}
 <script src="/site-header.js" data-sl-src="/site-header.js" defer></script>
 <script type="application/ld+json">${JSON.stringify(graph).replace(/</g, '\\u003c')}</script>
 </head>
-<body class="ev-page">
+<body class="ev-page"${bookable ? ' data-tour-page="' + spec.id + '"' : ''}>
 <a class="skip-link" href="#main">Skip to content</a>
 <nav class="ev-nav" aria-label="Primary"><a class="nav-logo" href="/" aria-label="ShoreList home">Shore<span>List</span></a><div class="nav-right"><a href="/things-to-do">Things to do</a><a href="/things-to-do/walking-tours">Walking tours</a><a href="/events/this-weekend">This weekend</a><a href="/events">Events</a></div></nav>
 <main id="main">
@@ -287,6 +331,7 @@ ${body}
 ${shopStrip(spec)}
 </main>
 <footer class="ev-foot"><div>&copy; 2026 ShoreList LLC</div><div><a href="/events">Events</a><a href="/events/this-weekend">This weekend</a><a href="/things-to-do/walking-tours">Walking tours</a><a href="/wilmington-nc-parking">Parking</a><a href="/legal">Privacy &amp; Terms</a></div></footer>
+${bookable ? '<div class="tour-book-bar" id="tour-book-bar" hidden><span>$' + price + ' per person</span><button type="button" class="tour-book" data-tour-book>Check dates and book</button></div><script>window.__CAT="walking-tours";</script><script src="/attrib.js" defer></script><script src="/category-app.js" defer></script>' : ''}
 <script src="/shop-analytics.js" data-ga-id="G-EN91RH3PZV" defer></script>
 </body>
 </html>`;
@@ -317,33 +362,40 @@ function shopStrip(spec) {
 
 function extra(spec, tour, price, dur) {
   if (spec.id === 'wwt-happyhour') {
-    return '<p>The record describes this as the same 1.5 mile stroll as the History and Architecture walk, with three stops at local watering holes: a start, a middle, and a finish. It does not name the bars. It is about 2 hours and 15 minutes, $' + price + ' per person, for ages 21 and over. Drinks are not included. The group minimum on the record is 4 people, and the capacity is ' + tour.capacity + '. The listed times are December 27, December 30, and January 2, each at 4:00 PM. A cancellation outside of 72 hours is refundable. Inside that window the record does not promise a refund.</p>';
+    return '<p>This is the same 1.5 mile stroll as the History and Architecture walk, with a start, a middle, and a finish at local watering holes. The bars are not named in advance. It is about 2 hours and 15 minutes, $' + price + ' per person, for ages 21 and over. Drinks are not included. The group minimum is 4 people, and the capacity is ' + tour.capacity + '. A cancellation outside of 72 hours is refundable.</p>';
   }
   if (spec.id === 'cbt-divebar') {
-    return '<p>The record calls this a seasonal walk and says dates are listed as they are released. The dates on the record now start in April: April 2, April 9, and April 16, 2027, each at 6:00 PM. Until then the page says the tour returns in April. It is about 2 hours and 15 minutes, $' + price + ' per person, ages 21 and over, capacity ' + tour.capacity + '. Drinks are not included. The meeting point is confirmed with the booking, not printed as a street address. The places named in the description are the Silver Dollar and The Fat Pelican, and stops can vary. A cancellation up to 24 hours before is refundable. The group minimum on the record is 4 people.</p>';
+    return '<p>This is a seasonal walk. Dates start in April: April 2, April 9, and April 16, 2027, each at 6:00 PM. Until then the walk returns in April. It is about 2 hours and 15 minutes, $' + price + ' per person, ages 21 and over, capacity ' + tour.capacity + '. Drinks are not included. The meeting point is confirmed with the booking. The places named are the Silver Dollar and The Fat Pelican, and stops can vary. A cancellation up to 24 hours before is refundable. The group minimum is 4 people.</p>';
   }
-  return '<p>The price on the record is $' + price + ' per person. ' + (dur ? 'The walk runs ' + esc(dur) + '.' : 'The length is printed on each date.') + ' Capacity on the record is ' + tour.capacity + '. Book through the walking tours checkout, which uses this same tour id.</p>';
+  return '<p>The price is $' + price + ' per person. ' + (dur ? 'The walk runs ' + esc(dur) + '.' : 'The length is listed with each date.') + ' Capacity is ' + tour.capacity + '.</p>';
 }
 function meeting(tour) {
   const n = tour.note || '';
   const m = n.match(/Meet[^.]+/i) || n.match(/Meeting place[^.]+/i) || n.match(/Meeting point[^.]+/i);
-  return m ? m[0].replace(/\.$/, '') : 'The tour record does not name a street corner. The booking note says the meeting point is confirmed with your booking.';
+  return m ? m[0].replace(/\.$/, '') : 'The meeting point is confirmed with your booking.';
 }
 function see(tour, spec) {
   const bits = tour.description.split(/(?<=\.)\s+/).filter(Boolean).map((s) => '<p>' + esc(s) + '</p>').join('');
   const stops = spec.places.map((p) => esc(p)).join('; ');
   return bits + '<p>Places named on this record: ' + stops + '. A place is listed only when the tour description or the meeting note names it.</p>';
 }
-function faqs(spec, tour, dur, price, age, family) {
-  const route = /1\.5 miles|1\.5-mile/i.test(tour.description) ? 'The route is about 1.5 miles.' : 'The record does not print a distance.';
-  const q = [
-    ['How long is it?', (dur ? 'The tour record lists ' + dur + '.' : 'The length is printed on each date.') + ' ' + route + ' The price is $' + price + ' per person. Times on the next dates are the times in the schedule rules, and the full calendar is the booking form on the walking tours page.'],
-    ['Where do I park?', 'ShoreList does not assign a lot to this walk. Downtown decks and the beach town lots are on the <a href="/wilmington-nc-parking">Wilmington parking guide</a>. Each town sets its own hours and rates, so use that guide and the town page before you leave the car.'],
-    ['Can kids come?', age ? 'This tour is ' + age + '. ' + (/drink/i.test(tour.note) ? 'Drinks are not included, and the record says you can come for the history even when a stop is a bar.' : 'The age line is the one printed on the tour record.') : (family ? 'The record marks the walk family friendly and does not print a minimum age. It is outdoors for the length listed above.' : 'No minimum age is printed on this tour record. It is an outdoor walk, so use the duration and the weather note to decide.')],
-    ['What if the weather turns?', esc(tour.note)],
-    ['What is not included?', /drink/i.test(tour.note + tour.description) ? 'Drinks are not included. The ticket is the guided walk at $' + price + ' per person. Tax is added at checkout on the walking tours page, the same way the other ShoreList tours are booked.' : 'The ticket is the guided walk at $' + price + ' per person. The record does not list gear, food, or a drink as included. Tax is added at checkout.'],
+function weatherAnswer(tour) {
+  const note = tour.note || '';
+  if (/drizzle|storm|weather|temperature/i.test(note)) {
+    const hit = note.split(/(?<=\.)\s+/).find((s) => /drizzle|storm|weather|temperature/i.test(s));
+    return (hit || note).replace(/\.$/, '') + '.';
+  }
+  return 'This walk does not list a separate weather rule. Check the booking note before you go, and confirm the meeting point with your booking.';
+}
+function faqs(spec, tour, dur, price, age, family, total) {
+  const route = /1\.5 miles|1\.5-mile/i.test(tour.description + ' ' + (tour.tags || []).join(' ')) ? 'The route is about 1.5 miles.' : '';
+  return [
+    ['What if the weather turns?', esc(weatherAnswer(tour))],
+    ['How long is it?', (dur ? 'It runs ' + dur + '.' : 'The length is listed with each date.') + (route ? ' ' + route : '') + ' The price is $' + price + ' per person, $' + total + ' total with 7% NC sales tax.'],
+    ['Where do I park?', 'ShoreList does not assign a lot to this walk. Downtown decks and the beach town lots are on the <a href="/wilmington-nc-parking">Wilmington parking guide</a>. Each town sets its own hours and rates, so check that guide before you leave the car.'],
+    ['Can kids come?', age ? 'This tour is ' + age + '.' + (/drink/i.test(tour.note) ? ' Drinks are not included.' : '') : (family ? 'This walk is marked family friendly. No minimum age is listed. It is outdoors for the length listed above.' : 'No minimum age is listed. It is an outdoor walk, so use the duration and the weather note to decide.')],
+    ['What is not included?', /drink/i.test(tour.note + tour.description) ? 'Drinks are not included. The ticket is the guided walk at $' + price + ' per person. The total with 7% NC sales tax is $' + total + '.' : 'The ticket is the guided walk at $' + price + ' per person. Gear, food, and drinks are not listed as included. The total with 7% NC sales tax is $' + total + '.'],
   ];
-  return q.map(([a, b]) => '<h3>' + esc(a) + '</h3><p>' + b + '</p>').join('');
 }
 function metaOf(spec, tour, dur, price) {
   const miles = /1\.5/.test(tour.description) ? 'about 1.5 miles' : 'the published route';

@@ -2,6 +2,15 @@
 
 > ShoreList is a hyperlocal booking marketplace for tours and experiences in Wilmington, North Carolina and the nearby beaches (Wrightsville Beach, Carolina Beach, Kure Beach). It also runs a coastal Carolina apparel and beach goods shop.
 
+## Bookable walking tours
+- [Walking tours](https://shorelist.net/things-to-do/walking-tours): the six walks ShoreList books or waitlists
+- [History and Architecture Walking Tour](https://shorelist.net/tours/history-architecture-walking-tour): $25 per person, about 1 hour 40 minutes, running
+- [Historic Happy Hour Tour](https://shorelist.net/tours/historic-happy-hour-tour): $30 per person, about 2 hours 15 minutes, ages 21 and over, running
+- [Speakeasy Walking Tour](https://shorelist.net/tours/speakeasy-walking-tour): $30 per person, about 2.5 hours, ages 21 and over, running
+- [Holiday Victorians by Candlelight](https://shorelist.net/tours/holiday-victorians-by-candlelight): $20 per person, about 1.5 hours, no date open, waitlist
+- [Carolina Beach History and Mural Tour](https://shorelist.net/tours/carolina-beach-mural-tour): $30 per person, about 1.5 hours, running
+- [Carolina Beach Dive Bar Tour](https://shorelist.net/tours/carolina-beach-dive-bar-tour): $30 per person, about 2 hours 15 minutes, ages 21 and over, returns in April, waitlist
+
 ## Key pages
 - [Things to do in Wilmington, NC and the beaches](https://shorelist.net/things-to-do): hub for all 23 activity categories, each with its own guide page at /things-to-do/<category>
 - [Trip planning guide](https://shorelist.net/plan-your-trip): when to visit, where to stay, distances between downtown and the beaches, a three-day itinerary and FAQs
