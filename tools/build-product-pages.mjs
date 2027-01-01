@@ -165,13 +165,14 @@ function page(i) {
     'beach-house': ['Gear and Home is the second ShoreList store, beside ShoreList Originals: unbranded pieces for a house near the water and a day at the beach, from throws, pillows and baskets to Turkish towels and beach totes, picked by ShoreList. Each piece comes from an independent maker or supplier, ships directly from them and checks out in the same bag as your ShoreList Originals.', HOUSE_URL, 'Shop Gear and Home'],
   }[town];
   const townOf = (x) => /wrightsville/i.test(x.name + x.shelf) ? 'wrightsville-beach' : /carolina beach/i.test(x.name) ? 'carolina-beach' : /kure/i.test(x.name) ? 'kure-beach' : 'wilmington';
-  // ST8 / MN4: 2 to 4 same-town pairings, different product types first.
+  // ST8 / MN4: 4 same-town or same-category pairings, different product types first.
   const pool = i.house ? house.filter((x) => x.id !== i.id) : items.filter((x) => x !== i && handleOf(x.url) && townOf(x) === town);
+  const fallbackPool = i.house ? [] : items.filter((x) => x !== i && handleOf(x.url) && townOf(x) !== town);
   const related = i.house
-    ? [...pool.filter((x) => x.room === i.room), ...pool.filter((x) => x.room !== i.room)].slice(0, 3)
-    : [...pool.filter((x) => x.type !== i.type), ...pool.filter((x) => x.type === i.type)].slice(0, 3);
+    ? [...pool.filter((x) => x.room === i.room), ...pool.filter((x) => x.room !== i.room)].slice(0, 4)
+    : [...pool.filter((x) => x.type !== i.type), ...pool.filter((x) => x.type === i.type), ...fallbackPool].slice(0, 4);
   const relatedHtml = related.length >= 2
-    ? `<h2 class="pp-h">Pairs with</h2><ul class="pp-rel">${related.map((x) => `<li><a href="/shop/products/${handleOf(x.url)}"><img src="${esc(sized(x.img, 320))}" alt="${esc(plain(x.alt || x.name))}"${i.house ? lookAttr(x) : ''} width="160" height="200" loading="lazy" decoding="async"/><span>${esc(plain(x.name))}</span><b>${x.from ? 'From $' : '$'}${money(Number(x.price))}</b></a></li>`).join('')}</ul>`
+    ? `<h2 class="pp-h">Pairs well with</h2><ul class="pp-rel">${related.map((x) => `<li><a href="/shop/products/${handleOf(x.url)}"><img src="${esc(sized(x.img, 320))}" alt="${esc(plain(x.alt || x.name))}"${i.house ? lookAttr(x) : ''} width="160" height="200" loading="lazy" decoding="async"/><span>${esc(plain(x.name))}</span><b>${x.from ? 'From $' : '$'}${money(Number(x.price))}</b></a></li>`).join('')}</ul>`
     : '';
   // MN4: gift sets at a set discount (Shopify automatic discounts, see shop-sets.json).
   // Pair rows (pair: true) are the 2-item 10% discounts. They stay off the primary set so a 15% or 12% set is not replaced.
@@ -348,8 +349,9 @@ ${aiNote}
 ${price >= FREE_SHIP && !i.digital ? '<p class="pp-free">Free US shipping</p>\n' : ''}${i.meta ? `<p class="pp-lede">${esc(plain(i.meta))}</p>` : ''}
 <div class="pp-pick" data-slbag-pick data-handle="${esc(handle)}" data-name="${esc(plain(i.name))}" data-img="${esc(i.img)}">
 ${optionHtml}
-${pairAboveButton ? `<div class="pp-pair">${pairHtml}</div>\n` : ''}<p><a class="nav-book buy" href="${esc(buy)}" data-handle="${esc(handle)}" rel="noopener">${esc(buyLabel)}</a></p>
+${/\b(crewneck|tee|t-shirt|hoodie|sweatshirt|quarter-zip|poncho|cover-up)\b/i.test(i.name || '') ? '<p class="pp-sizeguide"><a href="/size-guide">View size guide and measurements</a></p>\n' : ''}${pairAboveButton ? `<div class="pp-pair">${pairHtml}</div>\n` : ''}<p><a class="nav-book buy" href="${esc(buy)}" data-handle="${esc(handle)}" rel="noopener">${esc(buyLabel)}</a></p>
 </div>
+<ul class="pp-trust" aria-label="Checkout, shipping and returns"><li>Secure Shopify checkout</li><li>${i.digital ? 'Instant EPUB &amp; PDF download' : (price >= FREE_SHIP ? 'Free US shipping included' : 'Free US shipping $75+')}</li><li><a href="/shipping-returns">${i.digital ? '14-day file guarantee' : '30-day damage/misprint replacement'}</a></li></ul>
 ${shipHtml}
 ${factHtml}
 <p class="pp-help">Questions? Email <a href="mailto:rj@shorelist.net">rj@shorelist.net</a>. See <a href="/shipping-returns">delivery and returns</a>.</p>

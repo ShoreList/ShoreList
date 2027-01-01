@@ -288,6 +288,7 @@ body.shop #top #featured{margin-top:0}
  body.shop #top .hero-img.shop-coast-image{width:min(calc(100% - 28px),320px);height:auto!important;min-height:0!important;max-height:none!important;margin:0 auto 8px}
  body.shop #top .shop-coast-image picture{border-radius:11px}
 }
+.cat-tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:14px}.cat-tile{display:flex;flex-direction:column;justify-content:space-between;gap:6px;padding:16px 14px;background:#fff;border:1px solid rgba(14,31,51,.14);border-radius:4px;text-decoration:none;color:#0E1F33;transition:border-color .15s,transform .15s}.cat-tile:hover{border-color:#0E1F33;transform:translateY(-1px)}.cat-tile b{font-family:'Libre Caslon Text',Georgia,serif;font-weight:400;font-size:1rem;line-height:1.25}.cat-tile span{font-size:.8rem;line-height:1.4;color:#355265}@media(max-width:960px){.cat-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:560px){.cat-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <!--HOME-CSS:start--><style id="home-css" data-site-navigation-styles>
 /* Cinematic hero + widgets. Loaded after shorelist.css. */
@@ -1446,6 +1447,15 @@ body.shop #gift-card{scroll-margin-top:76px}
 
 <main id="main">
   <div class="wrap">
+    <section class="sec" id="categories" aria-labelledby="catH"><div class="sec-h"><h2 id="catH">Shop by category</h2></div>
+      <div class="cat-tiles">
+        <a class="cat-tile" href="/shop/beach-gear"><b>Towels</b><span>Cabana stripe and Turkish cotton beach towels</span></a>
+        <a class="cat-tile" href="/shop/beach-day-essentials"><b>Chairs &amp; Shade</b><span>Reclining chairs, umbrellas and beach tents</span></a>
+        <a class="cat-tile" href="/shop?type=hats#results"><b>Hats</b><span>Embroidered corduroy caps, rope hats and beanies</span></a>
+        <a class="cat-tile" href="/shop/apparel"><b>Apparel</b><span>Coastal crewnecks, tees and embroidered fleece</span></a>
+        <a class="cat-tile" href="/shop/home-decor"><b>Home</b><span>Rope baskets, throws, trays and coastal decor</span></a>
+        <a class="cat-tile" href="/shop/books"><b>Books</b><span>Wilmington &amp; the Beaches digital history guides</span></a>
+      </div></section>
     <header class="store-head" id="originals"><div class="shop-rule" aria-hidden="true"><i></i><i></i><i></i></div><p class="store-kick">Our own designs</p><h2>ShoreList Originals</h2><p>Beach names and landmarks, stitched or printed after you order. Gear and Home, farther down, is unbranded and chosen for the house and the beach.</p></header>
     <section class="sec" id="collections" aria-labelledby="collH"><div class="sec-h"><h2 id="collH">Originals collections</h2></div>
 <!--SHOP-STATIC:collections-->
