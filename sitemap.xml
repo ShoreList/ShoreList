@@ -57,13 +57,13 @@
   <url><loc>https://shorelist.net/shop/beach-gear</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://shorelist.net/shop/bags</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://shorelist.net/shop/gifts</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://shorelist.net/shop/christmas</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://shorelist.net/shop/azalea-festival</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://shorelist.net/shop/summer</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://shorelist.net/shop/gear-and-gifts</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://shorelist.net/shop/coastal-home-decor</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://shorelist.net/shop/winter-gear</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://shorelist.net/shop/surf</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://shorelist.net/shop/collections/gifts-under-50</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <!-- shop-categories:end -->
   <url><loc>https://shorelist.net/planner</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://shorelist.net/map</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
@@ -129,9 +129,7 @@
   <url><loc>https://shorelist.net/shop/products/the-pelican-embroidered-crewneck-carolina-beach</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://shorelist.net/shop/products/the-pelican-corduroy-cap-carolina-beach</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://shorelist.net/shop/products/the-pelican-cuffed-beanie-carolina-beach</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shorelist.net/shop/products/carolina-beach-lifeguard-stand-printed-garment-dyed-tee</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://shorelist.net/shop/products/brown-pelican-carolina-coast-printed-garment-dyed-tee</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shorelist.net/shop/products/kure-beach-lifeguard-stand-printed-garment-dyed-tee</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://shorelist.net/shop/products/airlie-oak-framed-art-print-wrightsville-beach-and-wilmington</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://shorelist.net/shop/products/airlie-oak-wilmington-all-over-print-tote-bag</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://shorelist.net/shop/products/airlie-oak-wilmington-printed-garment-dyed-tee</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -167,7 +165,6 @@
   <url><loc>https://shorelist.net/shop/products/wrightsville-beach-sailfish-framed-art-print</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://shorelist.net/shop/products/wrightsville-beach-sea-oats-framed-art-print</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://shorelist.net/shop/products/sea-oats-carolina-coast-insulated-stainless-tumbler-20-oz</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shorelist.net/shop/products/banks-channel-sunset-sail-crewneck</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://shorelist.net/shop/products/the-blue-crab-corduroy-cap-kure-beach</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://shorelist.net/shop/products/daymark-cuffed-beanie-wrightsville-beach</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://shorelist.net/shop/products/the-blue-crab-cuffed-beanie-kure-beach</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -184,7 +181,6 @@
   <url><loc>https://shorelist.net/shop/products/hurricanes-shipwrecks-disasters-wilmington-cape-fear</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://shorelist.net/shop/products/wilmington-beaches-boating-fishing-almanac-2027</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://shorelist.net/shop/products/wilmington-beaches-coastal-field-guide-2027</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://shorelist.net/shop/products/ultimate-wilmington-christmas-guide-2026</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://shorelist.net/shop/products/ultimate-wilmington-new-years-guide-2026-27</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://shorelist.net/shop/products/the-blue-crab-rope-cap-kure-beach</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://shorelist.net/shop/products/oversized-striped-turkish-beach-towel</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>

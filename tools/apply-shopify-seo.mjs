@@ -62,7 +62,6 @@ const collectionFiles = {
   'shop/carolina-beach.html': 'carolina-beach-apparel-gifts',
   'shop/kure-beach.html': 'kure-beach-apparel-gifts',
   'shop/wilmington.html': 'wilmington-nc-ilm-apparel-gifts',
-  'shop/christmas.html': 'wilmington-nc-christmas-gifts-2026',
   'shop/azalea-festival.html': 'azalea-festival',
   'shop/gear-and-gifts.html': 'gear-and-gifts',
   'shop/summer.html': 'summer',
@@ -221,10 +220,10 @@ window.addEventListener('load',function(){
 </header>
 <section id="events-feed" aria-label="Gifts under $50">
 <div class="ef-in"><div class="tp-in gg-wide">
-<nav class="gg-jump" aria-label="Shop categories"><p class="gg-jump-row"><span>Categories</span><a href="/shop/christmas">Christmas</a><a href="/shop/collections/gifts-under-50" aria-current="page">Under $50</a><a href="/shop/wrightsville-beach">Wrightsville Beach</a><a href="/shop/carolina-beach">Carolina Beach</a><a href="/shop/kure-beach">Kure Beach</a><a href="/shop/wilmington">Wilmington</a></p></nav>
+<nav class="gg-jump" aria-label="Shop categories"><p class="gg-jump-row"><span>Categories</span><a href="/shop/gifts">Gifts</a><a href="/shop/collections/gifts-under-50" aria-current="page">Under $50</a><a href="/shop/wrightsville-beach">Wrightsville Beach</a><a href="/shop/carolina-beach">Carolina Beach</a><a href="/shop/kure-beach">Kure Beach</a><a href="/shop/wilmington">Wilmington</a></p></nav>
 <p class="tp-note">${GIFTS.length} pieces from ShoreList Originals. Prices are before shipping and tax.</p>
 <section class="gg-sec" id="gifts" aria-labelledby="gifts-h"><h2 id="gifts-h">The collection</h2><ul class="gg-grid">${cards.join('')}</ul></section>
-<section class="gg-sec" id="more" aria-labelledby="gifts-more-h"><h2 id="gifts-more-h">More from the shop</h2><p>See every piece on the <a href="/shop">ShoreList shop</a>, or the <a href="/shop/christmas">Christmas</a> page for the rest of the holiday list.</p></section>
+<section class="gg-sec" id="more" aria-labelledby="gifts-more-h"><h2 id="gifts-more-h">More from the shop</h2><p>See every piece on the <a href="/shop">ShoreList shop</a>, or the <a href="/shop/gifts">gifts</a> shelf.</p></section>
 </div></div></section>
 </main>
 <footer class="ev-foot"><div>&copy; 2026 ShoreList LLC &middot; Wilmington, NC &amp; the Beaches</div><div><a href="/shop">Shop</a><a href="/gift-guide">Gift guide</a><a href="/shipping-returns">Shipping &amp; Returns</a><a href="/legal">Privacy &amp; Terms</a></div></footer>

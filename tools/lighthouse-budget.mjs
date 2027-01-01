@@ -18,7 +18,7 @@ const PAGES = [
   ['/wilmington-weather.html', { performance: 90, accessibility: 95, 'best-practices': 90, seo: 100 }],
   ['/planner.html', { performance: 90, accessibility: 95, 'best-practices': 90, seo: 100 }],
   // A shop product page (where purchases start) and the gift pages: each scored 75 to 93 before their layout fixes.
-  ['/shop/products/banks-channel-sunset-sail-crewneck.html', { performance: 90, accessibility: 98, 'best-practices': 90, seo: 100 }],
+  ['/shop/products/the-sloop-embroidered-crewneck-wrightsville-beach.html', { performance: 90, accessibility: 98, 'best-practices': 90, seo: 100 }],
   ['/holiday-gift-guide.html', { performance: 90, accessibility: 98, 'best-practices': 90, seo: 100 }],
   ['/prints.html', { performance: 90, accessibility: 98, 'best-practices': 90, seo: 100 }],
   ['/gift-finder.html', { performance: 90, accessibility: 98, 'best-practices': 90, seo: 100 }],

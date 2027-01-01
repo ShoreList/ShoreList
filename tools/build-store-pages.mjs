@@ -249,7 +249,7 @@ const sections = [
   { id: 'under-50', h: '$25 to $50', group: 'price', band: [25, 50], p: 'The sweet spot for a coworker, a host or a Secret Santa.',
     ids: ['daymark-cuffed-beanie-wrightsville-beach', 'the-pelican-corduroy-cap-carolina-beach', 'kure-beach-sea-turtle-printed-canvas-tote', 'brown-pelican-carolina-coast-printed-garment-dyed-tee'] },
   { id: 'under-100', h: '$50 to $100', group: 'price', band: [50, 100], p: 'A crewneck they will wear every winter, or a framed print.',
-    ids: ['the-pelican-embroidered-crewneck-carolina-beach', 'carolina-beach-brown-pelican-framed-art-print', 'kure-beach-sea-turtle-printed-crewneck-sweatshirt', 'banks-channel-sunset-sail-crewneck'] },
+    ids: ['the-pelican-embroidered-crewneck-carolina-beach', 'carolina-beach-brown-pelican-framed-art-print', 'kure-beach-sea-turtle-printed-crewneck-sweatshirt', 'the-sloop-embroidered-crewneck-wrightsville-beach'] },
   { id: 'over-100', h: '$100 and up', group: 'price', band: [100, Infinity], p: 'The bigger gifts still in the shop.',
     ids: [] },
 ];
