@@ -115,6 +115,7 @@ a{color:inherit}
 .lx-foot nav{display:flex;flex-direction:column;align-items:flex-start}
 .lx-foot p{line-height:1.55;color:rgba(244,241,234,.75);max-width:28rem}
 .lx-foot .lx-logo{color:var(--sail)}
+.lx-foot .lx-logo span{color:var(--sand)}
 .lx-foot-bot{max-width:1120px;margin:36px auto 0;padding-top:16px;border-top:1px solid rgba(244,241,234,.12);font-size:.85rem;color:rgba(244,241,234,.7)}
 .cc-fab,.cc,.snd,.lux-dock,.sp-fab{display:none!important}
 body:not(.past-hero) .cpal,body:not(.past-hero) .cpal-launch{display:none!important}
