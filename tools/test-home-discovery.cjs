@@ -197,7 +197,7 @@ test('Native fallback, real suggestion links and revenue CTAs remain', () => {
 });
 test('Existing product imagery and shared knowledge engine remain external to the repair', () => {
   assert.match(html, /src="\/coastal-knowledge\.js"|'\/coastal-knowledge\.js'/);
-  assert.match(html, /\/img\/hero\/wb-banks-1920\.webp/);
+  assert.match(html, /\/img\/hero\/wb-golden-1920\.webp/);
 });
 test('Homepage shop photos ask Shopify for sized copies, not 2048px originals', () => {
   const merch = (html.match(/<a class="merch"[^>]*><img [^>]*>/g) || []).filter((t) => t.includes("cdn.shopify.com"));
@@ -210,17 +210,17 @@ test('Homepage shop photos ask Shopify for sized copies, not 2048px originals', 
   assert.match(html, /class="tile-photo" src="[^"]*180126218099143496_2048_1200x\.jpg\?v=1795318122&amp;width=640"/);
 });
 
-test('Homepage hero is a real, credited Wrightsville Beach photo', () => {
+test('Homepage hero is a real Wrightsville Beach photo', () => {
   assert.ok(!html.includes('hero-coastal'), 'old prepared scene is gone');
   assert.ok(!/prepared for ShoreList/i.test(html), 'no generic scene credit');
-  assert.match(html, /class="hero-photo"[^>]*srcset="\/img\/hero\/wb-banks-1280\.webp 1280w, \/img\/hero\/wb-banks-1920\.webp 1920w"/);
-  assert.match(html, /rel="preload" as="image" type="image\/webp"[^>]*wb-banks/);
-  assert.match(html, /class="hero-photo"[^>]*alt="Banks Channel at Wrightsville Beach/);
-  assert.match(html, /class="lux-credit">[^<]*Photo: <a href="https:\/\/commons\.wikimedia\.org\/wiki\/File:Banks_Channel_\(24123830773\)\.jpg"/);
-  assert.match(html, /creativecommons\.org\/licenses\/by-sa\/2\.0\//);
-  assert.match(html, /og:image" content="https:\/\/shorelist\.net\/assets\/hero\/home-wb-aerial-og-1200\.jpg"/);
+  assert.match(html, /class="hero-photo"[^>]*srcset="\/img\/hero\/wb-golden-1280\.webp 1280w, \/img\/hero\/wb-golden-1920\.webp 1920w, \/img\/hero\/wb-golden-2560\.webp 2560w"/);
+  assert.match(html, /rel="preload" as="image" type="image\/avif"[^>]*wb-golden/);
+  assert.match(html, /class="hero-photo"[^>]*alt="Surf rolling onto the sand at Wrightsville Beach/);
+  assert.match(html, /<h1>Wilmington on the Atlantic<\/h1>/);
+  assert.ok(!html.includes('lux-credit'), 'hero credit stays off the first screen');
+  assert.match(html, /og:image" content="https:\/\/shorelist\.net\/img\/hero\/wb-golden-og-1200\.jpg"/);
   const fs = require('fs'), path = require('path');
-  for (const f of ['img/hero/wb-banks-1280.webp','img/hero/wb-banks-1920.webp','img/hero-mobile/wb-banks.webp']) {
+  for (const f of ['img/hero/wb-golden-1280.webp','img/hero/wb-golden-1920.webp','img/hero/wb-golden-2560.webp','img/hero/wb-golden-1920.avif','img/hero-mobile/wb-golden-mobile-780.webp','img/hero-mobile/wb-golden-mobile-780.avif']) {
     assert.ok(fs.existsSync(path.join(__dirname, '..', f)), f);
   }
   assert.match(html, /id="deck-status" role="status" aria-live="polite" aria-atomic="true"/);
