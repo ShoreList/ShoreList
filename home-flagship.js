@@ -137,7 +137,7 @@
     if (window.ShoreWX && window.ShoreWX.get) {
       window.ShoreWX.get(0).then(function (x) {
         if (!x || x.temp == null) return;
-        writeChipStamp(new Date(x.at || Date.now()).toISOString());
+        writeChipStamp(new Date().toISOString());
       }).catch(function () {});
     } else if (n < 50) setTimeout(function () { waitWx(n + 1); }, 400);
   })(0);
