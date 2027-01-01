@@ -5,7 +5,7 @@
 // as every other ShoreList shop piece. The fallback link opens the Shopify product page if the picker cannot load.
 // Face photo: ShoreList's own shore photo (img/shop/credits.txt), leveled and cropped to a card shape.
 export const GIFT_HANDLE = 'shorelist-gift-card';
-export const GIFT_CATS = ['christmas', 'gear-and-gifts'];
+export const GIFT_CATS = ['gear-and-gifts'];
 const IMG = {
   avif: '/img/shop/shorelist-gift-card-480-e8e80673.avif 480w, /img/shop/shorelist-gift-card-960-5d792725.avif 960w',
   webp: '/img/shop/shorelist-gift-card-480-2f240377.webp 480w, /img/shop/shorelist-gift-card-960-98a92fb2.webp 960w',

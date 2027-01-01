@@ -79,17 +79,6 @@ export const CATEGORIES = [
     faq: [],
   },
   {
-    id: 'christmas', name: 'Christmas', short: 'Christmas',
-    title: 'Coastal Christmas Gifts from Wilmington NC | ShoreList',
-    desc: 'Coastal Christmas gifts from Wilmington NC and Wrightsville Beach: embroidered crewnecks, a beanie, framed prints and the Airlie Oak throw pillow.',
-    h1: 'Coastal Christmas <em>gifts</em>',
-    lede: 'Coastal Christmas gifts from Wilmington NC and the beaches: embroidered crewnecks and beanies for winter on the coast, and framed prints for the wall.',
-    orderBy: true,
-    ids: ['the-sloop-embroidered-crewneck-wrightsville-beach', 'banks-channel-sunset-sail-crewneck', 'the-pelican-embroidered-crewneck-carolina-beach', 'the-pelican-cuffed-beanie-carolina-beach', 'airlie-oak-framed-art-print-wrightsville-beach-and-wilmington', 'wrightsville-beach-sailfish-framed-art-print', 'airlie-oak-wilmington-throw-pillow'],
-    about: 'Every piece here is in the shop today at its current price. An embroidered crewneck or a framed print is the place to start.',
-    faq: [['What is a good coastal Christmas gift from Wilmington NC?', 'For someone who loves the coast, an embroidered crewneck or a framed print of Wrightsville Beach and Wilmington is the gift. The Airlie Oak throw pillow is the smaller one for the house.']],
-  },
-  {
     id: 'new-year', name: 'New Year', short: 'New Year',
     title: 'New Year Coastal Apparel, Wilmington NC | ShoreList',
     desc: 'New Year coastal apparel and gifts from ShoreList in Wilmington NC: pieces for a first-of-the-year walk on Wrightsville Beach, Carolina Beach and Kure Beach.',

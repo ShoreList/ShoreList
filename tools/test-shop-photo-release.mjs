@@ -160,17 +160,14 @@ test('only scored, approved evidence for both exact images passes', () => {
 // photo until a matching lookbook passes review.
 // Draft products taken off the shop on 2026-12-13 are no longer in this hold list.
 const STUDIO_FIRST_HOLDS = new Set([
-  'banks-channel-sunset-sail-crewneck',
   'daymark-cuffed-beanie-wrightsville-beach',
   'wrightsville-beach-sailfish-printed-crewneck-sweatshirt',
   'carolina-beach-lifeguard-stand-embroidered-crewneck-sweatshirt',
   'the-pelican-embroidered-crewneck-carolina-beach',
   'the-pelican-corduroy-cap-carolina-beach',
   'the-pelican-cuffed-beanie-carolina-beach',
-  'carolina-beach-lifeguard-stand-printed-garment-dyed-tee',
   'brown-pelican-carolina-coast-printed-garment-dyed-tee',
   'the-blue-crab-embroidered-crewneck-kure-beach',
-  'kure-beach-lifeguard-stand-printed-garment-dyed-tee',
   'airlie-oak-framed-art-print-wrightsville-beach-and-wilmington',
   'airlie-oak-wilmington-printed-garment-dyed-tee',
   'azalea-wilmington-printed-garment-dyed-tee',

@@ -1868,6 +1868,67 @@
   to = "/shop/harbor-goods.html"
   status = 200
 
+# Drafted on Shopify 2027-01-01. Old product URLs go to the shelf that still sells the closest pieces.
+[[redirects]]
+  from = "/shop/products/banks-channel-sunset-sail-crewneck"
+  to = "/shop/apparel"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/banks-channel-sunset-sail-crewneck.html"
+  to = "/shop/apparel"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/kure-beach-lifeguard-stand-printed-garment-dyed-tee"
+  to = "/shop/apparel"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/kure-beach-lifeguard-stand-printed-garment-dyed-tee.html"
+  to = "/shop/apparel"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/carolina-beach-lifeguard-stand-printed-garment-dyed-tee"
+  to = "/shop/apparel"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/carolina-beach-lifeguard-stand-printed-garment-dyed-tee.html"
+  to = "/shop/apparel"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/ultimate-wilmington-christmas-guide-2026"
+  to = "/shop/books"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/products/ultimate-wilmington-christmas-guide-2026.html"
+  to = "/shop/books"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/christmas"
+  to = "/shop/gifts"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop/christmas.html"
+  to = "/shop/gifts"
+  status = 301
+  force = true
+
 # The old Fourthwall collection URL and its former generic redirect target.
 [[redirects]]
   from = "/shop/fourthwall"
