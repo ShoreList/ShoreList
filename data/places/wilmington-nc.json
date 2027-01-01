@@ -474,9 +474,9 @@
    "source": "directory"
   },
   {
-   "id": "cape-fear-museum-of-history-and-science",
+   "id": "museum-of-history-and-science",
    "kind": "experience",
-   "name": "the Museum of History and Science",
+   "name": "Museum of History and Science",
    "area": "Downtown Wilmington",
    "categories": [
     "museums"
@@ -583,9 +583,9 @@
    "source": "directory"
   },
   {
-   "id": "cape-fear-riverboats",
+   "id": "henrietta-riverboat",
    "kind": "experience",
-   "name": "the Henrietta riverboat",
+   "name": "Henrietta riverboat",
    "area": "Downtown Wilmington",
    "categories": [
     "river-cruises",
@@ -847,9 +847,9 @@
    "source": "directory"
   },
   {
-   "id": "cape-fear-paddleboarding",
+   "id": "wrightsville-beach-paddleboarding",
    "kind": "experience",
-   "name": "Wilmington Paddleboarding",
+   "name": "Wrightsville Beach paddleboarding",
    "area": "Wrightsville Beach",
    "categories": [
     "paddleboard"
