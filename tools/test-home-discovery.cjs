@@ -190,7 +190,7 @@ test('Requested results move into reading position without animated scrolling', 
 test('Native fallback, real suggestion links and revenue CTAs remain', () => {
   assert.match(html, /id="deck-ask" action="\/planner" method="get"/);
   assert.match(html, /class="btn-shop" href="\/shop"/);
-  assert.match(html, /class="btn-plan" href="#book"/);
+  assert.match(html, /class="btn-plan(?: sr)?" href="#book"/);
   assert.match(html, /href="\/shop#gift-card"/);
   assert.match(html, /href="\/wilmington-weather" data-deck=/);
   assert.ok(!html.includes('Ask Wilmington anything'));
