@@ -300,8 +300,9 @@ body.home .sl-directory[open]>.sl-directory-toggle{background:#F4F1EA;color:#0E1
   .launch-tile small{font-size:.72rem}
   .sales-row{grid-template-columns:1fr 1fr}
   .today-strip{padding-left:16px;padding-right:16px}
-  .home-dock{display:flex;position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;justify-content:space-around;gap:2px;padding:8px 6px;border:1px solid rgba(217,199,163,.38);border-radius:20px;background:rgba(14,31,51,.9);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 12px 32px rgba(8,20,36,.3)}
-  .home-dock a,.home-dock button{flex:1;min-width:0;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;background:transparent;color:#F4F1EA;text-decoration:none;font:500 .64rem/1.1 'DM Sans',system-ui,sans-serif;letter-spacing:.02em}
+  .home-dock{display:flex;position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:50;justify-content:space-around;gap:2px;padding:8px 6px 10px;border:1px solid rgba(217,199,163,.38);border-radius:20px;background:rgba(14,31,51,.94);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 12px 32px rgba(8,20,36,.3)}
+  .home-dock a,.home-dock button{flex:1;min-width:0;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:0;background:transparent;color:#F4F1EA;text-decoration:none;font:500 .75rem/1.15 'DM Sans',system-ui,sans-serif;letter-spacing:.01em}
+  .home-dock span{display:block;color:#F4F1EA;font-size:.75rem;line-height:1.15;opacity:1}
   .home-dock svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6}
   body.home{padding-bottom:0;background:#0E1F33}
   body.home main,body.home .band,body.home .today-strip,body.home .coast-chips{background:#F4F1EA}
@@ -528,11 +529,11 @@ nav.sl-hdr.shop-nav.sl-directory-header>.sl-tools{margin-left:0}
   <p class="band-k">Start here</p>
   <h2 class="band-h" id="launch-h">Wilmington, close at hand</h2>
   <div class="launch-grid" id="home-launch">
-    <a class="launch-tile" href="/events"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-ghost-tours_640x.webp" alt="Evening streets used for Wilmington ghost tours" width="640" height="400" loading="lazy" decoding="async"/><span><b>Tonight</b><small data-badge="tonight">Wilmington</small></span></a>
+    <a class="launch-tile" href="/events"><img src="/img/home/wilm-river-card.webp" alt="The Cape Fear River at sunset in Wilmington, with the memorial bridge and the battleship" width="960" height="600" loading="lazy" decoding="async"/><span><b>Tonight</b><small data-badge="tonight">Wilmington</small></span></a>
     <a class="launch-tile" href="/events/this-weekend"><img src="/img/home/wb-sunrise-card.webp" alt="Sunrise surf at Wrightsville Beach" width="960" height="600" loading="lazy" decoding="async"/><span><b>This Weekend</b><small data-badge="weekend">Weekend list</small></span></a>
-    <a class="launch-tile" href="/things-to-do"><img src="/img/home/wilm-front-card.webp" alt="The Wilmington riverfront and downtown buildings from the Cape Fear River" width="960" height="600" loading="lazy" decoding="async"/><span><b>Things to Do</b><small>Local plans</small></span></a>
+    <a class="launch-tile" href="/things-to-do"><img src="/img/home/cb-harbor-card.webp" alt="Kayakers on the water at Carolina Beach Harbor" width="960" height="600" loading="lazy" decoding="async"/><span><b>Things to Do</b><small>Local plans</small></span></a>
     <a class="launch-tile" href="/beaches"><img src="/img/home/wb-sunset-card.webp" alt="Sunset wash and beach houses at Wrightsville Beach" width="960" height="600" loading="lazy" decoding="async"/><span><b>Beaches</b><small data-badge="beach">Conditions</small></span></a>
-    <a class="launch-tile" href="/things-to-do/walking-tours"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-walking-tours_640x.webp" alt="A walking tour on a Wilmington street" width="640" height="400" loading="lazy" decoding="async"/><span><b>Tours</b><small>Book a walk</small></span></a>
+    <a class="launch-tile" href="/things-to-do/walking-tours"><img src="/img/home/wilm-front-card.webp" alt="The Wilmington riverfront and downtown buildings from the Cape Fear River" width="960" height="600" loading="lazy" decoding="async"/><span><b>Tours</b><small>Book a walk</small></span></a>
     <a class="launch-tile" href="/shop"><img src="/img/home/kure-dock-card.webp" alt="The Kure Beach pier and Atlantic surf from above" width="960" height="600" loading="lazy" decoding="async"/><span><b>Shop</b><small>Coastal goods</small></span></a>
     <a class="launch-tile" href="/shop#gift-card"><img src="/img/shop/shorelist-gift-card-960-98a92fb2.webp" alt="The ShoreList Gift Card, waves under a peach and lavender sky" width="960" height="605" loading="lazy" decoding="async"/><span><b>Gift Cards</b><small>$25 to $200</small></span></a>
     <a class="launch-tile" href="/guides"><img src="/img/home/wilm-river-card.webp" alt="The Cape Fear River at sunset in Wilmington, with the memorial bridge in the distance" width="960" height="600" loading="lazy" decoding="async"/><span><b>$14 Guides</b><small>Field guides</small></span></a>
@@ -543,7 +544,7 @@ nav.sl-hdr.shop-nav.sl-directory-header>.sl-tools{margin-left:0}
   <p class="band-k">Pick a plan</p>
   <div class="pick-cards">
     <div class="pick-card">
-      <img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-ghost-tours_640x.webp" alt="Evening streets used for Wilmington ghost tours" width="640" height="400" loading="lazy" decoding="async"/>
+      <img src="/img/home/wilm-river-card.webp" alt="The Cape Fear River at sunset in Wilmington, with the memorial bridge and the battleship" width="960" height="600" loading="lazy" decoding="async"/>
       <h2 class="band-h" id="pick-h">Choose a plan for tonight</h2>
       <div class="pick-row" role="group" aria-label="Tonight vibe">
         <button type="button" data-vibe="quiet">Quiet dinner</button>
@@ -741,7 +742,7 @@ window.addEventListener('scroll',function(){_nav.classList.toggle('scrolled',win
 <script data-sl-src="/coastal-pal.js"></script>
 <script>
 (function () {
-  var srcs = ['/coastal-knowledge.js', '/beachwx.js', '/hero-deck.js', '/coast-home.js', '/coastal-pal.js', '/home-flagship.js'];
+  var srcs = ['/coastal-knowledge.js', '/beachwx.js', '/hero-deck.js', '/coast-home.js', '/coastal-pal.js', '/today-open.js', '/home-flagship.js'];
   function load() {
     srcs.forEach(function (src) {
       if (document.querySelector('script[src="' + src + '"]')) return;

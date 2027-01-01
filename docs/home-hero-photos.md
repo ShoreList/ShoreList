@@ -49,9 +49,9 @@ These cards use real frames. Unsplash and Pexels licenses allow commercial use a
 
 - `img/home/wb-sunset-card.webp`: Avery Cocozziello, Wrightsville Beach sunset. https://unsplash.com/photos/silhouette-of-building-on-beach-during-sunset-5TcfiFPnQfw
 - `img/home/wb-sunrise-card.webp`: Avery Cocozziello, Wrightsville Beach spring sunrise. https://unsplash.com/photos/ocean-waves-crashing-on-shore-during-daytime-6EzEQUMF2h4
-- `img/home/wilm-front-card.webp`: Mark Stebnicki, aerial of the Wilmington riverfront. Location field: Wilmington, United States. Pexels License. https://www.pexels.com/photo/aerial-view-of-wilmington-riverfront-skyline-36029477/
-- `img/home/wilm-river-card.webp`: Mark Stebnicki, battleship and river at sunset. Location field: Wilmington, United States. The frame shows the Cape Fear Memorial Bridge and the battleship. Pexels License. https://www.pexels.com/photo/battleship-and-river-at-sunset-36029491/
-- `img/home/cb-harbor-card.webp`: Mark Stebnicki, kayakers at Carolina Beach Harbor. Location field: Carolina Beach, NC, United States. Pexels License. https://www.pexels.com/photo/people-kayaking-near-the-harbor-7410216/
+- `img/home/wilm-front-card.webp`: Mark Stebnicki, aerial of the Wilmington riverfront. Location field: Wilmington, United States. Pexels License. https://www.pexels.com/photo/aerial-view-of-wilmington-riverfront-skyline-36029477/ Used on the Things to Do tile and the Tours tile.
+- `img/home/wilm-river-card.webp`: Mark Stebnicki, battleship and river at sunset. Location field: Wilmington, United States. The frame shows the Cape Fear Memorial Bridge and the battleship. Pexels License. https://www.pexels.com/photo/battleship-and-river-at-sunset-36029491/ Used on the Tonight tile and the tonight plan card.
+- `img/home/cb-harbor-card.webp`: Mark Stebnicki, kayakers at Carolina Beach Harbor. Location field: Carolina Beach, NC, United States. Pexels License. https://www.pexels.com/photo/people-kayaking-near-the-harbor-7410216/ Used on the Things to Do tile.
 - `img/home/kure-pier-card.webp` and `img/home/kure-dock-card.webp`: Gene Gallin, aerial of Kure Beach Pier. Location field: Kure Beach Pier, Atlantic Avenue, Kure Beach, NC, USA. Unsplash License. https://unsplash.com/photos/an-aerial-view-of-a-beach-with-a-pier-in-the-background-VWHWRvYRz68
 
 ## Also checked

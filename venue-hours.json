@@ -1,0 +1,38 @@
+{
+  "checked": "2027-01-01",
+  "note": "Hours used by the homepage Today strip. A venue is featured for today only when this file says it is open. Holiday closures override weekly hours.",
+  "venues": [
+    {
+      "name": "Cameron Art Museum",
+      "match": ["Cameron Art Museum"],
+      "source": "https://cameronartmuseum.org/plan-your-visit",
+      "closedWeekdays": [1],
+      "closedHolidays": ["new-years-day", "independence-day", "thanksgiving", "christmas-eve", "christmas"],
+      "week": {
+        "0": ["10:00", "17:00"],
+        "2": ["10:00", "17:00"],
+        "3": ["10:00", "21:00"],
+        "4": ["10:00", "21:00"],
+        "5": ["10:00", "17:00"],
+        "6": ["10:00", "17:00"]
+      }
+    },
+    {
+      "name": "Discovery Bay at Independence Mall",
+      "match": ["Discovery Bay"],
+      "source": "https://ncaquariums.com/discovery-bay",
+      "closedWeekdays": [],
+      "closedHolidays": [],
+      "holidayHoursNote": "The Discovery Bay page lists regular hours and does not publish a New Year's Day closure.",
+      "week": {
+        "0": ["12:00", "18:00"],
+        "1": ["10:00", "20:00"],
+        "2": ["10:00", "20:00"],
+        "3": ["10:00", "20:00"],
+        "4": ["10:00", "20:00"],
+        "5": ["10:00", "20:00"],
+        "6": ["10:00", "20:00"]
+      }
+    }
+  ]
+}

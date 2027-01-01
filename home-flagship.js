@@ -192,12 +192,31 @@
     var list = (events || []).slice(0, limit || 4);
     target.innerHTML = list.length ? list.map(eventCard).join('') : '<p class="lede">No dated listing is on the ShoreList calendar for this window. Open the events page for the full list.</p>';
   }
-  fetch('/events-data.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : { events: [] }; }).then(function (data) {
+  function nowMinET() {
+    try {
+      var parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
+      var hour = 0, minute = 0;
+      parts.forEach(function (p) { if (p.type === 'hour') hour = +p.value; if (p.type === 'minute') minute = +p.value; });
+      return hour * 60 + minute;
+    } catch (e) { return 0; }
+  }
+  function loadTodayFeed() {
+    return Promise.all([
+      fetch('/events-data.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : { events: [] }; }),
+      fetch('/venue-hours.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : { venues: [] }; })
+    ]).then(function (pair) { return { events: pair[0].events || [], hours: pair[1] || { venues: [] } }; });
+  }
+  function openOn(feed, day) {
+    if (window.ShoreToday && window.ShoreToday.openToday) return window.ShoreToday.openToday(feed.events, feed.hours, day, day === todayET() ? nowMinET() : null);
+    return (feed.events || []).filter(function (e) {
+      if (!e || !e.title || !e.start || !(e.start <= day && (e.end || e.start) >= day)) return false;
+      if (e.start !== (e.end || e.start) || /hours/i.test(String(e.sched || ''))) return false;
+      return true;
+    });
+  }
+  loadTodayFeed().then(function (feed) {
     var today = todayET();
-    var events = data.events || [];
-    function on(day) {
-      return events.filter(function (e) { return e && e.title && e.start && e.start <= day && (e.end || e.start) >= day; });
-    }
+    function on(day) { return openOn(feed, day); }
     var tonight = on(today);
     fillEvents(d.getElementById('tonight-list'), tonight, 4);
     var tonightCard = d.getElementById('tonight-card');
@@ -257,23 +276,41 @@
 
   var todayCopy = d.getElementById('today-copy');
   var todayLink = d.getElementById('today-link');
-  fetch('/events-data.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : { events: [] }; }).then(function (data) {
+  loadTodayFeed().then(function (feed) {
     var today = todayET();
-    var events = (data.events || []).filter(function (e) { return e && e.title && e.start && e.start <= today && (e.end || e.start) >= today; });
+    var events = openOn(feed, today);
     var badge = d.querySelector('[data-badge="tonight"]');
     if (badge) badge.textContent = events.length ? events.length + ' today' : 'See events';
     if (!todayCopy) return;
     if (events.length) {
       todayCopy.textContent = events.length > 1
-        ? events[0].title + '. ' + (events.length - 1) + ' more on the calendar.'
+        ? events[0].title + '. ' + (events.length - 1) + ' more open today.'
         : events[0].title + '.';
       if (todayLink && events[0].url && events[0].url.charAt(0) === '/') todayLink.href = events[0].url;
     } else {
-      todayCopy.textContent = 'No dated listing is on the ShoreList calendar for today. The events page has the full list.';
+      var cam = window.ShoreToday && window.ShoreToday.venueStatus(feed.hours, 'Cameron Art Museum', today, nowMinET());
+      todayCopy.textContent = cam && cam.reason === 'holiday-closed'
+        ? 'Cameron Art Museum is closed today. No other open listing is confirmed. The events page has the full list.'
+        : 'No open listing is confirmed for today. The events page has the full list.';
     }
   }).catch(function () {
     if (todayCopy) todayCopy.textContent = 'Today\'s listings are on the events page.';
   });
+
+  function liftDockAbovePreview() {
+    var dock = d.querySelector('.home-dock');
+    var frame = d.querySelector('iframe[title="Netlify Drawer"]');
+    if (!dock || !frame) return;
+    var host = frame.parentElement;
+    var h = host ? Math.ceil(host.getBoundingClientRect().height) : 48;
+    if (h > 0) dock.style.bottom = 'calc(' + (h + 8) + 'px + env(safe-area-inset-bottom))';
+  }
+  liftDockAbovePreview();
+  setTimeout(liftDockAbovePreview, 400);
+  setTimeout(liftDockAbovePreview, 1400);
+  if ('MutationObserver' in window) {
+    new MutationObserver(liftDockAbovePreview).observe(d.body, { childList: true, subtree: true });
+  }
 
   var vibeResult = d.getElementById('vibe-result');
   var vibes = {
