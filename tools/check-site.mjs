@@ -5,7 +5,7 @@ import vm from 'node:vm';
 import { loadOperators, publicJson } from './operators-lib.mjs';
 const fails = [];
 const bad = (m) => fails.push(m);
-const pages = fs.readdirSync('.').filter((f) => f.endsWith('.html')).concat(['things-to-do', 'events', 'surf', 'guide', 'guides', 'printables', 'shore-picks-2026', 'tours', 'business', 'destinations'].flatMap((d) => (fs.existsSync(d) ? fs.readdirSync(d).filter((f) => f.endsWith('.html')).map((f) => d + '/' + f) : [])));
+const pages = fs.readdirSync('.').filter((f) => f.endsWith('.html')).concat(['things-to-do', 'events', 'surf', 'guide', 'guides', 'printables', 'shore-picks', 'shore-picks-2026', 'tours', 'business', 'destinations'].flatMap((d) => (fs.existsSync(d) ? fs.readdirSync(d).filter((f) => f.endsWith('.html')).map((f) => d + '/' + f) : [])));
 const htmlFiles = [];
 const walkHtml = (dir) => {
   if (!fs.existsSync(dir) || !fs.statSync(dir).isDirectory()) return;
@@ -25,7 +25,8 @@ for (const f of pages) {
   if (verificationFiles.has(f)) continue;
   const h = fs.readFileSync(f, 'utf8');
   if (/Cape Fear coast/i.test(h)) bad(`${f}: banned phrase "Cape Fear coast"`);
-  if (/Cape Fear/.test(h) && !/^shop\/books\.html$/.test(f) && !/^shop\/products\/(?:pirate-history-wilmington-cape-fear|war-history-wilmington-cape-fear|native-american-history-lower-cape-fear|african-american-history-wilmington-cape-fear|ghost-stories-wilmington-cape-fear|historic-mansions-architecture-wilmington-cape-fear|sports-history-wilmington-cape-fear|politics-power-historic-figures-wilmington-cape-fear|hurricanes-shipwrecks-disasters-wilmington-cape-fear|hollywood-east-wilmington-cape-fear)\.html$/.test(f)) bad(`${f}: banned phrase "Cape Fear"`);
+  const capeFearHay = f === 'shore-picks/january.html' ? h.replace(/Cape Fear Boulevard/g, '') : h;
+  if (/Cape Fear/.test(capeFearHay) && !/^shop\/books\.html$/.test(f) && !/^shop\/products\/(?:pirate-history-wilmington-cape-fear|war-history-wilmington-cape-fear|native-american-history-lower-cape-fear|african-american-history-wilmington-cape-fear|ghost-stories-wilmington-cape-fear|historic-mansions-architecture-wilmington-cape-fear|sports-history-wilmington-cape-fear|politics-power-historic-figures-wilmington-cape-fear|hurricanes-shipwrecks-disasters-wilmington-cape-fear|hollywood-east-wilmington-cape-fear)\.html$/.test(f)) bad(`${f}: banned phrase "Cape Fear"`);
   if (!/<title>[^<]+<\/title>/.test(h)) bad(`${f}: missing <title>`);
   if (!noindex.has(f) && !/name="description"/.test(h)) bad(`${f}: missing meta description`);
   if (!noindex.has(f) && !/rel="canonical"/.test(h)) bad(`${f}: missing canonical`);

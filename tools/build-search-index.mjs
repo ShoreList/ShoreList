@@ -68,6 +68,7 @@ const pages = [
   ['Breakfast and coffee in Wilmington, Shore Picks 2026', 'Nine breakfast and coffee spots with hours and a checked detail', '/shore-picks-2026/breakfast-coffee-wilmington', 'breakfast brunch coffee cafe diner crepes espresso roaster wilmington'],
   ['Wrightsville Beach restaurants and cafes, Shore Picks 2026', 'Nine island spots with hours and a checked detail', '/shore-picks-2026/wrightsville-beach-restaurants', 'wrightsville beach restaurants seafood cafe burrito ice cream coffee'],
   ['Family activities in Wilmington, Shore Picks 2026', 'Nine family activities with hours, prices and a checked detail', '/shore-picks-2026/family-activities-wilmington', 'family kids battleship museum park trampoline laser tag railroad'],
+  ['January in Wilmington & the Beaches: Shore Picks 2027', 'Ice skating in Carolina Beach through January 3, oceanfront igloos at Wrightsville Beach, Jonathan Green at CAM and the MLK Day Parade', '/shore-picks/january', 'january shore picks ice skating carolina beach igloos wrightsville cameron art museum thalian hall mlk parade farmers market'],
   ['Shore Picks', 'Restaurants, coffee and drinks that locals pick', '/shore-picks', 'eat food restaurant coffee cafe bar drinks brunch dinner lunch'],
   ['Plan my day', 'Build a coastal itinerary', '/planner', 'plan planner itinerary day trip schedule'],
   ['Map', 'Explore Wilmington and the beaches on a map', '/map', 'map where directions location'],
