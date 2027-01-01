@@ -11,8 +11,8 @@ a{color:inherit}
 .sr,.btn-plan.sr,.text-link.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);margin:0;padding:0;min-height:0}
 
 .lx-nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 20px;background:transparent;color:var(--sail);border-bottom:1px solid transparent}
-.lx-logo{font-family:'Libre Caslon Display',Georgia,serif;font-size:1.55rem;letter-spacing:.01em;text-decoration:none;color:var(--navy);text-shadow:0 1px 10px rgba(244,241,234,.7)}
-.lx-logo span{color:var(--navy)}
+.lx-logo{font-family:'Libre Caslon Display',Georgia,serif;font-size:1.55rem;letter-spacing:.01em;text-decoration:none;color:var(--sail);text-shadow:0 1px 14px rgba(14,31,51,.55)}
+.lx-logo span{color:var(--sail)}
 .lx-links{display:none}
 body.past-hero .lx-nav{background:var(--sail);color:var(--navy);border-bottom-color:rgba(14,31,51,.08)}
 body.past-hero .lx-logo{color:var(--navy);text-shadow:none}
@@ -20,12 +20,13 @@ body.past-hero .lx-logo span{color:var(--teak)}
 
 .lux-hero{position:relative;height:100svh;min-height:100svh;overflow:hidden;background:#1b2836}
 .hero-frame{position:absolute;inset:0;margin:0;background:#1b2836}
-.lux-hero .hero-photo{display:block;width:100%;height:100%;object-fit:cover;object-position:42% 50%}
-.lux-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:62%;background:linear-gradient(to top,rgba(14,31,51,.62) 0%,rgba(14,31,51,.28) 38%,rgba(14,31,51,0) 100%);pointer-events:none;z-index:1}
+.lux-hero .hero-photo{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 68%}
+.lux-hero::before{content:"";position:absolute;left:0;right:0;top:0;height:24%;background:linear-gradient(to bottom,rgba(14,31,51,.42) 0%,rgba(14,31,51,0) 100%);pointer-events:none;z-index:1}
+.lux-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:50%;background:linear-gradient(to top,rgba(14,31,51,.56) 0%,rgba(14,31,51,.22) 46%,rgba(14,31,51,0) 100%);pointer-events:none;z-index:1}
 .lux-copy{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 20px 34px;max-width:760px;color:var(--sail)}
-.lux-eye{margin:0 0 10px;font:500 .74rem/1.2 'DM Sans',system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:rgba(244,241,234,.9)}
-.lux-hero h1{margin:0 0 10px;font-family:'Libre Caslon Display',Georgia,serif;font-weight:400;font-size:clamp(2.35rem,8vw,4.4rem);line-height:.98;letter-spacing:-.03em;color:var(--sail)}
-.lux-sub{margin:0 0 18px;max-width:36rem;color:rgba(244,241,234,.92);font-size:1.05rem;line-height:1.45;white-space:nowrap}
+.lux-eye{margin:0 0 10px;font:500 .74rem/1.2 'DM Sans',system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:rgba(244,241,234,.9);text-shadow:0 1px 12px rgba(14,31,51,.45)}
+.lux-hero h1{margin:0 0 10px;font-family:'Libre Caslon Display',Georgia,serif;font-weight:400;font-size:clamp(2.35rem,8vw,4.4rem);line-height:.98;letter-spacing:-.03em;color:var(--sail);text-shadow:0 2px 18px rgba(14,31,51,.5)}
+.lux-sub{margin:0 0 18px;max-width:36rem;color:rgba(244,241,234,.92);font-size:1.05rem;line-height:1.45;white-space:nowrap;text-shadow:0 1px 12px rgba(14,31,51,.45)}
 @media(max-width:359px){.lux-sub{white-space:normal}}
 .lux-cta{margin:0}
 .lux-cta a,.btn-shop{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;background:var(--sail);color:var(--navy);text-decoration:none;font-weight:500;letter-spacing:.02em}
@@ -40,9 +41,9 @@ body.past-hero .lx-logo span{color:var(--teak)}
 .rail-head .see-all{margin-top:0}
 
 .merch-grid,.xp-grid,.guide-grid,.paid-grid,.gift-rail{display:grid;gap:18px;margin-top:8px}
-.merch,.xp,.guide-card,.paid-card{display:flex;flex-direction:column;gap:10px;min-height:100%;text-decoration:none;color:inherit;background:#F7F1E6;border:1px solid rgba(14,31,51,.1)}
+.merch,.xp,.guide-card,.paid-card{display:flex;flex-direction:column;gap:10px;min-height:100%;text-decoration:none;color:inherit;background:#F7F1E6;border:1px solid rgba(14,31,51,.1);overflow:hidden}
 .merch img,.xp img,.paid-card img{display:block;width:100%;height:auto;object-fit:contain;background:#F3EBDD}
-.merch img{height:220px}
+.merch img{width:100%;height:220px;object-fit:contain;object-position:center;background:#ffffff;padding:0}
 .xp img{height:168px;object-fit:cover}
 .paid-card img{height:220px;object-fit:contain;padding:14px 14px 0}
 .merch span,.xp span,.paid-card span{display:flex;flex-direction:column;gap:4px;min-height:5.8rem;padding:0 14px 16px}
@@ -53,18 +54,23 @@ body.past-hero .lx-logo span{color:var(--teak)}
 .guide-card span{color:#304355;line-height:1.5}
 .gift-band{margin-top:22px}
 #shop-showcase:has([data-shop="cards"][aria-selected="true"]) .gift-band{display:none}
-.gift-rail .merch img{height:180px;object-fit:cover;background:#F3EBDD}
-.gift-note{justify-content:center;min-height:274px}
-.gift-note span{min-height:0;padding-top:18px}
+.gift-rail{display:block}
+.gift-feature{display:grid;grid-template-columns:minmax(240px,42%) 1fr;align-items:stretch;width:100%;min-height:240px;text-decoration:none;color:inherit;background:#F7F1E6;border:1px solid rgba(14,31,51,.1);overflow:hidden}
+.gift-feature img{display:block;width:100%;height:100%;min-height:240px;object-fit:cover;background:#ffffff}
+.gift-feature-copy{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:28px 32px}
+.gift-feature-copy b{font-family:'Libre Caslon Display',Georgia,serif;font-weight:400;font-size:1.45rem}
+.gift-feature-copy>span{color:#304355;line-height:1.45}
+.gift-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.gift-chips span{display:inline-flex;align-items:center;justify-content:center;min-width:68px;min-height:44px;padding:0 14px;border:1px solid rgba(14,31,51,.16);background:#ffffff;color:var(--navy);font-weight:500}
+.gift-feature-copy em{font-style:normal;color:#3d5163;font-size:.92rem}
 .faq-fold{border-top:1px solid rgba(14,31,51,.12);padding:4px 0}
 .faq-fold>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-family:'Libre Caslon Display',Georgia,serif;font-size:1.6rem}
-[data-shop-panel="cards"] .merch img{height:180px;object-fit:cover}
+[data-shop-panel="cards"]{grid-template-columns:1fr}
 
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
 .pills button{min-height:44px;padding:0 16px;border:1px solid rgba(14,31,51,.16);background:#F7F1E6;color:var(--navy);cursor:pointer;font:500 .92rem 'DM Sans',system-ui,sans-serif}
 .pills button[aria-selected="true"]{background:var(--navy);color:var(--sail);border-color:var(--navy)}
 [data-shop-panel][hidden]{display:none !important}
-[data-shop-panel="cards"]{grid-template-columns:minmax(0,420px)}
 
 .lux-ask{display:flex;align-items:center;gap:8px;max-width:560px;min-height:56px;padding:6px;border:1px solid rgba(14,31,51,.16);background:#F7F1E6}
 .lux-ask input{flex:1;min-width:0;min-height:44px;border:0;background:transparent;color:var(--navy);font:500 1rem 'DM Sans',system-ui,sans-serif;padding:0 12px}
@@ -149,19 +155,19 @@ body:not(.past-hero) .cpal,body:not(.past-hero) .cpal-launch{display:none!import
 @media(min-width:800px){
   .lx-nav{padding:14px 40px}
   .lux-hero{height:88vh;min-height:88vh}
-  .lux-hero .hero-photo{object-position:38% 48%}
+  .lux-hero .hero-photo{object-position:50% 64%}
   .lux-copy{padding:0 40px 48px}
   .band{padding:64px 40px}
-  .merch-grid,.paid-grid,.gift-rail{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .merch-grid,.paid-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .xp-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
   .guide-grid,.launch-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .gift-rail{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gift-rail{display:block}
   .tile-photo{height:132px}
   .lx-foot{padding:64px 40px 28px}
   .lx-foot-grid{grid-template-columns:1.4fr repeat(4,1fr)}
 }
 @media(max-width:799px){
-  .merch-grid,.xp-grid,.paid-grid,.gift-rail,.launch-grid{
+  .merch-grid,.xp-grid,.paid-grid,.launch-grid{
     display:flex;
     overflow-x:auto;
     scroll-snap-type:x mandatory;
@@ -173,7 +179,7 @@ body:not(.past-hero) .cpal,body:not(.past-hero) .cpal-launch{display:none!import
     -webkit-overflow-scrolling:touch;
     overscroll-behavior-x:contain;
   }
-  .merch-grid::-webkit-scrollbar,.xp-grid::-webkit-scrollbar,.paid-grid::-webkit-scrollbar,.gift-rail::-webkit-scrollbar,.launch-grid::-webkit-scrollbar{display:none}
+  .merch-grid::-webkit-scrollbar,.xp-grid::-webkit-scrollbar,.paid-grid::-webkit-scrollbar,.launch-grid::-webkit-scrollbar{display:none}
   .merch,.xp,.paid-card,.launch-tile{
     flex:0 0 min(72vw,280px);
     scroll-snap-align:start;
@@ -184,8 +190,11 @@ body:not(.past-hero) .cpal,body:not(.past-hero) .cpal-launch{display:none!import
   .merch img{height:188px}
   .xp img{height:148px}
   .paid-card img{height:188px}
-  .gift-rail .merch img{height:148px}
-  .gift-note{min-height:240px}
+  .gift-rail{display:block;margin:8px 0 0}
+  [data-shop-panel="cards"]{display:block;overflow:visible;margin:8px 0 0;padding:0}
+  .gift-feature{grid-template-columns:1fr;min-height:0}
+  .gift-feature img{min-height:0;height:188px}
+  .gift-feature-copy{padding:18px 16px 20px}
   .lx-foot{padding:28px 20px 16px}
   .home-lead .faq-block{margin-top:16px}
   .pills{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-20px;padding-right:20px}
