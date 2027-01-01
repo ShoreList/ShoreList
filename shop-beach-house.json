@@ -4,12 +4,12 @@
   {
    "id": "beach-house",
    "name": "The Beach House",
-   "blurb": "Throws, pillows, lighting, baskets, mirrors, canvas sets and a coral sculpture for a house near the water."
+   "blurb": "Throws, pillows, lighting, baskets, mirrors, canvas sets, a coral sculpture and a display shell for a house near the water."
   },
   {
    "id": "beach-towels",
    "name": "Beach Towels",
-   "blurb": "Turkish, waffle and cabana towels for the sand, the boat and the porch."
+   "blurb": "Turkish, waffle and cabana towels, and a 3-in-1 bag that opens into a towel, for the sand, the boat and the porch."
   },
   {
    "id": "beach-day",
@@ -19,7 +19,7 @@
   {
    "id": "beach-adventure",
    "name": "Beach and Adventure",
-   "blurb": "A hammock, a beach chair, a cabana umbrella, dry bags, a cooler bag and a surfboard bag."
+   "blurb": "A hammock, beach chairs, canopy chairs, beach tents, umbrellas, dry bags, a cooler bag and a surfboard bag."
   },
   {
    "id": "coastal-kitchen",
@@ -55,7 +55,7 @@
    "id": "towels-throws",
    "group": "beach-towels",
    "name": "Beach Towels",
-   "blurb": "Turkish, waffle and cabana towels that pack for the sand, the boat and the porch."
+   "blurb": "Turkish, waffle and cabana towels, plus a 3-in-1 bag that opens into a towel, for the sand, the boat and the porch."
   },
   {
    "id": "beach-bags",
@@ -97,7 +97,7 @@
    "id": "porch-beach",
    "group": "beach-adventure",
    "name": "Hammocks, Chairs and Shade",
-   "blurb": "A striped hammock for the porch, a reclining chair for the sand, and a cabana umbrella with side walls."
+   "blurb": "A striped hammock for the porch, beach chairs and canopy chairs for the sand, beach tents, and umbrellas with cabana walls or a thatch canopy."
   },
   {
    "id": "furniture",
@@ -115,7 +115,7 @@
    "id": "sculpture",
    "group": "beach-house",
    "name": "Sculpture",
-   "blurb": "A white resin coral form for a console, a shelf or a mantel."
+   "blurb": "A white resin coral form and a spiked display shell for a console, a shelf or a mantel."
   },
   {
    "id": "wall-art",
@@ -2630,6 +2630,1081 @@
     ]
    ],
    "about": "This beach cabana is a blue and white striped umbrella with removable side walls. The listing gives the overall size as about 5.9 ft long, 5.9 ft wide and 8.2 ft high, with about 6.2 ft of headroom under the canopy edge. Keep the walls up for shade, or drop them for air. The listing describes a vented top, four fiberglass ribs, sandbags, a pointed pole end that sets into the sand, a two section steel pole and a carry bag. The canopy and walls are polyester. The listing also describes fringe trim. Assembly is required. Take it down in strong wind or storms. The umbrella base is not included. The studio photo shows a base for display only. The beach photos show lounge chairs that are not part of this listing. The lead photo is the studio shot on white. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from a US warehouse, typically in 3 to 5 business days. Free US shipping applies on orders of $75 or more, Gear and Home included.",
+   "store": "shopify",
+   "added": "2027-01-01",
+   "destinations": [
+    "all"
+   ]
+  },
+  {
+   "id": "3-in-1-turkish-cotton-beach-bag-towel-and-chair-cover",
+   "room": "towels-throws",
+   "name": "3-in-1 Turkish Cotton Beach Bag and Towel",
+   "vendor": "Beachables",
+   "maker": "Beachables",
+   "url": "https://shorelist.myshopify.com/products/3-in-1-turkish-cotton-beach-bag-towel-and-chair-cover",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/DSC_0388_1000x.jpg",
+   "alt": "Pink and white striped Turkish cotton beach bag with tassels, on a light studio surface",
+   "meta": "A Turkish cotton beach bag that opens into a towel and a chair cover. Offered with or without tassels.",
+   "price": 98,
+   "variantCount": 38,
+   "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/DSC_0392.jpg",
+     "alt": "The reverse of the Candy Coast bag, with pink and white stripes and tassels",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/DSC_0379.jpg",
+     "alt": "The same bag in Coral, on a light studio surface",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/DSC_0371.jpg",
+     "alt": "The same bag in Lavender Mist, on a light studio surface",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/DSC_0416_1f9db319-5a0b-4e25-9883-bff17fc8e080.jpg",
+     "alt": "The same bag in Sand, on a light studio surface",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/DSC_0347.jpg",
+     "alt": "The same bag in Sea Glass, on a light studio surface",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/DSC_0409_13b1be88-7008-4f66-855f-19fea7e8f794.jpg",
+     "alt": "The same bag in Sky, on a light studio surface",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/DSC_0363_1.jpg",
+     "alt": "The same bag in Sunshine, on a light studio surface",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/DSC_0401_c3d787bf-33e0-4ff5-8832-f3c8681d622b.jpg",
+     "alt": "The same bag in Ocean Depths, on a light studio surface",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/DSC_0395.jpg",
+     "alt": "The same bag in White Sands, on a light studio surface",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/DSC_0535_e15a5ca1-5e55-4fa5-9c31-10fc0c11f161.jpg",
+     "alt": "The same bag in Aloha, on a light studio surface",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/DSC_0543_b2ff9821-8097-4c3d-9670-5f9d7e18c7a1.jpg",
+     "alt": "The same bag in Folly Pink and Yellow, on a light studio surface",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/DSC_0565_73a63166-88e0-4a3f-a949-734723df3c12.jpg",
+     "alt": "The same bag in Folly Orange and Blue, on a light studio surface",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/DSC_0548_bc9663e8-6dbf-4f4f-8ebd-c95527c7ae31.jpg",
+     "alt": "The same bag in IOP Pink and Orange, on a light studio surface",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/DSC_0554.jpg",
+     "alt": "The same bag in IOP Pink and Aqua, on a light studio surface",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/DSC_0571_7a67de9b-83fb-4f5e-933b-c44e25869851.jpg",
+     "alt": "The same bag in Ocean, on a light studio surface",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/DSC_0529.jpg",
+     "alt": "The same bag in Sullivan's Teal and Blue, on a light studio surface",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/DSC_0558_42432dc2-377e-4fd3-8677-ed96d1264e80.jpg",
+     "alt": "The same bag in Sullivan's Pistachio and Sand, on a light studio surface",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/DSC_0474.jpg",
+     "alt": "The same bag in Pineapple, on a light studio surface",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/DSC_0469.jpg",
+     "alt": "The same bag in Bluefish, on a light studio surface",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/IMG_3989.jpg",
+     "alt": "The same bag in Pawprint, on a light studio surface",
+     "styled": false
+    }
+   ],
+   "facts": [
+    [
+     "Material",
+     "100 percent Turkish cotton"
+    ],
+    [
+     "Uses",
+     "Beach bag, flat towel or blanket, and chair cover"
+    ],
+    [
+     "Care",
+     "Machine wash and tumble dry low"
+    ],
+    [
+     "Ships",
+     "From its maker"
+    ]
+   ],
+   "about": "This Turkish cotton piece works as a beach bag, a flat towel and a chair cover. Carry beach day things in the bag, then unfold it to use as a towel or blanket on the sand, grass or a pool deck. Slip it over most beach, lounge and pool chairs to keep the seat clean. The fabric is 100 percent Turkish cotton. The listing says it resists sand and dries quickly, and that the cotton gets softer with washing. Care is machine wash and tumble dry low. Seafoam is left off this page because both of its styles are unavailable on the listing today. Sand is offered with tassels only, and Pawprint is offered without tassels only. Some print colors are offered with tassels only. The lead photo shows the Candy Coast bag with tassels on a light studio surface. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from its maker. Free US shipping applies on orders of $75 or more, Gear and Home included.",
+   "store": "shopify",
+   "added": "2027-01-01",
+   "destinations": [
+    "all"
+   ]
+  },
+  {
+   "id": "6-5-feet-beach-umbrella-with-upf50-sun-protection-and-push-button-tilt-colorful",
+   "room": "porch-beach",
+   "name": "6.5 Ft Colorful Stripe Beach Umbrella",
+   "vendor": "DirectDeals",
+   "maker": "DirectDeals",
+   "url": "https://shorelist.myshopify.com/products/6-5-feet-beach-umbrella-with-upf50-sun-protection-and-push-button-tilt-colorful",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/17021031971755589483_1000x.jpg",
+   "alt": "Colorful striped beach umbrella open on white, with the closed canopy, pole sections and carry bag",
+   "meta": "A 6.5 ft colorful striped beach umbrella with a push button tilt, a vented top and a carry bag. The base is not included.",
+   "price": 79.99,
+   "variantCount": 1,
+   "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/12594351021755589482.jpg",
+     "alt": "The striped umbrella on sand, with a person and towel that are not included",
+     "styled": false,
+     "fit": "cover",
+     "pos": "50% 40%"
+    }
+   ],
+   "facts": [
+    [
+     "Size",
+     "6.5 ft canopy; pole separates into 3 sections"
+    ],
+    [
+     "Canopy",
+     "Polyester with a silver coating for UPF 50 plus sun protection"
+    ],
+    [
+     "Tilt",
+     "Push button tilt"
+    ],
+    [
+     "Weight",
+     "About 3.5 lb, with a compact carrying bag"
+    ],
+    [
+     "Not included",
+     "Weighted base"
+    ],
+    [
+     "Warning",
+     "California Proposition 65 warning on the listing"
+    ],
+    [
+     "Ships",
+     "From its maker"
+    ]
+   ],
+   "about": "This beach umbrella has a 6.5 ft colorful striped canopy and a push button tilt. The listing says the canopy is polyester with a silver coating for UPF 50 plus sun protection, and that it is drizzle resistant and tear resistant. The pole separates into 3 sections for setup and packing. A vented top reduces wind pressure. Weight is about 3.5 lb, and a compact carrying bag is included. Set the pole in the sand, or pair it with a weighted base. The base is not included. Wipe the canopy with a damp cloth and let it dry fully before it goes back in the bag. The listing carries a California Proposition 65 warning. The lead photo shows the open umbrella, the closed canopy, the pole sections and the carry bag on white. The beach photo shows a person and a towel that are not part of this listing. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from its maker. Free US shipping applies on orders of $75 or more, Gear and Home included.",
+   "store": "shopify",
+   "added": "2027-01-01",
+   "destinations": [
+    "all"
+   ]
+  },
+  {
+   "id": "foldable-beach-canopy-chair-sun-protection-camping-lawn-canopy-chair-330lbs-load-folding-seat-w-cup-holder-for-beach-poolside-travel-picnic",
+   "room": "porch-beach",
+   "name": "Foldable Beach Canopy Chair",
+   "vendor": "GemGear",
+   "maker": "GemGear",
+   "url": "https://shorelist.myshopify.com/products/foldable-beach-canopy-chair-sun-protection-camping-lawn-canopy-chair-330lbs-load-folding-seat-w-cup-holder-for-beach-poolside-travel-picnic",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/8e6afe42-9fae-4ad6-a3f7-8453fd66392d_1000x.jpg",
+   "alt": "Blue folding beach chair with a matching sun canopy and cup holder, on white",
+   "meta": "A folding beach chair with its own sun canopy, padded armrests and a built in cup holder. Four colors.",
+   "price": 82.99,
+   "from": true,
+   "variantCount": 4,
+   "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/28fad440-7637-44c3-8739-0695d0458a8c.jpg",
+     "alt": "The same canopy chair in green, open on white",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/5196535a-eb13-4adb-9d84-0ebbdd44e160.jpg",
+     "alt": "The same canopy chair in navy blue, open on white",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/8eaf62e9-9c7b-477c-94ac-0bc2244670b2.jpg",
+     "alt": "The same canopy chair in red, open on white",
+     "styled": false
+    }
+   ],
+   "facts": [
+    [
+     "Shade",
+     "Built in canopy over the seat"
+    ],
+    [
+     "Frame",
+     "Steel tubes with extra support underneath, rated up to 330 lb"
+    ],
+    [
+     "Fabric",
+     "600D oxford cloth seat and canopy"
+    ],
+    [
+     "Comfort",
+     "Padded armrests and a built in cup holder"
+    ],
+    [
+     "Colors",
+     "Blue, Green, Navy Blue and Red"
+    ],
+    [
+     "Ships",
+     "From its maker"
+    ]
+   ],
+   "about": "This folding beach chair has its own sun canopy, so shade comes with the seat. It opens with no assembly and folds flat for the car. The listing gives a steel tube frame, extra support underneath, and a weight capacity up to 330 lb. The seat and canopy are 600D oxford cloth. Armrests are padded, and one arm has a built in cup holder. Colors are Blue, Green, Navy Blue and Red. Use it on dry days. Brush off sand after each use, wipe the fabric with mild soap and water, and let it dry before folding. The lead photo shows the blue chair open on white. The gallery shows the green, navy blue and red chairs. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from its maker. Free US shipping applies on orders of $75 or more, Gear and Home included.",
+   "store": "shopify",
+   "added": "2027-01-01",
+   "destinations": [
+    "all"
+   ]
+  },
+  {
+   "id": "spiked-spondylus-shell-with-barnacles-coastal-decor-display-shell-5-4",
+   "room": "sculpture",
+   "name": "Spiked Spondylus Display Shell",
+   "vendor": "Loving Coastal Living",
+   "maker": "Loving Coastal Living",
+   "url": "https://shorelist.myshopify.com/products/spiked-spondylus-shell-with-barnacles-coastal-decor-display-shell-5-4",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/spiked-spondylus-shell-with-barnacles-coastal-decor-display-shell-54-3453725_1000x.jpg",
+   "alt": "Spiked spondylus shell with barnacles and coral pink edges, on a light pink studio surface",
+   "meta": "A natural spiked Spondylus display shell, about 5.4 inches wide, with barnacles and coral pink tones.",
+   "price": 95,
+   "variantCount": 1,
+   "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/spiked-spondylus-shell-with-barnacles-coastal-decor-display-shell-54-6863687.jpg",
+     "alt": "Side view of the spiked shell, showing the open interior and barnacle clusters",
+     "styled": false
+    }
+   ],
+   "facts": [
+    [
+     "Species",
+     "Spondylus varius"
+    ],
+    [
+     "Size",
+     "5.4 inches wide, 5.2 inches deep, 3 inches tall"
+    ],
+    [
+     "Look",
+     "Naturally spiked exterior with coral pink and creamy white tones"
+    ],
+    [
+     "Care",
+     "Dust with a soft dry brush and keep out of harsh direct sun"
+    ],
+    [
+     "Note",
+     "Each shell is a natural object, so spikes, barnacles and color vary"
+    ],
+    [
+     "Ships",
+     "From its maker"
+    ]
+   ],
+   "about": "This is a natural display shell for a shelf, a coffee table or a mantel. The listing names it Spondylus varius. Size is 5.4 inches wide, 5.2 inches deep and 3 inches tall. The exterior is spiked, with coral pink and creamy white tones, barnacle clusters, rough ridges and a matte weathered finish. Each shell is a natural object, so the spikes, barnacles and coloring vary from piece to piece. The listing says these are display shells in good condition and are not professionally graded. Dust gently with a soft, dry brush and keep the shell out of harsh direct sunlight to preserve the natural color. The lead photo shows the shell on a light pink studio surface. The gallery photo shows a side view of the same kind of shell. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from its maker. Free US shipping applies on orders of $75 or more, Gear and Home included.",
+   "store": "shopify",
+   "added": "2027-01-01",
+   "destinations": [
+    "all"
+   ]
+  },
+  {
+   "id": "handwoven-alpaca-throw-blanket-copper-coral-kallpa-collection",
+   "room": "throws-pillows",
+   "name": "Handwoven Alpaca Throw, Copper and Coral",
+   "vendor": "Purple Nest Design",
+   "maker": "Purple Nest Design",
+   "url": "https://shorelist.myshopify.com/products/handwoven-alpaca-throw-blanket-copper-coral-kallpa-collection",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/copper-brown-coral-alpaca-throw-blanket-ecuador-kallpa-image1-2_1000x.jpg",
+   "alt": "Copper and coral striped alpaca throw with hand tied fringe, hung on white",
+   "meta": "A handwoven alpaca blend throw in copper and coral, 90 x 45 in, with 4 inch hand tied fringe.",
+   "price": 280,
+   "variantCount": 1,
+   "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/copper-brown-coral-alpaca-throw-blanket-ecuador-kallpa-image2-2.jpg",
+     "alt": "The throw folded on white, showing copper and coral bands and the fringe",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/copper-brown-coral-alpaca-throw-blanket-ecuador-kallpa-image3-2.jpg",
+     "alt": "Close view of the brushed copper and coral alpaca weave",
+     "styled": false
+    }
+   ],
+   "facts": [
+    [
+     "Fiber",
+     "60 percent alpaca, 40 percent acrylic"
+    ],
+    [
+     "Size",
+     "90 x 45 in"
+    ],
+    [
+     "Finish",
+     "4 inch hand tied copper colored fringe on the long ends"
+    ],
+    [
+     "Woven in",
+     "Otavalo, Ecuador"
+    ],
+    [
+     "Care",
+     "Follow the care label; spot clean or dry clean"
+    ],
+    [
+     "Ships",
+     "From its maker"
+    ]
+   ],
+   "about": "This throw is woven in Otavalo, Ecuador, by a family of artisans. The listing says the alpaca yarns are wrapped around a large wooden frame to map the design, then woven on the loom. After weaving, the throw is brushed by hand with a teasel plant, which raises a silky surface and a soft sheen. Each blanket is hand ironed and finished with hand tied fringe. Size is 90 by 45 inches. Fiber is 60 percent alpaca and 40 percent acrylic. Colors are copper and coral, with 4 inch hand tied copper colored fringe on the long ends. Drape it over a sofa, the foot of a bed or a porch chair. Follow the care label, and spot clean or dry clean. The lead photo shows the throw hung on white. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from its maker. Free US shipping applies on orders of $75 or more, Gear and Home included.",
+   "store": "shopify",
+   "added": "2027-01-01",
+   "destinations": [
+    "all"
+   ]
+  },
+  {
+   "id": "blue-crab-coastal-woven-blanket-nautical-beach-throw-for-ocean-lovers",
+   "room": "throws-pillows",
+   "name": "Coastal Crab Woven Throw Blanket",
+   "vendor": "NATURAL LIVING Shoppe",
+   "maker": "NATURAL LIVING Shoppe",
+   "url": "https://shorelist.myshopify.com/products/blue-crab-coastal-woven-blanket-nautical-beach-throw-for-ocean-lovers",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/9574744950818367698_2048_1000x.jpg",
+   "alt": "Woven throw with a teal crab on a marsh scene and fringed edges, laid flat on white",
+   "meta": "A cotton woven throw with a crab motif and fringe. Three sizes, and Artwork or Photo finish.",
+   "price": 55,
+   "from": true,
+   "variantCount": 6,
+   "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/16963447947160577921_2048.jpg",
+     "alt": "The 60 by 50 inch crab throw laid flat on white",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/14020855461398078980_2048.jpg",
+     "alt": "The reverse of the woven throw, with a muted crab and fringe",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/14790882180969759086_2048.jpg",
+     "alt": "A folded corner of the throw, showing the woven face and the dark reverse",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/8157440955883402380_2048.jpg",
+     "alt": "The larger throw draped over a bench that is not included",
+     "styled": false
+    }
+   ],
+   "facts": [
+    [
+     "Material",
+     "100 percent cotton"
+    ],
+    [
+     "Sizes",
+     "52 x 37 in, 60 x 50 in, and 80 x 60 in"
+    ],
+    [
+     "Finish",
+     "Artwork or Photo, as named on the listing"
+    ],
+    [
+     "Care",
+     "Machine wash cold on a gentle cycle and tumble dry low"
+    ],
+    [
+     "Ships",
+     "From its maker"
+    ]
+   ],
+   "about": "This cotton woven throw has a crab motif and fringed edges. Use it on a sofa, a guest bed, or a chair on the porch. The woven surface shows the thread texture. Two print styles are offered. The listing says the Artwork style keeps bolder, separated colors, and the Photo style keeps softer gradients. The listing photos show one woven design for each size, so the page uses those photos for both finishes. Sizes are 52 by 37 inches, 60 by 50 inches, and 80 by 60 inches. Choose the smaller size for a chair or lap, and the larger sizes for a sofa or the foot of a bed. Material is 100 percent cotton. Machine wash cold on a gentle cycle with mild detergent, and tumble dry on low heat. The listing says the woven look can vary slightly from the photos. The lead photo shows the smaller throw laid flat on white. The draped photo shows a bench that is not included. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from its maker. Free US shipping applies on orders of $75 or more, Gear and Home included.",
+   "store": "shopify",
+   "added": "2027-01-01",
+   "destinations": [
+    "all"
+   ]
+  },
+  {
+   "id": "oversized-blue-stripe-cotton-beach-towel-set-4-pieces",
+   "room": "towels-throws",
+   "name": "Oversized Blue Stripe Beach Towel Set",
+   "vendor": "ShoreList",
+   "url": "https://shorelist.myshopify.com/products/oversized-blue-stripe-cotton-beach-towel-set-4-pieces",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/06a129786c424f2d92d34f9236a6989d_1000x.jpg",
+   "alt": "Blue and white striped cotton beach towel laid flat on white",
+   "meta": "Four oversized cotton beach towels in a blue and white stripe, each 30 by 60 inches.",
+   "price": 94.99,
+   "variantCount": 1,
+   "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/2c1cc40822324e838a355e3fac9a0476.jpg",
+     "alt": "One blue stripe towel by a pool, with chairs and a table that are not included",
+     "styled": false,
+     "fit": "cover",
+     "pos": "50% 55%"
+    }
+   ],
+   "facts": [
+    [
+     "Set",
+     "Four towels"
+    ],
+    [
+     "Size",
+     "Each towel 30 by 60 inches"
+    ],
+    [
+     "Material",
+     "100 percent cotton, about 400 gsm"
+    ],
+    [
+     "Care",
+     "Machine wash cold, no chlorine bleach, tumble dry low"
+    ],
+    [
+     "Ships",
+     "From a US warehouse"
+    ]
+   ],
+   "about": "This set includes four oversized beach towels in a blue and white cabana stripe. Each towel measures 30 by 60 inches. The towels are 100 percent cotton with a 400 gsm weight. The stripe is wide and even, which makes the set easy to share. Fold them into a beach bag for a day on the sand, a pool chair or a boat. Care is machine wash cold with like colors, no chlorine bleach, and tumble dry low. Shake out sand before washing. The lead photo shows one towel laid flat on white. The pool photo shows lounge chairs, a table, drinks and plants that are not part of this listing. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from a US warehouse. Free US shipping applies on orders of $75 or more, Gear and Home included.",
+   "store": "shopify",
+   "added": "2027-01-01",
+   "destinations": [
+    "all"
+   ]
+  },
+  {
+   "id": "cabana-stripe-beach-towel-4-pack-mixed-colors",
+   "room": "towels-throws",
+   "name": "Cabana Stripe Beach Towel 4 Pack",
+   "vendor": "ShoreList",
+   "url": "https://shorelist.myshopify.com/products/cabana-stripe-beach-towel-4-pack-mixed-colors",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/db997262-9e9f-4758-96c7-88c878638540_1000x.jpg",
+   "alt": "Four folded cabana stripe beach towels in blue, yellow, green and orange, stacked on white",
+   "meta": "A mixed four pack of cabana stripe beach towels in blue, yellow, green and orange, each 30 by 60 inches.",
+   "price": 54.99,
+   "variantCount": 1,
+   "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/3345f807-0a52-473f-bf44-96d50e41ad1b.jpg",
+     "alt": "One blue and white striped towel from the set, laid flat on white",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/99deae5c-0ad0-4323-9567-8248f425c437.jpg",
+     "alt": "One yellow and white striped towel from the set, laid flat on white",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/2efc80ee-fcba-40db-a550-ef5ac859ae99.jpg",
+     "alt": "One orange and white striped towel from the set, laid flat on white",
+     "styled": false
+    }
+   ],
+   "facts": [
+    [
+     "Set",
+     "Four towels in mixed colors"
+    ],
+    [
+     "Size",
+     "Each towel 30 by 60 inches"
+    ],
+    [
+     "Colors",
+     "Blue, yellow, green and orange stripes"
+    ],
+    [
+     "Care",
+     "Machine wash cold, no chlorine bleach, tumble dry low"
+    ],
+    [
+     "Ships",
+     "From a US warehouse"
+    ]
+   ],
+   "about": "This four pack of cabana stripe beach towels comes in mixed colors: blue, yellow, green and orange stripes. Each towel is 30 by 60 inches. The listing says the towels are cotton and made for pool days, beach trips and guest use. A mixed set lets several people tell their towels apart. The stripes are bright, and the fabric is meant to absorb water after swimming. Pack the set for a family beach day or keep extras for visitors. Machine wash cold with like colors, skip chlorine bleach, and tumble dry low. Shake off sand before the towels go in the wash. The lead photo shows the four folded towels stacked on white. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from a US warehouse. Free US shipping applies on orders of $75 or more, Gear and Home included.",
+   "store": "shopify",
+   "added": "2027-01-01",
+   "destinations": [
+    "all"
+   ]
+  },
+  {
+   "id": "oversized-cabana-stripe-beach-towels-4-pack-mixed-colors",
+   "room": "towels-throws",
+   "name": "Oversized Cabana Stripe Beach Towel 4 Pack",
+   "vendor": "ShoreList",
+   "url": "https://shorelist.myshopify.com/products/oversized-cabana-stripe-beach-towels-4-pack-mixed-colors",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/622b30e35de541dfab5b977eccaa52b0_1000x.jpg",
+   "alt": "Four folded oversized cabana stripe towels in blue, yellow, green and orange, stacked on white",
+   "meta": "A mixed four pack of oversized cabana stripe cotton towels, each 30 by 60 inches and about 400 gsm.",
+   "price": 56.99,
+   "variantCount": 1,
+   "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/e0d3b0193e0b4a9b89744059d0ec3c5b.jpg",
+     "alt": "One blue and white striped towel from the oversized set, laid flat on white",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/35b43df07822452f8169094b0ac79b93.jpg",
+     "alt": "One yellow and white striped towel from the oversized set, laid flat on white",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/927a1246eeae4d56bcc5890575dd8a93.jpg",
+     "alt": "One green and white striped towel from the oversized set, laid flat on white",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/af78cede641a4523b8006f81ba9ea9ab.jpg",
+     "alt": "One orange and white striped towel from the oversized set, laid flat on white",
+     "styled": false
+    }
+   ],
+   "facts": [
+    [
+     "Set",
+     "Four towels in mixed colors"
+    ],
+    [
+     "Size",
+     "Each towel 30 by 60 inches"
+    ],
+    [
+     "Material",
+     "100 percent cotton, about 400 gsm"
+    ],
+    [
+     "Colors",
+     "Blue, yellow, green and orange stripes"
+    ],
+    [
+     "Care",
+     "Machine wash cold, no chlorine bleach, tumble dry low"
+    ],
+    [
+     "Ships",
+     "From a US warehouse"
+    ]
+   ],
+   "about": "This four pack of oversized cabana stripe beach towels is 100 percent cotton at about 400 gsm. Each towel measures 30 by 60 inches. The set is mixed colors, with blue, yellow, green and orange stripes, so each person can pick a towel and spot it on the sand. The listing says the cotton is soft, absorbent and quick to dry after a swim. Use the towels at the beach, by the pool or on a boat. They fold flat for a tote and work as spare towels for a beach house. Machine wash cold with similar colors, do not use chlorine bleach, and tumble dry on low. Shake out sand before washing. The lead photo shows the four folded towels stacked on white. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from a US warehouse. Free US shipping applies on orders of $75 or more, Gear and Home included.",
+   "store": "shopify",
+   "added": "2027-01-01",
+   "destinations": [
+    "all"
+   ]
+  },
+  {
+   "id": "blue-folding-beach-chair-with-white-frame",
+   "room": "porch-beach",
+   "name": "Blue Folding Beach Chair",
+   "vendor": "ShoreList",
+   "url": "https://shorelist.myshopify.com/products/blue-folding-beach-chair-with-white-frame",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/ed84301ce96e483395d079ec8212e6f0_1000x.jpg",
+   "alt": "Blue folding beach chair with a white frame, shown with listed dimensions on white",
+   "meta": "A blue folding beach chair with a white iron frame, about 15 inches to the seat, rated for about 220 pounds.",
+   "price": 49.99,
+   "variantCount": 1,
+   "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/3ee325ea2ff84764bb3b3bfcc1b6b541.jpg",
+     "alt": "Close view of the blue seat fabric, springs and white frame rail",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/3360275a9a664e9e8c26494cd7eac667.jpg",
+     "alt": "Close view of the white armrest and frame joint",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/8cfebe9c0407425682960a2b1b004dc2.jpg",
+     "alt": "Close view of the white folding frame under the blue seat",
+     "styled": false
+    }
+   ],
+   "facts": [
+    [
+     "Seat",
+     "Oxford cloth on a white iron frame"
+    ],
+    [
+     "Size",
+     "Unfolded about 19.1 by 17.3 by 29.5 inches; seat height about 15 inches"
+    ],
+    [
+     "Weight",
+     "About 4.4 pounds; rated for about 220 pounds"
+    ],
+    [
+     "Care",
+     "Wipe with a damp cloth and mild soap, then dry before folding"
+    ],
+    [
+     "Ships",
+     "From a US warehouse"
+    ]
+   ],
+   "about": "This blue folding beach chair has an oxford cloth seat and a white iron frame. It opens for sitting on the sand, the lawn or a patio, and folds flat for the car. The listing gives the unfolded size as about 19.1 by 17.3 by 29.5 inches. The chair weighs about 4.4 pounds and is rated for about 220 pounds. Seat height is about 15 inches. The fabric is meant to wipe clean after a day near the water. Wipe the fabric with a damp cloth and mild soap, then let it dry before folding. Store it dry. The listing photos do not include a full chair view without dimension marks, so the lead photo is the studio shot that shows the whole chair with those marks. The gallery shows close views of the frame and seat. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from a US warehouse. Free US shipping applies on orders of $75 or more, Gear and Home included.",
+   "store": "shopify",
+   "added": "2027-01-01",
+   "destinations": [
+    "all"
+   ]
+  },
+  {
+   "id": "palm-print-beach-chair-17-inch-seat-headrest-cup-holder",
+   "room": "porch-beach",
+   "name": "Palm Print Beach Chair",
+   "vendor": "ShoreList",
+   "url": "https://shorelist.myshopify.com/products/palm-print-beach-chair-17-inch-seat-headrest-cup-holder",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/a04d456743fd4cff85f9fe1feaeabbdb_1000x.jpg",
+   "alt": "Palm print folding beach chair with a headrest, cup holder and under seat bag, on white",
+   "meta": "A palm print beach chair with a 17 inch seat, padded headrest, cup holder and a bag under the seat.",
+   "price": 79.99,
+   "variantCount": 1,
+   "facts": [
+    [
+     "Seat",
+     "17 inch seat height, with a padded headrest"
+    ],
+    [
+     "Frame",
+     "Aluminum frame and oxford fabric, rated up to about 265 pounds"
+    ],
+    [
+     "Recline",
+     "7 positions"
+    ],
+    [
+     "Storage",
+     "Side cup pocket and a detachable bag under the seat"
+    ],
+    [
+     "Ships",
+     "From a US warehouse"
+    ]
+   ],
+   "about": "This folding beach chair has a palm print fabric, a 17 inch seat height and a padded headrest. The higher seat makes it easier to sit down and stand up than a low sand chair. The listing says the aluminum frame and oxford fabric support up to about 265 pounds, and the back adjusts through 7 recline positions. A side pocket holds a cup, and a detachable storage bag sits under the seat for sunscreen, a book or keys. The chair folds for the beach, a campsite or the patio. Wipe the fabric clean and let it dry before folding. Keep the frame dry when stored. The lead photo shows the chair open on white, with the under seat bag in place. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from a US warehouse. Free US shipping applies on orders of $75 or more, Gear and Home included.",
+   "store": "shopify",
+   "added": "2027-01-01",
+   "destinations": [
+    "all"
+   ]
+  },
+  {
+   "id": "vintage-summer-print-beach-chair-17-inch-seat",
+   "room": "porch-beach",
+   "name": "Vintage Summer Print Beach Chair",
+   "vendor": "ShoreList",
+   "url": "https://shorelist.myshopify.com/products/vintage-summer-print-beach-chair-17-inch-seat",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/fab9a77296664fae92738043b1ca6156_1000x.jpg",
+   "alt": "Vintage summer print folding beach chair with a headrest and under seat bag, on white",
+   "meta": "A vintage summer print beach chair with a 17 inch seat, padded headrest, cup holder and a bag under the seat.",
+   "price": 69.99,
+   "variantCount": 1,
+   "facts": [
+    [
+     "Seat",
+     "17 inch seat height, with a padded headrest"
+    ],
+    [
+     "Frame",
+     "Aluminum frame and oxford fabric, rated up to about 265 pounds"
+    ],
+    [
+     "Recline",
+     "7 positions"
+    ],
+    [
+     "Storage",
+     "Side pocket with a cup holder and a detachable bag under the seat"
+    ],
+    [
+     "Ships",
+     "From a US warehouse"
+    ]
+   ],
+   "about": "This folding beach chair uses a vintage summer print on oxford fabric, with a 17 inch seat height and a padded headrest. The listing says the aluminum frame keeps the chair light enough to carry, and the seat supports up to about 265 pounds. The back adjusts through 7 recline positions. A side pocket includes a cup holder, and a detachable bag under the seat holds small beach items. Use it on the sand, at a picnic or on the patio. The print is a softer coastal pattern, distinct from the palm print chair. Wipe the fabric with mild soap and dry it before folding. Store away from standing water. The lead photo shows the chair open on white, with the under seat bag in place. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from a US warehouse. Free US shipping applies on orders of $75 or more, Gear and Home included.",
+   "store": "shopify",
+   "added": "2027-01-01",
+   "destinations": [
+    "all"
+   ]
+  },
+  {
+   "id": "green-tribal-print-low-beach-chair-headrest",
+   "room": "porch-beach",
+   "name": "Green Tribal Print Low Beach Chair",
+   "vendor": "ShoreList",
+   "url": "https://shorelist.myshopify.com/products/green-tribal-print-low-beach-chair-headrest",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/bc4ed05f4d824442bb5933437138c49b_1000x.jpg",
+   "alt": "Green tribal print low beach chair with a headrest and cup pocket, on white",
+   "meta": "A green tribal print low beach chair with a padded headrest, shoulder strap and back pocket.",
+   "price": 79.99,
+   "variantCount": 1,
+   "facts": [
+    [
+     "Seat",
+     "About 8.5 inches off the ground, with a padded headrest"
+    ],
+    [
+     "Recline",
+     "5 positions"
+    ],
+    [
+     "Carry",
+     "Shoulder strap"
+    ],
+    [
+     "Storage",
+     "Side cup pocket and a pocket on the back"
+    ],
+    [
+     "Ships",
+     "From a US warehouse"
+    ]
+   ],
+   "about": "This low folding beach chair has a green tribal print, an aluminum frame and a padded headrest. The listing says the seat sits about 8.5 inches off the ground, close to the sand. The back adjusts through 5 positions. A shoulder strap helps carry it, a side pocket holds a cup, and a pocket on the back can hold a cold drink or small items. It folds for the car and works for the beach, a picnic or a backyard evening. Brush off sand, wipe the fabric, and let it dry before storing. The lead photo shows the chair open on white. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from a US warehouse. Free US shipping applies on orders of $75 or more, Gear and Home included.",
+   "store": "shopify",
+   "added": "2027-01-01",
+   "destinations": [
+    "all"
+   ]
+  },
+  {
+   "id": "purple-tribal-print-low-beach-chair-headrest",
+   "room": "porch-beach",
+   "name": "Purple Tribal Print Low Beach Chair",
+   "vendor": "ShoreList",
+   "url": "https://shorelist.myshopify.com/products/purple-tribal-print-low-beach-chair-headrest",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/1cff72570910464092e978611c629a8f_1000x.jpg",
+   "alt": "Purple tribal print low beach chair with a headrest and cup pocket, on white",
+   "meta": "A purple tribal print low beach chair with a padded headrest, shoulder strap and back pocket.",
+   "price": 82.99,
+   "variantCount": 1,
+   "facts": [
+    [
+     "Seat",
+     "About 8.5 inches off the ground, with a padded headrest"
+    ],
+    [
+     "Recline",
+     "5 positions"
+    ],
+    [
+     "Carry",
+     "Shoulder strap"
+    ],
+    [
+     "Storage",
+     "Side cup pocket and a pocket on the back"
+    ],
+    [
+     "Ships",
+     "From a US warehouse"
+    ]
+   ],
+   "about": "This low folding beach chair has a purple tribal print, an aluminum frame and a padded headrest. The listing says the seat height is about 8.5 inches, so you sit close to the sand. The back adjusts through 5 positions for a more upright seat or a relaxed recline. Carry it with the shoulder strap. A side pocket holds a cup, and the back pocket works for a drink or small gear. It folds down for travel and suits beach days, picnics and casual outdoor seating. Brush off sand, wipe the fabric, and dry it before folding away. The lead photo shows the chair open on white. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from a US warehouse. Free US shipping applies on orders of $75 or more, Gear and Home included.",
+   "store": "shopify",
+   "added": "2027-01-01",
+   "destinations": [
+    "all"
+   ]
+  },
+  {
+   "id": "blue-low-beach-chair-with-adjustable-headrest",
+   "room": "porch-beach",
+   "name": "Blue Low Beach Chair",
+   "vendor": "ShoreList",
+   "url": "https://shorelist.myshopify.com/products/blue-low-beach-chair-with-adjustable-headrest",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/fb9eab70-bcbd-46c4-80c4-dd700bf35763_1000x.png",
+   "alt": "Blue low beach chair with an adjustable headrest, wood look arms and a cup holder, on white",
+   "meta": "A blue low beach chair with an adjustable headrest, side storage and a cup holder.",
+   "price": 64.99,
+   "variantCount": 1,
+   "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/f5cda67f-5de7-4b4e-b513-2ad3487e663d.png",
+     "alt": "The blue low chair open and folded, with listed dimensions",
+     "styled": false
+    }
+   ],
+   "facts": [
+    [
+     "Seat",
+     "Low beach chair with an adjustable headrest"
+    ],
+    [
+     "Size",
+     "About 27 by 24 inches; about 10.5 pounds"
+    ],
+    [
+     "Storage",
+     "Side pocket and cup holder"
+    ],
+    [
+     "Care",
+     "Wipe the fabric, brush off sand, and dry before folding"
+    ],
+    [
+     "Ships",
+     "From a US warehouse"
+    ]
+   ],
+   "about": "This blue low beach chair sits close to the sand and includes an adjustable headrest. It folds for carrying and opens into a seat for the beach, the pool deck or a picnic. The listing gives the size as about 27 by 24 inches, and the chair weighs about 10.5 pounds. The blue fabric is simple and easy to match with other beach gear. Side storage keeps a phone or sunscreen close. Wipe the fabric clean, brush off sand, and let the chair dry before folding. The lead photo shows the open chair on white. The gallery photo shows the open and folded chair with the listed dimensions. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from a US warehouse. Free US shipping applies on orders of $75 or more, Gear and Home included.",
+   "store": "shopify",
+   "added": "2027-01-01",
+   "destinations": [
+    "all"
+   ]
+  },
+  {
+   "id": "rainbow-stripe-aluminum-beach-chair-backpack-straps",
+   "room": "porch-beach",
+   "name": "Rainbow Stripe Beach Chair",
+   "vendor": "ShoreList",
+   "url": "https://shorelist.myshopify.com/products/rainbow-stripe-aluminum-beach-chair-backpack-straps",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/bb627035-7829-4630-bec0-39f2d44ad209_1000x.jpg",
+   "alt": "Rainbow stripe aluminum beach chair with backpack straps and a cup pocket, on white",
+   "meta": "A rainbow stripe beach chair with an aluminum frame, backpack straps and 5 recline positions.",
+   "price": 69.99,
+   "variantCount": 1,
+   "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/c9a24a7b-7744-447b-b505-aacd22d42f1d.jpg",
+     "alt": "The rainbow stripe chair by a pool, with a person and drink that are not included",
+     "styled": false,
+     "fit": "cover",
+     "pos": "50% 45%"
+    }
+   ],
+   "facts": [
+    [
+     "Frame",
+     "Silver aluminum, rated around 220 pounds"
+    ],
+    [
+     "Carry",
+     "Backpack straps"
+    ],
+    [
+     "Recline",
+     "5 positions"
+    ],
+    [
+     "Storage",
+     "Side storage and a cup spot"
+    ],
+    [
+     "Ships",
+     "From a US warehouse"
+    ]
+   ],
+   "about": "This folding beach chair has rainbow stripes on oxford fabric and a silver aluminum frame. It is an elevated beach chair with backpack straps, so it is easier to carry from the car to the sand. The listing says the frame is rated around 220 pounds. The back adjusts through 5 positions. Side storage and a cup spot keep small items close. The stripes are bright and easy to see on a crowded beach. Use it for beach days, picnics and outdoor events. Brush off sand, wipe the fabric, and dry the chair before storing. The lead photo shows the chair open on white. The pool photo shows a person and a drink that are not part of this listing. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from a US warehouse. Free US shipping applies on orders of $75 or more, Gear and Home included.",
+   "store": "shopify",
+   "added": "2027-01-01",
+   "destinations": [
+    "all"
+   ]
+  },
+  {
+   "id": "pop-up-beach-tent-2-to-3-people-mesh-window",
+   "room": "porch-beach",
+   "name": "Pop Up Beach Tent",
+   "vendor": "ShoreList",
+   "url": "https://shorelist.myshopify.com/products/pop-up-beach-tent-2-to-3-people-mesh-window",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/1947570184005095424_1000x.jpg",
+   "alt": "Purple pop up beach tent with a mesh window, stakes and a round carry bag, on white",
+   "meta": "A pop up beach tent for 2 to 3 people, with a mesh window, stakes and a carry bag. Purple, red and orange.",
+   "price": 54.99,
+   "from": true,
+   "variantCount": 3,
+   "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/1937786290275880960.jpg",
+     "alt": "The same pop up tent in red, with stakes and a round carry bag, on white",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/3c398567-37dd-436b-baa2-d49e4295a23e.jpg",
+     "alt": "The same pop up tent in orange, with stakes and a round carry bag, on white",
+     "styled": false
+    }
+   ],
+   "facts": [
+    [
+     "Size",
+     "Open size about 5.4 feet long, 4.9 feet wide and 3.6 feet tall"
+    ],
+    [
+     "Fit",
+     "About 2 adults or 3 kids"
+    ],
+    [
+     "Setup",
+     "Opens without tools; six ground stakes; packs into a round carry bag"
+    ],
+    [
+     "Colors on this page",
+     "Purple, Red and Orange"
+    ],
+    [
+     "Ships",
+     "From a US warehouse"
+    ]
+   ],
+   "about": "This pop up beach tent gives shade for 2 to 3 people, about 2 adults or 3 kids. The listing gives the open size as about 5.4 feet long, 4.9 feet wide and 3.6 feet tall. A mesh window helps air move through the tent on warm days. It opens without tools and packs into a round carry bag. Six ground stakes help hold it in place on sand or grass. The listing says the fabric is made for sun and light weather. Shake out sand, let the tent dry fully, and fold it into the carry bag. Green is left off this page because the listing photos do not show that color. The lead photo shows the purple tent on white. The gallery shows the red and orange tents. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from a US warehouse. Free US shipping applies on orders of $75 or more, Gear and Home included.",
+   "store": "shopify",
+   "added": "2027-01-01",
+   "destinations": [
+    "all"
+   ]
+  },
+  {
+   "id": "blue-quick-open-beach-tent-mesh-panels",
+   "room": "porch-beach",
+   "name": "Blue Quick Open Beach Tent",
+   "vendor": "ShoreList",
+   "url": "https://shorelist.myshopify.com/products/blue-quick-open-beach-tent-mesh-panels",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/a6d4a892a893400ead59a443b52d16af_1000x.jpg",
+   "alt": "Blue beach tent with mesh panels and an open front, shown from inside on white",
+   "meta": "A blue quick open beach tent with mesh panels, sized for about three to four people to rest in the shade.",
+   "price": 69.99,
+   "variantCount": 1,
+   "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/5b9bfcad25204d5da43c2637b6604c00.jpg",
+     "alt": "Side view of the blue beach tent with the front flap open, on white",
+     "styled": false
+    }
+   ],
+   "facts": [
+    [
+     "Build",
+     "Fiberglass poles and oxford cloth"
+    ],
+    [
+     "Fabric",
+     "190T polyester with a coating that resists sun and light water"
+    ],
+    [
+     "Fit",
+     "About three to four people"
+    ],
+    [
+     "Care",
+     "Let the tent dry before packing, and shake out sand"
+    ],
+    [
+     "Ships",
+     "From a US warehouse"
+    ]
+   ],
+   "about": "This blue beach tent uses fiberglass poles and oxford cloth, and the listing says it springs open without a long setup. Mesh panels let air move through and help keep bugs out. The inside is sized for about three to four people to rest in the shade. The fabric is 190T polyester with a coating that resists sun and light water. It packs into a carry bag for the beach, a lake day or a park. The blue color is easy to spot from a distance. Let the tent dry before packing, and shake out sand. The lead photo shows the open tent from inside, on white. The gallery photo shows the side of the tent with the front flap open. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from a US warehouse. Free US shipping applies on orders of $75 or more, Gear and Home included.",
+   "store": "shopify",
+   "added": "2027-01-01",
+   "destinations": [
+    "all"
+   ]
+  },
+  {
+   "id": "6-ft-tiki-thatch-beach-patio-umbrella",
+   "room": "porch-beach",
+   "name": "6 Ft Tiki Thatch Beach Umbrella",
+   "vendor": "ShoreList",
+   "url": "https://shorelist.myshopify.com/products/6-ft-tiki-thatch-beach-patio-umbrella",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/d3f635dc-d065-4a98-bf88-59db12e26c27_1000x.jpg",
+   "alt": "Open 6 ft tiki thatch umbrella with a tan underside, on white",
+   "meta": "A 6 ft tiki thatch umbrella for the beach, a pool or a patio. The base is not included.",
+   "price": 64.99,
+   "variantCount": 1,
+   "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/a5c7b415-a349-4e23-945c-f6afe741ce37.jpg",
+     "alt": "Angled view of the open thatch umbrella on white",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/e07dfec8-98bb-4f70-ab58-e3b4c55b0f50.jpg",
+     "alt": "The open thatch umbrella from the other side, on white",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/dd990c5e-3946-4aab-985b-b8be27eee22e.jpg",
+     "alt": "The closed thatch canopy beside the pole, on white",
+     "styled": false
+    }
+   ],
+   "facts": [
+    [
+     "Size",
+     "6 ft thatch canopy"
+    ],
+    [
+     "Use",
+     "Beach, pool or patio shade"
+    ],
+    [
+     "Not included",
+     "Umbrella base"
+    ],
+    [
+     "Care",
+     "Brush off sand, let the thatch dry, and keep it closed in strong wind"
+    ],
+    [
+     "Ships",
+     "From a US warehouse"
+    ]
+   ],
+   "about": "This 6 foot tiki umbrella has a thatched canopy for shade on the beach, by a pool or on a patio. The listing says the natural straw look covers a chair or a small seating spot. It is a single umbrella, and a base is not included unless shown. The studio photos do not show a base. Use it where you want shade without a bright fabric canopy. Close it and store it dry after use. Brush off sand and let the thatch dry before storing. Keep it closed in strong wind. The lead photo shows the open umbrella from the front on white. The gallery shows two angled views and the closed canopy with the pole. It is a Gear and Home piece, picked by ShoreList, and it is not a ShoreList Original. It ships from a US warehouse. Free US shipping applies on orders of $75 or more, Gear and Home included.",
    "store": "shopify",
    "added": "2027-01-01",
    "destinations": [

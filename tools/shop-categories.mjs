@@ -25,8 +25,8 @@ export const KINDS = [
   ['light', 'Lighting', /lamp|lantern/],
   ['basket', 'Baskets and storage', /basket/],
   ['sticker', 'Stickers', /sticker/],
-  ['seat', 'Porch and patio', /hammock|beach chair|club chair|side table/],
-  ['shade', 'Shade', /umbrella/],
+  ['seat', 'Porch and patio', /hammock|beach chair|club chair|side table|canopy chair/],
+  ['shade', 'Shade', /umbrella|tent/],
 ];
 export const kindOf = (name) => {
   const n = String(name || '').toLowerCase();
@@ -51,10 +51,10 @@ export const CATEGORIES = [
   {
     id: 'beach-gear', name: 'Beach Gear and Towels', short: 'Towels',
     title: 'Beach Towels and Beach Gear, Wilmington NC | ShoreList',
-    desc: 'Beach towels and beach gear for Wilmington and the beaches: Turkish towels, cabana towels, a beach chair and a hammock from the ShoreList shop.',
+    desc: 'Beach towels and beach gear for Wilmington and the beaches: Turkish towels, cabana towels, beach chairs, tents, umbrellas and a hammock from the ShoreList shop.',
     h1: 'Beach towels and <em>beach gear</em>',
     lede: 'Beach towels and beach gear for a day on the sand at Wrightsville Beach, Carolina Beach or Kure Beach.',
-    rule: (i) => i.kind === 'towel' || i.kind === 'seat' || i.kind === 'shade' || /beach chair|hammock|umbrella/i.test(i.name),
+    rule: (i) => i.kind === 'towel' || i.kind === 'seat' || i.kind === 'shade' || /beach chair|hammock|umbrella|canopy chair|tent/i.test(i.name),
     about: 'These pieces come from Gear and Home. They ship from their makers and check out in the same bag as ShoreList Originals.',
     faq: [],
   },
@@ -121,10 +121,10 @@ export const CATEGORIES = [
   {
     id: 'coastal-home-decor', name: 'Home Decor', nameWithFurniture: 'Home Decor and Furniture', short: 'Home Decor',
     title: 'Coastal Home Decor for the Beach House | ShoreList',
-    desc: 'Coastal home decor for a Wilmington or Wrightsville Beach house: handwoven throws, pillows, a rattan lamp, rope baskets, framed prints, mugs and tea towels.',
+    desc: 'Coastal home decor for a Wilmington or Wrightsville Beach house: throws, pillows, a rattan lamp, rope baskets, a display shell, framed prints and tea towels.',
     h1: 'Coastal home <em>decor</em>',
-    lede: 'Coastal home decor for a house near the water in Wilmington or Wrightsville Beach: handwoven throws and pillows, a rattan lamp and rope baskets from Gear and Home, with ShoreList framed prints, printed pillows, mugs and tea towels.',
-    rule: (i) => ['throw', 'print', 'light', 'basket', 'kitchen'].includes(i.kind) || (i.kind === 'drink' && /mug|bottle opener/i.test(i.name)) || i.room === 'furniture' || /coral|bookend|runner|club chair/i.test(i.name),
+    lede: 'Coastal home decor for a house near the water in Wilmington or Wrightsville Beach: handwoven throws and pillows, a rattan lamp, rope baskets and a display shell from Gear and Home, with ShoreList framed prints, printed pillows, mugs and tea towels.',
+    rule: (i) => ['throw', 'print', 'light', 'basket', 'kitchen'].includes(i.kind) || (i.kind === 'drink' && /mug|bottle opener/i.test(i.name)) || i.room === 'furniture' || /coral|shell|bookend|runner|club chair/i.test(i.name),
     furniture: (i) => i.room === 'furniture' || /club chair/i.test(i.name),
     about: 'Two stores on one page. Gear and Home pieces come from independent makers and ship directly from them; ShoreList Originals are printed to order.',
     faq: [],
