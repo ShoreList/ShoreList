@@ -126,13 +126,21 @@
     });
   }
 
-  fetch('/destination-data/wilmington.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (data) {
-    var line = data ? 'Wilmington conditions updated ' + stamp(data.lastUpdated) + '. Estimate, not a lifeguard flag.' : '';
+  function writeChipStamp(when) {
+    var line = 'Wilmington conditions updated ' + stamp(when) + '. Estimate, not a lifeguard flag.';
     var el = d.querySelector('[data-live-stamp]');
     var chip = d.querySelector('[data-chip-stamp]');
-    if (el && line) el.textContent = line;
-    if (chip && line) chip.textContent = line;
-  }).catch(function () {});
+    if (el) el.textContent = line;
+    if (chip) chip.textContent = line;
+  }
+  (function waitWx(n) {
+    if (window.ShoreWX && window.ShoreWX.get) {
+      window.ShoreWX.get(0).then(function (x) {
+        if (!x || x.temp == null) return;
+        writeChipStamp(new Date(x.at || Date.now()).toISOString());
+      }).catch(function () {});
+    } else if (n < 50) setTimeout(function () { waitWx(n + 1); }, 400);
+  })(0);
 
   function dropLive() {
     d.querySelectorAll('a[href="/live"], a.sl-live-link').forEach(function (a) {
