@@ -4,6 +4,10 @@ Source: `git log origin/main` (308 non-automated commits as of 2026-11-25; the r
 
 Format: newest first. Each future entry: date, PR or action, what changed, evidence (command/exit code), rollback.
 
+## 2027-01-01
+
+- Live city data: Wilmington destination lastUpdated stamped for the Jan 1 AM refresh. Seasonal pick now points at /events/this-weekend. Ended Dec 31 promotions were removed from /events seasonal highlights and the static places list. The New Year and Christmas guides are marked as archives, with past events taken out of upcoming schema. Wrightsville Plunge is listed for Friday, Jan 1, noon, $45, after party sold out. Closure notes cover Greenfield Lake paths, Airlie Gardens New Year's Day, Cameron Art Museum New Year's Day, Snow's Cut Trail, and the unchanged Southport-Fort Fisher ferry fare. The Sloop Corduroy Cap is active on Shopify and still off the shop pending RJ visual approval. sw.js is sl-v536-2027-01-01. Open PRs #782, #749, #790, #813 and #740 also touch events.html, things-to-do/index.html, sitemap.xml, CHANGELOG.md or sw.js. Rollback: revert this commit and bump sw.js.
+
 ## 2026-12-29
 
 - Site: /wilmington-beach-bars lists the Shore Picks drinks cards for the three beach towns. Sunset cruises and jet ski rentals open with a direct answer. /events and /events/this-weekend name the calendar. sw.js is sl-v530-2026-12-29. Rollback: revert this commit and bump sw.js.

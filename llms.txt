@@ -22,8 +22,8 @@
 - Shop products: each Shopify product has a page at https://shorelist.net/shop/products/<handle> with a canonical on shorelist.net. `/products/<handle>` redirects there. Checkout stays on shorelist.myshopify.com.
 - [Kure Beach](https://shorelist.net/kure-beach)
 - [Events](https://shorelist.net/events): dated local events, updated regularly
-- [Wilmington Christmas Events 2026](https://shorelist.net/wilmington-christmas-events-2026): dated Christmas events from Dec 5 to Dec 31, 2026, with times, posted prices and official source links, last verified Dec 4, 2026
-- [New Year's Eve and Day in Wilmington, 2026 to 2027](https://shorelist.net/wilmington-new-years-eve-2026): countdowns, the Wrightsville Plunge at the Oceanic Pier on Jan 1, and what is open through Jan 3, last verified Dec 4, 2026
+- [Wilmington Christmas Events 2026](https://shorelist.net/wilmington-christmas-events-2026): archive of Christmas 2026 listings. Festival of Trees and Boardwalk on Ice run through Jan 3, 2027
+- [New Year's Eve and Day in Wilmington, 2026 to 2027](https://shorelist.net/wilmington-new-years-eve-2026): archive of Dec 31 listings, the Wrightsville Plunge at the Oceanic Pier on Jan 1, and what is open through Jan 3
 - [Wilmington weather](https://shorelist.net/wilmington-weather): live current conditions, hourly and 7-day forecast, beach, surf and tide report
 - [Live beach cams](https://shorelist.net/cams): official Wrightsville Beach fishing pier YouTube cams, a Southport Marina slot, and links out to other local cameras
 - [ShoreList Live](https://shorelist.net/live): off air, back soon. The live show is not broadcasting.

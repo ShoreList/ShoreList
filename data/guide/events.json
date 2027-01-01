@@ -1,17 +1,5 @@
 [
   {
-    "name": "Island of Lights New Year Celebration",
-    "category": "New Year's Eve",
-    "area": "Carolina Beach",
-    "address": "Carolina Beach Boardwalk, Carolina Beach, NC 28428",
-    "hours": "Thursday, Dec. 31, 2026. Early beach ball drop at 7:30 p.m., followed by a drone show at 8:00 p.m. Midnight beach ball drop and drone show after. Free; DJ and dancing. Refreshments available for purchase.",
-    "website": "https://www.wilmingtonandbeaches.com/event/island-of-lights-new-years-eve-celebration/4695/",
-    "source_url": "https://www.wilmingtonandbeaches.com/event/island-of-lights-new-years-eve-celebration/4695/",
-    "last_verified": "2026-12-26",
-    "start_date": "2026-12-31",
-    "end_date": "2026-12-31"
-  },
-  {
     "name": "Boardwalk on Ice",
     "category": "Seasonal ice rink",
     "area": "Carolina Beach",
@@ -24,26 +12,14 @@
     "end_date": "2027-01-03"
   },
   {
-    "name": "New Year's Noon at the Children's Museum of Wilmington",
-    "category": "Family event",
-    "area": "Downtown Wilmington",
-    "address": "Children's Museum of Wilmington, 116 Orange Street, Wilmington, NC 28401",
-    "hours": "Thursday, Dec. 31, 2026, 9:00 a.m.-12:00 p.m.",
-    "website": "https://www.playwilmington.org/cmow-event-calendar",
-    "source_url": "https://www.playwilmington.org/cmow-event-calendar",
-    "last_verified": "2026-12-03",
-    "start_date": "2026-12-31",
-    "end_date": "2026-12-31"
-  },
-  {
     "name": "Wrightsville Plunge",
     "category": "Polar plunge",
     "area": "Wrightsville Beach",
-    "address": "Wrightsville Beach, NC 28480. Packet pickup Dec. 31, 2026, 11:00 a.m.-2:00 p.m. at South End Surf Shop white tent, 708 S. Lumina Avenue, Wrightsville Beach, NC 28480",
-    "hours": "Friday, Jan. 1, 2027. Packet pickup Thursday, Dec. 31, 2026, 11:00 a.m.-2:00 p.m. Exact plunge start time was not posted on the event-schedule page checked.",
-    "website": "https://www.wrightsvilleplunge.com/Race/Events/NC/WrightsvilleBeach/Wrightsvilleplunge",
-    "source_url": "https://www.wrightsvilleplunge.com/Race/Wrightsvilleplunge/Page/EventSchedule",
-    "last_verified": "2026-12-03",
+    "address": "Oceanic Pier, 703 S Lumina Ave, Wrightsville Beach, NC 28480. Packet pickup Friday, Jan. 1, 2027, 10:00 a.m.-1:00 p.m. at South End Surf Shop white tent, 708 S. Lumina Avenue.",
+    "hours": "Friday, Jan. 1, 2027, noon. Costume contest before the plunge. Packet pickup Jan. 1, 10:00 a.m.-1:00 p.m. Shuttles from Wrightsville Beach Park 10:00 a.m.-3:00 p.m. Registration $45. After party sold out.",
+    "website": "https://www.wrightsvilleplunge.com/Race/NC/WrightsvilleBeach/Wrightsvilleplunge",
+    "source_url": "https://www.wrightsvilleplunge.com/Race/NC/WrightsvilleBeach/Wrightsvilleplunge",
+    "last_verified": "2027-01-01",
     "start_date": "2027-01-01",
     "end_date": "2027-01-01"
   },

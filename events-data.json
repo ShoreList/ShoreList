@@ -12,8 +12,8 @@
    "url": "https://cameronartmuseum.org/exhibitions/",
    "source": "curated",
    "tickets": "Museum admission",
-   "verified": "https://cameronartmuseum.org/?c=future_exhibitions",
-   "sched": "Open during museum hours through Jan 24, 2027"
+   "verified": "https://cameronartmuseum.org/exhibitions/",
+   "sched": "Open during museum hours through Jan 24, 2027. Cameron Art Museum is closed New Year's Day."
   },
   {
    "id": "cape-fear-festival-of-trees-2026-12-08",
@@ -30,6 +30,21 @@
    "sched": "Daily during mall hours"
   },
   {
+   "id": "wrightsville-plunge-2027-01-01",
+   "title": "Wrightsville Plunge",
+   "start": "2027-01-01",
+   "end": "2027-01-01",
+   "venue": "Oceanic Pier, 703 S Lumina Ave",
+   "area": "Wrightsville Beach",
+   "cat": "Outdoors",
+   "url": "https://www.wrightsvilleplunge.com/Race/NC/WrightsvilleBeach/Wrightsvilleplunge",
+   "source": "curated",
+   "time": "12:00 PM",
+   "tickets": "Registration $45",
+   "verified": "https://www.wrightsvilleplunge.com/Race/NC/WrightsvilleBeach/Wrightsvilleplunge",
+   "sched": "Noon plunge. Packet pickup Jan 1, 10 a.m. to 1 p.m. Shuttles from Wrightsville Beach Park 10 a.m. to 3 p.m."
+  },
+  {
    "id": "carolina-beach-state-park-trail-half-mar-2027-01-02",
    "title": "Carolina Beach State Park Trail Half Marathon and 5K",
    "start": "2027-01-02",
@@ -40,11 +55,12 @@
    "url": "https://runsignup.com/Race/NC/CarolinaBeach/CarolinaBeachStateParkTrailRace",
    "source": "curated",
    "tickets": "Registration required; price not listed",
-   "verified": "https://runsignup.com/Race/NC/CarolinaBeach/CarolinaBeachStateParkTrailRace"
+   "verified": "https://runsignup.com/Race/NC/CarolinaBeach/CarolinaBeachStateParkTrailRace",
+   "sched": "Red Trail is closed for Snow's Cut bank stabilization. Runners return via Blue Trail."
   },
   {
    "id": "cameron-10002366-1798884000-17988984-d4e0604a-2027-01-02",
-   "title": "Music & Mimosas at CAM Café with Roger Davis",
+   "title": "Music & Mimosas at CAM Caf\u00e9 with Roger Davis",
    "start": "2027-01-02",
    "end": "2027-01-02",
    "venue": "Cameron Art Museum",
@@ -126,7 +142,7 @@
   },
   {
    "id": "cameron-10002354-1799920800-17999244-b312ce08-2027-01-14",
-   "title": "Mary’s Art Explorers: Mixed: A Colorful Story",
+   "title": "Mary\u2019s Art Explorers: Mixed: A Colorful Story",
    "start": "2027-01-14",
    "end": "2027-01-14",
    "venue": "Cameron Art Museum",
@@ -251,7 +267,7 @@
   },
   {
    "id": "cameron-10002358-1801130400-18011340-651e94ee-2027-01-28",
-   "title": "Mary’s Art Explorers: Who Was Martin Luther King, Jr.?",
+   "title": "Mary\u2019s Art Explorers: Who Was Martin Luther King, Jr.?",
    "start": "2027-01-28",
    "end": "2027-01-28",
    "venue": "Cameron Art Museum",

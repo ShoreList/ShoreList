@@ -88,8 +88,8 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - The Shore Report newsletter: Free weekly events, itinerary and beach conditions https://shorelist.net/weekly
 - Plan your trip to Wilmington, NC: When to go, where to stay, how far the beaches are and a three-day itinerary https://shorelist.net/plan-your-trip
 - Events: Concerts, festivals, holiday events and things to do https://shorelist.net/events
-- Wilmington Christmas Events 2026: Dated Christmas events in Wilmington and the beaches, Dec 5 to Dec 31, with official sources https://shorelist.net/wilmington-christmas-events-2026
-- New Year's Eve in Wilmington, NC 2026: Countdowns, the Wrightsville Plunge and what is open Dec 31 through Jan 3 https://shorelist.net/wilmington-new-years-eve-2026
+- Wilmington Christmas Events 2026: Archive of Christmas 2026 listings. Festival of Trees and Boardwalk on Ice run through Jan 3. https://shorelist.net/wilmington-christmas-events-2026
+- New Year's Eve in Wilmington, NC 2026: Archive of Dec 31 listings, plus the Wrightsville Plunge and what is open through Jan 3 https://shorelist.net/wilmington-new-years-eve-2026
 - How we verify events: Where event listings come from, how often they refresh and how to report a correction https://shorelist.net/how-we-verify
 - Shore Picks 2026: Places rated 4.5 or higher on Google with 100+ reviews, dated Dec 4, 2026, with a public method https://shorelist.net/shore-picks-2026
 - Breakfast and coffee in Wilmington, Shore Picks 2026: Nine breakfast and coffee spots with hours and a checked detail https://shorelist.net/shore-picks-2026/breakfast-coffee-wilmington
@@ -129,6 +129,7 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Gifts under $50: Tees, caps, beanies, a tote and towels from Wilmington and Wrightsville Beach, priced under $50 https://shorelist.net/shop/collections/gifts-under-50
 - Rooted in Memory: The Gullah Geechee Vision of Jonathan Green: Greater Wilmington · Cameron Art Museum https://shorelist.net/events/rooted-in-memory-the-gullah-geechee-visi-2026-06-19
 - Cape Fear Festival of Trees: Greater Wilmington · Discovery Bay at Independence Mall https://shorelist.net/events/cape-fear-festival-of-trees-2026-12-08
+- Wrightsville Plunge: 12:00 PM · Wrightsville Beach · Oceanic Pier, 703 S Lumina Ave https://shorelist.net/events/wrightsville-plunge-2027-01-01
 - Carolina Beach State Park Trail Half Marathon and 5K: Carolina Beach · Carolina Beach State Park https://shorelist.net/events/carolina-beach-state-park-trail-half-mar-2027-01-02
 - Music & Mimosas at CAM Café with Roger Davis: 10:00 AM · Wilmington · Cameron Art Museum https://shorelist.net/events/cameron-10002366-1798884000-17988984-d4e0604a-2027-01-02
 - Jazz at CAM: Le'Andra McPhatter: Greater Wilmington · Cameron Art Museum https://shorelist.net/events/jazz-at-cam-le-andra-mcphatter-2027-01-07
@@ -583,6 +584,7 @@ A: The town lists pay stations and Text2Park mobile payment, and operates more t
 ## Upcoming events in Wilmington, NC and the beaches (updated 2027-01-01; live list at https://shorelist.net/events)
 - Rooted in Memory: The Gullah Geechee Vision of Jonathan Green: 2026-06-19 to 2027-01-24, Cameron Art Museum, Greater Wilmington. Arts. Museum admission. https://cameronartmuseum.org/exhibitions/ | ShoreList page: https://shorelist.net/events/rooted-in-memory-the-gullah-geechee-visi-2026-06-19
 - Cape Fear Festival of Trees: 2026-12-08 to 2027-01-03, Discovery Bay at Independence Mall, Greater Wilmington. Holiday. Free. https://lifecare.org/ways-to-give/foundation-events/festival-of-trees/ | ShoreList page: https://shorelist.net/events/cape-fear-festival-of-trees-2026-12-08
+- Wrightsville Plunge: 2027-01-01, 12:00 PM, Oceanic Pier, 703 S Lumina Ave, Wrightsville Beach. Outdoors. Registration $45; after party sold out. https://www.wrightsvilleplunge.com/Race/NC/WrightsvilleBeach/Wrightsvilleplunge | ShoreList page: https://shorelist.net/events/wrightsville-plunge-2027-01-01
 - Carolina Beach State Park Trail Half Marathon and 5K: 2027-01-02, Carolina Beach State Park, Carolina Beach. Sports. Registration required; price not listed. https://runsignup.com/Race/NC/CarolinaBeach/CarolinaBeachStateParkTrailRace | ShoreList page: https://shorelist.net/events/carolina-beach-state-park-trail-half-mar-2027-01-02
 - Music & Mimosas at CAM Café with Roger Davis: 2027-01-02, 10:00 AM, Cameron Art Museum, Wilmington. Arts. https://cameronartmuseum.org/event/music-mimosas-at-cam-cafe-with-roger-davis-2/ | ShoreList page: https://shorelist.net/events/cameron-10002366-1798884000-17988984-d4e0604a-2027-01-02
 - Jazz at CAM: Le'Andra McPhatter: 2027-01-07, Cameron Art Museum, Greater Wilmington. Music. Tickets required per prior Jazz at CAM concerts; price not on listing. https://cameronartmuseum.org/event/jazz-at-cam-leandra-mcphatter/ | ShoreList page: https://shorelist.net/events/jazz-at-cam-le-andra-mcphatter-2027-01-07
