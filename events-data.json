@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "events": [
   {
    "id": "rooted-in-memory-the-gullah-geechee-visi-2026-06-19",
@@ -28,34 +28,6 @@
    "tickets": "Free",
    "verified": "https://lifecare.org/ways-to-give/foundation-events/festival-of-trees/",
    "sched": "Daily during mall hours"
-  },
-  {
-   "id": "new-year-s-eve-gala-at-thalian-hall-2026-12-31",
-   "title": "New Year's Eve Gala at Thalian Hall",
-   "start": "2026-12-31",
-   "end": "2026-12-31",
-   "venue": "Thalian Hall",
-   "area": "Downtown",
-   "cat": "Holiday",
-   "url": "https://www.thalianhall.org/calendar",
-   "source": "curated",
-   "time": "6:00 PM",
-   "tickets": "Tickets required",
-   "verified": "https://www.wilmingtonandbeaches.com/blog/post/a-guide-to-holiday-shows-in-wilmington-nc/"
-  },
-  {
-   "id": "new-year-s-noon-at-the-children-s-museum-2026-12-31",
-   "title": "New Year's Noon at the Children's Museum of Wilmington",
-   "start": "2026-12-31",
-   "end": "2026-12-31",
-   "venue": "Children's Museum of Wilmington",
-   "area": "Downtown",
-   "cat": "Family",
-   "url": "https://www.playwilmington.org/new-years-noon",
-   "source": "curated",
-   "time": "9:00 AM",
-   "tickets": "Tickets required: $15 general, $5 members",
-   "verified": "https://www.playwilmington.org/new-years-noon"
   },
   {
    "id": "carolina-beach-state-park-trail-half-mar-2027-01-02",
