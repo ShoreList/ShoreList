@@ -11,8 +11,8 @@ a{color:inherit}
 .sr,.btn-plan.sr,.text-link.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);margin:0;padding:0;min-height:0}
 
 .lx-nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 20px;background:transparent;color:var(--sail);border-bottom:1px solid transparent}
-.lx-logo{font-family:'Libre Caslon Display',Georgia,serif;font-size:1.55rem;letter-spacing:.01em;text-decoration:none;color:var(--sail);text-shadow:0 1px 12px rgba(14,31,51,.45)}
-.lx-logo span{color:var(--sand)}
+.lx-logo{font-family:'Libre Caslon Display',Georgia,serif;font-size:1.55rem;letter-spacing:.01em;text-decoration:none;color:var(--navy);text-shadow:0 1px 10px rgba(244,241,234,.7)}
+.lx-logo span{color:var(--navy)}
 .lx-links{display:none}
 body.past-hero .lx-nav{background:var(--sail);color:var(--navy);border-bottom-color:rgba(14,31,51,.08)}
 body.past-hero .lx-logo{color:var(--navy);text-shadow:none}
