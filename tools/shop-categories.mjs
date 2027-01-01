@@ -41,7 +41,7 @@ export const CATEGORIES = [
   {
     id: 'apparel', name: 'Apparel', short: 'Apparel',
     title: 'Coastal Apparel from Wilmington NC | ShoreList',
-    desc: 'Coastal apparel from ShoreList in Wilmington NC: embroidered crewnecks, garment-dyed tees, caps and a hooded beach cover up for Wrightsville Beach and the beaches.',
+    desc: 'Coastal apparel from ShoreList in Wilmington NC: embroidered crewnecks, garment-dyed tees, corduroy caps and beanies for Wilmington & the Beaches.',
     h1: 'Coastal <em>apparel</em>',
     lede: 'Coastal apparel for Wilmington and the beaches: ShoreList crewnecks, tees and caps, plus a hooded beach cover up from Gear and Home.',
     rule: (i) => !/cape fear|cape-fear/i.test(`${i.name} ${i.meta || ''} ${i.id}`) && (['crewneck', 'tee', 'hat'].includes(i.kind) || /poncho|cover up/i.test(i.name)),
@@ -61,7 +61,7 @@ export const CATEGORIES = [
   {
     id: 'bags', name: 'Bags and Totes', short: 'Bags',
     title: 'Beach Bags and Totes, Wilmington NC | ShoreList',
-    desc: 'Beach bags and totes from the ShoreList shop: canvas totes from ShoreList Originals and sisal, straw and dry bags from Gear and Home.',
+    desc: 'Beach bags and totes from ShoreList in Wilmington NC: canvas totes, handmade sisal straw bags, waterproof dry backpacks and cooler bags.',
     h1: 'Bags and <em>totes</em>',
     lede: 'Bags and totes for the walk over the dune, the market and the boat, from ShoreList Originals and Gear and Home.',
     rule: (i) => i.kind === 'bag' || /tote|backpack|dry bag|surfboard|cooler bag/i.test(i.name),
@@ -121,7 +121,7 @@ export const CATEGORIES = [
   {
     id: 'coastal-home-decor', name: 'Home Decor', nameWithFurniture: 'Home Decor and Furniture', short: 'Home Decor',
     title: 'Coastal Home Decor for the Beach House | ShoreList',
-    desc: 'Coastal home decor for a Wilmington or Wrightsville Beach house: throws, pillows, a rattan lamp, rope baskets, a display shell, framed prints and tea towels.',
+    desc: 'Coastal home decor for Wilmington and the beaches: alpaca throws, pillows, a rattan lamp, rope baskets, a display shell and framed prints.',
     h1: 'Coastal home <em>decor</em>',
     lede: 'Coastal home decor for a house near the water in Wilmington or Wrightsville Beach: handwoven throws and pillows, a rattan lamp, rope baskets and a display shell from Gear and Home, with ShoreList framed prints, printed pillows, mugs and tea towels.',
     rule: (i) => ['throw', 'print', 'light', 'basket', 'kitchen'].includes(i.kind) || (i.kind === 'drink' && /mug|bottle opener/i.test(i.name)) || i.room === 'furniture' || /coral|shell|bookend|runner|club chair/i.test(i.name),

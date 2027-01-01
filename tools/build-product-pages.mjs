@@ -87,7 +87,7 @@ function page(i) {
   };
   const docTitle = SHORT_TITLE[handle] || plain(seo.seoTitle || `${i.name} | ShoreList Shop`);
   if (SHORT_TITLE[handle] && docTitle.length > 60) throw new Error(handle + ' title ' + docTitle.length);
-  const metaText = plain(tidySizes(stripPrice(seo.seoDescription || i.meta || i.name)));
+  const metaText = plain(tidySizes(seo.keepPrice && seo.seoDescription ? seo.seoDescription : stripPrice(seo.seoDescription || i.meta || i.name)));
   const canon = `${SITE}/shop/products/${handle}`;
   const price = Number(i.price);
   const from = !!i.from;
@@ -143,6 +143,7 @@ function page(i) {
     description: metaText,
     brand: { '@type': 'Brand', name: i.house && makerOf(i) ? makerOf(i) : 'ShoreList' },
     url: canon,
+    ...(skuRow ? { sku: String(skuRow.id) } : {}),
     offers: offer,
   };
   const facts = (i.house && makerOf(i) ? [['Maker', makerOf(i)]] : []).concat(Array.isArray(i.facts) ? i.facts.filter((f) => Array.isArray(f) && f[0] && f[1]) : []);

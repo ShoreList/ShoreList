@@ -39,13 +39,13 @@ for (const [handle, row] of Object.entries(seo.products || {})) {
   const file = path.join(root, 'shop', 'products', handle + '.html');
   if (!fs.existsSync(file)) continue;
   const docTitle = plain(row.seoTitle || row.title || '');
-  const meta = tidySizes(stripPrice(row.seoDescription || ''));
+  const meta = tidySizes(row.keepPrice && row.seoDescription ? plain(row.seoDescription) : stripPrice(row.seoDescription || ''));
   if (!docTitle || !meta) continue;
   let h = fs.readFileSync(file, 'utf8');
-  h = h.replace(/<title>[^<]*<\/title>/, `<title>${esc(docTitle)}</title>`);
-  h = h.replace(/(<meta name="description" content=")[^"]*(")/, `$1${esc(meta)}$2`);
-  h = h.replace(/(property="og:title" content=")[^"]*(")/, `$1${esc(docTitle)}$2`);
-  h = h.replace(/(property="og:description" content=")[^"]*(")/, `$1${esc(meta)}$2`);
+  h = h.replace(/<title>[^<]*<\/title>/, () => `<title>${esc(docTitle)}</title>`);
+  h = h.replace(/(<meta name="description" content=")[^"]*(")/, (_, pre, post) => pre + esc(meta) + post);
+  h = h.replace(/(property="og:title" content=")[^"]*(")/, (_, pre, post) => pre + esc(docTitle) + post);
+  h = h.replace(/(property="og:description" content=")[^"]*(")/, (_, pre, post) => pre + esc(meta) + post);
   h = h.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g, (m, json) => {
     let o;
     try { o = JSON.parse(json); } catch (e) { return m; }
@@ -71,11 +71,15 @@ const collectionFiles = {
 };
 
 function fitDesc(s) {
-  s = stripPrice(String(s || '').replace(/Cape Fear coast/gi, 'Carolina coast'));
-  if (s.length <= 165) return s;
-  const cut = s.slice(0, 162);
+  s = stripPrice(String(s || '').replace(/Cape Fear coast/gi, 'Wilmington & the Beaches'));
+  if (s.length <= 160) return s;
+  let cut = s.slice(0, 159);
   const sp = cut.lastIndexOf(' ');
-  return ((sp > 80 ? cut.slice(0, sp) : cut).replace(/[,:;]$/, '')) + (cut.endsWith('.') ? '' : '.');
+  cut = (sp > 80 ? cut.slice(0, sp) : cut).replace(/[,:;\s/-]+$/, '');
+  const stops = new Set(['a','an','the','and','or','for','with','of','in','on','to','by','from','at']);
+  const words = cut.split(/\s+/);
+  while (words.length > 5 && stops.has(words[words.length - 1].toLowerCase())) words.pop();
+  return words.join(' ').replace(/[,:;\s/-]+$/, '') + '.';
 }
 function passes(url, title, desc, h1) {
   const pg = pagesByUrl.get(url);
@@ -247,14 +251,3 @@ window.addEventListener('load',function(){
 `;
 fs.mkdirSync(path.join(root, 'shop', 'collections'), { recursive: true });
 fs.writeFileSync(path.join(root, 'shop', 'collections', 'gifts-under-50.html'), giftHtml);
-
-const smPath = path.join(root, 'sitemap.xml');
-let sm = fs.readFileSync(smPath, 'utf8');
-const loc = 'https://shorelist.net/shop/collections/gifts-under-50';
-if (!sm.includes(`<loc>${loc}</loc>`)) {
-  const row = `  <url><loc>${loc}</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>\n`;
-  sm = sm.replace('  <!-- shop-categories:end -->', row + '  <!-- shop-categories:end -->');
-  fs.writeFileSync(smPath, sm);
-}
-
-console.log('products', productCount, 'collections', collectionCount, 'gifts', GIFTS.length);

@@ -438,6 +438,11 @@ const harbor = Array.isArray(cat.harborGoods) ? cat.harborGoods : [];
 if (harbor.length) {
   const fit = (i) => (i.cut === 'unisex' ? '<span class="gg-fit">Unisex fit</span>' : '');
   const hcard = (i, n) => `<li><a href="${esc(i.url)}" data-item-id="${esc(i.id)}"><img src="${esc(i.img)}" alt="${esc(i.alt)}" width="800" height="1066" ${n === 0 ? 'fetchpriority="high" loading="eager"' : 'loading="lazy"'} decoding="async"/>${fit(i)}<span class="gg-name">${esc(i.name)}</span><span class="gg-price">${price(i)}</span><span class="gg-line">${esc(i.meta || '')}</span></a></li>`;
+  const harborFaq = [
+    ['Where does Harbor Goods check out?', 'Harbor Goods pieces check out on our Fourthwall storefront. Shopify discount codes and the ShoreList Shop bag do not combine with Fourthwall orders.'],
+    ['How long does Harbor Goods shipping take?', 'Each Harbor Goods tee, crewneck and tote is printed to order. Shipping cost and delivery dates for your address show at checkout before you pay.'],
+    ['How do I check sizing before ordering?', 'Size charts appear on each Fourthwall product page, and our <a href="/size-guide">ShoreList size guide</a> explains how to measure a garment you already own.'],
+  ];
   const harborBody = `<p class="tp-note">Harbor Goods checks out on our Fourthwall shop. Shopify sale codes do not apply.</p>
 <p>The price on each card is the lowest price on that Fourthwall page. Larger sizes cost more on the tees and the crewneck. Shipping is shown before you pay.</p>
 <ul class="gg-grid">${harbor.map(hcard).join('')}</ul>
@@ -460,6 +465,7 @@ if (harbor.length) {
       },
     })),
   }];
+  harborLd.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: harborFaq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) });
   out['shop/harbor-goods.html'] = page({
     slug: 'shop/harbor-goods',
     title: 'ShoreList Harbor Goods | Wilmington NC',

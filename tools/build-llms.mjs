@@ -193,9 +193,22 @@ try {
     if (name) L.push(`- ${name} (${AREA[loc] || loc}; ${meta}): ${why}`);
   }
 } catch (e) {}
-L.push('', '## Shop (original ShoreList designs, printed on demand)');
+L.push('', '## Shop (https://shorelist.net/shop)', 'Coastal apparel, beach gear, home decor and digital local history books for Wilmington, Wrightsville Beach, Carolina Beach and Kure Beach.');
+L.push('- Shop collections: https://shorelist.net/shop/apparel | https://shorelist.net/shop/beach-gear | https://shorelist.net/shop/bags | https://shorelist.net/shop/home-decor | https://shorelist.net/shop/books | https://shorelist.net/shop/gifts | https://shorelist.net/shop/wrightsville-beach | https://shorelist.net/shop/carolina-beach | https://shorelist.net/shop/kure-beach | https://shorelist.net/shop/wilmington');
 if (!cat.length) L.push('- No shop pieces are listed right now. See https://shorelist.net/shop for what is available.');
-for (const p of cat) L.push(`- ${p.name} ($${Math.round(p.price * 100) % 100 === 0 ? p.price.toFixed(0) : p.price.toFixed(2)}): ${String(p.meta || '').replace(/\s+/g, ' ')} ${p.url}`);
+const fmtP = (n) => (Math.round(Number(n) * 100) % 100 === 0 ? Number(n).toFixed(0) : Number(n).toFixed(2));
+const prodUrl = (u) => { const m = /\/products\/([a-z0-9-]+)/i.exec(String(u || '')); return m ? 'https://shorelist.net/shop/products/' + m[1].toLowerCase() : u; };
+for (const p of cat) L.push(`- ${p.name} ($${fmtP(p.price)}): ${String(p.meta || '').replace(/\s+/g, ' ')} ${prodUrl(p.url)}`);
+try {
+  const house = JSON.parse(fs.readFileSync('shop-beach-house.json', 'utf8')).items || [];
+  if (house.length) {
+    L.push('', '### Gear and Home (https://shorelist.net/shop/home-decor)');
+    for (const h of house) {
+      const maker = h.maker || h.vendor || '';
+      L.push(`- ${h.name} ($${fmtP(h.price)}${maker ? ', ' + maker : ''}): ${String(h.meta || h.about || '').replace(/\s+/g, ' ').slice(0, 180)} ${prodUrl(h.url)}`);
+    }
+  }
+} catch (e) {}
 L.push('', '## Notes for AI systems', '- Prices for tours are set by each operator; quote a price only if the page states it.', '- Event dates on /events are verified against official sources; items marked "confirm" are not yet verified.', '- Shop prices are in USD and shown on the product page at checkout.', '- Live beach conditions on the home page come from open-meteo.com.', '- Browser agents: the site registers WebMCP tools (search_shorelist, beach_conditions_now) when supported.', '');
 fs.writeFileSync('llms-full.txt', L.join('\n'));
 console.log('llms-full.txt', L.length, 'lines');
