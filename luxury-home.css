@@ -23,8 +23,9 @@ a{color:inherit}
 
 .lux-hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:var(--sail);background:#1a2430;overflow:hidden}
 .lux-hero .hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:56% 52%}
-.lux-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,31,51,.34) 0%,rgba(14,31,51,.04) 32%,rgba(14,31,51,.28) 58%,rgba(14,31,51,.78) 100%)}
+.lux-scrim{display:none}
 .lux-copy{position:relative;z-index:2;width:min(640px,100%);margin:0;padding:128px 56px 64px}
+.lux-copy::before{content:"";position:absolute;z-index:-1;left:-28px;right:-80px;top:8%;bottom:-24px;background:radial-gradient(120% 90% at 18% 78%,rgba(14,31,51,.62) 0%,rgba(14,31,51,.28) 46%,rgba(14,31,51,0) 74%);pointer-events:none}
 .lux-hero h1{margin:0 0 16px;max-width:10ch;font-family:'Libre Caslon Display',Georgia,serif;font-weight:400;font-size:clamp(3.1rem,6.2vw,5.6rem);line-height:.92;letter-spacing:-.03em;color:#F4F1EA}
 .lux-sub{margin:0 0 28px;max-width:26rem;font-size:1.08rem;line-height:1.5;color:rgba(244,241,234,.94)}
 .lux-cta{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 18px}
@@ -196,7 +197,8 @@ body.home .cpal,body.home .sp-fab{display:none!important}
   .lux-hero h1{font-size:clamp(2.7rem,12vw,3.35rem);max-width:8.5ch}
   .lux-copy{padding:112px 22px 108px}
   body.preview-dock-lift .lux-copy{padding-bottom:156px}
-  .lux-sub{font-size:1rem;margin-bottom:22px}
+  .lux-sub{font-size:1rem;margin-bottom:22px;max-width:22rem}
+  .lux-copy::before{left:-22px;right:-22px;top:0;bottom:-18px}
   .lx-icon,.lx-shop{display:none}
   .lux-hero .lux-ask{width:100%}
   .coast-chips,.coast-chips.hero-hud{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:none;padding:22px 14px 8px}

@@ -15,7 +15,8 @@ The homepage hero uses option 1. The other three are recorded alternatives for R
 - Original size: 4032 by 3024
 - Location check: the Unsplash page lists 23 E Salisbury St, Wrightsville Beach, United States. The frame shows Atlantic surf, the wet sand, and the beach houses along that shore.
 - Served files: `img/hero/wb-gold-1280.webp`, `img/hero/wb-gold-1600.webp`, `img/hero/wb-gold-1600.avif`, `img/hero/wb-gold-1920.webp`, `img/hero-mobile/wb-gold.webp`, `img/hero-mobile/wb-gold.avif`, `img/hero-mobile/wb-gold-1080.webp`, `img/hero-mobile/wb-gold-1080.avif`
-- Crops: desktop is a 16:9 frame that keeps the shoreline and houses. Mobile is a 9:16 frame shifted toward the houses and the wash.
+- Crops: desktop is a 16:9 frame that keeps the shoreline and houses. Mobile is a 9:16 frame shifted toward the houses and the wash. On January 1, 2027 the mobile crop exposure was lifted slightly so the lower half stays readable. The desktop crop was left unchanged.
+- License page: https://unsplash.com/license
 
 ## Option 2. Wrightsville Beach sunset shoreline
 
