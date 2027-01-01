@@ -117,15 +117,15 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Gear and Home: beach house decor picked by ShoreList: The second ShoreList store: unbranded throws, pillows, a rattan lamp, baskets, Turkish towels and beach totes from independent makers https://shorelist.net/shop/home-decor
 - ShoreList Books: Digital history books and coastal guides ready after checkout, and paperback editions in production. Wilmington and the beaches history, almanacs and holiday guides. https://shorelist.net/shop/books
 - Shop Apparel: 34 pieces: Coastal apparel from ShoreList in Wilmington NC: embroidered crewnecks, garment-dyed tees, caps and a hooded beach cover up for Wrightsville Beach and the beaches https://shorelist.net/shop/apparel
-- Shop Beach Gear and Towels: 11 pieces: Beach towels and beach gear for Wilmington and the beaches: Turkish towels, cabana towels, a beach chair and a hammock from the ShoreList shop https://shorelist.net/shop/beach-gear
+- Shop Beach Gear and Towels: 27 pieces: Beach towels and beach gear for Wilmington and the beaches: Turkish towels, cabana towels, beach chairs, tents, umbrellas and a hammock from the ShoreList shop https://shorelist.net/shop/beach-gear
 - Shop Bags and Totes: 12 pieces: Beach bags and totes from the ShoreList shop: canvas totes from ShoreList Originals and sisal, straw and dry bags from Gear and Home https://shorelist.net/shop/bags
-- Shop Gifts: 58 pieces: Coastal gifts from ShoreList in Wilmington NC: a travel candle tin, sailboat bookends, throws, towels and smaller pieces for a host or a weekend guest https://shorelist.net/shop/gifts
+- Shop Gifts: 68 pieces: Coastal gifts from ShoreList in Wilmington NC: a travel candle tin, sailboat bookends, throws, towels and smaller pieces for a host or a weekend guest https://shorelist.net/shop/gifts
 - Shop Azalea Festival: 5 pieces: Azalea Festival apparel and spring gifts for Wilmington NC: the Azalea and Camellia tees, and Airlie Oak tees, a tote and a framed print from ShoreList https://shorelist.net/shop/azalea-festival
-- Shop Summer: 33 pieces: Summer beach apparel and gear for Wrightsville Beach, Carolina Beach and Kure Beach: garment-dyed tees, caps, totes, can coolers, Turkish towels and tumblers https://shorelist.net/shop/summer
+- Shop Summer: 37 pieces: Summer beach apparel and gear for Wrightsville Beach, Carolina Beach and Kure Beach: garment-dyed tees, caps, totes, can coolers, Turkish towels and tumblers https://shorelist.net/shop/summer
 - Shop Gear and Gifts: 7 pieces: Beach gear and coastal gifts from Wilmington NC: tumblers, a water bottle and a surf poncho https://shorelist.net/shop/gear-and-gifts
-- Shop Home Decor and Furniture: 32 pieces: Coastal home decor for a Wilmington or Wrightsville Beach house: handwoven throws, pillows, a rattan lamp, rope baskets, framed prints, mugs and tea towels https://shorelist.net/shop/coastal-home-decor
-- Shop Winter Gear: 21 pieces: Winter coastal apparel from Wilmington NC: embroidered crewnecks, cuffed beanies and corduroy caps https://shorelist.net/shop/winter-gear
-- Shop Surf: 11 pieces: Surf and water gear for Wrightsville Beach: a changing poncho, a floating dry backpack, snorkel sets and a Turkish towel https://shorelist.net/shop/surf
+- Shop Home Decor and Furniture: 37 pieces: Coastal home decor for a Wilmington or Wrightsville Beach house: handwoven throws, pillows, a rattan lamp, rope baskets, a display shell, framed prints, mugs and tea towels https://shorelist.net/shop/coastal-home-decor
+- Shop Winter Gear: 23 pieces: Winter coastal apparel from Wilmington NC: embroidered crewnecks, cuffed beanies and corduroy caps https://shorelist.net/shop/winter-gear
+- Shop Surf: 15 pieces: Surf and water gear for Wrightsville Beach: a changing poncho, a floating dry backpack, snorkel sets and a Turkish towel https://shorelist.net/shop/surf
 - Gifts under $50: Tees, caps, beanies, a tote and towels from Wilmington and Wrightsville Beach, priced under $50 https://shorelist.net/shop/collections/gifts-under-50
 - Rooted in Memory: The Gullah Geechee Vision of Jonathan Green: Greater Wilmington · Cameron Art Museum https://shorelist.net/events/rooted-in-memory-the-gullah-geechee-visi-2026-06-19
 - Festival of Trees: Greater Wilmington · Discovery Bay at Independence Mall https://shorelist.net/events/cape-fear-festival-of-trees-2026-12-08
@@ -272,6 +272,25 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Framed Textured Shoreline Canvas Set, Aqua and Sand: Gear and Home · $134 https://shorelist.net/shop/products/framed-textured-shoreline-canvas-set-aqua-and-sand.html
 - Round Wood Cheese Board with Handle: Gear and Home · $128 https://shorelist.net/shop/products/round-wood-cheese-board-with-handle.html
 - Blue and White Stripe Beach Cabana Umbrella with Side Walls: Gear and Home · $118 https://shorelist.net/shop/products/blue-and-white-stripe-beach-cabana-umbrella.html
+- 3-in-1 Turkish Cotton Beach Bag and Towel: Gear and Home · $98 https://shorelist.net/shop/products/3-in-1-turkish-cotton-beach-bag-towel-and-chair-cover.html
+- 6.5 Ft Colorful Stripe Beach Umbrella: Gear and Home · $79.99 https://shorelist.net/shop/products/6-5-feet-beach-umbrella-with-upf50-sun-protection-and-push-button-tilt-colorful.html
+- Foldable Beach Canopy Chair: Gear and Home · $82.99 https://shorelist.net/shop/products/foldable-beach-canopy-chair-sun-protection-camping-lawn-canopy-chair-330lbs-load-folding-seat-w-cup-holder-for-beach-poolside-travel-picnic.html
+- Spiked Spondylus Display Shell: Gear and Home · $95 https://shorelist.net/shop/products/spiked-spondylus-shell-with-barnacles-coastal-decor-display-shell-5-4.html
+- Handwoven Alpaca Throw, Copper and Coral: Gear and Home · $280 https://shorelist.net/shop/products/handwoven-alpaca-throw-blanket-copper-coral-kallpa-collection.html
+- Coastal Crab Woven Throw Blanket: Gear and Home · $55 https://shorelist.net/shop/products/blue-crab-coastal-woven-blanket-nautical-beach-throw-for-ocean-lovers.html
+- Oversized Blue Stripe Beach Towel Set: Gear and Home · $94.99 https://shorelist.net/shop/products/oversized-blue-stripe-cotton-beach-towel-set-4-pieces.html
+- Cabana Stripe Beach Towel 4 Pack: Gear and Home · $54.99 https://shorelist.net/shop/products/cabana-stripe-beach-towel-4-pack-mixed-colors.html
+- Oversized Cabana Stripe Beach Towel 4 Pack: Gear and Home · $56.99 https://shorelist.net/shop/products/oversized-cabana-stripe-beach-towels-4-pack-mixed-colors.html
+- Blue Folding Beach Chair: Gear and Home · $49.99 https://shorelist.net/shop/products/blue-folding-beach-chair-with-white-frame.html
+- Palm Print Beach Chair: Gear and Home · $79.99 https://shorelist.net/shop/products/palm-print-beach-chair-17-inch-seat-headrest-cup-holder.html
+- Vintage Summer Print Beach Chair: Gear and Home · $69.99 https://shorelist.net/shop/products/vintage-summer-print-beach-chair-17-inch-seat.html
+- Green Tribal Print Low Beach Chair: Gear and Home · $79.99 https://shorelist.net/shop/products/green-tribal-print-low-beach-chair-headrest.html
+- Purple Tribal Print Low Beach Chair: Gear and Home · $82.99 https://shorelist.net/shop/products/purple-tribal-print-low-beach-chair-headrest.html
+- Blue Low Beach Chair: Gear and Home · $64.99 https://shorelist.net/shop/products/blue-low-beach-chair-with-adjustable-headrest.html
+- Rainbow Stripe Beach Chair: Gear and Home · $69.99 https://shorelist.net/shop/products/rainbow-stripe-aluminum-beach-chair-backpack-straps.html
+- Pop Up Beach Tent: Gear and Home · $54.99 https://shorelist.net/shop/products/pop-up-beach-tent-2-to-3-people-mesh-window.html
+- Blue Quick Open Beach Tent: Gear and Home · $69.99 https://shorelist.net/shop/products/blue-quick-open-beach-tent-mesh-panels.html
+- 6 Ft Tiki Thatch Beach Umbrella: Gear and Home · $64.99 https://shorelist.net/shop/products/6-ft-tiki-thatch-beach-patio-umbrella.html
 
 ## Guides and answers by activity
 

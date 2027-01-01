@@ -579,7 +579,7 @@ ${roomHtml}
 // One page per live category from tools/shop-categories.mjs. A category spans both stores; it gets a page only once it
 // holds enough reviewed pieces, and an empty one is never written (an old file for it is removed so it cannot go stale).
 const cats = liveCategories();
-const kindName = new Map(KINDS.map(([k, n]) => [k, n]));
+const kindName = new Map([...KINDS.map(([k, n]) => [k, n]), ['other', 'More pieces']]);
 const catNav = (cur) => `<p class="gg-jump-row"><span>Categories</span>${cats.map((c) => c.id === cur ? `<a href="/shop/${c.id}" aria-current="page">${esc(c.short)}</a>` : `<a href="/shop/${c.id}">${esc(c.short)}</a>`).join('')}</p>`;
 const catCard = (i) => {
   const line = i.store === 'house' ? (houseById.get(i.id) || i).meta : i.meta;
@@ -598,7 +598,8 @@ for (const f of fs.existsSync(new URL('../shop/', import.meta.url)) ? fs.readdir
 for (const c of cats) {
   // a hand-picked category (ids) keeps its own order as one list; a rule category is grouped into sections by kind
   const picked = (c.ids || []).length > 0;
-  const groups = picked ? [{ k: 'all', items: c.items }] : KINDS.map(([k]) => ({ k, items: c.items.filter((i) => i.kind === k) })).filter((g) => g.items.length);
+  const knownKinds = new Set(KINDS.map(([k]) => k));
+  const groups = picked ? [{ k: 'all', items: c.items }] : [...KINDS.map(([k]) => ({ k, items: c.items.filter((i) => i.kind === k) })), { k: 'other', items: c.items.filter((i) => !knownKinds.has(i.kind)) }].filter((g) => g.items.length);
   const kindJump = groups.length > 1 ? `<p class="gg-jump-row"><span>In ${esc(c.name)}</span>${groups.map((g) => `<a href="#${c.id}-${g.k}">${esc(kindName.get(g.k))}</a>`).join('')}</p>` : '';
   const nStore = (s) => c.items.filter((i) => i.store === s).length;
   const nO = nStore('originals'), nH = nStore('house');
