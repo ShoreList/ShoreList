@@ -109,7 +109,7 @@
   <url><loc>https://shorelist.net/events/february-2027</loc><lastmod>2027-01-01</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
   <url><loc>https://shorelist.net/events/march-2027</loc><lastmod>2027-01-01</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
   <url><loc>https://shorelist.net/events/april-2027</loc><lastmod>2027-01-01</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
-  <url><loc>https://shorelist.net/events/carolina-beach-state-park-trail-half-mar-2027-01-02</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
+  <url><loc>https://shorelist.net/events/carolina-beach-state-park-trail-half-mar-2027-01-02</loc><lastmod>2027-01-01</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://shorelist.net/events/tig-notaro-2027-01-08</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://shorelist.net/events/wilmington-symphony-orchestra-bernstein--2027-01-16</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://shorelist.net/events/baz-luhrmann-s-romeo-juliet-in-concert-2027-01-19</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
@@ -235,11 +235,15 @@
   <url><loc>https://shorelist.net/shop/products/round-wood-cheese-board-with-handle</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <!-- product-pages:end -->
 <!-- guide-hubs:start -->
-  <url><loc>https://shorelist.net/guide</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://shorelist.net/guide/kids-families</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://shorelist.net/guide/businesses</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://shorelist.net/guide/running</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://shorelist.net/guide/biking</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://shorelist.net/guide</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://shorelist.net/guide/boat-rentals-rides</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://shorelist.net/guide/events</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://shorelist.net/guide/beaches</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://shorelist.net/guide/kids-families</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://shorelist.net/guide/things-to-do</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://shorelist.net/guide/businesses</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://shorelist.net/guide/running</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://shorelist.net/guide/biking</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <!-- guide-hubs:end -->
   <url><loc>https://shorelist.net/tours/holiday-victorians-by-candlelight</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://shorelist.net/tours/history-architecture-walking-tour</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
