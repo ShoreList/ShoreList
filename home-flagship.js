@@ -303,7 +303,10 @@
     if (!dock || !frame) return;
     var host = frame.parentElement;
     var h = host ? Math.ceil(host.getBoundingClientRect().height) : 48;
-    if (h > 0) dock.style.bottom = 'calc(' + (h + 8) + 'px + env(safe-area-inset-bottom))';
+    if (h > 0) {
+      dock.style.bottom = 'calc(' + (h + 8) + 'px + env(safe-area-inset-bottom))';
+      d.body.classList.add('preview-dock-lift');
+    }
   }
   liftDockAbovePreview();
   setTimeout(liftDockAbovePreview, 400);
