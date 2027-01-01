@@ -78,10 +78,10 @@ html[data-xmas="off"] .pp-ship .pp-xmas{display:none}
 }
 
 .pp-sizeguide{margin:0 0 8px;font-size:.84rem}
-.pp-sizeguide a{color:#0E1F33;text-decoration:underline;text-underline-offset:3px}
+.pp-sizeguide a{display:inline-flex;align-items:center;min-height:44px;color:#0E1F33;text-decoration:underline;text-underline-offset:3px}
 .pp-trust{list-style:none!important;margin:0;padding:10px 12px!important;display:flex;flex-wrap:wrap;gap:6px 14px;background:rgba(14,31,51,.04);border:1px solid rgba(14,31,51,.12);border-radius:3px;font-size:.78rem;line-height:1.4;color:#0E1F33}
 .pp-trust li{list-style:none!important;margin:0!important;padding:0!important;display:inline-flex;align-items:center;gap:6px}
-.pp-trust li::before{content:"\2713";font-weight:700;color:#15636e}
+.pp-trust li::before{content:"\2713";font-weight:700;color:#0E1F33}
 .pp-trust a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 @media(min-width:720px){.pp-rel{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:719px){.pp-rel{grid-template-columns:repeat(2,minmax(0,1fr))}}

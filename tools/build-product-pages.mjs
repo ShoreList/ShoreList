@@ -351,7 +351,7 @@ ${price >= FREE_SHIP && !i.digital ? '<p class="pp-free">Free US shipping</p>\n'
 ${optionHtml}
 ${/\b(crewneck|tee|t-shirt|hoodie|sweatshirt|quarter-zip|poncho|cover-up)\b/i.test(i.name || '') ? '<p class="pp-sizeguide"><a href="/size-guide">View size guide and measurements</a></p>\n' : ''}${pairAboveButton ? `<div class="pp-pair">${pairHtml}</div>\n` : ''}<p><a class="nav-book buy" href="${esc(buy)}" data-handle="${esc(handle)}" rel="noopener">${esc(buyLabel)}</a></p>
 </div>
-<ul class="pp-trust" aria-label="Checkout, shipping and returns"><li>Secure Shopify checkout</li><li>${i.digital ? 'Instant EPUB &amp; PDF download' : (price >= FREE_SHIP ? 'Free US shipping included' : 'Free US shipping $75+')}</li><li><a href="/shipping-returns">${i.digital ? '14-day file guarantee' : '30-day damage/misprint replacement'}</a></li></ul>
+<ul class="pp-trust" aria-label="Checkout, shipping and returns"><li>Secure Shopify checkout</li><li>${i.digital ? 'Instant download' : (price >= FREE_SHIP ? 'Free US shipping included' : 'Free US shipping $75+')}</li><li><a href="/shipping-returns${i.house ? '#beach-house' : ''}">${i.digital ? '14-day file fix or refund' : i.house ? 'Returns depend on the maker' : '30-day damage or misprint help'}</a></li></ul>
 ${shipHtml}
 ${factHtml}
 <p class="pp-help">Questions? Email <a href="mailto:rj@shorelist.net">rj@shorelist.net</a>. See <a href="/shipping-returns">delivery and returns</a>.</p>
