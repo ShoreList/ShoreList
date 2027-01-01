@@ -69,7 +69,8 @@
   window.ShoreNavigation = { mount: mount, scan: scan };
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', scan);
   else scan();
-  if (!d.querySelector('script[src="/live-nav.js"]')) {
+  var path = (location.pathname || '/').replace(/\.html$/, '').replace(/\/$/, '') || '/';
+  if (path !== '/' && path !== '/index' && path !== '/live' && !d.querySelector('script[src="/live-nav.js"]')) {
     var liveNav = d.createElement('script');
     liveNav.src = '/live-nav.js';
     liveNav.defer = true;

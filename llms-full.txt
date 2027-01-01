@@ -23,7 +23,7 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Where to stay: https://shorelist.net/where-to-stay
 - Trip planning and visitor questions: https://shorelist.net/plan-your-trip https://shorelist.net/wilmington-nc-faq
 - Parking: https://shorelist.net/wilmington-nc-parking
-- Weather, tides and surf conditions: https://shorelist.net/wilmington-weather https://shorelist.net/cams https://shorelist.net/live
+- Weather, tides and surf conditions: https://shorelist.net/wilmington-weather https://shorelist.net/cams
 - Where to eat: https://shorelist.net/shore-picks https://shorelist.net/shore-picks-2026 https://shorelist.net/shore-picks-2026/breakfast-coffee-wilmington https://shorelist.net/shore-picks-2026/wrightsville-beach-restaurants
 - Souvenirs, apparel, gifts and art prints: https://shorelist.net/shop https://shorelist.net/gift-guide https://shorelist.net/shop/wrightsville-beach https://shorelist.net/shop/carolina-beach https://shorelist.net/shop/kure-beach https://shorelist.net/shop/wilmington https://shorelist.net/shop/harbor-goods https://shorelist.net/shop/home-decor https://shorelist.net/shop/christmas https://shorelist.net/shop/azalea-festival https://shorelist.net/shop/summer https://shorelist.net/shop/collections/gifts-under-50 https://shorelist.net/shop/coastal-home-decor https://shorelist.net/shop/winter-gear https://shorelist.net/prints https://shorelist.net/wilmington-nc-gifts https://shorelist.net/wrightsville-beach-christmas-ornament
 - Business: https://shorelist.net/business https://shorelist.net/advertise https://shorelist.net/wilmington-nc-web-design https://shorelist.net/wilmington-nc-logo-design
@@ -72,7 +72,7 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Downtown Wilmington events: Concerts, theater, markets and parades https://shorelist.net/events/downtown-wilmington
 - Wilmington, NC weather: Live conditions, hourly and 7-day forecast, beach, surf and tide report https://shorelist.net/wilmington-weather
 - Live beach cams in Wilmington, NC: Official Wrightsville Beach fishing pier cams, plus links to other local cameras https://shorelist.net/cams
-- ShoreList Live: Watch ShoreList Live, meet the coastal hosts, play Wilmington trivia and copy live chat commands https://shorelist.net/live
+- ShoreList Live: off air, back soon. The live show is not broadcasting. https://shorelist.net/live
 - ShoreList Surf: Live surf check for Wrightsville, Carolina and Kure Beach, lessons, paddling and beginner guides https://shorelist.net/surf
 - Choosing a first surfboard: Soft-top or hard board, how size works and what a first setup involves https://shorelist.net/surf/first-surfboard
 - Paddleboards and kayaks: inflatable or hard: How they compare, carrying and storing them, and where each fits on local water https://shorelist.net/surf/paddleboard-and-kayak
