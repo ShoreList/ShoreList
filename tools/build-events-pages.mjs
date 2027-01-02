@@ -720,14 +720,16 @@ ${NAV}
 <main id="main">
 <header class="ev-hero ev-hero-sub ev-hero-detail">
   ${heroImg(photo)}
+  <div class="ev-hero-panel">
   <div class="ev-wrap">
     <p class="ev-eye"><i></i>${esc(e.cat)} event${statusBadge(e)}</p>
     <h1>${esc(h1Of(e))}</h1>${statusNotice(e)}${e.end < today ? '\n    ' + endedBanner : ''}
     <ul class="hero-facts"><li><time datetime="${esc(e.start)}">${esc(whenFull(e))}</time></li><li>${esc(e.venue)}, ${esc(city)}</li></ul>
-    <p class="ed-act"><a class="ed-btn" href="${esc(e.url)}" rel="noopener" target="_blank">${ico('ticket')}Tickets and event details${ico('out')}<span class="sr"> for ${esc(e.title)} (opens in a new tab)</span></a><a class="ed-btn ed-alt" href="${esc(path)}.ics" download="${esc(e.id)}.ics">${ico('cal')}Add to calendar<span class="sr">: ${esc(e.title)} (.ics file)</span></a></p>
+    <p class="ed-act">${e.end < today ? '<a class="ed-btn" href="/events/this-weekend">See what\'s on this weekend</a><a class="ed-btn ed-alt" href="' + esc(e.url) + '" rel="noopener" target="_blank">' + ico('ticket') + 'Tickets and event details' + ico('out') + '<span class="sr"> for ' + esc(e.title) + ' (opens in a new tab)</span></a>' : '<a class="ed-btn" href="' + esc(e.url) + '" rel="noopener" target="_blank">' + ico('ticket') + 'Tickets and event details' + ico('out') + '<span class="sr"> for ' + esc(e.title) + ' (opens in a new tab)</span></a>'}<a class="ed-btn ed-alt" href="${esc(path)}.ics" download="${esc(e.id)}.ics">${ico('cal')}Add to calendar<span class="sr">: ${esc(e.title)} (.ics file)</span></a></p>
     <div class="ev-jump"><a href="/events/${a.slug}">${esc(a.name)} events</a><a href="/events">All events</a><a href="/events/this-weekend">This weekend</a><a href="/events/by-month">By month</a></div>
   </div>
   <p class="hero-credit">${creditLine(photo)}</p>
+  </div>
 </header>
 <section id="events-feed" aria-label="Event details">
 <div class="ef-in">
@@ -742,7 +744,7 @@ ${SPRITE}${onward(links)}
 </div></section>
 </main>
 ${FOOT}
-<div class="ed-sticky" id="ed-sticky" hidden><p>${esc(whenFull(e))}</p><a href="${esc(e.url)}" rel="noopener" target="_blank">Tickets and event details<span class="sr"> for ${esc(e.title)} (opens in a new tab)</span></a></div>
+<div class="ed-sticky" id="ed-sticky" hidden><p>${esc(whenFull(e))}</p>${e.end < today ? '<a href="/events/this-weekend">See what\'s on this weekend</a>' : '<a href="' + esc(e.url) + '" rel="noopener" target="_blank">Tickets and event details<span class="sr"> for ' + esc(e.title) + ' (opens in a new tab)</span></a>'}</div>
 <script src="/event-sticky.js" defer></script>
 <script data-idle="/shore-plus.js"></script>
 <script src="/idle-boot.js" defer></script>

@@ -32,4 +32,12 @@ test('jazz About copy is sentences from the listing facts', () => {
 test('event detail heroes use gated local photos', () => {
   assert.match(jazz, /\/img\/hero\/sl-bridge-1920\.webp/);
   assert.doesNotMatch(jazz, /shorelist-real-dt-riverwalk/);
+  assert.match(jazz, /ev-hero-panel/);
+});
+
+test('ended events lead with the weekend button', () => {
+  const plunge = fs.readFileSync('events/wrightsville-plunge-2027-01-01.html', 'utf8');
+  assert.match(plunge, /<a class="ed-btn" href="\/events\/this-weekend">See what's on this weekend<\/a>/);
+  assert.match(plunge, /<a class="ed-btn ed-alt" href="https:\/\/www\.wrightsvilleplunge\.com/);
+  assert.doesNotMatch(plunge, /<a class="ed-btn" href="https:\/\/www\.wrightsvilleplunge\.com/);
 });

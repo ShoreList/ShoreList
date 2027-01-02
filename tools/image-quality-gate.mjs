@@ -352,6 +352,11 @@ for (const rel of eventPages) {
   const jump = (html.match(/<div class="ev-jump">([\s\S]*?)<\/div>/) || [])[1] || '';
   if (/Christmas events|New Year/.test(jump)) fail(rel + ' still has a holiday jump chip');
   if (!html.includes('ev-hero-detail')) fail(rel + ' is missing the bright event detail hero');
+  if (!html.includes('ev-hero-panel')) fail(rel + ' is missing the frosted hero text panel');
+  if (html.includes('This event has ended')) {
+    if (!/<a class="ed-btn" href="\/events\/this-weekend">See what's on this weekend<\/a>/.test(html)) fail(rel + ' ended event is missing the weekend primary button');
+    if (/<a class="ed-btn" href="https?:/.test(html)) fail(rel + ' ended event still uses the ticket link as the primary button');
+  }
   const lede = (html.match(/<p class="ed-lede">([\s\S]*?)<\/p>/) || [])[1] || '';
   if (!lede) fail(rel + ' is missing the About this event sentence');
   if (/\bDate:|\bSchedule:|Tickets and admission:/.test(lede)) fail(rel + ' About this event still reads like a data dump');
@@ -381,6 +386,9 @@ for (const rel of eventHeroFiles) {
     fail('event detail phone hero must keep a bottom gradient so the upper photo stays bright');
   }
   if (/\.ev-hero-detail::before\{[^}]*rgba\(14,31,51,\.93\)/.test(css)) fail('event detail hero still uses the heavy full-hero navy overlay');
+  if (!/\.ev-hero-panel\{[^}]*backdrop-filter:blur/.test(css) || !/\.ev-hero-panel\{[^}]*rgba\(14,31,51,\.55\)/.test(css) || !/\.ev-hero-panel\{[^}]*width:fit-content/.test(css)) {
+    fail('event detail hero text panel must be frosted Harbor Navy at about 0.55 alpha');
+  }
 }
 
 async function renderedEventHeroLuminance() {
@@ -403,7 +411,14 @@ async function renderedEventHeroLuminance() {
     const page = await browser.newPage();
     await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 1 });
     await page.goto('http://127.0.0.1:' + server.address().port + '/events/47th-annual-north-carolina-jazz-festival-2027-02-04.html', { waitUntil: 'networkidle0' });
-    return await page.screenshot({ encoding: 'binary', clip: { x: 200, y: 64, width: 180, height: 160 } });
+    const clip = await page.evaluate(() => {
+      const hero = document.querySelector('.ev-hero-detail').getBoundingClientRect();
+      const panel = document.querySelector('.ev-hero-panel').getBoundingClientRect();
+      const x = Math.min(hero.right - 8, Math.max(panel.right + 4, hero.left + 8));
+      const width = Math.max(24, hero.right - x - 4);
+      return { x, y: hero.top + 8, width, height: Math.min(120, hero.height - 16) };
+    });
+    return await page.screenshot({ encoding: 'binary', clip });
   } finally {
     await browser.close();
     server.close();
@@ -428,14 +443,158 @@ for r,g,b in px[::4]:
 print(json.dumps({'mean': sum(ys)/len(ys)}))
 `;
   const run = spawnSync('python3', ['-c', py, shotPath], { encoding: 'utf8' });
-  if (run.status !== 0) fail('rendered event hero luminance check failed: ' + (run.stderr || 'python'));
+  let mean;
+  if (run.status === 0) mean = JSON.parse(run.stdout).mean;
   else {
-    const mean = JSON.parse(run.stdout).mean;
-    // The previous full-hero navy overlay on the jazz page measured well below 0.22. The open upper-right crop stays brighter.
-    if (mean < 0.22) fail('rendered jazz event hero upper-right mean luminance ' + mean.toFixed(3) + ' is below 0.22');
+    const puppeteer = (await import(process.env.CHROME_PATH ? 'puppeteer-core' : 'puppeteer')).default;
+    const launch = { headless: true, args: ['--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage'] };
+    if (process.env.CHROME_PATH) launch.executablePath = process.env.CHROME_PATH;
+    const browser = await puppeteer.launch(launch);
+    try {
+      const page = await browser.newPage();
+      await page.goto('data:image/png;base64,' + fs.readFileSync(shotPath).toString('base64'));
+      mean = await page.evaluate(async () => {
+        const image = await new Promise((resolve, reject) => {
+          const el = new Image();
+          el.onload = () => resolve(el);
+          el.onerror = reject;
+          el.src = location.href;
+        });
+        const canvas = document.createElement('canvas');
+        canvas.width = image.naturalWidth; canvas.height = image.naturalHeight;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(image, 0, 0);
+        const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        const lin = (c) => {
+          c /= 255;
+          return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+        };
+        let sum = 0, n = 0;
+        for (let i = 0; i < data.length; i += 16) {
+          sum += 0.2126 * lin(data[i]) + 0.7152 * lin(data[i + 1]) + 0.0722 * lin(data[i + 2]);
+          n++;
+        }
+        return sum / n;
+      });
+    } finally {
+      await browser.close();
+    }
   }
+  // The previous full-hero navy overlay on the jazz page measured well below 0.22. The open upper-right crop stays brighter.
+  if (mean < 0.22) fail('rendered jazz event hero upper-right mean luminance ' + mean.toFixed(3) + ' is below 0.22');
 } catch (err) {
   fail('rendered event hero luminance check failed: ' + err.message);
+}
+
+async function eventHeroTextContrast() {
+  const http = await import('node:http');
+  const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.webp': 'image/webp', '.avif': 'image/avif', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json' };
+  const server = http.createServer((q, r) => {
+    let u = decodeURIComponent((q.url || '/').split('?')[0]);
+    if (u.endsWith('/')) u += 'index.html';
+    const f = path.join(root, u);
+    if (!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end('not found'); }
+    r.writeHead(200, { 'Content-Type': MIME[path.extname(f)] || 'application/octet-stream' });
+    r.end(fs.readFileSync(f));
+  }).listen(0);
+  await new Promise((ok) => server.once('listening', ok));
+  const puppeteer = (await import(process.env.CHROME_PATH ? 'puppeteer-core' : 'puppeteer')).default;
+  const launch = { headless: true, args: ['--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage'] };
+  if (process.env.CHROME_PATH) launch.executablePath = process.env.CHROME_PATH;
+  const browser = await puppeteer.launch(launch);
+  const pages = [
+    '/events/47th-annual-north-carolina-jazz-festival-2027-02-04.html',
+    '/events/wrightsville-plunge-2027-01-01.html',
+  ];
+  const failsHere = [];
+  try {
+    const page = await browser.newPage();
+    await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 1 });
+    for (const rel of pages) {
+      await page.goto('http://127.0.0.1:' + server.address().port + rel, { waitUntil: 'networkidle0' });
+      const samples = await page.evaluate(() => {
+        const parse = (c) => {
+          const m = String(c).match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+          return m ? [Number(m[1]), Number(m[2]), Number(m[3])] : null;
+        };
+        const lin = (c) => {
+          c /= 255;
+          return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+        };
+        const lum = ([r, g, b]) => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+        const ratio = (a, b) => {
+          const L1 = lum(a), L2 = lum(b);
+          const hi = Math.max(L1, L2), lo = Math.min(L1, L2);
+          return (hi + 0.05) / (lo + 0.05);
+        };
+        const nodes = [...document.querySelectorAll('.ev-hero-detail h1, .ev-hero-detail .ev-eye, .ev-hero-detail .hero-facts li, .ev-hero-detail .ed-btn, .ev-hero-detail .ev-jump a, .ev-hero-detail .hero-credit, .ev-hero-detail .hero-credit a, .ev-hero-detail .ev-ended, .ev-hero-detail .ev-ended a')];
+        return nodes.map((el) => {
+          const style = getComputedStyle(el);
+          const color = parse(style.color);
+          const rect = el.getBoundingClientRect();
+          return { text: (el.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 48), color, x: rect.x, y: rect.y, w: rect.width, h: rect.height, size: parseFloat(style.fontSize), weight: Number(style.fontWeight) || 400 };
+        }).filter((s) => s.color && s.w > 2 && s.h > 2);
+      });
+      await page.evaluate(() => {
+        for (const el of document.querySelectorAll('.ev-hero-detail h1, .ev-hero-detail .ev-eye, .ev-hero-detail .hero-facts li, .ev-hero-detail .ed-btn, .ev-hero-detail .ev-jump a, .ev-hero-detail .hero-credit, .ev-hero-detail .hero-credit a, .ev-hero-detail .ev-ended, .ev-hero-detail .ev-ended a, .ev-hero-detail .evi, .ev-hero-detail .ev-eye i')) {
+          el.style.setProperty('color', 'transparent', 'important');
+          el.style.setProperty('text-shadow', 'none', 'important');
+          el.style.setProperty('fill', 'transparent', 'important');
+        }
+      });
+      const shot = await page.screenshot({ encoding: 'binary' });
+      const b64 = Buffer.from(shot).toString('base64');
+      const measured = await page.evaluate(async (payload) => {
+        const image = await new Promise((resolve, reject) => {
+          const el = new Image();
+          el.onload = () => resolve(el);
+          el.onerror = reject;
+          el.src = 'data:image/png;base64,' + payload.b64;
+        });
+        const canvas = document.createElement('canvas');
+        canvas.width = image.naturalWidth; canvas.height = image.naturalHeight;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(image, 0, 0);
+        const lin = (c) => {
+          c /= 255;
+          return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+        };
+        const lumRgb = (r, g, b) => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+        return payload.samples.map((s) => {
+          const x = Math.max(0, Math.floor(s.x));
+          const y = Math.max(0, Math.floor(s.y));
+          const w = Math.max(1, Math.min(canvas.width - x, Math.ceil(s.w)));
+          const h = Math.max(1, Math.min(canvas.height - y, Math.ceil(s.h)));
+          const data = ctx.getImageData(x, y, w, h).data;
+          let sum = 0, n = 0, r = 0, g = 0, b = 0;
+          for (let i = 0; i < data.length; i += 16) {
+            r += data[i]; g += data[i + 1]; b += data[i + 2];
+            sum += lumRgb(data[i], data[i + 1], data[i + 2]);
+            n++;
+          }
+          const bg = [r / n, g / n, b / n];
+          const L1 = lumRgb(s.color[0], s.color[1], s.color[2]);
+          const L2 = sum / n;
+          const hi = Math.max(L1, L2), lo = Math.min(L1, L2);
+          const large = s.size >= 24 || (s.size >= 18.66 && s.weight >= 700);
+          return { text: s.text, ratio: (hi + 0.05) / (lo + 0.05), need: large ? 3 : 4.5, bg };
+        });
+      }, { b64, samples });
+      for (const row of measured) {
+        if (row.ratio + 0.01 < row.need) failsHere.push(rel + ' "' + row.text + '" contrast ' + row.ratio.toFixed(2) + ' is below ' + row.need);
+      }
+    }
+  } finally {
+    await browser.close();
+    server.close();
+  }
+  return failsHere;
+}
+
+try {
+  for (const msg of await eventHeroTextContrast()) fail(msg);
+} catch (err) {
+  fail('event hero text contrast check failed: ' + err.message);
 }
 
 if (fails.length) {
