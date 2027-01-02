@@ -63,10 +63,11 @@ for (const pg of cfg.pages) {
   if (geos.length && !geos.some((g) => norm(title + ' ' + h1 + ' ' + desc).includes(g))) bad(`${where}: none of the place terms (${geos.join(', ')}) appear in the title, H1 or description`);
   for (const a of pg.also || []) if (!norm(title + ' ' + h1 + ' ' + desc).includes(norm(a))) bad(`${where}: "${a}" missing from the title, H1 and description`);
 }
-// Magazine filler. Shop page copy waits until the open hero pull request releases shop.html.
+// Magazine filler. These phrases stay banned on every public HTML page, including the shop.
 const banned = [
   [/The Wilmington Issue/i, 'The Wilmington Issue'],
   [/Shop edit/i, 'Shop edit'],
+  [/coastal edit/i, 'coastal edit'],
   [/Issue\s*[·.•]\s*(Winter|Spring|Summer|Fall|Autumn)\s+20\d\d/i, 'season issue stamp'],
 ];
 const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
@@ -78,7 +79,6 @@ const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((entr
 for (const file of walk('.')) {
   const html = fs.readFileSync(file, 'utf8');
   for (const [pattern, label] of banned) if (pattern.test(html)) bad(`${file}: banned phrase "${label}"`);
-  if (file !== 'shop.html' && /coastal edit/i.test(html)) bad(`${file}: banned phrase "coastal edit"`);
 }
 if (fails.length) { console.error(fails.join('\n')); console.error(`\n${fails.length} keyword check failure(s)`); process.exit(1); }
 console.log(`keywords ok: ${cfg.pages.length} pages checked against ${cfgPath}`);
