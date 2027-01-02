@@ -22,7 +22,8 @@ test('dog-friendly guide keeps the brand and copy rules', () => {
   assert.match(html, /Staybridge Suites Wilmington - East/);
   assert.equal(/grassy relief area and treats/.test(html), false);
   assert.match(html, /Dogs 30 lb and under\. Pet fee \$100 plus tax/);
-  assert.match(html, /Returns April 2027/);
+  assert.match(html, /history-architecture-walking-tour/);
+  assert.match(html, /History and Architecture Walking Tour/);
   assert.match(html, /Midtown &amp; Greater Wilmington/);
   assert.match(html, /id="flytrap"[^>]*data-access="outdoor"/);
   assert.match(html, /id="goat"[^>]*data-access="outdoor"/);
