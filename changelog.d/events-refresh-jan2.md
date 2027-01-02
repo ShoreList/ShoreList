@@ -1,0 +1,1 @@
+Set the January 2 weekend range to January 2 to January 3 on the events pages, keep the ended Wrightsville Plunge off the listings, and stamp Wilmington lastUpdated on January 2. The weather alert widget also reads the coastal marine zones. Rollback: revert this change. Previous main is 7587dbea.

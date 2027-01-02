@@ -5,8 +5,7 @@ CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:tig-notaro-2027-01-08@shorelist.net
 DTSTAMP:20270102T000000Z
-DTSTART;VALUE=DATE:20270108
-DTEND;VALUE=DATE:20270109
+DTSTART:20270109T003000Z
 SUMMARY:Tig Notaro
 LOCATION:Wilson Center\, Wilmington\, NC
 DESCRIPTION:Tickets and admission: Tickets required\nConfirm details with the organizer: https://www.wilsoncentertickets.com/events/detail/tig-notaro-1645199
