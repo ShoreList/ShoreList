@@ -1,0 +1,38 @@
+{
+  "updated": "2027-01-02",
+  "note": "True location of each RJ Brideau beach photo used on ShoreList. Use unknown when the frame does not name the town and no owner note confirms it. Do not guess.",
+  "photos": {
+    "water-tower": {
+      "location": "Wrightsville Beach",
+      "evidence": "VERIFIED. The tank lettering reads WRIGHTSVILLE BEACH N.C. RJ Brideau confirmed the photo is the Wrightsville Beach water tower."
+    },
+    "dune-path": {
+      "location": "unknown",
+      "evidence": "UNKNOWN. The frame shows a dune path and surf. No town name is visible, and the homepage alt text does not name a town."
+    },
+    "dune-path-desktop": {
+      "location": "unknown",
+      "evidence": "UNKNOWN. Desktop crop of dune-path. Same frame, no town name visible."
+    },
+    "dune-path-og": {
+      "location": "unknown",
+      "evidence": "UNKNOWN. Social crop of dune-path. Same frame, no town name visible."
+    },
+    "fog-pier": {
+      "location": "unknown",
+      "evidence": "UNKNOWN. The frame looks out from under a pier into fog. No town name is visible, and the homepage alt text does not name a town."
+    },
+    "pier-surf": {
+      "location": "unknown",
+      "evidence": "UNKNOWN. The frame shows surf beside a pier rail. No town name is visible, and the homepage alt text does not name a town."
+    },
+    "pelicans": {
+      "location": "unknown",
+      "evidence": "UNKNOWN. The frame shows pelicans over a wide beach and dune line. No town name is visible, and the homepage alt text does not name a town."
+    },
+    "lifeguard-wide": {
+      "location": "unknown",
+      "evidence": "UNKNOWN. The frame shows lifeguard stand 12, surf, and dunes. The stand number alone does not confirm the town, and the shop alt text does not name a town."
+    }
+  }
+}
