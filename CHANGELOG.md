@@ -6,6 +6,8 @@ Format: newest first. Each future entry: date, PR or action, what changed, evide
 
 ## 2027-01-02
 
+- Site: `/tickets`, `/gift-cards`, `/marketing` and `/advertising` now 301 to `/events/this-weekend`, `/shop#gift-card` and `/advertise`. Rollback point before this change is a1f851c4. Rollback: revert this commit.
+
 - Shore Report signups now post through `/.netlify/functions/subscribe-substack` to The Shore Report on Substack, with Formspree as the backup. The homepage form, `/weekly`, and a delayed signup sheet use that function. Shop pages use a separate welcome sheet and `subscribe-shop`, which shows `SHOREWELCOME15` after a successful request. Sheets wait 4 seconds, 30 percent scroll, or desktop exit intent, stay off checkout, cart, bag dialogs and success pages, and do not enter first paint. sw.js is sl-v573-2027-01-02. Rollback point before this change is 5be4116c. Rollback: revert this commit and bump sw.js.
 
 - Shop: 13 more Gear and Home pieces now lead with the new 2048px lifestyle photo, with the real studio or supplier photo second. Lead alt text is the Shopify line that starts "Styled lifestyle photo of". The 13 handles are the sisal tote, waffle towel in five colors, blue and cream hammock, water hyacinth tray, striped fringe umbrella, sailboat bookends, canopy chair, striped Turkish towel, rope mirror, blue stripe towel set, cabana stripe towel 4 pack, pop up beach tent, and mango wood tray. Those 13 are no longer kept off the homepage. sw.js is sl-v572-2027-01-02. Rollback point before this change is a2803c64. Rollback: revert this commit and bump sw.js.

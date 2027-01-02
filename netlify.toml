@@ -83,6 +83,31 @@
   status = 301
   force = true
 
+# Short URLs for the revenue streams named in tiles, bios and QR codes.
+[[redirects]]
+  from = "/tickets"
+  to = "/events/this-weekend"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/gift-cards"
+  to = "/shop#gift-card"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/marketing"
+  to = "/advertise"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/advertising"
+  to = "/advertise"
+  status = 301
+  force = true
+
 # /tours is not a page. Individual tours live under /tours/<slug>; the hub section is Things to Do.
 [[redirects]]
   from = "/tours"
