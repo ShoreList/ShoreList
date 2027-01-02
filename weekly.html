@@ -89,9 +89,11 @@ window.addEventListener('load',function(){
 .wk-tier.in li::before{border-color:var(--ev-glass)}
 .pg .pg-btn{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:2px;background:var(--ev-red2);color:#fff;font-weight:500;text-decoration:none}
 .pg .wk-tier.in .pg-btn{background:var(--ev-sail);color:var(--ev-navy)}
-.sl-spon{max-width:1180px;margin:0 auto 40px;padding:16px 20px;border:1.5px dashed rgba(14,31,51,.35);border-radius:2px;background:var(--ev-sail);display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;color:var(--ev-navy);font-size:.92rem}
+.sl-spon{max-width:1180px;margin:0 auto 40px;padding:28px 24px;border:1px solid rgba(14,31,51,.16);border-radius:2px;background:#fff;display:grid;gap:10px;color:var(--ev-navy);font-size:.95rem}
 .sl-spon b{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#8A5A3B}
-.sl-spon a{font-weight:500;color:#B5362F;margin-left:auto;padding:12px 0;min-height:44px;display:inline-flex;align-items:center}
+.sl-spon h2{font-family:'Libre Caslon Display',Georgia,serif;font-size:clamp(1.45rem,3vw,1.9rem);font-weight:400;line-height:1.15;margin:0;color:var(--ev-navy)}
+.sl-spon p{margin:0;max-width:42rem;line-height:1.55}
+.sl-spon a{font-weight:500;color:#B5362F;padding:12px 0;min-height:44px;display:inline-flex;align-items:center}
 .sl-spon-w{padding:0 clamp(16px,4vw,40px);background:var(--ev-sail)}
 @media(max-width:767px){
   body.wk-signup-in-view .cpal-launch:not(:focus-within):not(:has([aria-expanded="true"])),
@@ -123,13 +125,13 @@ window.addEventListener('load',function(){
       <label for="em" class="sr">Email address</label>
       <input id="em" type="email" name="email" placeholder="you@email.com" autocomplete="email" aria-describedby="wk-request-note msg" maxlength="254" required/>
       <label class="wk-consent" for="wk-consent"><input id="wk-consent" type="checkbox" name="consent" value="shore-report-v1" aria-describedby="wk-request-note msg" required/>Send me The Shore Report by email.</label>
-      <button type="submit">Request free updates</button>
+      <button type="submit">Get the Shore Report free</button>
       <input type="hidden" name="list" value="The Shore Report"/>
       <input type="hidden" name="source" value="/weekly"/>
       <input type="hidden" name="_subject" value="The Shore Report signup request"/>
     </form>
     <p class="wk-msg" role="status" aria-live="polite" aria-atomic="true" tabindex="-1" id="msg"></p>
-    <p class="wk-fine" id="wk-request-note">The Shore Report is free every Thursday. Confirm the email if one arrives. If the letter service is unavailable, ShoreList still receives the request. <a href="/legal#privacy">Privacy &amp; terms</a>.</p>
+    <p class="wk-fine" id="wk-request-note">The Shore Report is free every Thursday. Confirm the email if one arrives. <a href="/legal#privacy">Privacy &amp; terms</a>.</p>
     </div>
     <p class="wk-fine"><a href="/guides">Explore local guides</a> &middot; Free, weekly, unsubscribe anytime. We never sell your email. Hero photo: Unexpected Snacks, CC BY-SA 4.0, via Wikimedia Commons.</p>
   </div>
@@ -148,23 +150,22 @@ window.addEventListener('load',function(){
 
 <section class="pg alt" aria-labelledby="sample"><div class="pg-in">
   <h2 id="sample">A <em>sample issue</em></h2><p class="pg-sub">This is the format. Real issues use the week&rsquo;s live events and conditions.</p>
-  <article class="wk-issue"><header><small>Sample issue</small><h3>The Holiday Weekend Downtown</h3></header>
+  <article class="wk-issue"><header><small>Sample issue</small><h3>A January week on the coast</h3></header>
   <div class="wk-body">
-    <div><div class="wk-lab">What&rsquo;s on</div><ul><li>Nov 28: Really Cool Stuff Holiday Market, Downtown Wilmington</li><li>Dec 5: Old Wilmington Candlelight Tours at the Latimer House</li><li>Dec 5: Holidays on Water Drone Shows on the Riverwalk</li></ul></div>
+    <div><div class="wk-lab">What&rsquo;s on</div><ul><li>Jan 7: Jazz at CAM: Le'Andra McPhatter, Cameron Art Museum</li><li>Jan 8: Tig Notaro, Wilson Center</li><li>Jan 16: Kids@CAM: Celebrating the Japanese New Year, Cameron Art Museum</li></ul></div>
     <div><div class="wk-lab">One ready itinerary</div><h4>A Riverwalk Saturday</h4><p>Coffee on Front Street, a morning walking tour, lunch at a riverfront patio, the Riverwalk at golden hour, dinner on North Water Street. <a href="/things-to-do/walking-tours">See walking tours</a></p></div>
     <div><div class="wk-lab">Beach report</div><p>Each issue closes with the week&rsquo;s surf, water temperature and tide windows. See today&rsquo;s numbers on the <a href="/wilmington-weather">live beach report</a>.</p></div>
   </div></article>
 </div></section>
 
 <section class="pg" aria-labelledby="tiers"><div class="pg-in">
-  <h2 id="tiers">Free for everyone. <em>Insider</em> for the obsessed.</h2><p class="pg-sub">The Shore Report is always free. Paid membership is planned for people who want the full local playbook. Request updates to hear about launch details when they are ready.</p>
+  <h2 id="tiers">Free, every <em>Thursday</em>.</h2><p class="pg-sub">The Shore Report is the weekly letter. One email with the week&rsquo;s events, new things to do, a ready-made itinerary and the beach report.</p>
   <div class="wk-tiers">
-    <div class="wk-tier"><span class="wk-tag">Always free</span><h3>Free</h3><ul><li>The weekly letter in your inbox</li><li>Events, new things to do, beach report</li><li>One ready-made itinerary</li><li>Local guides and practical planning ideas</li></ul><a class="pg-btn" href="#join">Request free updates</a></div>
-    <div class="wk-tier in"><span class="wk-tag">Coming soon</span><h3>Insider</h3><ul><li>Deep-dive guides and seasonal playbooks</li><li>Early access to new experiences and waitlist spots</li><li>Member-only perks from local businesses</li><li>Pricing and launch details announced to the list first</li></ul><a class="pg-btn" href="#join">Request launch updates</a></div>
+    <div class="wk-tier"><span class="wk-tag">Always free</span><h3>The Shore Report</h3><ul><li>The weekly letter in your inbox</li><li>Events, new things to do, beach report</li><li>One ready-made itinerary</li><li>Local guides and practical planning ideas</li></ul><a class="pg-btn" href="#join">Get the Shore Report free</a></div>
   </div>
 </div></section>
 </main>
-<div class="sl-spon-w"><aside class="sl-spon" aria-label="Sponsor information" data-sl-slot="weekly"><b>For local businesses</b><span>Explore ShoreList Spotlight, our social video placement pilot.</span><a href="/advertise">See the social pilot</a></aside></div>
+<div class="sl-spon-w"><aside class="sl-spon" aria-label="Advertise on ShoreList" data-sl-slot="weekly"><b>For local businesses</b><h2>Advertise to Wilmington locals and visitors</h2><p>Reach people planning a weekend in Wilmington and the beaches.</p><a href="/advertise">See advertising</a></aside></div>
 <footer class="ev-foot"><div>&copy; 2026 ShoreList LLC &middot; Wilmington, NC &amp; the Beaches</div><div><a href="/events">Events Guide</a><a href="/things-to-do">Things to Do</a><a href="/shore-picks">Shore Picks</a><a href="/planner">Trip Planner</a><a href="/guides">PDF Guides</a><a href="/prints">Art Prints</a><a href="/shipping-returns">Shipping &amp; Returns</a><a href="/size-guide">Size Guide</a><a href="/gift-guide">Gift Guide</a><a href="/legal">Privacy &amp; Terms</a></div></footer>
 <script src="/weekly-signup.js" defer></script>
 <script data-idle="/shore-plus.js"></script>

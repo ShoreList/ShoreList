@@ -9,7 +9,7 @@ import { runInNewContext } from 'node:vm';
 const script = readFileSync(new URL('../shop-promo.js', import.meta.url), 'utf8');
 const home = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const shop = readFileSync(new URL('../shop.html', import.meta.url), 'utf8');
-const holidayDelivery = 'Past the Christmas order-by date? Give the ShoreList Gift Card. It arrives by email, with no shipping wait.';
+const holidayDelivery = 'Need a gift with no shipping wait? Give the ShoreList Gift Card. It is delivered instantly by email, ready to forward or print.';
 
 function render(instant) {
   let now = instant;
@@ -123,7 +123,7 @@ test('the expired Black Friday and Cyber Monday banners are gone from the HTML',
   assert.doesNotMatch(shop.match(/class="sl-sale"[\s\S]{0,900}/)[0], /\u2014|\u2013/);
 });
 
-test('regenerating the gift guide preserves the holiday estimate and its share photo', (t) => {
+test('regenerating the gift guide preserves the gift card line and its share photo', (t) => {
   const fixture = mkdtempSync(join(tmpdir(), 'shorelist-gift-guide-'));
   t.after(() => rmSync(fixture, { recursive: true, force: true }));
   for (const file of ['tools/build-store-pages.mjs', 'tools/shop-categories.mjs', 'tools/aggregate-offer.mjs', 'shop-catalog.json', 'shop-variants.json', 'data/market.json']) {
@@ -136,7 +136,7 @@ test('regenerating the gift guide preserves the holiday estimate and its share p
   assert.ok(giftGuide.includes(`<p class="order-by">${holidayDelivery}</p>`));
   const faq = [...giftGuide.matchAll(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/g)]
     .map((match) => JSON.parse(match[1])).find((data) => data['@type'] === 'FAQPage');
-  const delivery = faq.mainEntity.find((item) => item.name === 'Will a gift arrive in time for the holidays?');
+  const delivery = faq.mainEntity.find((item) => item.name === 'Is there a gift that arrives by email?');
   assert.ok(delivery.acceptedAnswer.text.startsWith(holidayDelivery));
   assert.match(giftGuide, /property="og:image" content="https:\/\/shorelist\.net\/img\/hero\/wb-banks-1920\.webp"/);
 });

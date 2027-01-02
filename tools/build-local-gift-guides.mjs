@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 
 const SITE = 'https://shorelist.net';
-const HOLIDAY = 'Past the Christmas order-by date? Give the ShoreList Gift Card. It arrives by email, with no shipping wait.';
+const HOLIDAY = 'Need a gift with no shipping wait? Give the ShoreList Gift Card. It is delivered instantly by email, ready to forward or print.';
 const CHECKOUT = 'Shipping cost and the delivery estimate for your address are shown at checkout, before you pay.';
 
 const HANDLES = {
@@ -267,7 +267,7 @@ ${section('under-50', 'Under $50', 'Colors and sizes are the ones currently on e
 ${section('larger', 'A larger gift', 'The colors listed on the card are the colors in the live product data.', over50(wilmingtonProducts))}`,
     faqs: [
       ['What Wilmington NC gifts are on this page?', 'A beanie, the Airlie Oak pillow, printed tees, a tote and one embroidered crewneck. The price on the card is the current item price, before shipping and tax.'],
-      ['When should a Christmas gift be ordered?', HOLIDAY + ' ' + CHECKOUT],
+      ['When should a gift be ordered?', HOLIDAY + ' ' + CHECKOUT],
       ['Is ShoreList part of Airlie Gardens or the fishing pier?', 'No. ShoreList is an independent Wilmington company. Naming Airlie Gardens or the pier describes the place. ShoreList is not affiliated with, sponsored by or endorsed by either of them.'],
     ],
   },
@@ -286,7 +286,7 @@ ${section('under-50', 'Under $50', 'Each card lists the colors and sizes availab
 ${section('larger', 'A larger gift', 'Card colors come from the live product, not from a fixed list.', over50(beachProducts))}`,
     faqs: [
       ['What should I look for in a Wrightsville Beach gift?', 'A piece that names Wrightsville Beach, uses the letters WB, or carries the sloop used on these goods. This page lists a beanie, printed tees, a cap, a tumbler, a tote and one crewneck.'],
-      ['Will a gift arrive by Christmas?', HOLIDAY + ' ' + CHECKOUT],
+      ['Will a gift arrive by a set date?', HOLIDAY + ' ' + CHECKOUT],
     ],
   },
   {
@@ -305,7 +305,7 @@ ${section('larger', 'If you want something larger', 'The larger pieces on this p
     faqs: [
       ['Is the Wrightsville Beach Christmas ornament for sale here?', 'Not on the public shop right now. This page does not link to it. The cards are other Wrightsville Beach pieces that are for sale, at the prices shown.'],
       ['What is on this page instead?', 'A beanie, two printed tees, a cap, a tumbler, a tote and one crewneck, at the prices shown.'],
-      ['Can you promise Christmas delivery?', HOLIDAY + ' ' + CHECKOUT],
+      ['Can you promise a delivery date?', HOLIDAY + ' ' + CHECKOUT],
     ],
   },
 ];
