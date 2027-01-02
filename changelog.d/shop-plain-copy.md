@@ -1,1 +1,0 @@
-- Brand: the shop hero button says "Shop the coast" and the featured row heading says "Featured pieces". check-keywords now fails if "coastal edit" returns on any public page, including shop.html. Rollback point before this change is 1a4fb0b3. Rollback: revert this commit.
