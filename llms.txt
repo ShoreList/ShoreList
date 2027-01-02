@@ -12,6 +12,9 @@
 - [Carolina Beach Dive Bar Tour](https://shorelist.net/tours/carolina-beach-dive-bar-tour): $30 per person, about 2 hours 15 minutes, ages 21 and over, returns in April, waitlist
 
 ## Key pages
+- [ShoreList for locals](https://shorelist.net/locals): this weekend, Shore Picks, dog rules, and the local map
+- [Visit Wilmington and the beaches](https://shorelist.net/visit): tours, places to stay, parking, weather, and this weekend
+- [ShoreList for business owners](https://shorelist.net/for-business): advertising, a business spotlight, and listing an experience
 - [Things to do in Wilmington, NC and the beaches](https://shorelist.net/things-to-do): hub for all 23 activity categories, each with its own guide page at /things-to-do/<category>
 - [Trip planning guide](https://shorelist.net/plan-your-trip): when to visit, where to stay, distances between downtown and the beaches, a three-day itinerary and FAQs
 - [Downtown Wilmington](https://shorelist.net/downtown)

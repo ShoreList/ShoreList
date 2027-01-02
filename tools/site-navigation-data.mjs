@@ -1,33 +1,28 @@
 // Canonical ShoreList navigation. Both native HTML and the shared-header installer
 // are generated from this file. Individual products and articles stay in their hubs.
 export const navigationGroups = [
-  { id: 'explore', label: 'Explore', links: [
-    ['/guide', 'Free local guides'], ['/beaches', 'Beaches'],
-    ['/things-to-do', 'Things to do and bookings'], ['/shore-picks', 'Shore Picks'],
-    ['/map', 'Local map'],
-  ] },
-  { id: 'plan', label: 'Plan your visit', links: [
-    ['/plan-your-trip', 'Start planning'], ['/planner', 'Trip planner'],
-    ['/where-to-stay', 'Where to stay'], ['/wilmington-nc-parking', 'Parking'],
-    ['/wilmington-nc-faq', 'Visitor questions'], ['/wilmington-weather', 'Weather'],
-    ['/surf', 'Surf conditions'], ['/cams', 'Live cameras'],
-  ] },
-  { id: 'events', label: 'Events', links: [
+  { id: 'locals', label: 'Locals', links: [
+    ['/locals', 'Locals hub'], ['/guide', 'Free local guides'],
+    ['/shore-picks', 'Shore Picks'], ['/map', 'Local map'],
     ['/events', 'All events'], ['/events/this-weekend', 'This weekend'],
-    ['/events/by-month', 'Events by month'],
-  ] },
-  { id: 'shop', label: 'Shop and read', links: [
-    ['/shop', 'Shop all'], ['/guides', 'Paid field guides'], ['/shop/books', 'Books'],
-    ['/shop/home-decor', 'Gear and home'], ['/gift-guide', 'Gift guide'], ['/prints', 'Art prints'],
-  ] },
-  { id: 'business', label: 'For businesses', links: [
-    ['/business', 'Business spotlight'], ['/why-shorelist', 'Why ShoreList'],
-    ['/advertise', 'Advertising'], ['/join', 'List an experience'],
-  ] },
-  { id: 'newsletter', label: 'Stay in the loop', links: [
     ['/weekly', 'The Shore Report'],
   ] },
-  { id: 'help', label: 'Help and trust', links: [
+  { id: 'visitors', label: 'Visitors', links: [
+    ['/visit', 'Visitors hub'], ['/beaches', 'Beaches'],
+    ['/things-to-do', 'Things to do and bookings'], ['/plan-your-trip', 'Start planning'],
+    ['/planner', 'Trip planner'], ['/where-to-stay', 'Where to stay'],
+    ['/wilmington-nc-parking', 'Parking'], ['/wilmington-nc-faq', 'Visitor questions'],
+    ['/wilmington-weather', 'Weather'], ['/surf', 'Surf conditions'],
+    ['/cams', 'Live cameras'], ['/events/by-month', 'Events by month'],
+  ] },
+  { id: 'business', label: 'Business owners', links: [
+    ['/for-business', 'Business hub'], ['/business', 'Business spotlight'],
+    ['/why-shorelist', 'Why ShoreList'], ['/advertise', 'Advertising'],
+    ['/join', 'List an experience'],
+  ] },
+  { id: 'shoppers', label: 'Shoppers', links: [
+    ['/shop', 'Shop all'], ['/guides', 'Paid field guides'], ['/shop/books', 'Books'],
+    ['/shop/home-decor', 'Gear and home'], ['/gift-guide', 'Gift guide'], ['/prints', 'Art prints'],
     ['/legal', 'Privacy and terms'], ['/shipping-returns', 'Shipping and returns'],
     ['/size-guide', 'Size guide'], ['/how-we-verify', 'How we verify'],
   ] },
@@ -37,21 +32,21 @@ export const navigationGroups = [
 export const navigationContext = {
   home: {}, shared: {},
   guide: {
-    explore: [
+    locals: [
       ['/things-to-do/river-cruises', 'Boat rentals and rides'],
       ['/guide/kids-families', 'Kids and families'],
       ['/guide/businesses', 'Local businesses'],
     ],
   },
   shop: {
-    shop: [
+    shoppers: [
       ['/shop/wrightsville-beach', 'Wrightsville Beach collection'],
       ['/shop/carolina-beach', 'Carolina Beach collection'],
       ['/shop/kure-beach', 'Kure Beach collection'],
       ['/shop/wilmington', 'Wilmington collection'],
       ['/shop#gift-card', 'Gift cards'],
     ],
-    newsletter: [
+    locals: [
       ['/shop#drops', 'Shop emails'],
       ['https://www.tiktok.com/@shorelist', 'ShoreList on TikTok'],
       ['https://www.instagram.com/shorelist', 'ShoreList on Instagram'],

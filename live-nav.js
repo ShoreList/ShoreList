@@ -50,8 +50,8 @@
   }
 
   function addDirectory() {
-    var groups = d.querySelectorAll('.sl-directory [data-nav-group="explore"] ul, .sl-directory [data-nav-group="plan"] ul');
-    var explore = d.querySelectorAll('.sl-directory [data-nav-group="explore"] ul');
+    var groups = d.querySelectorAll('.sl-directory [data-nav-group="locals"] ul, .sl-directory [data-nav-group="visitors"] ul');
+    var explore = d.querySelectorAll('.sl-directory [data-nav-group="visitors"] ul');
     var list = explore.length ? explore : groups;
     for (var i = 0; i < list.length; i++) {
       var ul = list[i];

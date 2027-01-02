@@ -1,0 +1,11 @@
+/* Audience hubs. Same coastal type and palette as the trip hubs. */
+.hub-hero{background:#0E1F33}
+.hub-hero h1{color:#F4F1EA}
+.aud-grid{display:grid;gap:12px;margin:22px 0 8px}
+.aud-grid a{display:flex;flex-direction:column;justify-content:center;min-height:72px;padding:14px 16px;border:1px solid rgba(14,31,51,.14);background:#fff;text-decoration:none}
+.aud-grid b{font-family:"Libre Caslon Display",Georgia,serif;font-weight:400;font-size:1.25rem;color:#0E1F33}
+.aud-grid span{color:#3d4a59;font-size:.95rem}
+.hub-nav .hub-cta{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid rgba(244,241,234,.55);color:#F4F1EA}
+.hub-main h2{margin:36px 0 10px;font-family:"Libre Caslon Display",Georgia,serif;font-weight:400;font-size:1.7rem;line-height:1.15}
+.hub-main p{font-size:1.02rem}
+@media(min-width:720px){.aud-grid{grid-template-columns:1fr 1fr}}
