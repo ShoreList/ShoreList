@@ -37,22 +37,27 @@
     return 'Tonight';
   }
   function tideClock(ms) {
-    try { return new Date(ms).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' }); }
-    catch (e) { return ''; }
+    var d = new Date(ms), h = d.getHours(), m = d.getMinutes(), ap = h >= 12 ? 'PM' : 'AM';
+    h = h % 12; if (!h) h = 12;
+    return h + ':' + (m < 10 ? '0' : '') + m + ' ' + ap;
   }
   function paintHud(x) {
     if (!x || x.temp == null) return;
     var hud = d.querySelector('.hero-hud');
     if (!hud) return;
-    var est = x.waterSrc === 'model estimate';
     var next = x.tide && x.tide.next;
+    var noaaWater = x.waterF != null && x.waterSrc !== 'model estimate';
     var fields = {
       air: Math.round(x.temp) + '\u00b0',
-      water: x.waterF != null ? (est ? '~' : '') + Math.round(x.waterF) + '\u00b0' : '',
+      water: noaaWater ? Math.round(x.waterF) + '\u00b0' : '',
       surf: x.waveFt != null ? x.waveFt.toFixed(1) + ' ft' : '',
       tide: next ? (x.tide.rising ? 'High ' : 'Low ') + tideClock(next.t) : '',
       verdict: verdictFor(x)
     };
+    if (!fields.water && x.waterF != null) {
+      var held = hud.querySelector('[data-hud="water"]');
+      if (!held || !/^\d+\u00b0$/.test(String(held.textContent || '').trim())) fields.water = Math.round(x.waterF) + '\u00b0';
+    }
     Object.keys(fields).forEach(function (k) {
       var b = hud.querySelector('[data-hud="' + k + '"]');
       if (b && fields[k]) b.textContent = fields[k];
@@ -61,7 +66,7 @@
     live = x;
     function telem(k, v) { var el = d.querySelector('[data-telem="' + k + '"]'); if (el && v) el.textContent = v; }
     telem('air', Math.round(x.temp) + '\u00b0');
-    telem('water', x.waterF != null ? (est ? '~' : '') + Math.round(x.waterF) + '\u00b0' : '');
+    telem('water', x.waterF != null ? Math.round(x.waterF) + '\u00b0' : '');
     var launchPlace = d.querySelector('[data-telem-place]');
     if (launchPlace) launchPlace.setAttribute('data-loaded', '');
     telem('surf', x.waveFt != null ? x.waveFt.toFixed(1) + ' ft' : '');

@@ -391,14 +391,52 @@ nav.sl-hdr.shop-nav.sl-directory-header>.sl-tools{margin-left:0}
     </div>
     <a class="hero-hud lux-hud" href="/wilmington-weather">
       <span class="hud-live"><i aria-hidden="true"></i>Live</span>
-      <span class="hud-cell"><small>Air</small><b data-hud="air">--</b></span>
-      <span class="hud-cell"><small>Water</small><b data-hud="water">--</b></span>
-      <span class="hud-cell"><small>Surf</small><b data-hud="surf">--</b></span>
-      <span class="hud-cell hud-tide"><small>Tide</small><b data-hud="tide">--</b></span>
-      <span class="hud-verdict" data-hud="verdict">Reading the live beach feed.</span>
+      <span class="hud-cell"><small>Air</small><b data-hud="air">37°</b></span>
+      <span class="hud-cell"><small>Water</small><b data-hud="water">54°</b></span>
+      <span class="hud-cell"><small>Surf</small><b data-hud="surf">2.1 ft</b></span>
+      <span class="hud-cell hud-tide"><small>Tide</small><b data-hud="tide">High 2:56 AM</b></span>
+      <span class="hud-verdict" data-hud="verdict">Last reading from Wrightsville Beach. Estimate, not a lifeguard flag.</span>
     </a>
   </div>
 </section>
+<script>
+/* Paint the last saved Wrightsville reading at once. Live beachwx.js replaces it when the feed answers. */
+(function () {
+  var hud = document.querySelector('.hero-hud');
+  if (!hud) return;
+  function clock(ms) {
+    var d = new Date(ms), h = d.getHours(), m = d.getMinutes(), ap = h >= 12 ? 'PM' : 'AM';
+    h = h % 12; if (!h) h = 12;
+    return h + ':' + (m < 10 ? '0' : '') + m + ' ' + ap;
+  }
+  function nyNow() {
+    var p = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour12: false, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).formatToParts(new Date()), o = {};
+    p.forEach(function (x) { o[x.type] = x.value; });
+    return new Date(+o.year, +o.month - 1, +o.day, (+o.hour) % 24, +o.minute).getTime();
+  }
+  function parseT(s) {
+    var m = String(s).match(/(\d+)-(\d+)-(\d+)[ T](\d+):(\d+)/);
+    return m ? new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]).getTime() : NaN;
+  }
+  function paint(k, txt) {
+    var b = hud.querySelector('[data-hud="' + k + '"]');
+    if (b && txt && txt !== '--' && txt.indexOf('~') < 0) b.textContent = txt;
+  }
+  function fromFile(d) {
+    if (!d) return;
+    if (d.airF != null) paint('air', Math.round(d.airF) + '\u00b0');
+    if (d.waterF != null) paint('water', Math.round(d.waterF) + '\u00b0');
+    if (d.surfFt != null) paint('surf', Number(d.surfFt).toFixed(1) + ' ft');
+    var now = nyNow(), next = null;
+    (d.hilo || []).forEach(function (p) {
+      var t = parseT(p.t);
+      if (!next && t > now) next = { t: t, type: p.type };
+    });
+    if (next) paint('tide', (next.type === 'H' ? 'High ' : 'Low ') + clock(next.t));
+  }
+  fetch('/hud-fallback.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(fromFile).catch(function () {});
+})();
+</script>
 
 <section class="spread reveal" id="shop-showcase" aria-labelledby="shop-h">
   <p class="kicker">The shop</p>
