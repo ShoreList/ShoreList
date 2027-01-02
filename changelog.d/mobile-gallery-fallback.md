@@ -1,0 +1,2 @@
+- Keep the mobile product thumbnail strip available if the optional gallery dots cannot load. The usual swipe and dot gallery remains unchanged.
+- Chromium and Linux WebKit verified keyboard photo selection with the dot script blocked. Roll back by reverting the stylesheet change.
