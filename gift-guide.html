@@ -40,6 +40,24 @@ window.addEventListener('load',function(){
 <link rel="stylesheet" href="/luxe.css"/>
 <link rel="stylesheet" href="/tokens.css"/>
 <link rel="stylesheet" href="/store-pages.css"/>
+<style>.gcard{margin:56px 0 8px;padding:40px 0 16px;border-top:1px solid rgba(14,31,51,.16);color:#0E1F33}
+.gcard-in{display:grid;gap:28px;align-items:center}
+@media(min-width:900px){.gcard-in{grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:56px}}
+.gcard-face{position:relative;margin:0;max-width:420px;aspect-ratio:960/605;border-radius:14px;overflow:hidden;background:#E9DCCB;box-shadow:0 1px 2px rgba(14,31,51,.10),0 18px 36px -18px rgba(14,31,51,.45)}
+.gcard-face img{display:block;width:100%;height:100%;object-fit:cover}
+.gcard-mark{position:absolute;inset:16px 18px auto 18px;display:flex;justify-content:space-between;align-items:baseline;color:#0E1F33;pointer-events:none}
+.gcard-mark b{font:400 1.45rem/1 'Libre Caslon Display',Georgia,serif}
+.gcard-mark i{font:500 .62rem/1 'DM Mono',ui-monospace,monospace;font-style:normal;letter-spacing:.2em;text-transform:uppercase}
+.gcard .gcard-tx>.gcard-eye{font:500 .7rem/1.4 'DM Mono',ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;margin:0 0 10px}
+.gcard .gcard-tx h2{font:400 clamp(1.7rem,3vw,2.2rem)/1.1 'Libre Caslon Display',Georgia,serif;margin:0 0 12px!important;font-size:clamp(1.7rem,3vw,2.2rem)!important}
+.gcard-tx>p{max-width:54ch;margin:0 0 18px;font:400 1rem/1.6 'DM Sans',system-ui,sans-serif}
+.gcard-tx .gcard-note{font-size:.85rem;margin:6px 0 0;opacity:.8}
+.gcard-tx .gcard-guides{max-width:54ch;margin:14px 0 0;font:400 .92rem/1.5 'DM Sans',system-ui,sans-serif}
+.gcard-tx .gcard-guides a{color:#0E1F33;text-underline-offset:3px}
+.gcard .gcard-tx .slbag-msg:empty{min-height:0;margin:0}
+.gcard-pick{max-width:440px}
+.gcard-btn,.tp-in a.gcard-btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 30px;border:1px solid #0E1F33;border-radius:2px;background:#0E1F33;color:#F4F1EA;font:500 .8rem 'DM Sans',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
+.gcard-btn:focus-visible{outline:2px solid #0E1F33;outline-offset:3px}</style>
 <script src="/site-header.js" data-sl-src="/site-header.js" defer></script>
 <script data-idle="/luxe.js"></script>
 </head>
@@ -56,8 +74,15 @@ window.addEventListener('load',function(){
 </header>
 <section id="events-feed" aria-label="Gift guide">
 <div class="ef-in"><div class="tp-in gg-wide">
+<section class="gcard" id="gift-card" aria-labelledby="gcardH"><div class="gcard-in">
+<figure class="gcard-face"><picture><source type="image/avif" srcset="/img/shop/shorelist-gift-card-480-e8e80673.avif 480w, /img/shop/shorelist-gift-card-960-5d792725.avif 960w" sizes="(min-width:900px) 420px, 88vw"><img src="/img/shop/shorelist-gift-card-960-98a92fb2.webp" srcset="/img/shop/shorelist-gift-card-480-2f240377.webp 480w, /img/shop/shorelist-gift-card-960-98a92fb2.webp 960w" sizes="(min-width:900px) 420px, 88vw" alt="The ShoreList Gift Card: waves under a peach and lavender sky with seabirds, photographed by ShoreList" width="960" height="605" loading="lazy" decoding="async"></picture><span class="gcard-mark" aria-hidden="true"><b>ShoreList</b><i>Gift card</i></span></figure>
+<div class="gcard-tx"><p class="gcard-eye">Delivered by email</p><h2 id="gcardH">The ShoreList Gift Card</h2>
+<p>A gift from the Wilmington NC coast with no shipping wait. Choose $25, $50, $100 or $200. Delivered instantly by email, ready to forward or print.</p>
+<div class="gcard-pick" data-slbag-pick data-handle="shorelist-gift-card" data-name="ShoreList Gift Card" data-img="/img/shop/shorelist-gift-card-960-98a92fb2.webp"><a class="gcard-btn" href="https://shorelist.myshopify.com/products/shorelist-gift-card">Choose an amount</a></div>
+<p class="gcard-note">Checks out in the same bag as the rest of your order. Good on anything in the ShoreList shop, not on tour bookings or paid guides.</p>
+<p class="gcard-guides"><a href="/guides">Want something smaller? Send a $14 printable Wilmington guide that downloads instantly</a>, or <a href="/guides#pick3-h">pick any 3 for $35</a>.</p></div>
+</div></section>
 <p class="order-by">Need a gift with no shipping wait? Give the ShoreList Gift Card. It is delivered instantly by email, ready to forward or print.</p>
-<p class="gg-jump-row"><a href="https://shorelist.myshopify.com/products/shorelist-gift-card">Choose a digital gift card</a></p>
 <p class="made-note">Free US shipping on orders $75+, applied automatically at checkout.</p>
 <p>Prices and links come straight from the shop, so what you see here is what you pay before shipping and tax. ShoreList Originals are made to order, and Gear and Home pieces ship directly from their makers. Shipping and delivery estimates for your address are shown at checkout, and the <a href="/shipping-returns">shipping and returns page</a> covers the rest.</p>
 <nav class="gg-jump" aria-label="Gift guide sections"><p class="gg-jump-row"><span>By person</span><a href="#beach-day">Beach day regular</a><a href="#host">Beach house host</a><a href="#missing">Misses the coast</a></p><p class="gg-jump-row"><span>By price</span><a href="#under-50">$25 to $50</a><a href="#under-100">$50 to $100</a></p></nav>
