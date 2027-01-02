@@ -21,8 +21,7 @@
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:image" content="https://shorelist.net/img/hero/wb-golden-og-1200.jpg"/>
 <meta name="twitter:image:alt" content="Surf rolling onto the sand at Wrightsville Beach under a clear blue sky, with the fishing pier, sunlit sand, and bright Atlantic water"/>
-<link rel="preload" as="image" type="image/jpeg" fetchpriority="high" href="/img/hero/rj-sea-oats-beach-path.jpg" media="(max-width:799px)"/>
-<link rel="preload" as="image" type="image/avif" fetchpriority="high" href="/img/hero/wb-golden-1920.avif" media="(min-width:800px)"/>
+<link rel="preload" as="image" type="image/jpeg" fetchpriority="high" href="/img/hero/rj-sea-oats-beach-path.jpg"/>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/libre-caslon-display-400-latin.woff2" crossorigin/>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/dm-sans-400-latin.woff2" crossorigin/>
 <style id="home-fonts">@font-face{font-family:"DM Sans";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/dm-sans-400-latin.woff2") format("woff2")}@font-face{font-family:"DM Sans";font-style:normal;font-weight:500;font-display:swap;src:url("/fonts/dm-sans-500-latin.woff2") format("woff2")}@font-face{font-family:"Libre Caslon Display";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/libre-caslon-display-400-latin.woff2") format("woff2")}
@@ -37,7 +36,15 @@
   .lux-hero h1,.lux-eye,.lux-sub{text-shadow:none}
   .hero-hud{background:rgba(255,255,255,.7)}
 }
-@media(min-width:800px){.hero-media{inset:0}.hero-photo{height:100%;object-position:62% 48%}}
+@media(min-width:800px){
+  .lux-hero{height:auto;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(56vw,1152px));padding-top:67px;box-sizing:border-box;background:var(--sail)}
+  .hero-media{position:relative;inset:auto;grid-column:2;grid-row:1;min-height:calc(100svh - 67px);overflow:hidden}
+  .hero-photo{height:100%;width:100%;object-fit:cover;object-position:50% 49%;transform:none}
+  .lux-copy{grid-column:1;grid-row:1;position:relative;inset:auto;align-self:center;justify-self:center;width:min(100%,40rem);max-width:100%;padding:clamp(26px,5vw,80px);background:transparent;transform:none;box-shadow:none;backdrop-filter:none}
+  .lux-hero::after{display:none}
+  .lux-copy,.lux-hero h1,.lux-eye,.lux-sub,.lux-cta,.hero-hud{animation:none}
+  .lux-hero h1{font-size:clamp(3rem,5.2vw,5.4rem)}
+}
 </style>
 <!--HOME-CSS:start--><style id="home-css" data-site-navigation-styles>
 /* ShoreList homepage: coastal magazine cover and opening spread. */
@@ -388,11 +395,8 @@ nav.sl-hdr.shop-nav.sl-directory-header>.sl-tools{margin-left:0}
 <section class="lux-hero" id="hero" aria-label="Wilmington on the Atlantic">
   <div class="hero-media">
     <picture class="hero-frame">
-    <source media="(max-width:799px)" type="image/jpeg" srcset="/img/hero/rj-sea-oats-beach-path.jpg"/>
-    <source type="image/avif" srcset="/img/hero/wb-golden-780.avif 780w, /img/hero/wb-golden-1280.avif 1280w, /img/hero/wb-golden-1920.avif 1920w, /img/hero/wb-golden-2560.avif 2560w" sizes="100vw"/>
-    <source type="image/webp" srcset="/img/hero/wb-golden-780.webp 780w, /img/hero/wb-golden-1280.webp 1280w, /img/hero/wb-golden-1920.webp 1920w, /img/hero/wb-golden-2560.webp 2560w" sizes="100vw"/>
-    <img class="hero-photo" src="/img/hero/wb-golden-1920.webp" srcset="/img/hero/wb-golden-1280.webp 1280w, /img/hero/wb-golden-1920.webp 1920w, /img/hero/wb-golden-2560.webp 2560w" sizes="100vw" alt="Coastal beach and Atlantic water" width="2560" height="1440" fetchpriority="high" decoding="async"/>
-  </picture>
+      <img class="hero-photo" src="/img/hero/rj-sea-oats-beach-path.jpg" alt="Sandy beach path framed by sea oats, opening toward the blue Atlantic" width="1152" height="1536" fetchpriority="high" decoding="async"/>
+    </picture>
   </div>
   <div class="lux-copy">
     <p class="lux-eye">The Wilmington Issue · Winter 2027</p>
