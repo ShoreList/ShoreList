@@ -1,0 +1,43 @@
+name: compile-changelog
+# After a merge, copy changelog.d fragments into CHANGELOG.md so feature pull requests never edit that file.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'changelog.d/**'
+permissions:
+  contents: write
+concurrency:
+  group: compile-changelog
+  cancel-in-progress: false
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/compile-changelog.mjs
+      - name: Commit compiled notes
+        run: |
+          git config user.name "ShoreList changelog bot"
+          git config user.email "noreply@shorelist.net"
+          git add CHANGELOG.md changelog.d
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Compile changelog fragments [skip ci]"
+          for i in 1 2 3; do
+            if git pull --rebase --quiet origin main && git push; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            git fetch --quiet origin main
+            git reset --hard --quiet origin/main
+            node tools/compile-changelog.mjs
+            git add CHANGELOG.md changelog.d
+            git diff --cached --quiet && exit 0
+            git commit -m "Compile changelog fragments [skip ci]"
+            sleep 8
+          done
+          echo "changelog compile push failed"
+          exit 1

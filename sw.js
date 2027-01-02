@@ -2,8 +2,8 @@
    - never touches checkout, dashboard, success, Stripe or any serverless function
    - HTML: network first, falls back to cache, then /offline.html
    - scripts, styles and JSON: network first with cache fallback; images and fonts: cache first
-   Bump VERSION on each deploy that changes cached shell files. */
-const VERSION = 'sl-v580-2027-01-02';
+   Netlify stamps VERSION from the deploy commit. Do not edit this line in a pull request. */
+const VERSION = 'sl-build';
 const SHELL = ['/offline.html', '/front-door.js', '/shore-plus.js', '/search-index.json', '/icons/icon-192.png'];
 const SKIP = /^\/(\.netlify|dashboard|success|guide-success|goods-success|api)\b/;
 

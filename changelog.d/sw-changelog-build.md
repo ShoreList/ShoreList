@@ -1,0 +1,1 @@
+- Build: Netlify stamps the service worker cache name from the deploy commit, so pull requests no longer edit `sw.js`. Release notes go in `changelog.d` and compile into `CHANGELOG.md` after merge. Rollback point before this change is 29b22b31. Rollback: revert this commit.

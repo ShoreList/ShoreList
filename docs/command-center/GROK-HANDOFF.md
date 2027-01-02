@@ -17,7 +17,7 @@ This file is the resume for a fresh chat (or ChatGPT). Read it top to bottom, th
 5. Spending, subscriptions, emails or DMs to people or businesses, and account changes need RJ's own yes.
 6. Leave the running TikTok ad campaign untouched.
 7. Women's release hard rule: true women's cuts only (examples named earlier: Bella+Canvas 6110, 6400, 7502 cropped fleece, 6008 racerback, 6882GD), with fine-line luxury motifs: shells, coastal flowers, sharks, dolphins, lobsters, starfish, and jellyfish. Nothing ships in this line that does not use those motifs and a true women's cut. Unisex tops are not a women's line.
-8. Repo work: read `AGENTS.md`, `RELEASE_GATES.md`, and `CODEX_TASKS.md`. Fresh branch off `main`, one writer per file, bump `sw.js` VERSION when cached files change, run `node tools/check-site.mjs`, `node tools/check-keywords.mjs`, and `node tools/thin-content-gate.mjs`, open a PR, squash-merge when CI `check` is green and `speed` is not worse, then verify live at 390 px and 1280 px. File changes go through a cloud agent. Do not clash with the open design PRs listed below.
+8. Repo work: read `AGENTS.md`, `RELEASE_GATES.md`, and `CODEX_TASKS.md`. Fresh branch off `main`, one writer per file, leave `sw.js` VERSION as `sl-build` and add the release note in `changelog.d`, run `node tools/check-site.mjs`, `node tools/check-keywords.mjs`, and `node tools/thin-content-gate.mjs`, open a PR, squash-merge when CI `check` is green and `speed` is not worse, then verify live at 390 px and 1280 px. File changes go through a cloud agent. Do not clash with the open design PRs listed below.
 
 ## Key paths and IDs
 
@@ -151,9 +151,9 @@ This handoff covers ShoreList exclusively. There are no credentials or customer 
 This section overrides older approval language below. Full runbook: [OPERATING-MANUAL.md](OPERATING-MANUAL.md). Connector inventory: [CONNECTORS.md](CONNECTORS.md).
 
 - **Team:** ShoreList Chief plans and assigns. Shop & Merch owns products and shop fixes. Social & Local owns posts, local SEO and the operator pipeline. Codex owns implementation and release tests. Claude owns independent review.
-- **Edit:** fresh branch off `main`, claim files in `CODEX_TASKS.md` (one writer per file), bump `sw.js` VERSION for cached-file changes, run `check-site`, `check-keywords`, `thin-content-gate`.
+- **Edit:** fresh branch off `main`, claim files in `CODEX_TASKS.md` (one writer per file), leave `sw.js` VERSION as `sl-build`, add the release note in `changelog.d`, run `check-site`, `check-keywords`, `thin-content-gate`.
 - **Publish:** products need an independent score with mean 8.0+ and no line under 7. Site changes go by PR with CI `check` green and `speed` not worse, then squash merge.
-- **Deploy:** Netlify site `stellular-yeot-4f4d8a` serves shorelist.net and /shop; merging to `main` deploys. Verify live: `sw.js` VERSION matches `main`, private-window check of changed pages at 1280 and 390, /shop loads and hands off to Shopify, nightly `verify-live` summary.
+- **Deploy:** Netlify site `stellular-yeot-4f4d8a` serves shorelist.net and /shop; merging to `main` deploys. Verify live: `sw.js` VERSION is `sl-` plus the first 12 characters of the deployed commit, private-window check of changed pages at 1280 and 390, /shop loads and hands off to Shopify, nightly `verify-live` summary.
 - **Approvals:** RJ's Nov 26 rule lets bots publish gate-passed products, deploy through the normal pipeline and post scored content without asking. Spending, new subscriptions, DMs/emails to people or businesses, and account or permission changes need RJ's yes, batched in `/workspace/shorelist/rj-morning.md`. Live IG and TikTok ads stay untouched.
 - **Commits:** the inline GitHub connector can branch, open and merge PRs but cannot commit files; file changes go through a Codex cloud agent.
 
@@ -396,7 +396,7 @@ ShoreList LLC (Wilmington, NC; owner/approver: RJ Brideau) is a local guide and 
 - **Shop (`shop.html`, `shop/<town>.html`, `shop-catalog.json`):** cards render from `shop-catalog.json` (109 items: 108 Shopify, 1 Fourthwall). `tools/build-shop-static.mjs` fills `<!--SHOP-STATIC:name-->` regions so the page is crawlable without JS. Lookbook-first image rule in `shop.html`: `first=(i.img&&!sameImg(i.img,i.studio||''))?i.img:(i.lookbook||i.studio||i.img)`. Catalog fields: `name, img, studio, lookbook, alt, color, facts, scenes, price`.
 - **Cart and checkout (`shop-cart.js`):** localStorage bag with three line groups: Shopify lines (one Shopify cart permalink on `shorelist.myshopify.com`), Fourthwall link-outs, and ShoreList Direct goods (Stripe Checkout via `create-goods-checkout`; zero live items today). Server re-prices Direct lines from `dropship-catalog.json`.
 - **Promos (`shop-promo.js`):** `SALES` array of UTC windows; banner plus hero line; preview with `?promo-preview=1|bf|cm`.
-- **Service worker (`sw.js`):** `const VERSION = 'sl-vNNN-YYYY-MM-DD'` **must be bumped in every PR that changes cached files**. Current: `sl-v277-2026-11-25` (check `sw.js`; it moves every deploy).
+- **Service worker (`sw.js`):** the committed file keeps `const VERSION = 'sl-build'`. Netlify stamps the cache name from the deploy commit. Do not edit that line in a pull request.
 - **Functions:** bookings and guides checkout (Stripe), availability, `stripe-webhook`, supplier sync (`sync-supplier-orders` hourly, `check-supplier-drift` daily), AI helpers (`shop-bot`, `concierge`, `plan-itinerary`), `shop-product` (live variant lookup from Shopify by handle). Supplier adapters in `netlify/functions/_suppliers/` (`printify`, `cj`, `manual`).
 - **Generated files:** `search-index.json`, `llms*.txt`, `operators-public.json`, `events-data.json` (a GitHub Action refreshes events), sitemap lastmod. Regenerate with the matching `tools/*.mjs`; do not hand-edit generated output.
 
@@ -568,7 +568,7 @@ Mobile Lighthouse (CI `lighthouse-budget.mjs`). Floors are 90 for performance, a
 - [ ] Functions keep origin checks, rate limits, caps, webhook signature verification.
 
 ## G10 Post-merge verification (hard)
-- [ ] After deploy: hard refresh or private window; headline, banner, changed cards, `sw.js` VERSION match `main`; report timestamps. If the live site does not match, say so; do not claim the change is live.
+- [ ] After deploy: hard refresh or private window; headline, banner, changed cards; live `sw.js` VERSION is `sl-` plus the first 12 characters of the deployed commit. Report timestamps. If the live site does not match, say so; do not claim the change is live.
 - [ ] Record the release in `CHANGELOG.md` with only what was verified.
 
 ## Launch freeze (recommended, owner decides)
