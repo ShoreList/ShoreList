@@ -21,8 +21,9 @@
 <meta name="twitter:image:alt" content="Sunlit beach near Wilmington, North Carolina"/>
 <meta property="og:site_name" content="ShoreList"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<link rel="preload" as="image" href="/img/hero-mobile/wb-golden.avif" type="image/avif" media="(max-width: 800px)" fetchpriority="high"/>
+<link rel="preload" as="image" href="/img/hero/dog-guide/dog-hero-poster.webp" type="image/webp" media="(max-width: 800px)" fetchpriority="high"/>
 <link rel="preload" as="image" href="/img/hero/sl-wb-golden-1080.webp" type="image/webp" media="(min-width: 801px)" fetchpriority="high"/>
+<link rel="stylesheet" href="/luxe.css"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=DM+Sans:wght@400;500&amp;family=Libre+Caslon+Display&amp;display=optional" onload="this.onload=null;this.rel='stylesheet'"/>
@@ -43,13 +44,17 @@ img{max-width:100%;height:auto}
 a{color:#0E1F33}
 .skip{position:absolute;left:12px;top:-40px;background:#F4F1EA;color:#0E1F33;padding:8px 12px;z-index:80}
 .skip:focus{top:12px}
-#nav{position:sticky;top:0;z-index:40;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 18px;padding:10px 22px;background:#0E1F33;color:#F4F1EA}
+#nav{position:sticky;top:0;z-index:40;display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px 18px;min-height:56px;max-height:64px;padding:6px 16px;background:#0E1F33;color:#F4F1EA}
+@media(max-width:760px){#nav .nav-links{display:none}}
 .brand{font-family:var(--sl-font-display),Georgia,serif;font-size:1.55rem;color:#F4F1EA;text-decoration:none;letter-spacing:-.01em;display:inline-flex;align-items:center;min-height:44px}
 .nav-links{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
 .nav-links a{color:#D9C7A3;text-decoration:none;font-size:.78rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;min-height:44px;display:inline-flex;align-items:center}
 .nav-cta{background:#F4F1EA;color:#0E1F33!important;padding:0 14px;border-radius:2px}
 .hero{position:relative;min-height:calc(100svh - var(--nav-h));display:flex;align-items:flex-end;color:#F4F1EA;background:#0E1F33}
-.hero picture,.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+.hero picture,.hero img,.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+.hero video{object-position:50% 68%}
+.hero picture{display:none}
+@media (min-width:801px),(prefers-reduced-motion:reduce){.hero video{display:none}.hero picture{display:block}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,31,51,.18) 0%,rgba(14,31,51,.08) 32%,rgba(14,31,51,.62) 70%,rgba(14,31,51,.92) 100%);pointer-events:none}
 .hero-copy{position:relative;z-index:1;width:min(1100px,calc(100% - 40px));margin:0 auto 28px}
 .crumbs{font-family:var(--sl-font-mono),ui-monospace,monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#D9C7A3;margin:0 0 14px}
@@ -181,9 +186,12 @@ footer a{color:#D9C7A3;text-decoration:none}
   </div>
 </nav>
 <header class="hero">
+  <video class="hero-video" autoplay muted loop playsinline poster="/img/hero/dog-guide/dog-hero-poster.webp" width="1080" height="1920" aria-hidden="true">
+    <source src="/img/hero/dog-guide/dog-hero-1080x1920.webm" type="video/webm" media="(max-width: 800px)"/>
+    <source src="/img/hero/dog-guide/dog-hero-720.mp4" type="video/mp4" media="(max-width: 800px)"/>
+  </video>
   <picture>
-    <source media="(max-width: 800px)" srcset="/img/hero-mobile/wb-golden.avif" type="image/avif"/>
-    <source media="(max-width: 800px)" srcset="/img/hero-mobile/wb-golden.webp" type="image/webp"/>
+    <source media="(max-width: 800px)" srcset="/img/hero/dog-guide/dog-hero-poster.webp" type="image/webp"/>
     <img src="/img/hero/sl-wb-golden-1080.webp" srcset="/img/hero/sl-wb-golden-1080.webp 1080w, /img/hero/sl-wb-golden-1920.webp 1920w" sizes="100vw" width="1920" height="1276" alt="Sunset over the beach and houses at Wrightsville Beach, seen from the pier" fetchpriority="high" decoding="async"/>
   </picture>
   <div class="hero-copy">
@@ -195,7 +203,7 @@ footer a{color:#D9C7A3;text-decoration:none}
       <div><b>5</b><span>Areas</span></div>
       <div><b>2</b><span>Seasons</span></div>
     </div>
-    <p class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Wrightsville_Beach_2.JPG" rel="noopener noreferrer">NCSU16</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener noreferrer">CC BY-SA 3.0</a>. Wrightsville Beach.</p>
+    <p class="credit">Phone view: dawn beach loop. Wider screens: Wrightsville Beach sunset, photo <a href="https://commons.wikimedia.org/wiki/File:Wrightsville_Beach_2.JPG" rel="noopener noreferrer">NCSU16</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener noreferrer">CC BY-SA 3.0</a>.</p>
   </div>
 </header>
 <main id="spots">
@@ -646,7 +654,7 @@ footer a{color:#D9C7A3;text-decoration:none}
   <div class="shop-grid">
     <a class="card" href="/shop"><img src="/shop-art/sloop-crewneck-480-1795318122.jpg" width="480" height="480" alt="Studio photo of the Wrightsville Beach Crewneck, Sloop Embroidery." loading="lazy" decoding="async"/><strong>ShoreList Shop</strong><span>Tees, caps, and coastal goods from Wilmington and the beaches.</span></a>
     <a class="card" href="https://shorelist.myshopify.com/products/shorelist-gift-card"><img src="/img/shop/shorelist-gift-card-960-98a92fb2.webp" width="960" height="605" alt="The ShoreList Gift Card: waves under a peach and lavender sky with seabirds, photographed by ShoreList" loading="lazy" decoding="async"/><strong>Digital gift card</strong><span>A ShoreList gift card for a friend who walks the beach towns with a dog and wants to pick the piece.</span></a>
-    <a class="card" href="/guides"><img class="guide-cover" src="/img/guides/dog-friendly-wilmington.webp" width="720" height="960" alt="Cover of Dog-Friendly Wilmington, a ShoreList PDF guide" loading="lazy" decoding="async"/><strong>Pocket PDF guides</strong><span>$14 each, any 3 for $35, or the original four for $39.</span></a>
+    <a class="card" href="/guides"><img class="guide-cover" src="/img/guides/dog-friendly-wilmington.webp" srcset="/img/guides/dog-friendly-wilmington-720.webp 720w, /img/guides/dog-friendly-wilmington.webp 1440w" sizes="(max-width:760px) 92vw, 360px" width="1440" height="1864" alt="Cover of Dog-Friendly Wilmington, a ShoreList PDF guide" loading="lazy" decoding="async"/><strong>Pocket PDF guides</strong><span>$14 each, any 3 for $35, or the original four for $39.</span></a>
     <a class="card" href="/tours/carolina-beach-dive-bar-tour"><img src="/img/rotate/rj-boardwalk-1080.webp" width="1080" height="607" alt="A weathered wooden boardwalk crossing the dunes to the ocean" loading="lazy" decoding="async"/><strong>Carolina Beach Dive Bar Tour</strong><span>Returns April 2027. A hosted evening walk when you want the night planned.</span></a>
     <a class="card" href="/where-to-stay"><img src="/img/hero/riverwalk-bridge-720.webp" width="720" height="514" alt="The Wilmington Riverwalk at sunset, with the downtown lift bridge across the river" loading="lazy" decoding="async"/><strong>Where to stay</strong><span>Downtown, the beaches, and midtown, side by side.</span></a>
     <a class="card" href="/things-to-do/river-cruises"><img src="/img/plan/dt-riverwalk-800.webp" width="800" height="600" alt="Shops and outdoor tables along the Wilmington Riverwalk" loading="lazy" decoding="async"/><strong>River cruises</strong><span>Boats from the downtown waterfront.</span></a>
@@ -778,5 +786,16 @@ footer a{color:#D9C7A3;text-decoration:none}
   render();
 })();
 </script>
+<script>
+(function(){
+  var v=document.querySelector('.hero-video');
+  if(!v)return;
+  var save=navigator.connection&&navigator.connection.saveData;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(save||reduce){v.removeAttribute('autoplay');v.pause();v.querySelectorAll('source').forEach(function(s){s.remove();});v.load();}
+})();
+</script>
+<script data-idle="/luxe.js"></script>
+<script src="/idle-boot.js" defer></script>
 </body>
 </html>

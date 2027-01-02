@@ -26,7 +26,7 @@
   function thumb(url) {
     var s = String(url || '');
     if (/_\d+x\./i.test(s)) return s;
-    return s.replace(/(\.[a-z0-9]+)(\?.*)?$/i, '_640x.webp$2');
+    return s.replace(/(\.[a-z0-9]+)(\?.*)?$/i, '_1200x.webp$2');
   }
   function money(n, from) {
     if (n == null || n === '') return '';
