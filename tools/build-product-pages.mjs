@@ -365,7 +365,7 @@ ${factHtml}
 ${setHtml ? setHtml + '\n' : ''}${pairAboveButton ? '' : (pairHtml ? pairHtml + '\n' : '')}${giftHtml ? giftHtml + '\n' : ''}${guideHtml ? guideHtml + '\n' : ''}${relatedHtml}
 </section>
 </main>
-<footer class="ev-foot"><div>&copy; 2026 ShoreList LLC &middot; Wilmington, NC &amp; the Beaches</div><div><a href="/shop">Shop</a><a href="/gift-guide">Gift guide</a><a href="/shipping-returns">Shipping &amp; Returns</a><a href="/legal">Privacy &amp; Terms</a></div></footer>
+<footer class="ev-foot"><div>&copy; 2027 ShoreList LLC &middot; Wilmington, NC &amp; the Beaches</div><div><a href="/shop">Shop</a><a href="/gift-guide">Gift guide</a><a href="/shipping-returns">Shipping &amp; Returns</a><a href="/legal">Privacy &amp; Terms</a></div></footer>
 <script src="/attrib.js" defer></script>
 <script src="/shop-cart.js" defer></script>
 <script src="/shop-promo.js" defer></script>
