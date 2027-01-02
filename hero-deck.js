@@ -79,12 +79,7 @@
     else if (temp < 50) line = 'Cold air. Dress for the walk.';
     else if (partOfDay() === 'Tonight' || partOfDay() === 'Evening') line = 'Quiet ' + partOfDay().toLowerCase() + ' on the coast.';
     else line = 'Fair ' + partOfDay().toLowerCase() + ' on the beaches.';
-    var bits = [];
-    bits.push('air ' + Math.round(temp) + '\u00b0');
-    if (x.waterF != null) bits.push('water ' + Math.round(x.waterF) + '\u00b0');
-    if (ft != null) bits.push('surf ' + ft.toFixed(1) + ' ft');
-    if (x.tide && x.tide.next) bits.push(x.tide.rising ? 'tide rising' : 'tide falling');
-    return line + ' ' + bits.join(', ') + '. Estimate, not a lifeguard flag.';
+    return line.replace(/\.$/, '') + '. Estimate, not a lifeguard flag.';
   }
   function lineFrom(x, nearest) {
     if (!x || x.temp == null) return 'Live beach numbers are still loading.';

@@ -64,15 +64,25 @@ function fixture(options = {}) {
   return { elements, document: doc, window: win, requests, motion, submit, cards, links, intersect: entries => intersectionCallback(entries) };
 }
 
-test('Paid guide tile shows its original cover without dimming, cropping, or changing offer', () => {
-  const css = fs.readFileSync(path.join(root, 'luxury-home.css'), 'utf8');
-  const coverRule = /\.tile-pdf \.tile-photo\{inset:0 0 auto auto;[^}]+\}/;
-  const inline = html.match(coverRule)?.[0];
-  assert.ok(inline);
-  assert.equal(css.match(coverRule)?.[0], inline);
-  assert.match(inline, /object-fit:contain/);
-  assert.doesNotMatch(inline, /brightness/);
-  assert.match(html, /class="launch-tile tile-pdf" href="\/guides">[\s\S]{0,450}<img class="tile-photo" src="\/img\/guides\/beach-day-field-guide\.webp"[^>]+>[\s\S]{0,500}\$14 Field Guides[\s\S]{0,80}3 Guides for \$35/);
+test('Paid guides stay on the homepage with their original covers and the $14 offer', () => {
+  assert.match(html, /href="\/guides#guide-beach-day-field-guide"[\s\S]{0,280}src="\/img\/guides\/beach-day-field-guide\.webp"/);
+  assert.match(html, /The Beach Day Field Guide/);
+  assert.match(html, /\$14 each, or any 3 for \$35/);
+  assert.doesNotMatch(html, /lisbon-stripe|cross-hatch|ripples-of-nourishment|kallpa|camilo|white-resin-coral-tree|five-stripe-rope|white-cotton-rope|conch-republic|waffle-soft-turkish-towel-sand|kayak-fish-cooler|surfboard-travel-bag|striped-two-person-hammock|water-hyacinth|mango-wood-serving|seagrass-lidded|blue-stripe-reclining|blue-low-beach-chair|rainbow-stripe-aluminum/);
+});
+
+test('Homepage shop spread uses only sharp 1600px catalog leads', () => {
+  const spread = html.slice(html.indexOf('id="shop-showcase"'), html.indexOf('class="image-break'));
+  assert.match(spread, /airlie-oak-framed-art-print-wrightsville-beach-and-wilmington/);
+  assert.match(spread, /the-sloop-embroidered-crewneck-wrightsville-beach/);
+  assert.match(spread, /wrightsville-beach-sailfish-framed-art-print/);
+  assert.match(spread, /kure-beach-sea-turtle-framed-art-print/);
+  assert.match(spread, /18372799870615515575_2048\.jpg/);
+  assert.match(spread, /180126218099143496_2048\.jpg/);
+  assert.match(spread, /11774690371034893721_2048\.jpg/);
+  assert.match(spread, /865118314705992598_2048\.jpg/);
+  assert.doesNotMatch(spread, /shorelist-gift-card-960|shorelist-photo-shore-1133/);
+  assert.doesNotMatch(html, /lisbon-stripe|cross-hatch|ripples-of-nourishment|kallpa|camilo|white-resin-coral-tree|five-stripe-rope|white-cotton-rope|conch-republic|waffle-soft-turkish-towel-sand|kayak-fish-cooler|surfboard-travel-bag|striped-two-person-hammock|water-hyacinth|mango-wood-serving|seagrass-lidded|blue-stripe-reclining|blue-low-beach-chair|rainbow-stripe-aluminum/);
 });
 
 const routes = [
@@ -190,38 +200,57 @@ test('Requested results move into reading position without animated scrolling', 
 test('Native fallback, real suggestion links and revenue CTAs remain', () => {
   assert.match(html, /id="deck-ask" action="\/planner" method="get"/);
   assert.match(html, /class="btn-shop" href="\/shop"/);
-  assert.match(html, /class="btn-plan" href="#book"/);
-  assert.match(html, /href="\/shop#gift-card"><svg[^]*?<\/svg>Gift Cards<\/a>/);
+  assert.match(html, /class="btn-plan(?: sr)?" href="#book"/);
+  assert.match(html, /href="\/shop#gift-card"/);
   assert.match(html, /href="\/wilmington-weather" data-deck=/);
   assert.ok(!html.includes('Ask Wilmington anything'));
 });
 test('Existing product imagery and shared knowledge engine remain external to the repair', () => {
   assert.match(html, /src="\/coastal-knowledge\.js"|'\/coastal-knowledge\.js'/);
-  assert.match(html, /\/assets\/hero\/home-wb-aerial-1920\.avif/);
+  assert.match(html, /\/img\/hero\/atlantic-surf-poster-780\.webp/);
 });
 test('Homepage shop photos ask Shopify for sized copies, not 2048px originals', () => {
-  const merch = (html.match(/<a class="merch"[^>]*><img [^>]*>/g) || []).filter((t) => t.includes("cdn.shopify.com"));
-  assert.ok(merch.length >= 9, 'merch cards found');
-  for (const tag of merch) {
-    assert.match(tag, /src="https:\/\/cdn\.shopify\.com\/[^"]*[?&](amp;)?width=640"/, tag);
-    assert.match(tag, /srcset="[^"]*width=400 400w, [^"]*width=640 640w, [^"]*width=960 960w"/, tag);
-    assert.match(tag, /sizes="\(min-width: 1025px\) 33vw/, tag);
+  const cards = [...html.matchAll(/<a class="feature-(?:hero|card)"[^>]*>\s*<img [^>]*>/g)].map((m) => m[0]);
+  assert.equal(cards.length, 4, 'feature spread cards found');
+  for (const tag of cards) {
+    assert.match(tag, /cdn\.shopify\.com/);
+    assert.match(tag, /[?&](?:amp;)?width=(?:640|960)/, tag);
+    assert.doesNotMatch(tag, /width=2048/);
   }
-  assert.match(html, /class="tile-photo" src="[^"]*180126218099143496_2048_1200x\.jpg\?v=1795318122&amp;width=640"/);
+  assert.match(html, /href="\/shop#gift-card"/);
 });
 
-test('Homepage hero is a real, credited Wrightsville Beach photo', () => {
+test('Homepage hero is a cinematic surf loop with a preloaded poster', () => {
   assert.ok(!html.includes('hero-coastal'), 'old prepared scene is gone');
   assert.ok(!/prepared for ShoreList/i.test(html), 'no generic scene credit');
-  assert.match(html, /class="hero-photo"[^>]*srcset="\/assets\/hero\/home-wb-aerial-960\.avif 960w/);
-  assert.match(html, /rel="preload" as="image" type="image\/avif"[^>]*home-wb-aerial-1920\.avif/);
-  assert.match(html, /class="hero-photo"[^>]*alt="Aerial view of Wrightsville Beach at dusk/);
-  assert.match(html, /class="lux-credit">[^<]*Photo: <a href="https:\/\/commons\.wikimedia\.org\/wiki\/File:Island_Life_in_Wrightsville_Beach\.jpg"/);
-  assert.match(html, /creativecommons\.org\/licenses\/by-sa\/4\.0\//);
-  assert.match(html, /og:image" content="https:\/\/shorelist\.net\/assets\/hero\/home-wb-aerial-og-1200\.jpg"/);
+  assert.match(html, /class="hero-photo"[^>]*src="\/img\/hero\/atlantic-surf-poster-780\.webp"/);
+  assert.match(html, /media="\(min-width:800px\)"[^>]*atlantic-surf-poster-1920\.webp/);
+  assert.match(html, /rel="preload" as="image" type="image\/webp"[^>]*atlantic-surf-poster-780\.webp/);
+  assert.match(html, /<noscript><video class="hero-video"[^>]*poster="\/img\/hero\/atlantic-surf-poster-1920\.webp"/);
+  assert.match(html, /<\/noscript>\s*<video class="hero-video"[^>]*muted[^>]*playsinline[^>]*aria-hidden="true"><\/video>/);
+  assert.doesNotMatch(html, /document\.write/);
+  assert.match(html, /rel="preload" as="image"[^>]*atlantic-surf-poster-780\.webp/);
+  assert.match(html, /Three framed prints and a crewneck\. Prices match the shop\./);
+  assert.doesNotMatch(html, /A framed print, a crewneck, and a gift card/);
+  assert.match(html, /lux-hero::after\{[^}]*height:46%/);
+  assert.match(html, /linear-gradient\(to top,rgba\(244,241,234,\.78\)/);
+  assert.doesNotMatch(html, /lux-hero::before/);
+  assert.match(html, /atlantic-surf-portrait/);
+  assert.match(html, /atlantic-surf-1080/);
+  assert.doesNotMatch(html, /atlantic-aerial/);
+  assert.doesNotMatch(html, /Outer Banks|beach cottages/);
+  assert.match(html, /prefers-reduced-motion/);
+  assert.match(html, /saveData/);
+  assert.match(html, /<h1>Wilmington on the Atlantic<\/h1>/);
+  assert.match(html, /The Wilmington Issue/);
+  assert.ok(!/Wrightsville Beach<\/p>/.test(html.slice(html.indexOf('lux-eye'), html.indexOf('lux-eye') + 80)), 'hero eyebrow does not name a place the aerial does not show');
+  assert.ok(!html.includes('lux-credit'), 'hero credit stays off the first screen');
+  assert.match(html, /og:image" content="https:\/\/shorelist\.net\/img\/hero\/atlantic-surf-og-1200\.jpg"/);
+  assert.match(html, /class="hero-hud[^"]*" href="\/wilmington-weather"/);
+  assert.match(html, /data-hud="tide"/);
   const fs = require('fs'), path = require('path');
-  for (const f of ['home-wb-aerial-960.avif','home-wb-aerial-1440.avif','home-wb-aerial-1920.avif','home-wb-aerial-960.webp','home-wb-aerial-1440.webp','home-wb-aerial-1920.webp','home-wb-aerial-og-1200.jpg']) {
-    assert.ok(fs.existsSync(path.join(__dirname, '..', 'assets', 'hero', f)), f);
+  for (const f of ['img/hero/atlantic-surf-poster-1920.webp','img/hero/atlantic-surf-poster-1080.webp','img/hero/atlantic-surf-poster-780.webp','img/hero/atlantic-surf-og-1200.jpg','media/hero/atlantic-surf-1080.mp4','media/hero/atlantic-surf-1080.webm','media/hero/atlantic-surf-portrait.mp4','media/hero/atlantic-surf-portrait.webm']) {
+    assert.ok(fs.existsSync(path.join(__dirname, '..', f)), f);
   }
   assert.match(html, /id="deck-status" role="status" aria-live="polite" aria-atomic="true"/);
 });
