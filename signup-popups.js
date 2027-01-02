@@ -138,6 +138,7 @@
             return;
           }
           markSigned();
+          try { if (typeof window.gtag === 'function') window.gtag('event', 'popup_signup', { form_id: shop ? 'shop-welcome' : 'shore-report', page_path: path }); } catch (e) {}
           form.reset();
           if (shop) {
             msg.textContent = out.data.subscribed

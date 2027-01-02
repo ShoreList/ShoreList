@@ -7,6 +7,7 @@
   window.__shorePal = 1;
   var d = document;
   if (!d.body) return;
+  if (d.body.classList.contains('sl-advertise') && window.matchMedia && matchMedia('(max-width:820px)').matches) return;
   var css = d.createElement('link');
   css.rel = 'stylesheet';
   css.href = '/coastal-pal.css';

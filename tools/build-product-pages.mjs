@@ -262,7 +262,7 @@ function page(i) {
     ...(i.house ? [] : [['Gift card', 'Need a gift with no shipping wait? Give the <a href="https://shorelist.myshopify.com/products/shorelist-gift-card">ShoreList Gift Card</a>. It is delivered instantly by email, ready to forward or print. Free US shipping on orders of $75 or more.', 'pp-xmas']]),
     ...(wear ? [['Fit', '<a href="/size-guide">Size guide</a>. Between sizes? Email <a href="mailto:rj@shorelist.net">rj@shorelist.net</a> with your usual size.']] : []),
     i.house
-      ? ['Returns', 'Returns depend on the maker, so please contact ShoreList first. <a href="/shipping-returns#beach-house">Details</a>']
+      ? ['Returns', 'Email ShoreList with your order number before you send a Gear and Home piece back. How that return is handled depends on the maker. <a href="/shipping-returns#beach-house">See the returns policy</a>']
       : ['Returns', 'Damaged, misprinted or the wrong size sent? Free replacement or refund if you tell us within 30 days of delivery. <a href="/shipping-returns#returns">Details</a>'],
   ];
   const shipHtml = `<dl class="pp-ship" aria-label="Shipping, delivery and returns">${shipRows.map(([k, v, c]) => `<div${c ? ` class="${c}"` : ''}><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
@@ -284,8 +284,8 @@ function page(i) {
     ? `<div class="pp-th" role="group" aria-label="Photos">${pics.map((p, k) => `<button type="button" aria-pressed="${k === 0}" data-src="${esc(sized(p.src, 1200))}" data-alt="${esc(plain(p.alt))}"${i.house ? ` data-fit="${p.fit === 'cover' ? 'cover' : 'contain'}" data-pos="${esc(p.pos || '50% 50%')}"` : ''} aria-label="Photo ${k + 1} of ${pics.length}"><img src="${esc(sized(p.src, 160))}" alt="" role="presentation"${i.house ? lookAttr(p) : ''} width="64" height="80" loading="lazy" decoding="async"/></button>`).join('')}</div>`
     : '';
   const aiNote = pics.some((p) => p.styled)
-    ? '<p class="pp-ai">Lookbook image created with AI from the real product photo. The other photos show the actual product.</p>'
-    : (i.digital ? '<p class="pp-ai">Cover illustration is AI-generated. The text was researched and written with AI assistance and checked against the cited sources.</p>' : '');
+    ? '<p class="pp-ai">Styled photo. The other photos show the actual product.</p>'
+    : (i.digital ? '<p class="pp-ai">The cover is an illustration. The text was researched, written, and checked against the cited sources.</p>' : '');
   const designText = designEssay({ name: i.name, townName, townBlurb: TOWN[0], facts, house: !!i.house, maker: makerOf(i), about: i.about, digital: !!i.digital });
   const designWords = designWordCount(designText);
   // Every piece is held to 90 words of specific text, never padded with specs or shipping terms the page already shows.
@@ -329,6 +329,7 @@ window.addEventListener('load',function(){
 <link rel="stylesheet" href="/tokens.css"/>
 <link rel="stylesheet" href="/store-pages.css"/>
 <link rel="stylesheet" href="/shop-product.css"/>
+<link rel="stylesheet" href="/shop-gallery.css"/>
 <script data-idle="/luxe.js"></script>
 </head>
 <body class="ev-page">
@@ -351,7 +352,7 @@ ${/\b(crewneck|tee|t-shirt|hoodie|sweatshirt|quarter-zip|poncho|cover-up)\b/i.te
 ${optionHtml}
 ${pairAboveButton ? `<div class="pp-pair">${pairHtml}</div>\n` : ''}<p><a class="nav-book buy" href="${esc(buy)}" data-handle="${esc(handle)}" rel="noopener">${esc(buyLabel)}</a></p>
 </div>
-<ul class="pp-trust" aria-label="Checkout, shipping and returns"><li>Secure Shopify checkout</li><li>${i.digital ? 'Instant download' : (price >= FREE_SHIP ? 'Free US shipping included' : 'Free US shipping $75+')}</li><li><a href="/shipping-returns${i.house ? '#beach-house' : ''}">${i.digital ? '14-day file fix or refund' : i.house ? 'Returns depend on the maker' : '30-day damage or misprint help'}</a></li></ul>
+<ul class="pp-trust" aria-label="Checkout, shipping and returns"><li>Secure Shopify checkout</li><li>${i.digital ? 'Instant download' : (price >= FREE_SHIP ? 'Free US shipping included' : 'Free US shipping $75+')}</li><li><a href="/shipping-returns${i.house ? '#beach-house' : ''}">${i.digital ? '14-day file fix or refund' : i.house ? 'Email before a return' : '30-day damage or misprint help'}</a></li></ul>
 ${shipHtml}
 ${factHtml}
 <p class="pp-help">Questions? Email <a href="mailto:rj@shorelist.net">rj@shorelist.net</a>. See <a href="/shipping-returns">delivery and returns</a>.</p>
@@ -369,6 +370,7 @@ ${setHtml ? setHtml + '\n' : ''}${pairAboveButton ? '' : (pairHtml ? pairHtml + 
 <script src="/attrib.js" defer></script>
 <script src="/shop-cart.js" defer></script>
 <script src="/shop-promo.js" defer></script>
+<script src="/shop-gallery.js" defer></script>
 <script>
 /* Header Search. shore-plus.js is loaded on the first tap. If the shopper moves on while it loads
    (opens the bag or a picker, focuses or taps something else, or presses Escape), the pending Search
