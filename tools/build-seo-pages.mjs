@@ -156,7 +156,8 @@ for (const slug of slugs) {
     .replace('<h1 class="hero-title" id="htitle">Loading...</h1>', `<h1 class="hero-title" id="htitle">${esc(c.h1)}</h1>`)
     .replace('<p class="hero-sub" id="hsub"></p>', `<p class="hero-sub" id="hsub">${esc(sub)}</p>`)
     .replace(/\n[ \t]*<div class="hero-meta" id="hmeta"><\/div>/, '')
-    .replace('</head>', `<script>window.__CAT=${JSON.stringify(slug)};window.__H1=${JSON.stringify(c.h1)};</script>\n</head>`);
+    .replace('<link rel="preload" as="font" type="font/woff2" href="/fonts/dm-sans-400-latin.woff2" crossorigin/><link rel="preload" as="font" type="font/woff2" href="/fonts/libre-caslon-display-400-latin.woff2" crossorigin/><style id="sl-fonts">@font-face{font-family:"DM Sans";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/dm-sans-400-latin.woff2") format("woff2")}@font-face{font-family:"DM Sans";font-style:normal;font-weight:500;font-display:swap;src:url("/fonts/dm-sans-500-latin.woff2") format("woff2")}@font-face{font-family:"Libre Caslon Display";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/libre-caslon-display-400-latin.woff2") format("woff2")}@font-face{font-family:"Libre Caslon Text";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/libre-caslon-text-400-latin.woff2") format("woff2")}@font-face{font-family:"DM Mono";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/dm-mono-400-latin.woff2") format("woff2")}@font-face{font-family:"DM Mono";font-style:normal;font-weight:500;font-display:swap;src:url("/fonts/dm-mono-500-latin.woff2") format("woff2")}</style>
+</head>', `<script>window.__CAT=${JSON.stringify(slug)};window.__H1=${JSON.stringify(c.h1)};</script>\n</head>`);
 
   const ops = ctx.OPS[slug] || [];
   const firstRule = (x) => ((x.schedule && x.schedule.rules) || []).reduce((a, r) => (!a || r.from < a ? r.from : a), '');
@@ -227,8 +228,8 @@ ${liveHtml}
   if (slug === 'ghost-tours') {
     // the speed-gated page: inline its CSS and preload the phone-sized hero
     h = inlinePageCss('things-to-do/ghost-tours.html', h
-      .replace('<link rel="preconnect" href="https://fonts.googleapis.com"/>',
-        '<link rel="preconnect" href="https://cdn.shopify.com"/>\n<link rel="preconnect" href="https://fonts.googleapis.com"/>')
+      .replace('',
+        '<link rel="preconnect" href="https://cdn.shopify.com"/>\n')
       .replaceAll('&display=swap', '&display=optional')
       .replace('</head>', `<link rel="preload" as="image" imagesrcset="${heroSet(slug)}" imagesizes="100vw" fetchpriority="high"/>\n</head>`));
   }
