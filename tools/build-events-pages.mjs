@@ -680,6 +680,7 @@ ${NAV}
     <p class="ev-eye"><i></i>${esc(e.cat)} event${statusBadge(e)}</p>
     <h1>${esc(h1Of(e))}</h1>${statusNotice(e)}${e.end < today ? '\n    ' + endedBanner : ''}
     <ul class="hero-facts"><li><time datetime="${esc(e.start)}">${esc(whenFull(e))}</time></li><li>${esc(e.venue)}, ${esc(city)}</li></ul>
+    <p class="ed-act"><a class="ed-btn" href="${esc(e.url)}" rel="noopener" target="_blank">${ico('ticket')}Tickets and event details${ico('out')}<span class="sr"> for ${esc(e.title)} (opens in a new tab)</span></a><a class="ed-btn ed-alt" href="${esc(path)}.ics" download="${esc(e.id)}.ics">${ico('cal')}Add to calendar<span class="sr">: ${esc(e.title)} (.ics file)</span></a></p>
     <div class="ev-jump"><a href="/events/${a.slug}">${esc(a.name)} events</a><a href="/events">All events</a><a href="/events/this-weekend">This weekend</a><a href="/events/by-month">By month</a></div>
   </div>
   <p class="hero-credit">${creditLine(photo)}</p>
@@ -689,14 +690,16 @@ ${NAV}
 <h2>About this event</h2>
 <p class="ed-lede">${esc(descOf(e))}</p>
 <dl class="ed-dl">${fact('When', '<time datetime="' + esc(e.start) + '">' + esc(whenFull(e)) + '</time>')}${fact('Where', esc(e.venue) + ', ' + esc(city) + ', NC')}${fact('Area', '<a href="/events/' + a.slug + '">' + esc(a.name) + '</a>')}${fact('Type', esc(e.cat))}${e.sched ? fact('Schedule', esc(e.sched)) : ''}${e.tickets ? fact('Tickets and admission', esc(e.tickets)) : ''}</dl>
-<p class="ed-act"><a class="ed-btn" href="${esc(e.url)}" rel="noopener" target="_blank">${ico('ticket')}Organizer page and tickets${ico('out')}<span class="sr"> for ${esc(e.title)} (opens in a new tab)</span></a><a class="ed-btn ed-alt" href="${esc(path)}.ics" download="${esc(e.id)}.ics">${ico('cal')}Add to calendar<span class="sr">: ${esc(e.title)} (.ics file)</span></a></p>
 <p class="ef-note">Dates and times come from official and organizer pages and can change. Confirm with the organizer before you go.${e.verified ? ' Source we checked: <a href="' + esc(e.verified) + '" rel="noopener" target="_blank">' + esc(new URL(e.verified).hostname.replace(/^www\./, '')) + '</a>.' : ''} <a href="/how-we-verify">How we verify events</a>.</p>
+<section class="ed-night" aria-labelledby="ed-night-h"><h2 id="ed-night-h">Make a night of it</h2><ul><li><a href="/things-to-do/walking-tours">Downtown walking tours</a></li><li><a href="/shore-picks">Shore Picks dinner spots</a></li><li><a href="/events/this-weekend">This weekend in Wilmington</a></li></ul></section>
 ${venueBlock(e)}
 ${more.length ? '<nav class="ed-more" aria-label="More events in ' + esc(a.name) + '"><h3>More in ' + esc(a.name) + '</h3><ul>' + more.map((x) => '<li><a href="' + esc(pageUrl(x)) + '"><strong>' + esc(x.title) + '</strong><span>' + esc(when(x)) + '</span></a></li>').join('') + '</ul></nav>' : ''}
 ${SPRITE}${onward(links)}
 </div></section>
 </main>
 ${FOOT}
+<div class="ed-sticky" id="ed-sticky" hidden><p>${esc(whenFull(e))}</p><a href="${esc(e.url)}" rel="noopener" target="_blank">Tickets and event details<span class="sr"> for ${esc(e.title)} (opens in a new tab)</span></a></div>
+<script src="/event-sticky.js" defer></script>
 <script data-idle="/shore-plus.js"></script>
 <script src="/idle-boot.js" defer></script>
 </body>
