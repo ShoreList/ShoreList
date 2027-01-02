@@ -24,3 +24,11 @@ Beach Conditions tile uses sunset-gulls (RJ Brideau, owned by ShoreList), credit
 Homepage hero (index.html), updated 2027-01-01
 wb-golden homepage  /img/hero/wb-golden-{780,1280,1920,2560}.{avif,webp}, /img/hero-mobile/wb-golden-mobile-780.{avif,webp}, and wb-golden-og-1200.jpg  Avery Cocozziello  Unsplash License  https://unsplash.com/photos/z4AoOkOnNfA
 769 S Lumina Ave, Wrightsville Beach, NC. Sunny daytime beach with deep blue sky, sun on the sand, bright Atlantic water, and the Wrightsville Beach fishing pier. Source 4032x3024. Desktop crop is a 16:9 slice that keeps sky, sand, water, and the pier. Mobile crop is a vertical slice of the same photo. Unsplash License allows commercial use and does not require visible attribution.
+
+Homepage hero video (index.html), added 2027-01-02
+atlantic-aerial  /media/hero/atlantic-aerial-{720,1080}.{webm,mp4}, posters /img/hero/atlantic-aerial-poster-{780,1920}.webp, og /img/hero/atlantic-aerial-og-1200.jpg
+David Pickup  Pexels License  https://www.pexels.com/video/pristine-sandy-beach-on-a-clear-sunny-day-31880023/
+License text: https://www.pexels.com/license/  Free to use, commercial use allowed, attribution not required, modification allowed. Do not sell unaltered copies or use as a trademark.
+The clip is a bright aerial of a wide sandy beach and surf. It is not labeled as Wrightsville Beach, Carolina Beach, or the Wilmington riverfront, because the source page does not identify those places. Trimmed and re-encoded from the 3840x2160 source to 10.6 seconds, 1920x1080 and 1280x720, WebM VP9 and H.264 MP4, no audio.
+wb-golden remains on the homepage as a full-bleed image break and is still the Wrightsville Beach pier photo credited above.
+Banks Channel image break uses wb-banks, credited above as Banks Channel (24123830773).jpg, Gerry Dincher, CC BY-SA 2.0.
