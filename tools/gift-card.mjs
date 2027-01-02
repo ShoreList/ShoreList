@@ -45,5 +45,5 @@ export const GIFT_CSS = `.gcard{margin:56px 0 8px;padding:40px 0 16px;border-top
 .gcard-tx .gcard-guides a{color:#0E1F33;text-underline-offset:3px}
 .gcard .gcard-tx .slbag-msg:empty{min-height:0;margin:0}
 .gcard-pick{max-width:440px}
-.gcard-btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 30px;border:1px solid #0E1F33;border-radius:2px;background:#0E1F33;color:#F4F1EA;font:500 .8rem 'DM Sans',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
+.gcard-btn,.tp-in a.gcard-btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 30px;border:1px solid #0E1F33;border-radius:2px;background:#0E1F33;color:#F4F1EA;font:500 .8rem 'DM Sans',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
 .gcard-btn:focus-visible{outline:2px solid #0E1F33;outline-offset:3px}`;
