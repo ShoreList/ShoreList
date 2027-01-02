@@ -1,0 +1,1 @@
+- Revenue: the 23 things-to-do category pages end with the Keep planning rail for downtown walking tours, this weekend, $14 local guides, the shop and the gift card, plus a Shore Report link. Rollback point before this change is 553aff94. Rollback: revert this commit.
