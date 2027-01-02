@@ -273,7 +273,7 @@ function page(i) {
   // Lookbook first (PH1), matching the shop card rule: a distinct img wins, otherwise the lookbook leads.
   const imgIsStudio = !i.img || same(i.img, i.studio || i.img);
   if (i.lookbook && imgIsStudio) addPic(i.lookbook, 'Lookbook image of the ' + plain(i.name), true);
-  addPic(i.img, galleryAlt(i.img) || i.alt || i.name, false, i.house ? i : null);
+  addPic(i.img, galleryAlt(i.img) || i.alt || i.name, !!(i.house && i.styledLead), i.house ? i : null);
   addPic(i.lookbook, 'Lookbook image of the ' + plain(i.name), true);
   addPic(i.studio, galleryAlt(i.studio) || i.alt || i.name, false);
   (Array.isArray(i.gallery) ? i.gallery : []).forEach((g) => g && addPic(g.src, g.alt || i.name, g.styled !== false, i.house ? g : null));

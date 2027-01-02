@@ -4,6 +4,10 @@ Source: `git log origin/main` (308 non-automated commits as of 2026-11-25; the r
 
 Format: newest first. Each future entry: date, PR or action, what changed, evidence (command/exit code), rollback.
 
+## 2027-01-02
+
+- Shop: 18 Gear and Home pieces now lead with the new high-resolution lifestyle photo on the Shopify listing, with the supplier photo second. Lead alt text reads "Styled lifestyle photo of ..." and does not use the word AI. Product pages request Shopify widths through 2048. The six unchanged weak leads stay off the homepage: Balance Point sisal tote, waffle towel in five colors, blue and cream hammock, water hyacinth tray, mango wood tray, and striped fringe umbrella. sw.js is sl-v567-2027-01-02. Rollback point before this change is 6cded869. Open PRs #773, #765, #829, #813, #778 and #740 also touch the ingest plan, shop-beach-house.json, product pages, shop category pages, CHANGELOG.md, sw.js or tools/test-home-discovery.cjs. This change only updates the 18 leads and the matching generated pages. Rollback: revert this commit and bump sw.js.
+
 ## 2027-01-01
 
 - Shop SEO: product pages and collection pages now use the titles and meta descriptions in tools/shop-seo.json. Product JSON-LD carries a top-level sku. Harbor Goods has an FAQ with FAQPage markup. llms-full.txt has a shop section that lists Gear and Home. The 19 pieces added in #823 stay listed and received the same SEO fields. A truncated towel title and a made-to-order line on the tiki umbrella were corrected. sw.js is sl-v543-2027-01-01. Rollback point before this change is a29ec344. Rollback: revert this commit and bump sw.js.

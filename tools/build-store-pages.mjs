@@ -495,6 +495,12 @@ if (houseItems.length && houseRooms.length) {
   const makerOf = (i) => i.maker || i.vendor || '';
   const handleOfUrl = (u) => (String(u || '').match(/\/products\/([a-z0-9-]+)/i) || [])[1] || '';
   const small = (u) => String(u).replace(/_1000x(\.\w+)$/, '_600x$1');
+  const houseSrcset = (u) => {
+    const s = String(u);
+    if (!/_\d+x\.\w+(?:\?.*)?$/.test(s)) return '';
+    const at = (w) => s.replace(/_\d+x(\.\w+)(\?.*)?$/, `_${w}x$1$2`);
+    return ` srcset="${esc(at(600))} 600w, ${esc(at(900))} 900w, ${esc(at(1200))} 1200w, ${esc(at(1600))} 1600w, ${esc(at(2048))} 2048w" sizes="(max-width:700px) 46vw, 240px"`;
+  };
   const under = 80;
   const nUnder = houseItems.filter((i) => Number(i.price) < under).length;
   const showUnder = nUnder >= 3;
@@ -507,7 +513,7 @@ if (houseItems.length && houseRooms.length) {
     const eager = first; first = false;
     // a lifestyle photo (fit cover in the plan) fills the 4:5 frame around its focal point; studio photos stay contained
     const look = i.fit === 'cover' ? ` class="fit-c" style="object-position:${esc(i.pos || '50% 50%')}"` : '';
-    return `<li data-price="${esc(i.price)}"><a href="/shop/products/${esc(handleOfUrl(i.url))}" data-item-id="${esc(i.id)}"><img src="${esc(small(i.img))}" alt="${esc(i.alt)}"${look} width="600" height="750" ${eager ? 'loading="eager"' : 'loading="lazy"'} decoding="async"/><span class="gg-name">${esc(i.name)}</span><span class="gg-price">${price(i)}</span>${makerOf(i) ? `<span class="gg-line">${esc(makerOf(i))}</span>` : ''}</a></li>`;
+    return `<li data-price="${esc(i.price)}"><a href="/shop/products/${esc(handleOfUrl(i.url))}" data-item-id="${esc(i.id)}"><img src="${esc(small(i.img))}"${houseSrcset(i.img)} alt="${esc(i.alt)}"${look} width="600" height="750" ${eager ? 'loading="eager"' : 'loading="lazy"'} decoding="async"/><span class="gg-name">${esc(i.name)}</span><span class="gg-price">${price(i)}</span>${makerOf(i) ? `<span class="gg-line">${esc(makerOf(i))}</span>` : ''}</a></li>`;
   };
   const navRooms = houseGroups.flatMap((g) => g.rooms);
   const roomNav = `<nav class="bh-rooms" aria-label="Gear and Home sections">${navRooms.map((r) => `<a href="#${esc(roomAnchor(r))}" data-room="${esc(roomAnchor(r))}">${esc(roomLabel(r))} <span data-all="${houseItems.filter((i) => i.room === r.id).length}">${houseItems.filter((i) => i.room === r.id).length}</span></a>`).join('')}${showUnder ? `<button type="button" class="bh-u80" id="bhUnder" aria-pressed="false" hidden>Under $${under} <span>${nUnder}</span></button>` : ''}</nav>`;
@@ -590,9 +596,12 @@ const catNav = (cur) => `<p class="gg-jump-row"><span>Categories</span>${cats.ma
 const catCard = (i) => {
   const line = i.store === 'house' ? (houseById.get(i.id) || i).meta : i.meta;
   const img = i.store === 'house' ? String(i.img).replace(/_1000x(\.\w+)$/, '_600x$1') : i.img;
+  const srcset = i.store === 'house' && /_\d+x\.\w+(?:\?.*)?$/.test(String(i.img))
+    ? ` srcset="${[600, 900, 1200, 1600, 2048].map((w) => `${esc(String(i.img).replace(/_\d+x(\.\w+)(\?.*)?$/, `_${w}x$1$2`))} ${w}w`).join(', ')}" sizes="(max-width:700px) 46vw, 240px"`
+    : '';
   const fit = i.store === 'house' && i.fit === 'cover' ? ` class="fit-c" style="object-position:${esc(i.pos || '50% 50%')}"` : '';
   const ai = i.lookbookGenerator === 'Higgsfield' || i.lookbookGenerator === 'ChatGPT' ? '<small class="gg-line">AI-generated lookbook</small>' : '';
-  return `<li><a href="${esc(i.href)}" data-item-id="${esc(i.id)}"><img src="${esc(img)}" alt="${esc(i.alt || i.name)}"${fit} width="800" height="1000" loading="lazy" decoding="async"/>${ai}<span class="gg-name">${esc(i.name)}</span><span class="gg-price">${price(i)}</span><span class="gg-line">${i.store === 'house' ? `Gear and Home${i.maker ? ' &middot; ' + esc(i.maker) : ''}` : 'ShoreList Originals'}</span><span class="gg-line">${esc(line || '')}</span></a></li>`;
+  return `<li><a href="${esc(i.href)}" data-item-id="${esc(i.id)}"><img src="${esc(img)}"${srcset} alt="${esc(i.alt || i.name)}"${fit} width="800" height="1000" loading="lazy" decoding="async"/>${ai}<span class="gg-name">${esc(i.name)}</span><span class="gg-price">${price(i)}</span><span class="gg-line">${i.store === 'house' ? `Gear and Home${i.maker ? ' &middot; ' + esc(i.maker) : ''}` : 'ShoreList Originals'}</span><span class="gg-line">${esc(line || '')}</span></a></li>`;
 };
 // /shop/surf and /shop/gear-and-gifts stay in the keyword map. When Gear and Home
 // stock falls under the category minimum, keep the hand-written pages instead of deleting the URLs.
