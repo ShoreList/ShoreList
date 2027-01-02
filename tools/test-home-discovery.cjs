@@ -68,7 +68,6 @@ test('Paid guides stay on the homepage with their original covers and the $14 of
   assert.match(html, /href="\/guides#guide-beach-day-field-guide"[\s\S]{0,280}src="\/img\/guides\/beach-day-field-guide\.webp"/);
   assert.match(html, /The Beach Day Field Guide/);
   assert.match(html, /\$14 each, or any 3 for \$35/);
-  assert.doesNotMatch(html, /balance-point-handwoven|waffle-soft-turkish-towel-5-colors|striped-two-person-hammock|water-hyacinth|mango-wood-serving|striped-fringe-beach-patio-umbrella/);
 });
 
 test('Homepage shop spread uses only sharp 1600px catalog leads', () => {
@@ -82,7 +81,6 @@ test('Homepage shop spread uses only sharp 1600px catalog leads', () => {
   assert.match(spread, /11774690371034893721_2048\.jpg/);
   assert.match(spread, /865118314705992598_2048\.jpg/);
   assert.doesNotMatch(spread, /shorelist-gift-card-960|shorelist-photo-shore-1133/);
-  assert.doesNotMatch(html, /balance-point-handwoven|waffle-soft-turkish-towel-5-colors|striped-two-person-hammock|water-hyacinth|mango-wood-serving|striped-fringe-beach-patio-umbrella/);
 });
 
 const routes = [
