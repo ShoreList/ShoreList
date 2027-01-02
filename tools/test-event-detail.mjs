@@ -35,9 +35,30 @@ test('event detail heroes use gated local photos', () => {
   assert.match(jazz, /ev-hero-panel/);
 });
 
-test('ended events lead with the weekend button', () => {
+test('chip row and photo credit sit below the event hero', () => {
+  for (const html of [jazz, tig]) {
+    const hero = html.match(/<header class="ev-hero[\s\S]*?<\/header>/)[0];
+    assert.match(hero, /ev-hero-panel/);
+    assert.doesNotMatch(hero, /ev-jump/);
+    assert.doesNotMatch(hero, /hero-credit/);
+    assert.match(html, /<div class="ev-detail-nav">[\s\S]*ev-jump[\s\S]*hero-credit/);
+    const panel = hero.match(/<div class="ev-hero-panel">([\s\S]*?)<\/div>\s*<\/div>\s*<\/header>/);
+    assert.ok(panel, 'hero panel should close before the header ends');
+    assert.match(panel[1], /hero-facts/);
+    assert.match(panel[1], /ed-act/);
+  }
+});
+
+test('mobile sticky ticket bar yields to the signup sheet', () => {
+  const css = fs.readFileSync('events.css', 'utf8');
+  assert.match(css, /body:has\(\.sl-pop:not\(\[hidden\]\)\) \.ed-sticky\{display:none\}/);
+});
+
+test('ended events keep the weekend button and hide calendar and tickets', () => {
   const plunge = fs.readFileSync('events/wrightsville-plunge-2027-01-01.html', 'utf8');
+  assert.match(plunge, /This event has ended/);
   assert.match(plunge, /<a class="ed-btn" href="\/events\/this-weekend">See what's on this weekend<\/a>/);
-  assert.match(plunge, /<a class="ed-btn ed-alt" href="https:\/\/www\.wrightsvilleplunge\.com/);
-  assert.doesNotMatch(plunge, /<a class="ed-btn" href="https:\/\/www\.wrightsvilleplunge\.com/);
+  assert.doesNotMatch(plunge, /Add to calendar/);
+  assert.doesNotMatch(plunge, /Tickets and event details/);
+  assert.doesNotMatch(plunge, /<a class="ed-btn ed-alt"/);
 });

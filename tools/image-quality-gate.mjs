@@ -353,9 +353,12 @@ for (const rel of eventPages) {
   if (/Christmas events|New Year/.test(jump)) fail(rel + ' still has a holiday jump chip');
   if (!html.includes('ev-hero-detail')) fail(rel + ' is missing the bright event detail hero');
   if (!html.includes('ev-hero-panel')) fail(rel + ' is missing the frosted hero text panel');
+  const hero = (html.match(/<header class="ev-hero[\s\S]*?<\/header>/) || [])[0] || '';
+  if (/ev-jump|hero-credit/.test(hero)) fail(rel + ' still keeps the chip row or photo credit inside the hero');
+  if (!html.includes('ev-detail-nav')) fail(rel + ' is missing the chip row and photo credit below the hero');
   if (html.includes('This event has ended')) {
     if (!/<a class="ed-btn" href="\/events\/this-weekend">See what's on this weekend<\/a>/.test(html)) fail(rel + ' ended event is missing the weekend primary button');
-    if (/<a class="ed-btn" href="https?:/.test(html)) fail(rel + ' ended event still uses the ticket link as the primary button');
+    if (/Add to calendar|Tickets and event details|<a class="ed-btn ed-alt"/.test(html)) fail(rel + ' ended event still shows Add to calendar or the ticket button');
   }
   const lede = (html.match(/<p class="ed-lede">([\s\S]*?)<\/p>/) || [])[1] || '';
   if (!lede) fail(rel + ' is missing the About this event sentence');
@@ -414,9 +417,11 @@ async function renderedEventHeroLuminance() {
     const clip = await page.evaluate(() => {
       const hero = document.querySelector('.ev-hero-detail').getBoundingClientRect();
       const panel = document.querySelector('.ev-hero-panel').getBoundingClientRect();
+      if (panel.height > hero.height * 0.72) throw new Error('event hero panel covers too much of the photo');
+      if (panel.top < hero.top + 80) throw new Error('event hero photo is not visible above the panel');
       const x = Math.min(hero.right - 8, Math.max(panel.right + 4, hero.left + 8));
       const width = Math.max(24, hero.right - x - 4);
-      return { x, y: hero.top + 8, width, height: Math.min(120, hero.height - 16) };
+      return { x, y: hero.top + 8, width: Math.max(width, 48), height: Math.min(120, Math.max(48, panel.top - hero.top - 12)) };
     });
     return await page.screenshot({ encoding: 'binary', clip });
   } finally {
@@ -527,7 +532,7 @@ async function eventHeroTextContrast() {
           const hi = Math.max(L1, L2), lo = Math.min(L1, L2);
           return (hi + 0.05) / (lo + 0.05);
         };
-        const nodes = [...document.querySelectorAll('.ev-hero-detail h1, .ev-hero-detail .ev-eye, .ev-hero-detail .hero-facts li, .ev-hero-detail .ed-btn, .ev-hero-detail .ev-jump a, .ev-hero-detail .hero-credit, .ev-hero-detail .hero-credit a, .ev-hero-detail .ev-ended, .ev-hero-detail .ev-ended a')];
+        const nodes = [...document.querySelectorAll('.ev-hero-detail h1, .ev-hero-detail .ev-eye, .ev-hero-detail .hero-facts li, .ev-hero-detail .ed-btn, .ev-hero-detail .ev-ended, .ev-hero-detail .ev-ended a')];
         return nodes.map((el) => {
           const style = getComputedStyle(el);
           const color = parse(style.color);
@@ -536,7 +541,7 @@ async function eventHeroTextContrast() {
         }).filter((s) => s.color && s.w > 2 && s.h > 2);
       });
       await page.evaluate(() => {
-        for (const el of document.querySelectorAll('.ev-hero-detail h1, .ev-hero-detail .ev-eye, .ev-hero-detail .hero-facts li, .ev-hero-detail .ed-btn, .ev-hero-detail .ev-jump a, .ev-hero-detail .hero-credit, .ev-hero-detail .hero-credit a, .ev-hero-detail .ev-ended, .ev-hero-detail .ev-ended a, .ev-hero-detail .evi, .ev-hero-detail .ev-eye i')) {
+        for (const el of document.querySelectorAll('.ev-hero-detail h1, .ev-hero-detail .ev-eye, .ev-hero-detail .hero-facts li, .ev-hero-detail .ed-btn, .ev-hero-detail .ev-ended, .ev-hero-detail .ev-ended a, .ev-hero-detail .evi, .ev-hero-detail .ev-eye i')) {
           el.style.setProperty('color', 'transparent', 'important');
           el.style.setProperty('text-shadow', 'none', 'important');
           el.style.setProperty('fill', 'transparent', 'important');

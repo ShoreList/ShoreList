@@ -6,6 +6,8 @@ Format: newest first. Each future entry: date, PR or action, what changed, evide
 
 ## 2027-01-02
 
+- Revenue: event detail heroes keep the chip row and photo credit below the photo, so the frosted panel holds only the label, title, date, venue and buttons. Ended events keep the ended notice and the red See what's on this weekend button, and hide Add to calendar and the ticket link. The Shore Report sheet sits above the mobile ticket bar so Join stays tappable. sw.js is sl-v579-2027-01-02. Rollback point before this change is d64c7e1c. Rollback: revert this commit and bump sw.js.
+
 - Revenue: event detail hero text sits on a frosted Harbor Navy panel so the photo stays bright around it. Ended events use See what's on this weekend as the primary button, with the ticket link as a secondary button. sw.js is sl-v578-2027-01-02. Rollback point before this change is 1c20e19c. Rollback: revert this commit and bump sw.js.
 
 - Revenue: event pages put Tickets and event details in the first screen, add a mobile sticky ticket bar, and close with Make a night of it. Event detail heroes keep the upper photo bright with a left and bottom shade, and dim or low-resolution event photos fall back to the Riverwalk bridge or RJ Brideau dune path. About this event is written as sentences from the listing facts. Weather, cams, where to stay, the 404 page, beach bars and the January Shore Picks page end with a Keep planning rail. sw.js is sl-v577-2027-01-02. Rollback point before this change is 1c20e19c. Rollback: revert this commit and bump sw.js.

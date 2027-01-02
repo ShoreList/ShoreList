@@ -698,7 +698,7 @@ function venueBlock(e) {
   return (v ? '<section class="ed-venue" aria-labelledby="ed-venue-h"><h2 id="ed-venue-h">Getting to ' + esc(e.venue) + '</h2>' +
     '<p>' + esc(e.venue) + ' is at ' + esc(v.address) + '. ' + esc([v.about, v.area_note, GETTING[e.area]].filter(Boolean).join(' ')) + '</p>' +
     '<dl class="ed-dl">' + facts.map(([k, t]) => fact(k, esc(t))).join('') + '</dl>' +
-    '<h3>Plan your day</h3><p>Check the <a href="/wilmington-weather">Wilmington weather page</a> for the hourly and 7 day forecast before you go, and use the Add to calendar button above to save the date. ' + (e.area === 'Downtown' || e.area === 'Greater Wilmington' ? '' : esc(BEACH_PARKING)) + '</p>' +
+    '<h3>Plan your day</h3><p>Check the <a href="/wilmington-weather">Wilmington weather page</a> for the hourly and 7 day forecast before you go' + (e.end < today ? '.' : ', and use the Add to calendar button above to save the date.') + ' ' + (e.area === 'Downtown' || e.area === 'Greater Wilmington' ? '' : esc(BEACH_PARKING)) + '</p>' +
     (STAY[STAY_OF[e.area]] ? '<h3>Staying nearby</h3><p>' + esc(STAY[STAY_OF[e.area]][1] + ' ' + STAY[STAY_OF[e.area]][2]) + ' <a href="/where-to-stay">Compare areas on the where to stay page</a>.</p>' : '') +
     '<p class="ef-note">Venue details are taken from the venue or operator page and can change.' + src + '</p></section>' : '') +
     (here.length ? '<nav class="ed-more" aria-label="More at ' + esc(e.venue) + '"><h3>Also at ' + esc(e.venue) + '</h3><ul>' + here.slice(0, 6).map((x) => '<li><a href="' + esc(pageUrl(x)) + '"><strong>' + esc(x.title) + '</strong><span>' + esc(when(x)) + '</span></a></li>').join('') + '</ul></nav>' : '');
@@ -725,12 +725,14 @@ ${NAV}
     <p class="ev-eye"><i></i>${esc(e.cat)} event${statusBadge(e)}</p>
     <h1>${esc(h1Of(e))}</h1>${statusNotice(e)}${e.end < today ? '\n    ' + endedBanner : ''}
     <ul class="hero-facts"><li><time datetime="${esc(e.start)}">${esc(whenFull(e))}</time></li><li>${esc(e.venue)}, ${esc(city)}</li></ul>
-    <p class="ed-act">${e.end < today ? '<a class="ed-btn" href="/events/this-weekend">See what\'s on this weekend</a><a class="ed-btn ed-alt" href="' + esc(e.url) + '" rel="noopener" target="_blank">' + ico('ticket') + 'Tickets and event details' + ico('out') + '<span class="sr"> for ' + esc(e.title) + ' (opens in a new tab)</span></a>' : '<a class="ed-btn" href="' + esc(e.url) + '" rel="noopener" target="_blank">' + ico('ticket') + 'Tickets and event details' + ico('out') + '<span class="sr"> for ' + esc(e.title) + ' (opens in a new tab)</span></a>'}<a class="ed-btn ed-alt" href="${esc(path)}.ics" download="${esc(e.id)}.ics">${ico('cal')}Add to calendar<span class="sr">: ${esc(e.title)} (.ics file)</span></a></p>
-    <div class="ev-jump"><a href="/events/${a.slug}">${esc(a.name)} events</a><a href="/events">All events</a><a href="/events/this-weekend">This weekend</a><a href="/events/by-month">By month</a></div>
+    <p class="ed-act">${e.end < today ? '<a class="ed-btn" href="/events/this-weekend">See what\'s on this weekend</a>' : '<a class="ed-btn" href="' + esc(e.url) + '" rel="noopener" target="_blank">' + ico('ticket') + 'Tickets and event details' + ico('out') + '<span class="sr"> for ' + esc(e.title) + ' (opens in a new tab)</span></a><a class="ed-btn ed-alt" href="' + esc(path) + '.ics" download="' + esc(e.id) + '.ics">' + ico('cal') + 'Add to calendar<span class="sr">: ' + esc(e.title) + ' (.ics file)</span></a>'}</p>
   </div>
-  <p class="hero-credit">${creditLine(photo)}</p>
   </div>
 </header>
+<div class="ev-detail-nav">
+  <div class="ev-jump"><a href="/events/${a.slug}">${esc(a.name)} events</a><a href="/events">All events</a><a href="/events/this-weekend">This weekend</a><a href="/events/by-month">By month</a></div>
+  <p class="hero-credit">${creditLine(photo)}</p>
+</div>
 <section id="events-feed" aria-label="Event details">
 <div class="ef-in">
 <h2>About this event</h2>

@@ -29,3 +29,9 @@ test('popup CSS keeps the sheet off the document flow and gives a 44px close con
   assert.match(css, /\.sl-pop-close\{[^}]*width:44px;height:44px/);
   assert.match(css, /max-height:min\(52vh,420px\)/);
 });
+
+test('signup sheet stacks above sticky ticket and offer bars', () => {
+  const z = css.match(/\.sl-pop\{[^}]*z-index:(\d+)/);
+  assert.ok(z, 'signup sheet needs a z-index');
+  assert.ok(Number(z[1]) > 500, 'signup sheet must sit above sticky bars');
+});
