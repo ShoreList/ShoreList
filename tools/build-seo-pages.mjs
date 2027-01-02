@@ -186,7 +186,7 @@ for (const slug of slugs) {
   <div class="facts-in">
     <div class="fact"><span class="fact-k">Where it happens</span><span class="fact-v">${esc(c.where)}</span></div>
     <div class="fact"><span class="fact-k">On ShoreList</span><span class="fact-v"><span class="fact-s${fact[0] ? ' on' : ''}">${fact[1]}</span><small>${fact[2]}.</small></span></div>
-    <div class="fact"><span class="fact-k">On this page</span><span class="fact-links"><a class="fl-go" href="#mc">${fact[3]}</a><a href="#guide">Guide</a><a href="#faq">Questions</a></span></div>
+    <div class="fact"><span class="fact-k">On this page</span><span class="fact-links"><a class="fl-go" href="#mc">${fact[3]}</a>${slug === 'walking-tours' || live.length ? '' : '<a href="/tours/history-architecture-walking-tour">Book a guided walk</a>'}<a href="#guide">Guide</a><a href="#faq">Questions</a></span></div>
   </div>
 </div>
 `;

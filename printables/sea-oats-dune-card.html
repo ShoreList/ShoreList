@@ -30,8 +30,12 @@ li.ck:before { content:"\2610  "; }
   .print-bar{display:none !important}
   .card:last-of-type{page-break-after:auto;break-after:auto}
 }
+.site-back{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;padding:0 16px 16px;font-family:Georgia,'Times New Roman',serif;font-size:14px}
+.site-back a{color:#13294b;min-height:44px;display:inline-flex;align-items:center}
+@media print{.site-back{display:none !important}}
 </style>
 </head><body><div class="print-bar"><button type="button" onclick="window.print()">Print this card</button></div>
+<nav class="site-back" aria-label="Back to ShoreList"><a href="/printables/">All cards</a><a href="/guides#guide-beach-day-field-guide">The Beach Day Field Guide, $14</a><a href="/shop">Shop</a><a href="/weekly">Shore Report</a></nav>
 <div class="card">
 <div class="sub">Wrightsville Beach &middot; NC</div>
 <h1>Dune Friendly<br>Beach Day</h1>

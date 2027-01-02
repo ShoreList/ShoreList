@@ -87,7 +87,7 @@ function faq(pairs) {
 }
 function row(r) {
   const hours = r.hours || 'Hours were not printed on the source page.';
-  return `<h3>${esc(r.name)}</h3><p>${esc(r.category)}. ${esc(r.area)}. ${esc(r.address)}</p><p>${esc(hours)}</p><p>Checked ${esc(r.last_verified)}. <a href="${esc(r.source_url)}" rel="noopener">Source</a>.</p>`;
+  return `<h3>${esc(r.name)}</h3><p>${esc(r.category)}. ${esc(r.area)}. ${esc(r.address)}</p><p>${esc(hours)}</p><p>Checked ${esc(r.last_verified)}. <a class="src-book" href="${esc(r.source_url)}" rel="noopener">Visit operator and book</a>.</p>`;
 }
 
 const henrietta = boats.find((b) => /Henrietta/.test(b.name));
@@ -286,18 +286,20 @@ function boost(file, html) {
   console.log('page words', file, n);
 }
 
-const boatTable = boats.map((b) => `<tr><td>${esc(b.name)}</td><td>${esc(b.area)}</td><td>${esc(b.hours ? b.hours.slice(0, 140) : 'Hours not printed')}</td><td>Not printed on the ${CHECK} page</td><td>Not listed</td><td><a href="${esc(b.source_url)}" rel="noopener">Source</a></td></tr>`).join('');
+const bookLabel = (url) => /ncparks\.gov|deq\.nc\.gov|wilmingtonnc\.gov\/Departments-Divisions\/Parks-Recreation\/Riverwalk/.test(url || '') ? 'Official page' : 'Visit operator and book';
+const boatTable = boats.map((b) => `<tr><td>${esc(b.name)}</td><td>${esc(b.area)}</td><td>${esc(b.hours ? b.hours.slice(0, 140) : 'Hours not printed')}</td><td>Not printed on the ${CHECK} page</td><td></td><td><a class="src-book" href="${esc(b.source_url)}" rel="noopener">${bookLabel(b.source_url)}</a></td></tr>`).join('');
 boost('things-to-do/river-cruises.html', `<section id="sl-upgrade"><h2>Operators checked ${CHECK}</h2>
 <p>ShoreList does not publish a star rating for these boats. The price column stays empty when the source page did not print one. Bookable walking tours are a different list. On the river, the downtown departures come first.</p>
-<table><caption>Boat listings from the ${CHECK} check. No rating is shown.</caption>
-<thead><tr><th>Operator</th><th>Departure</th><th>What the page said about time</th><th>Published price</th><th>Public rating</th><th>Link</th></tr></thead><tbody>${boatTable}</tbody></table>
+<p class="sl-table-hint">Swipe the table sideways to reach the booking links.</p>
+<div class="sl-table-scroll"><table><caption>Boat listings from the ${CHECK} check. No rating is shown.</caption>
+<thead><tr><th>Operator</th><th>Departure</th><th>What the page said about time</th><th>Published price</th><th></th><th>Link</th></tr></thead><tbody>${boatTable}</tbody></table></div>
 <h2>Which one is right for you</h2>
 <p>Downtown, for a short look at the skyline, use the Henrietta riverboat or Wilmington Water Tours. Both addresses are on South Water Street. Wrightsville Beach Scenic Tours is the Causeway Drive departure, including the Masonboro ferry. The state park marina is the place with posted winter hours and a concession whose own winter rental hours were not on the park page. The reserve paddle trail is for people who already have a boat.</p>
 <h2>Winter</h2>
-<p>The Henrietta page lists Holiday Lights cruises Wednesday through Sunday in December, 30 minutes, plus longer sunset-and-lights cruises. The state park marina lists December and January hours of 8:00 a.m. to 5:00 p.m., and the park is closed Christmas Day. Operators without a printed winter schedule were left off this table.</p>
+<p>Confirm current sailings on the operator page. The state park marina lists December and January hours of 8:00 a.m. to 5:00 p.m., and the park is closed Christmas Day. Operators without a printed winter schedule were left off this table.</p>
 <h2>Questions people ask before they book a boat</h2>
 <h3>Where do the downtown boats leave?</h3><p>Wilmington Water Tours is at 212 South Water Street. the Henrietta riverboat is at 106 South Water Street. Both were on the ${CHECK} check.</p>
-<h3>Is there a sunset cruise?</h3><p>The Henrietta page says it runs longer sunset-and-lights cruises in December. See <a href="/things-to-do/sunset-cruises">sunset cruises</a>.</p>
+<h3>Is there a sunset cruise?</h3><p>Confirm current sailings on the operator page. See <a href="/things-to-do/sunset-cruises">sunset cruises</a>.</p>
 <h3>Can I rent a kayak at the state park in winter?</h3><p>A private concession offers kayaks. The park page did not post that concession's winter hours. Checked ${CHECK}.</p>
 <h3>How do I get to Masonboro?</h3><p>Boat only. The ferry phone on the scenic tours page is (910) 200-4002.</p>
 <h3>Are prices on this table?</h3><p>No. The checked pages did not print a fare in the fields ShoreList stored.</p>
@@ -360,9 +362,10 @@ ${kayakPlaces.map(row).join('')}
 <h3>Where do I park?</h3><p>Park addresses are in the listings above. Beach town meters are on <a href="/wilmington-nc-parking">the parking guide</a>.</p>
 <h3>What does a tour cost?</h3><p>Not printed on the pages stored here.</p>
 <h3>Is there a rating?</h3><p>No.</p>
-<table><caption>Paddle access checked ${CHECK}. Price and rating were not on the source pages.</caption>
-<thead><tr><th>Place</th><th>Departure</th><th>Time note</th><th>Published price</th><th>Public rating</th><th>Source</th></tr></thead>
-<tbody>${kayakPlaces.map((b) => `<tr><td>${esc(b.name)}</td><td>${esc(b.area)}</td><td>${esc((b.hours || 'Not printed').slice(0, 120))}</td><td>Not printed</td><td>Not listed</td><td><a href="${esc(b.source_url)}" rel="noopener">Source</a></td></tr>`).join('')}</tbody></table>
+<p class="sl-table-hint">Swipe the table sideways to reach the booking links.</p>
+<div class="sl-table-scroll"><table><caption>Paddle access checked ${CHECK}. Price and rating were not on the source pages.</caption>
+<thead><tr><th>Place</th><th>Departure</th><th>Time note</th><th>Published price</th><th>Public rating</th><th>Book</th></tr></thead>
+<tbody>${kayakPlaces.map((b) => `<tr><td>${esc(b.name)}</td><td>${esc(b.area)}</td><td>${esc((b.hours || 'Not printed').slice(0, 120))}</td><td>Not printed</td><td>Not listed</td><td><a class="src-book" href="${esc(b.source_url)}" rel="noopener">${bookLabel(b.source_url)}</a></td></tr>`).join('')}</tbody></table></div>
 </section>`);
 
 const wildPlaces = [reserve, reserveBeach, aquarium, fort].filter(Boolean);
@@ -380,9 +383,10 @@ ${wildPlaces.map(row).join('')}
 <h3>How do I reach Masonboro?</h3><p>Boat only. Ferry phone (910) 200-4002. Do not swim the inlet.</p>
 <h3>What does a wildlife tour cost?</h3><p>No checkout price is on ShoreList for this category.</p>
 <h3>Do you show ratings?</h3><p>No public rating is stored.</p>
-<table><caption>Wildlife places checked ${CHECK}. No rating.</caption>
-<thead><tr><th>Place</th><th>Area</th><th>Rule or hours</th><th>Published price</th><th>Public rating</th><th>Source</th></tr></thead>
-<tbody>${wildPlaces.map((b) => `<tr><td>${esc(b.name)}</td><td>${esc(b.area)}</td><td>${esc((b.hours || 'Not printed').slice(0, 140))}</td><td>Not printed</td><td>Not listed</td><td><a href="${esc(b.source_url)}" rel="noopener">Source</a></td></tr>`).join('')}</tbody></table>
+<p class="sl-table-hint">Swipe the table sideways to reach the booking links.</p>
+<div class="sl-table-scroll"><table><caption>Wildlife places checked ${CHECK}. No rating.</caption>
+<thead><tr><th>Place</th><th>Area</th><th>Rule or hours</th><th>Published price</th><th>Public rating</th><th>Book</th></tr></thead>
+<tbody>${wildPlaces.map((b) => `<tr><td>${esc(b.name)}</td><td>${esc(b.area)}</td><td>${esc((b.hours || 'Not printed').slice(0, 140))}</td><td>Not printed</td><td>Not listed</td><td><a class="src-book" href="${esc(b.source_url)}" rel="noopener">${bookLabel(b.source_url)}</a></td></tr>`).join('')}</tbody></table></div>
 </section>`);
 
 let sm = fs.readFileSync('sitemap.xml', 'utf8');

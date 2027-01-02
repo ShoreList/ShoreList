@@ -6,6 +6,8 @@ Format: newest first. Each future entry: date, PR or action, what changed, evide
 
 ## 2027-01-02
 
+- Revenue: waitlist things-to-do pages link the bookable history walk. Operator table links say "Visit operator and book". The gift guide leads with the gift card band. Printable cards link back to the matching $14 guide, shop and Shore Report. The dog guide tour card points to the history walk instead of the April dive bar tour. River cruise notes drop past holiday dates and say to confirm current sailings on the operator page. sw.js is sl-v575-2027-01-02. Rollback point before this change is 55928e97. Rollback: revert this commit and bump sw.js.
+
 - Copy: the shop gift card is described as delivered instantly by email, ready to forward or print. `/weekly` asks for The Shore Report with the button "Get the Shore Report free", drops the letter-service fallback line, and replaces the Insider launch box and the dashed Spotlight pilot box with a card linking to `/advertise`. Product pages keep the gift card row visible year-round. Gift guides and event jump chips no longer use Christmas order-by or past holiday chips. sw.js is sl-v574-2027-01-02. Rollback point before this change is 7a4f37d8. Rollback: revert this commit and bump sw.js.
 
 - Site: `/tickets`, `/gift-cards`, `/marketing` and `/advertising` now 301 to `/events/this-weekend`, `/shop#gift-card` and `/advertise`. Rollback point before this change is a1f851c4. Rollback: revert this commit.
