@@ -268,7 +268,7 @@ const tile = (e) => '<li data-end="' + esc(e.end) + '"><a href="#ev-' + esc(e.id
 const WK_MAX = 6, freeCount = all.filter(isFree).length;
 const lead = wk.length ? wk : all.slice(0, 4);
 const heroBlock = '<ul class="hero-facts"><li><b>' + all.length + '</b> upcoming events</li><li><b>' + wk.length + '</b> this weekend</li><li><b>' + freeCount + '</b> listed as free</li><li>Updated <b>' + esc(shortAbbr(data.updated || today)) + '</b></li></ul>' +
-  '<section class="wk" aria-labelledby="wk-h"><div class="wk-hd"><h2 id="wk-h">' + (wk.length ? 'This weekend <span>' + shortAbbr(f) + ' to ' + shortAbbr(s) + '</span>' : 'Coming up next') + '</h2><a href="/events/this-weekend">This weekend' + ico('arrow') + '</a></div>' +
+  '<section class="wk" aria-labelledby="wk-h"><div class="wk-hd"><h2 id="wk-h">' + (wk.length ? 'This weekend <span>' + shortAbbr(from) + ' to ' + shortAbbr(s) + '</span>' : 'Coming up next') + '</h2><a href="/events/this-weekend">This weekend' + ico('arrow') + '</a></div>' +
   '<ul class="wk-row">' + lead.slice(0, WK_MAX).map(tile).join('') + (lead.length > WK_MAX ? '<li class="wk-more"><a href="/events/this-weekend"><strong>' + (lead.length - WK_MAX) + ' more this weekend</strong><span class="wk-w">See the full weekend guide</span></a></li>' : '') + '</ul></section>';
 
 let ev = fs.readFileSync('events.html', 'utf8');
@@ -424,7 +424,7 @@ for (const a of AREAS) {
 {
   const monD = (iso) => MON[d(iso).getUTCMonth()].slice(0, 3) + ' ' + d(iso).getUTCDate();
   const longD = (iso) => MON[d(iso).getUTCMonth()] + ' ' + d(iso).getUTCDate();
-  let wtitle = 'Things to Do in Wilmington NC This Weekend (' + monD(f) + ' to ' + monD(s) + ')';
+  let wtitle = 'Things to Do in Wilmington NC This Weekend (' + monD(from) + ' to ' + monD(s) + ')';
   if (wtitle.length > 60) wtitle = 'Things to Do in Wilmington NC This Weekend';
   const stamp = new Date().toLocaleString('en-US', { timeZone: 'America/New_York', weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
   const ops = JSON.parse(fs.readFileSync('data/operators.json', 'utf8'));
@@ -468,7 +468,7 @@ for (const a of AREAS) {
   ];
   const faqHtml = '<h2>Weekend questions</h2>' + faq.map(([q, a]) => '<h3>' + esc(q) + '</h3><p>' + esc(a) + '</p>').join('')
     + '<p><a href="/guide/kids-families">Kids and families</a>. <a href="/things-to-do/walking-tours">Walking tours</a>. <a href="/things-to-do/museums">Museums and attractions</a>. <a href="/wilmington-weather">Wilmington weather</a>.</p>';
-  const extra = '<p class="ev-updated">Weekend dates: ' + esc(longD(f)) + ' to ' + esc(longD(s)) + ', ' + esc(s.slice(0, 4)) + '. Updated ' + esc(stamp) + ' ET.</p>'
+  const extra = '<p class="ev-updated">Weekend dates: ' + esc(longD(from)) + ' to ' + esc(longD(s)) + ', ' + esc(s.slice(0, 4)) + '. Updated ' + esc(stamp) + ' ET.</p>'
     + '<p>Forecast, tides and water temperature: <a href="/wilmington-weather">Wilmington weather and beach report</a>. Live conditions: <a href="/live">ShoreList Live</a>. Winter plans: <a href="/wilmington-nc-in-winter">Wilmington in winter</a>.</p>'
     + tourHtml
     + '<h2>This weekend by town</h2>' + townHtml
@@ -480,12 +480,12 @@ for (const a of AREAS) {
   fs.writeFileSync('events/this-weekend.html', page({
     path: '/events/this-weekend', crumb: 'This weekend',
     title: wtitle,
-    desc: `Wilmington NC events this weekend, ${short(f)} to ${short(s)}: the Friday to Sunday calendar for downtown, Wrightsville Beach, Carolina Beach and Kure Beach.`,
+    desc: `Wilmington NC events this weekend, ${short(from)} to ${short(s)}: the Friday to Sunday calendar for downtown, Wrightsville Beach, Carolina Beach and Kure Beach.`,
     h1: 'Things to do in Wilmington, NC this <em>weekend</em>',
-    lede: `This weekend's Wilmington events calendar runs ${short(f)} to ${short(s)}, ${s.slice(0, 4)}. The full calendar is on the events page.`,
+    lede: `This weekend's Wilmington events calendar runs ${short(from)} to ${short(s)}, ${s.slice(0, 4)}. The full calendar is on the events page.`,
     list: wk,
     weekendStart: f,
-    h2: `What's on, ${short(f)} to ${short(s)}`,
+    h2: `What's on, ${short(from)} to ${short(s)}`,
     intro: 'Friday through Sunday, including shows and exhibitions already running. Each title links to the organizer or venue page.',
     photo: PHOTO.bench,
     extra,

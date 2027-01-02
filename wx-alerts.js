@@ -3,6 +3,8 @@
   var box = document.getElementById('wxAlerts');
   if (!box || !window.fetch) return;
   var points = ['34.2257,-77.9447', '34.2085,-77.7964', '34.0352,-77.8936', '33.9968,-77.9072'];
+  /* Land points do not include marine zones. Coastal waters advisories are published by zone. */
+  var zones = ['AMZ250', 'AMZ252'];
   var TTL = 10 * 60000, lastRun = 0, busy = false;
   function link(text) {
     var a = document.createElement('a');
@@ -16,22 +18,28 @@
     if (busy) return; busy = true; lastRun = Date.now();
     /* The same alert type is often issued for several zones with different end times; show it once, with the latest end */
     var byEvent = {}, ok = 0, okPts = {};
+    function take(j) {
+      (j.features || []).forEach(function (f) {
+        var p = f.properties || {};
+        if (!p.event) return;
+        var had = byEvent[p.event];
+        var diff = had && endOf(p) !== endOf(had);
+        if (!had || endOf(p) > endOf(had)) { if (had) p = Object.assign({}, p, { areaDesc: (had.areaDesc || '') + '; ' + (p.areaDesc || ''), _multi: had._multi || diff }); byEvent[p.event] = p; }
+        else { if (p.areaDesc) had.areaDesc = (had.areaDesc ? had.areaDesc + '; ' : '') + p.areaDesc; if (diff) had._multi = true; }
+      });
+    }
     function get(pt) {
       return fetch('https://api.weather.gov/alerts/active?point=' + pt, { headers: { Accept: 'application/geo+json' }, cache: 'no-store' })
         .then(function (r) { if (!r.ok) throw new Error(r.status); ok++; okPts[pt] = 1; return r.json(); })
-        .then(function (j) {
-          (j.features || []).forEach(function (f) {
-            var p = f.properties || {};
-            if (!p.event) return;
-            var had = byEvent[p.event];
-            var diff = had && endOf(p) !== endOf(had);
-            if (!had || endOf(p) > endOf(had)) { if (had) p = Object.assign({}, p, { areaDesc: (had.areaDesc || '') + '; ' + (p.areaDesc || ''), _multi: had._multi || diff }); byEvent[p.event] = p; }
-            else { if (p.areaDesc) had.areaDesc = (had.areaDesc ? had.areaDesc + '; ' : '') + p.areaDesc; if (diff) had._multi = true; }
-          });
-        });
+        .then(take);
+    }
+    function getZone(zone) {
+      return fetch('https://api.weather.gov/alerts/active?zone=' + zone, { headers: { Accept: 'application/geo+json' }, cache: 'no-store' })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); ok++; return r.json(); })
+        .then(take);
     }
     /* One slow or failed point shouldn't hide alerts from the others; only a total failure shows the error. */
-    Promise.all(points.map(function (pt) { return get(pt).catch(function () {}); })).then(function () {
+    Promise.all(points.map(function (pt) { return get(pt).catch(function () {}); }).concat(zones.map(function (zone) { return getZone(zone).catch(function () {}); }))).then(function () {
       if (!ok) throw new Error('none');
       /* Keep the list open across the 10 minute refresh if the reader opened it */
       var wasOpen = !!box.querySelector('details[open]');
