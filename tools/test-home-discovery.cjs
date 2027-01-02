@@ -260,7 +260,7 @@ test('Homepage hero is RJ Brideau dune-path photography with a preloaded image',
   assert.equal(typeof fallback.waterF, 'number');
   assert.ok(Array.isArray(fallback.hilo) && fallback.hilo.length >= 8);
   assert.ok(fallback.hilo.every((p) => p && p.t && (p.type === 'H' || p.type === 'L')));
-  for (const f of ['img/hero/rj-beach/dune-path-1170.webp','img/hero/rj-beach/dune-path-2400.webp','img/hero/rj-beach/dune-path-desktop-2400.webp','img/hero/rj-beach/dune-path-og-1200.jpg','img/hero/rj-beach/fog-pier-2400.webp','img/hero/rj-beach/pier-surf-2400.webp','img/hero/rj-beach/pelicans-2400.webp','img/hero/rj-beach/water-tower-2400.webp','img/hero/rj-beach/lifeguard-wide-2400.webp']) {
+  for (const f of ['img/hero/rj-beach/dune-path-1170.webp','img/hero/rj-beach/dune-path-2400.webp','img/hero/rj-beach/dune-path-desktop-2400.webp','img/hero/rj-beach/dune-path-og-1200.jpg','img/hero/rj-beach/fog-pier-2400.webp','img/hero/rj-beach/pier-surf-2400.webp','img/hero/rj-beach/pelicans-2400.webp','img/hero/rj-beach/water-tower-2400.webp','img/hero/rj-beach/lifeguard-wide-2400.webp','img/hero/rj-beach/lifeguard-tall-2320.webp']) {
     assert.ok(fs.existsSync(path.join(__dirname, '..', f)), f);
   }
   assert.match(html, /id="deck-status" role="status" aria-live="polite" aria-atomic="true"/);

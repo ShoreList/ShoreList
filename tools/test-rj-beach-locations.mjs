@@ -9,7 +9,7 @@ test('water tower is recorded as Wrightsville Beach', () => {
 });
 
 test('photos without a confirmed town stay unknown', () => {
-  for (const id of ['dune-path', 'fog-pier', 'pier-surf', 'pelicans', 'lifeguard-wide']) {
+  for (const id of ['dune-path', 'fog-pier', 'pier-surf', 'pelicans', 'lifeguard-wide', 'lifeguard-tall']) {
     assert.equal(map.photos[id].location, 'unknown');
   }
 });

@@ -19,7 +19,7 @@ If the recorded location is `unknown`, the gate does not invent a town. A later 
 | `fog-pier` | unknown | UNKNOWN. No town name in the frame or the current alt. |
 | `pier-surf` | unknown | UNKNOWN. No town name in the frame or the current alt. |
 | `pelicans` | unknown | UNKNOWN. No town name in the frame or the current alt. |
-| `lifeguard-wide` | unknown | UNKNOWN. Stand 12 is visible. The number alone does not confirm the town. |
+| `lifeguard-wide`, `lifeguard-tall` | unknown | UNKNOWN. Stand 12 is visible. The number alone does not confirm the town. |
 
 ## What the gate reads
 
