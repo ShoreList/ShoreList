@@ -312,9 +312,18 @@ const creditLine = (photo) => { const sh = shareOf(photo); return photo.credit +
 const ogTags = (sh) => `<meta property="og:image" content="${CDN}${sh.file}_1200x630_crop_center.jpg"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:alt" content="${esc(sh.alt)}"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:image" content="${CDN}${sh.file}_1200x630_crop_center.jpg"/>`;
 // Real JPG originals are cut to the 16:9 hero frame by the Shopify CDN (crop), which is lighter than sending the full 4:3 photo.
 const heroSrc = (p, w) => p.crop ? `${CDN}${p.file}_${w}x${Math.round(w * 1072 / 1920)}_crop_${p.crop}.jpg` : `${CDN}${p.file}_${w}x.webp`;
-const heroImg = (p) => p.file === 'shorelist-real-dt-bench'
+const heroImg = (p) => p.local
+  ? `<picture>${p.avif ? `<source type="image/avif" srcset="${p.avif}" sizes="100vw"/>` : ''}<source type="image/webp" srcset="${p.webp}" sizes="100vw"/><img class="ev-hero-img" width="${p.w}" height="${p.h}" src="${p.src}" alt="${esc(p.alt)}" fetchpriority="high" decoding="async"/></picture>`
+  : p.file === 'shorelist-real-dt-bench'
   ? `<picture><source type="image/avif" srcset="/img/perf/bench-640.avif 640w, /img/perf/bench-750.avif 750w, /img/perf/bench-960.avif 960w, /img/perf/bench-1280.avif 1280w" sizes="100vw"/><source type="image/webp" srcset="/img/perf/bench-640.webp 640w, /img/perf/bench-750.webp 750w, /img/perf/bench-960.webp 960w, /img/perf/bench-1280.webp 1280w" sizes="100vw"/><img class="ev-hero-img" width="1280" height="915" src="/img/perf/bench-960.webp" alt="${esc(p.alt)}" fetchpriority="high" decoding="async"/></picture>`
   : `<img class="ev-hero-img" width="${p.w}" height="${p.h}" src="${heroSrc(p, 1280)}" srcset="${heroSrc(p, 1280)} 1280w, ${heroSrc(p, 1920)} 1920w" sizes="100vw" alt="${esc(p.alt)}" fetchpriority="high" decoding="async"/>`;
+// Event detail heroes use a photo that already passed the brightness and sharpness gate.
+// Downtown riverwalk is 1000px wide. Wrightsville southend measures dim. Carolina dunes and Kure dawn measure soft.
+const EVENT_HERO = {
+  bridge: { local: true, src: '/img/hero/sl-bridge-1920.webp', webp: '/img/hero/sl-bridge-1080.webp 1080w, /img/hero/sl-bridge-1920.webp 1920w', w: 1920, h: 1371, alt: 'The Wilmington Riverwalk at sunset with the Memorial Bridge lit in the distance', credit: PHOTO.bridge.credit },
+  beach: { local: true, src: '/img/hero/rj-beach/dune-path-1600.webp', avif: '/img/hero/rj-beach/dune-path-780.avif 780w, /img/hero/rj-beach/dune-path-1170.avif 1170w, /img/hero/rj-beach/dune-path-1600.avif 1600w', webp: '/img/hero/rj-beach/dune-path-780.webp 780w, /img/hero/rj-beach/dune-path-1170.webp 1170w, /img/hero/rj-beach/dune-path-1600.webp 1600w', w: 1600, h: 2133, alt: 'A sandy path through the dunes toward the beach', credit: 'Photo: RJ Brideau / ShoreList' }
+};
+const eventHero = (a) => (a.slug === 'wrightsville-beach' || a.slug === 'carolina-beach' || a.slug === 'kure-beach') ? EVENT_HERO.beach : EVENT_HERO.bridge;
 const onward = (links) => '<nav class="ev-on" aria-label="Plan the rest of your visit"><h2>Plan the rest of your visit</h2><ul>' + links.map(([href, label, sub]) => '<li><a href="' + href + '"><strong>' + esc(label) + '</strong><span>' + esc(sub) + '</span>' + ico('arrow') + '</a></li>').join('') + '</ul></nav>';
 // Shared document head, nav and footer for every /events/ page (identical markup for area, weekend and event pages).
 const headHtml = (path, title, desc, lds, robots, share = SHARE.bridge) => `<!DOCTYPE html>
@@ -588,7 +597,42 @@ const cityOf = (e) => CITY[e.area] || 'Wilmington';
 const longDate = (x) => short(x) + ', ' + x.slice(0, 4);
 const whenFull = (e) => e.recurring || e.end === e.start ? when(e) : longDate(e.start) + ' to ' + longDate(e.end) + (e.time ? ', starting ' + e.time : '');
 const dateTag = (e) => (e.start > today ? short(e.start) : 'through ' + short(e.end));
-const descOf = (e) => [e.title + ' takes place at ' + e.venue + ' in ' + cityOf(e) + ', NC.', sentence('Date: ' + whenFull(e)), e.sched ? sentence('Schedule: ' + e.sched) : '', e.tickets ? sentence('Tickets and admission: ' + e.tickets) : ''].filter(Boolean).join(' ');
+const weekdayOf = (s) => DOW[d(s).getUTCDay()];
+const whenProse = (e) => {
+  if (e.recurring) return 'It runs every ' + e.recurring.replace(/s$/, '') + ' through ' + nice(e.end) + '.';
+  if (e.end !== e.start) {
+    const sameMonth = e.start.slice(0, 7) === e.end.slice(0, 7);
+    const range = sameMonth
+      ? weekdayOf(e.start) + ' to ' + weekdayOf(e.end) + ', ' + MON[d(e.start).getUTCMonth()] + ' ' + d(e.start).getUTCDate() + ' to ' + d(e.end).getUTCDate() + ', ' + e.end.slice(0, 4)
+      : nice(e.start) + ' to ' + nice(e.end);
+    const timeBit = e.time && !(e.sched && e.sched.toLowerCase().includes(String(e.time).toLowerCase())) ? ', starting at ' + e.time : '';
+    return 'It runs ' + range + timeBit + '.';
+  }
+  return 'It is on ' + nice(e.start) + (e.time ? ' at ' + e.time : '') + '.';
+};
+const schedProse = (sched) => {
+  if (!sched) return '';
+  let s = String(sched).trim().replace(/;\s*/g, ', and ');
+  s = s.charAt(0).toUpperCase() + s.slice(1);
+  return sentence(s);
+};
+const ticketProse = (tickets) => {
+  if (!tickets) return '';
+  const s = String(tickets).trim();
+  if (/^free$/i.test(s)) return 'Admission is free.';
+  if (/^tickets required$/i.test(s)) return 'Tickets are required.';
+  if (/^registration required$/i.test(s)) return 'Registration is required.';
+  if (/^museum admission$/i.test(s)) return 'Museum admission applies.';
+  let out = s
+    .replace(/^Tickets required,\s*/i, 'Tickets are ')
+    .replace(/^Registration required,\s*/i, 'Registration is ')
+    .replace(/^Registration \$/i, 'Registration is $')
+    .replace(/;\s*packages available/i, ', with packages available')
+    .replace(/;\s*price not listed/i, ', and the price is not listed')
+    .replace(/;\s*price not on listing/i, ', and the price is not on the listing');
+  return sentence(out);
+};
+const descOf = (e) => [e.title + ' is at ' + e.venue + ' in ' + cityOf(e) + ', NC.', whenProse(e), schedProse(e.sched), ticketProse(e.tickets)].filter(Boolean).join(' ');
 const metaOf = (e) => clip(e.title + ': ' + whenFull(e) + ' at ' + e.venue + ', ' + cityOf(e) + ', NC.' + (e.tickets ? ' ' + sentence(e.tickets) : ''), 158);
 // Offers only from ticket/price text in the data. Dollar amounts become prices; "Free" (with no "with", "not stated" or "not listed" hedge) is price 0.
 function offersOf(e) {
@@ -661,7 +705,7 @@ function venueBlock(e) {
 }
 function eventPage(e) {
   const a = AREA_OF[e.area] || AREAS[0], city = cityOf(e), path = pageUrl(e), title = titleOf(e);
-  const photo = PHOTO[AREA_PHOTO[a.slug]];
+  const photo = eventHero(a);
   const lds = [eventLd(e), { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['ShoreList', '/'], ['Events', '/events'], [a.name + ' events', '/events/' + a.slug], [e.title, path]].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + u })) }];
   const more = all.filter((x) => x.area === e.area && x.id !== e.id && hasPage(x)).slice(0, 4);
   const links = [['/events/' + a.slug, a.name + ' events', 'All upcoming events in this area'], ['/events/this-weekend', 'This weekend', 'What else is on Friday to Sunday'], [a.guide, a.guide === '/things-to-do' ? 'Wilmington area guide' : a.name + ' guide', 'Things to do nearby'], ['/things-to-do', 'Things to do', 'Tours and experiences you can book'], ['/where-to-stay', 'Where to stay', 'Areas and places to base yourself'], ['/wilmington-weather', 'Weather', 'Forecast and beach report']];
@@ -674,29 +718,34 @@ function eventPage(e) {
 <body class="ev-page">
 ${NAV}
 <main id="main">
-<header class="ev-hero ev-hero-sub">
+<header class="ev-hero ev-hero-sub ev-hero-detail">
   ${heroImg(photo)}
+  <div class="ev-hero-panel">
   <div class="ev-wrap">
     <p class="ev-eye"><i></i>${esc(e.cat)} event${statusBadge(e)}</p>
     <h1>${esc(h1Of(e))}</h1>${statusNotice(e)}${e.end < today ? '\n    ' + endedBanner : ''}
     <ul class="hero-facts"><li><time datetime="${esc(e.start)}">${esc(whenFull(e))}</time></li><li>${esc(e.venue)}, ${esc(city)}</li></ul>
+    <p class="ed-act">${e.end < today ? '<a class="ed-btn" href="/events/this-weekend">See what\'s on this weekend</a><a class="ed-btn ed-alt" href="' + esc(e.url) + '" rel="noopener" target="_blank">' + ico('ticket') + 'Tickets and event details' + ico('out') + '<span class="sr"> for ' + esc(e.title) + ' (opens in a new tab)</span></a>' : '<a class="ed-btn" href="' + esc(e.url) + '" rel="noopener" target="_blank">' + ico('ticket') + 'Tickets and event details' + ico('out') + '<span class="sr"> for ' + esc(e.title) + ' (opens in a new tab)</span></a>'}<a class="ed-btn ed-alt" href="${esc(path)}.ics" download="${esc(e.id)}.ics">${ico('cal')}Add to calendar<span class="sr">: ${esc(e.title)} (.ics file)</span></a></p>
     <div class="ev-jump"><a href="/events/${a.slug}">${esc(a.name)} events</a><a href="/events">All events</a><a href="/events/this-weekend">This weekend</a><a href="/events/by-month">By month</a></div>
   </div>
   <p class="hero-credit">${creditLine(photo)}</p>
+  </div>
 </header>
 <section id="events-feed" aria-label="Event details">
 <div class="ef-in">
 <h2>About this event</h2>
 <p class="ed-lede">${esc(descOf(e))}</p>
 <dl class="ed-dl">${fact('When', '<time datetime="' + esc(e.start) + '">' + esc(whenFull(e)) + '</time>')}${fact('Where', esc(e.venue) + ', ' + esc(city) + ', NC')}${fact('Area', '<a href="/events/' + a.slug + '">' + esc(a.name) + '</a>')}${fact('Type', esc(e.cat))}${e.sched ? fact('Schedule', esc(e.sched)) : ''}${e.tickets ? fact('Tickets and admission', esc(e.tickets)) : ''}</dl>
-<p class="ed-act"><a class="ed-btn" href="${esc(e.url)}" rel="noopener" target="_blank">${ico('ticket')}Organizer page and tickets${ico('out')}<span class="sr"> for ${esc(e.title)} (opens in a new tab)</span></a><a class="ed-btn ed-alt" href="${esc(path)}.ics" download="${esc(e.id)}.ics">${ico('cal')}Add to calendar<span class="sr">: ${esc(e.title)} (.ics file)</span></a></p>
 <p class="ef-note">Dates and times come from official and organizer pages and can change. Confirm with the organizer before you go.${e.verified ? ' Source we checked: <a href="' + esc(e.verified) + '" rel="noopener" target="_blank">' + esc(new URL(e.verified).hostname.replace(/^www\./, '')) + '</a>.' : ''} <a href="/how-we-verify">How we verify events</a>.</p>
+<section class="ed-night" aria-labelledby="ed-night-h"><h2 id="ed-night-h">Make a night of it</h2><ul><li><a href="/things-to-do/walking-tours">Downtown walking tours</a></li><li><a href="/shore-picks">Shore Picks dinner spots</a></li><li><a href="/events/this-weekend">This weekend in Wilmington</a></li></ul></section>
 ${venueBlock(e)}
 ${more.length ? '<nav class="ed-more" aria-label="More events in ' + esc(a.name) + '"><h3>More in ' + esc(a.name) + '</h3><ul>' + more.map((x) => '<li><a href="' + esc(pageUrl(x)) + '"><strong>' + esc(x.title) + '</strong><span>' + esc(when(x)) + '</span></a></li>').join('') + '</ul></nav>' : ''}
 ${SPRITE}${onward(links)}
 </div></section>
 </main>
 ${FOOT}
+<div class="ed-sticky" id="ed-sticky" hidden><p>${esc(whenFull(e))}</p>${e.end < today ? '<a href="/events/this-weekend">See what\'s on this weekend</a>' : '<a href="' + esc(e.url) + '" rel="noopener" target="_blank">Tickets and event details<span class="sr"> for ' + esc(e.title) + ' (opens in a new tab)</span></a>'}</div>
+<script src="/event-sticky.js" defer></script>
 <script data-idle="/shore-plus.js"></script>
 <script src="/idle-boot.js" defer></script>
 </body>
