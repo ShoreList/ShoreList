@@ -1,0 +1,1 @@
+- SEO: visit, locals, kids, vacation, work trip, for-business and beach bars pages include a Twitter large-image card that matches the Open Graph image. Beach bars uses the dune-path photo already used on the visit and locals pages. Rollback point before this change is 553aff94. Rollback: revert this commit.
