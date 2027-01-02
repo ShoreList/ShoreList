@@ -240,20 +240,32 @@
     var note = d.querySelector('[data-plan="weather"]'), hud = d.querySelector('.hero-hud'), card = d.querySelector('.pv-wx');
     if (!note && !hud && !card) return;
     function set(root, attr, key, txt) { if (!root) return; var el = root.querySelector('[' + attr + '="' + key + '"]'); if (el) el.textContent = txt; }
-    function tm(ms) { try { return new Date(ms).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' }); } catch (e) { return ''; } }
-    /* The HUD stays hidden until it has numbers. An inline script in index.html paints the last saved reading (under an hour old) at once, so a slow feed never shows empty boxes. */
+    function tm(ms) { var d = new Date(ms), h = d.getHours(), m = d.getMinutes(), ap = h >= 12 ? 'PM' : 'AM'; h = h % 12; if (!h) h = 12; return h + ':' + (m < 10 ? '0' : '') + m + ' ' + ap; }
+    /* Keep the last real reading on screen. A missing live field must not blank the cell or write -- or ~. */
     function paint(v) {
       if (!hud) return;
-      ['air', 'water', 'surf', 'tide'].forEach(function (k) { var b = hud.querySelector('[data-hud="' + k + '"]'); if (!b) return; b.textContent = v[k] || ''; b.parentNode.hidden = !v[k]; });
+      ['air', 'water', 'surf', 'tide'].forEach(function (k) {
+        var b = hud.querySelector('[data-hud="' + k + '"]');
+        if (!b || !v[k] || v[k] === '--' || String(v[k]).indexOf('~') >= 0) return;
+        b.textContent = v[k];
+        b.parentNode.hidden = false;
+      });
       hud.classList.add('is-live');
     }
     function go() {
       w.ShoreWX.get(0).then(function (x) {
         if (!x || x.temp == null) return;
-        var est = x.waterSrc === 'model estimate', air = Math.round(x.temp) + '\u00b0', water = x.waterF != null ? (est ? '~' : '') + Math.round(x.waterF) + '\u00b0' : null,
+        var noaaWater = x.waterF != null && x.waterSrc !== 'model estimate', air = Math.round(x.temp) + '\u00b0',
+          water = noaaWater ? Math.round(x.waterF) + '\u00b0' : null,
           surf = x.waveFt != null ? x.waveFt.toFixed(1) + ' ft' : null, t = x.tide && x.tide.next,
           tide = t ? (x.tide.rising ? 'High ' : 'Low ') + tm(t.t) : null;
-        var v = { air: air, water: water, surf: surf, tide: tide, tideAt: t ? +new Date(t.t) : 0, at: Date.now() };
+        if (!water && x.waterF != null && hud) {
+          var held = hud.querySelector('[data-hud="water"]');
+          if (!held || !/^\d+\u00b0$/.test(String(held.textContent || '').trim())) water = Math.round(x.waterF) + '\u00b0';
+        }
+        var shownWater = water || (hud && hud.querySelector('[data-hud="water"]') && hud.querySelector('[data-hud="water"]').textContent) || null;
+        var shownTide = tide || (hud && hud.querySelector('[data-hud="tide"]') && hud.querySelector('[data-hud="tide"]').textContent) || null;
+        var v = { air: air, water: shownWater, surf: surf, tide: shownTide, tideAt: t ? +new Date(t.t) : 0, at: Date.now() };
         paint(v);
         try { w.localStorage.setItem('sl-hud', JSON.stringify(v)); } catch (e) {}
         set(card, 'data-pv', 'air', air);

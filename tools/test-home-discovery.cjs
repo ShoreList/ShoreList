@@ -248,7 +248,17 @@ test('Homepage hero is a cinematic surf loop with a preloaded poster', () => {
   assert.match(html, /og:image" content="https:\/\/shorelist\.net\/img\/hero\/atlantic-surf-og-1200\.jpg"/);
   assert.match(html, /class="hero-hud[^"]*" href="\/wilmington-weather"/);
   assert.match(html, /data-hud="tide"/);
+  assert.doesNotMatch(html, /data-hud="(?:air|water|surf|tide)">--</);
+  assert.doesNotMatch(html, /data-hud="water">~/);
+  assert.match(html, /hud-fallback\.json/);
   const fs = require('fs'), path = require('path');
+  const homeSrc = fs.readFileSync(path.join(__dirname, '..', 'home.js'), 'utf8');
+  assert.doesNotMatch(source, /est \? '~'/);
+  assert.doesNotMatch(homeSrc, /est \? '~'/);
+  const fallback = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'hud-fallback.json'), 'utf8'));
+  assert.equal(typeof fallback.waterF, 'number');
+  assert.ok(Array.isArray(fallback.hilo) && fallback.hilo.length >= 8);
+  assert.ok(fallback.hilo.every((p) => p && p.t && (p.type === 'H' || p.type === 'L')));
   for (const f of ['img/hero/atlantic-surf-poster-1920.webp','img/hero/atlantic-surf-poster-1080.webp','img/hero/atlantic-surf-poster-780.webp','img/hero/atlantic-surf-og-1200.jpg','media/hero/atlantic-surf-1080.mp4','media/hero/atlantic-surf-1080.webm','media/hero/atlantic-surf-portrait.mp4','media/hero/atlantic-surf-portrait.webm']) {
     assert.ok(fs.existsSync(path.join(__dirname, '..', f)), f);
   }
