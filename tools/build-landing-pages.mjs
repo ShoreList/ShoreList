@@ -290,8 +290,9 @@ const bookLabel = (url) => /ncparks\.gov|deq\.nc\.gov|wilmingtonnc\.gov\/Departm
 const boatTable = boats.map((b) => `<tr><td>${esc(b.name)}</td><td>${esc(b.area)}</td><td>${esc(b.hours ? b.hours.slice(0, 140) : 'Hours not printed')}</td><td>Not printed on the ${CHECK} page</td><td></td><td><a class="src-book" href="${esc(b.source_url)}" rel="noopener">${bookLabel(b.source_url)}</a></td></tr>`).join('');
 boost('things-to-do/river-cruises.html', `<section id="sl-upgrade"><h2>Operators checked ${CHECK}</h2>
 <p>ShoreList does not publish a star rating for these boats. The price column stays empty when the source page did not print one. Bookable walking tours are a different list. On the river, the downtown departures come first.</p>
-<table><caption>Boat listings from the ${CHECK} check. No rating is shown.</caption>
-<thead><tr><th>Operator</th><th>Departure</th><th>What the page said about time</th><th>Published price</th><th></th><th>Link</th></tr></thead><tbody>${boatTable}</tbody></table>
+<p class="sl-table-hint">Swipe the table sideways to reach the booking links.</p>
+<div class="sl-table-scroll"><table><caption>Boat listings from the ${CHECK} check. No rating is shown.</caption>
+<thead><tr><th>Operator</th><th>Departure</th><th>What the page said about time</th><th>Published price</th><th></th><th>Link</th></tr></thead><tbody>${boatTable}</tbody></table></div>
 <h2>Which one is right for you</h2>
 <p>Downtown, for a short look at the skyline, use the Henrietta riverboat or Wilmington Water Tours. Both addresses are on South Water Street. Wrightsville Beach Scenic Tours is the Causeway Drive departure, including the Masonboro ferry. The state park marina is the place with posted winter hours and a concession whose own winter rental hours were not on the park page. The reserve paddle trail is for people who already have a boat.</p>
 <h2>Winter</h2>
@@ -361,9 +362,10 @@ ${kayakPlaces.map(row).join('')}
 <h3>Where do I park?</h3><p>Park addresses are in the listings above. Beach town meters are on <a href="/wilmington-nc-parking">the parking guide</a>.</p>
 <h3>What does a tour cost?</h3><p>Not printed on the pages stored here.</p>
 <h3>Is there a rating?</h3><p>No.</p>
-<table><caption>Paddle access checked ${CHECK}. Price and rating were not on the source pages.</caption>
+<p class="sl-table-hint">Swipe the table sideways to reach the booking links.</p>
+<div class="sl-table-scroll"><table><caption>Paddle access checked ${CHECK}. Price and rating were not on the source pages.</caption>
 <thead><tr><th>Place</th><th>Departure</th><th>Time note</th><th>Published price</th><th>Public rating</th><th>Book</th></tr></thead>
-<tbody>${kayakPlaces.map((b) => `<tr><td>${esc(b.name)}</td><td>${esc(b.area)}</td><td>${esc((b.hours || 'Not printed').slice(0, 120))}</td><td>Not printed</td><td>Not listed</td><td><a class="src-book" href="${esc(b.source_url)}" rel="noopener">Visit operator and book</a></td></tr>`).join('')}</tbody></table>
+<tbody>${kayakPlaces.map((b) => `<tr><td>${esc(b.name)}</td><td>${esc(b.area)}</td><td>${esc((b.hours || 'Not printed').slice(0, 120))}</td><td>Not printed</td><td>Not listed</td><td><a class="src-book" href="${esc(b.source_url)}" rel="noopener">${bookLabel(b.source_url)}</a></td></tr>`).join('')}</tbody></table></div>
 </section>`);
 
 const wildPlaces = [reserve, reserveBeach, aquarium, fort].filter(Boolean);
@@ -381,9 +383,10 @@ ${wildPlaces.map(row).join('')}
 <h3>How do I reach Masonboro?</h3><p>Boat only. Ferry phone (910) 200-4002. Do not swim the inlet.</p>
 <h3>What does a wildlife tour cost?</h3><p>No checkout price is on ShoreList for this category.</p>
 <h3>Do you show ratings?</h3><p>No public rating is stored.</p>
-<table><caption>Wildlife places checked ${CHECK}. No rating.</caption>
+<p class="sl-table-hint">Swipe the table sideways to reach the booking links.</p>
+<div class="sl-table-scroll"><table><caption>Wildlife places checked ${CHECK}. No rating.</caption>
 <thead><tr><th>Place</th><th>Area</th><th>Rule or hours</th><th>Published price</th><th>Public rating</th><th>Book</th></tr></thead>
-<tbody>${wildPlaces.map((b) => `<tr><td>${esc(b.name)}</td><td>${esc(b.area)}</td><td>${esc((b.hours || 'Not printed').slice(0, 140))}</td><td>Not printed</td><td>Not listed</td><td><a class="src-book" href="${esc(b.source_url)}" rel="noopener">Visit operator and book</a></td></tr>`).join('')}</tbody></table>
+<tbody>${wildPlaces.map((b) => `<tr><td>${esc(b.name)}</td><td>${esc(b.area)}</td><td>${esc((b.hours || 'Not printed').slice(0, 140))}</td><td>Not printed</td><td>Not listed</td><td><a class="src-book" href="${esc(b.source_url)}" rel="noopener">${bookLabel(b.source_url)}</a></td></tr>`).join('')}</tbody></table></div>
 </section>`);
 
 let sm = fs.readFileSync('sitemap.xml', 'utf8');
