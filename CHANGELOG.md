@@ -6,7 +6,7 @@ Format: newest first. Each future entry: date, PR or action, what changed, evide
 
 ## 2027-01-02
 
-- Revenue: event pages put Tickets and event details in the first screen, add a mobile sticky ticket bar, and close with Make a night of it. Weather, cams, where to stay, the 404 page, beach bars and the January Shore Picks page end with a Keep planning rail. sw.js is sl-v576-2027-01-02. Rollback point before this change is 1c20e19c. Rollback: revert this commit and bump sw.js.
+- Revenue: event pages put Tickets and event details in the first screen, add a mobile sticky ticket bar, and close with Make a night of it. Event detail heroes keep the upper photo bright with a left and bottom shade, and dim or low-resolution event photos fall back to the Riverwalk bridge or RJ Brideau dune path. About this event is written as sentences from the listing facts. Weather, cams, where to stay, the 404 page, beach bars and the January Shore Picks page end with a Keep planning rail. sw.js is sl-v577-2027-01-02. Rollback point before this change is 1c20e19c. Rollback: revert this commit and bump sw.js.
 
 - Revenue: waitlist things-to-do pages link the bookable history walk. Operator table links say "Visit operator and book". The gift guide leads with the gift card band. Printable cards link back to the matching $14 guide, shop and Shore Report. The dog guide tour card points to the history walk instead of the April dive bar tour. River cruise notes drop past holiday dates and say to confirm current sailings on the operator page. sw.js is sl-v575-2027-01-02. Rollback point before this change is 55928e97. Rollback: revert this commit and bump sw.js.
 

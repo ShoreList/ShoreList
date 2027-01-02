@@ -342,6 +342,102 @@ if (!christmas.includes('federal-building-tree-night-1200.webp')) fail('Christma
 if (!christmas.includes('Photo: RJ Brideau / ShoreList')) fail('Christmas page is missing the RJ Brideau credit');
 if (/hero-photo[\s\S]{0,200}riverfront-night/.test(christmas)) fail('Christmas page uses a night photo as the hero');
 
+const EVENT_MIN_WIDTH = 1280;
+const eventDir = path.join(root, 'events');
+const eventPages = fs.readdirSync(eventDir).filter((name) => name.endsWith('.html')).map((name) => path.join('events', name));
+const eventHeroFiles = new Set();
+for (const rel of eventPages) {
+  const html = fs.readFileSync(path.join(root, rel), 'utf8');
+  if (!html.includes('About this event')) continue;
+  const jump = (html.match(/<div class="ev-jump">([\s\S]*?)<\/div>/) || [])[1] || '';
+  if (/Christmas events|New Year/.test(jump)) fail(rel + ' still has a holiday jump chip');
+  if (!html.includes('ev-hero-detail')) fail(rel + ' is missing the bright event detail hero');
+  const lede = (html.match(/<p class="ed-lede">([\s\S]*?)<\/p>/) || [])[1] || '';
+  if (!lede) fail(rel + ' is missing the About this event sentence');
+  if (/\bDate:|\bSchedule:|Tickets and admission:/.test(lede)) fail(rel + ' About this event still reads like a data dump');
+  const src = (html.match(/<img class="ev-hero-img"[^>]*\bsrc="([^"]+)"/) || [])[1] || '';
+  if (!src) { fail(rel + ' is missing an event hero image'); continue; }
+  if (/^https?:/.test(src)) fail(rel + ' event hero still uses a remote photo that has not been gated: ' + src);
+  else eventHeroFiles.add(src.replace(/^\//, ''));
+}
+for (const rel of eventHeroFiles) {
+  const file = path.join(root, rel);
+  if (!fs.existsSync(file)) { fail('event hero file missing: ' + rel); continue; }
+  let m;
+  try { m = await heroMetrics(file); }
+  catch (err) { fail(rel + ' event hero luminance check failed: ' + err.message); continue; }
+  const size = rel.endsWith('.webp') ? webpSize(file) : null;
+  const width = size ? size.w : 0;
+  if (width && width < EVENT_MIN_WIDTH) fail(rel + ' event hero is ' + width + 'px wide, need ' + EVENT_MIN_WIDTH);
+  if (m.mean < HERO_MIN_LUMINANCE) fail(rel + ' event hero mean luminance ' + m.mean.toFixed(3) + ' is below ' + HERO_MIN_LUMINANCE);
+  if ((m.sharp || 0) < HERO_MIN_SHARPNESS) fail(rel + ' event hero Laplacian variance ' + Number(m.sharp || 0).toFixed(0) + ' is below ' + HERO_MIN_SHARPNESS);
+}
+{
+  const css = fs.readFileSync(path.join(root, 'events.css'), 'utf8');
+  if (!/\.ev-hero-detail::before\{[^}]*linear-gradient\(90deg/.test(css) || !/\.ev-hero-detail::before\{[^}]*linear-gradient\(0deg/.test(css)) {
+    fail('event detail hero overlay must be a left and bottom gradient');
+  }
+  if (!/@media\(max-width:767px\)\{[\s\S]*?\.ev-hero-detail::before\{[^}]*linear-gradient\(0deg/.test(css)) {
+    fail('event detail phone hero must keep a bottom gradient so the upper photo stays bright');
+  }
+  if (/\.ev-hero-detail::before\{[^}]*rgba\(14,31,51,\.93\)/.test(css)) fail('event detail hero still uses the heavy full-hero navy overlay');
+}
+
+async function renderedEventHeroLuminance() {
+  const http = await import('node:http');
+  const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.webp': 'image/webp', '.avif': 'image/avif', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json' };
+  const server = http.createServer((q, r) => {
+    let u = decodeURIComponent((q.url || '/').split('?')[0]);
+    if (u.endsWith('/')) u += 'index.html';
+    const f = path.join(root, u);
+    if (!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end('not found'); }
+    r.writeHead(200, { 'Content-Type': MIME[path.extname(f)] || 'application/octet-stream' });
+    r.end(fs.readFileSync(f));
+  }).listen(0);
+  await new Promise((ok) => server.once('listening', ok));
+  const puppeteer = (await import(process.env.CHROME_PATH ? 'puppeteer-core' : 'puppeteer')).default;
+  const launch = { headless: true, args: ['--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage'] };
+  if (process.env.CHROME_PATH) launch.executablePath = process.env.CHROME_PATH;
+  const browser = await puppeteer.launch(launch);
+  try {
+    const page = await browser.newPage();
+    await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 1 });
+    await page.goto('http://127.0.0.1:' + server.address().port + '/events/47th-annual-north-carolina-jazz-festival-2027-02-04.html', { waitUntil: 'networkidle0' });
+    return await page.screenshot({ encoding: 'binary', clip: { x: 200, y: 64, width: 180, height: 160 } });
+  } finally {
+    await browser.close();
+    server.close();
+  }
+}
+
+try {
+  const shot = await renderedEventHeroLuminance();
+  const shotPath = path.join('/tmp', 'event-hero-luminance.png');
+  fs.writeFileSync(shotPath, shot);
+  const py = `
+from PIL import Image
+import json, sys
+im = Image.open(sys.argv[1]).convert('RGB')
+px = list(im.getdata())
+def lin(c):
+    c = c/255.0
+    return c/12.92 if c <= 0.04045 else ((c+0.055)/1.055)**2.4
+ys=[]
+for r,g,b in px[::4]:
+    ys.append(0.2126*lin(r)+0.7152*lin(g)+0.0722*lin(b))
+print(json.dumps({'mean': sum(ys)/len(ys)}))
+`;
+  const run = spawnSync('python3', ['-c', py, shotPath], { encoding: 'utf8' });
+  if (run.status !== 0) fail('rendered event hero luminance check failed: ' + (run.stderr || 'python'));
+  else {
+    const mean = JSON.parse(run.stdout).mean;
+    // The previous full-hero navy overlay on the jazz page measured well below 0.22. The open upper-right crop stays brighter.
+    if (mean < 0.22) fail('rendered jazz event hero upper-right mean luminance ' + mean.toFixed(3) + ' is below 0.22');
+  }
+} catch (err) {
+  fail('rendered event hero luminance check failed: ' + err.message);
+}
+
 if (fails.length) {
   console.error(fails.map((f) => 'FAIL ' + f).join('\n'));
   process.exit(1);

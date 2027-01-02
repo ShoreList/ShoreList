@@ -97,6 +97,13 @@ html:not(.js) .ef-js{display:none!important}
 .ev-jump a:hover{background:rgba(244,241,234,.16);border-color:rgba(244,241,234,.7)}
 .ev-hero-sub{padding-top:clamp(48px,6vw,80px)}
 .ev-hero-sub h1{font-size:clamp(2.1rem,5.2vw,3.6rem)}
+/* Event detail heroes: left and bottom shade only, so the upper photo stays at natural brightness. */
+.ev-hero-detail::before{background:linear-gradient(90deg,rgba(14,31,51,.70) 0%,rgba(14,31,51,.38) 40%,rgba(14,31,51,.12) 64%,rgba(14,31,51,0) 80%),linear-gradient(0deg,rgba(14,31,51,.46),rgba(14,31,51,0) 40%)}
+.ev-hero-detail h1,.ev-hero-detail .hero-credit,.ev-hero-detail .hero-credit a,.ev-hero-detail .hero-facts li{text-shadow:0 1px 3px rgba(14,31,51,.85),0 10px 22px rgba(14,31,51,.45)}
+.ev-hero-detail .ev-hero-img{object-position:50% 28%}
+@media(max-width:767px){
+  .ev-hero-detail::before{background:linear-gradient(0deg,rgba(14,31,51,.64) 0%,rgba(14,31,51,.22) 30%,rgba(14,31,51,0) 54%)}
+}
 
 /* this weekend: glass tiles inside the hero */
 .wk{margin-top:clamp(30px,4vw,46px)}
