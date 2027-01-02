@@ -6,6 +6,8 @@ Format: newest first. Each future entry: date, PR or action, what changed, evide
 
 ## 2027-01-02
 
+- Design: the homepage hero no longer uses a magazine issue line. Shop links say Shop the coast. Keyword checks fail if Wilmington Issue, Shop edit, or a season issue stamp returns. The shop page still says coastal edit until the open hero pull request releases that file. Rollback point before this change is 553aff94. Rollback: revert this commit.
+
 - Build: Netlify stamps the service worker cache name from the deploy commit, so pull requests no longer edit `sw.js`. Release notes go in `changelog.d` and compile into `CHANGELOG.md` after merge. Rollback point before this change is 29b22b31. Rollback: revert this commit.
 
 - Revenue: the three surf guides end with the Keep planning rail for tours, this weekend, $14 guides, the shop and the gift card, plus a Shore Report link. sw.js is sl-v580-2027-01-02. Rollback point before this change is 6d021270. Rollback: revert this commit and bump sw.js.
