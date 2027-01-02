@@ -2,7 +2,7 @@
 // Fails when a paid guide cover is under 1440px, a cover tag has no 1440 candidate,
 // shop cards stop before 1600/2048, category tiles lack a 1920 retina source,
 // or a riverfront night photo is under 1200px.
-// Hero media also fails when mean luminance, contrast, or saturation is too low.
+// Hero media also fails when mean luminance, contrast, saturation, or Laplacian sharpness is too low.
 // Run: node tools/image-quality-gate.mjs
 import fs from 'node:fs';
 import path from 'node:path';
@@ -72,8 +72,8 @@ if (!luxe.includes('shorelist-cat-ghost-tours_1920x.webp) 3x')) {
 if (!/max-height:64px/.test(luxe)) fail('luxe.css does not cap the mobile header at 64px');
 
 const dog = fs.readFileSync(path.join(root, 'dog-friendly-wilmington.html'), 'utf8');
-if (!dog.includes('/img/hero/rj-beach/lifeguard-tall-1170.webp')) fail('dog guide phone hero is not the sunlit lifeguard photo');
-if (/dog-hero-poster|dog-hero-1080x1920|Phone view:/.test(dog)) fail('dog guide still uses the hazy dawn loop or screen-size caption');
+if (!dog.includes('/img/hero/rj-beach/dune-path-1600.webp')) fail('dog guide phone hero is not the sharp dune-path photo');
+if (/dog-hero-poster|dog-hero-1080x1920|Phone view:|NCSU16|lifeguard-tall/.test(dog)) fail('dog guide still uses a soft hero, the dawn loop, or a stray photo credit');
 if (!dog.includes('Photo: RJ Brideau / ShoreList')) fail('dog guide is missing the photo credit');
 if (!/\.hero::after\{[^}]*rgba\(14,31,51,0\) 60%/.test(dog)) {
   fail('dog guide hero overlay must leave the top 60% of the photo at full brightness');
@@ -82,13 +82,14 @@ if (!/\.hero::after\{[^}]*rgba\(14,31,51,0\) 60%/.test(dog)) {
 const HERO_MIN_LUMINANCE = 0.28;
 const HERO_MIN_CONTRAST = 4.8;
 const HERO_MIN_SATURATION = 0.14;
+const HERO_MIN_SHARPNESS = 1600;
 const heroMedia = [
-  ['dog phone hero', 'img/hero/rj-beach/lifeguard-tall-1170.webp'],
-  ['dog desktop hero', 'img/hero/sl-wb-golden-1080.webp'],
-  ['home phone hero', 'img/hero/rj-beach/dune-path-1170.webp'],
-  ['home desktop hero', 'img/hero/rj-beach/dune-path-desktop-1600.webp'],
-  ['shop phone hero', 'img/hero/rj-beach/lifeguard-tall-1170.webp'],
-  ['shop desktop hero', 'img/hero/rj-beach/lifeguard-wide-1600.webp'],
+  ['dog phone hero', 'img/hero/rj-beach/dune-path-1600.webp', true],
+  ['dog desktop hero', 'img/hero/rj-beach/dune-path-desktop-1600.webp', true],
+  ['home phone hero', 'img/hero/rj-beach/dune-path-1170.webp', false],
+  ['home desktop hero', 'img/hero/rj-beach/dune-path-desktop-1600.webp', false],
+  ['shop phone hero', 'img/hero/rj-beach/lifeguard-tall-1170.webp', false],
+  ['shop desktop hero', 'img/hero/rj-beach/lifeguard-wide-1600.webp', false],
 ];
 
 function metricsFromRgb(pixels) {
@@ -111,12 +112,13 @@ function metricsFromRgb(pixels) {
     mean: ys.reduce((a, b) => a + b, 0) / ys.length,
     contrast: (p90 + 0.05) / (p10 + 0.05),
     sat: sats.reduce((a, b) => a + b, 0) / sats.length,
+    sharp: 0,
   };
 }
 
 async function heroMetrics(file) {
   const py = `
-from PIL import Image
+from PIL import Image, ImageFilter, ImageStat
 import json, sys
 im = Image.open(sys.argv[1]).convert('RGB')
 px = list(im.getdata())
@@ -131,10 +133,17 @@ for r,g,b in px[::step]:
     sats.append(0 if mx==0 else (mx-mn)/mx)
 ys.sort()
 p10=ys[int(len(ys)*0.10)]; p90=ys[int(len(ys)*0.90)]
+gray = im.convert('L')
+w,h = gray.size
+scale = 800 / max(w,h)
+if scale < 1:
+    gray = gray.resize((max(1, round(w*scale)), max(1, round(h*scale))), Image.Resampling.LANCZOS)
+lap = gray.filter(ImageFilter.Kernel((3,3), [0,1,0,1,-4,1,0,1,0], scale=1, offset=128))
 print(json.dumps({
   'mean': sum(ys)/len(ys),
   'contrast': (p90+0.05)/(p10+0.05),
-  'sat': sum(sats)/len(sats)
+  'sat': sum(sats)/len(sats),
+  'sharp': ImageStat.Stat(lap).var[0]
 }))
 `;
   const run = spawnSync('python3', ['-c', py, file], { encoding: 'utf8' });
@@ -170,7 +179,7 @@ print(json.dumps({
   }
 }
 
-for (const [label, rel] of heroMedia) {
+for (const [label, rel, needSharp] of heroMedia) {
   const file = path.join(root, rel);
   if (!fs.existsSync(file)) { fail(label + ' file missing: ' + rel); continue; }
   let m;
@@ -179,6 +188,20 @@ for (const [label, rel] of heroMedia) {
   if (m.mean < HERO_MIN_LUMINANCE) fail(label + ' mean luminance ' + m.mean.toFixed(3) + ' is below ' + HERO_MIN_LUMINANCE);
   if (m.contrast < HERO_MIN_CONTRAST) fail(label + ' contrast ' + m.contrast.toFixed(2) + ' is below ' + HERO_MIN_CONTRAST);
   if (m.sat < HERO_MIN_SATURATION) fail(label + ' is hazy or gray: saturation ' + m.sat.toFixed(3) + ' is below ' + HERO_MIN_SATURATION);
+  if (needSharp && (m.sharp || 0) < HERO_MIN_SHARPNESS) fail(label + ' Laplacian variance ' + Number(m.sharp || 0).toFixed(0) + ' is below ' + HERO_MIN_SHARPNESS);
+}
+
+{
+  const retired = path.join(root, 'img/hero/rj-beach/lifeguard-tall-1600.webp');
+  if (!fs.existsSync(retired)) fail('retired lifeguard hero file missing');
+  else {
+    try {
+      const m = await heroMetrics(retired);
+      if ((m.sharp || 0) >= HERO_MIN_SHARPNESS) fail('sharpness floor ' + HERO_MIN_SHARPNESS + ' would not catch the retired soft lifeguard hero (' + Number(m.sharp || 0).toFixed(0) + ')');
+    } catch (err) {
+      fail('retired lifeguard sharpness check failed: ' + err.message);
+    }
+  }
 }
 
 async function renderedDogHeroLuminance() {
@@ -262,4 +285,4 @@ if (fails.length) {
   console.error(fails.map((f) => 'FAIL ' + f).join('\n'));
   process.exit(1);
 }
-console.log('image quality gate: covers 1440, shop 2048, category 1920, night photos 1200, bright hero media');
+console.log('image quality gate: covers 1440, shop 2048, category 1920, night photos 1200, bright sharp hero media');

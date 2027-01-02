@@ -36,8 +36,8 @@ test('dog-friendly guide keeps the brand and copy rules', () => {
 });
 
 test('dog-friendly phone hero is a bright still with a normal photo credit', () => {
-  assert.match(html, /lifeguard-tall-1170\.webp/);
-  assert.equal(/Phone view:|dawn beach loop|dog-hero-poster/.test(html), false);
+  assert.match(html, /dune-path-1600\.webp/);
+  assert.equal(/Phone view:|dawn beach loop|dog-hero-poster|NCSU16|lifeguard-tall/.test(html), false);
   assert.match(html, /Photo: RJ Brideau \/ ShoreList/);
   assert.match(html, /\.crumbs\{[^}]*color:#F4F1EA/);
   assert.match(html, /\.hero::after\{[^}]*rgba\(14,31,51,0\) 60%/);
