@@ -131,12 +131,17 @@
    "name": "Oversized Striped Turkish Beach Towel",
    "vendor": "ShoreList",
    "url": "https://shorelist.myshopify.com/products/oversized-striped-turkish-beach-towel",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/d156d41b-d4a1-4a3a-8b6c-074b0cff156d_1000x.jpg",
-   "alt": "Charcoal and white striped beach towel with knotted fringe, folded on white",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/oversized-striped-turkish-beach-towel-styled.jpg?v=1798866797",
+   "alt": "Styled lifestyle photo of Oversized Striped Turkish Beach Towel",
    "meta": "A flat woven striped beach towel, 39 x 71 in, with knotted fringe. Six colorways. Packs flat for the sand, the boat or the porch.",
    "price": 68,
    "variantCount": 6,
    "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/d156d41b-d4a1-4a3a-8b6c-074b0cff156d.jpg?v=1797697226",
+     "alt": "Charcoal and white striped beach towel with knotted fringe, folded on white",
+     "styled": false
+    },
     {
      "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/9600cc31-b449-48b0-ba10-15dbe2654e04.jpg",
      "alt": "Blue and white striped beach towel with knotted fringe, folded on white",
@@ -186,7 +191,10 @@
    "added": "2026-12-19",
    "destinations": [
     "all"
-   ]
+   ],
+   "styledLead": true,
+   "fit": "cover",
+   "pos": "50% 50%"
   },
   {
    "id": "coastal-wood-galvanized-hurricane-lantern",
@@ -262,12 +270,17 @@
    "name": "Blue and Cream Striped Two Person Hammock",
    "vendor": "ShoreList",
    "url": "https://shorelist.myshopify.com/products/blue-cream-striped-two-person-hammock",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/cdfc5a1b1bbb46b89b3aaaf9d8e36f3c_1000x.jpg",
-   "alt": "Blue and cream striped hammock with wooden spreader bars and rope loops, on white",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/blue-cream-striped-two-person-hammock-styled.jpg?v=1798865968",
+   "alt": "Styled lifestyle photo of Blue and Cream Striped Two Person Hammock",
    "meta": "A two person hammock in blue and cream stripes, with wooden spreader bars. The stand and hanging hardware are not included.",
    "price": 168,
    "variantCount": 1,
    "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/cdfc5a1b1bbb46b89b3aaaf9d8e36f3c.jpg?v=1797740817",
+     "alt": "Blue and cream striped hammock with wooden spreader bars and rope loops, on white",
+     "styled": false
+    },
     {
      "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/3ccc7852a5ea44d5870224858183a659.jpg",
      "alt": "Side view of the blue and cream striped hammock showing the wooden spreader bars",
@@ -308,7 +321,10 @@
    "added": "2026-12-19",
    "destinations": [
     "all"
-   ]
+   ],
+   "styledLead": true,
+   "fit": "cover",
+   "pos": "50% 50%"
   },
   {
    "id": "woven-water-hyacinth-round-tray",
@@ -316,15 +332,20 @@
    "name": "Woven Water Hyacinth Round Tray, 16 Inch",
    "vendor": "ShoreList",
    "url": "https://shorelist.myshopify.com/products/woven-water-hyacinth-round-tray",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/44e5faaba19d4c15b5b6381ae6227463_1000x.png",
-   "alt": "Round woven water hyacinth tray with side handles, seen from above on white",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/woven-water-hyacinth-round-tray-styled_7e3238af-9bcc-4d14-90e5-57388938c21e.jpg?v=1798865968",
+   "alt": "Styled lifestyle photo of Woven Water Hyacinth Round Tray, 16 Inch",
    "meta": "A 16 in round tray woven from water hyacinth, with side handles and a removable clear acrylic insert.",
    "price": 98,
    "variantCount": 1,
    "gallery": [
     {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/5bbdf830431141f49354fe91dbdf352c.png",
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/5bbdf830431141f49354fe91dbdf352c.png?v=1797740850",
      "alt": "Angled view of the woven tray showing a side handle",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/44e5faaba19d4c15b5b6381ae6227463_1000x.png",
+     "alt": "Round woven water hyacinth tray with side handles, seen from above on white",
      "styled": false
     },
     {
@@ -363,7 +384,10 @@
    "added": "2026-12-19",
    "destinations": [
     "all"
-   ]
+   ],
+   "styledLead": true,
+   "fit": "cover",
+   "pos": "50% 50%"
   },
   {
    "id": "round-rope-texture-wall-mirror",
@@ -371,12 +395,17 @@
    "name": "Round Rope Texture Wall Mirror, 23.6 Inch",
    "vendor": "ShoreList",
    "url": "https://shorelist.myshopify.com/products/round-rope-texture-wall-mirror",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/a65bc834-1bd8-4d98-bb56-1e0bcda852e4_1000x.jpg",
-   "alt": "Round wall mirror with a rope texture frame above a bath vanity",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/round-rope-texture-wall-mirror-styled.jpg?v=1798866796",
+   "alt": "Styled lifestyle photo of Round Rope Texture Wall Mirror, 23.6 Inch",
    "meta": "A 23.6 in round wall mirror with a rope texture frame. Frame materials are metal, synthetic wood, and mirror.",
    "price": 128,
    "variantCount": 1,
    "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/a65bc834-1bd8-4d98-bb56-1e0bcda852e4.jpg?v=1797740854",
+     "alt": "Round wall mirror with a rope texture frame above a bath vanity",
+     "styled": false
+    },
     {
      "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/fe765383-0853-459f-a965-6492ab5734e3.jpg",
      "alt": "The round rope texture mirror leaning on a console with a vase and woven basket",
@@ -421,7 +450,8 @@
    "pos": "50% 40%",
    "destinations": [
     "all"
-   ]
+   ],
+   "styledLead": true
   },
   {
    "id": "round-natural-tone-wood-frame-wall-mirror",
@@ -670,12 +700,17 @@
    "name": "Round Mango Wood Serving Tray, 18 Inch",
    "vendor": "ShoreList",
    "url": "https://shorelist.myshopify.com/products/round-mango-wood-serving-tray",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/caeeb069-9ca4-4d9e-9d41-7a781257a4a5_1000x.jpg",
-   "alt": "Round mango wood serving tray with cutout handles and a carved center, on white",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/round-mango-wood-serving-tray-styled_fa1391d1-dbe0-4466-ac90-40e80b0595a0.jpg?v=1798866801",
+   "alt": "Styled lifestyle photo of Round Mango Wood Serving Tray, 18 Inch",
    "meta": "A round mango wood serving tray, 18 in across, with cutout handles and a carved medallion in the center.",
    "price": 98,
    "variantCount": 1,
    "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/caeeb069-9ca4-4d9e-9d41-7a781257a4a5.jpg?v=1797740884",
+     "alt": "Round mango wood serving tray with cutout handles and a carved center, on white",
+     "styled": false
+    },
     {
      "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/fc95f2ac-75c6-4351-9372-11d97b4d1fe5.jpg",
      "alt": "Close angled view of the carved center and rim of the mango wood tray",
@@ -709,7 +744,10 @@
    "added": "2026-12-19",
    "destinations": [
     "all"
-   ]
+   ],
+   "styledLead": true,
+   "fit": "cover",
+   "pos": "50% 50%"
   },
   {
    "id": "blue-cross-hatch-linen-table-runner-16x90-goldie-home",
@@ -1274,12 +1312,22 @@
    "vendor": "Loving Coastal Living",
    "maker": "Loving Coastal Living",
    "url": "https://shorelist.myshopify.com/products/white-wood-sail-boat-decorative-bookends",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/white-wood-sail-boat-decorative-bookends-748397_1000x.jpg",
-   "alt": "Pair of white wood sailboat bookends with canvas sails on a pale table",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/white-wood-sail-boat-decorative-bookends-styled.jpg?v=1798866791",
+   "alt": "Styled lifestyle photo of White Wood Sail Boat Decorative Bookends",
    "meta": "A pair of pine and canvas sailboat bookends, about 6 x 4 x 9 in each, with a distressed white finish.",
    "price": 75,
    "variantCount": 1,
    "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/white-wood-sail-boat-decorative-bookends-425117.jpg?v=1796184064",
+     "alt": "Studio photo of the White Wood Sailboat Bookends, Pair",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/white-wood-sail-boat-decorative-bookends-748397_1000x.jpg",
+     "alt": "Pair of white wood sailboat bookends with canvas sails on a pale table",
+     "styled": false
+    },
     {
      "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/white-wood-sail-boat-decorative-bookends-857864.jpg",
      "alt": "Side view of one sailboat bookend showing the hull, sails and L shaped base",
@@ -1309,7 +1357,8 @@
    "pos": "50% 55%",
    "destinations": [
     "all"
-   ]
+   ],
+   "styledLead": true
   },
   {
    "id": "tan-navy-blue-rope-basket",
@@ -1675,13 +1724,23 @@
    "vendor": "Tranquil USA",
    "maker": "Tranquil USA",
    "url": "https://shorelist.myshopify.com/products/waffle-soft-turkish-towel-5-colors",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/IMG-2418_3_1000x.jpg",
-   "alt": "White waffle weave Turkish towel with fringe draped over a rustic wood stool",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/waffle-soft-turkish-towel-5-colors-styled.jpg?v=1798865968",
+   "alt": "Styled lifestyle photo of Waffle Soft Turkish Towel, 5 Colors",
    "meta": "A pre washed waffle weave Turkish cotton towel, 39 x 72 in, in charcoal, white, sand, mustard or olive.",
    "price": 49,
    "from": true,
    "variantCount": 5,
    "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/IMG-2398.jpg?v=1796247952",
+     "alt": "Studio photo of the Waffle Soft Turkish Towel, Five Colors",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/IMG-2418_3_1000x.jpg",
+     "alt": "White waffle weave Turkish towel with fringe draped over a rustic wood stool",
+     "styled": false
+    },
     {
      "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/waffle14.jpg",
      "alt": "Mustard waffle towel with fringe beside a straw hat",
@@ -1736,7 +1795,8 @@
    "pos": "50% 40%",
    "destinations": [
     "all"
-   ]
+   ],
+   "styledLead": true
   },
   {
    "id": "the-club",
@@ -1890,12 +1950,22 @@
    "vendor": "sawasawausa",
    "maker": "Sawa Sawa",
    "url": "https://shorelist.myshopify.com/products/balance-point-handwoven-straw-sisal-basket-tote-bag",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/27398949_fpx2104659420513360928_1000x.webp",
-   "alt": "Cream sisal market tote with black bands, tan leather handles and a small leather patch",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/balance-point-handwoven-straw-sisal-basket-tote-bag-styled.jpg?v=1798865968",
+   "alt": "Styled lifestyle photo of Balance Point Handwoven Straw Sisal Basket Tote Bag",
    "meta": "A sisal market tote with leather handles and a button closure, woven in Kenya. Cream with black bands.",
    "price": 125,
    "variantCount": 1,
    "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/1000001815.webp?v=1796185823",
+     "alt": "Studio photo of the Balance Point Sisal Market Tote",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/27398949_fpx2104659420513360928_1000x.webp",
+     "alt": "Cream sisal market tote with black bands, tan leather handles and a small leather patch",
+     "styled": false
+    },
     {
      "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/Screenshot-20241012-212423-517.png",
      "alt": "The cream and black sisal tote on white, handles upright",
@@ -1932,7 +2002,10 @@
    "added": "2026-12-20",
    "destinations": [
     "all"
-   ]
+   ],
+   "styledLead": true,
+   "fit": "cover",
+   "pos": "50% 50%"
   },
   {
    "id": "ripples-of-nourishment-handmade-sisal-straw-basket-tote-bag",
@@ -2305,22 +2378,25 @@
    "name": "7 Ft Striped Fringe Beach and Patio Umbrella, Dune Sand",
    "vendor": "ShoreList",
    "url": "https://shorelist.myshopify.com/products/striped-fringe-beach-patio-umbrella-dune-sand",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/6053140ed1914c30b00eaaff893d3d8f_1000x.jpg",
-   "alt": "Dune sand patio umbrella with knotted fringe, shown open, from above, and closed",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/striped-fringe-beach-patio-umbrella-dune-sand-styled.jpg?v=1798865968",
+   "alt": "Styled lifestyle photo of 7 Ft Striped Fringe Beach & Patio Umbrella, Dune Sand",
    "meta": "A 7 ft dune sand umbrella with knotted cotton fringe and a wood grain pole. Weighted stand and carrying bag are not included.",
    "price": 138,
    "variantCount": 1,
    "gallery": [
     {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/67c48f9e1d684fe1b44bfde5046e1c12.jpg",
-     "alt": "The open umbrella beside two lounge chairs on a pool terrace",
-     "styled": false,
-     "fit": "cover",
-     "pos": "50% 40%"
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/d7c866dad00248c8ae77f00aa8f8bb51.jpg?v=1798215743",
+     "alt": "The open umbrella on a stone patio between two lounge chairs",
+     "styled": false
     },
     {
-     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/d7c866dad00248c8ae77f00aa8f8bb51.jpg",
-     "alt": "The open umbrella on a stone patio between two lounge chairs",
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/6053140ed1914c30b00eaaff893d3d8f_1000x.jpg",
+     "alt": "Dune sand patio umbrella with knotted fringe, shown open, from above, and closed",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/67c48f9e1d684fe1b44bfde5046e1c12.jpg",
+     "alt": "The open umbrella beside two lounge chairs on a pool terrace",
      "styled": false,
      "fit": "cover",
      "pos": "50% 40%"
@@ -2361,7 +2437,10 @@
    "added": "2026-12-26",
    "destinations": [
     "all"
-   ]
+   ],
+   "styledLead": true,
+   "fit": "cover",
+   "pos": "50% 50%"
   },
   {
    "id": "weathered-fir-wood-coastal-floor-lantern-set",
@@ -2933,13 +3012,18 @@
    "vendor": "GemGear",
    "maker": "GemGear",
    "url": "https://shorelist.myshopify.com/products/foldable-beach-canopy-chair-sun-protection-camping-lawn-canopy-chair-330lbs-load-folding-seat-w-cup-holder-for-beach-poolside-travel-picnic",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/8e6afe42-9fae-4ad6-a3f7-8453fd66392d_1000x.jpg",
-   "alt": "Blue folding beach chair with a matching sun canopy and cup holder, on white",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/foldable-beach-canopy-chair-sun-protection-camping-lawn-canopy-chair-330lbs-load-folding-seat-w-cup-holder-for-beach-poolside-travel-picnic-styled.jpg?v=1798866797",
+   "alt": "Styled lifestyle photo of Foldable Beach Canopy Chair with Sun Shade and Cup Holder",
    "meta": "A folding beach chair with its own sun canopy, padded armrests and a built in cup holder. Four colors.",
    "price": 82.99,
    "from": true,
    "variantCount": 4,
    "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/8e6afe42-9fae-4ad6-a3f7-8453fd66392d.jpg?v=1796185664",
+     "alt": "Blue folding beach chair with a matching sun canopy and cup holder, on white",
+     "styled": false
+    },
     {
      "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/28fad440-7637-44c3-8739-0695d0458a8c.jpg",
      "alt": "The same canopy chair in green, open on white",
@@ -2987,7 +3071,10 @@
    "added": "2027-01-01",
    "destinations": [
     "all"
-   ]
+   ],
+   "styledLead": true,
+   "fit": "cover",
+   "pos": "50% 50%"
   },
   {
    "id": "spiked-spondylus-shell-with-barnacles-coastal-decor-display-shell-5-4",
@@ -3176,12 +3263,22 @@
    "name": "Oversized Blue Stripe Beach Towel Set",
    "vendor": "ShoreList",
    "url": "https://shorelist.myshopify.com/products/oversized-blue-stripe-cotton-beach-towel-set-4-pieces",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/06a129786c424f2d92d34f9236a6989d_1000x.jpg",
-   "alt": "Blue and white striped cotton beach towel laid flat on white",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/oversized-blue-stripe-cotton-beach-towel-set-4-pieces-styled.jpg?v=1798866798",
+   "alt": "Styled lifestyle photo of Oversized Blue Stripe Cotton Beach Towel Set, 4 Pieces, 30 x 60 Inch",
    "meta": "Four oversized cotton beach towels in a blue and white stripe, each 30 by 60 inches.",
    "price": 94.99,
    "variantCount": 1,
    "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/920f42c9087f4264a98c167de6cc50b0.jpg?v=1798834959",
+     "alt": "Studio photo of the Oversized Blue Stripe Beach Towel Set",
+     "styled": false
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/06a129786c424f2d92d34f9236a6989d_1000x.jpg",
+     "alt": "Blue and white striped cotton beach towel laid flat on white",
+     "styled": false
+    },
     {
      "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/2c1cc40822324e838a355e3fac9a0476.jpg",
      "alt": "One blue stripe towel by a pool, with chairs and a table that are not included",
@@ -3217,7 +3314,10 @@
    "added": "2027-01-01",
    "destinations": [
     "all"
-   ]
+   ],
+   "styledLead": true,
+   "fit": "cover",
+   "pos": "50% 50%"
   },
   {
    "id": "cabana-stripe-beach-towel-4-pack-mixed-colors",
@@ -3282,12 +3382,17 @@
    "name": "Oversized Cabana Stripe Beach Towel 4 Pack",
    "vendor": "ShoreList",
    "url": "https://shorelist.myshopify.com/products/oversized-cabana-stripe-beach-towels-4-pack-mixed-colors",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/622b30e35de541dfab5b977eccaa52b0_1000x.jpg",
-   "alt": "Four folded oversized cabana stripe towels in blue, yellow, green and orange, stacked on white",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/oversized-cabana-stripe-beach-towels-4-pack-mixed-colors-styled.jpg?v=1798866799",
+   "alt": "Styled lifestyle photo of Oversized Cabana Stripe Beach Towels, 4 Pack, Mixed Colors, 30 x 60 Inch",
    "meta": "A mixed four pack of oversized cabana stripe cotton towels, each 30 by 60 inches and about 400 gsm.",
    "price": 56.99,
    "variantCount": 1,
    "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/622b30e35de541dfab5b977eccaa52b0.jpg?v=1798834964",
+     "alt": "Four folded oversized cabana stripe towels in blue, yellow, green and orange, stacked on white",
+     "styled": false
+    },
     {
      "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/e0d3b0193e0b4a9b89744059d0ec3c5b.jpg",
      "alt": "One blue and white striped towel from the oversized set, laid flat on white",
@@ -3340,7 +3445,10 @@
    "added": "2027-01-01",
    "destinations": [
     "all"
-   ]
+   ],
+   "styledLead": true,
+   "fit": "cover",
+   "pos": "50% 50%"
   },
   {
    "id": "blue-folding-beach-chair-with-white-frame",
@@ -3677,13 +3785,18 @@
    "name": "Pop Up Beach Tent",
    "vendor": "ShoreList",
    "url": "https://shorelist.myshopify.com/products/pop-up-beach-tent-2-to-3-people-mesh-window",
-   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/1947570184005095424_1000x.jpg",
-   "alt": "Purple pop up beach tent with a mesh window, stakes and a round carry bag, on white",
+   "img": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/pop-up-beach-tent-2-to-3-people-mesh-window-styled.jpg?v=1798866801",
+   "alt": "Styled lifestyle photo of Pop Up Beach Tent for 2 to 3 People with Mesh Window",
    "meta": "A pop up beach tent for 2 to 3 people, with a mesh window, stakes and a carry bag. Purple, red and orange.",
    "price": 54.99,
    "from": true,
    "variantCount": 3,
    "gallery": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/1947570184005095424.jpg?v=1798835032",
+     "alt": "Purple pop up beach tent with a mesh window, stakes and a round carry bag, on white",
+     "styled": false
+    },
     {
      "src": "https://cdn.shopify.com/s/files/1/0686/5213/8580/files/1937786290275880960.jpg",
      "alt": "The same pop up tent in red, with stakes and a round carry bag, on white",
@@ -3722,7 +3835,10 @@
    "added": "2027-01-01",
    "destinations": [
     "all"
-   ]
+   ],
+   "styledLead": true,
+   "fit": "cover",
+   "pos": "50% 50%"
   },
   {
    "id": "blue-quick-open-beach-tent-mesh-panels",

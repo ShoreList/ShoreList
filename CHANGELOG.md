@@ -6,6 +6,8 @@ Format: newest first. Each future entry: date, PR or action, what changed, evide
 
 ## 2027-01-02
 
+- Shop: 13 more Gear and Home pieces now lead with the new 2048px lifestyle photo, with the real studio or supplier photo second. Lead alt text is the Shopify line that starts "Styled lifestyle photo of". The 13 handles are the sisal tote, waffle towel in five colors, blue and cream hammock, water hyacinth tray, striped fringe umbrella, sailboat bookends, canopy chair, striped Turkish towel, rope mirror, blue stripe towel set, cabana stripe towel 4 pack, pop up beach tent, and mango wood tray. Those 13 are no longer kept off the homepage. sw.js is sl-v572-2027-01-02. Rollback point before this change is a2803c64. Rollback: revert this commit and bump sw.js.
+
 - Shop: 18 Gear and Home pieces now lead with the new high-resolution lifestyle photo on the Shopify listing, with the supplier photo second. Lead alt text reads "Styled lifestyle photo of ..." and does not use the word AI. Product pages request Shopify widths through 2048. The six unchanged weak leads stay off the homepage: Balance Point sisal tote, waffle towel in five colors, blue and cream hammock, water hyacinth tray, mango wood tray, and striped fringe umbrella. sw.js is sl-v567-2027-01-02. Rollback point before this change is 6cded869. Open PRs #773, #765, #829, #813, #778 and #740 also touch the ingest plan, shop-beach-house.json, product pages, shop category pages, CHANGELOG.md, sw.js or tools/test-home-discovery.cjs. This change only updates the 18 leads and the matching generated pages. Rollback: revert this commit and bump sw.js.
 
 ## 2027-01-01
