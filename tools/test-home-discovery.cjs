@@ -224,12 +224,13 @@ test('Homepage hero is RJ Brideau dune-path photography with a preloaded image',
   assert.ok(!html.includes('hero-coastal'), 'old prepared scene is gone');
   assert.ok(!/prepared for ShoreList/i.test(html), 'no generic scene credit');
   assert.match(html, /class="hero-photo"[^>]*src="\/img\/hero\/rj-beach\/dune-path-1170\.webp"/);
-  assert.match(html, /media="\(min-width:800px\)"[^>]*dune-path-desktop-1600\.webp/);
-  assert.match(html, /rel="preload" as="image" type="image\/webp"[^>]*dune-path-1170\.webp/);
+  assert.match(html, /media="\(min-width:800px\)"[^>]*dune-path-desktop-1600\.avif/);
+  assert.match(html, /rel="preload" as="image" type="image\/avif"[^>]*dune-path-1170\.avif/);
+  assert.match(html, /class="hero-photo"[^>]*fetchpriority="high"/);
   assert.doesNotMatch(html, /atlantic-surf/);
   assert.doesNotMatch(html, /<video class="hero-video"/);
   assert.doesNotMatch(html, /document\.write/);
-  assert.match(html, /rel="preload" as="image"[^>]*dune-path-1170\.webp/);
+  assert.match(html, /rel="preload" as="image"[^>]*dune-path-1170\.avif/);
   assert.match(html, /Three framed prints and a crewneck\. Prices match the shop\./);
   assert.doesNotMatch(html, /A framed print, a crewneck, and a gift card/);
   assert.match(html, /lux-hero::after\{[^}]*height:46%/);
