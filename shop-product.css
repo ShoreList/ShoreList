@@ -41,7 +41,7 @@ html[data-xmas="order"] .pp-xmas .xmas-card{display:none}
   .pp-crumb,.pp-buy,.pp-more,.pp-ai,.pp-dots{padding-left:16px;padding-right:16px}
   .pp-grid{grid-template-columns:1fr;gap:12px}
   .pp-gal{gap:8px}
-  .pp-main,.pp-house .pp-main{width:100%;max-width:none;margin:0;aspect-ratio:4/5;max-height:none;height:auto}
+  .pp-main,.pp-house .pp-main{width:100%;max-width:none;margin:0;aspect-ratio:4/5;max-height:58svh;height:auto}
   .pp-main img,.pp-house .pp-main img{width:100%;height:100%;max-width:none;max-height:none;object-fit:contain}
   .pp-main img.fit-c{object-fit:cover}
   .pp-th{display:none}
