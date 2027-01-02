@@ -71,6 +71,20 @@ test('Paid guides stay on the homepage with their original covers and the $14 of
   assert.doesNotMatch(html, /lisbon-stripe|cross-hatch|ripples-of-nourishment|kallpa|camilo|white-resin-coral-tree|five-stripe-rope|white-cotton-rope|conch-republic|waffle-soft-turkish-towel-sand|kayak-fish-cooler|surfboard-travel-bag|striped-two-person-hammock|water-hyacinth|mango-wood-serving|seagrass-lidded|blue-stripe-reclining|blue-low-beach-chair|rainbow-stripe-aluminum/);
 });
 
+test('Homepage shop spread uses only sharp 1600px catalog leads', () => {
+  const spread = html.slice(html.indexOf('id="shop-showcase"'), html.indexOf('class="image-break'));
+  assert.match(spread, /airlie-oak-framed-art-print-wrightsville-beach-and-wilmington/);
+  assert.match(spread, /the-sloop-embroidered-crewneck-wrightsville-beach/);
+  assert.match(spread, /wrightsville-beach-sailfish-framed-art-print/);
+  assert.match(spread, /kure-beach-sea-turtle-framed-art-print/);
+  assert.match(spread, /18372799870615515575_2048\.jpg/);
+  assert.match(spread, /180126218099143496_2048\.jpg/);
+  assert.match(spread, /11774690371034893721_2048\.jpg/);
+  assert.match(spread, /865118314705992598_2048\.jpg/);
+  assert.doesNotMatch(spread, /shorelist-gift-card-960|shorelist-photo-shore-1133/);
+  assert.doesNotMatch(html, /lisbon-stripe|cross-hatch|ripples-of-nourishment|kallpa|camilo|white-resin-coral-tree|five-stripe-rope|white-cotton-rope|conch-republic|waffle-soft-turkish-towel-sand|kayak-fish-cooler|surfboard-travel-bag|striped-two-person-hammock|water-hyacinth|mango-wood-serving|seagrass-lidded|blue-stripe-reclining|blue-low-beach-chair|rainbow-stripe-aluminum/);
+});
+
 const routes = [
   ['Promote my Wilmington business', '/business'],
   ['How do I advertise on ShoreList?', '/advertise'],
