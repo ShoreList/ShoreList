@@ -6,6 +6,8 @@ Format: newest first. Each future entry: date, PR or action, what changed, evide
 
 ## 2027-01-02
 
+Self-host the latin subset fonts on every page, drop Google Fonts requests, and preload the homepage hero so mobile Lighthouse performance stays at 98.
+
 - Brand: the shop hero button says "Shop the coast" and the featured row heading says "Featured pieces". check-keywords now fails if "coastal edit" returns on any public page, including shop.html. Rollback point before this change is 1a4fb0b3. Rollback: revert this commit.
 
 - Revenue: the 23 things-to-do category pages end with the Keep planning rail for downtown walking tours, this weekend, $14 local guides, the shop and the gift card, plus a Shore Report link. The walking-tour card uses the daytime Wilmington Riverwalk and downtown photo, and the weekend card uses the Riverwalk bench photo from the this-weekend page. Footer copyright is 2027, stamped at build time, and check-site fails if a ShoreList copyright year is stale. Rollback point before this change is 553aff94. Rollback: revert this commit.
