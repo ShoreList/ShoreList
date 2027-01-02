@@ -42,6 +42,8 @@ a{color:inherit}
 .lx-nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 20px;background:transparent;color:var(--sail);border-bottom:1px solid transparent}
 .lx-logo{font-family:'Libre Caslon Display',Georgia,serif;font-size:1.55rem;letter-spacing:.01em;text-decoration:none;color:var(--sail);text-shadow:0 1px 14px rgba(14,31,51,.55)}
 .lx-logo span{color:var(--sail)}
+body:not(.past-hero) .lx-nav{border-bottom-width:0;background:linear-gradient(to bottom,rgba(14,31,51,.64) 0%,rgba(14,31,51,.40) 100%)}
+body:not(.past-hero) .lx-nav::after{content:"";position:absolute;left:0;right:0;top:100%;height:96px;background:linear-gradient(to bottom,rgba(14,31,51,.40),rgba(14,31,51,0));pointer-events:none}
 .lx-links{display:none}
 body.past-hero .lx-nav{background:var(--sail);color:var(--navy);border-bottom-color:rgba(14,31,51,.08)}
 body.past-hero .lx-logo{color:var(--navy);text-shadow:none}
@@ -241,6 +243,7 @@ body:not(.past-hero) .cpal,body:not(.past-hero) .cpal-launch{display:none!import
 }
 @media(forced-colors:active){
   .lx-nav,.lux-cta a,.lux-ask,.lux-chips a,.lux-hud,.sale-cta{background:Canvas;color:CanvasText;border:1px solid CanvasText}
+  body:not(.past-hero) .lx-nav::after{display:none}
   .lux-hero::after{display:none}
   .lux-copy,.lux-hero h1,.lux-eye,.lux-sub{color:CanvasText}
 }
