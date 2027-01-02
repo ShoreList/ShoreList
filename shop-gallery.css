@@ -13,5 +13,6 @@
 
 /* The inline thumbnail handler remains available when the optional dots do not load. */
 @media (max-width: 820px) and (scripting: enabled) {
-  .pp-th:not(:has(+ .pp-dots)) { display: flex; }
+  .pp-th:not(:has(+ .pp-dots)) { display: flex; box-sizing: border-box; height: 50px; padding: 0 16px; }
+  .pp-th:not(:has(+ .pp-dots)) button { width: 44px; height: 44px; }
 }
