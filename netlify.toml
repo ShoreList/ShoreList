@@ -876,6 +876,27 @@
   status = 301
   force = true
 
+# Temporarily route old links for unavailable Turkish towels to Beach Gear.
+[[redirects]]
+  from = "/shop/products/striped-turkish-towel"
+  to = "/shop/beach-gear"
+  status = 302
+
+[[redirects]]
+  from = "/shop/products/striped-turkish-towel.html"
+  to = "/shop/beach-gear"
+  status = 302
+
+[[redirects]]
+  from = "/shop/products/farm-house-turkish-towel-without-fringe"
+  to = "/shop/beach-gear"
+  status = 302
+
+[[redirects]]
+  from = "/shop/products/farm-house-turkish-towel-without-fringe.html"
+  to = "/shop/beach-gear"
+  status = 302
+
 # Internal build tooling, docs and repo metadata are not part of the public site. Nothing the pages load lives here.
 [[redirects]]
   from = "/tools/*"
