@@ -9,7 +9,7 @@
 
   var dots = document.createElement('div');
   dots.className = 'pp-dots';
-  dots.setAttribute('role', 'tablist');
+  dots.setAttribute('role', 'group');
   dots.setAttribute('aria-label', 'Photos');
   buttons.forEach(function (button, index) {
     var dot = document.createElement('button');
