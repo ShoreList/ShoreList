@@ -6,6 +6,8 @@ Format: newest first. Each future entry: date, PR or action, what changed, evide
 
 ## 2027-01-02
 
+- January 2 freshness: rebuilt the events pages so the ended January 1 Wrightsville Plunge is gone from `/events`, `/events/this-weekend`, and `/events/wrightsville-beach`, including the generated HTML counts and JSON-LD. The weekend window stays January 1 to January 3. The ended plunge detail page stays up as noindex and stays out of the sitemap. The New Year archive keeps the plunge as a past listing and no longer describes it as upcoming. Boardwalk on Ice and the Festival of Trees still run through January 3, 2027. Rollback: revert this pull request. Previous main: `ec3a2290`.
+
 Self-host the latin subset fonts on every page, drop Google Fonts requests, and preload the homepage hero so mobile Lighthouse performance stays at 98.
 
 - Brand: the shop hero button says "Shop the coast" and the featured row heading says "Featured pieces". check-keywords now fails if "coastal edit" returns on any public page, including shop.html. Rollback point before this change is 1a4fb0b3. Rollback: revert this commit.
