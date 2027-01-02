@@ -1,4 +1,5 @@
 [build]
+  command = "node tools/stamp-sw-version.mjs"
   functions = "netlify/functions"
   edge_functions = "netlify/edge-functions"
 
@@ -952,6 +953,12 @@
 
 [[redirects]]
   from = "/CHANGELOG.md"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/changelog.d/*"
   to = "/404.html"
   status = 404
   force = true

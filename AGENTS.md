@@ -40,7 +40,7 @@ ShoreList LLC (Wilmington, NC; owner/approver: RJ Brideau) is a local guide and 
 - **Shop (`shop.html`, `shop/<town>.html`, `shop-catalog.json`):** cards render from `shop-catalog.json` (109 items: 108 Shopify, 1 Fourthwall). `tools/build-shop-static.mjs` fills `<!--SHOP-STATIC:name-->` regions so the page is crawlable without JS. Lookbook-first image rule in `shop.html`: `first=(i.img&&!sameImg(i.img,i.studio||''))?i.img:(i.lookbook||i.studio||i.img)`. Catalog fields: `name, img, studio, lookbook, alt, color, facts, scenes, price`.
 - **Cart and checkout (`shop-cart.js`):** localStorage bag with three line groups: Shopify lines (one Shopify cart permalink on `shorelist.myshopify.com`), Fourthwall link-outs, and ShoreList Direct goods (Stripe Checkout via `create-goods-checkout`; zero live items today). Server re-prices Direct lines from `dropship-catalog.json`.
 - **Promos (`shop-promo.js`):** `SALES` array of UTC windows; banner plus hero line; preview with `?promo-preview=1|bf|cm`.
-- **Service worker (`sw.js`):** `const VERSION = 'sl-vNNN-YYYY-MM-DD'` **must be bumped in every PR that changes cached files**. Current: `sl-v277-2026-11-25` (check `sw.js`; it moves every deploy).
+- **Service worker (`sw.js`):** the committed file keeps `const VERSION = 'sl-build'`. Netlify runs `node tools/stamp-sw-version.mjs` and sets the cache name from the deploy commit. Do not edit that line in a pull request.
 - **Functions:** bookings and guides checkout (Stripe), availability, `stripe-webhook`, supplier sync (`sync-supplier-orders` hourly, `check-supplier-drift` daily), AI helpers (`shop-bot`, `concierge`, `plan-itinerary`), `shop-product` (live variant lookup from Shopify by handle). Supplier adapters in `netlify/functions/_suppliers/` (`printify`, `cj`, `manual`).
 - **Generated files:** `search-index.json`, `llms*.txt`, `operators-public.json`, `events-data.json` (a GitHub Action refreshes events), sitemap lastmod. Regenerate with the matching `tools/*.mjs`; do not hand-edit generated output.
 
@@ -67,7 +67,7 @@ CI (`.github/workflows/check.yml`): job `check` runs the first five rows and pas
 
 1. `git fetch origin main && git switch -c <type>/<short-name> origin/main` (or `git worktree add`).
 2. Make the smallest change that meets the task's acceptance criteria. Preserve existing function and look.
-3. Bump `sw.js` VERSION if you changed any cached asset or page. Regenerate generated files with their tool when you change their inputs (`build-shop-static`, `build-search-index`, `build-llms`, `update-sitemap-lastmod`).
+3. Do not bump `sw.js` and do not edit `CHANGELOG.md`. Add the release note as `changelog.d/<branch>.md`. Netlify stamps the cache version from the deploy commit, and the changelog compile workflow copies fragments into `CHANGELOG.md` after merge. Regenerate generated files with their tool when you change their inputs (`build-shop-static`, `build-search-index`, `build-llms`, `update-sitemap-lastmod`).
 4. Run the table above. Check `git status` shows only intended files.
 5. Open a PR with: what changed, evidence labels, exact commands run and exit codes, screenshots for visual changes (desktop 1280 and mobile 390), rollback line. Merge only per rule 1. Merge via REST if GraphQL is blocked: `gh api -X PUT repos/ShoreList/ShoreList/pulls/N/merge -f merge_method=squash`.
 6. After merge, verify the live page (hard refresh or private window, the service worker caches). Report what you verified live and what you could not.

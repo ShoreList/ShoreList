@@ -9,7 +9,7 @@ A release is any merge to `main` (it can deploy). Every gate needs evidence in t
 - [ ] No spend, account change, deletion, or new product publication included.
 - [ ] Brand wall respected (no Late to AI / TaskBot Market content).
 - [ ] No secrets in diff (`git diff origin/main | grep -nE 'sk_|whsec_|shpat_|re_[A-Za-z0-9]{16}|BEGIN .*PRIVATE'` returns nothing).
-- [ ] Rollback line written (`git revert <sha>`, bump `sw.js`; Shopify before/after record).
+- [ ] Rollback line written (`git revert <sha>`; Shopify before/after record). The next deploy stamps a new `sw.js` cache name from the revert commit.
 
 ## G1 Automated tests (hard)
 - [ ] `node tools/check-site.mjs` exit 0
@@ -69,8 +69,8 @@ Mobile Lighthouse (CI `lighthouse-budget.mjs`). Floors are 90 for performance, a
 - [ ] Functions keep origin checks, rate limits, caps, webhook signature verification.
 
 ## G10 Post-merge verification (hard)
-- [ ] After deploy: hard refresh or private window; headline, banner, changed cards, `sw.js` VERSION match `main`; report timestamps. If the live site does not match, say so; do not claim the change is live.
-- [ ] Record the release in `CHANGELOG.md` with only what was verified.
+- [ ] After deploy: hard refresh or private window; headline, banner, changed cards; live `sw.js` VERSION is `sl-` plus the first 12 characters of the deployed commit. Report timestamps. If the live site does not match, say so; do not claim the change is live.
+- [ ] Record the release in `changelog.d` with only what was verified. The compile workflow copies that note into `CHANGELOG.md` after merge.
 
 ## Launch freeze (recommended, owner decides)
 From Thu 2026-11-26 12:00 ET to the 5 PM launch: only fixes for defects that break browsing, bag, checkout or a price/claim error. Everything else waits until after the weekend. HYPOTHESIS: fewer late changes reduce launch-day regressions.

@@ -52,7 +52,7 @@ have always used: `mdFrom`/`mdUntil` (month-day, may wrap the year), `from`/`unt
 1. Edit `data/operators.json`.
 2. `node tools/build-operators-public.mjs && node tools/build-seo-pages.mjs && node tools/build-search-index.mjs`
 3. `node tools/test-operators.mjs && node tools/check-site.mjs` (check-site fails if `operators-public.json` is stale).
-4. Bump `VERSION` in `sw.js`.
+4. Leave `sw.js` VERSION as `sl-build`. Netlify stamps the deploy commit.
 
 `tools/fixtures/legacy-operators-snapshot.json` is a frozen copy of the old hard-coded tables; `tools/test-operators.mjs`
 proves the loaded data still equals it. When a price or time changes on purpose, update the snapshot in the same commit.

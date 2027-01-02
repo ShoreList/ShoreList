@@ -42,6 +42,8 @@ jobs:
       - run: node tools/thin-content-gate.mjs --site . --entities tools/local-entities.json --warn-only
       - run: node --test tools/feeds/feeds.test.mjs
       - run: node --test tools/indexnow-ping.test.mjs
+      - run: node --test tools/stamp-sw-version.test.mjs
+      - run: node --test tools/compile-changelog.test.mjs
       - run: node --test tools/test-gift-finder.cjs
       - run: node --test tools/test-guide.cjs
       - run: node tools/test-guide-pick.mjs

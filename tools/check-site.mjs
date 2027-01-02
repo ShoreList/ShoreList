@@ -242,6 +242,11 @@ for (const f of fs.readdirSync('.').filter((x) => /\.(js|mjs|html|css)$/.test(x)
   if (/^(<<<<<<<|>>>>>>>) /m.test(t) || /^=======$/m.test(t) && /^<<<<<<< /m.test(t)) bad(f + ': merge conflict markers present');
   if (/\.js$/.test(f)) { try { new vm.Script(t, { filename: f }); } catch (e) { bad(f + ': syntax error: ' + e.message); } }
 }
+// The committed service worker keeps a placeholder. Netlify stamps the deploy commit at build time.
+{
+  const sw = fs.readFileSync('sw.js', 'utf8');
+  if (!/const VERSION = 'sl-build';/.test(sw)) bad('sw.js: VERSION must stay sl-build; Netlify stamps the deploy commit');
+}
 try { const { execFileSync } = await import('node:child_process'); execFileSync('node', ['tools/inline-home-css.mjs', '--check'], { stdio: 'pipe' }); } catch (e) { bad('index.html: inlined homepage CSS is out of date (run node tools/inline-home-css.mjs)'); }
 // content guard: no political slogans or lookalike phrasing anywhere in shipped site files (ShoreList is a local coastal shop)
 {
