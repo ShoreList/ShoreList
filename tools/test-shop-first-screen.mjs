@@ -31,11 +31,12 @@ try{
       return {hero,feature,photo,width:document.documentElement.scrollWidth,viewport:innerWidth,heroHref:shopLink?.getAttribute('href'),productHref:document.querySelector('.hero-start-grid .card a[href^="/shop/products/"]')?.getAttribute('href'),priceBottom:(()=>{const p=document.querySelector('.hero-start-grid .card .price,.hero-start-grid .card [class*=price]');return p?p.getBoundingClientRect().bottom:null})(),priceText:document.querySelector('.hero-start-grid .card .price,.hero-start-grid .card [class*=price]')?.textContent.trim(),headline:document.querySelector('.hero h1')?.textContent.trim(),palHidden: !document.querySelector('.cpal') || getComputedStyle(document.querySelector('.cpal')).display === 'none'};
     });
     assert.ok(m.hero&&m.feature&&m.photo,'shop hero and first real product present');
-    assert.ok(m.hero.h <= (width>=900?440:155),'hero is compact, not fullscreen');
+    if(width>=900) assert.ok(m.hero.h>=420&&m.hero.w>=width-2,'desktop shop hero is a full-bleed photo');
+    else assert.ok(m.hero.h>=900*0.58&&m.hero.h<=900*0.72&&m.hero.w>=width-2,'mobile shop hero is a full-bleed 60 to 70vh photo');
     assert.equal(await page.$('#shopCityPick'), null, 'unfinished city picker stays off the shop');
-    assert.ok(m.feature.y < (width>=900?1200:980), 'first real product stays within a short scroll');
+    assert.ok(m.feature.y < (width>=900?1600:1700), 'first real product stays within a short scroll');
     assert.match(m.priceText||'',/\$\d/,'first product shows a real price');
-    if(width===390) assert.ok(m.priceBottom!==null&&m.priceBottom<=1200,'on a 390 phone the first product and price stay close');
+    if(width===390) assert.ok(m.priceBottom!==null&&m.priceBottom<=1700,'on a 390 phone the first product and price stay close');
     assert.ok(m.palHidden, 'the coastal guide launcher must never overlay shop products');
     assert.ok(m.photo.w>=95&&m.photo.h>=140,'product photo is readable');
     assert.ok(m.width<=m.viewport+2,'no horizontal overflow');

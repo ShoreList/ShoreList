@@ -207,7 +207,7 @@ test('Native fallback, real suggestion links and revenue CTAs remain', () => {
 });
 test('Existing product imagery and shared knowledge engine remain external to the repair', () => {
   assert.match(html, /src="\/coastal-knowledge\.js"|'\/coastal-knowledge\.js'/);
-  assert.match(html, /\/img\/hero\/atlantic-surf-poster-780\.webp/);
+  assert.match(html, /\/img\/hero\/rj-beach\/dune-path-1170\.webp/);
 });
 test('Homepage shop photos ask Shopify for sized copies, not 2048px originals', () => {
   const cards = [...html.matchAll(/<a class="feature-(?:hero|card)"[^>]*>\s*<img [^>]*>/g)].map((m) => m[0]);
@@ -220,32 +220,33 @@ test('Homepage shop photos ask Shopify for sized copies, not 2048px originals', 
   assert.match(html, /href="\/shop#gift-card"/);
 });
 
-test('Homepage hero is a cinematic surf loop with a preloaded poster', () => {
+test('Homepage hero is RJ Brideau dune-path photography with a preloaded image', () => {
   assert.ok(!html.includes('hero-coastal'), 'old prepared scene is gone');
   assert.ok(!/prepared for ShoreList/i.test(html), 'no generic scene credit');
-  assert.match(html, /class="hero-photo"[^>]*src="\/img\/hero\/atlantic-surf-poster-780\.webp"/);
-  assert.match(html, /media="\(min-width:800px\)"[^>]*atlantic-surf-poster-1920\.webp/);
-  assert.match(html, /rel="preload" as="image" type="image\/webp"[^>]*atlantic-surf-poster-780\.webp/);
-  assert.match(html, /<noscript><video class="hero-video"[^>]*poster="\/img\/hero\/atlantic-surf-poster-1920\.webp"/);
-  assert.match(html, /<\/noscript>\s*<video class="hero-video"[^>]*muted[^>]*playsinline[^>]*aria-hidden="true"><\/video>/);
+  assert.match(html, /class="hero-photo"[^>]*src="\/img\/hero\/rj-beach\/dune-path-1170\.webp"/);
+  assert.match(html, /media="\(min-width:800px\)"[^>]*dune-path-desktop-1600\.avif/);
+  assert.match(html, /rel="preload" as="image" type="image\/avif"[^>]*dune-path-1170\.avif/);
+  assert.match(html, /class="hero-photo"[^>]*fetchpriority="high"/);
+  assert.doesNotMatch(html, /atlantic-surf/);
+  assert.doesNotMatch(html, /<video class="hero-video"/);
   assert.doesNotMatch(html, /document\.write/);
-  assert.match(html, /rel="preload" as="image"[^>]*atlantic-surf-poster-780\.webp/);
+  assert.match(html, /rel="preload" as="image"[^>]*dune-path-1170\.avif/);
   assert.match(html, /Three framed prints and a crewneck\. Prices match the shop\./);
   assert.doesNotMatch(html, /A framed print, a crewneck, and a gift card/);
   assert.match(html, /lux-hero::after\{[^}]*height:46%/);
   assert.match(html, /linear-gradient\(to top,rgba\(244,241,234,\.78\)/);
   assert.doesNotMatch(html, /lux-hero::before/);
-  assert.match(html, /atlantic-surf-portrait/);
-  assert.match(html, /atlantic-surf-1080/);
+  assert.match(html, /dune-path-desktop-2400/);
+  assert.match(html, /Photo: RJ Brideau \/ ShoreList/);
   assert.doesNotMatch(html, /atlantic-aerial/);
   assert.doesNotMatch(html, /Outer Banks|beach cottages/);
   assert.match(html, /prefers-reduced-motion/);
-  assert.match(html, /saveData/);
+  assert.doesNotMatch(html, /atlantic-surf-portrait|atlantic-surf-1080/);
   assert.match(html, /<h1>Wilmington on the Atlantic<\/h1>/);
   assert.match(html, /The Wilmington Issue/);
   assert.ok(!/Wrightsville Beach<\/p>/.test(html.slice(html.indexOf('lux-eye'), html.indexOf('lux-eye') + 80)), 'hero eyebrow does not name a place the aerial does not show');
   assert.ok(!html.includes('lux-credit'), 'hero credit stays off the first screen');
-  assert.match(html, /og:image" content="https:\/\/shorelist\.net\/img\/hero\/atlantic-surf-og-1200\.jpg"/);
+  assert.match(html, /og:image" content="https:\/\/shorelist\.net\/img\/hero\/rj-beach\/dune-path-og-1200\.jpg"/);
   assert.match(html, /class="hero-hud[^"]*" href="\/wilmington-weather"/);
   assert.match(html, /data-hud="tide"/);
   assert.doesNotMatch(html, /data-hud="(?:air|water|surf|tide)">--</);
@@ -259,7 +260,7 @@ test('Homepage hero is a cinematic surf loop with a preloaded poster', () => {
   assert.equal(typeof fallback.waterF, 'number');
   assert.ok(Array.isArray(fallback.hilo) && fallback.hilo.length >= 8);
   assert.ok(fallback.hilo.every((p) => p && p.t && (p.type === 'H' || p.type === 'L')));
-  for (const f of ['img/hero/atlantic-surf-poster-1920.webp','img/hero/atlantic-surf-poster-1080.webp','img/hero/atlantic-surf-poster-780.webp','img/hero/atlantic-surf-og-1200.jpg','media/hero/atlantic-surf-1080.mp4','media/hero/atlantic-surf-1080.webm','media/hero/atlantic-surf-portrait.mp4','media/hero/atlantic-surf-portrait.webm']) {
+  for (const f of ['img/hero/rj-beach/dune-path-1170.webp','img/hero/rj-beach/dune-path-2400.webp','img/hero/rj-beach/dune-path-desktop-2400.webp','img/hero/rj-beach/dune-path-og-1200.jpg','img/hero/rj-beach/fog-pier-2400.webp','img/hero/rj-beach/pier-surf-2400.webp','img/hero/rj-beach/pelicans-2400.webp','img/hero/rj-beach/water-tower-2400.webp','img/hero/rj-beach/lifeguard-wide-2400.webp']) {
     assert.ok(fs.existsSync(path.join(__dirname, '..', f)), f);
   }
   assert.match(html, /id="deck-status" role="status" aria-live="polite" aria-atomic="true"/);
