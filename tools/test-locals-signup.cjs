@@ -12,7 +12,7 @@ assert.ok(start > 0 && end > start, 'Production newsletter handler must be prese
 const handler = source.slice(start, end);
 const capture = source.match(/document\.addEventListener\('submit',[\s\S]*?\}, true\);/)[0];
 const tracking = source.match(/  function track\(name, params\) \{[\s\S]*?\n  \}/)[0];
-const flush = async () => { await Promise.resolve(); await Promise.resolve(); await Promise.resolve(); };
+const flush = async () => { for (let i = 0; i < 8; i++) await Promise.resolve(); };
 
 function fixture(options = {}) {
   let focused = null, deadline, captureListener, observed, visibility;
@@ -87,7 +87,7 @@ function fixture(options = {}) {
     setTimeout: (callback, duration) => { assert.equal(duration, 15000); deadline = callback; return 7; },
     clearTimeout: () => {},
     fetch: options.noFetch ? undefined : (...args) => {
-      calls.push(args); return options.fetcher ? options.fetcher(...args) : Promise.resolve({ ok: true, status: 200 });
+      calls.push(args); return options.fetcher ? options.fetcher(...args) : Promise.resolve({ ok: true, status: 200, json: async () => ({ ok: true, subscribed: true }) });
     }
   };
   vm.runInNewContext(tracking + '\n' + capture + '\n' + handler, context);
@@ -133,9 +133,9 @@ test('actual shared initializer still creates the native form when search fetch 
   for (const available of [false, true]) {
     const called = [];
     const context = { fetch: available ? () => {} : undefined };
-    for (const name of ['build', 'load', 'leadBar', 'ambient', 'scheduleFix']) context[name] = () => called.push(name);
+    for (const name of ['build', 'load', 'leadBar', 'signupPopups', 'ambient', 'scheduleFix']) context[name] = () => called.push(name);
     vm.runInNewContext(init + '\ninit();', context);
-    assert.deepEqual(called, available ? ['build', 'load', 'leadBar', 'ambient', 'scheduleFix'] : ['build', 'leadBar', 'ambient', 'scheduleFix']);
+    assert.deepEqual(called, available ? ['build', 'load', 'leadBar', 'signupPopups', 'ambient', 'scheduleFix'] : ['build', 'leadBar', 'signupPopups', 'ambient', 'scheduleFix']);
   }
 });
 
@@ -179,11 +179,11 @@ test('unchecked consent focuses its visible checkbox without a request or generi
 test('provider receipt is accurate, clears fields, and sends one fixed non-PII accepted-request event', async () => {
   const x = fixture(); x.email.value = '  reader@example.invalid  '; x.consent.checked = true;
   x.submit(); await flush();
-  assert.match(x.message.textContent, /request was received/); assert.match(x.message.textContent, /subscription is not confirmed/);
+  assert.match(x.message.textContent, /Check your email to confirm The Shore Report/);
   assert.equal(x.focus(), x.message); assert.equal(x.email.value, ''); assert.equal(x.consent.checked, false);
   assert.equal(x.form.getAttribute('aria-busy'), null); assert.equal(x.button.disabled, false);
   assert.equal(x.email.readOnly, false); assert.equal(x.consent.disabled, false);
-  assert.equal(x.calls.length, 1); assert.equal(x.calls[0][0], 'https://formspree.io/f/xeevzzqd');
+  assert.equal(x.calls.length, 1); assert.equal(x.calls[0][0], '/.netlify/functions/subscribe-substack');
   const request = x.calls[0][1];
   assert.equal(request.method, 'POST'); assert.equal(request.redirect, 'error');
   assert.deepEqual(JSON.parse(request.body), { email: 'reader@example.invalid', consent: 'locals-list-v1', list: 'Locals list', source: '/why-shorelist', _subject: 'ShoreList locals list signup request' });
@@ -197,7 +197,7 @@ test('pending double submit and accepted duplicate differing only in email case 
   x.submit(); x.submit(); assert.equal(x.calls.length, 1); assert.equal(x.events.length, 0);
   assert.equal(x.button.disabled, true); assert.equal(x.email.readOnly, true); assert.equal(x.consent.disabled, true);
   assert.equal(x.form.getAttribute('aria-busy'), 'true');
-  resolve({ ok: true, status: 200 }); await flush();
+  resolve({ ok: true, status: 200, json: async () => ({ ok: true, subscribed: true }) }); await flush();
   x.email.value = 'READER@example.invalid'; x.consent.checked = true; x.submit(); await flush();
   assert.equal(x.calls.length, 1); assert.equal(x.events.length, 1); assert.match(x.message.textContent, /already received/);
 });
@@ -205,7 +205,7 @@ test('pending double submit and accepted duplicate differing only in email case 
 for (const status of [400, 429, 500, 503]) {
   test('HTTP ' + status + ' retains entries, restores controls and permits an explicit retry', async () => {
     let count = 0;
-    const x = fixture({ fetcher: () => Promise.resolve(++count === 1 ? { ok: false, status } : { ok: true, status: 200 }) });
+    const x = fixture({ fetcher: () => Promise.resolve(++count === 1 ? { ok: false, status } : { ok: true, status: 200, json: async () => ({ ok: true, subscribed: true }) }) });
     x.consent.checked = true; x.submit(); await flush();
     assert.equal(x.email.value, 'reader@example.invalid'); assert.equal(x.consent.checked, true);
     assert.equal(x.button.disabled, false); assert.equal(x.email.readOnly, false); assert.equal(x.consent.disabled, false);
@@ -229,7 +229,7 @@ test('timeout restores the form and ignores a late response even when transport 
   assert.equal(x.calls[0][1].signal.aborted, true); assert.equal(x.button.disabled, false);
   assert.equal(x.email.value, 'reader@example.invalid'); assert.equal(x.consent.checked, true);
   assert.match(x.message.textContent, /could not confirm receipt in time/); assert.match(x.message.textContent, /may have arrived/);
-  resolve({ ok: true, status: 200 }); await flush();
+  resolve({ ok: true, status: 200, json: async () => ({ ok: true, subscribed: true }) }); await flush();
   assert.equal(x.events.length, 0); assert.match(x.message.textContent, /could not confirm receipt in time/);
 });
 
@@ -239,10 +239,10 @@ test('old late success or rejection cannot settle a newer retry', async () => {
     const x = fixture({ fetcher: () => new Promise((resolve, reject) => responses.push({ resolve, reject })) });
     x.consent.checked = true; x.submit(); x.timeout(); x.submit();
     if (rejectFirst) responses[0].reject(new Error('old request failed'));
-    else responses[0].resolve({ ok: true, status: 200 });
+    else responses[0].resolve({ ok: true, status: 200, json: async () => ({ ok: true, subscribed: true }) });
     await flush(); assert.equal(x.button.disabled, true); assert.equal(x.events.length, 0);
-    responses[1].resolve({ ok: true, status: 200 }); await flush();
-    assert.equal(x.button.disabled, false); assert.equal(x.events.length, 1); assert.match(x.message.textContent, /request was received/);
+    responses[1].resolve({ ok: true, status: 200, json: async () => ({ ok: true, subscribed: true }) }); await flush();
+    assert.equal(x.button.disabled, false); assert.equal(x.events.length, 1); assert.match(x.message.textContent, /Check your email to confirm The Shore Report/);
   }
 });
 
@@ -254,13 +254,13 @@ test('synchronous transport failure recovers controls and retains the address', 
 
 test('analytics failure cannot turn an accepted request into a delivery error', async () => {
   const x = fixture({ analyticsThrows: true }); x.consent.checked = true; x.submit(); await flush();
-  assert.match(x.message.textContent, /request was received/); assert.equal(x.button.disabled, false);
+  assert.match(x.message.textContent, /Check your email to confirm The Shore Report/); assert.equal(x.button.disabled, false);
 });
 
 test('preview and local requests never enter production lead or accepted-request metrics', async () => {
   for (const origin of ['https://deploy-preview.example.invalid', 'http://localhost:8080']) {
     const x = fixture({ origin }); x.consent.checked = true; x.submit(); await flush();
-    assert.match(x.message.textContent, /request was received/); assert.equal(x.events.length, 0);
+    assert.match(x.message.textContent, /Check your email to confirm The Shore Report/); assert.equal(x.events.length, 0);
   }
 });
 

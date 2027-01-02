@@ -71,7 +71,7 @@ try{
       const marketing=await page.evaluate(async ()=>{
         const form=document.querySelector('#dropForm'),email=document.querySelector('#dropEmail'),consent=document.querySelector('#dropConsent'),status=document.querySelector('#dropMsg');
         const prev=window.fetch,requests=[];let tracked=0;form.addEventListener('sl:shop-signup-complete',()=>{tracked++;});
-        window.fetch=(url,options)=>{if(String(url).includes('formspree.io')){requests.push({url:String(url),options});return Promise.resolve({ok:true});}return prev(url,options);};
+        window.fetch=(url,options)=>{if(String(url).includes('subscribe-shop')||String(url).includes('formspree.io')){requests.push({url:String(url),options});return Promise.resolve({ok:true,json:async()=>({ok:true,subscribed:false,backup:true,code:'SHOREWELCOME15'})});}return prev(url,options);};
         email.value='test@example.invalid';
         let invalidBefore=form.checkValidity();
         consent.checked=true;

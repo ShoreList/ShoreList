@@ -6,7 +6,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const source = fs.readFileSync(path.join(__dirname, '..', 'weekly-signup.js'), 'utf8');
 const html = fs.readFileSync(path.join(__dirname, '..', 'weekly.html'), 'utf8');
-const tick = async () => { await Promise.resolve(); await Promise.resolve(); await Promise.resolve(); };
+const tick = async () => { for (let i = 0; i < 8; i++) await Promise.resolve(); };
 
 function fixture(options = {}) {
   let listener, focus, deadline;
@@ -28,7 +28,7 @@ function fixture(options = {}) {
     gtag: (...args) => { events.push(args); if (options.analyticsThrows) throw Error('analytics unavailable'); },
     AbortController: options.noAbort ? undefined : AbortController,
     setTimeout: fn => { deadline = fn; return 1; }, clearTimeout: () => {},
-    fetch: options.noFetch ? undefined : (...args) => { calls.push(args); return options.fetcher ? options.fetcher(...args) : Promise.resolve({ ok: true, status: 200 }); }
+    fetch: options.noFetch ? undefined : (...args) => { calls.push(args); return options.fetcher ? options.fetcher(...args) : Promise.resolve({ ok: true, status: 200, json: async () => ({ ok: true, subscribed: true }) }); }
   };
   vm.runInNewContext(source, context);
   return { form, email, consent, button, message, calls, events, formAttrs, emailAttrs, consentAttrs, focus: () => focus, hasHandler: () => !!listener, timeout: () => deadline(), submit() { if (!listener) return false; listener({ preventDefault() {}, stopPropagation() {} }); return true; } };
@@ -74,12 +74,11 @@ test('unchecked consent focuses the checkbox without sending', () => {
 
 test('provider acceptance says request received, not subscription confirmed', async () => {
   const x = fixture(); x.email.value = '  reader@example.invalid  '; x.submit(); await tick();
-  assert.match(x.message.textContent, /request was received/);
-  assert.match(x.message.textContent, /subscription is not confirmed/);
+  assert.match(x.message.textContent, /Check your email to confirm The Shore Report/);
   assert.equal(x.focus(), 'message'); assert.equal(x.email.value, ''); assert.equal(x.consent.checked, false);
   assert.equal(x.button.disabled, false); assert.equal(x.email.readOnly, false); assert.equal(x.consent.disabled, false);
   assert.equal(x.formAttrs['aria-busy'], undefined);
-  assert.equal(x.calls[0][0], 'https://formspree.io/f/xeevzzqd');
+  assert.equal(x.calls[0][0], '/.netlify/functions/subscribe-substack');
   const request = x.calls[0][1];
   assert.equal(request.method, 'POST'); assert.equal(request.redirect, 'error');
   assert.equal(JSON.parse(request.body).email, 'reader@example.invalid');
@@ -96,7 +95,7 @@ test('concurrent submit and accepted duplicate cannot create another request', a
   x.submit(); x.submit();
   assert.equal(x.calls.length, 1); assert.equal(x.formAttrs['aria-busy'], 'true');
   assert.equal(x.button.disabled, true); assert.equal(x.email.readOnly, true); assert.equal(x.consent.disabled, true);
-  resolve({ ok: true, status: 200 }); await tick();
+  resolve({ ok: true, status: 200, json: async () => ({ ok: true, subscribed: true }) }); await tick();
   x.email.value = 'reader@example.invalid'; x.consent.checked = true; x.submit();
   assert.equal(x.calls.length, 1); assert.equal(x.events.length, 1); assert.match(x.message.textContent, /already received/);
 });
@@ -104,7 +103,7 @@ test('concurrent submit and accepted duplicate cannot create another request', a
 for (const status of [400, 429, 500, 503]) {
   test('HTTP ' + status + ' retains input and consent, recovers the button and allows retry', async () => {
     let n = 0;
-    const x = fixture({ fetcher: () => Promise.resolve(++n === 1 ? { ok: false, status } : { ok: true, status: 200 }) });
+    const x = fixture({ fetcher: () => Promise.resolve(++n === 1 ? { ok: false, status } : { ok: true, status: 200, json: async () => ({ ok: true, subscribed: true }) }) });
     x.submit(); await tick();
     assert.equal(x.email.value, 'reader@example.invalid'); assert.equal(x.consent.checked, true);
     assert.equal(x.button.disabled, false); assert.equal(x.events.length, 0);
@@ -128,7 +127,7 @@ test('timeout recovers even if transport ignores abort, with no late accepted ev
   assert.match(x.message.textContent, /could not confirm receipt in time/);
   assert.equal(x.calls[0][1].signal.aborted, true); assert.equal(x.button.disabled, false);
   assert.equal(x.email.value, 'reader@example.invalid'); assert.equal(x.consent.checked, true);
-  resolve({ ok: true, status: 200 }); await tick();
+  resolve({ ok: true, status: 200, json: async () => ({ ok: true, subscribed: true }) }); await tick();
   assert.equal(x.events.length, 0); assert.match(x.message.textContent, /could not confirm receipt in time/);
 });
 
@@ -136,9 +135,9 @@ test('an old late response cannot settle a new retry', async () => {
   const pending = [];
   const x = fixture({ fetcher: () => new Promise(r => pending.push(r)) });
   x.submit(); x.timeout(); x.submit();
-  pending[0]({ ok: true, status: 200 }); await tick();
+  pending[0]({ ok: true, status: 200, json: async () => ({ ok: true, subscribed: true }) }); await tick();
   assert.equal(x.button.disabled, true); assert.equal(x.events.length, 0);
-  pending[1]({ ok: true, status: 200 }); await tick();
+  pending[1]({ ok: true, status: 200, json: async () => ({ ok: true, subscribed: true }) }); await tick();
   assert.equal(x.button.disabled, false); assert.equal(x.events.length, 1);
 });
 
@@ -150,12 +149,12 @@ test('a synchronous transport failure still restores the form', () => {
 
 test('preview requests do not enter production analytics', async () => {
   const x = fixture({ origin: 'https://deploy-preview.example.invalid' }); x.submit(); await tick();
-  assert.match(x.message.textContent, /request was received/); assert.equal(x.events.length, 0);
+  assert.match(x.message.textContent, /Check your email to confirm The Shore Report/); assert.equal(x.events.length, 0);
 });
 
 test('unavailable analytics cannot turn acceptance into an error', async () => {
   const x = fixture({ analyticsThrows: true }); x.submit(); await tick();
-  assert.match(x.message.textContent, /request was received/); assert.equal(x.button.disabled, false);
+  assert.match(x.message.textContent, /Check your email to confirm The Shore Report/); assert.equal(x.button.disabled, false);
 });
 
 test('actual shared capture handler excludes this managed form and preserves other forms', () => {

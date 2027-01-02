@@ -563,7 +563,7 @@
     var note = s.querySelector('.sl-lead-note');
     if (!note) {
       note = document.createElement('p'); note.className = 'sl-lead-note';
-      note.innerHTML = 'This sends a request to ShoreList through Formspree. Email updates begin only after your subscription is confirmed. <a href="/legal">Privacy information</a>.';
+      note.innerHTML = 'The Shore Report is free every Thursday. Confirm the email if one arrives. <a href="/legal">Privacy information</a>.';
       f.appendChild(note);
     }
     note.id = 'slLeadNote';
@@ -618,15 +618,22 @@
         attempt.controller.abort();
       }, 15000);
       try {
-        fetch(f.action, {
+        fetch('/.netlify/functions/subscribe-substack', {
           method: 'POST', headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
           body: JSON.stringify({ email: v, consent: 'locals-list-v1', list: metadata.list, source: metadata.source, _subject: metadata._subject }),
           signal: attempt.controller.signal, redirect: 'error'
         }).then(function (r) {
           if (pending !== attempt) return;
-          if (r.ok) finish(attempt, 'Your request was received. Your subscription is not confirmed yet.', true);
-          else if (r.status === 429) finish(attempt, 'Requests are temporarily limited. Please wait a little before trying again. Your email is still here.', false);
-          else finish(attempt, 'We could not confirm receipt. Your request may have arrived. Your email is still here if you want to try again.', false);
+          var parsed = typeof r.json === 'function' ? r.json().catch(function () { return {}; }) : Promise.resolve({});
+          return parsed.then(function (data) {
+            if (pending !== attempt) return;
+            if (r.ok && data && data.subscribed) {
+              try { localStorage.setItem('sl-shore-report-done', '1'); } catch (e) {}
+              finish(attempt, 'Check your email to confirm The Shore Report.', true);
+            } else if (r.ok) finish(attempt, 'Your request was received. Your subscription is not confirmed yet.', true);
+            else if (r.status === 429) finish(attempt, 'Requests are temporarily limited. Please wait a little before trying again. Your email is still here.', false);
+            else finish(attempt, 'We could not confirm receipt. Your request may have arrived. Your email is still here if you want to try again.', false);
+          });
         }).catch(function () {
           finish(attempt, 'We could not confirm receipt. Check your connection before trying again. Your request may have arrived, and your email is still here.', false);
         });
@@ -730,7 +737,15 @@
     }).observe(document.body, { childList: true, subtree: true });
   }
 
-  function init() { build(); if (typeof fetch === 'function') load(); leadBar(); ambient(); scheduleFix(); }
+  function signupPopups() {
+    if (document.querySelector('script[data-sl-src="/signup-popups.js"]')) return;
+    var s = document.createElement('script');
+    s.src = '/signup-popups.js';
+    s.defer = true;
+    s.setAttribute('data-sl-src', '/signup-popups.js');
+    document.body.appendChild(s);
+  }
+  function init() { build(); if (typeof fetch === 'function') load(); leadBar(); signupPopups(); ambient(); scheduleFix(); }
   // Search button, install prompt, newsletter strip and click tracking are not needed for first paint: build them when the browser is idle (at most 2.5 s after the page is ready).
   function later() { (window.requestIdleCallback || function (f) { return setTimeout(f, 800); })(init, { timeout: 2500 }); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', later); else later();
