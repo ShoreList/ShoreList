@@ -208,7 +208,7 @@ const shipBody = `<ul class="tp-short">
 <p class="tp-src">Production and shipping notes come from the published help guidance of our print partners, read November 23, 2026.</p>`;
 
 // ----------------------------------------------------------------- gift guide
-const holidayDelivery = 'Past the Christmas order-by date? Give the ShoreList Gift Card. It arrives by email, with no shipping wait.';
+const holidayDelivery = 'Need a gift with no shipping wait? Give the ShoreList Gift Card. It is delivered instantly by email, ready to forward or print.';
 const giftFaq = [
  [
   "What is a good gift from Wilmington NC?",
@@ -219,7 +219,7 @@ const giftFaq = [
   "The PDF guides are $14 each and the art print files are $12 each, and both download after checkout. Apparel and gear in the shop start above $25."
  ],
  [
-  "Will a gift arrive in time for the holidays?",
+  "Is there a gift that arrives by email?",
   `${holidayDelivery} Shipping and the estimated delivery for your address are shown at checkout, before you pay.`
  ],
  [

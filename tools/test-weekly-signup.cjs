@@ -13,7 +13,7 @@ function fixture(options = {}) {
   const calls = [], events = [], formAttrs = {}, emailAttrs = {}, consentAttrs = {};
   const email = { value: 'reader@example.invalid', readOnly: false, validity: { valid: true }, setAttribute(k, v) { emailAttrs[k] = v; }, removeAttribute(k) { delete emailAttrs[k]; }, focus() { focus = 'email'; } };
   const consent = { checked: true, disabled: false, value: 'shore-report-v1', setAttribute(k, v) { consentAttrs[k] = v; }, removeAttribute(k) { delete consentAttrs[k]; }, focus() { focus = 'consent'; } };
-  const button = { textContent: 'Request free updates', disabled: false };
+  const button = { textContent: 'Get the Shore Report free', disabled: false };
   const message = { textContent: '', focus() { focus = 'message'; } };
   const form = {
     action: 'https://formspree.io/f/xeevzzqd', noValidate: false,
