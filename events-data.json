@@ -30,21 +30,6 @@
    "sched": "Daily during mall hours"
   },
   {
-   "id": "wrightsville-plunge-2027-01-01",
-   "title": "Wrightsville Plunge",
-   "start": "2027-01-01",
-   "end": "2027-01-01",
-   "venue": "Oceanic Pier, 703 S Lumina Ave",
-   "area": "Wrightsville Beach",
-   "cat": "Outdoors",
-   "url": "https://www.wrightsvilleplunge.com/Race/NC/WrightsvilleBeach/Wrightsvilleplunge",
-   "source": "curated",
-   "time": "12:00 PM",
-   "tickets": "Registration $45",
-   "verified": "https://www.wrightsvilleplunge.com/Race/NC/WrightsvilleBeach/Wrightsvilleplunge",
-   "sched": "Noon plunge. Packet pickup Jan 1, 10 a.m. to 1 p.m. Shuttles from Wrightsville Beach Park 10 a.m. to 3 p.m."
-  },
-  {
    "id": "carolina-beach-state-park-trail-half-mar-2027-01-02",
    "title": "Carolina Beach State Park Trail Half Marathon and 5K",
    "start": "2027-01-02",

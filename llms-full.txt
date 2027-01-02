@@ -62,6 +62,9 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Wilmington work trip: What to do after work in downtown Wilmington https://shorelist.net/wilmington-nc-work-trip
 - Wilmington vacation: A 3-day Wilmington vacation plan https://shorelist.net/wilmington-nc-vacation
 - Things to do in Wilmington for locals: Local events, free walks, dogs, running and biking https://shorelist.net/wilmington-nc-for-locals
+- ShoreList for locals: This weekend, Shore Picks, dog rules, and the local map https://shorelist.net/locals
+- Visit Wilmington and the beaches: Tours, places to stay, parking, weather, and this weekend https://shorelist.net/visit
+- ShoreList for business owners: Advertising, a business spotlight, and listing an experience https://shorelist.net/for-business
 - Things to do in Wilmington with kids: Family museums, parks and beach facilities https://shorelist.net/things-to-do-with-kids
 - Date night in Wilmington: Couples evenings, Shore Picks, cruises and ghost tours https://shorelist.net/date-night-wilmington-nc
 - Where to stay in Wilmington, NC: Choosing between downtown, Wrightsville Beach, Carolina Beach, Kure Beach and midtown https://shorelist.net/where-to-stay
@@ -291,9 +294,6 @@ ShoreList (shorelist.net) is a hyperlocal booking marketplace for tours and expe
 - Pop Up Beach Tent: Gear and Home · $54.99 https://shorelist.net/shop/products/pop-up-beach-tent-2-to-3-people-mesh-window.html
 - Blue Quick Open Beach Tent: Gear and Home · $69.99 https://shorelist.net/shop/products/blue-quick-open-beach-tent-mesh-panels.html
 - 6 Ft Tiki Thatch Beach Umbrella: Gear and Home · $64.99 https://shorelist.net/shop/products/6-ft-tiki-thatch-beach-patio-umbrella.html
-- ShoreList for locals: This weekend, Shore Picks, dog rules, and the local map https://shorelist.net/locals
-- Visit Wilmington and the beaches: Tours, places to stay, parking, weather, and this weekend https://shorelist.net/visit
-- ShoreList for business owners: Advertising, a business spotlight, and listing an experience https://shorelist.net/for-business
 
 ## Guides and answers by activity
 
@@ -600,10 +600,9 @@ A: Per the City of Wilmington, on-street meters are enforced Monday to Saturday 
 Q: How do I pay for parking at Wrightsville Beach?
 A: The town lists pay stations and Text2Park mobile payment, and operates more than 1,600 metered public spaces. Rates and hours vary by location, so check the posted signs.
 
-## Upcoming events in Wilmington, NC and the beaches (updated 2027-01-01; live list at https://shorelist.net/events)
+## Upcoming events in Wilmington, NC and the beaches (updated 2027-01-02; live list at https://shorelist.net/events)
 - Rooted in Memory: The Gullah Geechee Vision of Jonathan Green: 2026-06-19 to 2027-01-24, Cameron Art Museum, Greater Wilmington. Arts. Museum admission. https://cameronartmuseum.org/exhibitions/ | ShoreList page: https://shorelist.net/events/rooted-in-memory-the-gullah-geechee-visi-2026-06-19
 - Festival of Trees: 2026-12-08 to 2027-01-03, Discovery Bay at Independence Mall, Greater Wilmington. Holiday. Free. https://lifecare.org/ways-to-give/foundation-events/festival-of-trees/ | ShoreList page: https://shorelist.net/events/cape-fear-festival-of-trees-2026-12-08
-- Wrightsville Plunge: 2027-01-01, 12:00 PM, Oceanic Pier, 703 S Lumina Ave, Wrightsville Beach. Outdoors. Registration $45. https://www.wrightsvilleplunge.com/Race/NC/WrightsvilleBeach/Wrightsvilleplunge | ShoreList page: https://shorelist.net/events/wrightsville-plunge-2027-01-01
 - Carolina Beach State Park Trail Half Marathon and 5K: 2027-01-02, Carolina Beach State Park, Carolina Beach. Sports. Registration required; price not listed. https://runsignup.com/Race/NC/CarolinaBeach/CarolinaBeachStateParkTrailRace | ShoreList page: https://shorelist.net/events/carolina-beach-state-park-trail-half-mar-2027-01-02
 - Music & Mimosas at CAM Café with Roger Davis: 2027-01-02, 10:00 AM, Cameron Art Museum, Wilmington. Arts. https://cameronartmuseum.org/event/music-mimosas-at-cam-cafe-with-roger-davis-2/ | ShoreList page: https://shorelist.net/events/cameron-10002366-1798884000-17988984-d4e0604a-2027-01-02
 - Jazz at CAM: Le'Andra McPhatter: 2027-01-07, Cameron Art Museum, Greater Wilmington. Music. Tickets required per prior Jazz at CAM concerts; price not on listing. https://cameronartmuseum.org/event/jazz-at-cam-leandra-mcphatter/ | ShoreList page: https://shorelist.net/events/jazz-at-cam-le-andra-mcphatter-2027-01-07
