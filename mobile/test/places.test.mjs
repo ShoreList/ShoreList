@@ -50,5 +50,8 @@ test('no dashes or "AI" claims slip into visible app copy', () => {
   const html = readFileSync(new URL('../www/index.html', import.meta.url), 'utf8').replace(/<svg[\s\S]*?<\/svg>/g, '');
   const js = readFileSync(new URL('../www/js/app.js', import.meta.url), 'utf8');
   for (const s of [html, js]) assert.ok(!/[–—]/.test(s), 'en or em dash in copy');
-  assert.equal((js.match(/\bAI\b/g) || []).length, 1, 'only the server label mentions AI');
+  // AI is named only in the on-device label, the opt-in and its setting, and the opt-in names Anthropic.
+  const bare = ['Not AI.', 'answer written by AI?', 'Allow AI answers', 'AI answers'].reduce((t, x) => t.split(x).join(''), js.replace(/^\s*\/\/.*$/gm, ''));
+  assert.doesNotMatch(bare, /\bAI\b/, 'AI named outside the label and opt-in');
+  assert.match(js, /answer written by AI\? Your question would be sent to Anthropic/);
 });

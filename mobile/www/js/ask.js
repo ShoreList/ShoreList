@@ -89,3 +89,16 @@ export function answer(q, { feed, index, now = new Date() } = {}) {
   const lead = kind === 'book' ? 'These can be booked on ShoreList.' : 'Here is what ShoreList lists for that.';
   return { kind, source, text: lead, items };
 }
+
+// The concierge endpoint's answer, checked before it replaces the on-device one.
+// Returns null for anything malformed, so the caller keeps the local answer.
+export function serverAnswer(j, { site = 'https://shorelist.net', known = new Set() } = {}) {
+  if (!j || typeof j.text !== 'string' || !j.text.trim() || typeof j.label !== 'string' || !j.label.trim() || !Array.isArray(j.items)) return null;
+  const items = j.items.filter((i) => i && typeof i.name === 'string').slice(0, 8).map((i) => {
+    const url = typeof i.url === 'string' && i.url.startsWith('/') ? site + i.url
+      : typeof i.website === 'string' && /^https:\/\//.test(i.website) ? i.website : site;
+    const rated = i.rating && i.rating.count > 0 ? `${Number(i.rating.average).toFixed(1)} stars` : '';
+    return { title: i.name, sub: [i.area, rated].filter(Boolean).join(' · '), url, place: known.has(i.id) ? i.id : '' };
+  });
+  return { mode: j.mode === 'ai' ? 'ai' : 'rules', text: j.text.trim(), label: j.label.trim(), items };
+}
