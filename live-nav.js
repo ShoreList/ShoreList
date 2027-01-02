@@ -42,6 +42,8 @@
 
   function addTo(nav) {
     if (!nav || hasLive(nav)) return;
+    var host = nav.closest && nav.closest('nav, header');
+    if (host && host !== nav && hasLive(host)) return;
     var a = link();
     var cta = nav.querySelector('.lx-book, .sl-cta, a[href="/things-to-do"].lx-book');
     if (cta && cta.parentNode === nav) nav.insertBefore(a, cta);
