@@ -1,5 +1,5 @@
 /* Signup sheets stay out of first paint and do not shift page layout. */
-.sl-pop{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center;padding:0;pointer-events:none}
+.sl-pop{position:fixed;inset:0;z-index:1100;display:flex;align-items:flex-end;justify-content:center;padding:0;pointer-events:none}
 .sl-pop[hidden]{display:none}
 .sl-pop-scrim{position:absolute;inset:0;background:rgba(14,31,51,.28);pointer-events:auto}
 .sl-pop-card{position:relative;pointer-events:auto;width:min(440px,100%);max-height:min(52vh,420px);overflow:auto;margin:0;padding:22px 22px 20px;background:#F4F1EA;color:#0E1F33;border-top:1px solid rgba(14,31,51,.12);box-shadow:0 -12px 40px rgba(14,31,51,.16);font-family:"DM Sans",system-ui,sans-serif}
