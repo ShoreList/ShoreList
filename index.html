@@ -87,15 +87,17 @@ body.past-hero .lx-nav{background:var(--sail);border-bottom:0}
 .aud-hub{display:inline-flex;align-items:center;min-height:44px;font-weight:500}
 .quick-launch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-top:12px}
 .quick-launch a{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;background:#0E1F33;color:#F4F1EA;text-decoration:none}
-.quick-launch img{display:block;width:100%;height:100%!important;object-fit:cover}
+.quick-launch picture,.quick-launch img{display:block;width:100%;height:100%}
+.quick-launch img{object-fit:cover}
 .quick-launch a.tile-cover img{object-fit:contain;object-position:center top;background:#0E1F33}
 .quick-launch a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:52%;background:linear-gradient(180deg,rgba(14,31,51,0) 0%,rgba(14,31,51,.65) 100%);pointer-events:none}
 .quick-launch span{position:absolute;left:10px;bottom:10px;z-index:1;font-weight:500;text-shadow:0 1px 8px rgba(14,31,51,.9)}
 .shore-show{padding-bottom:28px}
 .show-stage article{display:grid;gap:14px}
 .show-stage article[hidden]{display:none}
-.show-stage img{display:block;width:100%;height:240px!important;object-fit:cover;background:#d7c7a6}
-.show-stage img[src*="beach-day-field-guide"]{object-fit:contain;object-position:center top;background:#0E1F33}
+.show-stage picture,.show-stage img{display:block;width:100%}
+.show-stage img{height:240px!important;object-fit:cover;background:#d7c7a6;aspect-ratio:4/3}
+.show-stage img[src*="beach-day-field-guide"],.show-stage img[src*="/img/home-tiles/guide-"]{object-fit:contain;object-position:center top;background:#0E1F33}
 .show-stage b{display:block;font-family:'Libre Caslon Display',Georgia,serif;font-weight:400;font-size:1.5rem}
 .show-stage span{display:block;margin:6px 0 10px;color:#304355}
 .show-dots{display:flex;gap:8px;margin-top:12px}
@@ -501,14 +503,14 @@ nav.sl-hdr.shop-nav.sl-directory-header>.sl-tools{margin-left:0}
 </section>
 
 <nav class="quick-launch" aria-label="Quick launch">
-  <a href="/events/this-weekend"><img src="/img/hero/riverwalk-bridge-1080.webp" alt="The Wilmington Riverwalk at sunset with the Memorial Bridge in the distance" width="1080" height="771" loading="lazy" decoding="async"/><span>This weekend</span></a>
-  <a href="/things-to-do"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-walking-tours_640x.webp" alt="A walking tour on a Wilmington street" width="640" height="400" loading="lazy" decoding="async"/><span>Get Tickets</span></a>
-  <a href="/beaches"><img src="/img/hero/rj-beach/dune-path-780.webp" alt="A sand path through the dunes to the ocean" width="780" height="1040" loading="lazy" decoding="async"/><span>Beaches</span></a>
-  <a href="/shore-picks"><img src="/img/hero/rj-beach/fog-pier-780.webp" alt="Looking out from under a wooden pier into fog" width="780" height="1040" loading="lazy" decoding="async"/><span>Shore Picks</span></a>
-  <a href="/shop"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/blue-stripe-reclining-beach-chair-fal_1000x.jpg?width=800" alt="Styled lifestyle photo of the Blue Stripe Reclining Beach Chair on a sandy beach by the ocean" width="800" height="800" loading="lazy" decoding="async"/><span>Shop</span></a>
-  <a class="tile-cover" href="/guides"><img src="/img/guides/beach-day-field-guide.webp" alt="Cover of The Beach Day Field Guide, a ShoreList PDF guide" width="720" height="960" loading="lazy" decoding="async"/><span>Field guides</span></a>
-  <a href="/wilmington-weather"><img src="/img/hero/rj-beach/pier-surf-780.webp" alt="Surf breaking beside a pier, seen from the rail" width="780" height="1040" loading="lazy" decoding="async"/><span>Live conditions</span></a>
-  <a href="/planner"><img src="/img/hero/rj-beach/water-tower-780.webp" alt="The Wrightsville Beach water tower against a clear blue sky" width="780" height="1040" loading="lazy" decoding="async"/><span>Trip planner</span></a>
+  <a href="/events/this-weekend"><picture><source type="image/avif" srcset="/img/home-tiles/riverwalk-360.avif 360w, /img/home-tiles/riverwalk-720.avif 720w" sizes="(min-width:800px) 340px, calc((100vw - 50px) / 2)"/><source type="image/webp" srcset="/img/home-tiles/riverwalk-360.webp 360w, /img/home-tiles/riverwalk-720.webp 720w" sizes="(min-width:800px) 340px, calc((100vw - 50px) / 2)"/><img src="/img/home-tiles/riverwalk-360.webp" alt="The Wilmington Riverwalk at sunset with the Memorial Bridge in the distance" width="360" height="257" loading="lazy" decoding="async" fetchpriority="low"/></picture><span>This weekend</span></a>
+  <a href="/things-to-do"><picture><source type="image/avif" srcset="/img/home-tiles/walking-360.avif 360w, /img/home-tiles/walking-720.avif 720w" sizes="(min-width:800px) 340px, calc((100vw - 50px) / 2)"/><source type="image/webp" srcset="/img/home-tiles/walking-360.webp 360w, /img/home-tiles/walking-720.webp 720w" sizes="(min-width:800px) 340px, calc((100vw - 50px) / 2)"/><img src="/img/home-tiles/walking-360.webp" alt="A walking tour on a Wilmington street" width="360" height="447" loading="lazy" decoding="async" fetchpriority="low"/></picture><span>Get Tickets</span></a>
+  <a href="/beaches"><picture><source type="image/avif" srcset="/img/home-tiles/dune-path-360.avif 360w, /img/home-tiles/dune-path-720.avif 720w" sizes="(min-width:800px) 340px, calc((100vw - 50px) / 2)"/><source type="image/webp" srcset="/img/home-tiles/dune-path-360.webp 360w, /img/home-tiles/dune-path-720.webp 720w" sizes="(min-width:800px) 340px, calc((100vw - 50px) / 2)"/><img src="/img/home-tiles/dune-path-360.webp" alt="A sand path through the dunes to the ocean" width="360" height="480" loading="lazy" decoding="async" fetchpriority="low"/></picture><span>Beaches</span></a>
+  <a href="/shore-picks"><picture><source type="image/avif" srcset="/img/home-tiles/fog-pier-360.avif 360w, /img/home-tiles/fog-pier-720.avif 720w" sizes="(min-width:800px) 340px, calc((100vw - 50px) / 2)"/><source type="image/webp" srcset="/img/home-tiles/fog-pier-360.webp 360w, /img/home-tiles/fog-pier-720.webp 720w" sizes="(min-width:800px) 340px, calc((100vw - 50px) / 2)"/><img src="/img/home-tiles/fog-pier-360.webp" alt="Looking out from under a wooden pier into fog" width="360" height="480" loading="lazy" decoding="async" fetchpriority="low"/></picture><span>Shore Picks</span></a>
+  <a href="/shop"><picture><source type="image/avif" srcset="/img/home-tiles/chair-360.avif 360w, /img/home-tiles/chair-720.avif 720w" sizes="(min-width:800px) 340px, calc((100vw - 50px) / 2)"/><source type="image/webp" srcset="/img/home-tiles/chair-360.webp 360w, /img/home-tiles/chair-720.webp 720w" sizes="(min-width:800px) 340px, calc((100vw - 50px) / 2)"/><img src="/img/home-tiles/chair-360.webp" alt="Styled lifestyle photo of the Blue Stripe Reclining Beach Chair on a sandy beach by the ocean" width="360" height="360" loading="lazy" decoding="async" fetchpriority="low"/></picture><span>Shop</span></a>
+  <a class="tile-cover" href="/guides"><picture><source type="image/avif" srcset="/img/home-tiles/guide-360.avif 360w, /img/home-tiles/guide-720.avif 720w" sizes="(min-width:800px) 340px, calc((100vw - 50px) / 2)"/><source type="image/webp" srcset="/img/home-tiles/guide-360.webp 360w, /img/home-tiles/guide-720.webp 720w" sizes="(min-width:800px) 340px, calc((100vw - 50px) / 2)"/><img src="/img/home-tiles/guide-360.webp" alt="Cover of The Beach Day Field Guide, a ShoreList PDF guide" width="360" height="466" loading="lazy" decoding="async" fetchpriority="low"/></picture><span>Field guides</span></a>
+  <a href="/wilmington-weather"><picture><source type="image/avif" srcset="/img/home-tiles/pier-surf-360.avif 360w, /img/home-tiles/pier-surf-720.avif 720w" sizes="(min-width:800px) 340px, calc((100vw - 50px) / 2)"/><source type="image/webp" srcset="/img/home-tiles/pier-surf-360.webp 360w, /img/home-tiles/pier-surf-720.webp 720w" sizes="(min-width:800px) 340px, calc((100vw - 50px) / 2)"/><img src="/img/home-tiles/pier-surf-360.webp" alt="Surf breaking beside a pier, seen from the rail" width="360" height="480" loading="lazy" decoding="async" fetchpriority="low"/></picture><span>Live conditions</span></a>
+  <a href="/planner"><picture><source type="image/avif" srcset="/img/home-tiles/water-tower-360.avif 360w, /img/home-tiles/water-tower-720.avif 720w" sizes="(min-width:800px) 340px, calc((100vw - 50px) / 2)"/><source type="image/webp" srcset="/img/home-tiles/water-tower-360.webp 360w, /img/home-tiles/water-tower-720.webp 720w" sizes="(min-width:800px) 340px, calc((100vw - 50px) / 2)"/><img src="/img/home-tiles/water-tower-360.webp" alt="The Wrightsville Beach water tower against a clear blue sky" width="360" height="480" loading="lazy" decoding="async" fetchpriority="low"/></picture><span>Trip planner</span></a>
 </nav>
 
 <section class="shore-show" id="shore-showcase" aria-labelledby="show-h" aria-roledescription="carousel">
@@ -516,27 +518,27 @@ nav.sl-hdr.shop-nav.sl-directory-header>.sl-tools{margin-left:0}
   <h2 id="show-h">What's on and what to book</h2>
   <div class="show-stage">
     <article data-show-slide>
-      <img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-walking-tours_640x.webp" alt="A walking tour on a Wilmington street" width="640" height="400" loading="lazy" decoding="async"/>
+      <picture><source type="image/avif" srcset="/img/home-tiles/walking-360.avif 360w, /img/home-tiles/walking-720.avif 720w" sizes="(min-width:800px) 52vw, 92vw"/><source type="image/webp" srcset="/img/home-tiles/walking-360.webp 360w, /img/home-tiles/walking-720.webp 720w" sizes="(min-width:800px) 52vw, 92vw"/><img src="/img/home-tiles/walking-720.webp" alt="A walking tour on a Wilmington street" width="720" height="894" loading="lazy" decoding="async" fetchpriority="low"/></picture>
       <div><b>Walking tours</b><span>Historic district walks can be booked on ShoreList today.</span><a class="show-cta" href="/things-to-do/walking-tours">Book a walk</a></div>
     </article>
     <article data-show-slide hidden>
-      <img src="/img/hero/riverwalk-bridge-1080.webp" alt="The Wilmington Riverwalk at sunset with the Memorial Bridge in the distance" width="1080" height="771" loading="lazy" decoding="async"/>
+      <picture><source type="image/avif" srcset="/img/home-tiles/riverwalk-360.avif 360w, /img/home-tiles/riverwalk-720.avif 720w" sizes="(min-width:800px) 52vw, 92vw"/><source type="image/webp" srcset="/img/home-tiles/riverwalk-360.webp 360w, /img/home-tiles/riverwalk-720.webp 720w" sizes="(min-width:800px) 52vw, 92vw"/><img src="/img/home-tiles/riverwalk-720.webp" alt="The Wilmington Riverwalk at sunset with the Memorial Bridge in the distance" width="720" height="514" loading="lazy" decoding="async" fetchpriority="low"/></picture>
       <div><b>Tours and tickets</b><span>See what can be booked, and what stays on the operator page.</span><a class="show-cta" href="/things-to-do">Get tickets</a></div>
     </article>
     <article data-show-slide hidden>
-      <img src="/img/shop/shorelist-gift-card-960-98a92fb2.webp" alt="The ShoreList Gift Card: waves under a peach and lavender sky with seabirds" width="960" height="605" loading="lazy" decoding="async"/>
+      <picture><source type="image/avif" srcset="/img/home-tiles/gift-card-360.avif 360w, /img/home-tiles/gift-card-720.avif 720w" sizes="(min-width:800px) 52vw, 92vw"/><source type="image/webp" srcset="/img/home-tiles/gift-card-360.webp 360w, /img/home-tiles/gift-card-720.webp 720w" sizes="(min-width:800px) 52vw, 92vw"/><img src="/img/home-tiles/gift-card-720.webp" alt="The ShoreList Gift Card: waves under a peach and lavender sky with seabirds" width="720" height="454" loading="lazy" decoding="async" fetchpriority="low"/></picture>
       <div><b>Gift cards</b><span>A ShoreList gift card arrives by email. Amounts start at $25.</span><a class="show-cta" href="/shop#gift-card">Send a gift card</a></div>
     </article>
     <article data-show-slide hidden>
-      <img src="/img/guides/beach-day-field-guide.webp" alt="Cover of The Beach Day Field Guide, a ShoreList PDF guide" width="720" height="960" loading="lazy" decoding="async"/>
+      <picture><source type="image/avif" srcset="/img/home-tiles/guide-360.avif 360w, /img/home-tiles/guide-720.avif 720w" sizes="(min-width:800px) 52vw, 92vw"/><source type="image/webp" srcset="/img/home-tiles/guide-360.webp 360w, /img/home-tiles/guide-720.webp 720w" sizes="(min-width:800px) 52vw, 92vw"/><img src="/img/home-tiles/guide-720.webp" alt="Cover of The Beach Day Field Guide, a ShoreList PDF guide" width="720" height="932" loading="lazy" decoding="async" fetchpriority="low"/></picture>
       <div><b>Field guides</b><span>Beach days, a three-day trip, and other PDF guides. $14 each, or any 3 for $35.</span><a class="show-cta" href="/guides">Buy a field guide</a></div>
     </article>
     <article data-show-slide hidden>
-      <img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/blue-stripe-reclining-beach-chair-fal_1000x.jpg?width=960" alt="Styled lifestyle photo of the Blue Stripe Reclining Beach Chair on a sandy beach by the ocean" width="960" height="960" loading="lazy" decoding="async"/>
+      <picture><source type="image/avif" srcset="/img/home-tiles/chair-360.avif 360w, /img/home-tiles/chair-720.avif 720w" sizes="(min-width:800px) 52vw, 92vw"/><source type="image/webp" srcset="/img/home-tiles/chair-360.webp 360w, /img/home-tiles/chair-720.webp 720w" sizes="(min-width:800px) 52vw, 92vw"/><img src="/img/home-tiles/chair-720.webp" alt="Styled lifestyle photo of the Blue Stripe Reclining Beach Chair on a sandy beach by the ocean" width="720" height="720" loading="lazy" decoding="async" fetchpriority="low"/></picture>
       <div><b>Shop edit</b><span>Coastal pieces, prints, and beach gear. Prices match the shop.</span><a class="show-cta" href="/shop">Shop the coastal edit</a></div>
     </article>
     <article data-show-slide hidden>
-      <img src="/img/hero/rj-beach/water-tower-1170.webp" alt="The Wrightsville Beach water tower against a clear blue sky" width="1170" height="1560" loading="lazy" decoding="async"/>
+      <picture><source type="image/avif" srcset="/img/home-tiles/water-tower-360.avif 360w, /img/home-tiles/water-tower-720.avif 720w" sizes="(min-width:800px) 52vw, 92vw"/><source type="image/webp" srcset="/img/home-tiles/water-tower-360.webp 360w, /img/home-tiles/water-tower-720.webp 720w" sizes="(min-width:800px) 52vw, 92vw"/><img src="/img/home-tiles/water-tower-720.webp" alt="The Wrightsville Beach water tower against a clear blue sky" width="720" height="960" loading="lazy" decoding="async" fetchpriority="low"/></picture>
       <div><b>Advertise</b><span>Reach people already planning a day in Wilmington and the beaches.</span><a class="show-cta" href="/advertise">Advertise with us</a></div>
     </article>
   </div>

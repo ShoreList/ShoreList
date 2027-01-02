@@ -58,15 +58,17 @@ body.past-hero .lx-nav{background:var(--sail);border-bottom:0}
 .aud-hub{display:inline-flex;align-items:center;min-height:44px;font-weight:500}
 .quick-launch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-top:12px}
 .quick-launch a{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;background:#0E1F33;color:#F4F1EA;text-decoration:none}
-.quick-launch img{display:block;width:100%;height:100%!important;object-fit:cover}
+.quick-launch picture,.quick-launch img{display:block;width:100%;height:100%}
+.quick-launch img{object-fit:cover}
 .quick-launch a.tile-cover img{object-fit:contain;object-position:center top;background:#0E1F33}
 .quick-launch a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:52%;background:linear-gradient(180deg,rgba(14,31,51,0) 0%,rgba(14,31,51,.65) 100%);pointer-events:none}
 .quick-launch span{position:absolute;left:10px;bottom:10px;z-index:1;font-weight:500;text-shadow:0 1px 8px rgba(14,31,51,.9)}
 .shore-show{padding-bottom:28px}
 .show-stage article{display:grid;gap:14px}
 .show-stage article[hidden]{display:none}
-.show-stage img{display:block;width:100%;height:240px!important;object-fit:cover;background:#d7c7a6}
-.show-stage img[src*="beach-day-field-guide"]{object-fit:contain;object-position:center top;background:#0E1F33}
+.show-stage picture,.show-stage img{display:block;width:100%}
+.show-stage img{height:240px!important;object-fit:cover;background:#d7c7a6;aspect-ratio:4/3}
+.show-stage img[src*="beach-day-field-guide"],.show-stage img[src*="/img/home-tiles/guide-"]{object-fit:contain;object-position:center top;background:#0E1F33}
 .show-stage b{display:block;font-family:'Libre Caslon Display',Georgia,serif;font-weight:400;font-size:1.5rem}
 .show-stage span{display:block;margin:6px 0 10px;color:#304355}
 .show-dots{display:flex;gap:8px;margin-top:12px}
