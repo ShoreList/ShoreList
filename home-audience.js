@@ -14,7 +14,10 @@
     }
   }
   for (var t = 0; t < tabs.length; t++) {
-    tabs[t].addEventListener('click', function () { show(this.getAttribute('data-audience')); });
+    tabs[t].addEventListener('click', function () {
+      show(this.getAttribute('data-audience'));
+      try { if (typeof window.gtag === 'function') window.gtag('event', 'switcher_tab', { tab: this.getAttribute('data-audience'), page_path: location.pathname }); } catch (e) {}
+    });
     tabs[t].addEventListener('keydown', function (event) {
       var key = event.key;
       if (key !== 'ArrowRight' && key !== 'ArrowLeft' && key !== 'Home' && key !== 'End') return;

@@ -39,6 +39,12 @@
     } else if (a.classList && (a.classList.contains('btn') || a.classList.contains('cta') || a.classList.contains('buy'))) {
       track('cta_click', { link_text: label(a), link_url: href.slice(0, 120), page_path: page });
     }
+    if (a.classList && a.classList.contains('kp-card')) {
+      track('keep_planning_click', { link_text: label(a), link_url: href.slice(0, 120), page_path: page });
+    }
+    if (a.getAttribute && a.getAttribute('data-audience')) {
+      track('switcher_tab', { tab: a.getAttribute('data-audience'), page_path: page });
+    }
   }, true);
   document.addEventListener('submit', function (e) {
     var f = e.target; if (!f || f.tagName !== 'FORM' || f.id === 'dropForm' || f.getAttribute('data-sl-lead-managed') === 'true') return;
@@ -48,6 +54,8 @@
     if (e.target && e.target.id === 'dropForm') track('generate_lead', { form_id: 'dropForm', page_path: location.pathname });
   });
   (function () {
+    if (window.__slScrollDepth) return;
+    window.__slScrollDepth = 1;
     var marks = [25, 50, 75, 90], seen = {};
     function onScroll() {
       var d = document.documentElement, max = d.scrollHeight - innerHeight; if (max <= 0) return;

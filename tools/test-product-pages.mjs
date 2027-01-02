@@ -444,6 +444,11 @@ for (const s of longs.filter((t) => t.trim().length >= 180)) {
   const out = fitLine(s);
   if (out.length > 180 || !/(?:[.!?]["')\]\u201d\u2019]?|\u2026)$/.test(out)) bad(`fitLine left a line over 180 characters or without an end: ${out.length} ${out.slice(-40)}`);
 }
+for (const f of fs.readdirSync('shop/products').filter((x) => x.endsWith('.html'))) {
+  const page = fs.readFileSync(`shop/products/${f}`, 'utf8');
+  if (/Lookbook image created with AI|Returns depend on the maker|\bAI\b/.test(page)) bad(`${f}: customer copy still says AI or the old returns line`);
+  if (!page.includes('href="/shop-gallery.css"') || !page.includes('src="/shop-gallery.js"')) bad(`${f}: gallery stylesheet or script missing`);
+}
 if (fails.length) {
   console.error(fails.join('\n'));
   process.exit(1);
