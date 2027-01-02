@@ -9,6 +9,8 @@ const plus = fs.readFileSync(path.join(__dirname, '..', 'shore-plus.js'), 'utf8'
 
 test('popup script stays off checkout paths and loads from shore-plus after idle', () => {
   assert.match(source, /success\|guide-success\|goods-success/);
+  assert.match(source, /checkout\|\\\/cart\\b\|\\\/bag\\b/);
+  assert.match(source, /dialog\[open\]/);
   assert.match(source, /path === '\/shop'/);
   assert.match(source, /subscribe-substack/);
   assert.match(source, /subscribe-shop/);

@@ -6,7 +6,7 @@
 
   var path = (location.pathname || '/').replace(/\.html$/, '').replace(/\/$/, '') || '/';
   if (/^\/(dashboard|success|guide-success|goods-success|offline|404|legal)/.test(path)) return;
-  if (/checkout|\/cart\b/.test(path)) return;
+  if (/checkout|\/cart\b|\/bag\b/.test(path)) return;
 
   var shop = path === '/shop' || path.indexOf('/shop/') === 0;
   var KEY_DONE = shop ? 'sl-shop-welcome-done' : 'sl-shore-report-done';
@@ -163,6 +163,10 @@
     var opened = false;
     function maybe() {
       if (opened) return;
+      if (document.querySelector('dialog[open]')) {
+        setTimeout(maybe, 1200);
+        return;
+      }
       opened = true;
       open(root);
     }
