@@ -25,6 +25,8 @@ jobs:
       - run: node tools/test-operators.mjs
       - run: node --test tools/test-waitlist-signups.mjs
       - run: node --test tools/test-weekly-signup.cjs
+      - run: node --test tools/test-subscribe-functions.cjs
+      - run: node --test tools/test-signup-popups.cjs
       - run: node --test tools/test-business-inquiry.cjs
       - run: node --test tools/test-business-visibility.mjs
       - run: node --test tools/test-locals-signup.cjs

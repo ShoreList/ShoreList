@@ -39,8 +39,20 @@
           gtag('event', 'weekly_signup_request_accepted', { form: 'shore_report_request' });
         }
       } catch (ignored) {}
+      try { localStorage.setItem('sl-shore-report-done', '1'); } catch (ignored) {}
     }
     say(text, true);
+  }
+
+  function readResult(response) {
+    if (!response || typeof response.json !== 'function') {
+      return Promise.resolve({ ok: !!(response && response.ok), subscribed: false });
+    }
+    return response.json().then(function (data) {
+      return { ok: !!(response.ok && data && data.ok !== false), subscribed: !!(data && data.subscribed) };
+    }).catch(function () {
+      return { ok: !!response.ok, subscribed: false };
+    });
   }
 
   /* The native POST form stays usable when this enhancement is unavailable. */
@@ -81,7 +93,7 @@
       attempt.controller.abort();
     }, 15000);
     try {
-      fetch(form.action, {
+      fetch('/.netlify/functions/subscribe-substack', {
         method: 'POST',
         headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -95,13 +107,18 @@
         redirect: 'error'
       }).then(function (response) {
         if (pending !== attempt) return;
-        if (response.ok) {
-          finish(attempt, 'Your request was received. Your subscription is not confirmed yet.', true);
-        } else if (response.status === 429) {
-          finish(attempt, 'Requests are temporarily limited. Please wait a little before trying again. Your email is still here.', false);
-        } else {
-          finish(attempt, 'We could not confirm receipt. Your request may have arrived. Your email is still here if you want to try again.', false);
-        }
+        return readResult(response).then(function (result) {
+          if (pending !== attempt) return;
+          if (result.ok && result.subscribed) {
+            finish(attempt, 'Check your email to confirm The Shore Report.', true);
+          } else if (result.ok) {
+            finish(attempt, 'Your request was received. Your subscription is not confirmed yet.', true);
+          } else if (response.status === 429) {
+            finish(attempt, 'Requests are temporarily limited. Please wait a little before trying again. Your email is still here.', false);
+          } else {
+            finish(attempt, 'We could not confirm receipt. Your request may have arrived. Your email is still here if you want to try again.', false);
+          }
+        });
       }).catch(function () {
         finish(attempt, 'We could not confirm receipt. Check your connection before trying again. Your request may have arrived, and your email is still here.', false);
       });
