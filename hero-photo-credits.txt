@@ -26,9 +26,9 @@ wb-golden homepage  /img/hero/wb-golden-{780,1280,1920,2560}.{avif,webp}, /img/h
 769 S Lumina Ave, Wrightsville Beach, NC. Sunny daytime beach with deep blue sky, sun on the sand, bright Atlantic water, and the Wrightsville Beach fishing pier. Source 4032x3024. Desktop crop is a 16:9 slice that keeps sky, sand, water, and the pier. Mobile crop is a vertical slice of the same photo. Unsplash License allows commercial use and does not require visible attribution.
 
 Homepage hero video (index.html), updated 2027-01-02
-atlantic-aerial  /media/hero/atlantic-aerial-{720,1080}.{webm,mp4}, posters /img/hero/atlantic-aerial-poster-{780,1920}.webp, og /img/hero/atlantic-aerial-og-1200.jpg
-Trek_Jason  Pixabay Content License  https://pixabay.com/videos/aerial-view-drone-coastline-beach-184011/
-License text: https://pixabay.com/service/license-summary/  Free to use, commercial use allowed, attribution not required, modification allowed. Do not sell unaltered copies or use as a trademark.
-The source page titles the clip Outer Banks Coastal Aerial Video. The homepage does not call this footage Wrightsville Beach, Masonboro, or Johnnie Mercer's Pier. Trimmed to 12 seconds and re-encoded from the 3840x2160 source to 1920x1080 and 1280x720, WebM VP9 and H.264 MP4, no audio, with a light contrast and saturation grade.
+atlantic-surf  /media/hero/atlantic-surf-1080.{webm,mp4}, /media/hero/atlantic-surf-portrait.{webm,mp4}, posters /img/hero/atlantic-surf-poster-{780,1080,1920}.webp, og /img/hero/atlantic-surf-og-1200.jpg
+Anthony Rahayel  Pexels License  https://www.pexels.com/video/a-beach-with-waves-and-a-pier-in-the-distance-28162470/
+License text: https://www.pexels.com/license/  Free to use, commercial use allowed, attribution not required, modification allowed. Do not sell unaltered copies or imply endorsement.
+The source page titles the clip A beach with waves and a pier in the distance and does not name the beach. The downloaded file carries camera coordinates near Deerfield Beach, Florida. The homepage does not call this footage Wrightsville Beach, Masonboro, Carolina Beach, or Johnnie Mercer's Pier. Re-encoded from the 3840x2160 source to a 1920x1080 desktop loop and a 1080x1920 mobile crop, WebM VP9 and H.264 MP4, no audio, with a light contrast and saturation grade.
 wb-golden remains on the homepage as a full-bleed image break and is still the Wrightsville Beach pier photo credited above.
 Banks Channel image break uses wb-banks, credited above as Banks Channel (24123830773).jpg, Gerry Dincher, CC BY-SA 2.0.

@@ -19,14 +19,15 @@ body.past-hero .lx-nav{background:var(--sail);border-bottom:0}
 
 .lux-hero{position:relative;height:100svh;min-height:100svh;overflow:hidden;background:#8fb4c4}
 .hero-media{position:absolute;inset:-4% 0;will-change:transform}
-.hero-photo,.hero-video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:48% 46%}
+.hero-photo,.hero-video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:58% 62%}
 .hero-video{opacity:0;transition:opacity .6s ease}
 .hero-video.is-on{opacity:1}
-.lux-copy{position:absolute;left:16px;right:auto;bottom:18px;z-index:2;padding:16px 16px 14px;max-width:min(36rem,calc(100% - 32px));color:var(--navy);background:rgba(244,241,234,.84);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);will-change:transform}
-.lux-eye{margin:0 0 14px;font:500 .72rem/1.3 'DM Sans',system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--navy)}
-.lux-hero h1{margin:0 0 14px;font-family:'Libre Caslon Display',Georgia,serif;font-weight:400;font-size:clamp(2.7rem,11vw,5.6rem);line-height:.92;letter-spacing:.012em;color:var(--navy)}
-.lux-sub{margin:0 0 22px;max-width:28rem;color:#24384a;font-size:1.05rem;line-height:1.5}
-.lux-cta{margin:0 0 18px}
+.lux-copy{position:absolute;left:16px;right:auto;bottom:16px;z-index:2;padding:0;max-width:min(22rem,calc(100% - 32px));color:var(--navy);background:transparent;will-change:transform}
+.lux-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;z-index:1;pointer-events:none;background:linear-gradient(to top,rgba(244,241,234,.78) 0%,rgba(244,241,234,.42) 42%,rgba(244,241,234,0) 100%)}
+.lux-eye{margin:0 0 6px;font:500 .68rem/1.3 'DM Sans',system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--navy)}
+.lux-hero h1{margin:0 0 6px;font-family:'Libre Caslon Display',Georgia,serif;font-weight:400;font-size:clamp(2.05rem,8.4vw,2.55rem);line-height:.94;letter-spacing:.012em;color:var(--navy)}
+.lux-sub{margin:0 0 10px;max-width:22rem;color:var(--navy);font-size:.95rem;line-height:1.4}
+.lux-cta{margin:0 0 10px}
 .lux-cta a,.btn-shop{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;background:var(--navy);color:var(--sail);text-decoration:none;font-weight:500;letter-spacing:.04em}
 .hero-hud{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px 12px;max-width:100%;min-height:44px;padding:10px 14px;border:1px solid rgba(244,241,234,.7);background:rgba(244,241,234,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);text-decoration:none;color:var(--navy)}
 .hero-hud .hud-live{display:inline-flex;align-items:center;gap:8px;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase}
@@ -133,8 +134,12 @@ body.past-hero .lx-nav{background:var(--sail);border-bottom:0}
 @media(min-width:800px){
   .lx-nav{padding:12px 40px}
   .lux-hero{height:100vh;min-height:100vh;height:100svh;min-height:100svh}
-  .hero-photo,.hero-video{object-position:46% 44%}
-  .lux-copy{left:40px;bottom:36px;padding:20px 22px 18px}
+  .hero-photo,.hero-video{object-position:62% 58%}
+  .lux-copy{left:40px;bottom:32px;padding:14px 16px 12px;max-width:28rem;background:rgba(244,241,234,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .lux-hero h1{font-size:clamp(3.1rem,5.4vw,4.6rem);margin-bottom:10px}
+  .lux-eye{margin-bottom:10px}
+  .lux-sub{margin-bottom:14px;font-size:1.02rem}
+  .lux-cta{margin-bottom:12px}
   .spread,.band{padding:88px 40px}
   .feature{grid-template-columns:1.15fr .85fr;gap:36px;align-items:start}
   .feature-hero img{min-height:520px}
@@ -148,10 +153,12 @@ body.past-hero .lx-nav{background:var(--sail);border-bottom:0}
   .lx-foot-grid{grid-template-columns:1.4fr repeat(4,1fr)}
 }
 @media(max-width:799px){
-  .hero-photo,.hero-video{object-position:34% 42%}
-  .hero-hud{min-height:68px;width:min(100%,340px)}
-  .hero-hud .hud-cell{min-width:5.6rem}
-  .lux-hero h1{font-size:clamp(2.55rem,12vw,3.4rem)}
+  .hero-photo,.hero-video{object-position:50% 68%}
+  .hero-hud{min-height:44px;width:auto;max-width:100%;padding:8px 10px;gap:6px 10px;background:rgba(244,241,234,.72)}
+  .hero-hud .hud-cell{min-width:0}
+  .lux-hero h1{font-size:clamp(2.05rem,8.6vw,2.45rem);text-shadow:0 1px 0 rgba(244,241,234,.55)}
+  .lux-copy{max-width:min(20.5rem,calc(100% - 32px));bottom:14px}
+  .lux-eye,.lux-sub{color:var(--navy);text-shadow:0 1px 0 rgba(244,241,234,.85)}
   .home-lead button{width:100%}
   .lx-foot{padding:28px 20px 16px}
   .lx-foot-grid{grid-template-columns:1fr 1fr;gap:20px 16px}
