@@ -1,0 +1,22 @@
+ShoreList is the local guide to the Wilmington, North Carolina coast, made by people who live here.
+
+TODAY ON THE COAST
+Open the app to the day's sunrise and sunset, then everything happening today and later this week: holiday lights, museum nights, theatre, live music and more, each with its times and place.
+
+EXPLORE
+Landmarks, beaches, events and the ShoreList shop in one place. Search or simply ask, in words or out loud, for things like "a rainy day idea for kids" or "a walking tour tonight", and ShoreList answers from real local listings. Optional AI answers, written by Claude from Anthropic, are only sent when you turn them on.
+
+THE LIST
+Wrightsville, Carolina and Kure beaches, tours and things to do, ranked by the people who have been there. A review counts as a verified visit when it comes from a ShoreList booking.
+
+BOOK LOCAL TOURS
+Pick a date, a time and your party size, and pay securely with Stripe. History and architecture walks, happy hour and speakeasy tours, candlelight holiday tours and Carolina Beach mural and dive bar tours, hosted by local guides.
+
+TRIPS
+Your upcoming tours with the meeting time and place, one tap to add them to your calendar, and the places you have saved.
+
+ON YOUR HOME SCREEN AND WRIST
+Home Screen widgets show today's sunset and what is on, and the Wear OS app keeps the coast a glance away on your watch.
+
+PRIVATE BY DESIGN
+No ads, no ad tracking and no third-party analytics. Browsing, saving and asking need no account, and your saved places stay on your phone. Signing in is only used to post reviews, and you can delete your account in the app at any time.

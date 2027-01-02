@@ -1,0 +1,71 @@
+# ShoreList app releases. Run from mobile/ by .github/workflows/mobile-release.yml,
+# which supplies every key from GitHub secrets. Nothing here submits for review:
+# the final Submit is pressed by the account holder in App Store Connect / Play Console.
+
+platform :ios do
+  def asc_key
+    app_store_connect_api_key(
+      key_id: ENV.fetch("ASC_KEY_ID"),
+      issuer_id: ENV.fetch("ASC_ISSUER_ID"),
+      key_filepath: ENV.fetch("ASC_KEY_PATH")
+    )
+  end
+
+  desc "Signed build of the iPhone, iPad, widget and Watch app, uploaded to TestFlight"
+  lane :beta do
+    asc_key
+    setup_ci
+    auth = "-allowProvisioningUpdates -authenticationKeyPath #{ENV['ASC_KEY_PATH']} " \
+           "-authenticationKeyID #{ENV['ASC_KEY_ID']} -authenticationKeyIssuerID #{ENV['ASC_ISSUER_ID']}"
+    build_app(
+      project: "ios/App/App.xcodeproj",
+      scheme: "App",
+      configuration: "Release",
+      export_method: "app-store",
+      xcargs: "#{auth} CODE_SIGN_STYLE=Automatic CURRENT_PROJECT_VERSION=#{ENV.fetch('SHORE_BUILD')}",
+      export_xcargs: auth,
+      output_directory: "build/ipa"
+    )
+    upload_to_testflight(skip_waiting_for_build_processing: true)
+  end
+
+  desc "Listing text and screenshots to App Store Connect (no binary, no submission)"
+  lane :listing do
+    asc_key
+    deliver(
+      skip_binary_upload: true,
+      metadata_path: "fastlane/metadata/ios",
+      screenshots_path: "fastlane/screenshots",
+      overwrite_screenshots: true,
+      submit_for_review: false,
+      automatic_release: false,
+      force: true,
+      run_precheck_before_submit: false
+    )
+  end
+end
+
+platform :android do
+  def play(track, aab)
+    supply(
+      track: track,
+      release_status: "draft",
+      aab: aab,
+      json_key_data: ENV.fetch("PLAY_JSON_KEY"),
+      metadata_path: "fastlane/metadata/android",
+      skip_upload_metadata: track.start_with?("wear"),
+      skip_upload_images: true,
+      skip_upload_screenshots: true
+    )
+  end
+
+  desc "Signed phone bundle as a draft on Play's internal testing track"
+  lane :internal do
+    play("internal", "android/app/build/outputs/bundle/release/app-release.aab")
+  end
+
+  desc "Signed Wear OS bundle on Play's Wear OS internal track (needs the Wear OS form factor added in Play Console)"
+  lane :wear do
+    play("wear:internal", "android/wear/build/outputs/bundle/release/wear-release.aab")
+  end
+end

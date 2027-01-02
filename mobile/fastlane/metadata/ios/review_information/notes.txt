@@ -1,0 +1,5 @@
+No account is needed to browse, save places or ask questions.
+Sign in with Apple is only used to write a review or see your own reviews (You tab). Account deletion: You > Delete account.
+Reviews can be reported from any review; reporting also hides that reviewer for you (You > Hidden reviewers).
+Booking a tour opens Stripe Checkout for a real local tour operator. Please do not complete a payment; the booking screen and checkout page can be reviewed without paying.
+Tour and beach links on shorelist.net open the matching screen in the app.
