@@ -74,7 +74,7 @@ ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(
 ${body}
 </div>
 </main>
-<footer class="ev-foot"><div>&copy; 2026 ShoreList LLC</div><div><a href="/things-to-do">Things to do</a><a href="/events">Events</a><a href="/legal">Privacy &amp; Terms</a></div></footer>
+<footer class="ev-foot"><div>&copy; 2027 ShoreList LLC</div><div><a href="/things-to-do">Things to do</a><a href="/events">Events</a><a href="/legal">Privacy &amp; Terms</a></div></footer>
 </body>
 </html>`;
 }

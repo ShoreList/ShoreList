@@ -247,6 +247,22 @@ for (const f of fs.readdirSync('.').filter((x) => /\.(js|mjs|html|css)$/.test(x)
   const sw = fs.readFileSync('sw.js', 'utf8');
   if (!/const VERSION = 'sl-build';/.test(sw)) bad('sw.js: VERSION must stay sl-build; Netlify stamps the deploy commit');
 }
+// Footer copyright year must match the current year in Wilmington, and the Netlify build must stamp it.
+{
+  const { copyrightYear, copyrightYears } = await import('./stamp-copyright-year.mjs');
+  const year = copyrightYear();
+  const stamp = fs.readFileSync('tools/stamp-sw-version.mjs', 'utf8');
+  const netlify = fs.readFileSync('netlify.toml', 'utf8');
+  if (!stamp.includes('stamp-copyright-year.mjs')) bad('tools/stamp-sw-version.mjs: Netlify build must stamp the copyright year');
+  if (!/command\s*=\s*"node tools\/stamp-sw-version\.mjs"/.test(netlify)) bad('netlify.toml: build command must stay node tools/stamp-sw-version.mjs');
+  for (const f of htmlFiles) {
+    const h = fs.readFileSync(f, 'utf8');
+    const years = copyrightYears(h);
+    for (const found of years) if (found !== year) bad(`${f}: copyright year ${found} is not ${year}`);
+    if (h.includes('Book a downtown walking tour') && /kp-card[^>]*>\s*<img[^>]+dune-path/.test(h)) bad(`${f}: walking tour card uses a dune path photo`);
+    if (h.includes('This weekend in Wilmington') && /kp-card[^>]*>\s*<img[^>]+pier-surf/.test(h)) bad(`${f}: weekend card uses a surf photo`);
+  }
+}
 try { const { execFileSync } = await import('node:child_process'); execFileSync('node', ['tools/inline-home-css.mjs', '--check'], { stdio: 'pipe' }); } catch (e) { bad('index.html: inlined homepage CSS is out of date (run node tools/inline-home-css.mjs)'); }
 // content guard: no political slogans or lookalike phrasing anywhere in shipped site files (ShoreList is a local coastal shop)
 {

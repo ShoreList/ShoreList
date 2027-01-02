@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
+import { stampTree } from './stamp-copyright-year.mjs';
 
 export const PLACEHOLDER = 'sl-build';
 const VERSION_RE = /const VERSION = '[^']*';/;
@@ -38,4 +39,6 @@ const isMain = process.argv[1] && import.meta.url === pathToFileURL(process.argv
 if (isMain) {
   const version = stampFile('sw.js', cacheVersion());
   console.log('sw.js VERSION ' + version);
+  const copyright = stampTree('.');
+  console.log('copyright year ' + copyright.year + ' stamped in ' + copyright.changed + ' files');
 }
