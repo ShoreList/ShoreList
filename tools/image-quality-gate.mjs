@@ -75,6 +75,9 @@ const dog = fs.readFileSync(path.join(root, 'dog-friendly-wilmington.html'), 'ut
 if (!dog.includes('/img/hero/rj-beach/lifeguard-tall-1170.webp')) fail('dog guide phone hero is not the sunlit lifeguard photo');
 if (/dog-hero-poster|dog-hero-1080x1920|Phone view:/.test(dog)) fail('dog guide still uses the hazy dawn loop or screen-size caption');
 if (!dog.includes('Photo: RJ Brideau / ShoreList')) fail('dog guide is missing the photo credit');
+if (!/\.hero::after\{[^}]*rgba\(14,31,51,0\) 60%/.test(dog)) {
+  fail('dog guide hero overlay must leave the top 60% of the photo at full brightness');
+}
 
 const HERO_MIN_LUMINANCE = 0.28;
 const HERO_MIN_CONTRAST = 4.8;
@@ -176,6 +179,62 @@ for (const [label, rel] of heroMedia) {
   if (m.mean < HERO_MIN_LUMINANCE) fail(label + ' mean luminance ' + m.mean.toFixed(3) + ' is below ' + HERO_MIN_LUMINANCE);
   if (m.contrast < HERO_MIN_CONTRAST) fail(label + ' contrast ' + m.contrast.toFixed(2) + ' is below ' + HERO_MIN_CONTRAST);
   if (m.sat < HERO_MIN_SATURATION) fail(label + ' is hazy or gray: saturation ' + m.sat.toFixed(3) + ' is below ' + HERO_MIN_SATURATION);
+}
+
+async function renderedDogHeroLuminance() {
+  const http = await import('node:http');
+  const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.webp': 'image/webp', '.avif': 'image/avif', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json' };
+  const server = http.createServer((q, r) => {
+    let u = decodeURIComponent((q.url || '/').split('?')[0]);
+    if (u.endsWith('/')) u += 'index.html';
+    const f = path.join(root, u);
+    if (!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end('not found'); }
+    r.writeHead(200, { 'Content-Type': MIME[path.extname(f)] || 'application/octet-stream' });
+    r.end(fs.readFileSync(f));
+  }).listen(0);
+  await new Promise((ok) => server.once('listening', ok));
+  const puppeteer = (await import(process.env.CHROME_PATH ? 'puppeteer-core' : 'puppeteer')).default;
+  const launch = { headless: true, args: ['--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage'] };
+  if (process.env.CHROME_PATH) launch.executablePath = process.env.CHROME_PATH;
+  const browser = await puppeteer.launch(launch);
+  try {
+    const page = await browser.newPage();
+    await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 1 });
+    await page.goto('http://127.0.0.1:' + server.address().port + '/dog-friendly-wilmington.html', { waitUntil: 'networkidle0' });
+    const shot = await page.screenshot({ encoding: 'binary', clip: { x: 0, y: 64, width: 390, height: 420 } });
+    return shot;
+  } finally {
+    await browser.close();
+    server.close();
+  }
+}
+
+try {
+  const shot = await renderedDogHeroLuminance();
+  const shotPath = path.join('/tmp', 'dog-hero-luminance.png');
+  fs.writeFileSync(shotPath, shot);
+  const py = `
+from PIL import Image
+import json, sys
+im = Image.open(sys.argv[1]).convert('RGB')
+px = list(im.getdata())
+def lin(c):
+    c = c/255.0
+    return c/12.92 if c <= 0.04045 else ((c+0.055)/1.055)**2.4
+ys=[]
+for r,g,b in px[::4]:
+    ys.append(0.2126*lin(r)+0.7152*lin(g)+0.0722*lin(b))
+print(json.dumps({'mean': sum(ys)/len(ys)}))
+`;
+  const run = spawnSync('python3', ['-c', py, shotPath], { encoding: 'utf8' });
+  if (run.status !== 0) fail('rendered dog hero luminance check failed: ' + (run.stderr || run.stdout || '').trim());
+  else {
+    const mean = JSON.parse(run.stdout).mean;
+    // The previous full-hero navy overlay measured about 0.16. A bright top crop stays above 0.24.
+    if (mean < 0.24) fail('rendered dog phone hero top mean luminance ' + mean.toFixed(3) + ' is below 0.24');
+  }
+} catch (err) {
+  fail('rendered dog hero luminance check failed: ' + err.message);
 }
 
 const nightDir = path.join(root, 'img/riverfront-night');

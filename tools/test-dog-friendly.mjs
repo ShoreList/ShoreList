@@ -40,6 +40,7 @@ test('dog-friendly phone hero is a bright still with a normal photo credit', () 
   assert.equal(/Phone view:|dawn beach loop|dog-hero-poster/.test(html), false);
   assert.match(html, /Photo: RJ Brideau \/ ShoreList/);
   assert.match(html, /\.crumbs\{[^}]*color:#F4F1EA/);
+  assert.match(html, /\.hero::after\{[^}]*rgba\(14,31,51,0\) 60%/);
 });
 
 test('dog-friendly guide is in the sitemap and search index', () => {
