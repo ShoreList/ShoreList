@@ -9,12 +9,15 @@
 .tour-body h2{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;font-size:1.6rem;margin:32px 0 10px}
 .tour-body h3{font-size:1.05rem;margin:18px 0 6px}
 .tour-check{font-size:.9rem;color:#5c5348}
-.tour-book-panel{margin:0 0 22px;padding:18px 16px;border:1px solid rgba(14,31,51,.12);background:#fff;color:#0E1F33}
+.tour-book-panel{box-sizing:border-box;margin:0 0 22px;padding:18px 16px;border:1px solid rgba(14,31,51,.12);background:#fff;color:#0E1F33;overflow:hidden}
 .tour-book-panel h2,.tour-book-panel p,.tour-book-panel label{color:#0E1F33}
-.tour-book h2{margin-top:0}
+.tour-book-panel h2{margin-top:0}
 .tour-price{font-family:"Libre Caslon Text",Georgia,serif;font-size:1.45rem;margin:0 0 4px}
 .tour-total,.tour-next{margin:0 0 8px}
 button.tour-book,.tour-book-bar button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border:0;background:#0E1F33;color:#F4F1EA;font:500 1rem "DM Sans",system-ui,sans-serif;cursor:pointer}
+.tour-book-panel button.tour-book{display:flex;width:100%;max-width:100%;margin:12px 0 0;box-sizing:border-box}
+.tour-book-panel #tour-book-form,.tour-book-panel .book-form-wrap{max-width:100%;box-sizing:border-box}
+.tour-hero .hero-credit{text-align:left;margin-top:16px!important}
 .tour-faq{border-bottom:1px solid rgba(14,31,51,.12);padding:4px 0}
 .tour-faq summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:500}
 .tour-faq p{margin:0 0 12px}

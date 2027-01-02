@@ -17,6 +17,14 @@ const PAGES = [
     h1: 'Holiday Victorians by Candlelight walking tour',
     town: 'downtown',
     places: ['South Third Street, Wilmington', 'South Front Street, Wilmington', 'Nun Street, Wilmington'],
+    hero: {
+      src: '/img/tours/candlelight-derosset-1440.webp',
+      srcset: '/img/tours/candlelight-derosset-960.webp 960w, /img/tours/candlelight-derosset-1440.webp 1440w',
+      width: 1440,
+      height: 964,
+      alt: 'The DeRosset House on South Second Street in downtown Wilmington',
+      credit: 'Photo: Historic Wilmington Foundation, public domain, via <a href="https://commons.wikimedia.org/wiki/File:DeRosset_House.JPG" rel="noopener">Wikimedia Commons</a>',
+    },
   },
   {
     id: 'wwt-original',
@@ -25,6 +33,14 @@ const PAGES = [
     h1: 'History and Architecture Walking Tour, downtown Wilmington',
     town: 'downtown',
     places: ['Front Street Inn, Wilmington', 'Wilmington National Register Historic District'],
+    hero: {
+      src: '/img/tours/history-thalian-1440.webp',
+      srcset: '/img/tours/history-thalian-960.webp 960w, /img/tours/history-thalian-1440.webp 1440w',
+      width: 1440,
+      height: 1080,
+      alt: 'City Hall and Thalian Hall on Third Street in downtown Wilmington',
+      credit: 'Photo: Upstateherd, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:City_Hall-Thalian_Hall_-_Wilmington.jpg" rel="noopener">Wikimedia Commons</a>',
+    },
   },
   {
     id: 'wwt-happyhour',
@@ -33,6 +49,14 @@ const PAGES = [
     h1: 'Historic Happy Hour Tour',
     town: 'downtown',
     places: ['Wilmington National Register Historic District'],
+    hero: {
+      src: '/img/tours/happyhour-bellamy-1080.webp',
+      srcset: '/img/tours/happyhour-bellamy-960.webp 960w, /img/tours/happyhour-bellamy-1080.webp 1080w',
+      width: 1080,
+      height: 720,
+      alt: 'The Bellamy-Wiggins Building in the downtown Wilmington historic district',
+      credit: 'Photo: Upstateherd, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Bellamy-Wiggins_Building.jpg" rel="noopener">Wikimedia Commons</a>. Cropped from the original.',
+    },
   },
   {
     id: 'wwt-speakeasy',
@@ -41,6 +65,14 @@ const PAGES = [
     h1: 'Speakeasy and Historic Happy Hour Walking Tour',
     town: 'downtown',
     places: ['Docs at The Ivey', 'Blind Elephant', 'The Vine', 'Under Front Company', 'Wine Knot Sky Bar', 'C Suite Lounge', 'Banter'],
+    hero: {
+      src: '/img/tours/speakeasy-night-1440.webp',
+      srcset: '/img/tours/speakeasy-night-960.webp 960w, /img/tours/speakeasy-night-1440.webp 1440w',
+      width: 1440,
+      height: 1080,
+      alt: 'Downtown Wilmington historic district at night',
+      credit: 'Photo: Geakins, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Downtown_Wilmington_Historic_District.jpg" rel="noopener">Wikimedia Commons</a>',
+    },
   },
   {
     id: 'cbt-mural',
@@ -49,6 +81,14 @@ const PAGES = [
     h1: 'Carolina Beach History and Mural Tour',
     town: 'beach',
     places: ['Carolina Beach, North Carolina'],
+    hero: {
+      src: '/img/tours/mural-boardwalk-1440.webp',
+      srcset: '/img/tours/mural-boardwalk-960.webp 960w, /img/tours/mural-boardwalk-1440.webp 1440w',
+      width: 1440,
+      height: 960,
+      alt: 'The Carolina Beach Boardwalk, with a painted mural on a green shop wall',
+      credit: 'Photo: DiscoA340, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Carolina_Beach_Boardwalk_(4_November_2023)_08.jpg" rel="noopener">Wikimedia Commons</a>',
+    },
   },
   {
     id: 'cbt-divebar',
@@ -60,6 +100,14 @@ const PAGES = [
     // The meeting point is confirmed with booking, so dated events name the town, not a bar.
     venue: 'Carolina Beach, North Carolina',
     returnsApril: true,
+    hero: {
+      src: '/img/tours/divebar-boardwalk-1440.webp',
+      srcset: '/img/tours/divebar-boardwalk-960.webp 960w, /img/tours/divebar-boardwalk-1440.webp 1440w',
+      width: 1440,
+      height: 960,
+      alt: 'Boardwalk buildings and street lamps on the Carolina Beach Boardwalk',
+      credit: 'Photo: DiscoA340, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Carolina_Beach_Boardwalk_(4_November_2023)_14.jpg" rel="noopener">Wikimedia Commons</a>',
+    },
   },
 ];
 
@@ -304,9 +352,9 @@ ${faqItems.map((pair) => '<details class="tour-faq"><summary>' + esc(pair[0]) + 
 <meta name="twitter:image" content="${og.src}"/>
 <meta name="twitter:image:alt" content="${esc(og.alt)}"/>
 <link rel="icon" href="/favicon.ico"/>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500&family=Libre+Caslon+Display&family=Libre+Caslon+Text:wght@400&display=optional" onload="this.onload=null;this.rel='stylesheet'"/><noscript><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500&family=Libre+Caslon+Display&family=Libre+Caslon+Text:wght@400&display=optional" rel="stylesheet"/></noscript>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/libre-caslon-display-400-latin.woff2" crossorigin/>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/dm-sans-400-latin.woff2" crossorigin/>
+<style id="sl-fonts">@font-face{font-family:"DM Sans";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/dm-sans-400-latin.woff2") format("woff2")}@font-face{font-family:"DM Sans";font-style:normal;font-weight:500;font-display:swap;src:url("/fonts/dm-sans-500-latin.woff2") format("woff2")}@font-face{font-family:"Libre Caslon Display";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/libre-caslon-display-400-latin.woff2") format("woff2")}@font-face{font-family:"Libre Caslon Text";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/libre-caslon-text-400-latin.woff2") format("woff2")}</style>
 <link rel="stylesheet" href="/events.css"/>
 <link rel="stylesheet" href="/luxe.css"/>
 <link rel="stylesheet" href="/tokens.css"/>
@@ -319,10 +367,11 @@ ${faqItems.map((pair) => '<details class="tour-faq"><summary>' + esc(pair[0]) + 
 <a class="skip-link" href="#main">Skip to content</a>
 <nav class="ev-nav" aria-label="Primary"><a class="nav-logo" href="/" aria-label="ShoreList home">Shore<span>List</span></a><div class="nav-right"><a href="/things-to-do">Things to do</a><a href="/things-to-do/walking-tours">Walking tours</a><a href="/events/this-weekend">This weekend</a><a href="/events">Events</a></div></nav>
 <main id="main">
-<header class="ev-hero ev-hero-sub"><div class="ev-wrap">
+<header class="ev-hero ev-hero-sub"><img class="ev-hero-img" src="${spec.hero.src}" srcset="${spec.hero.srcset}" sizes="100vw" width="${spec.hero.width}" height="${spec.hero.height}" alt="${esc(spec.hero.alt)}" fetchpriority="high" decoding="async"/><div class="ev-wrap">
 <p class="ev-eye"><i></i>${esc(brand)}</p>
 <h1>${esc(spec.h1)}</h1>
 <p class="ev-lede">${esc(tour.description.split('. ')[0])}.</p>
+<p class="hero-credit">${spec.hero.credit}</p>
 </div></header>
 <div class="ev-wrap tour-body">
 <p class="tour-crumb"><a href="/">Home</a> / <a href="/things-to-do">Things to Do</a> / <a href="/things-to-do/walking-tours">Walking Tours</a> / ${esc(tour.name)}</p>
