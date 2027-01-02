@@ -35,6 +35,13 @@ test('dog-friendly guide keeps the brand and copy rules', () => {
   assert.match(html, /6 feet or shorter/);
 });
 
+test('dog-friendly phone hero is a bright still with a normal photo credit', () => {
+  assert.match(html, /lifeguard-tall-1170\.webp/);
+  assert.equal(/Phone view:|dawn beach loop|dog-hero-poster/.test(html), false);
+  assert.match(html, /Photo: RJ Brideau \/ ShoreList/);
+  assert.match(html, /\.crumbs\{[^}]*color:#F4F1EA/);
+});
+
 test('dog-friendly guide is in the sitemap and search index', () => {
   assert.match(fs.readFileSync('sitemap.xml', 'utf8'), /<loc>https:\/\/shorelist\.net\/dog-friendly-wilmington<\/loc>/);
   const index = JSON.parse(fs.readFileSync('search-index.json', 'utf8'));

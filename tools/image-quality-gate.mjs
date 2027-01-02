@@ -2,9 +2,11 @@
 // Fails when a paid guide cover is under 1440px, a cover tag has no 1440 candidate,
 // shop cards stop before 1600/2048, category tiles lack a 1920 retina source,
 // or a riverfront night photo is under 1200px.
+// Hero media also fails when mean luminance, contrast, or saturation is too low.
 // Run: node tools/image-quality-gate.mjs
 import fs from 'node:fs';
 import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 
 const root = process.cwd();
 const fails = [];
@@ -70,9 +72,111 @@ if (!luxe.includes('shorelist-cat-ghost-tours_1920x.webp) 3x')) {
 if (!/max-height:64px/.test(luxe)) fail('luxe.css does not cap the mobile header at 64px');
 
 const dog = fs.readFileSync(path.join(root, 'dog-friendly-wilmington.html'), 'utf8');
-if (!dog.includes('/img/hero/dog-guide/dog-hero-1080x1920.webm')) fail('dog guide is missing the dawn video');
-if (!dog.includes('/img/hero/dog-guide/dog-hero-poster.webp')) fail('dog guide is missing the video poster');
-if (!fs.existsSync(path.join(root, 'img/hero/dog-guide/dog-hero-poster.webp'))) fail('dog poster file missing');
+if (!dog.includes('/img/hero/rj-beach/lifeguard-tall-1170.webp')) fail('dog guide phone hero is not the sunlit lifeguard photo');
+if (/dog-hero-poster|dog-hero-1080x1920|Phone view:/.test(dog)) fail('dog guide still uses the hazy dawn loop or screen-size caption');
+if (!dog.includes('Photo: RJ Brideau / ShoreList')) fail('dog guide is missing the photo credit');
+
+const HERO_MIN_LUMINANCE = 0.28;
+const HERO_MIN_CONTRAST = 4.8;
+const HERO_MIN_SATURATION = 0.14;
+const heroMedia = [
+  ['dog phone hero', 'img/hero/rj-beach/lifeguard-tall-1170.webp'],
+  ['dog desktop hero', 'img/hero/sl-wb-golden-1080.webp'],
+  ['home phone hero', 'img/hero/rj-beach/dune-path-1170.webp'],
+  ['home desktop hero', 'img/hero/rj-beach/dune-path-desktop-1600.webp'],
+  ['shop phone hero', 'img/hero/rj-beach/lifeguard-tall-1170.webp'],
+  ['shop desktop hero', 'img/hero/rj-beach/lifeguard-wide-1600.webp'],
+];
+
+function metricsFromRgb(pixels) {
+  const lin = (c) => {
+    c /= 255;
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  };
+  const ys = [];
+  const sats = [];
+  for (let i = 0; i < pixels.length; i += 3) {
+    const r = pixels[i], g = pixels[i + 1], b = pixels[i + 2];
+    ys.push(0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b));
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+    sats.push(mx === 0 ? 0 : (mx - mn) / mx);
+  }
+  ys.sort((a, b) => a - b);
+  const p10 = ys[Math.floor(ys.length * 0.10)];
+  const p90 = ys[Math.floor(ys.length * 0.90)];
+  return {
+    mean: ys.reduce((a, b) => a + b, 0) / ys.length,
+    contrast: (p90 + 0.05) / (p10 + 0.05),
+    sat: sats.reduce((a, b) => a + b, 0) / sats.length,
+  };
+}
+
+async function heroMetrics(file) {
+  const py = `
+from PIL import Image
+import json, sys
+im = Image.open(sys.argv[1]).convert('RGB')
+px = list(im.getdata())
+step = max(1, len(px)//30000)
+def lin(c):
+    c = c/255.0
+    return c/12.92 if c <= 0.04045 else ((c+0.055)/1.055)**2.4
+ys=[]; sats=[]
+for r,g,b in px[::step]:
+    ys.append(0.2126*lin(r)+0.7152*lin(g)+0.0722*lin(b))
+    mx=max(r,g,b); mn=min(r,g,b)
+    sats.append(0 if mx==0 else (mx-mn)/mx)
+ys.sort()
+p10=ys[int(len(ys)*0.10)]; p90=ys[int(len(ys)*0.90)]
+print(json.dumps({
+  'mean': sum(ys)/len(ys),
+  'contrast': (p90+0.05)/(p10+0.05),
+  'sat': sum(sats)/len(sats)
+}))
+`;
+  const run = spawnSync('python3', ['-c', py, file], { encoding: 'utf8' });
+  if (run.status === 0) return JSON.parse(run.stdout);
+
+  const puppeteer = (await import(process.env.CHROME_PATH ? 'puppeteer-core' : 'puppeteer')).default;
+  const launch = { headless: true, args: ['--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage'] };
+  if (process.env.CHROME_PATH) launch.executablePath = process.env.CHROME_PATH;
+  const browser = await puppeteer.launch(launch);
+  try {
+    const page = await browser.newPage();
+    const href = 'file://' + file;
+    await page.goto(href);
+    const pixels = await page.evaluate(async () => {
+      const img = document.querySelector('img') || document.body;
+      const image = img.tagName === 'IMG' ? img : await new Promise((resolve, reject) => {
+        const el = new Image();
+        el.onload = () => resolve(el);
+        el.onerror = reject;
+        el.src = location.href;
+      });
+      const canvas = document.createElement('canvas');
+      const w = Math.min(image.naturalWidth || image.width, 480);
+      const h = Math.round((image.naturalHeight || image.height) * (w / (image.naturalWidth || image.width)));
+      canvas.width = w; canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(image, 0, 0, w, h);
+      return Array.from(ctx.getImageData(0, 0, w, h).data).filter((_, i) => i % 4 !== 3);
+    });
+    return metricsFromRgb(pixels);
+  } finally {
+    await browser.close();
+  }
+}
+
+for (const [label, rel] of heroMedia) {
+  const file = path.join(root, rel);
+  if (!fs.existsSync(file)) { fail(label + ' file missing: ' + rel); continue; }
+  let m;
+  try { m = await heroMetrics(file); }
+  catch (err) { fail(label + ' luminance check failed: ' + err.message); continue; }
+  if (m.mean < HERO_MIN_LUMINANCE) fail(label + ' mean luminance ' + m.mean.toFixed(3) + ' is below ' + HERO_MIN_LUMINANCE);
+  if (m.contrast < HERO_MIN_CONTRAST) fail(label + ' contrast ' + m.contrast.toFixed(2) + ' is below ' + HERO_MIN_CONTRAST);
+  if (m.sat < HERO_MIN_SATURATION) fail(label + ' is hazy or gray: saturation ' + m.sat.toFixed(3) + ' is below ' + HERO_MIN_SATURATION);
+}
 
 const nightDir = path.join(root, 'img/riverfront-night');
 const night = fs.readdirSync(nightDir).filter((n) => n.endsWith('-1200.webp'));
@@ -99,4 +203,4 @@ if (fails.length) {
   console.error(fails.map((f) => 'FAIL ' + f).join('\n'));
   process.exit(1);
 }
-console.log('image quality gate: covers 1440, shop 2048, category 1920, night photos 1200, dog video present');
+console.log('image quality gate: covers 1440, shop 2048, category 1920, night photos 1200, bright hero media');
