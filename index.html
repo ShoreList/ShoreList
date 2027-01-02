@@ -14,18 +14,31 @@
 <meta property="og:description" content="Book local tours and adventures in Wilmington, NC and the surrounding beaches. Instant booking, local operators, secure Stripe checkout."/>
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="https://shorelist.net"/>
-<meta property="og:image" content="https://shorelist.net/img/hero/atlantic-surf-og-1200.jpg"/>
+<meta property="og:image" content="https://shorelist.net/img/hero/wb-golden-og-1200.jpg"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
-<meta property="og:image:alt" content="Atlantic surf breaking on a sandy beach, with a fishing pier on the horizon"/>
+<meta property="og:image:alt" content="Surf rolling onto the sand at Wrightsville Beach under a clear blue sky, with the fishing pier, sunlit sand, and bright Atlantic water"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:image" content="https://shorelist.net/img/hero/atlantic-surf-og-1200.jpg"/>
-<meta name="twitter:image:alt" content="Atlantic surf breaking on a sandy beach, with a fishing pier on the horizon"/>
-<link rel="preload" as="image" type="image/webp" fetchpriority="high" href="/img/hero/atlantic-surf-poster-780.webp" media="(max-width:799px)"/>
-<link rel="preload" as="image" type="image/webp" fetchpriority="high" href="/img/hero/atlantic-surf-poster-1920.webp" media="(min-width:800px)"/>
+<meta name="twitter:image" content="https://shorelist.net/img/hero/wb-golden-og-1200.jpg"/>
+<meta name="twitter:image:alt" content="Surf rolling onto the sand at Wrightsville Beach under a clear blue sky, with the fishing pier, sunlit sand, and bright Atlantic water"/>
+<link rel="preload" as="image" type="image/jpeg" fetchpriority="high" href="/img/hero/rj-sea-oats-beach-path.jpg" media="(max-width:799px)"/>
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" href="/img/hero/wb-golden-1920.avif" media="(min-width:800px)"/>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/libre-caslon-display-400-latin.woff2" crossorigin/>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/dm-sans-400-latin.woff2" crossorigin/>
-<style id="home-fonts">@font-face{font-family:"DM Sans";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/dm-sans-400-latin.woff2") format("woff2")}@font-face{font-family:"DM Sans";font-style:normal;font-weight:500;font-display:swap;src:url("/fonts/dm-sans-500-latin.woff2") format("woff2")}@font-face{font-family:"Libre Caslon Display";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/libre-caslon-display-400-latin.woff2") format("woff2")}</style>
+<style id="home-fonts">@font-face{font-family:"DM Sans";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/dm-sans-400-latin.woff2") format("woff2")}@font-face{font-family:"DM Sans";font-style:normal;font-weight:500;font-display:swap;src:url("/fonts/dm-sans-500-latin.woff2") format("woff2")}@font-face{font-family:"Libre Caslon Display";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/libre-caslon-display-400-latin.woff2") format("woff2")}
+/* RJ's actual portrait beach photograph: no artificial zoom, stretch or motion. */
+@media(max-width:799px){
+  .lux-hero{height:auto;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:var(--sail)}
+  .hero-media{position:relative;inset:auto;flex:1 0 44svh;min-height:44svh;overflow:hidden}
+  .hero-photo{height:100%;width:100%;object-fit:cover;object-position:50% 47%;transform:none}
+  .lux-hero::after{display:none}
+  .lux-copy{position:relative;inset:auto;max-width:none;padding:16px 20px 18px;background:var(--sail);transform:none}
+  .lux-copy,.lux-hero h1,.lux-eye,.lux-sub,.lux-cta,.hero-hud{animation:none}
+  .lux-hero h1,.lux-eye,.lux-sub{text-shadow:none}
+  .hero-hud{background:rgba(255,255,255,.7)}
+}
+@media(min-width:800px){.hero-media{inset:0}.hero-photo{height:100%;object-position:62% 48%}}
+</style>
 <!--HOME-CSS:start--><style id="home-css" data-site-navigation-styles>
 /* ShoreList homepage: coastal magazine cover and opening spread. */
 :root{--navy:#0E1F33;--ink:#0B1828;--sail:#F4F1EA;--sand:#D9C7A3;--glass:#9FC3B8;--teak:#8A5A3B;--rule:rgba(14,31,51,.16)}
@@ -182,7 +195,7 @@ body.past-hero .lx-nav{background:var(--sail);border-bottom:0}
   .lx-foot-grid{grid-template-columns:1.4fr repeat(4,1fr)}
 }
 @media(max-width:799px){
-  .hero-photo,.hero-video{object-position:50% 68%}
+  .hero-photo{object-position:50% 46%}
   .hero-hud{min-height:44px;width:auto;max-width:100%;padding:8px 10px;gap:6px 10px;background:rgba(244,241,234,.72)}
   .hero-hud .hud-cell{min-width:0}
   .lux-hero h1{font-size:clamp(2.05rem,8.6vw,2.45rem);text-shadow:0 1px 0 rgba(244,241,234,.55)}
@@ -374,13 +387,12 @@ nav.sl-hdr.shop-nav.sl-directory-header>.sl-tools{margin-left:0}
 <main id="main">
 <section class="lux-hero" id="hero" aria-label="Wilmington on the Atlantic">
   <div class="hero-media">
-    <picture>
-      <source media="(max-width:799px)" type="image/webp" srcset="/img/hero/atlantic-surf-poster-780.webp"/>
-      <source media="(min-width:800px)" type="image/webp" srcset="/img/hero/atlantic-surf-poster-1920.webp"/>
-      <img class="hero-photo" src="/img/hero/atlantic-surf-poster-780.webp" alt="Atlantic surf breaking on a sandy beach, with a fishing pier on the horizon" width="780" height="1387" fetchpriority="high" decoding="async"/>
-    </picture>
-    <noscript><video class="hero-video" muted loop playsinline preload="none" poster="/img/hero/atlantic-surf-poster-1920.webp" aria-hidden="true"></video></noscript>
-    <video class="hero-video" muted loop playsinline preload="none" aria-hidden="true"></video>
+    <picture class="hero-frame">
+    <source media="(max-width:799px)" type="image/jpeg" srcset="/img/hero/rj-sea-oats-beach-path.jpg"/>
+    <source type="image/avif" srcset="/img/hero/wb-golden-780.avif 780w, /img/hero/wb-golden-1280.avif 1280w, /img/hero/wb-golden-1920.avif 1920w, /img/hero/wb-golden-2560.avif 2560w" sizes="100vw"/>
+    <source type="image/webp" srcset="/img/hero/wb-golden-780.webp 780w, /img/hero/wb-golden-1280.webp 1280w, /img/hero/wb-golden-1920.webp 1920w, /img/hero/wb-golden-2560.webp 2560w" sizes="100vw"/>
+    <img class="hero-photo" src="/img/hero/wb-golden-1920.webp" srcset="/img/hero/wb-golden-1280.webp 1280w, /img/hero/wb-golden-1920.webp 1920w, /img/hero/wb-golden-2560.webp 2560w" sizes="100vw" alt="Coastal beach and Atlantic water" width="2560" height="1440" fetchpriority="high" decoding="async"/>
+  </picture>
   </div>
   <div class="lux-copy">
     <p class="lux-eye">The Wilmington Issue · Winter 2027</p>
@@ -665,50 +677,8 @@ nav.sl-hdr.shop-nav.sl-directory-header>.sl-tools{margin-left:0}
   if (img && img.decode) img.decode().then(later, later);
   else window.addEventListener('load', later);
 
-  function startVideo() {
-    var video = document.querySelector('.hero-video');
-    if (!video || video.querySelector('source')) return;
-    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var save = navigator.connection && navigator.connection.saveData;
-    if (reduce || save) return;
-    var mobile = window.matchMedia && matchMedia('(max-width:799px)').matches;
-    var base = mobile ? '/media/hero/atlantic-surf-portrait' : '/media/hero/atlantic-surf-1080';
-    var mp4 = document.createElement('source');
-    mp4.src = base + '.mp4';
-    mp4.type = 'video/mp4';
-    var webm = document.createElement('source');
-    webm.src = base + '.webm';
-    webm.type = 'video/webm';
-    video.appendChild(mp4);
-    video.appendChild(webm);
-    video.muted = true;
-    video.playsInline = true;
-    var play = video.play();
-    if (play && play.then) play.then(function () { video.classList.add('is-on'); }).catch(function () {});
-    else video.classList.add('is-on');
-  }
-  function queueVideo() {
-    setTimeout(startVideo, 1600);
-  }
-  if (document.readyState === 'complete') queueVideo();
-  else window.addEventListener('load', queueVideo);
 
   var reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var media = document.querySelector('.hero-media');
-  var copy = document.querySelector('.lux-copy');
-  var hero = document.getElementById('hero');
-  if (!reduceMotion && media && copy && hero) {
-    var ticking = false;
-    function depth() {
-      ticking = false;
-      var y = Math.min(window.scrollY, hero.offsetHeight);
-      media.style.transform = 'translate3d(0,' + (y * 0.18) + 'px,0)';
-      copy.style.transform = 'translate3d(0,' + (y * 0.06) + 'px,0)';
-    }
-    window.addEventListener('scroll', function () {
-      if (!ticking) { ticking = true; requestAnimationFrame(depth); }
-    }, { passive: true });
-  }
 
   document.documentElement.classList.add('js-reveal');
   var nodes = document.querySelectorAll('.reveal');
