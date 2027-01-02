@@ -19,8 +19,8 @@ const only = args.find((arg) => arg.startsWith('--only='));
 const selected = only ? new Set(only.slice('--only='.length).split(',')) : null;
 const failures = [];
 const core = navigationGroups.flatMap((group) => group.links);
-if (navigationGroups.length !== 7 || core.length !== 31 || new Set(core.map(([href]) => href)).size !== 31) {
-  failures.push('Expected seven groups and 31 distinct core destinations.');
+if (navigationGroups.length !== 4 || core.length !== 34 || new Set(core.map(([href]) => href)).size !== 34) {
+  failures.push('Expected four audience groups and 34 distinct core destinations.');
 }
 const allLinks = core.concat(Object.values(navigationContext).flatMap((context) => Object.values(context).flat()));
 const coreRoutes = new Set(core.map(([href]) => href));
@@ -88,5 +88,5 @@ if (failures.length) {
   console.error(failures.join('\n'));
   process.exitCode = 1;
 } else {
-  console.log((check ? 'Checked ' : 'Generated ') + inspected + ' native menus, seven groups, 31 core destinations and their loading paths, and contextual links.');
+  console.log((check ? 'Checked ' : 'Generated ') + inspected + ' native menus, four audience groups, 34 core destinations and their loading paths, and contextual links.');
 }

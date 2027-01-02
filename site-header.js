@@ -33,7 +33,7 @@
       html += '<a href="' + links[j][0] + '"' + (p === links[j][0] ? ' aria-current="page"' : '') + (live ? ' class="sl-live-link"' : '') + '>' + (live ? '<i aria-hidden="true"></i>Live' : links[j][1]) + '</a>';
     }
     var business = p === '/business' || p === '/advertise';
-    if (!business) html += '<a href="/things-to-do" class="sl-cta">Book an Experience</a>';
+    if (!business) html += '<a href="/things-to-do" class="sl-cta">Get Tickets</a>';
     html += '</div>';
     if (business) html += '<a class="sb-start-link" href="#enquire" data-bz-pick="' + (p === '/advertise' ? 'Help choosing a service' : 'Spotlight founding pilot') + '">Start online</a>';
     nav.innerHTML = html;
