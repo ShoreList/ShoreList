@@ -1,0 +1,1 @@
+- Design: the homepage hero no longer uses a magazine issue line. Shop links say Shop the coast. Keyword checks fail if Wilmington Issue, Shop edit, or a season issue stamp returns. The shop page still says coastal edit until the open hero pull request releases that file. Rollback point before this change is 553aff94. Rollback: revert this commit.

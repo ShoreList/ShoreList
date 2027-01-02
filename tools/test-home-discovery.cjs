@@ -241,8 +241,7 @@ test('Homepage hero is RJ Brideau dune-path photography with a preloaded image',
   assert.match(html, /prefers-reduced-motion/);
   assert.doesNotMatch(html, /atlantic-surf-portrait|atlantic-surf-1080/);
   assert.match(html, /<h1>Wilmington on the Atlantic<\/h1>/);
-  assert.match(html, /The Wilmington Issue/);
-  assert.ok(!/Wrightsville Beach<\/p>/.test(html.slice(html.indexOf('lux-eye'), html.indexOf('lux-eye') + 80)), 'hero eyebrow does not name a place the aerial does not show');
+  assert.doesNotMatch(html, /The Wilmington Issue|Winter 2027|Shop edit|coastal edit/);
   assert.ok(!html.includes('lux-credit'), 'hero credit stays off the first screen');
   assert.match(html, /og:image" content="https:\/\/shorelist\.net\/img\/hero\/rj-beach\/dune-path-og-1200\.jpg"/);
   assert.match(html, /class="hero-hud[^"]*" href="\/wilmington-weather"/);
