@@ -33,6 +33,10 @@
     "lifeguard-wide": {
       "location": "unknown",
       "evidence": "UNKNOWN. The frame shows lifeguard stand 12, surf, and dunes. The stand number alone does not confirm the town, and the shop alt text does not name a town."
+    },
+    "lifeguard-tall": {
+      "location": "unknown",
+      "evidence": "UNKNOWN. Taller crop of the same lifeguard stand 12 frame. The stand number alone does not confirm the town."
     }
   }
 }
