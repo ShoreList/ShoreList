@@ -48,7 +48,7 @@ body.past-hero .lx-nav{background:var(--sail);border-bottom:0}
 
 .lux-hero{position:relative;height:100svh;min-height:100svh;overflow:hidden;background:#8fb4c4}
 .hero-media{position:absolute;inset:-4% 0;will-change:transform}
-.hero-photo,.hero-video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:58% 62%}
+.hero-photo,.hero-video{position:absolute;inset:0;display:block;width:100%;height:100svh;object-fit:cover;object-position:58% 62%}
 .hero-video{opacity:0;transition:opacity .6s ease}
 .hero-video.is-on{opacity:1}
 .lux-copy{position:absolute;left:16px;right:auto;bottom:16px;z-index:2;padding:0;max-width:min(22rem,calc(100% - 32px));color:var(--navy);background:transparent;will-change:transform}
@@ -379,8 +379,8 @@ nav.sl-hdr.shop-nav.sl-directory-header>.sl-tools{margin-left:0}
       <source media="(min-width:800px)" type="image/webp" srcset="/img/hero/atlantic-surf-poster-1920.webp"/>
       <img class="hero-photo" src="/img/hero/atlantic-surf-poster-780.webp" alt="Atlantic surf breaking on a sandy beach, with a fishing pier on the horizon" width="780" height="1387" fetchpriority="high" decoding="async"/>
     </picture>
-    <script>document.write('<video class="hero-video" muted loop playsinline preload="none" poster="'+(window.matchMedia&&matchMedia("(max-width:799px)").matches?'/img/hero/atlantic-surf-poster-780.webp':'/img/hero/atlantic-surf-poster-1920.webp')+'" aria-hidden="true"></video>');</script>
     <noscript><video class="hero-video" muted loop playsinline preload="none" poster="/img/hero/atlantic-surf-poster-1920.webp" aria-hidden="true"></video></noscript>
+    <video class="hero-video" muted loop playsinline preload="none" aria-hidden="true"></video>
   </div>
   <div class="lux-copy">
     <p class="lux-eye">The Wilmington Issue · Winter 2027</p>
