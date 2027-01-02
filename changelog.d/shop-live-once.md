@@ -1,1 +1,1 @@
-Keep one Live link in the shop header. The header was showing LIVE in the link row and a second Live pill after Menu.
+Keep one Live link in the shop header, and replace the soft shop hero with the dune-path photos. The image-quality gate now fails any page hero below Laplacian sharpness 1800. Other page heroes that missed that floor now use a sharper local photo of the same kind of place.

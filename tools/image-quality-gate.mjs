@@ -86,10 +86,10 @@ const HERO_MIN_SHARPNESS = 1800;
 const heroMedia = [
   ['dog phone hero', 'img/hero/rj-beach/dune-path-1600.webp', true],
   ['dog desktop hero', 'img/hero/rj-beach/dune-path-desktop-1600.webp', true],
-  ['home phone hero', 'img/hero/rj-beach/dune-path-1170.webp', false],
-  ['home desktop hero', 'img/hero/rj-beach/dune-path-desktop-1600.webp', false],
-  ['shop phone hero', 'img/hero/rj-beach/lifeguard-tall-1170.webp', false],
-  ['shop desktop hero', 'img/hero/rj-beach/lifeguard-wide-1600.webp', false],
+  ['home phone hero', 'img/hero/rj-beach/dune-path-1170.webp', true],
+  ['home desktop hero', 'img/hero/rj-beach/dune-path-desktop-1600.webp', true],
+  ['shop phone hero', 'img/hero/rj-beach/dune-path-1600.webp', true],
+  ['shop desktop hero', 'img/hero/rj-beach/dune-path-desktop-1600.webp', true],
 ];
 
 function metricsFromRgb(pixels) {
@@ -211,6 +211,43 @@ for (const [label, rel, needSharp] of heroMedia) {
   if (m.contrast < HERO_MIN_CONTRAST) fail(label + ' contrast ' + m.contrast.toFixed(2) + ' is below ' + HERO_MIN_CONTRAST);
   if (m.sat < HERO_MIN_SATURATION) fail(label + ' is hazy or gray: saturation ' + m.sat.toFixed(3) + ' is below ' + HERO_MIN_SATURATION);
   if (needSharp && (m.sharp || 0) < HERO_MIN_SHARPNESS) fail(label + ' Laplacian variance ' + Number(m.sharp || 0).toFixed(0) + ' is below ' + HERO_MIN_SHARPNESS);
+}
+
+{
+  const heroFiles = new Set();
+  const walk = (dir) => {
+    for (const name of fs.readdirSync(dir)) {
+      if (name === 'node_modules' || name === '.git' || name === 'docs' || name === 'tools' || name === 'mobile') continue;
+      const p = path.join(dir, name);
+      const st = fs.statSync(p);
+      if (st.isDirectory()) walk(p);
+      else if (name.endsWith('.html')) {
+        const html = fs.readFileSync(p, 'utf8');
+        const tags = [
+          ...html.matchAll(/<link\b[^>]*rel="preload"[^>]*as="image"[^>]*>/g),
+          ...html.matchAll(/<img\b[^>]*fetchpriority="high"[^>]*>/g),
+        ];
+        for (const tag of tags) {
+          const raw = tag[0];
+          for (const attr of raw.matchAll(/\b(?:href|src|imagesrcset|srcset)="([^"]+)"/g)) {
+            for (const part of attr[1].split(',')) {
+              const url = part.trim().split(/\s+/)[0];
+              if (url.startsWith('/img/') && !url.startsWith('/img/prints/') && /\.(?:webp|avif|jpe?g|png)$/i.test(url)) heroFiles.add(url.slice(1));
+            }
+          }
+        }
+      }
+    }
+  };
+  walk(root);
+  for (const rel of [...heroFiles].sort()) {
+    const file = path.join(root, rel);
+    if (!fs.existsSync(file)) { fail('page hero file missing: ' + rel); continue; }
+    let m;
+    try { m = await heroMetrics(file); }
+    catch (err) { fail(rel + ' page hero sharpness check failed: ' + err.message); continue; }
+    if ((m.sharp || 0) < HERO_MIN_SHARPNESS) fail(rel + ' page hero Laplacian variance ' + Number(m.sharp || 0).toFixed(0) + ' is below ' + HERO_MIN_SHARPNESS);
+  }
 }
 
 {
