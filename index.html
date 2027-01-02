@@ -76,24 +76,28 @@ body.past-hero .lx-nav{background:var(--sail);border-bottom:0}
 
 .aud-switch,.quick-launch,.shore-show{max-width:1120px;margin:0 auto;padding:36px 20px 8px}
 .aud-switch h2,.shore-show h2{margin:0 0 16px;font-family:'Libre Caslon Display',Georgia,serif;font-weight:400;font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.05}
-.aud-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
-.aud-tabs button{min-height:44px;padding:0 14px;border:1px solid rgba(14,31,51,.2);background:#fff;color:var(--navy);font:500 .92rem 'DM Sans',system-ui,sans-serif}
+.aud-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px}
+.aud-tabs button{width:100%;min-height:44px;padding:0 10px;border:1px solid rgba(14,31,51,.2);background:#fff;color:var(--navy);font:500 .92rem 'DM Sans',system-ui,sans-serif}
 .aud-tabs button[aria-selected="true"]{background:var(--navy);color:var(--sail);border-color:var(--navy)}
 .aud-panel{padding:16px 0 8px}
 .aud-panel[hidden]{display:none}
 .aud-panel p{margin:0 0 12px;max-width:38rem;line-height:1.55}
-.aud-panel a{display:inline-flex;align-items:center;min-height:44px;font-weight:500}
+.aud-actions{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.aud-cta,.show-cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;background:var(--navy);color:var(--sail);text-decoration:none;font-weight:500}
+.aud-hub{display:inline-flex;align-items:center;min-height:44px;font-weight:500}
 .quick-launch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-top:12px}
-.quick-launch a{position:relative;display:block;min-height:112px;overflow:hidden;background:#0E1F33;color:#F4F1EA;text-decoration:none}
-.quick-launch img{display:block;width:100%;height:112px!important;object-fit:cover}
-.quick-launch span{position:absolute;left:10px;bottom:10px;font-weight:500;text-shadow:0 1px 8px rgba(14,31,51,.7)}
+.quick-launch a{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;background:#0E1F33;color:#F4F1EA;text-decoration:none}
+.quick-launch img{display:block;width:100%;height:100%!important;object-fit:cover}
+.quick-launch a.tile-cover img{object-fit:contain;object-position:center top;background:#0E1F33}
+.quick-launch a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:52%;background:linear-gradient(180deg,rgba(14,31,51,0) 0%,rgba(14,31,51,.65) 100%);pointer-events:none}
+.quick-launch span{position:absolute;left:10px;bottom:10px;z-index:1;font-weight:500;text-shadow:0 1px 8px rgba(14,31,51,.9)}
 .shore-show{padding-bottom:28px}
 .show-stage article{display:grid;gap:14px}
 .show-stage article[hidden]{display:none}
 .show-stage img{display:block;width:100%;height:240px!important;object-fit:cover;background:#d7c7a6}
+.show-stage img[src*="beach-day-field-guide"]{object-fit:contain;object-position:center top;background:#0E1F33}
 .show-stage b{display:block;font-family:'Libre Caslon Display',Georgia,serif;font-weight:400;font-size:1.5rem}
 .show-stage span{display:block;margin:6px 0 10px;color:#304355}
-.show-stage a{display:inline-flex;align-items:center;min-height:44px;font-weight:500}
 .show-dots{display:flex;gap:8px;margin-top:12px}
 .show-dots button{width:44px;height:44px;border:0;background:transparent;position:relative}
 .show-dots button::after{content:"";position:absolute;left:16px;top:16px;width:12px;height:12px;border-radius:50%;background:#c9c1b2}
@@ -196,7 +200,9 @@ body.past-hero .lx-nav{background:var(--sail);border-bottom:0}
 
 @media(min-width:800px){
   .lx-nav{padding:12px 40px}
-  .quick-launch{grid-template-columns:repeat(4,minmax(0,1fr));padding-left:40px;padding-right:40px}
+  .aud-tabs{display:flex;grid-template-columns:none}
+  .aud-tabs button{width:auto;padding:0 16px}
+  .quick-launch{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-left:40px;padding-right:40px}
   .aud-switch,.shore-show{padding-left:40px;padding-right:40px}
   .show-stage article{grid-template-columns:1.1fr .9fr;align-items:center}
   .show-stage img{height:360px!important}
@@ -478,19 +484,19 @@ nav.sl-hdr.shop-nav.sl-directory-header>.sl-tools{margin-left:0}
   </div>
   <div class="aud-panel" id="panel-locals" data-audience-panel="locals" role="tabpanel" aria-labelledby="tab-locals" hidden>
     <p>This weekend, Shore Picks, dog rules, and the local map.</p>
-    <a href="/locals">Open the locals hub</a>
+    <div class="aud-actions"><a class="aud-cta" href="/events/this-weekend">See this weekend</a><a class="aud-hub" href="/locals">Locals hub</a></div>
   </div>
   <div class="aud-panel" id="panel-visitors" data-audience-panel="visitors" role="tabpanel" aria-labelledby="tab-visitors">
     <p>Beaches, tours, places to stay, and a day plan. Walking tours can be booked on ShoreList today.</p>
-    <a href="/visit">Open the visitors hub</a>
+    <div class="aud-actions"><a class="aud-cta" href="/things-to-do">Plan and book your visit</a><a class="aud-hub" href="/visit">Visitors hub</a></div>
   </div>
   <div class="aud-panel" id="panel-business" data-audience-panel="business" role="tabpanel" aria-labelledby="tab-business" hidden>
     <p>Advertising, a business spotlight, and listing an experience. Current package details are on those pages.</p>
-    <a href="/for-business">Open the business hub</a>
+    <div class="aud-actions"><a class="aud-cta" href="/advertise">Advertise with us</a><a class="aud-hub" href="/for-business">Business hub</a></div>
   </div>
   <div class="aud-panel" id="panel-shoppers" data-audience-panel="shoppers" role="tabpanel" aria-labelledby="tab-shoppers" hidden>
     <p>Coastal pieces, field guides, gift cards, and art prints. Prices match the shop.</p>
-    <a href="/shop">Open the shop</a>
+    <div class="aud-actions"><a class="aud-cta" href="/shop">Shop the coastal edit</a><a class="aud-hub" href="/shop#gift-card">Gift cards</a></div>
   </div>
 </section>
 
@@ -499,38 +505,48 @@ nav.sl-hdr.shop-nav.sl-directory-header>.sl-tools{margin-left:0}
   <a href="/things-to-do"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-walking-tours_640x.webp" alt="A walking tour on a Wilmington street" width="640" height="400" loading="lazy" decoding="async"/><span>Get Tickets</span></a>
   <a href="/beaches"><img src="/img/hero/rj-beach/dune-path-780.webp" alt="A sand path through the dunes to the ocean" width="780" height="1040" loading="lazy" decoding="async"/><span>Beaches</span></a>
   <a href="/shore-picks"><img src="/img/hero/rj-beach/fog-pier-780.webp" alt="Looking out from under a wooden pier into fog" width="780" height="1040" loading="lazy" decoding="async"/><span>Shore Picks</span></a>
-  <a href="/shop"><img src="/img/hero/rj-beach/pelicans-1170.webp" alt="Pelicans flying over a wide beach and dune line under a clear sky" width="1170" height="1560" loading="lazy" decoding="async"/><span>Shop</span></a>
-  <a href="/guides"><img src="/img/guides/beach-day-field-guide.webp" alt="Cover of The Beach Day Field Guide, a ShoreList PDF guide" width="720" height="960" loading="lazy" decoding="async"/><span>Field guides</span></a>
+  <a href="/shop"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/blue-stripe-reclining-beach-chair-fal_1000x.jpg?width=800" alt="Styled lifestyle photo of the Blue Stripe Reclining Beach Chair on a sandy beach by the ocean" width="800" height="800" loading="lazy" decoding="async"/><span>Shop</span></a>
+  <a class="tile-cover" href="/guides"><img src="/img/guides/beach-day-field-guide.webp" alt="Cover of The Beach Day Field Guide, a ShoreList PDF guide" width="720" height="960" loading="lazy" decoding="async"/><span>Field guides</span></a>
   <a href="/wilmington-weather"><img src="/img/hero/rj-beach/pier-surf-780.webp" alt="Surf breaking beside a pier, seen from the rail" width="780" height="1040" loading="lazy" decoding="async"/><span>Live conditions</span></a>
   <a href="/planner"><img src="/img/hero/rj-beach/water-tower-780.webp" alt="The Wrightsville Beach water tower against a clear blue sky" width="780" height="1040" loading="lazy" decoding="async"/><span>Trip planner</span></a>
 </nav>
 
 <section class="shore-show" id="shore-showcase" aria-labelledby="show-h" aria-roledescription="carousel">
   <p class="kicker">Everything ShoreList</p>
-  <h2 id="show-h">One coast, four ways in</h2>
+  <h2 id="show-h">What's on and what to book</h2>
   <div class="show-stage">
     <article data-show-slide>
-      <img src="/img/hero/rj-beach/dune-path-1170.webp" alt="A sand path through the dunes to the ocean, with two walkers at the surf line" width="1170" height="1560" decoding="async"/>
-      <div><b>Visitors</b><span>Book a walk, check the beach, and plan the day.</span><a href="/visit">Visitors hub</a></div>
+      <img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat-walking-tours_640x.webp" alt="A walking tour on a Wilmington street" width="640" height="400" loading="lazy" decoding="async"/>
+      <div><b>Walking tours</b><span>Historic district walks can be booked on ShoreList today.</span><a class="show-cta" href="/things-to-do/walking-tours">Book a walk</a></div>
     </article>
     <article data-show-slide hidden>
-      <img src="/img/hero/rj-beach/fog-pier-1170.webp" alt="Looking out from under a wooden pier into fog, with surf on the sand" width="1170" height="1560" loading="lazy" decoding="async"/>
-      <div><b>Locals</b><span>This weekend, Shore Picks, and the rules that change by season.</span><a href="/locals">Locals hub</a></div>
+      <img src="/img/hero/riverwalk-bridge-1080.webp" alt="The Wilmington Riverwalk at sunset with the Memorial Bridge in the distance" width="1080" height="771" loading="lazy" decoding="async"/>
+      <div><b>Tours and tickets</b><span>See what can be booked, and what stays on the operator page.</span><a class="show-cta" href="/things-to-do">Get tickets</a></div>
     </article>
     <article data-show-slide hidden>
-      <img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/180126218099143496_2048.jpg?v=1795318122&amp;width=960" alt="Studio photo of the Wrightsville Beach Crewneck, Sloop Embroidery." width="960" height="960" loading="lazy" decoding="async"/>
-      <div><b>Shoppers</b><span>Prints, apparel, guides, and a gift card by email.</span><a href="/shop">Shop the coast</a></div>
+      <img src="/img/shop/shorelist-gift-card-960-98a92fb2.webp" alt="The ShoreList Gift Card: waves under a peach and lavender sky with seabirds" width="960" height="605" loading="lazy" decoding="async"/>
+      <div><b>Gift cards</b><span>A ShoreList gift card arrives by email. Amounts start at $25.</span><a class="show-cta" href="/shop#gift-card">Send a gift card</a></div>
     </article>
     <article data-show-slide hidden>
-      <img src="/img/hero/rj-beach/pelicans-1170.webp" alt="Pelicans flying over a wide beach and dune line under a clear sky" width="1170" height="1560" loading="lazy" decoding="async"/>
-      <div><b>Business owners</b><span>Advertising and listings for people already planning a day here.</span><a href="/for-business">Business hub</a></div>
+      <img src="/img/guides/beach-day-field-guide.webp" alt="Cover of The Beach Day Field Guide, a ShoreList PDF guide" width="720" height="960" loading="lazy" decoding="async"/>
+      <div><b>Field guides</b><span>Beach days, a three-day trip, and other PDF guides. $14 each, or any 3 for $35.</span><a class="show-cta" href="/guides">Buy a field guide</a></div>
+    </article>
+    <article data-show-slide hidden>
+      <img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/blue-stripe-reclining-beach-chair-fal_1000x.jpg?width=960" alt="Styled lifestyle photo of the Blue Stripe Reclining Beach Chair on a sandy beach by the ocean" width="960" height="960" loading="lazy" decoding="async"/>
+      <div><b>Shop edit</b><span>Coastal pieces, prints, and beach gear. Prices match the shop.</span><a class="show-cta" href="/shop">Shop the coastal edit</a></div>
+    </article>
+    <article data-show-slide hidden>
+      <img src="/img/hero/rj-beach/water-tower-1170.webp" alt="The Wrightsville Beach water tower against a clear blue sky" width="1170" height="1560" loading="lazy" decoding="async"/>
+      <div><b>Advertise</b><span>Reach people already planning a day in Wilmington and the beaches.</span><a class="show-cta" href="/advertise">Advertise with us</a></div>
     </article>
   </div>
-  <div class="show-dots" role="tablist" aria-label="Showcase slides">
-    <button type="button" data-show-dot="0" aria-current="true" aria-label="Visitors slide"></button>
-    <button type="button" data-show-dot="1" aria-label="Locals slide"></button>
-    <button type="button" data-show-dot="2" aria-label="Shoppers slide"></button>
-    <button type="button" data-show-dot="3" aria-label="Business slide"></button>
+  <div class="show-dots" aria-label="Showcase slides">
+    <button type="button" data-show-dot="0" aria-current="true" aria-label="Walking tours slide"></button>
+    <button type="button" data-show-dot="1" aria-label="Tickets slide"></button>
+    <button type="button" data-show-dot="2" aria-label="Gift cards slide"></button>
+    <button type="button" data-show-dot="3" aria-label="Field guides slide"></button>
+    <button type="button" data-show-dot="4" aria-label="Shop edit slide"></button>
+    <button type="button" data-show-dot="5" aria-label="Advertise slide"></button>
   </div>
 </section>
 
