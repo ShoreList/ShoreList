@@ -101,7 +101,7 @@ const cards = firstScreen.map((i) => {
   const f = sized(leadOf(i), 480);
   return `<article class="card"><div class="ph" data-qv="${esc(i.id)}"><img class="p1" src="${esc(f)}" alt="${esc(i.alt || i.name)}" fetchpriority="low" loading="lazy" decoding="async" width="800" height="1000"/></div><div class="bd"><h3>${titleLink(i)}</h3><div class="row"><span class="price">${esc(money(i))}</span></div><p class="made-note">${esc(i.meta || '')}</p></div></article>`;
 });
-const lcp = `<link rel="preconnect" href="https://cdn.shopify.com" crossorigin>\n<link rel="preload" as="image" href="/img/coast/sunset-gulls-wide-768.avif" imagesrcset="/img/coast/sunset-gulls-wide-768.avif 768w, /img/coast/sunset-gulls-wide-1200.avif 1200w, /img/coast/sunset-gulls-wide-1512.avif 1512w" imagesizes="100vw" type="image/avif" fetchpriority="high">`;
+const lcp = `<link rel="preconnect" href="https://cdn.shopify.com" crossorigin>\n<link rel="preload" as="image" href="/img/hero/rj-beach/lifeguard-wide-1170.avif" imagesrcset="/img/hero/rj-beach/lifeguard-wide-780.avif 780w, /img/hero/rj-beach/lifeguard-wide-1170.avif 1170w, /img/hero/rj-beach/lifeguard-wide-1600.avif 1600w, /img/hero/rj-beach/lifeguard-wide-2400.avif 2400w" imagesizes="100vw" type="image/avif" fetchpriority="high">`;
 
 const faqBlock = html.match(/<!--SHOP-STATIC:faq-->([\s\S]*?)<!--\/SHOP-STATIC:faq-->/)[1];
 const strip = (h) => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, ' ').trim();
