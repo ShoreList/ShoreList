@@ -82,7 +82,7 @@ if (!/\.hero::after\{[^}]*rgba\(14,31,51,0\) 60%/.test(dog)) {
 const HERO_MIN_LUMINANCE = 0.28;
 const HERO_MIN_CONTRAST = 4.8;
 const HERO_MIN_SATURATION = 0.14;
-const HERO_MIN_SHARPNESS = 1600;
+const HERO_MIN_SHARPNESS = 1800;
 const heroMedia = [
   ['dog phone hero', 'img/hero/rj-beach/dune-path-1600.webp', true],
   ['dog desktop hero', 'img/hero/rj-beach/dune-path-desktop-1600.webp', true],
@@ -157,7 +157,7 @@ print(json.dumps({
     const page = await browser.newPage();
     const href = 'file://' + file;
     await page.goto(href);
-    const pixels = await page.evaluate(async () => {
+    const measured = await page.evaluate(async () => {
       const img = document.querySelector('img') || document.body;
       const image = img.tagName === 'IMG' ? img : await new Promise((resolve, reject) => {
         const el = new Image();
@@ -165,15 +165,37 @@ print(json.dumps({
         el.onerror = reject;
         el.src = location.href;
       });
+      const srcW = image.naturalWidth || image.width;
+      const srcH = image.naturalHeight || image.height;
       const canvas = document.createElement('canvas');
-      const w = Math.min(image.naturalWidth || image.width, 480);
-      const h = Math.round((image.naturalHeight || image.height) * (w / (image.naturalWidth || image.width)));
+      const w = Math.min(srcW, 480);
+      const h = Math.round(srcH * (w / srcW));
       canvas.width = w; canvas.height = h;
       const ctx = canvas.getContext('2d');
       ctx.drawImage(image, 0, 0, w, h);
-      return Array.from(ctx.getImageData(0, 0, w, h).data).filter((_, i) => i % 4 !== 3);
+      const pixels = Array.from(ctx.getImageData(0, 0, w, h).data).filter((_, i) => i % 4 !== 3);
+      const scale = 800 / Math.max(srcW, srcH);
+      const sw = Math.max(3, Math.round(srcW * Math.min(1, scale)));
+      const sh = Math.max(3, Math.round(srcH * Math.min(1, scale)));
+      const sharpCanvas = document.createElement('canvas');
+      sharpCanvas.width = sw; sharpCanvas.height = sh;
+      const sctx = sharpCanvas.getContext('2d');
+      sctx.drawImage(image, 0, 0, sw, sh);
+      const data = sctx.getImageData(0, 0, sw, sh).data;
+      const gray = new Float64Array(sw * sh);
+      for (let i = 0, p = 0; i < data.length; i += 4, p++) gray[p] = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+      let sum = 0, sumSq = 0, n = 0;
+      for (let y = 1; y < sh - 1; y++) {
+        for (let x = 1; x < sw - 1; x++) {
+          const i = y * sw + x;
+          const v = gray[i - sw] + gray[i + sw] + gray[i - 1] + gray[i + 1] - 4 * gray[i];
+          sum += v; sumSq += v * v; n++;
+        }
+      }
+      const mean = sum / n;
+      return { pixels, sharp: (sumSq / n) - mean * mean };
     });
-    return metricsFromRgb(pixels);
+    return { ...metricsFromRgb(measured.pixels), sharp: measured.sharp };
   } finally {
     await browser.close();
   }
@@ -250,12 +272,51 @@ for r,g,b in px[::4]:
 print(json.dumps({'mean': sum(ys)/len(ys)}))
 `;
   const run = spawnSync('python3', ['-c', py, shotPath], { encoding: 'utf8' });
-  if (run.status !== 0) fail('rendered dog hero luminance check failed: ' + (run.stderr || run.stdout || '').trim());
+  let mean;
+  if (run.status === 0) mean = JSON.parse(run.stdout).mean;
   else {
-    const mean = JSON.parse(run.stdout).mean;
-    // The previous full-hero navy overlay measured about 0.16. A bright top crop stays above 0.24.
-    if (mean < 0.24) fail('rendered dog phone hero top mean luminance ' + mean.toFixed(3) + ' is below 0.24');
+    const puppeteer = (await import(process.env.CHROME_PATH ? 'puppeteer-core' : 'puppeteer')).default;
+    const launch = { headless: true, args: ['--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage'] };
+    if (process.env.CHROME_PATH) launch.executablePath = process.env.CHROME_PATH;
+    const browser = await puppeteer.launch(launch);
+    const shotServer = (await import('node:http')).createServer((q, r) => {
+      r.writeHead(200, { 'Content-Type': 'image/png' });
+      r.end(fs.readFileSync(shotPath));
+    }).listen(0);
+    await new Promise((ok) => shotServer.once('listening', ok));
+    try {
+      const page = await browser.newPage();
+      await page.goto('http://127.0.0.1:' + shotServer.address().port + '/dog-hero-luminance.png');
+      mean = await page.evaluate(async () => {
+        const image = document.querySelector('img') || await new Promise((resolve, reject) => {
+          const el = new Image();
+          el.onload = () => resolve(el);
+          el.onerror = reject;
+          el.src = location.href;
+        });
+        const canvas = document.createElement('canvas');
+        canvas.width = image.naturalWidth; canvas.height = image.naturalHeight;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(image, 0, 0);
+        const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        const lin = (c) => {
+          c /= 255;
+          return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+        };
+        let sum = 0, n = 0;
+        for (let i = 0; i < data.length; i += 16) {
+          sum += 0.2126 * lin(data[i]) + 0.7152 * lin(data[i + 1]) + 0.0722 * lin(data[i + 2]);
+          n++;
+        }
+        return sum / n;
+      });
+    } finally {
+      await browser.close();
+      shotServer.close();
+    }
   }
+  // The previous full-hero navy overlay measured about 0.16. A bright top crop stays above 0.24.
+  if (mean < 0.24) fail('rendered dog phone hero top mean luminance ' + mean.toFixed(3) + ' is below 0.24');
 } catch (err) {
   fail('rendered dog hero luminance check failed: ' + err.message);
 }
