@@ -287,11 +287,11 @@ function boost(file, html) {
 }
 
 const bookLabel = (url) => /ncparks\.gov|deq\.nc\.gov|wilmingtonnc\.gov\/Departments-Divisions\/Parks-Recreation\/Riverwalk/.test(url || '') ? 'Official page' : 'Visit operator and book';
-const boatTable = boats.map((b) => `<tr><td>${esc(b.name)}</td><td>${esc(b.area)}</td><td>${esc(b.hours ? b.hours.slice(0, 140) : 'Hours not printed')}</td><td>Not printed on the ${CHECK} page</td><td>Not listed</td><td><a class="src-book" href="${esc(b.source_url)}" rel="noopener">${bookLabel(b.source_url)}</a></td></tr>`).join('');
+const boatTable = boats.map((b) => `<tr><td>${esc(b.name)}</td><td>${esc(b.area)}</td><td>${esc(b.hours ? b.hours.slice(0, 140) : 'Hours not printed')}</td><td>Not printed on the ${CHECK} page</td><td></td><td><a class="src-book" href="${esc(b.source_url)}" rel="noopener">${bookLabel(b.source_url)}</a></td></tr>`).join('');
 boost('things-to-do/river-cruises.html', `<section id="sl-upgrade"><h2>Operators checked ${CHECK}</h2>
 <p>ShoreList does not publish a star rating for these boats. The price column stays empty when the source page did not print one. Bookable walking tours are a different list. On the river, the downtown departures come first.</p>
 <table><caption>Boat listings from the ${CHECK} check. No rating is shown.</caption>
-<thead><tr><th>Operator</th><th>Departure</th><th>What the page said about time</th><th>Published price</th><th>Public rating</th><th>Link</th></tr></thead><tbody>${boatTable}</tbody></table>
+<thead><tr><th>Operator</th><th>Departure</th><th>What the page said about time</th><th>Published price</th><th></th><th>Link</th></tr></thead><tbody>${boatTable}</tbody></table>
 <h2>Which one is right for you</h2>
 <p>Downtown, for a short look at the skyline, use the Henrietta riverboat or Wilmington Water Tours. Both addresses are on South Water Street. Wrightsville Beach Scenic Tours is the Causeway Drive departure, including the Masonboro ferry. The state park marina is the place with posted winter hours and a concession whose own winter rental hours were not on the park page. The reserve paddle trail is for people who already have a boat.</p>
 <h2>Winter</h2>
