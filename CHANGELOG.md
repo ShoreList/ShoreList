@@ -6,6 +6,10 @@ Format: newest first. Each future entry: date, PR or action, what changed, evide
 
 ## 2027-01-02
 
+- Triage: closed pull requests that later work replaced or that pointed at pages no longer on the site. The decision list is docs/command-center/pr-triage-2027-01-02.md. Rollback: revert this commit.
+
+- SEO: visit, locals, kids, vacation, work trip, for-business and beach bars pages include a Twitter large-image card that matches the Open Graph image. Beach bars uses the dune-path photo already used on the visit and locals pages. Rollback point before this change is 553aff94. Rollback: revert this commit.
+
 - Shop and measurement: product photos run full width on phones, with swipe and dots. Styled-photo notes no longer say AI. Gear and Home returns say to email ShoreList before sending a piece back, and link the returns policy. The advertise page hides the floating guide on phones. GA4 records scroll depth, keep-planning clicks, homepage switcher tabs, and pop-up signups. Photo dots use a group role so the product page keeps its accessibility score. Rollback point before this change is 553aff94. Rollback: revert this commit.
 
 - Design: the homepage hero no longer uses a magazine issue line. Shop links say Shop the coast. Keyword checks fail if Wilmington Issue, Shop edit, or a season issue stamp returns. The shop page still says coastal edit until the open hero pull request releases that file. Rollback point before this change is 553aff94. Rollback: revert this commit.
