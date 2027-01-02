@@ -17,10 +17,10 @@
 <meta property="og:image" content="https://shorelist.net/img/hero/atlantic-aerial-og-1200.jpg"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
-<meta property="og:image:alt" content="Aerial view of a wide sandy beach and Atlantic surf under a bright sky"/>
+<meta property="og:image:alt" content="Aerial view of a Carolina barrier island, with Atlantic surf, beach cottages, and the sound under a bright sky"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:image" content="https://shorelist.net/img/hero/atlantic-aerial-og-1200.jpg"/>
-<meta name="twitter:image:alt" content="Aerial view of a wide sandy beach and Atlantic surf under a bright sky"/>
+<meta name="twitter:image:alt" content="Aerial view of a Carolina barrier island, with Atlantic surf, beach cottages, and the sound under a bright sky"/>
 <link rel="preload" as="image" type="image/webp" fetchpriority="high" href="/img/hero/atlantic-aerial-poster-780.webp" media="(max-width:799px)"/>
 <link rel="preload" as="image" type="image/webp" fetchpriority="high" href="/img/hero/atlantic-aerial-poster-1920.webp" media="(min-width:800px)"/>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/libre-caslon-display-400-latin.woff2" crossorigin/>
@@ -39,20 +39,19 @@ a{color:inherit}
 .skip:focus{top:12px}
 .sr,.btn-plan.sr,.text-link.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);margin:0;padding:0;min-height:0}
 
-.lx-nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:8px 20px;background:transparent;color:var(--navy);border-bottom:1px solid transparent}
+.lx-nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:8px 20px;background:rgba(244,241,234,.96);color:var(--navy);border-bottom:0;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
 .lx-logo{font-family:'Libre Caslon Display',Georgia,serif;font-size:1.55rem;letter-spacing:.02em;text-decoration:none;color:var(--navy)}
 .lx-logo span{color:var(--teak)}
-body:not(.past-hero) .lx-nav{background:linear-gradient(to bottom,rgba(244,241,234,.78) 0%,rgba(244,241,234,.28) 70%,rgba(244,241,234,0) 100%)}
+body:not(.past-hero) .lx-nav{background:rgba(244,241,234,.96)}
 .lx-links{display:none}
-body.past-hero .lx-nav{background:var(--sail);border-bottom-color:var(--rule)}
+body.past-hero .lx-nav{background:var(--sail);border-bottom:0}
 
-.lux-hero{position:relative;height:100svh;min-height:100svh;overflow:hidden;background:#c9b89a}
+.lux-hero{position:relative;height:100svh;min-height:100svh;overflow:hidden;background:#8fb4c4}
 .hero-media{position:absolute;inset:-4% 0;will-change:transform}
-.hero-photo,.hero-video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:62% 48%}
+.hero-photo,.hero-video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:48% 46%}
 .hero-video{opacity:0;transition:opacity .6s ease}
 .hero-video.is-on{opacity:1}
-.lux-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(to top,rgba(244,241,234,.88) 0%,rgba(244,241,234,.42) 42%,rgba(244,241,234,0) 100%);pointer-events:none;z-index:1}
-.lux-copy{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 20px 28px;max-width:820px;color:var(--navy);will-change:transform}
+.lux-copy{position:absolute;left:16px;right:auto;bottom:18px;z-index:2;padding:16px 16px 14px;max-width:min(36rem,calc(100% - 32px));color:var(--navy);background:rgba(244,241,234,.84);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);will-change:transform}
 .lux-eye{margin:0 0 14px;font:500 .72rem/1.3 'DM Sans',system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--navy)}
 .lux-hero h1{margin:0 0 14px;font-family:'Libre Caslon Display',Georgia,serif;font-weight:400;font-size:clamp(2.7rem,11vw,5.6rem);line-height:.92;letter-spacing:.012em;color:var(--navy)}
 .lux-sub{margin:0 0 22px;max-width:28rem;color:#24384a;font-size:1.05rem;line-height:1.5}
@@ -61,9 +60,9 @@ body.past-hero .lx-nav{background:var(--sail);border-bottom-color:var(--rule)}
 .hero-hud{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px 12px;max-width:100%;min-height:44px;padding:10px 14px;border:1px solid rgba(244,241,234,.7);background:rgba(244,241,234,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);text-decoration:none;color:var(--navy)}
 .hero-hud .hud-live{display:inline-flex;align-items:center;gap:8px;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase}
 .hero-hud .hud-live i{width:7px;height:7px;border-radius:50%;background:var(--glass);box-shadow:0 0 0 0 rgba(159,195,184,.7);animation:hud-pulse 2.4s ease-out infinite}
-.hero-hud .hud-cell{display:inline-flex;align-items:baseline;gap:6px}
+.hero-hud .hud-cell{display:inline-flex;align-items:baseline;gap:6px;min-width:5.4rem}
 .hero-hud .hud-cell small{font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:#3d5163}
-.hero-hud .hud-cell b{font-weight:500;font-size:.92rem}
+.hero-hud .hud-cell b{display:inline-block;min-width:3.8em;font-weight:500;font-size:.92rem;font-variant-numeric:tabular-nums}
 .hero-hud .hud-verdict{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @keyframes hud-pulse{0%{box-shadow:0 0 0 0 rgba(159,195,184,.55)}70%{box-shadow:0 0 0 8px rgba(159,195,184,0)}100%{box-shadow:0 0 0 0 rgba(159,195,184,0)}}
 .lux-copy,.lux-hero h1,.lux-eye,.lux-sub,.lux-cta{animation:hero-in .9s ease both}
@@ -163,8 +162,8 @@ body.past-hero .lx-nav{background:var(--sail);border-bottom-color:var(--rule)}
 @media(min-width:800px){
   .lx-nav{padding:12px 40px}
   .lux-hero{height:100vh;min-height:100vh;height:100svh;min-height:100svh}
-  .hero-photo,.hero-video{object-position:50% 46%}
-  .lux-copy{padding:0 48px 56px}
+  .hero-photo,.hero-video{object-position:46% 44%}
+  .lux-copy{left:40px;bottom:36px;padding:20px 22px 18px}
   .spread,.band{padding:88px 40px}
   .feature{grid-template-columns:1.15fr .85fr;gap:36px;align-items:start}
   .feature-hero img{min-height:520px}
@@ -178,9 +177,9 @@ body.past-hero .lx-nav{background:var(--sail);border-bottom-color:var(--rule)}
   .lx-foot-grid{grid-template-columns:1.4fr repeat(4,1fr)}
 }
 @media(max-width:799px){
-  .hero-photo,.hero-video{object-position:70% 42%}
+  .hero-photo,.hero-video{object-position:34% 42%}
   .hero-hud{min-height:68px;width:min(100%,340px)}
-  .hero-hud .hud-cell{min-width:4.6rem}
+  .hero-hud .hud-cell{min-width:5.6rem}
   .lux-hero h1{font-size:clamp(2.55rem,12vw,3.4rem)}
   .home-lead button{width:100%}
   .lx-foot{padding:28px 20px 16px}
@@ -197,8 +196,7 @@ body.past-hero .lx-nav{background:var(--sail);border-bottom-color:var(--rule)}
 }
 @media(forced-colors:active){
   .lx-nav,.lux-cta a,.lux-ask,.hero-hud{background:Canvas;color:CanvasText;border:1px solid CanvasText}
-  .lux-hero::after{display:none}
-  .lux-copy,.lux-hero h1,.lux-eye,.lux-sub{color:CanvasText}
+  .lux-copy,.lux-hero h1,.lux-eye,.lux-sub{color:CanvasText;background:Canvas}
 }
 /* A native, nonmodal directory shared by the four ShoreList header families. */
 .sl-directory{flex:0 0 auto;margin-left:0;color:#F4F1EA;font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -372,9 +370,9 @@ nav.sl-hdr.shop-nav.sl-directory-header>.sl-tools{margin-left:0}
     <picture>
       <source media="(max-width:799px)" type="image/webp" srcset="/img/hero/atlantic-aerial-poster-780.webp"/>
       <source media="(min-width:800px)" type="image/webp" srcset="/img/hero/atlantic-aerial-poster-1920.webp"/>
-      <img class="hero-photo" src="/img/hero/atlantic-aerial-poster-780.webp" alt="Aerial view of a wide sandy beach and Atlantic surf under a bright sky" width="1920" height="1080" fetchpriority="high" decoding="async"/>
+      <img class="hero-photo" src="/img/hero/atlantic-aerial-poster-780.webp" alt="Aerial view of a Carolina barrier island, with Atlantic surf, beach cottages, and the sound under a bright sky" width="1920" height="1080" fetchpriority="high" decoding="async"/>
     </picture>
-    <video class="hero-video" muted loop playsinline preload="none" aria-hidden="true"></video>
+    <video class="hero-video" muted loop playsinline preload="none" poster="/img/hero/atlantic-aerial-poster-1920.webp" aria-hidden="true"></video>
   </div>
   <div class="lux-copy">
     <p class="lux-eye">The Wilmington Issue · Winter 2027</p>
@@ -397,7 +395,7 @@ nav.sl-hdr.shop-nav.sl-directory-header>.sl-tools{margin-left:0}
 <section class="spread reveal" id="shop-showcase" aria-labelledby="shop-h">
   <p class="kicker">The shop</p>
   <h2 id="shop-h">Pieces from the coast</h2>
-  <p class="lede">A framed print, a crewneck, and a gift card. Prices match the shop.</p>
+  <p class="lede">Three framed prints and a crewneck. Prices match the shop.</p>
   <div class="feature">
     <a class="feature-hero" href="/shop/products/airlie-oak-framed-art-print-wrightsville-beach-and-wilmington">
       <img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/18372799870615515575_2048.jpg?width=960" srcset="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/18372799870615515575_2048.jpg?width=640 640w, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/18372799870615515575_2048.jpg?width=960 960w, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/18372799870615515575_2048.jpg?width=1400 1400w" sizes="(min-width: 800px) 52vw, 92vw" alt="Studio photo of the Airlie Oak Art Print, Wilmington NC." width="1400" height="1400" decoding="async" fetchpriority="low"/>

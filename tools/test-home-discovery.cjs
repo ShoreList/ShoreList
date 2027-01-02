@@ -226,7 +226,10 @@ test('Homepage hero is a cinematic aerial loop with a preloaded poster', () => {
   assert.match(html, /class="hero-photo"[^>]*src="\/img\/hero\/atlantic-aerial-poster-780\.webp"/);
   assert.match(html, /media="\(min-width:800px\)"[^>]*atlantic-aerial-poster-1920\.webp/);
   assert.match(html, /rel="preload" as="image" type="image\/webp"[^>]*atlantic-aerial-poster-780\.webp/);
-  assert.match(html, /<video class="hero-video"[^>]*muted[^>]*playsinline/);
+  assert.match(html, /<video class="hero-video"[^>]*muted[^>]*playsinline[^>]*poster="\/img\/hero\/atlantic-aerial-poster-1920\.webp"/);
+  assert.match(html, /Three framed prints and a crewneck\. Prices match the shop\./);
+  assert.doesNotMatch(html, /A framed print, a crewneck, and a gift card/);
+  assert.doesNotMatch(html, /lux-hero::after/);
   assert.match(html, /atlantic-aerial-720/);
   assert.match(html, /atlantic-aerial-1080/);
   assert.match(html, /prefers-reduced-motion/);
