@@ -13,6 +13,7 @@ A release is any merge to `main` (it can deploy). Every gate needs evidence in t
 
 ## G1 Automated tests (hard)
 - [ ] `node tools/check-site.mjs` exit 0
+- [ ] `scripts/hero-quality-gate` exit 0. Every public page hero and og:image is at least 1600px wide (og:image at least 1200px), bright, sharp, and free of a full-bleed dark overlay.
 - [ ] `node tools/check-keywords.mjs` exit 0
 - [ ] `node --test tools/feeds/feeds.test.mjs` and `tools/indexnow-ping.test.mjs` pass
 - [ ] `node tools/test-attrib.mjs`, `test-shop-analytics.mjs`, `test-goods-checkout.cjs` pass

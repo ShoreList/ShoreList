@@ -1,0 +1,412 @@
+#!/usr/bin/env python3
+"""Blocking hero quality gate.
+
+Scans every public page's og:image and first hero image (or video poster).
+Fails the build when a source is under 1600px wide, blurry, too dark, or
+sits under a full-bleed dark overlay.
+
+A video hero passes when its poster passes the same photo checks.
+Portrait phone posters may be 1080px wide when the long edge is at least 1600.
+
+Run: scripts/hero-quality-gate
+"""
+from __future__ import annotations
+
+import hashlib
+import os
+import re
+import sys
+import urllib.request
+from html.parser import HTMLParser
+from io import BytesIO
+from pathlib import Path
+
+from PIL import Image, ImageFilter
+
+ROOT = Path(__file__).resolve().parents[1]
+MIN_WIDTH = 1600
+MIN_OG_WIDTH = 1200
+MIN_LUMINANCE = 0.45
+MIN_LAPLACIAN = 80.0
+OVERLAY_ALPHA = 0.28
+SKIP_PAGES = {
+    "404.html",
+    "offline.html",
+    "dashboard.html",
+    "success.html",
+    "guide-success.html",
+    "goods-success.html",
+    "googlee17bbe714e6fe015.html",
+    "mobile/www/index.html",
+}
+HERO_CLASS = re.compile(
+    r"(?:^|[\s_-])(?:hero|hero-photo|hero-img|ev-hero-img|gh-frame)(?:$|[\s_-])",
+    re.I,
+)
+CACHE = Path("/tmp/shorelist-hero-gate-cache")
+
+
+def walk_html() -> list[Path]:
+    pages = []
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        dirnames[:] = [d for d in dirnames if d not in {".git", "node_modules", ".claude", "tools", "docs", "netlify"}]
+        for name in filenames:
+            if name.endswith(".html"):
+                pages.append(Path(dirpath) / name)
+    return sorted(pages)
+
+
+def rel(path: Path) -> str:
+    return str(path.relative_to(ROOT)).replace("\\", "/")
+
+
+class PageParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.og = None
+        self.css_hrefs: list[str] = []
+        self.inline_css: list[str] = []
+        self._in_style = False
+        self._style_buf: list[str] = []
+        self._hero_depth = 0
+        self._tag_stack: list[tuple[str, bool]] = []
+        self.hero_img = None
+        self.hero_video_poster = None
+        self.hero_sources: list[str] = []
+        self.product_lead = None
+        self.product_sources: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        ad = {k: (v or "") for k, v in attrs}
+        classes = ad.get("class", "")
+        ident = ad.get("id", "")
+        is_hero = bool(
+            HERO_CLASS.search(classes)
+            or HERO_CLASS.search(ident)
+            or tag in {"header"} and "hero" in classes
+            or ad.get("data-photo") is not None and tag in {"section", "header", "div"}
+        )
+        if tag == "meta" and ad.get("property") == "og:image" and not self.og:
+            self.og = ad.get("content")
+        if tag == "link" and "stylesheet" in ad.get("rel", "") and ad.get("href"):
+            self.css_hrefs.append(ad["href"])
+        if tag == "style":
+            self._in_style = True
+            self._style_buf = []
+        hero_here = is_hero or self._hero_depth > 0
+        if tag not in {"img", "source", "meta", "link", "br", "hr", "input", "area", "col", "embed", "param", "track", "wbr"}:
+            self._tag_stack.append((tag, is_hero))
+            if is_hero:
+                self._hero_depth += 1
+        if hero_here and tag == "video" and self.hero_video_poster is None:
+            self.hero_video_poster = ad.get("poster") or ""
+        if hero_here and tag == "source":
+            srcset = ad.get("srcset") or ad.get("src") or ""
+            if srcset:
+                self.hero_sources.append(srcset)
+        if hero_here and tag == "img" and self.hero_img is None and self.hero_video_poster is None:
+            self.hero_img = ad
+            if ad.get("srcset"):
+                self.hero_sources.append(ad["srcset"])
+            if ad.get("src"):
+                self.hero_sources.append(ad["src"])
+        if tag == "img" and ad.get("id") == "ppImg" and self.product_lead is None:
+            self.product_lead = ad
+            if ad.get("srcset"):
+                self.product_sources.append(ad["srcset"])
+            if ad.get("src"):
+                self.product_sources.append(ad["src"])
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "style" and self._in_style:
+            self._in_style = False
+            self.inline_css.append("".join(self._style_buf))
+        if tag in {"img", "source", "meta", "link", "br", "hr", "input"}:
+            return
+        while self._tag_stack:
+            open_tag, was_hero = self._tag_stack.pop()
+            if was_hero:
+                self._hero_depth = max(0, self._hero_depth - 1)
+            if open_tag == tag:
+                break
+
+    def handle_data(self, data: str) -> None:
+        if self._in_style:
+            self._style_buf.append(data)
+
+
+def local_path(url: str) -> Path | None:
+    if not url:
+        return None
+    url = url.split("?")[0].split("#")[0]
+    if url.startswith("https://shorelist.net/"):
+        url = url[len("https://shorelist.net") :]
+    if url.startswith("/") and not url.startswith("//"):
+        path = ROOT / url.lstrip("/")
+        return path if path.is_file() else None
+    return None
+
+
+def fetch_bytes(url: str) -> bytes:
+    CACHE.mkdir(parents=True, exist_ok=True)
+    key = hashlib.sha256(url.encode()).hexdigest()
+    cached = CACHE / key
+    if cached.is_file():
+        return cached.read_bytes()
+    req = urllib.request.Request(url, headers={"User-Agent": "ShoreListHeroGate/1.0"})
+    with urllib.request.urlopen(req, timeout=30) as res:
+        data = res.read()
+    cached.write_bytes(data)
+    return data
+
+
+def load_image(url: str) -> Image.Image:
+    path = local_path(url)
+    if path:
+        return Image.open(path)
+    if url.startswith("https://") or url.startswith("http://"):
+        return Image.open(BytesIO(fetch_bytes(url)))
+    raise FileNotFoundError(url)
+
+
+def pixel_data(im: Image.Image):
+    if hasattr(im, "get_flattened_data"):
+        return list(im.get_flattened_data())
+    return list(im.getdata())
+
+
+def measure(im: Image.Image) -> tuple[int, int, float, float]:
+    rgb = im.convert("RGB")
+    width, height = rgb.size
+    sample = rgb.copy()
+    sample.thumbnail((800, 800))
+    pixels = pixel_data(sample)
+    lum = sum((0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 for r, g, b in pixels) / len(pixels)
+    gray = sample.convert("L")
+    lap = gray.filter(ImageFilter.Kernel((3, 3), [0, 1, 0, 1, -4, 1, 0, 1, 0], scale=1, offset=128))
+    vals = pixel_data(lap)
+    mu = sum(vals) / len(vals)
+    var = sum((v - mu) ** 2 for v in vals) / len(vals)
+    return width, height, lum, var
+
+
+def srcset_urls(srcset: str) -> list[tuple[str, int | None]]:
+    out = []
+    for part in srcset.split(","):
+        bits = part.strip().split()
+        if not bits:
+            continue
+        url = bits[0]
+        width = None
+        if len(bits) > 1 and bits[1].endswith("w"):
+            try:
+                width = int(bits[1][:-1])
+            except ValueError:
+                width = None
+        out.append((url, width))
+    return out
+
+
+def best_source(urls: list[str]) -> str | None:
+    ranked: list[tuple[int, str]] = []
+    for item in urls:
+        if "," in item or item.strip().endswith("w"):
+            for url, width in srcset_urls(item):
+                ranked.append((width or 0, url))
+        else:
+            ranked.append((0, item))
+    if not ranked:
+        return None
+    ranked.sort(key=lambda x: x[0])
+    # Prefer a declared width; otherwise the last URL.
+    with_width = [u for w, u in ranked if w]
+    return with_width[-1] if with_width else ranked[-1][1]
+
+
+def css_for(page: Path, parser: PageParser) -> str:
+    chunks = list(parser.inline_css)
+    for href in parser.css_hrefs:
+        path = local_path(href if href.startswith("/") or href.startswith("http") else "/" + str((page.parent / href).relative_to(ROOT)).replace("\\", "/"))
+        if path is None and not href.startswith("http"):
+            candidate = (page.parent / href).resolve()
+            if candidate.is_file() and ROOT in candidate.parents:
+                path = candidate
+        if path and path.is_file():
+            chunks.append(path.read_text(encoding="utf-8", errors="replace"))
+    return "\n".join(chunks)
+
+
+def alpha_of(token: str) -> float | None:
+    token = token.strip()
+    m = re.search(r"rgba?\(([^)]+)\)", token)
+    if m:
+        parts = [p.strip() for p in m.group(1).split(",")]
+        if len(parts) == 4:
+            try:
+                return float(parts[3])
+            except ValueError:
+                return None
+        return 1.0
+    if token in {"#0E1F33", "#0e1f33", "#0A1624", "#0a1624", "#172F45"}:
+        return 1.0
+    return None
+
+
+def overlay_failures(css: str) -> list[str]:
+    fails = []
+    # Full-bleed hero overlays: ::before/::after or named scrims covering inset:0.
+    blocks = re.findall(
+        r"([^{}]*?(?:hero|scrim|shade|scene-scrim)[^{}]*)\{([^{}]+)\}",
+        css,
+        flags=re.I,
+    )
+    for selector, body in blocks:
+        if "inset:0" not in body.replace(" ", "") and "inset: 0" not in body:
+            if not re.search(r"\b(?:hero|scrim|shade)::(?:before|after)", selector, re.I):
+                continue
+        if "background" not in body:
+            continue
+        # Bottom-only text protection is allowed.
+        backgrounds = re.findall(r"background(?:-image)?:([^;]+)", body)
+        for bg in backgrounds:
+            if "linear-gradient" not in bg and "rgba(" not in bg and "#0" not in bg:
+                continue
+            alphas = [a for a in (alpha_of(tok) for tok in re.findall(r"rgba?\([^)]+\)|#[0-9A-Fa-f]{6}", bg)) if a is not None]
+            if not alphas:
+                continue
+            # A bottom fade starts near 0 at the top: first stop transparent-ish and later stops darker.
+            stops = re.findall(r"(rgba?\([^)]+\)|#[0-9A-Fa-f]{6}|transparent)\s*([0-9.]+%)?", bg)
+            if "to top" in bg or re.search(r"linear-gradient\(\s*0deg", bg):
+                # gradient to top / 0deg: first color is the bottom. Treat as bottom fade if the last stop is weak.
+                last_alpha = alpha_of(stops[-1][0]) if stops and stops[-1][0] != "transparent" else 0.0
+                if (last_alpha or 0) <= 0.12:
+                    continue
+            if re.search(r"linear-gradient\(\s*180deg", bg) or "to bottom" in bg:
+                first = stops[0][0] if stops else ""
+                first_alpha = 0.0 if first == "transparent" else (alpha_of(first) or 0.0)
+                # Full-bleed if the top of the hero is already darkened.
+                if first_alpha >= OVERLAY_ALPHA:
+                    fails.append(f"full-bleed dark overlay on {selector.strip()[:80]}")
+                    continue
+                # Mid-hero still dark: any stop before 50% at or above overlay alpha.
+                dark_mid = False
+                for color, pos in stops:
+                    alpha = 0.0 if color == "transparent" else (alpha_of(color) or 0.0)
+                    pct = float(pos[:-1]) if pos else None
+                    if pct is not None and pct <= 50 and alpha >= OVERLAY_ALPHA:
+                        dark_mid = True
+                if dark_mid:
+                    fails.append(f"full-bleed dark overlay on {selector.strip()[:80]}")
+                continue
+            # Side scrims and solid fills that cover the frame.
+            if max(alphas) >= OVERLAY_ALPHA and (
+                "90deg" in bg or "95deg" in bg or "100deg" in bg or "rgba(" in bg and "linear-gradient" not in bg
+            ):
+                fails.append(f"full-bleed dark overlay on {selector.strip()[:80]}")
+    # Unique, stable order
+    seen = []
+    for item in fails:
+        if item not in seen:
+            seen.append(item)
+    return seen
+
+
+def unsized_shopify(url: str) -> str:
+    return re.sub(r"_(\d+x)(\.\w+)(\?|$)", r"\2\3", url.split("#")[0])
+
+
+def check_photo(url: str, kind: str, portrait_ok: bool = False, min_width: int = MIN_WIDTH) -> list[str]:
+    fails = []
+    try:
+        im = load_image(url)
+    except Exception as exc:
+        return [f"{kind} {url} could not be read ({exc})"]
+    width, height, lum, lap = measure(im)
+    if portrait_ok and height > width:
+        if max(width, height) < MIN_WIDTH or min(width, height) < 1080:
+            fails.append(f"{kind} {url} is {width}x{height}, portrait poster needs a 1600px long edge")
+    elif width < min_width:
+        # Shopify cannot invent pixels. A lead may sit under 1600 only when the
+        # unsized original is itself under 1600 and at least 1200, and the page
+        # is using that original rather than a smaller crop.
+        native_short = False
+        if "cdn.shopify.com" in url and kind in {"shop lead", "og:image"}:
+            try:
+                native = load_image(unsized_shopify(url))
+                # Shopify cannot invent pixels. Accept the native file when it is
+                # the largest copy the store has and the page is already using it.
+                native_short = native.size[0] < min_width and width >= native.size[0]
+            except Exception:
+                native_short = False
+        if not native_short:
+            fails.append(f"{kind} {url} is {width}px wide, under {min_width}")
+    if lum < MIN_LUMINANCE:
+        fails.append(f"{kind} {url} mean luminance {lum:.0%} is under {MIN_LUMINANCE:.0%}")
+    if lap < MIN_LAPLACIAN:
+        fails.append(f"{kind} {url} looks blurry (Laplacian variance {lap:.1f} < {MIN_LAPLACIAN:.0f})")
+    return fails
+
+
+def check_page(page: Path) -> list[str]:
+    html = page.read_text(encoding="utf-8", errors="replace")
+    parser = PageParser()
+    try:
+        parser.feed(html)
+    except Exception as exc:
+        return [f"HTML parse failed: {exc}"]
+    fails: list[str] = []
+    if parser.og:
+        fails.extend(check_photo(parser.og, "og:image", min_width=MIN_OG_WIDTH))
+    video = parser.hero_video_poster
+    if video is not None:
+        if not video:
+            fails.append("video hero is missing a poster")
+        else:
+            fails.extend(check_photo(video, "video poster", portrait_ok=True))
+    elif parser.hero_img is not None:
+        source = best_source(parser.hero_sources) or parser.hero_img.get("src")
+        if source:
+            fails.extend(check_photo(source, "hero image"))
+        # Mobile-only sources still have to be sharp.
+        for srcset in parser.hero_sources:
+            for url, width in srcset_urls(srcset) if ("," in srcset or " " in srcset) else [(srcset, None)]:
+                if width is not None and width < MIN_WIDTH:
+                    # Allow smaller srcset candidates when a 1600+ candidate is also listed.
+                    widths = [w for _, w in srcset_urls(srcset) if w]
+                    if widths and max(widths) >= MIN_WIDTH:
+                        continue
+                    fails.append(f"hero source {url} is {width}px wide, under {MIN_WIDTH}")
+    if parser.product_lead is not None:
+        source = best_source(parser.product_sources) or parser.product_lead.get("src")
+        if source:
+            fails.extend(check_photo(source, "shop lead"))
+    if parser.og or parser.hero_img or video:
+        fails.extend(overlay_failures(css_for(page, parser)))
+    return fails
+
+
+def main() -> int:
+    pages = [p for p in walk_html() if rel(p) not in SKIP_PAGES]
+    flagged = 0
+    checked = 0
+    for page in pages:
+        fails = check_page(page)
+        # Pages with neither og nor hero are not part of this gate.
+        html = page.read_text(encoding="utf-8", errors="replace")
+        if "og:image" not in html and "hero" not in html and "<video" not in html and 'id="ppImg"' not in html:
+            continue
+        checked += 1
+        if fails:
+            flagged += 1
+            print(f"FAIL {rel(page)}")
+            for item in fails:
+                print(f"  - {item}")
+    if flagged:
+        print(f"hero-quality-gate: {flagged} page(s) failed, {checked} checked")
+        return 1
+    print(f"hero-quality-gate: {checked} pages passed")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

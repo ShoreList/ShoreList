@@ -61,7 +61,7 @@ html:not(.js) .ef-js{display:none!important}
 .ev-hero{position:relative;isolation:isolate;overflow:hidden;background:var(--ev-navy);color:var(--ev-sail);padding:clamp(56px,8vw,104px) clamp(18px,4vw,40px) clamp(34px,4vw,52px)}
 .ev-hero picture{position:absolute;inset:0;z-index:-2;display:block;}
 .ev-page .ev-hero-img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 62%;}
-.ev-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(14,31,51,.93) 6%,rgba(14,31,51,.68) 50%,rgba(14,31,51,.3) 100%),linear-gradient(0deg,rgba(14,31,51,.9),rgba(14,31,51,0) 52%)}
+.ev-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(14,31,51,.72) 0%,rgba(14,31,51,0) 58%)}
 .ev-wrap{max-width:1180px;margin:0 auto}
 .ev-eye{display:inline-flex;align-items:center;gap:10px;font-size:.74rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--ev-glass);border:1px solid rgba(244,241,234,.3);border-radius:2px;padding:8px 16px;background:rgba(14,31,51,.35);margin-bottom:20px!important}
 .ev-eye i,.ef-eye i,.bc-label i,.cam-live i{width:7px;height:7px;border-radius:50%;background:var(--ev-glass);flex:none;animation:evPulse 2.4s infinite}
@@ -398,7 +398,7 @@ html:not(.js) .cal-m+.cal-m{margin-top:20px}
 .scene-cv{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;opacity:0;transition:opacity 1.2s ease}
 .scene-ready .scene-cv{opacity:1}
 .scene-fallback{background:linear-gradient(180deg,#1a3a5e 0%,#ff9a62 48%,#0d4a5c 49%,#0a3340 100%)!important}
-.hero-cine::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(4,24,32,.62) 0%,rgba(4,24,32,.28) 48%,rgba(4,24,32,0) 78%),linear-gradient(0deg,rgba(4,24,32,.45),transparent 38%)!important}
+.hero-cine::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to top,rgba(14,31,51,.72) 0%,rgba(14,31,51,0) 58%)}
 .hero-cine::after{display:none!important}
 .hero-cine .hero-layout{grid-template-columns:minmax(0,720px);position:relative;z-index:2;padding-bottom:170px}
 .hero.hero-cine .hero-title,.hero.hero-cine h1{color:#fff!important;text-shadow:0 2px 28px rgba(0,0,0,.45)}
@@ -651,8 +651,8 @@ a[href*="seandaustin"]{text-decoration:underline!important;text-underline-offset
 #explore .cats-grid .cat::after{color:#fff;bottom:12px;right:14px;opacity:.9;transform:none}
 @media(max-width:700px){#explore .cats-grid{grid-template-columns:repeat(2,1fr);gap:10px}}
 /* category page hero photo */
-body[data-cat] .hero{background:linear-gradient(180deg,rgba(4,25,32,.30) 0%,rgba(4,25,32,.78) 100%),var(--phl) center 58%/cover no-repeat!important}
-body[data-cat="ghost-tours"] .hero.ph{background-image:linear-gradient(180deg,rgba(4,25,32,.30) 0%,rgba(4,25,32,.78) 100%)!important}
+body[data-cat] .hero{background:linear-gradient(to top,rgba(14,31,51,.72) 0%,rgba(14,31,51,0) 58%),var(--phl) center 58%/cover no-repeat!important}
+body[data-cat="ghost-tours"] .hero.ph{background-image:linear-gradient(to top,rgba(14,31,51,.72) 0%,rgba(14,31,51,0) 58%)!important}
 body[data-cat] .hero .hero-title,body[data-cat] .hero h1,body[data-cat] .hero .hero-sub,body[data-cat] .hero-bc,body[data-cat] .hero-bc a{color:#fff!important}
 body[data-cat] #hico{display:none}
 
@@ -688,7 +688,7 @@ body[data-cat] .hm-badge{color:#fff!important;background:rgba(14,31,51,.5)!impor
 body[data-cat] .hero{min-height:420px}
 
 /* ---- unified site header (built by site-header.js on every page except the home page) ---- */
-nav.sl-hdr{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:18px;min-height:64px;padding:0 clamp(16px,3.2vw,40px)!important;background:#0E1F33!important;border-bottom:1px solid rgba(217,199,163,.12)!important;font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+nav.sl-hdr{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:18px;min-height:56px;max-height:64px;padding:0 clamp(16px,3.2vw,40px)!important;background:#0E1F33!important;border-bottom:1px solid rgba(217,199,163,.12)!important;font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 nav.sl-hdr .sl-logo{font-family:"Libre Caslon Display",Georgia,serif;font-weight:400;font-size:1.65rem;letter-spacing:-.01em;color:#F4F1EA;text-decoration:none;line-height:1;white-space:nowrap}
 nav.sl-hdr .sl-logo span{color:inherit}
 nav.sl-hdr .sl-links{display:flex;align-items:center;gap:clamp(12px,2vw,26px)}
@@ -946,7 +946,7 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
 <link rel="manifest" href="/manifest.webmanifest"/>
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"/>
 <script data-idle="/luxe.js"></script>
-<link rel="preload" as="image" href="/img/hero/riverwalk-bridge-1080.webp" media="(max-width: 820px)" fetchpriority="high"/>
+<link rel="preload" as="image" href="/img/hero/sl-bridge-1920.webp" media="(max-width: 820px)" fetchpriority="high"/>
 </head>
 <body class="ev-page">
 
@@ -965,7 +965,7 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
 <main id="main">
 <!-- HERO: real photo (credited below). The Updated line, the facts and the weekend row are written by tools/build-events-pages.mjs -->
 <header class="ev-hero">
-  <picture><img class="ev-hero-img" width="1920" height="1371" src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-real-dt-bridge_1920x.webp" srcset="/img/hero/riverwalk-bridge-1080.webp 1080w, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-real-dt-bridge_1920x.webp 1920w" sizes="100vw" alt="The Wilmington Riverwalk at sunset with the Memorial Bridge lit in the distance" fetchpriority="high" decoding="async"/></picture>
+  <picture><img class="ev-hero-img" width="1920" height="1371" src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-real-dt-bridge_1920x.webp" srcset="/img/hero/sl-bridge-1920.webp 1080w, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-real-dt-bridge_1920x.webp 1920w" sizes="100vw" alt="The Wilmington Riverwalk at sunset with the Memorial Bridge lit in the distance" fetchpriority="high" decoding="async"/></picture>
   <div class="ev-wrap">
     <p class="ev-eye"><i></i>Wilmington, NC &amp; the Beaches</p>
     <h1>Wilmington, NC events calendar</h1>

@@ -67,8 +67,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:300;padding:14px 48px;display:fl
 .nav-book:hover{background:var(--navy);opacity:.88;}
 @media(max-width:768px){nav{padding:14px 20px;top:0;}.nav-back{display:none;}}
 .hero{background:#0E1F33;padding:130px 48px 64px;position:relative;overflow:hidden;}
-.hero::before{content:'';position:absolute;inset:0;background:rgba(14,31,51,.4);}
-.hero::after{content:'';position:absolute;inset:0;background-image:rgba(14,31,51,.4);background-size:28px 28px;pointer-events:none;}
+.hero::before{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(14,31,51,.72) 0%,rgba(14,31,51,0) 58%);}
+.hero::after{content:'';position:absolute;inset:0;background-image:linear-gradient(to top,rgba(14,31,51,.72) 0%,rgba(14,31,51,0) 58%);background-size:28px 28px;pointer-events:none;}
 .hero-inner{max-width:1100px;margin:0 auto;position:relative;z-index:1;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;}
 .hero-tag{font-size:0.66rem;font-weight:500;letter-spacing:0.24em;text-transform:uppercase;color:#D9C7A3;margin-bottom:12px;display:flex;align-items:center;gap:10px;}
 .hero-tag::before{content:'';width:22px;height:1px;background:var(--coral);}
@@ -195,7 +195,7 @@ window.addEventListener('load',function(){
 @media(max-width:768px){.hero-photo{object-position:62% 42%}}
 section.hero[data-photo]{background:#0E1F33!important;min-height:min(78vh,720px);display:flex;align-items:center}
 section.hero[data-photo]>.hero-inner{position:relative;z-index:2;width:100%}
-section.hero[data-photo] .scene-scrim{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(14,31,51,.62) 0%,rgba(14,31,51,.36) 50%,rgba(14,31,51,.06) 100%)}
+section.hero[data-photo] .scene-scrim{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to top,rgba(14,31,51,.72) 0%,rgba(14,31,51,0) 58%)}
 section.hero[data-photo] h1.hero-title,section.hero[data-photo] .hero-title{color:#fff!important;text-shadow:0 2px 22px rgba(0,0,0,.4)}
 section.hero[data-photo] h1.hero-title em{color:inherit!important}
 section.hero[data-photo] .hero-sub{color:rgba(255,255,255,.9)!important;text-shadow:0 1px 12px rgba(0,0,0,.45)}
@@ -304,7 +304,7 @@ body.town .hero .hero-credit{font-family:var(--sl-font-mono,'DM Mono',ui-monospa
   </div>
 </section>
 <figure class="t-band t-band-aerial" aria-label="Wrightsville Beach from the air, between the ocean and the sound">
-  <img width="1920" height="1079" loading="lazy" decoding="async" sizes="100vw" srcset="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-hero-wb-aerial2_800x.jpg 800w, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-hero-wb-aerial2_1280x.jpg 1280w, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-hero-wb-aerial2_1920x.jpg 1920w, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-hero-wb-aerial2_2560x.jpg 2560w" src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-hero-wb-aerial2_1920x.jpg" alt="Wrightsville Beach from the air at dusk, with houses along the ocean beach on one side and boats and marsh islands in the sound on the other"/>
+  <img width="1920" height="1079" loading="lazy" decoding="async" sizes="100vw" srcset="/img/hero/wb-golden-1280.webp 1280w, /img/hero/wb-golden-1920.webp 1920w, /img/hero/wb-golden-2560.webp 2560w" src="/img/hero/wb-golden-1920.webp" alt="Daylight on the sand and surf at Wrightsville Beach"/>
   <figcaption><span>Wrightsville Beach from the air, between the ocean and the sound</span> <span class="t-band-c">Photo: <a href="https://commons.wikimedia.org/wiki/File:Island_Life_in_Wrightsville_Beach.jpg" target="_blank" rel="noopener">FOCIIS Photography</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener license">CC BY-SA 4.0</a></span></figcaption>
 </figure>
 <section class="t-on" id="events" aria-labelledby="t-on-h">

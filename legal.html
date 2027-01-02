@@ -114,7 +114,7 @@ nav.site-nav{
 }
 .hero::after{
   content:'';position:absolute;inset:0;pointer-events:none;
-  background-image:rgba(14,31,51,.4);
+  background-image:linear-gradient(to top,rgba(14,31,51,.72) 0%,rgba(14,31,51,0) 58%);
   background-size:24px 24px;
 }
 .hero-inner{max-width:760px;margin:0 auto;position:relative;z-index:1;}
@@ -360,7 +360,7 @@ nav.site-nav :focus-visible,.hero :focus-visible,footer :focus-visible{outline-c
 nav.site-nav{background:rgba(14,31,51,.96);padding:14px 28px}
 .nav-back{color:rgba(244,241,234,.9);font-size:.9rem;min-height:44px;display:inline-flex;align-items:center}
 .hero{background:var(--navy);padding:72px 24px 84px;text-align:left;overflow:hidden}
-.hero::after{background:rgba(14,31,51,.4)}
+.hero::after{background:linear-gradient(to top,rgba(14,31,51,.72) 0%,rgba(14,31,51,0) 58%)}
 .hero-inner{max-width:1180px}
 .hero-tag{color:var(--glass);font-size:.78rem;letter-spacing:.2em}
 .hero h1{font-size:clamp(2.3rem,5vw,3.8rem);letter-spacing:-.02em;line-height:1.04;color:#fff;max-width:16ch}

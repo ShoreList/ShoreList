@@ -21,8 +21,7 @@
 <meta name="twitter:image:alt" content="Sunlit beach near Wilmington, North Carolina"/>
 <meta property="og:site_name" content="ShoreList"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<link rel="preload" as="image" href="/img/hero-mobile/wb-golden.avif" type="image/avif" media="(max-width: 800px)" fetchpriority="high"/>
-<link rel="preload" as="image" href="/img/hero/sl-wb-golden-1080.webp" type="image/webp" media="(min-width: 801px)" fetchpriority="high"/>
+<link rel="preload" as="image" href="/img/hero/dog-guide/dog-hero-poster.jpg" fetchpriority="high"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=DM+Sans:wght@400;500&amp;family=Libre+Caslon+Display&amp;display=optional" onload="this.onload=null;this.rel='stylesheet'"/>
@@ -43,26 +42,34 @@ img{max-width:100%;height:auto}
 a{color:#0E1F33}
 .skip{position:absolute;left:12px;top:-40px;background:#F4F1EA;color:#0E1F33;padding:8px 12px;z-index:80}
 .skip:focus{top:12px}
-#nav{position:sticky;top:0;z-index:40;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 18px;padding:10px 22px;background:#0E1F33;color:#F4F1EA}
-.brand{font-family:var(--sl-font-display),Georgia,serif;font-size:1.55rem;color:#F4F1EA;text-decoration:none;letter-spacing:-.01em;display:inline-flex;align-items:center;min-height:44px}
-.nav-links{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
-.nav-links a{color:#D9C7A3;text-decoration:none;font-size:.78rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;min-height:44px;display:inline-flex;align-items:center}
-.nav-cta{background:#F4F1EA;color:#0E1F33!important;padding:0 14px;border-radius:2px}
+#nav{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;max-height:64px;padding:6px 16px;background:#0E1F33;color:#F4F1EA}
+.brand{font-family:var(--sl-font-display),Georgia,serif;font-size:1.45rem;color:#F4F1EA;text-decoration:none;letter-spacing:-.01em;display:inline-flex;align-items:center;min-height:44px}
+.nav-menu{position:relative}
+.nav-links-desk{display:none}
+.nav-menu>summary{list-style:none;display:inline-flex;align-items:center;justify-content:center;min-width:72px;min-height:44px;padding:0 14px;border:1px solid rgba(244,241,234,.55);border-radius:2px;color:#F4F1EA;font:500 .9rem/1 var(--sl-font-ui),sans-serif;cursor:pointer}
+.nav-menu>summary::-webkit-details-marker{display:none}
+.nav-links{display:none;position:absolute;right:0;top:calc(100% + 8px);z-index:50;min-width:220px;padding:8px;background:#F4F1EA;border:1px solid #D9C7A3;box-shadow:0 12px 28px rgba(14,31,51,.18)}
+.nav-menu[open] .nav-links{display:flex;flex-direction:column;gap:2px}
+.nav-links a{color:#0E1F33;text-decoration:none;font-size:.95rem;font-weight:500;min-height:44px;display:inline-flex;align-items:center;padding:0 10px}
+.nav-cta{background:#0E1F33;color:#F4F1EA!important;padding:0 10px;border-radius:2px}
+@media(min-width:900px){
+  .nav-menu{display:none}
+  .nav-links-desk{display:flex;position:static;flex-direction:row;align-items:center;gap:4px 16px;min-width:0;padding:0;background:transparent;border:0;box-shadow:none}
+  .nav-links-desk a{color:#D9C7A3;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;padding:0}
+  .nav-links-desk .nav-cta{background:#F4F1EA;color:#0E1F33!important;padding:0 14px}
+}
 .hero{position:relative;min-height:calc(100svh - var(--nav-h));display:flex;align-items:flex-end;color:#F4F1EA;background:#0E1F33}
-.hero picture,.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,31,51,.18) 0%,rgba(14,31,51,.08) 32%,rgba(14,31,51,.62) 70%,rgba(14,31,51,.92) 100%);pointer-events:none}
+.hero video,.hero img.hero-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(14,31,51,.72) 0%,rgba(14,31,51,0) 58%);pointer-events:none}
 .hero-copy{position:relative;z-index:1;width:min(1100px,calc(100% - 40px));margin:0 auto 28px}
 .crumbs{font-family:var(--sl-font-mono),ui-monospace,monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#D9C7A3;margin:0 0 14px}
 .crumbs a{color:#D9C7A3;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
 h1{font-family:var(--sl-font-display),Georgia,serif;font-weight:400;font-size:clamp(2.05rem,4.6vw,4.35rem);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;max-width:12em}
 .hero p.sub{margin:0 0 22px;max-width:38rem;font-size:1.05rem;line-height:1.55;color:#F4F1EA}
-.tele{display:grid;grid-template-columns:repeat(3,1fr);background:rgba(14,31,51,.78);border:1px solid rgba(217,199,163,.45);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
-.tele div{padding:12px 10px}
-.tele div+div{border-left:1px solid rgba(217,199,163,.35)}
-.tele b{display:block;font-family:var(--sl-font-display),Georgia,serif;font-weight:400;font-size:1.65rem;line-height:1}
-.tele span{display:block;margin-top:4px;font-family:var(--sl-font-mono),ui-monospace,monospace;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:#F4F1EA}
-.credit{margin:10px 0 0;font-size:.75rem;color:#D9C7A3}
-.credit a{color:#F4F1EA;display:inline-flex;align-items:center;min-height:44px;padding:0 2px}
+.tele{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0;padding:0;background:transparent;border:0}
+.tele div{padding:0}
+.tele b{display:inline;font-family:var(--sl-font-display),Georgia,serif;font-weight:400;font-size:1.35rem;line-height:1}
+.tele span{display:inline;margin-left:6px;font-family:var(--sl-font-mono),ui-monospace,monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#F4F1EA}
 .wrap{width:min(1100px,calc(100% - 40px));margin:0 auto}
 .tools{padding:28px 0 8px}
 .filters{background:#fff;border:1px solid rgba(14,31,51,.1);padding:16px 16px 8px}
@@ -147,7 +154,7 @@ footer a{color:#D9C7A3;text-decoration:none}
 .shop a.card strong{margin-top:12px}
 .shop a.card .credit-mini{display:block;padding:6px 16px 0;font-size:.72rem;color:#3d4a59}
 @media(max-width:700px){
-  .hero{min-height:calc(100svh - 72px)}
+  .hero{min-height:calc(100svh - 64px)}
   .hero-copy,.wrap{width:min(1100px,calc(100% - 28px))}
   .tele b{font-size:1.35rem}
   h1{font-size:clamp(1.9rem,8.2vw,2.7rem)}
@@ -172,7 +179,17 @@ footer a{color:#D9C7A3;text-decoration:none}
 <a class="skip" href="#spots">Skip to spots</a>
 <nav id="nav" aria-label="Primary">
   <a href="/" class="brand">Shore<span>List</span></a>
-  <div class="nav-links">
+  <details class="nav-menu">
+    <summary>Menu</summary>
+    <div class="nav-links">
+      <a href="/things-to-do">Experiences</a>
+      <a href="/events">Events</a>
+      <a href="/shore-picks">Shore Picks</a>
+      <a href="/planner">Plan My Trip</a>
+      <a href="/join" class="nav-cta">List Your Business</a>
+    </div>
+  </details>
+  <div class="nav-links nav-links-desk">
     <a href="/things-to-do">Experiences</a>
     <a href="/events">Events</a>
     <a href="/shore-picks">Shore Picks</a>
@@ -181,11 +198,12 @@ footer a{color:#D9C7A3;text-decoration:none}
   </div>
 </nav>
 <header class="hero">
-  <picture>
-    <source media="(max-width: 800px)" srcset="/img/hero-mobile/wb-golden.avif" type="image/avif"/>
-    <source media="(max-width: 800px)" srcset="/img/hero-mobile/wb-golden.webp" type="image/webp"/>
-    <img src="/img/hero/sl-wb-golden-1080.webp" srcset="/img/hero/sl-wb-golden-1080.webp 1080w, /img/hero/sl-wb-golden-1920.webp 1920w" sizes="100vw" width="1920" height="1276" alt="Sunset over the beach and houses at Wrightsville Beach, seen from the pier" fetchpriority="high" decoding="async"/>
-  </picture>
+  <img class="hero-poster" src="/img/hero/dog-guide/dog-hero-poster.jpg" width="1080" height="1920" alt="Dawn light on wet sand and a low surf line" fetchpriority="high" decoding="async"/>
+  <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="/img/hero/dog-guide/dog-hero-poster.jpg" aria-hidden="true">
+    <source src="/img/hero/dog-guide/dog-hero-720.mp4" type="video/mp4" media="(max-width: 800px)"/>
+    <source src="/img/hero/dog-guide/dog-hero-1080x1920.webm" type="video/webm"/>
+    <source src="/img/hero/dog-guide/dog-hero-1080x1920.mp4" type="video/mp4"/>
+  </video>
   <div class="hero-copy">
     <p class="crumbs"><a href="/">ShoreList</a> / <a href="/beaches">Beaches</a> / Dogs</p>
     <h1>Dog-Friendly Wilmington &amp; the Beaches: The Complete Guide</h1>
@@ -195,9 +213,24 @@ footer a{color:#D9C7A3;text-decoration:none}
       <div><b>5</b><span>Areas</span></div>
       <div><b>2</b><span>Seasons</span></div>
     </div>
-    <p class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Wrightsville_Beach_2.JPG" rel="noopener noreferrer">NCSU16</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener noreferrer">CC BY-SA 3.0</a>. Wrightsville Beach.</p>
   </div>
 </header>
+<script>
+(function () {
+  var video = document.querySelector('.hero-video');
+  if (!video) return;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var save = navigator.connection && navigator.connection.saveData;
+  if (reduce || save) {
+    video.removeAttribute('autoplay');
+    video.pause();
+    video.remove();
+    return;
+  }
+  var poster = document.querySelector('.hero-poster');
+  if (poster) poster.hidden = true;
+})();
+</script>
 <main id="spots">
 <div class="tools"><div class="wrap">
   <button type="button" class="filter-toggle" id="filter-toggle" aria-expanded="false" aria-controls="filter-panel">Filters <b id="filter-n" hidden></b></button>
@@ -266,7 +299,7 @@ footer a{color:#D9C7A3;text-decoration:none}
 <section class="group" id="brew" data-group="brew" aria-labelledby="h-brew">
   <div class="wrap">
     <p class="kicker">17 spots</p>
-    <figure class="sec-photo"><img src="/img/hero/riverwalk-bridge-1080.webp" width="1080" height="771" alt="The Wilmington Riverwalk at sunset, with the downtown lift bridge across the river" loading="lazy" decoding="async"/><figcaption>Photo: Unexpected Snacks, CC BY-SA 4.0</figcaption></figure>
+    <figure class="sec-photo"><img src="/img/hero/sl-bridge-1920.webp" width="1080" height="771" alt="The Wilmington Riverwalk at sunset, with the downtown lift bridge across the river" loading="lazy" decoding="async"/><figcaption>Photo: Unexpected Snacks, CC BY-SA 4.0</figcaption></figure>
     <h2 id="h-brew">Breweries &amp; Bars</h2>
     <p class="lede">Taprooms and bars that posted a dog policy for the room, the patio, or both. A busy Saturday can still fill the yard, so call if you are bringing more than one dog.</p>
     <div class="grid"><article class="spot" id="waterline" data-cat="brew" data-area="downtown" data-access="indoor" data-perk="brewery games">

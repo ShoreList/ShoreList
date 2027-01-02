@@ -29,14 +29,14 @@ const MORE = [
 const HUBS = FEATURED.concat(MORE);
 
 const PHOTOS = {
-  events: { src: '/img/hero/riverwalk-bridge-1080.webp', w: 1080, h: 771, alt: 'The Wilmington Riverwalk and the Memorial Bridge at dusk', credit: 'Photo: Unexpected Snacks, CC BY-SA 4.0, via Wikimedia Commons.' },
-  'things-to-do': { src: '/img/hero/riverwalk-bridge-1080.webp', w: 1080, h: 771, alt: 'The Wilmington Riverwalk and the Memorial Bridge at dusk', credit: 'Photo: Unexpected Snacks, CC BY-SA 4.0, via Wikimedia Commons.' },
-  businesses: { src: '/img/hero/riverwalk-bridge-1080.webp', w: 1080, h: 771, alt: 'The Wilmington Riverwalk and the Memorial Bridge at dusk', credit: 'Photo: Unexpected Snacks, CC BY-SA 4.0, via Wikimedia Commons.' },
-  beaches: { src: '/img/hero/wb-banks-1280.webp', w: 1280, h: 960, alt: 'Banks Channel and the pier at Wrightsville Beach under a blue sky', credit: 'Photo: Gerry Dincher, CC BY-SA 2.0, via Wikimedia Commons.' },
-  'kids-families': { src: '/img/hero-mobile/wb-ocean.webp', w: 960, h: 640, alt: 'The ocean at Wrightsville Beach', credit: 'Photo: DiscoA340, CC BY-SA 4.0, via Wikimedia Commons.' },
-  running: { src: '/img/hero-mobile/cb-dunes.webp', w: 960, h: 720, alt: 'Dunes and beach grass at Carolina Beach', credit: 'Photo: Mx. Granger, CC0, via Wikimedia Commons.' },
-  biking: { src: '/img/hero-mobile/ff-oaks.webp', w: 960, h: 720, alt: 'Live oaks at Fort Fisher State Historic Site', credit: 'Photo: Staniulis, CC0, via Wikimedia Commons.' },
-  'boat-rentals-rides': { src: '/img/hero/wb-banks-1280.webp', w: 1280, h: 960, alt: 'Banks Channel and the pier at Wrightsville Beach under a blue sky', credit: 'Photo: Gerry Dincher, CC BY-SA 2.0, via Wikimedia Commons.' },
+  events: { src: '/img/hero/sl-bridge-1920.webp', w: 1080, h: 771, alt: 'The Wilmington Riverwalk and the Memorial Bridge at dusk', credit: 'Photo: Unexpected Snacks, CC BY-SA 4.0, via Wikimedia Commons.' },
+  'things-to-do': { src: '/img/hero/sl-bridge-1920.webp', w: 1080, h: 771, alt: 'The Wilmington Riverwalk and the Memorial Bridge at dusk', credit: 'Photo: Unexpected Snacks, CC BY-SA 4.0, via Wikimedia Commons.' },
+  businesses: { src: '/img/hero/sl-bridge-1920.webp', w: 1080, h: 771, alt: 'The Wilmington Riverwalk and the Memorial Bridge at dusk', credit: 'Photo: Unexpected Snacks, CC BY-SA 4.0, via Wikimedia Commons.' },
+  beaches: { src: '/img/hero/wb-banks-1920.webp', w: 1280, h: 960, alt: 'Banks Channel and the pier at Wrightsville Beach under a blue sky', credit: 'Photo: Gerry Dincher, CC BY-SA 2.0, via Wikimedia Commons.' },
+  'kids-families': { src: '/img/hero/wb-golden-1920.webp', w: 960, h: 640, alt: 'The ocean at Wrightsville Beach', credit: 'Photo: DiscoA340, CC BY-SA 4.0, via Wikimedia Commons.' },
+  running: { src: '/img/hero/cb-dunes-1920.jpg', w: 960, h: 720, alt: 'Dunes and beach grass at Carolina Beach', credit: 'Photo: Mx. Granger, CC0, via Wikimedia Commons.' },
+  biking: { src: 'https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-hero-ff-oaks_1920x.jpg', w: 960, h: 720, alt: 'Live oaks at Fort Fisher State Historic Site', credit: 'Photo: Staniulis, CC0, via Wikimedia Commons.' },
+  'boat-rentals-rides': { src: '/img/hero/wb-banks-1920.webp', w: 1280, h: 960, alt: 'Banks Channel and the pier at Wrightsville Beach under a blue sky', credit: 'Photo: Gerry Dincher, CC BY-SA 2.0, via Wikimedia Commons.' },
 };
 
 const COPY = {
@@ -194,7 +194,7 @@ function page(hub, entries) {
     + '<ul class="gh-grid" id="guide-grid">' + entries.map((e) => cardHtml(e, hub)).join('') + '</ul>'
     + '<p class="gh-empty" id="guide-none" hidden>Nothing in this guide matches that filter.</p>';
   const ld = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: copy.h1, url: SITE + '/guide/' + hub, isPartOf: { '@type': 'WebSite', name: 'ShoreList', url: SITE + '/' } };
-  const og = photo ? photo.src : '/img/hero/riverwalk-bridge-1080.webp';
+  const og = photo ? photo.src : '/img/hero/sl-bridge-1920.webp';
   return '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="google-site-verification" content="3JjpZAoyT4PeULTXMoVbipWnRfQvZCUpEgURuR2lMWg" />\n'
     + '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
     + '<title>' + esc(copy.title) + '</title>\n'
@@ -250,7 +250,7 @@ function indexPage(counts) {
     + '<meta property="og:description" content="Boat rentals, events, beaches, kids and families, and things to do in Wilmington, NC.">\n'
     + '<meta property="og:type" content="website">\n'
     + '<meta property="og:url" content="' + SITE + '/guide">\n'
-    + '<meta property="og:image" content="' + SITE + '/img/hero/riverwalk-bridge-1080.webp">\n'
+    + '<meta property="og:image" content="' + SITE + '/img/hero/sl-bridge-1920.webp">\n'
     + '<meta property="og:site_name" content="ShoreList">\n'
     + '<meta name="twitter:card" content="summary_large_image">\n'
     + '<meta name="theme-color" content="#0E1F33">\n'

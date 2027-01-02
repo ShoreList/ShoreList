@@ -7,7 +7,7 @@ body{margin:0;background:var(--sail);color:var(--ink);font-family:"DM Sans",syst
 a{color:var(--navy)}
 .skip{position:absolute;left:-999px}
 .skip:focus{left:12px;top:8px;background:var(--navy);color:var(--sail);padding:10px 14px}
-.hub-nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 24px;background:var(--navy);color:var(--sail)}
+.hub-nav{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;max-height:64px;padding:6px 16px;background:var(--navy);color:var(--sail)}
 .hub-nav a{color:var(--sail);text-decoration:none}
 .hub-logo{font-family:"Libre Caslon Display",Georgia,serif;font-size:1.4rem}
 .hub-logo span{color:var(--dune)}

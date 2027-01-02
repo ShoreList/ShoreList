@@ -114,8 +114,8 @@ a[href*="seandaustin"]{text-decoration:underline!important;text-underline-offset
 #explore .cats-grid .cat::after{color:#fff;bottom:12px;right:14px;opacity:.9;transform:none}
 @media(max-width:700px){#explore .cats-grid{grid-template-columns:repeat(2,1fr);gap:10px}}
 /* category page hero photo */
-body[data-cat] .hero{background:linear-gradient(180deg,rgba(4,25,32,.30) 0%,rgba(4,25,32,.78) 100%),var(--phl) center 58%/cover no-repeat!important}
-body[data-cat="ghost-tours"] .hero.ph{background-image:linear-gradient(180deg,rgba(4,25,32,.30) 0%,rgba(4,25,32,.78) 100%)!important}
+body[data-cat] .hero{background:linear-gradient(to top,rgba(14,31,51,.72) 0%,rgba(14,31,51,0) 58%),var(--phl) center 58%/cover no-repeat!important}
+body[data-cat="ghost-tours"] .hero.ph{background-image:linear-gradient(to top,rgba(14,31,51,.72) 0%,rgba(14,31,51,0) 58%)!important}
 body[data-cat] .hero .hero-title,body[data-cat] .hero h1,body[data-cat] .hero .hero-sub,body[data-cat] .hero-bc,body[data-cat] .hero-bc a{color:#fff!important}
 body[data-cat] #hico{display:none}
 
@@ -151,7 +151,7 @@ body[data-cat] .hm-badge{color:#fff!important;background:rgba(14,31,51,.5)!impor
 body[data-cat] .hero{min-height:420px}
 
 /* ---- unified site header (built by site-header.js on every page except the home page) ---- */
-nav.sl-hdr{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:18px;min-height:64px;padding:0 clamp(16px,3.2vw,40px)!important;background:#0E1F33!important;border-bottom:1px solid rgba(217,199,163,.12)!important;font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+nav.sl-hdr{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:18px;min-height:56px;max-height:64px;padding:0 clamp(16px,3.2vw,40px)!important;background:#0E1F33!important;border-bottom:1px solid rgba(217,199,163,.12)!important;font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 nav.sl-hdr .sl-logo{font-family:"Libre Caslon Display",Georgia,serif;font-weight:400;font-size:1.65rem;letter-spacing:-.01em;color:#F4F1EA;text-decoration:none;line-height:1;white-space:nowrap}
 nav.sl-hdr .sl-logo span{color:inherit}
 nav.sl-hdr .sl-links{display:flex;align-items:center;gap:clamp(12px,2vw,26px)}

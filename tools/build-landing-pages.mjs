@@ -14,7 +14,7 @@ const words = (html) => html.replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/g, '
 // Link preview photos: real photos already used on the site.
 const RIVERWALK = ['https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat2-walking-tours_1200x630_crop_center.jpg', 'The Wilmington Riverwalk along the river in downtown Wilmington'];
 const OG = {
-  '/masonboro-island': ['https://shorelist.net/assets/hero/home-wb-aerial-og-1200.jpg', 'Aerial view of Wrightsville Beach at dusk, with Banks Channel, the docks and the marsh'],
+  '/masonboro-island': ['https://shorelist.net/img/hero/wb-golden-og-1200.jpg', 'Aerial view of Wrightsville Beach at dusk, with Banks Channel, the docks and the marsh'],
   '/wilmington-nc-in-winter': RIVERWALK,
   '/wilmington-nc-itinerary': RIVERWALK,
 };

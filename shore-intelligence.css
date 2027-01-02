@@ -10,7 +10,7 @@
 .si-skip:focus{transform:none}
 .si-mast{background:var(--deep);color:var(--sail);border-bottom:1px solid #34515d}
 .si-mast-row,.si-footer-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.si-logo{display:inline-flex;align-items:center;min-height:52px;font:400 1.62rem/1 var(--display);text-decoration:none}
+.si-logo{display:inline-flex;align-items:center;min-height:56px;font:400 1.62rem/1 var(--display);text-decoration:none}
 .si-logo span{color:var(--glass)}
 .si-source-link,.si-footer a{display:inline-flex;align-items:center;min-height:44px;text-decoration-thickness:1px;text-underline-offset:4px;font-size:.87rem}
 .si-dock{position:relative;isolation:isolate;background:var(--navy);color:var(--sail);padding:24px 0 30px}

@@ -15,8 +15,8 @@
 <meta property="og:description" content="Ghost tours in Wilmington, NC: lantern-lit walks through the haunted historic district downtown. See what is bookable on ShoreList and plan your night."/>
 <meta property="og:url" content="https://shorelist.net/things-to-do/ghost-tours"/>
 <meta property="og:type" content="website"/>
-<meta property="og:image" content="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat2-ghost-tours_1200x630_crop_center.jpg"/>
-<meta name="twitter:image" content="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat2-ghost-tours_1200x630_crop_center.jpg"/>
+<meta property="og:image" content="/img/hero/sl-bridge-1920.webp"/>
+<meta name="twitter:image" content="/img/hero/sl-bridge-1920.webp"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
 <meta property="og:site_name" content="ShoreList"/>
@@ -53,8 +53,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:18px 48px;display:fl
 .nav-join{background:#0E1F33;color:white;text-decoration:none;padding:9px 20px;border-radius:6px;font-weight:500;font-size:0.82rem;transition:background 0.2s;white-space:nowrap;}
 .nav-join:hover{background:var(--navy);opacity:.88;}
 .hero{background:#0E1F33;padding:130px 48px 64px;position:relative;overflow:hidden;}
-.hero::before{content:'';position:absolute;inset:0;background:rgba(14,31,51,.4);}
-.hero::after{content:'';position:absolute;inset:0;background-image:rgba(14,31,51,.4);background-size:28px 28px;pointer-events:none;}
+.hero::before{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(14,31,51,.72) 0%,rgba(14,31,51,0) 58%);pointer-events:none}
+.hero::after{content:none}
 .hero-inner{max-width:1100px;margin:0 auto;position:relative;z-index:1;}
 .hero-breadcrumb{font-size:0.75rem;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;color:var(--teal2);margin-bottom:20px;}
 .hero-breadcrumb a{color:#D9C7A3;text-decoration:none;}
@@ -630,7 +630,7 @@ html,body{max-width:100%;overflow-x:clip;overflow-y:auto}
 .scene-cv{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;opacity:0;transition:opacity 1.2s ease}
 .scene-ready .scene-cv{opacity:1}
 .scene-fallback{background:linear-gradient(180deg,#1a3a5e 0%,#ff9a62 48%,#0d4a5c 49%,#0a3340 100%)!important}
-.hero-cine::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(4,24,32,.62) 0%,rgba(4,24,32,.28) 48%,rgba(4,24,32,0) 78%),linear-gradient(0deg,rgba(4,24,32,.45),transparent 38%)!important}
+.hero-cine::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to top,rgba(14,31,51,.72) 0%,rgba(14,31,51,0) 58%)}
 .hero-cine::after{display:none!important}
 .hero-cine .hero-layout{grid-template-columns:minmax(0,720px);position:relative;z-index:2;padding-bottom:170px}
 .hero.hero-cine .hero-title,.hero.hero-cine h1{color:#fff!important;text-shadow:0 2px 28px rgba(0,0,0,.45)}
@@ -883,8 +883,8 @@ a[href*="seandaustin"]{text-decoration:underline!important;text-underline-offset
 #explore .cats-grid .cat::after{color:#fff;bottom:12px;right:14px;opacity:.9;transform:none}
 @media(max-width:700px){#explore .cats-grid{grid-template-columns:repeat(2,1fr);gap:10px}}
 /* category page hero photo */
-body[data-cat] .hero{background:linear-gradient(180deg,rgba(4,25,32,.30) 0%,rgba(4,25,32,.78) 100%),var(--phl) center 58%/cover no-repeat!important}
-body[data-cat="ghost-tours"] .hero.ph{background-image:linear-gradient(180deg,rgba(4,25,32,.30) 0%,rgba(4,25,32,.78) 100%)!important}
+body[data-cat] .hero{background:linear-gradient(to top,rgba(14,31,51,.72) 0%,rgba(14,31,51,0) 58%),var(--phl) center 58%/cover no-repeat!important}
+body[data-cat="ghost-tours"] .hero.ph{background-image:linear-gradient(to top,rgba(14,31,51,.72) 0%,rgba(14,31,51,0) 58%)!important}
 body[data-cat] .hero .hero-title,body[data-cat] .hero h1,body[data-cat] .hero .hero-sub,body[data-cat] .hero-bc,body[data-cat] .hero-bc a{color:#fff!important}
 body[data-cat] #hico{display:none}
 
@@ -920,7 +920,7 @@ body[data-cat] .hm-badge{color:#fff!important;background:rgba(14,31,51,.5)!impor
 body[data-cat] .hero{min-height:420px}
 
 /* ---- unified site header (built by site-header.js on every page except the home page) ---- */
-nav.sl-hdr{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:18px;min-height:64px;padding:0 clamp(16px,3.2vw,40px)!important;background:#0E1F33!important;border-bottom:1px solid rgba(217,199,163,.12)!important;font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+nav.sl-hdr{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:18px;min-height:56px;max-height:64px;padding:0 clamp(16px,3.2vw,40px)!important;background:#0E1F33!important;border-bottom:1px solid rgba(217,199,163,.12)!important;font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 nav.sl-hdr .sl-logo{font-family:"Libre Caslon Display",Georgia,serif;font-weight:400;font-size:1.65rem;letter-spacing:-.01em;color:#F4F1EA;text-decoration:none;line-height:1;white-space:nowrap}
 nav.sl-hdr .sl-logo span{color:inherit}
 nav.sl-hdr .sl-links{display:flex;align-items:center;gap:clamp(12px,2vw,26px)}
@@ -1174,14 +1174,14 @@ window.addEventListener('load',function(){
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 gtag('js',new Date());gtag('config','G-EN91RH3PZV');
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Ghost Tours in Wilmington, NC","url":"https://shorelist.net/things-to-do/ghost-tours","description":"Ghost tours in Wilmington, NC: lantern-lit walks through the haunted historic district downtown. See what is bookable on ShoreList and plan your night.","inLanguage":"en-US","dateModified":"2026-12-04","primaryImageOfPage":"https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat2-ghost-tours_1920x.jpg","isPartOf":{"@type":"WebSite","name":"ShoreList","url":"https://shorelist.net"},"about":{"@type":"Place","name":"Wilmington, North Carolina"},"publisher":{"@type":"Organization","@id":"https://shorelist.net/#org","name":"ShoreList","url":"https://shorelist.net/","logo":"https://shorelist.net/icons/icon-512.png"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Ghost Tours in Wilmington, NC","url":"https://shorelist.net/things-to-do/ghost-tours","description":"Ghost tours in Wilmington, NC: lantern-lit walks through the haunted historic district downtown. See what is bookable on ShoreList and plan your night.","inLanguage":"en-US","dateModified":"2026-12-04","primaryImageOfPage":"/img/hero/sl-bridge-1920.webp","isPartOf":{"@type":"WebSite","name":"ShoreList","url":"https://shorelist.net"},"about":{"@type":"Place","name":"Wilmington, North Carolina"},"publisher":{"@type":"Organization","@id":"https://shorelist.net/#org","name":"ShoreList","url":"https://shorelist.net/","logo":"https://shorelist.net/icons/icon-512.png"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ShoreList","item":"https://shorelist.net/"},{"@type":"ListItem","position":2,"name":"Things to Do in Wilmington, NC","item":"https://shorelist.net/things-to-do"},{"@type":"ListItem","position":3,"name":"Ghost Tours","item":"https://shorelist.net/things-to-do/ghost-tours"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where do Wilmington ghost tours take place?","acceptedAnswer":{"@type":"Answer","text":"Almost all of them are walking tours in the downtown historic district, within a few blocks of the river. Wear comfortable shoes, since the streets are brick and uneven in places."}},{"@type":"Question","name":"Are ghost tours good for kids?","acceptedAnswer":{"@type":"Answer","text":"Most are story-driven walking tours rather than jump-scare attractions, so older kids usually enjoy them. Check the age guidance on each listing before you book."}}]}</script>
 <link rel="manifest" href="/manifest.webmanifest"/>
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"/>
 <script data-idle="/luxe.js"></script>
 <script>window.__CAT="ghost-tours";window.__H1="Ghost Tours in Wilmington, NC";</script>
-<link rel="preload" as="image" imagesrcset="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat2-ghost-tours_800x.jpg 800w, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat2-ghost-tours_1280x.jpg 1280w, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat2-ghost-tours_1920x.jpg 1920w" imagesizes="100vw" fetchpriority="high"/>
+<link rel="preload" as="image" imagesrcset="/img/hero/sl-bridge-1920.webp 800w, /img/hero/sl-bridge-1920.webp 1280w, /img/hero/sl-bridge-1920.webp 1920w" imagesizes="100vw" fetchpriority="high"/>
 </head>
 <body data-cat="ghost-tours">
 <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><defs><symbol id="i-ghost" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 10h.01" />
@@ -1304,7 +1304,7 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
 </nav>
 <main id="main">
 <section class="hero ph" aria-label="Page header">
-  <img class="hero-photo" src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat2-ghost-tours_1920x.jpg" srcset="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat2-ghost-tours_800x.jpg 800w, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat2-ghost-tours_1280x.jpg 1280w, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat2-ghost-tours_1920x.jpg 1920w" sizes="100vw" width="1920" height="1072" alt="Downtown Wilmington at night, with lit brick buildings and a church steeple against a dark sky" fetchpriority="high" decoding="async"/>
+  <img class="hero-photo" src="/img/hero/sl-bridge-1920.webp" srcset="/img/hero/sl-bridge-1920.webp 800w, /img/hero/sl-bridge-1920.webp 1280w, /img/hero/sl-bridge-1920.webp 1920w" sizes="100vw" width="1920" height="1072" alt="The Wilmington Riverwalk and Memorial Bridge in daylight" fetchpriority="high" decoding="async"/>
   <div class="hero-inner">
     <div class="hero-breadcrumb"><a href="/">ShoreList</a> &nbsp;&#8250;&nbsp; <a href="/things-to-do">Things to Do</a> &nbsp;&#8250;&nbsp; <span id="hbc">Ghost Tours</span></div>
     <div class="hero-top">
@@ -1379,7 +1379,7 @@ gtag('js',new Date());gtag('config','G-EN91RH3PZV');
     <ul class="rel">
       <li><a href="/things-to-do/walking-tours"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat2-walking-tours_800x600_crop_center.jpg" srcset="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat2-walking-tours_480x360_crop_center.jpg 480w, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat2-walking-tours_800x600_crop_center.jpg 800w, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat2-walking-tours_1200x900_crop_center.jpg 1200w" sizes="(max-width:1000px) 50vw, 300px" width="480" height="360" alt="Walking &amp; History Tours near Wilmington, NC" loading="lazy" decoding="async"/><span>Walking &amp; History Tours</span></a></li>
       <li><a href="/things-to-do/film-tours"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat2-film-tours_800x600_crop_center.jpg" srcset="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat2-film-tours_480x360_crop_center.jpg 480w, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat2-film-tours_800x600_crop_center.jpg 800w, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat2-film-tours_1200x900_crop_center.jpg 1200w" sizes="(max-width:1000px) 50vw, 300px" width="480" height="360" alt="Film &amp; TV Location Tours near Wilmington, NC" loading="lazy" decoding="async"/><span>Film &amp; TV Location Tours</span></a></li>
-      <li><a href="/things-to-do/museums"><img src="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat2-museums_800x600_crop_center.jpg" srcset="https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat2-museums_480x360_crop_center.jpg 480w, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat2-museums_800x600_crop_center.jpg 800w, https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat2-museums_1200x900_crop_center.jpg 1200w" sizes="(max-width:1000px) 50vw, 300px" width="480" height="360" alt="Museums &amp; Attractions near Wilmington, NC" loading="lazy" decoding="async"/><span>Museums &amp; Attractions</span></a></li>
+      <li><a href="/things-to-do/museums"><img src="/img/hero/sl-bridge-1920.webp" srcset="/img/hero/sl-bridge-1920.webp 480w, /img/hero/sl-bridge-1920.webp 800w, /img/hero/sl-bridge-1920.webp 1200w" sizes="(max-width:1000px) 50vw, 300px" width="480" height="360" alt="Museums &amp; Attractions near Wilmington, NC" loading="lazy" decoding="async"/><span>Museums &amp; Attractions</span></a></li>
       <li><a class="all" href="/things-to-do"><span>All things to do</span></a></li>
     </ul>
     <h3>Explore by area</h3>

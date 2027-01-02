@@ -26,8 +26,8 @@ body.town .hero .hero-tag{font-size:.76rem;color:#D9C7A3}
 body.town .hero .hero-badges{gap:8px;margin-bottom:26px}
 body.town .hero .hb{font-size:.82rem;padding:8px 14px;color:#F4F1EA;background:rgba(244,241,234,.14);border:1px solid rgba(244,241,234,.34);display:inline-flex;align-items:center}
 body.town .hero .btn-fill,body.town .hero .btn-ghost{min-height:52px;border-radius:2px;padding:0 28px;font-size:.95rem}
-body.town .hero.has-photo::before{z-index:1;background:linear-gradient(90deg,rgba(14,31,51,.88) 0%,rgba(14,31,51,.62) 52%,rgba(14,31,51,.22) 100%)}
-body.town section.hero[data-photo] .scene-scrim{background:linear-gradient(90deg,rgba(14,31,51,.78) 0%,rgba(14,31,51,.5) 52%,rgba(14,31,51,.12) 100%),linear-gradient(180deg,rgba(14,31,51,0) 60%,rgba(14,31,51,.5) 100%)}
+body.town .hero.has-photo::before{z-index:1;background:linear-gradient(to top,rgba(14,31,51,.72) 0%,rgba(14,31,51,0) 58%)}
+body.town section.hero[data-photo] .scene-scrim{background:linear-gradient(to top,rgba(14,31,51,.72) 0%,rgba(14,31,51,0) 58%)}
 body.town .t-chip{display:inline-flex;align-items:center;gap:9px;min-height:36px;padding:6px 15px 6px 12px;margin:0 0 16px;border-radius:2px;background:rgba(14,31,51,.6);border:1px solid rgba(244,241,234,.26);color:#F4F1EA;font-size:.84rem;font-weight:500;transition:opacity .4s}
 body.town .t-chip::before{content:"";width:8px;height:8px;border-radius:2px;background:#85CED1;flex:none}
 body.town .t-chip.is-off{visibility:hidden;opacity:0}
@@ -372,7 +372,7 @@ body.town .aq-block{background:#F4F1EA}
 body.town .aq-block-value{color:#0E1F33}
 body.town .aq-block-value a{color:#1F6E73}
 /* brighter scrim on the overcast and dawn heroes; text side stays dark */
-body.town:is([data-town="carolina"],[data-town="kure"]) section.hero[data-photo] .scene-scrim{background:linear-gradient(90deg,rgba(14,31,51,.74) 0%,rgba(14,31,51,.44) 48%,rgba(14,31,51,.02) 100%),linear-gradient(180deg,rgba(14,31,51,0) 65%,rgba(14,31,51,.4) 100%)}
+body.town:is([data-town="carolina"],[data-town="kure"]) section.hero[data-photo] .scene-scrim{background:linear-gradient(to top,rgba(14,31,51,.72) 0%,rgba(14,31,51,0) 58%)}
 body.town main .exp-price-free{font-family:'Libre Caslon Display',Georgia,serif!important;font-size:22px!important;font-weight:400;color:#1F6E73}
 body.town main figcaption a:not([class]),body.town main .dt-gal figcaption a{color:#D9C7A3}
 
@@ -482,7 +482,7 @@ body.town .t-now-card .bw.bw-loading{min-height:320px!important}
   body.town .sticky-cta .sc-text{display:none}
   body.town .sticky-cta .sc-btn{flex:1;justify-content:center;border-radius:2px;background:#F4F1EA;color:#0E1F33;font-size:15px}
   body.town footer{padding-bottom:88px}
-  body.town section.hero[data-photo] .scene-scrim{background:linear-gradient(to top,rgba(14,31,51,.88) 0%,rgba(14,31,51,.6) 45%,rgba(14,31,51,.15) 80%)!important}
+  body.town section.hero[data-photo] .scene-scrim{background:linear-gradient(to top,rgba(14,31,51,.72) 0%,rgba(14,31,51,0) 58%)!important}
 }
 
 /* photo band framing */

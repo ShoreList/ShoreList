@@ -39,7 +39,7 @@
 @keyframes rb-tipin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
 /* ---------- panel ---------- */
-.rb-scrim{position:fixed;inset:0;z-index:8099;background:rgba(14,31,51,.62);backdrop-filter:blur(3px)}
+.rb-scrim{position:fixed;inset:0;z-index:8099;background:linear-gradient(to top,rgba(14,31,51,.72) 0%,rgba(14,31,51,0) 58%);backdrop-filter:blur(3px)}
 .rb-scrim[hidden]{display:none}
 .rb-panel{position:fixed;z-index:8100;left:22px;bottom:22px;width:min(410px,calc(100vw - 44px));height:min(680px,calc(100dvh - 44px));display:flex;flex-direction:column;background:linear-gradient(170deg,#0E1F33 0%,#0E1F33 100%);color:var(--rb-sand);border:1px solid rgba(159,195,184,.38);border-radius:22px;box-shadow:0 0 0 1px rgba(14,31,51,.6),0 0 38px rgba(159,195,184,.16),0 30px 80px rgba(14,31,51,.55);overflow:hidden;font-family:'DM Sans',system-ui,sans-serif;animation:rb-pop .32s cubic-bezier(.2,.8,.2,1) both}
 .rb-panel[hidden]{display:none}

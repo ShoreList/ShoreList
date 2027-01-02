@@ -4,7 +4,7 @@ import fs from 'node:fs';
 
 const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
 const pages = [
-  ['wilmington-christmas-events-2026.html', 'https://shorelist.net/img/og/wilmington-christmas-events-2026.jpg'],
+  ['wilmington-christmas-events-2026.html', 'https://shorelist.net/img/hero/sl-bridge-1920.webp'],
   ['wilmington-new-years-eve-2026.html', null],
 ];
 

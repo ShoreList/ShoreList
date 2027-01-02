@@ -25,15 +25,15 @@ body.sl-std.ev-page main a:not([class]),body.sl-std.ev-page .lk{color:var(--sl-a
 body.sl-std.ev-page .ev-hero a:not([class]){color:var(--ev-sail)!important;text-decoration:underline!important;text-decoration-color:rgba(244,241,234,.6)!important;text-underline-offset:3px}
 @media (prefers-reduced-motion:reduce){body.sl-std *{animation:none!important;transition:none!important}}
 /* Let the photograph breathe on wide screens; text sits on the darker left side */
-@media (min-width:900px){body.sl-std.ev-page .ev-hero::before{background:linear-gradient(0deg,rgba(14,31,51,.86) 0,rgba(14,31,51,.5) 34%,rgba(14,31,51,0) 64%),linear-gradient(90deg,rgba(14,31,51,.42) 0,rgba(14,31,51,0) 58%)}
-body.sl-std.ev-page .wx-hero::before{background:linear-gradient(90deg,rgba(14,31,51,.86) 0,rgba(14,31,51,.62) 50%,rgba(14,31,51,.25) 100%)}}
+@media (min-width:900px){body.sl-std.ev-page .ev-hero::before{background:linear-gradient(to top,rgba(14,31,51,.72) 0%,rgba(14,31,51,0) 58%)}
+body.sl-std.ev-page .wx-hero::before{background:linear-gradient(to top,rgba(14,31,51,.72) 0%,rgba(14,31,51,0) 58%)}}
 /* One main action: the first hero link is the primary button, the rest stay quiet text links */
 body.sl-std.ev-page .ev-jump{align-items:center}
 body.sl-std.ev-page .ev-jump a:first-child{background:var(--ev-sail)!important;color:#0E1F33!important;text-decoration:none;min-height:48px;padding:0 24px!important;border-radius:2px;font-weight:500;margin-right:8px}
 body.sl-std.ev-page .ev-jump a:first-child:hover{background:var(--sl-aqua)!important}
 /* Phones: show more of the photograph, darker at the bottom where the text ends */
 @media (max-width:899px){body.sl-std.ev-page .ev-hero::before{background:linear-gradient(0deg,rgba(14,31,51,.94) 0,rgba(14,31,51,.7) 40%,rgba(14,31,51,0) 74%)}
-body.sl-std.ev-page .wx-hero::before{background:linear-gradient(180deg,rgba(14,31,51,.5) 0,rgba(14,31,51,.7) 38%,rgba(14,31,51,.88) 100%)}
+body.sl-std.ev-page .wx-hero::before{background:linear-gradient(to top,rgba(14,31,51,.72) 0%,rgba(14,31,51,0) 58%)}
 body.sl-std.ev-page .ev-hero h1,body.sl-std.ev-page .ev-lede{text-shadow:0 1px 14px rgba(14,31,51,.45)}}
 /* Weather: live readings as plain figures with hairlines, not boxed tiles */
 body.sl-std .wx-hero .stats{gap:0 24px}
@@ -82,8 +82,8 @@ body.sl-std.ev-page .hero-credit a{text-decoration-color:rgba(244,241,234,.35)!i
 @media (min-width:900px){body.sl-std.ev-page .sl-hero-r::before{background:linear-gradient(0deg,rgba(14,31,51,.8) 0,rgba(14,31,51,.35) 34%,rgba(14,31,51,0) 64%),linear-gradient(90deg,rgba(14,31,51,.78) 0,rgba(14,31,51,.62) 32%,rgba(14,31,51,.2) 52%,rgba(14,31,51,0) 66%)}}
 /* v5: weather readings on a calm left panel, unit tight to the number; FAQ contents as a side rail on desktop */
 body.sl-std .wx-hero .now .t .deg{font-family:'DM Sans',system-ui,sans-serif;font-size:.3em;font-weight:500;letter-spacing:.02em;vertical-align:top;position:relative;top:.38em;margin-left:.1em}
-@media (max-width:899px){body.sl-std.ev-page .wx-hero::before{background:linear-gradient(180deg,rgba(14,31,51,.32) 0,rgba(14,31,51,.64) 34%,rgba(14,31,51,.88) 100%)}}
-@media (min-width:900px){body.sl-std.ev-page .wx-hero::before{background:linear-gradient(90deg,rgba(14,31,51,.9) 0,rgba(14,31,51,.8) 42%,rgba(14,31,51,.28) 66%,rgba(14,31,51,.06) 100%)}
+@media (max-width:899px){body.sl-std.ev-page .wx-hero::before{background:linear-gradient(to top,rgba(14,31,51,.72) 0%,rgba(14,31,51,0) 58%)}}
+@media (min-width:900px){body.sl-std.ev-page .wx-hero::before{background:linear-gradient(to top,rgba(14,31,51,.72) 0%,rgba(14,31,51,0) 58%)}
 body.sl-std .wx-hero .stats{max-width:620px;grid-template-columns:repeat(3,minmax(0,1fr))}
 body.sl-std .wx-hero .upd{max-width:620px}
 body.sl-std .fq-wrap:has(>.sl-toc){display:grid;grid-template-columns:minmax(0,860px) 220px;column-gap:clamp(48px,6vw,96px)}
@@ -101,7 +101,7 @@ body.sl-std .wx-hero .stat{min-height:74px}
 body.sl-std .wx-hero .upd time{display:block;min-height:1.5em}
 @media (max-width:899px){body.sl-std.ev-page .wx-hero{--wxh:min(68vh,500px)}
 body.sl-std.ev-page .wx-hero .ev-hero-img{height:var(--wxh);bottom:auto;object-position:50% 50%}
-body.sl-std.ev-page .wx-hero::before{background:linear-gradient(180deg,rgba(14,31,51,.62) 0,rgba(14,31,51,.3) 24%,rgba(14,31,51,.36) 58%,#0E1F33 var(--wxh))}
+body.sl-std.ev-page .wx-hero::before{background:linear-gradient(to top,rgba(14,31,51,.72) 0%,rgba(14,31,51,0) 58%)}
 body.sl-std.ev-page .wx-hero .now .c,body.sl-std.ev-page .wx-hero .now .f{text-shadow:0 1px 12px rgba(14,31,51,.55)}
 body.sl-std.ev-page .sl-hero-r .ev-hero-img{object-position:40% 50%}}
 @media (min-width:900px){body.sl-std.ev-page .sl-hero-r .ev-hero-img{object-position:50% 58%}}
@@ -109,10 +109,10 @@ body.sl-std.ev-page .sl-hero-r .ev-hero-img{object-position:40% 50%}}
 @media (min-width:900px){body.sl-std .wx-hero .now{max-width:620px}}
 /* v7: dawn photo on weather; trimmed sky on where to stay phone */
 @media (max-width:899px){body.sl-std.ev-page .wx-hero .ev-hero-img{object-position:50% 100%}
-body.sl-std.ev-page .wx-hero::before{background:linear-gradient(180deg,rgba(14,31,51,.62) 0,rgba(14,31,51,.46) 30%,rgba(14,31,51,.5) 64%,#0E1F33 var(--wxh))}
+body.sl-std.ev-page .wx-hero::before{background:linear-gradient(to top,rgba(14,31,51,.72) 0%,rgba(14,31,51,0) 58%)}
 body.sl-std.ev-page .sl-hero-r .ev-hero-img{top:auto;bottom:0;height:114%}}
 @media (min-width:900px){body.sl-std.ev-page .wx-hero .ev-hero-img{object-position:50% 70%}
-body.sl-std.ev-page .wx-hero::before{background:linear-gradient(90deg,rgba(14,31,51,.88) 0,rgba(14,31,51,.74) 36%,rgba(14,31,51,.36) 58%,rgba(14,31,51,.08) 82%,rgba(14,31,51,0) 100%),linear-gradient(0deg,rgba(14,31,51,.45) 0,rgba(14,31,51,0) 30%)}}
+body.sl-std.ev-page .wx-hero::before{background:linear-gradient(to top,rgba(14,31,51,.72) 0%,rgba(14,31,51,0) 58%)}}
 /* v7: FAQ hero, calmer highlights */
 body.sl-std.ev-page .fq-hero .ev-hero-img,body.sl-std.ev-page .ev-hero-img[src*="wb-golden"]{filter:contrast(.96) brightness(.94) saturate(.92)}
 /* v8: full place names on phone tabs, clearer weather photo, no glow, quieter credit, FAQ rail with current section */
@@ -123,7 +123,7 @@ body.sl-std .wx-hero .tabs button,body.sl-std .wx-hero .tabs button:first-child{
 body.sl-std .wx-hero .tabs .sl-wide{display:inline}}
 body.sl-std.ev-page .wx-hero h1,body.sl-std.ev-page .wx-hero .ev-lede{text-shadow:none}
 @media (min-width:900px){body.sl-std.ev-page .wx-hero .ev-hero-img{object-position:50% 92%}
-body.sl-std.ev-page .wx-hero::before{background:linear-gradient(90deg,rgba(14,31,51,.86) 0,rgba(14,31,51,.7) 30%,rgba(14,31,51,.22) 50%,rgba(14,31,51,0) 66%),linear-gradient(0deg,rgba(14,31,51,.5) 0,rgba(14,31,51,0) 22%)}}
+body.sl-std.ev-page .wx-hero::before{background:linear-gradient(to top,rgba(14,31,51,.72) 0%,rgba(14,31,51,0) 58%)}}
 body.sl-std.ev-page .hero-credit{color:rgba(244,241,234,.5)!important}
 body.sl-std.ev-page .ev-hero .hero-credit a:not([class]){color:inherit!important;text-decoration:none!important}
 body.sl-std.ev-page .ev-hero .hero-credit a[rel~=license]:not([class]){text-decoration:underline!important;text-decoration-color:rgba(244,241,234,.3)!important}
@@ -136,9 +136,9 @@ body.sl-std.ev-page .fq-hero .ev-hero-img,body.sl-std.ev-page .ev-hero-img[src*=
 /* v9: sharper Weather and FAQ photos, desktop tabs aligned to the heading */
 body.sl-std.ev-page .wx-hero .ev-hero-img{object-position:50% 50%}
 @media (max-width:899px){body.sl-std.ev-page .wx-hero .ev-hero-img{object-position:50% 45%}
-body.sl-std.ev-page .wx-hero::before{background:linear-gradient(180deg,rgba(14,31,51,.5) 0,rgba(14,31,51,.42) 34%,rgba(14,31,51,.58) 62%,#0E1F33 var(--wxh))}}
+body.sl-std.ev-page .wx-hero::before{background:linear-gradient(to top,rgba(14,31,51,.72) 0%,rgba(14,31,51,0) 58%)}}
 @media (min-width:900px){body.sl-std.ev-page .wx-hero .ev-hero-img{object-position:50% 38%}
-body.sl-std.ev-page .wx-hero::before{background:linear-gradient(90deg,rgba(14,31,51,.8) 0,rgba(14,31,51,.62) 34%,rgba(14,31,51,.18) 56%,rgba(14,31,51,0) 72%)}
+body.sl-std.ev-page .wx-hero::before{background:linear-gradient(to top,rgba(14,31,51,.72) 0%,rgba(14,31,51,0) 58%)}
 body.sl-std .wx-hero .tabs{display:flex;gap:34px}
 body.sl-std .wx-hero .tabs button{flex:none;padding:8px 0!important;text-align:left}}
 @media (min-width:900px){body.sl-std.ev-page .ev-hero-img[src*="wb-twilight"]{object-position:50% 60%}}
@@ -147,7 +147,7 @@ body.sl-std.ev-page .hero-credit{font-family:'DM Sans',system-ui,sans-serif;lett
 @media (min-width:900px){body.sl-std.ev-page .wx-hero{min-height:min(80vh,780px);display:flex;flex-direction:column;justify-content:flex-end;padding-top:140px}
 body.sl-std .wx-hero .tabs{width:max-content;max-width:100%}
 body.sl-std.ev-page .wx-hero .ev-hero-img{object-position:50% 34%}
-body.sl-std.ev-page .wx-hero::before{background:linear-gradient(90deg,rgba(14,31,51,.84) 0,rgba(14,31,51,.66) 34%,rgba(14,31,51,.16) 58%,rgba(14,31,51,0) 74%),linear-gradient(0deg,rgba(14,31,51,.55) 0,rgba(14,31,51,0) 34%)}
+body.sl-std.ev-page .wx-hero::before{background:linear-gradient(to top,rgba(14,31,51,.72) 0%,rgba(14,31,51,0) 58%)}
 body.sl-std.ev-page .sl-hero-r::before{background:linear-gradient(90deg,rgba(14,31,51,.7) 0,rgba(14,31,51,.42) 36%,rgba(14,31,51,0) 60%),linear-gradient(0deg,rgba(14,31,51,.6) 0,rgba(14,31,51,0) 32%)}}
 @media (max-width:899px){body.sl-std.ev-page .ev-hero-sub h1{font-size:clamp(2.25rem,8.4vw,2.75rem)}
 body.sl-std.ev-page .ev-hero-img[src*="wb-twilight"]{transform:scale(1.22);transform-origin:50% 88%}}
@@ -166,7 +166,7 @@ body.sl-std .wx-sec .upd{margin-top:28px;font-size:.875rem;color:#5B6573}
 body.sl-std .wx-sec .upd a{color:#0E1F33}
 body.sl-std .wx-sec .upd time{display:inline;min-height:0;margin-right:.35em}
 body.sl-std.ev-page .ev-hero-img[src*="cb-dunes"]{filter:none;object-position:50% 62%;transform:none}
-@media (min-width:900px){body.sl-std.ev-page .fq-hero::before,body.sl-std.ev-page .ev-hero:has(.ev-hero-img[src*="cb-dunes"])::before{background:linear-gradient(90deg,rgba(14,31,51,.72) 0,rgba(14,31,51,.5) 34%,rgba(14,31,51,.08) 58%,rgba(14,31,51,0) 70%),linear-gradient(0deg,rgba(14,31,51,.5) 0,rgba(14,31,51,0) 36%)}}
+@media (min-width:900px){body.sl-std.ev-page .fq-hero::before,body.sl-std.ev-page .ev-hero:has(.ev-hero-img[src*="cb-dunes"])::before{background:linear-gradient(to top,rgba(14,31,51,.72) 0%,rgba(14,31,51,0) 58%)}}
 @media (max-width:899px){body.sl-std.ev-page .ev-hero-img[src*="cb-dunes"]{object-position:50% 50%}
 body.sl-std.ev-page main .sl-toc a{color:#0E1F33;text-decoration-color:#D9C7A3;text-decoration-thickness:1px;text-underline-offset:6px;font-weight:400}}
 @media (max-width:899px){body.sl-std.ev-page .ev-hero-img[src*="cb-dunes"]{top:-30%;bottom:auto;height:130%;object-position:50% 100%}}
@@ -184,12 +184,12 @@ body.sl-std .fq summary::after{border-color:#0E1F33}
 body.sl-std .sl-toc::before{font-family:'DM Sans',system-ui,sans-serif;font-weight:500;letter-spacing:.16em;color:#8A5A3B}
 @media (min-width:900px){body.sl-std.ev-page .ev-hero-img[src*="cb-dunes"]{object-position:50% 100%}
 body.sl-std.ev-page .sl-hero-r::before{background:linear-gradient(90deg,rgba(14,31,51,.55) 0,rgba(14,31,51,.3) 30%,rgba(14,31,51,0) 46%),linear-gradient(0deg,rgba(14,31,51,.5) 0,rgba(14,31,51,0) 30%)}
-body.sl-std.ev-page .wx-hero::before{background:linear-gradient(90deg,rgba(14,31,51,.72) 0,rgba(14,31,51,.5) 34%,rgba(14,31,51,.08) 58%,rgba(14,31,51,0) 70%),linear-gradient(0deg,rgba(14,31,51,.55) 0,rgba(14,31,51,0) 40%)}}
+body.sl-std.ev-page .wx-hero::before{background:linear-gradient(to top,rgba(14,31,51,.72) 0%,rgba(14,31,51,0) 58%)}}
 @media (max-width:899px){body.sl-std.ev-page .ev-hero-img[src*="kure-dawn2"]{object-position:50% 100%}
 body.sl-std.ev-page .wx-hero::before{background:linear-gradient(0deg,rgba(14,31,51,.8) 0,rgba(14,31,51,.66) 40%,rgba(14,31,51,.28) 64%,rgba(14,31,51,0) 82%)}}
 @media (max-width:899px){body.sl-std.ev-page .ev-hero:not(.wx-hero)::before{background:linear-gradient(0deg,rgba(14,31,51,.8) 0,rgba(14,31,51,.62) 40%,rgba(14,31,51,0) 74%)}}
 @media (max-width:899px){body.sl-std.ev-page .wx-hero .ev-hero-img[src*="kure-dawn2"],body.sl-std.ev-page .wx-hero picture .ev-hero-img{height:100%;top:0;bottom:0}
-body.sl-std.ev-page .wx-hero::before{background:linear-gradient(180deg,rgba(14,31,51,.3) 0,rgba(14,31,51,.54) 30%,rgba(14,31,51,.56) 62%,rgba(14,31,51,.8) 100%)}}
+body.sl-std.ev-page .wx-hero::before{background:linear-gradient(to top,rgba(14,31,51,.72) 0%,rgba(14,31,51,0) 58%)}}
 /* v13: one photo family (two NCSU16 Wrightsville frames from the same evening beside the FOCIIS aerial), one grade, one overlay, balanced headlines, sea glass progress line */
 body.sl-std.ev-page .ev-hero-img[src*="wb-golden"],body.sl-std.ev-page .ev-hero-img[src*="wb-twilight"]{filter:saturate(.94) contrast(.97)!important;transform:none!important;top:0!important;bottom:0!important;height:100%!important}
 body.sl-std.ev-page .ev-hero h1{text-wrap:balance}
@@ -197,10 +197,10 @@ body.sl-std #lx-bar{background:#9FC3B8!important;height:2px!important}
 @media (max-width:599px){body.sl-std .wx-hero .tabs .sl-wide{display:none!important}}
 @media (min-width:900px){body.sl-std.ev-page .ev-hero-img[src*="wb-golden"]{object-position:50% 62%!important}
 body.sl-std.ev-page .ev-hero-img[src*="wb-twilight"]{object-position:50% 72%!important}
-body.sl-std.ev-page .ev-hero::before,body.sl-std.ev-page .wx-hero::before,body.sl-std.ev-page .fq-hero::before,body.sl-std.ev-page .sl-hero-r::before{background:linear-gradient(90deg,rgba(14,31,51,.58) 0,rgba(14,31,51,.32) 32%,rgba(14,31,51,0) 50%),linear-gradient(0deg,rgba(14,31,51,.5) 0,rgba(14,31,51,0) 32%)!important}}
+body.sl-std.ev-page .ev-hero::before,body.sl-std.ev-page .wx-hero::before,body.sl-std.ev-page .fq-hero::before,body.sl-std.ev-page .sl-hero-r::before{background:linear-gradient(to top,rgba(14,31,51,.72) 0%,rgba(14,31,51,0) 58%)}}
 @media (max-width:899px){body.sl-std.ev-page .ev-hero-img[src*="wb-golden"],body.sl-std.ev-page .ev-hero-img[src*="wb-twilight"]{object-position:50% 50%!important}
 body.sl-std.ev-page .ev-hero::before,body.sl-std.ev-page .wx-hero::before{background:linear-gradient(0deg,rgba(14,31,51,.8) 0,rgba(14,31,51,.62) 40%,rgba(14,31,51,.22) 70%,rgba(14,31,51,.12) 100%)!important}}
-@media (max-width:899px){body.sl-std.ev-page .wx-hero::before{background:linear-gradient(180deg,rgba(14,31,51,.38) 0,rgba(14,31,51,.46) 30%,rgba(14,31,51,.5) 60%,rgba(14,31,51,.78) 100%)!important}}
+@media (max-width:899px){body.sl-std.ev-page .wx-hero::before{background:linear-gradient(to top,rgba(14,31,51,.72) 0%,rgba(14,31,51,0) 58%)}}
 /* v14: one shared grade on all three heroes, weather phone framed on the beach, tidier FAQ rhythm, credit pinned to the corner, roomier buttons */
 body.sl-std.ev-page .ev-hero-img[src*="wb-aerial2"]{filter:saturate(.88) contrast(.97)!important}
 body.sl-std #events-feed h2.fq-h{margin-top:clamp(48px,5.5vw,80px)}
@@ -240,7 +240,7 @@ body.sl-std.ev-page .ev-hero-img[src*="wb-banks"]{object-position:50% 70%!import
 @media (min-width:900px){body.sl-std.ev-page .ev-hero:has(img[src*="wb-southend"])::before{background:linear-gradient(90deg,rgba(14,31,51,.74) 0,rgba(14,31,51,.6) 34%,rgba(14,31,51,.3) 50%,rgba(14,31,51,0) 66%),linear-gradient(0deg,rgba(14,31,51,.5) 0,rgba(14,31,51,0) 32%)!important}
 body.sl-std .wx-hero .tabs,body.sl-std .wx-hero .now,body.sl-std .wx-hero .stats{width:100%!important;max-width:712px!important}
 body.sl-std.ev-page .ev-hero>.hero-credit{color:rgba(244,241,234,.86)!important;text-shadow:0 1px 3px rgba(14,31,51,.85),0 0 14px rgba(14,31,51,.6)}}
-@media (max-width:899px){body.sl-std.ev-page .wx-hero::before{background:linear-gradient(180deg,rgba(14,31,51,.22) 0,rgba(14,31,51,.42) 30%,rgba(14,31,51,.52) 60%,rgba(14,31,51,.8) 100%)!important}}
+@media (max-width:899px){body.sl-std.ev-page .wx-hero::before{background:linear-gradient(to top,rgba(14,31,51,.72) 0%,rgba(14,31,51,0) 58%)}}
 @media (max-width:899px){body.sl-std.ev-page .ev-hero:has(img[src*="wb-southend"])::before{background:linear-gradient(0deg,rgba(14,31,51,.86) 0,rgba(14,31,51,.72) 44%,rgba(14,31,51,.42) 62%,rgba(14,31,51,.12) 86%)!important}}
 /* v19 after r17 review: palette-true page index, numeral in DM Sans at H1 size, phone conditions moved out of the weather hero into the first light section, lighter FAQ phone shade */
 body.sl-std.ev-page main .sl-toc::before{color:#4A5563!important}
@@ -426,3 +426,7 @@ body.sl-std .ev-hero .ev-eye{text-shadow:0 1px 14px rgba(14,31,51,.75),0 0 2px r
 .wx-sec .bw[data-bw-sel] .bwc{display:none}
 .wx-sec .bw[data-bw-sel="wrightsville"] .bwc[data-b="wrightsville"],.wx-sec .bw[data-bw-sel="carolina"] .bwc[data-b="carolina"],.wx-sec .bw[data-bw-sel="kure"] .bwc[data-b="kure"]{display:flex}
 }
+
+/* Hero photos stay bright. Text sits on a bottom fade only. */
+body.sl-std.ev-page .ev-hero::before,body.sl-std.ev-page .wx-hero::before,body.sl-std.ev-page .fq-hero::before,body.sl-std.ev-page .sl-hero-r::before{background:linear-gradient(to top,rgba(14,31,51,.72) 0%,rgba(14,31,51,0) 58%)!important}
+body.sl-std.ev-page .ev-hero-img{filter:none!important}

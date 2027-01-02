@@ -49,7 +49,7 @@ function page({ file, path, title, desc, h1, lede, body, faqs, items }) {
 <meta property="og:description" content="${desc}"/>
 <meta property="og:url" content="https://shorelist.net${path}"/>
 <meta property="og:type" content="website"/>
-<meta property="og:image" content="https://shorelist.net/assets/hero/home-wb-aerial-og-1200.jpg"/>
+<meta property="og:image" content="https://shorelist.net/img/hero/wb-golden-og-1200.jpg"/>
 <link rel="icon" href="/favicon.ico"/>
 <link rel="stylesheet" href="/trip-hub.css"/>
 <link rel="stylesheet" href="/tokens.css"/>

@@ -12,7 +12,7 @@ body.sl-future{background:#0e1f33}body.sl-future main{background:#f4f1ea}
 .sl-future .sf-hero{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:flex-end;min-height:clamp(600px,86svh,860px);padding:clamp(110px,14vh,170px) clamp(20px,4vw,48px) clamp(56px,8vh,88px);background:var(--sf-deep)}
 .sl-future .sf-hero-media{position:absolute;inset:0;margin:0;z-index:-1}
 .sl-future .sf-hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 46%}
-.sl-future .sf-hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,22,38,.96) 0%,rgba(8,22,38,.86) 34%,rgba(8,22,38,.34) 64%,rgba(8,22,38,.5) 100%),linear-gradient(0deg,rgba(8,22,38,.95) 0%,rgba(8,22,38,0) 38%),linear-gradient(180deg,rgba(8,22,38,.55),rgba(8,22,38,0) 22%)}
+.sl-future .sf-hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(14,31,51,.72) 0%,rgba(14,31,51,0) 58%)}
 .sl-future .sf-hero-media figcaption{position:absolute;z-index:1;right:clamp(14px,3vw,40px);bottom:10px;font-size:.78rem;line-height:1.4;color:rgba(244,241,234,.82)}
 .sl-future .sf-hero-media figcaption a{display:inline-block;padding:12px 0;margin:-12px 0;color:inherit;text-underline-offset:3px}
 .sl-future .sf-hero-grid{width:100%;grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr);align-items:end}

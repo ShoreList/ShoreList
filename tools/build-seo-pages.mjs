@@ -465,7 +465,7 @@ const tripMain = `
 fs.writeFileSync('plan-your-trip.html', shell({
   url: '/plan-your-trip', title: 'Plan a Trip to Wilmington, NC & the Beaches | ShoreList',
   desc: 'Plan a trip to Wilmington, NC: when to go, where to stay, how far the beaches are, a three-day itinerary and answers to common questions, from a local guide.',
-  image: 'https://cdn.shopify.com/s/files/1/0686/5213/8580/files/shorelist-cat2-sailboat-rides_1200x630_crop_center.jpg',
+  image: '/img/hero/wb-banks-1920.webp
   lds: [
     { '@context': 'https://schema.org', '@type': 'Article', headline: 'Planning a Trip to Wilmington, NC and the Beaches', url: SITE + '/plan-your-trip', inLanguage: 'en-US', datePublished: '2026-11-20', dateModified: today, author: ORG, publisher: ORG, about: { '@type': 'TouristDestination', name: 'Wilmington, North Carolina' } },
     crumbs([['ShoreList', '/'], ['Plan Your Trip', '/plan-your-trip']]),

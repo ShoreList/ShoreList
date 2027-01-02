@@ -30,7 +30,7 @@ function pageShell({ title, desc, canonical, body, destAttr, robots }) {
 <meta property="og:description" content="${esc(desc)}"/>
 <meta property="og:url" content="${canonical}"/>
 <meta property="og:type" content="website"/>
-<meta property="og:image" content="https://shorelist.net/assets/hero/home-wb-aerial-og-1200.jpg"/>
+<meta property="og:image" content="https://shorelist.net/img/hero/wb-golden-og-1200.jpg"/>
 <link rel="icon" href="/favicon.ico"/>
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"/>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/libre-caslon-display-400-latin.woff2" crossorigin/>
@@ -55,7 +55,7 @@ ${body}
 function hubHtml() {
   const body = `<main id="main">
 <section class="sl-dest-hero">
-  <img src="/assets/hero/home-wb-aerial-960.webp" srcset="/assets/hero/home-wb-aerial-960.avif 960w, /assets/hero/home-wb-aerial-1440.avif 1440w" sizes="100vw" alt="Aerial view of Wrightsville Beach at dusk, with Banks Channel, the docks and the marsh" width="960" height="540"/>
+  <img src="/img/hero/wb-golden-780.webp" srcset="/img/hero/wb-golden-780.avif 960w, /img/hero/wb-golden-1920.avif 1440w" sizes="100vw" alt="Aerial view of Wrightsville Beach at dusk, with Banks Channel, the docks and the marsh" width="960" height="540"/>
   <div class="sl-dest-scrim" aria-hidden="true"></div>
   <div class="sl-dest-wrap sl-dest-hero-copy">
     <p class="sl-dest-kicker" style="color:#D9C7A3">ShoreList destinations</p>
@@ -121,7 +121,7 @@ function destHtml(d) {
     </form>
   </div></div></section>`;
   const heroImg = live
-    ? `<img src="/assets/hero/home-wb-aerial-960.webp" alt="${esc(d.heroAlt)}" width="960" height="540"/>`
+    ? `<img src="/img/hero/wb-golden-780.webp" alt="${esc(d.heroAlt)}" width="960" height="540"/>`
     : '';
   const body = `<main id="main">
 <section class="sl-dest-hero"${live ? '' : ' style="min-height:42vh;background:#0E1F33"'}>
